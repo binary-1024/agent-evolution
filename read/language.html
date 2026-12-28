@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>语言模型与行动接口 · Agent Atlas 研读手册</title><meta name="description" content="一句人话，怎样穿过模型抵达现实？ 语言模型学到的是文字、图像和任务之间的统计联系。指令训练让它更愿意按要求组织输出，工具接口再把一部分输出解释为行动请求。这条路径有好几道关口。听懂“帮我取消”是一关，认出该取消哪一项是一…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/language.html"><meta property="og:title" content="语言模型与行动接口 · Agent Atlas 研读手册"><meta property="og:description" content="一句人话，怎样穿过模型抵达现实？ 语言模型学到的是文字、图像和任务之间的统计联系。指令训练让它更愿意按要求组织输出，工具接口再把一部分输出解释为行动请求。这条路径有好几道关口。听懂“帮我取消”是一关，认出该取消哪一项是一…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/language.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="base"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-language">语言模型与行动接口</a><a class="group-link" href="#group-language-1">01　从表示到任务迁移</a><a class="note-link" href="#node-moe">MoE 稀疏专家路由</a><a class="note-link" href="#node-transformer">Transformer 自注意力</a><a class="note-link" href="#node-gpt">GPT 生成式预训练</a><a class="note-link" href="#node-bert">BERT 双向表示</a><a class="note-link" href="#node-fewshot">GPT-3 与上下文学习</a><a class="note-link" href="#node-lora">LoRA 低秩适配</a><a class="group-link" href="#group-language-2">02　从语言到观察与动作</a><a class="note-link" href="#node-clip">CLIP 图文对齐</a><a class="note-link" href="#node-code21">Codex 代码模型</a><a class="note-link" href="#node-webgpt">WebGPT 浏览与引用</a><a class="note-link" href="#node-llava">LLaVA 视觉指令微调</a><a class="group-link" href="#group-language-3">03　指令跟随与偏好</a><a class="note-link" href="#node-preferences">人类偏好学习</a><a class="note-link" href="#node-instruct">InstructGPT 与 RLHF</a><a class="note-link" href="#node-chatgpt">ChatGPT 多轮助手</a><a class="note-link" href="#node-cai">Constitutional AI</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-language">语言模型与行动接口</a><a class="group-link" href="#group-language-1">01　从表示到任务迁移</a><a class="note-link" href="#node-moe">MoE 稀疏专家路由</a><a class="note-link" href="#node-transformer">Transformer 自注意力</a><a class="note-link" href="#node-gpt">GPT 生成式预训练</a><a class="note-link" href="#node-bert">BERT 双向表示</a><a class="note-link" href="#node-fewshot">GPT-3 与上下文学习</a><a class="note-link" href="#node-lora">LoRA 低秩适配</a><a class="group-link" href="#group-language-2">02　从语言到观察与动作</a><a class="note-link" href="#node-clip">CLIP 图文对齐</a><a class="note-link" href="#node-code21">Codex 代码模型</a><a class="note-link" href="#node-webgpt">WebGPT 浏览与引用</a><a class="note-link" href="#node-llava">LLaVA 视觉指令微调</a><a class="group-link" href="#group-language-3">03　指令跟随与偏好</a><a class="note-link" href="#node-preferences">人类偏好学习</a><a class="note-link" href="#node-instruct">InstructGPT 与 RLHF</a><a class="note-link" href="#node-chatgpt">ChatGPT 多轮助手</a><a class="note-link" href="#node-cai">Constitutional AI</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-language" class="chapter" data-listing>
+        <div class="mark">分支 04<i aria-hidden="true"></i><a href="base.html">决策与模型基础</a><a class="source-map" href="../#topics/base/language">查看原树 ↗</a></div>
+        <h1>语言模型与行动接口</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">一句人话，怎样穿过模型抵达现实？</h2>
+      <p>语言模型学到的是文字、图像和任务之间的统计联系。指令训练让它更愿意按要求组织输出，工具接口再把一部分输出解释为行动请求。这条路径有好几道关口。听懂“帮我取消”是一关，认出该取消哪一项是一关，服务端真正接受取消又是一关。</p>
+      <div class="scene"><h3>举个例子</h3><p>你对手机说“把刚才那张照片给妈妈看看”。系统要找到正确的照片，辨认联系人，判断“给她看”是打开预览还是发出消息。如果你在说到一半时改口，已经开始的操作还要能停下来。一个听起来很顺的“好的”，没有替这些环节作担保。</p></div>
+      <h3>近期进展</h3><p>视觉指令模型让图片进入语言交互，代码和网页工具让输出能被执行。2026 年的实时语音交互进一步要求系统在仍有新输入时处理自己的输出和打断，控制重心从一问一答延伸到时间上的协调。</p>
+      <div class="further"><a href="language.html#node-transformer">Transformer 自注意力</a><a href="language.html#node-llava">LLaVA 视觉指令微调</a><a href="tools.html#node-function">Function Calling 函数调用</a><a href="interface.html#node-live">实时输入与打断处理</a></div>
+      <h3>我的判断</h3><p>我会分开记录理解错误、对象绑定错误和执行错误。它们在用户眼中都叫“助手没办好”，改进手段却分别落在训练样本、上下文和应用接口上。混成一个总分，往往会把预算投错地方。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计未来接口会更常显式展示动作所指的对象，并在不可逆动作前提供短暂的更正机会。可用同名联系人、临时改口和跨设备切换这三类测试检验。</p>
+      <details class="references"><summary>延伸资料<span>5</span></summary><ol><li><i>042</i><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Attention Is All You Need <small>arXiv 1706.03762 ↗</small></a></li><li><i>050</i><a href="https://arxiv.org/abs/2304.08485" target="_blank" rel="noopener noreferrer">Visual Instruction Tuning <small>arXiv 2304.08485 ↗</small></a></li><li><i>092</i><a href="https://openai.com/index/function-calling-and-other-api-updates/" target="_blank" rel="noopener noreferrer">Function calling and other API updates <small>openai.com ↗</small></a></li><li><i>093</i><a href="https://developers.openai.com/api/docs/guides/function-calling" target="_blank" rel="noopener noreferrer">Function calling | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>264</i><a href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/" target="_blank" rel="noopener noreferrer">How we built a realtime system for responsive voice AI in six months <small>openai.com ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-language-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-language-1" aria-label="本组链接 · 从表示到任务迁移">01</a><i></i>6 个节点</div>
+      <h2>从表示到任务迁移</h2>
+      <div class="analysis">
+      <h3 class="essay-title">一个通用模型，为什么能临时换工作？</h3>
+      <p>预训练给模型可迁移的表示。示例可以临时规定答题格式，参数适配能持续改变行为，外部检索则补入会变动的知识。</p>
+      <div class="scene"><h4>举个例子</h4><p>让模型整理发票，先给两张样例约定列名。若长期识别行业缩写有困难再考虑适配，今天的税率仍应从有效规则中查询。</p></div>
+      <h4>近期进展</h4><p>多域联合训练尝试让一种模型覆盖多类工作，异构模型调度则把不同工作分给不同模型。</p>
+      <div class="further"><a href="language.html#node-fewshot">GPT-3 与上下文学习</a><a href="language.html#node-lora">LoRA 低秩适配</a><a href="retrieval.html#node-rag">RAG 检索增强生成</a><a href="training.html#node-jointrl">Kimi K3.1 Pro 多域联合训练</a><a href="collective.html#node-kimi32">K3.1 Pro 与 K3.2 Flash 分工</a></div>
+      <h4>我的判断</h4><p>变化频率往往比任务名字更能指引设计。每天都改的事实，写进长期参数会让纠错很困难。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计部署选择会更加重视更新成本。可以测一条业务规则变更后，从发现到全系统答对需要几小时。</p>
+      <details class="references"><summary>延伸资料<span>5</span></summary><ol><li><i>045</i><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener noreferrer">Language Models are Few-Shot Learners <small>arXiv 2005.14165 ↗</small></a></li><li><i>046</i><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener noreferrer">LoRA: Low-Rank Adaptation of Large Language Models <small>arXiv 2106.09685 ↗</small></a></li><li><i>110</i><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks <small>arXiv 2005.11401 ↗</small></a></li><li><i>285</i><a href="https://www.kimi.com/en/blog/kimi-k3-1-pro" target="_blank" rel="noopener noreferrer">Kimi K3.1 Pro Tech Blog: Advancing Open Intelligence <small>kimi.com ↗</small></a></li><li><i>217</i><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash" target="_blank" rel="noopener noreferrer">Kimi K3.2 Flash Tech Blog: Cost-Efficient and Fast AI <small>kimi.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-moe" data-listing>
+      <div class="mark"><a href="#node-moe" aria-label="本篇链接 · MoE 稀疏专家路由">04.1.01</a><i></i>2017.01 · 架构<button type="button" aria-label="复制MoE 稀疏专家路由的链接" data-copy="#node-moe">复制链接</button></div>
+      <h3><a href="#node-moe">MoE 稀疏专家路由</a></h3>
+      <h4 class="essay-title">模型里的“专家”会开会讨论吗？</h4>
+      <p>稀疏混合专家把一部分网络层做成多个可选的计算模块。门控器根据当下的输入表示选择少数模块参与运算，再合并它们的输出。这样可以增加参数容量，同时控制每次实际用到的计算量。</p>
+      <div class="scene"><h5>举个例子</h5><p>想象一座图书馆有许多专藏室，每个问题只调出几间相关藏室里的材料。书库总量很大，一次搬来的书却有限。这里的“专家”甚至未必对应人能命名的职业，也不会各自接单、记账或主动打电话。</p></div>
+      <dl><dt>核心机制</dt><dd>门控网络为输入选择部分专家子网络参与计算。</dd><dt>适用边界</dt><dd>专家位于同一模型的计算图内。多智能体则有独立的任务状态或行动循环。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collab.html#node-manager">主管委派 Agents as Tools</a><a href="collective.html#node-parl">Kimi K2.5 · PARL</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>040</i><a href="https://arxiv.org/abs/1701.06538" target="_blank" rel="noopener noreferrer">Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer <small>arXiv 1701.06538 ↗</small></a></li><li><i>041</i><a href="https://arxiv.org/abs/2101.03961" target="_blank" rel="noopener noreferrer">Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity <small>arXiv 2101.03961 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/moe">在图谱看关系 ↗</a><a href="#group-language-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-transformer" data-listing>
+      <div class="mark"><a href="#node-transformer" aria-label="本篇链接 · Transformer 自注意力">04.1.02</a><i></i>2017.06 · 架构<button type="button" aria-label="复制Transformer 自注意力的链接" data-copy="#node-transformer">复制链接</button></div>
+      <h3><a href="#node-transformer">Transformer 自注意力</a></h3>
+      <h4 class="essay-title">一句话里的远距离关系是怎样连起来的？</h4>
+      <p>自注意力让序列中一个位置根据当前需要，从可见的其他位置取回加权信息。不同注意力头可以学习不同的联系。位置编码等机制再提供顺序线索，让“谁对谁做了什么”有机会被区分。</p>
+      <div class="scene"><h5>举个例子</h5><p>读“把红箱子放到蓝桌上，再把它打开”，人会结合颜色、动作和物体常识猜测“它”指箱子。注意力给远处相关词提供了直接交换信息的途径，但单看某个权重很大，还不足以证明模型理解了指代。</p></div>
+      <dl><dt>核心机制</dt><dd>用注意力建模序列中不同位置的关系，支持并行训练。</dd><dt>适用边界</dt><dd>这是大量语言模型的底层架构，应用仍需决定何时行动与停止。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="language.html#node-gpt">GPT 生成式预训练</a><a href="language.html#node-bert">BERT 双向表示</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>042</i><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Attention Is All You Need <small>arXiv 1706.03762 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/transformer">在图谱看关系 ↗</a><a href="#group-language-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-gpt" data-listing>
+      <div class="mark"><a href="#node-gpt" aria-label="本篇链接 · GPT 生成式预训练">04.1.03</a><i></i>2018.06 · 模型<button type="button" aria-label="复制GPT 生成式预训练的链接" data-copy="#node-gpt">复制链接</button></div>
+      <h3><a href="#node-gpt">GPT 生成式预训练</a></h3>
+      <h4 class="essay-title">预测下一个词，怎么会对别的任务有帮助？</h4>
+      <p>在大量文本里反复预测下一段文字，模型会学习语法、常见事实关系和表达规律。早期 GPT 先获得这些通用表示，再利用有标签的下游样本调整，使同一套底子能服务不同任务。</p>
+      <div class="scene"><h5>举个例子</h5><p>读过大量餐厅点评后，模型逐渐熟悉“等了整整一小时”和“下次还来”常出现的语境。再给它一小批标有满意度的评论，分类就可以利用这些已有线索，无须从头学习中文句法。</p></div>
+      <dl><dt>核心机制</dt><dd>以文本预测学习可迁移表示，再针对下游任务适配。</dd><dt>适用边界</dt><dd>角色、工具和长期任务状态都需要额外机制。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="language.html#node-fewshot">GPT-3 与上下文学习</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>043</i><a href="https://openai.com/index/language-unsupervised/" target="_blank" rel="noopener noreferrer">Improving language understanding with unsupervised learning <small>openai.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/gpt">在图谱看关系 ↗</a><a href="#group-language-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-bert" data-listing>
+      <div class="mark"><a href="#node-bert" aria-label="本篇链接 · BERT 双向表示">04.1.04</a><i></i>2018.10 · 模型<button type="button" aria-label="复制BERT 双向表示的链接" data-copy="#node-bert">复制链接</button></div>
+      <h3><a href="#node-bert">BERT 双向表示</a></h3>
+      <h4 class="essay-title">为什么有时要把一个词遮住再读？</h4>
+      <p>BERT 的掩码训练让模型利用空缺两边的信息恢复被遮住的内容。同一个词在不同上下文里得到不同表示，适合用来判断一句话的含义、两个句子是否匹配，或某段话能否回答问题。</p>
+      <div class="scene"><h5>举个例子</h5><p>“苹果发布新品”和“苹果削皮后变色”里的苹果，写法相同，语境却不同。用户搜索“苹果的保修期”时，把查询和候选段落放在一起编码，有助于把售后说明排在水果保鲜文章前面。</p></div>
+      <dl><dt>核心机制</dt><dd>让上下文两侧共同参与掩码词预测，为编码与匹配提供表示。</dd><dt>适用边界</dt><dd>可作检索器和重排器的基础，编码检索与生成行动承担不同职责。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="retrieval.html#node-dpr">DPR 稠密检索</a><a href="retrieval.html#node-colbert">ColBERT 后期交互</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>044</i><a href="https://arxiv.org/abs/1810.04805" target="_blank" rel="noopener noreferrer">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding <small>arXiv 1810.04805 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/bert">在图谱看关系 ↗</a><a href="#group-language-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-fewshot" data-listing>
+      <div class="mark"><a href="#node-fewshot" aria-label="本篇链接 · GPT-3 与上下文学习">04.1.05</a><i></i>2020.05 · 模型<button type="button" aria-label="复制GPT-3 与上下文学习的链接" data-copy="#node-fewshot">复制链接</button></div>
+      <h3><a href="#node-fewshot">GPT-3 与上下文学习</a></h3>
+      <h4 class="essay-title">给两条例子，为什么第三条就会照着做？</h4>
+      <p>上下文学习把任务规则藏在当次输入里的示范中。模型从输入和输出之间的对应关系推断当前想要的格式或分类办法。示范的顺序、覆盖范围和异常情况都会影响它推断出的规则。</p>
+      <div class="scene"><h5>举个例子</h5><p>先给“上海到杭州 → 沪杭”和“北京到天津 → 京津”，再问“南京到上海”。模型可能沿用简称拼接。若任务要求的是铁路线路的官方名称，两个示范还不足以说明全部例外，补一个反例就很有帮助。</p></div>
+      <dl><dt>核心机制</dt><dd>在输入中给出任务示例，让同一模型按示例完成新任务。</dd><dt>适用边界</dt><dd>示例只影响当次上下文，持久学习需要其他途径。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="reason.html#node-cot">CoT 思维链提示</a><a href="skill.html#node-skill">Agent Skills 技能包</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>045</i><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener noreferrer">Language Models are Few-Shot Learners <small>arXiv 2005.14165 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/fewshot">在图谱看关系 ↗</a><a href="#group-language-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-lora" data-listing>
+      <div class="mark"><a href="#node-lora" aria-label="本篇链接 · LoRA 低秩适配">04.1.06</a><i></i>2021.06 · 算法<button type="button" aria-label="复制LoRA 低秩适配的链接" data-copy="#node-lora">复制链接</button></div>
+      <h3><a href="#node-lora">LoRA 低秩适配</a></h3>
+      <h4 class="essay-title">怎样给大模型加一层可替换的专业习惯？</h4>
+      <p>LoRA 把某些权重需要学习的改变量写成两个较小矩阵的乘积。训练时保留原权重，只调整这部分低秩增量。就像给一台固定设备换上专用夹具，许多底层能力可以继续共用。</p>
+      <div class="scene"><h5>举个例子</h5><p>同一个基础模型要分别写法律摘要和客服纪要。可以为两种稳定文风各训练一份轻量适配参数，按工作切换。若客户来电只为更改今天的收件地址，直接改业务记录远比重训适配器合理。</p></div>
+      <dl><dt>核心机制</dt><dd>冻结基础权重，在部分层加入少量可训练的低秩参数。</dd><dt>适用边界</dt><dd>适合稳定、可积累训练数据的能力。频繁改变的事实更适合外部存储。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="language.html#node-instruct">InstructGPT 与 RLHF</a><a href="retrieval.html#node-rag">RAG 检索增强生成</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>046</i><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener noreferrer">LoRA: Low-Rank Adaptation of Large Language Models <small>arXiv 2106.09685 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/lora">在图谱看关系 ↗</a><a href="#group-language-1">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-language-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-language-2" aria-label="本组链接 · 从语言到观察与动作">02</a><i></i>4 个节点</div>
+      <h2>从语言到观察与动作</h2>
+      <div class="analysis">
+      <h3 class="essay-title">看懂了页面，离正确点击还有多远？</h3>
+      <p>视觉表示、文字解释和动作定位分属不同环节。图文对齐能帮忙找到像什么，执行还要求分清对象、坐标与点击后的状态。</p>
+      <div class="scene"><h4>举个例子</h4><p>截图里有两只购物车图标，一只是进入购物车，一只是把当前商品加入购物车。认对图标类别仍可能做错动作。</p></div>
+      <h4>近期进展</h4><p>计算机操作模型从屏幕发出点击，WebMCP 则让站点直接提供可调用的结构化能力。</p>
+      <div class="further"><a href="language.html#node-clip">CLIP 图文对齐</a><a href="language.html#node-llava">LLaVA 视觉指令微调</a><a href="embodied.html#node-cua">CUA 与 Operator</a><a href="interface.html#node-webmcp">WebMCP 网页原生工具</a></div>
+      <h4>我的判断</h4><p>可靠的助手应该能在几种观察方式之间互相核对。接口说成功，页面却没变化，这个矛盾值得停下来查。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计混合界面将更常见。测试时改掉按钮位置但保留业务动作，看系统是否还能办成同一件事。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>047</i><a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener noreferrer">Learning Transferable Visual Models From Natural Language Supervision <small>arXiv 2103.00020 ↗</small></a></li><li><i>050</i><a href="https://arxiv.org/abs/2304.08485" target="_blank" rel="noopener noreferrer">Visual Instruction Tuning <small>arXiv 2304.08485 ↗</small></a></li><li><i>329</i><a href="https://openai.com/index/computer-using-agent/" target="_blank" rel="noopener noreferrer">Computer-Using Agent <small>openai.com ↗</small></a></li><li><i>330</i><a href="https://openai.com/index/introducing-operator/" target="_blank" rel="noopener noreferrer">Introducing Operator <small>openai.com ↗</small></a></li><li><i>258</i><a href="https://developer.chrome.com/blog/webmcp-epp" target="_blank" rel="noopener noreferrer">WebMCP is available for early preview | Blog | Chrome for Developers <small>developer.chrome.com ↗</small></a></li><li><i>259</i><a href="https://webmachinelearning.github.io/webmcp/" target="_blank" rel="noopener noreferrer">WebMCP - Web Machine Learning Community Group draft <small>webmachinelearning.github.io ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-clip" data-listing>
+      <div class="mark"><a href="#node-clip" aria-label="本篇链接 · CLIP 图文对齐">04.2.01</a><i></i>2021.02 · 模型<button type="button" aria-label="复制CLIP 图文对齐的链接" data-copy="#node-clip">复制链接</button></div>
+      <h3><a href="#node-clip">CLIP 图文对齐</a></h3>
+      <h4 class="essay-title">图片和句子怎样放在同一张地图上？</h4>
+      <p>CLIP 分别用图像编码器和文字编码器把输入变成向量。训练让配对的图片和文字更容易彼此匹配，也让同批次中不对应的组合拉开距离。于是文字可以成为寻找图片的线索。</p>
+      <div class="scene"><h5>举个例子</h5><p>在数万张旅行照片里找“黄昏时驶过湖面的白帆船”。即使没有手工标签，也可以把查询和照片的向量相互比较。若你追问船在第几排栈桥旁、缆绳系在哪儿，整图相似度很可能给不出精确答案。</p></div>
+      <dl><dt>核心机制</dt><dd>利用配对图像与文本的对比学习，让视觉和语义能互相匹配。</dd><dt>适用边界</dt><dd>图文相似度没有直接给出屏幕坐标与操作后果。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="language.html#node-llava">LLaVA 视觉指令微调</a><a href="embodied.html#node-cua">CUA 与 Operator</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>047</i><a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener noreferrer">Learning Transferable Visual Models From Natural Language Supervision <small>arXiv 2103.00020 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/clip">在图谱看关系 ↗</a><a href="#group-language-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-code21" data-listing>
+      <div class="mark"><a href="#node-code21" aria-label="本篇链接 · Codex 代码模型">04.2.02</a><i></i>2021.08 · 模型<button type="button" aria-label="复制Codex 代码模型的链接" data-copy="#node-code21">复制链接</button></div>
+      <h3><a href="#node-code21">Codex 代码模型</a></h3>
+      <h4 class="essay-title">能补出一段代码，和能独立交付功能差在哪里？</h4>
+      <p>早期 Codex 从程序与自然语言的对应关系中学习生成代码。函数签名、注释和邻近实现都是线索。代码有一项特殊优势，它可以交给解释器运行，让结果暴露文字表面看不出的错误。</p>
+      <div class="scene"><h5>举个例子</h5><p>要求写一个计算折扣的函数，模型也许很快给出乘法。输入金额为零、折扣超过上限或涉及小数取整时，业务结果才显出差别。找到仓库里的货币规则、接入测试并交付修改，还需要额外的操作循环。</p></div>
+      <dl><dt>核心机制</dt><dd>把自然语言意图翻译为代码，供解释器或应用执行。</dd><dt>适用边界</dt><dd>2021 年指代码模型。2025 年同名产品拥有仓库环境和任务循环。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="coding.html#node-codex">Codex 云端编程任务</a><a href="loop.html#node-pal">PAL 程序辅助求解</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>048</i><a href="https://openai.com/index/openai-codex/" target="_blank" rel="noopener noreferrer">OpenAI Codex <small>openai.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/code21">在图谱看关系 ↗</a><a href="#group-language-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-webgpt" data-listing>
+      <div class="mark"><a href="#node-webgpt" aria-label="本篇链接 · WebGPT 浏览与引用">04.2.03</a><i></i>2021.12 · 论文<button type="button" aria-label="复制WebGPT 浏览与引用的链接" data-copy="#node-webgpt">复制链接</button></div>
+      <h3><a href="#node-webgpt">WebGPT 浏览与引用</a></h3>
+      <h4 class="essay-title">一篇回答怎样留下可追查的出处？</h4>
+      <p>WebGPT 把找资料本身做成一连串可学习的动作。模型在文本浏览环境里提交查询、翻阅页面、选取支持材料，再结合已收集的段落撰写回答。证据选择因而成了可以单独评价的一步。</p>
+      <div class="scene"><h5>举个例子</h5><p>有人问“这座桥什么时候开放”。搜索结果里同时有竣工、试通车和正式开放三个日期。助手要打开公告找到“对公众开放”的原句，引用它再作答。只在末尾贴上同一座桥的介绍链接，仍可能答错日期。</p></div>
+      <dl><dt>核心机制</dt><dd>在文本浏览器中搜索、打开页面和摘录来源，再生成长回答。</dd><dt>适用边界</dt><dd>引用可追溯到网页，仍应逐条核对网页是否支持结论。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="applications.html#node-deepres">Deep Research 深度研究</a><a href="bench.html#node-webarena">WebArena 网页任务</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>049</i><a href="https://arxiv.org/abs/2112.09332" target="_blank" rel="noopener noreferrer">WebGPT: Browser-assisted question-answering with human feedback <small>arXiv 2112.09332 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/webgpt">在图谱看关系 ↗</a><a href="#group-language-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-llava" data-listing>
+      <div class="mark"><a href="#node-llava" aria-label="本篇链接 · LLaVA 视觉指令微调">04.2.04</a><i></i>2023.04 · 模型<button type="button" aria-label="复制LLaVA 视觉指令微调的链接" data-copy="#node-llava">复制链接</button></div>
+      <h3><a href="#node-llava">LLaVA 视觉指令微调</a></h3>
+      <h4 class="essay-title">一张图怎样变成语言模型能谈论的内容？</h4>
+      <p>LLaVA 把视觉编码器产生的特征经过连接模块送入语言模型，再用围绕图片的指令和回答训练它。这样同一张图可以随着提问角度不同，支持描述、比较和有条件的解释。</p>
+      <div class="scene"><h5>举个例子</h5><p>面对一张冰箱照片，问“有哪些食材”，模型可以列出鸡蛋和番茄。追问“还缺什么才能做三明治”，就需要把可见内容与常识结合。抽屉里没有拍到的东西，仍不能从一张照片断言不存在。</p></div>
+      <dl><dt>核心机制</dt><dd>把视觉编码器连接到语言模型，用图文指令训练多模态对话。</dd><dt>适用边界</dt><dd>识别图标和把动作准确落到控件上依赖不同的评测。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="embodied.html#node-uitars">UI-TARS 原生 GUI 智能体</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>050</i><a href="https://arxiv.org/abs/2304.08485" target="_blank" rel="noopener noreferrer">Visual Instruction Tuning <small>arXiv 2304.08485 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/llava">在图谱看关系 ↗</a><a href="#group-language-2">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-language-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-language-3" aria-label="本组链接 · 指令跟随与偏好">03</a><i></i>4 个节点</div>
+      <h2>指令跟随与偏好</h2>
+      <div class="analysis">
+      <h3 class="essay-title">被人喜欢的回答，一定更有用吗？</h3>
+      <p>示范教模型怎样作答，偏好比较教它哪些表达更受欢迎。若任务结果要到对话结束后才出现，评价者当时可能根本看不到。</p>
+      <div class="scene"><h4>举个例子</h4><p>两份维修答复里，一份说问题已经解决，另一份要求先测一次温度。前者听起来轻松，后者可能更有助于诊断。</p></div>
+      <h4>近期进展</h4><p>近期独立验收和安全评测研究都强调要观察真正关心的行为，补足单看文本的不足。</p>
+      <div class="further"><a href="language.html#node-preferences">人类偏好学习</a><a href="language.html#node-instruct">InstructGPT 与 RLHF</a><a href="language.html#node-cai">Constitutional AI</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a><a href="eval.html#node-safetygrade">安全评测的有效性</a></div>
+      <h4>我的判断</h4><p>把“满意”拆成当下的交互体验与事后核对的结果，能看清模型在讨好谁。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>面向服务的训练可能纳入更晚到达的反馈。若用户满意度上升，一周内同一问题的重开率也应随之降低。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>051</i><a href="https://arxiv.org/abs/1706.03741" target="_blank" rel="noopener noreferrer">Deep reinforcement learning from human preferences <small>arXiv 1706.03741 ↗</small></a></li><li><i>052</i><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener noreferrer">Training language models to follow instructions with human feedback <small>arXiv 2203.02155 ↗</small></a></li><li><i>054</i><a href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener noreferrer">Constitutional AI: Harmlessness from AI Feedback <small>arXiv 2212.08073 ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li><li><i>424</i><a href="https://www.anthropic.com/research/building-strong-safety-evaluations" target="_blank" rel="noopener noreferrer">Building strong safety evaluations <small>anthropic.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-preferences" data-listing>
+      <div class="mark"><a href="#node-preferences" aria-label="本篇链接 · 人类偏好学习">04.3.01</a><i></i>2017.06 · 训练<button type="button" aria-label="复制人类偏好学习的链接" data-copy="#node-preferences">复制链接</button></div>
+      <h3><a href="#node-preferences">人类偏好学习</a></h3>
+      <h4 class="essay-title">人说不出评分公式，能不能教机器做好？</h4>
+      <p>人有时很难把“动作自然”“答复体贴”写成数值规则，却能看出两个候选中哪个更好。收集许多这样的成对选择，就可以拟合一个预测偏好的奖励模型，再用它指导行动。</p>
+      <div class="scene"><h5>举个例子</h5><p>教虚拟小人做后空翻。给评审看两段短片，请他挑出更像平稳落地的一段。模型逐渐摸到偏好。若所有镜头都在脚落地前结束，机器可能学会一段漂亮的腾空动作，随后摔倒也不会被扣分。</p></div>
+      <dl><dt>核心机制</dt><dd>让人比较两段行为，用偏好拟合奖励，再优化策略。</dd><dt>适用边界</dt><dd>人的判断会受呈现方式影响，奖励模型也可能被策略过度优化。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="language.html#node-instruct">InstructGPT 与 RLHF</a><a href="training.html#node-dpo">DPO 直接偏好优化</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>051</i><a href="https://arxiv.org/abs/1706.03741" target="_blank" rel="noopener noreferrer">Deep reinforcement learning from human preferences <small>arXiv 1706.03741 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/preferences">在图谱看关系 ↗</a><a href="#group-language-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-instruct" data-listing>
+      <div class="mark"><a href="#node-instruct" aria-label="本篇链接 · InstructGPT 与 RLHF">04.3.02</a><i></i>2022.03 · 训练<button type="button" aria-label="复制InstructGPT 与 RLHF的链接" data-copy="#node-instruct">复制链接</button></div>
+      <h3><a href="#node-instruct">InstructGPT 与 RLHF</a></h3>
+      <h4 class="essay-title">怎样让会续写的模型更像一个听指令的助手？</h4>
+      <p>InstructGPT 先学习人写的合格示范，再让人给多份候选排序，用排序数据训练奖励模型，最后通过强化学习调整回答策略。示范给出起点，比较则揭示几种看似合理的答复之间的差别。</p>
+      <div class="scene"><h5>举个例子</h5><p>面对“把这封邮件压缩成三点”，一个候选继续写信，另一个给出三条简短摘要。人可以明确偏好后者。若摘要把付款日期抄错，而评审只扫过格式，模型仍可能得到好评。事实核对需要额外证据。</p></div>
+      <dl><dt>核心机制</dt><dd>先做示范监督微调，再学人类偏好奖励，用策略优化改进行为。</dd><dt>适用边界</dt><dd>训练更贴合偏好，真实任务成功还需要运行证据。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="learning.html#node-ppo">PPO 近端策略优化</a><a href="language.html#node-chatgpt">ChatGPT 多轮助手</a><a href="training.html#node-dpo">DPO 直接偏好优化</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>052</i><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener noreferrer">Training language models to follow instructions with human feedback <small>arXiv 2203.02155 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/instruct">在图谱看关系 ↗</a><a href="#group-language-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-chatgpt" data-listing>
+      <div class="mark"><a href="#node-chatgpt" aria-label="本篇链接 · ChatGPT 多轮助手">04.3.03</a><i></i>2022.11 · 产品<button type="button" aria-label="复制ChatGPT 多轮助手的链接" data-copy="#node-chatgpt">复制链接</button></div>
+      <h3><a href="#node-chatgpt">ChatGPT 多轮助手</a></h3>
+      <h4 class="essay-title">为什么多聊两句，问题反而容易说清？</h4>
+      <p>对话把一次性提交完整需求变成逐轮修订。模型可以借用之前的交流来解释省略、追问缺失条件，用户也能及时指出误解。能否继续引用早先细节，取决于系统仍提供了哪些上下文。</p>
+      <div class="scene"><h5>举个例子</h5><p>先请助手安排三天旅行，看到初稿才想起同行有老人，于是补充“第二天少走路”。它可以保留城市与日期，只替换当天安排。这个版本修订过程很有用，但修改日程文字并不会同步改掉已经预订的车票。</p></div>
+      <dl><dt>核心机制</dt><dd>把对话历史用于追问、纠错与澄清，降低语言交互门槛。</dd><dt>适用边界</dt><dd>早期对话与后来可操纵电脑的产品应按版本区分。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="tools.html#node-plugin">ChatGPT Plugins 插件</a><a href="applications.html#node-chatagent">ChatGPT Agent 研究与行动</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>053</i><a href="https://openai.com/index/chatgpt/" target="_blank" rel="noopener noreferrer">Introducing ChatGPT <small>openai.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/chatgpt">在图谱看关系 ↗</a><a href="#group-language-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-cai" data-listing>
+      <div class="mark"><a href="#node-cai" aria-label="本篇链接 · Constitutional AI">04.3.04</a><i></i>2022.12 · 训练<button type="button" aria-label="复制Constitutional AI的链接" data-copy="#node-cai">复制链接</button></div>
+      <h3><a href="#node-cai">Constitutional AI</a></h3>
+      <h4 class="essay-title">能否把审稿原则写给模型，让它自己先改一轮？</h4>
+      <p>Constitutional AI 用一组书面原则引导模型检查和修订候选回答，还利用模型依据原则作出的比较提供偏好信号。原则的具体写法以及冲突时如何取舍，都会影响最终学到的行为。</p>
+      <div class="scene"><h5>举个例子</h5><p>把“发布前保护个人隐私”写进编辑规则。模型起草活动纪要后，按这条规则发现其中有私人电话，便提交删减版。若系统还有读取通讯录的工具，能访问哪些字段依然需要应用层独立控制。</p></div>
+      <dl><dt>核心机制</dt><dd>按书面原则让模型批评并修订输出，再以 AI 偏好信号进行训练。</dd><dt>适用边界</dt><dd>原则和偏好可以影响模型行为，工具授权还需运行时强制执行。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="govern.html#node-guards">输入与输出护栏</a><a href="runtime.html#node-sandbox">沙箱文件与网络边界</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>054</i><a href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener noreferrer">Constitutional AI: Harmlessness from AI Feedback <small>arXiv 2212.08073 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/cai">在图谱看关系 ↗</a><a href="#group-language-3">回看分支分析 ↑</a></div>
+    </article>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="learning.html"><small>← 上一章</small>强化学习与世界模型</a><a href="reason.html"><small>下一章 →</small>推理、分解与搜索</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

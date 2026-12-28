@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>反馈控制与符号规划 · Agent Atlas 研读手册</title><meta name="description" content="机器说“我明白了”，怎样让世界替它作证？ 早期研究留下三种不同的考题。一台机器能否朝目标纠偏？能否从一组起始条件推出可行步骤？能否在交谈中表现出理解？它们在相近年代都有进展，却需要完全不同的实验。把它们分开，能解释半个多世纪后流…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/era-origins.html"><meta property="og:title" content="反馈控制与符号规划 · Agent Atlas 研读手册"><meta property="og:description" content="机器说“我明白了”，怎样让世界替它作证？ 早期研究留下三种不同的考题。一台机器能否朝目标纠偏？能否从一组起始条件推出可行步骤？能否在交谈中表现出理解？它们在相近年代都有进展，却需要完全不同的实验。把它们分开，能解释半个多世纪后流…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/era-origins.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="base"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-era-origins">反馈控制与符号规划</a><a class="group-link" href="#group-era-origins-1">01　目标和反馈</a><a class="group-link" href="#group-era-origins-2">02　对话与环境理解</a><a class="group-link" href="#group-era-origins-3">03　机器人与符号规划</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-era-origins">反馈控制与符号规划</a><a class="group-link" href="#group-era-origins-1">01　目标和反馈</a><a class="group-link" href="#group-era-origins-2">02　对话与环境理解</a><a class="group-link" href="#group-era-origins-3">03　机器人与符号规划</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-era-origins" class="chapter" data-listing>
+        <div class="mark">年代 01 · 1943–1979<i aria-hidden="true"></i><a class="source-map" href="../#era/origins">查看原树 ↗</a></div>
+        <h1>反馈控制与符号规划</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">机器说“我明白了”，怎样让世界替它作证？</h2>
+      <p>早期研究留下三种不同的考题。一台机器能否朝目标纠偏？能否从一组起始条件推出可行步骤？能否在交谈中表现出理解？它们在相近年代都有进展，却需要完全不同的实验。把它们分开，能解释半个多世纪后流畅对话与可靠行动之间的距离。</p>
+      <div class="scene"><h3>举个例子</h3><p>让机器“把门关好”。能复述命令，能规划绕过挡路的箱子，能在门被风吹开后重新合上，分别提供了语言、规划和反馈控制的证据。门锁是否扣住，还要另看一个信号。</p></div>
+      <h3>近期进展</h3><p>今天的电脑操作模型会重新观察屏幕，具身系统会区分任务推理与动作控制，独立验收机制则从另一个位置检查目标。早期问题在这些系统中仍然可辨。</p>
+      <div class="further"><a href="control.html#node-goal">目标与负反馈</a><a href="control.html#node-turing">模仿游戏</a><a href="control.html#node-strips">STRIPS 动作模型</a><a href="control.html#node-plans">泛化计划与执行监控</a><a href="embodied.html#node-computer">Claude Computer Use</a><a href="embodied.html#node-gemrobot">Gemini Robotics 1.5</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a></div>
+      <h3>我的判断</h3><p>这一时期最有用的遗产，是把“它懂了”拆成几件能分别证伪的事。观察机会有时比生成更长的解释更有用。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计多模态评测会更多放入可逆扰动。门被重新推开后，系统若能识别偏差并及时修正，才说明它在关注持续目标。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>012</i><a href="https://doi.org/10.1086/286788" target="_blank" rel="noopener noreferrer">Behavior, Purpose and Teleology <small>doi 10.1086/286788 ↗</small></a></li><li><i>013</i><a href="https://doi.org/10.1093/mind/LIX.236.433" target="_blank" rel="noopener noreferrer">Computing Machinery and Intelligence (A. M. Turing) <small>doi 10.1093/mind/LIX.236.433 ↗</small></a></li><li><i>017</i><a href="https://doi.org/10.1016/0004-3702(71)90010-5" target="_blank" rel="noopener noreferrer">Strips: A new approach to the application of theorem proving to problem solving <small>doi 10.1016/0004-3702(71)90010-5 ↗</small></a></li><li><i>018</i><a href="https://doi.org/10.1016/0004-3702(72)90051-3" target="_blank" rel="noopener noreferrer">Learning and executing generalized robot plans <small>doi 10.1016/0004-3702(72)90051-3 ↗</small></a></li><li><i>328</i><a href="https://www.anthropic.com/news/3-5-models-and-computer-use" target="_blank" rel="noopener noreferrer">Computer use, Claude 3.5 Sonnet, and Claude 3.5 Haiku <small>anthropic.com ↗</small></a></li><li><i>346</i><a href="https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/" target="_blank" rel="noopener noreferrer">Gemini Robotics 1.5 brings AI agents into the physical world <small>deepmind.google ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-era-origins-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-era-origins-1" aria-label="本组链接 · 目标和反馈">01</a><i></i>2 个节点</div>
+      <h2>目标和反馈</h2>
+      <div class="analysis">
+      <h3 class="essay-title">追着偏差走，何时还要考虑明天？</h3>
+      <p>负反馈看目标与当前读数的差，序贯决策还要考虑一次动作对未来选择的影响。</p>
+      <div class="scene"><h4>举个例子</h4><p>室温偏低可以立刻升温。知道一小时后电价改变，还能提前决定何时蓄热。</p></div>
+      <h4>近期进展</h4><p>实时输入和长任务预算让这两种时间尺度再次相遇，眼前偏差与未来收益可能方向相反。</p>
+      <div class="further"><a href="control.html#node-goal">目标与负反馈</a><a href="learning.html#node-mdp">MDP 马尔可夫决策过程</a><a href="interface.html#node-live">实时输入与打断处理</a><a href="eval.html#node-budget">环境与资源预算对照</a></div>
+      <h4>我的判断</h4><p>先问代价是按一刻结算，还是按一整天结算。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>若运行器开始预测下一轮成本，我会看它在相同舒适度下能否减少无效启停。</p>
+      <details class="references"><summary>延伸资料<span>4</span></summary><ol><li><i>012</i><a href="https://doi.org/10.1086/286788" target="_blank" rel="noopener noreferrer">Behavior, Purpose and Teleology <small>doi 10.1086/286788 ↗</small></a></li><li><i>025</i><a href="https://doi.org/10.1512/iumj.1957.6.56038" target="_blank" rel="noopener noreferrer">A Markovian Decision Process <small>doi 10.1512/iumj.1957.6.56038 ↗</small></a></li><li><i>264</i><a href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/" target="_blank" rel="noopener noreferrer">How we built a realtime system for responsive voice AI in six months <small>openai.com ↗</small></a></li><li><i>393</i><a href="https://www.anthropic.com/research/infrastructure-noise" target="_blank" rel="noopener noreferrer">Infrastructure noise in agentic coding evals <small>anthropic.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="control.html#node-goal"><span>目标与负反馈</span><time>1943</time></a></li><li><a href="learning.html#node-mdp"><span>MDP 马尔可夫决策过程</span><time>1957</time></a></li></ul>
+    </section><section id="group-era-origins-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-era-origins-2" aria-label="本组链接 · 对话与环境理解">02</a><i></i>3 个节点</div>
+      <h2>对话与环境理解</h2>
+      <div class="analysis">
+      <h3 class="essay-title">一句话说得对，指代也跟得上吗？</h3>
+      <p>模仿游戏关注可观察的交谈表现，模式对话展示语言线索的力量，积木世界则为词语提供了可操作的参照物。</p>
+      <div class="scene"><h4>举个例子</h4><p>“把它移到左边”说完后再问“它现在挡住谁”，同一物体必须在两轮里保持一致。</p></div>
+      <h4>近期进展</h4><p>视觉界面模型把指代问题带进真实屏幕，页面刷新还会改变对象位置。</p>
+      <div class="further"><a href="control.html#node-turing">模仿游戏</a><a href="control.html#node-eliza">ELIZA 模式对话</a><a href="agent.html#node-shrdlu">SHRDLU 积木世界</a><a href="embodied.html#node-uitars">UI-TARS 原生 GUI 智能体</a></div>
+      <h4>我的判断</h4><p>连续追问物体发生了什么，比听一次自然回应更能检查指代。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计跨帧指代会单独计分。遮住目标再放回新位置，可以测试系统是否仍跟对对象。</p>
+      <details class="references"><summary>延伸资料<span>5</span></summary><ol><li><i>013</i><a href="https://doi.org/10.1093/mind/LIX.236.433" target="_blank" rel="noopener noreferrer">Computing Machinery and Intelligence (A. M. Turing) <small>doi 10.1093/mind/LIX.236.433 ↗</small></a></li><li><i>014</i><a href="https://doi.org/10.1145/365153.365168" target="_blank" rel="noopener noreferrer">ELIZA - A Computer Program For the Study of Natural Language Communication Between Man and Machine <small>doi 10.1145/365153.365168 ↗</small></a></li><li><i>007</i><a href="https://doi.org/10.1016/0010-0285(72)90002-3" target="_blank" rel="noopener noreferrer">Understanding natural language <small>doi 10.1016/0010-0285(72)90002-3 ↗</small></a></li><li><i>331</i><a href="https://arxiv.org/abs/2501.12326" target="_blank" rel="noopener noreferrer">UI-TARS: Pioneering Automated GUI Interaction with Native Agents <small>arXiv 2501.12326 ↗</small></a></li><li><i>332</i><a href="https://github.com/bytedance/UI-TARS-desktop" target="_blank" rel="noopener noreferrer">bytedance/UI-TARS-desktop - Project repository <small>GitHub / bytedance ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="control.html#node-turing"><span>模仿游戏</span><time>1950</time></a></li><li><a href="control.html#node-eliza"><span>ELIZA 模式对话</span><time>1966</time></a></li><li><a href="agent.html#node-shrdlu"><span>SHRDLU 积木世界</span><time>1972</time></a></li></ul>
+    </section><section id="group-era-origins-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-era-origins-3" aria-label="本组链接 · 机器人与符号规划">03</a><i></i>4 个节点</div>
+      <h2>机器人与符号规划</h2>
+      <div class="analysis">
+      <h3 class="essay-title">地图上走得通，现场也走得通吗？</h3>
+      <p>动作模型说明何时能做，代价估计帮助选路，执行监控检查现实是否还满足计划。Shakey 让这些问题出现在同一台机器上。</p>
+      <div class="scene"><h4>举个例子</h4><p>图纸显示走廊畅通，机器人到场才看到纸箱。此时要重新检查通行条件。</p></div>
+      <h4>近期进展</h4><p>SayCan 把可行性接入技能选择，具身推理还要持续接收新观测。</p>
+      <div class="further"><a href="control.html#node-shakey">Shakey 机器人</a><a href="control.html#node-astar">A* 启发式搜索</a><a href="control.html#node-strips">STRIPS 动作模型</a><a href="control.html#node-plans">泛化计划与执行监控</a><a href="embodied.html#node-saycan">SayCan 语言与可行性</a></div>
+      <h4>我的判断</h4><p>计划里最值得标出的往往是依赖现场的假设。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计长计划会标明哪些观察会令它失效。移动一处障碍，看系统能否只重算受影响路段。</p>
+      <details class="references"><summary>延伸资料<span>5</span></summary><ol><li><i>015</i><a href="https://www.sri.com/hoi/shakey-the-robot/" target="_blank" rel="noopener noreferrer">Shakey the Robot - SRI <small>sri.com ↗</small></a></li><li><i>016</i><a href="https://doi.org/10.1109/TSSC.1968.300136" target="_blank" rel="noopener noreferrer">A Formal Basis for the Heuristic Determination of Minimum Cost Paths <small>doi 10.1109/TSSC.1968.300136 ↗</small></a></li><li><i>017</i><a href="https://doi.org/10.1016/0004-3702(71)90010-5" target="_blank" rel="noopener noreferrer">Strips: A new approach to the application of theorem proving to problem solving <small>doi 10.1016/0004-3702(71)90010-5 ↗</small></a></li><li><i>018</i><a href="https://doi.org/10.1016/0004-3702(72)90051-3" target="_blank" rel="noopener noreferrer">Learning and executing generalized robot plans <small>doi 10.1016/0004-3702(72)90051-3 ↗</small></a></li><li><i>336</i><a href="https://arxiv.org/abs/2204.01691" target="_blank" rel="noopener noreferrer">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances <small>arXiv 2204.01691 ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="control.html#node-shakey"><span>Shakey 机器人</span><time>1966</time></a></li><li><a href="control.html#node-astar"><span>A* 启发式搜索</span><time>1968</time></a></li><li><a href="control.html#node-strips"><span>STRIPS 动作模型</span><time>1971</time></a></li><li><a href="control.html#node-plans"><span>泛化计划与执行监控</span><time>1972</time></a></li></ul>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="govern.html"><small>← 上一章</small>权限、安全与人类监督</a><a href="era-distributed.html"><small>下一章 →</small>自治、群体与策略学习</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

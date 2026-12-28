@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>如何判断真的进步 · Agent Atlas 研读手册</title><meta name="description" content="分数涨了五个点，值得换掉现在的系统吗？ 先把这五个点放回实验现场。任务集合与起始状态是否相同，评分器是否换过版本，运行预算和可用工具是否一致？再看哪些题从失败变成成功、哪些反向退步。用成对结果、重复试验和成本记录，比只比较两行…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/compare-measure.html"><meta property="og:title" content="如何判断真的进步 · Agent Atlas 研读手册"><meta property="og:description" content="分数涨了五个点，值得换掉现在的系统吗？ 先把这五个点放回实验现场。任务集合与起始状态是否相同，评分器是否换过版本，运行预算和可用工具是否一致？再看哪些题从失败变成成功、哪些反向退步。用成对结果、重复试验和成本记录，比只比较两行…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/compare-measure.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="org"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-compare-measure">如何判断真的进步</a><a class="group-link" href="#group-compare-measure-1">01　接口与过程</a><a class="group-link" href="#group-compare-measure-2">02　真实任务终态</a><a class="group-link" href="#group-compare-measure-3">03　重试、成本与时间</a><a class="group-link" href="#group-compare-measure-4">04　结论有效性</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-compare-measure">如何判断真的进步</a><a class="group-link" href="#group-compare-measure-1">01　接口与过程</a><a class="group-link" href="#group-compare-measure-2">02　真实任务终态</a><a class="group-link" href="#group-compare-measure-3">03　重试、成本与时间</a><a class="group-link" href="#group-compare-measure-4">04　结论有效性</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-compare-measure" class="chapter" data-listing>
+        <div class="mark">对照 10<i aria-hidden="true"></i><a class="source-map" href="../#compare/measure">查看原树 ↗</a></div>
+        <h1>如何判断真的进步</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">分数涨了五个点，值得换掉现在的系统吗？</h2>
+      <p>先把这五个点放回实验现场。任务集合与起始状态是否相同，评分器是否换过版本，运行预算和可用工具是否一致？再看哪些题从失败变成成功、哪些反向退步。用成对结果、重复试验和成本记录，比只比较两行平均数更接近决策。</p><table class="matrix">
+      <caption>速查表 <small>点第一列跳到对应分析</small></caption>
+      <thead><tr><th scope="col">要验证什么</th><th scope="col">先看什么</th><th scope="col">常见误读</th></tr></thead>
+      <tbody><tr>
+        <th scope="row"><a href="#group-compare-measure-1">调用与过程</a></th>
+        <td>参数、次序、授权记录</td><td>格式正确就算成功</td></tr><tr>
+        <th scope="row"><a href="#group-compare-measure-2">实际交付</a></th>
+        <td>环境终态与产物</td><td>完成消息等于结果已存在</td></tr><tr>
+        <th scope="row"><a href="#group-compare-measure-3">重复可靠性</a></th>
+        <td>每次成功与至少成功一次</td><td>挑最好的一次代表日常</td></tr><tr>
+        <th scope="row"><a href="#group-compare-measure-3">实际代价</a></th>
+        <td>等待、费用、人工介入</td><td>并行提速等于成本下降</td></tr><tr>
+        <th scope="row"><a href="#group-compare-measure-4">结论有效性</a></th>
+        <td>新样本、评分器与对照</td><td>旧题高分等于可靠迁移</td></tr></tbody>
+    </table>
+      <div class="scene"><h3>举个例子</h3><p>同一百道题，旧版过七十道，新版过七十五道。逐题看，新版救回十二道，又丢了七道。若丢掉的七道都涉及退款，商店可能宁愿先只让新版接手商品咨询。五个点没有告诉你损失落在谁身上。</p></div>
+      <h3>近期进展</h3><p>2026 年，基础设施噪声研究展示了运行条件的影响，Verified 复盘指出题目与评分问题，BrowseComp 个案讨论评测感知。新的电脑任务基准也把资源消耗和任务成绩摆在一起。</p>
+      <div class="further"><a href="eval.html#node-tracegrade">Trace Grading 轨迹评分</a><a href="eval.html#node-passk">pass@k 与 pass^k</a><a href="eval.html#node-budget">环境与资源预算对照</a><a href="eval.html#node-contamination">基准污染与测试缺陷</a><a href="eval.html#node-awareness">Eval Awareness 评测感知</a><a href="eval.html#node-safetygrade">安全评测的有效性</a><a href="bench.html#node-osworld">OSWorld 电脑任务</a></div>
+      <h3>我的判断</h3><p>我会让业务负责人在看模型名字前，先给典型失败排一次代价顺序。知道最不能接受的是哪类退步，才不会在看到总分后临时改变判断标准。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计有用的比较会给出固定预算下的成功率、配对差异的不确定范围、关键场景退步清单与单位合格交付成本。把题目换成近期真实样本后，优势还能保留多少才最值得看。</p>
+      <details class="references"><summary>延伸资料<span>10</span></summary><ol><li><i>441</i><a href="https://osworld-v2.xlang.ai/" target="_blank" rel="noopener noreferrer">OSWorld 2.0: Benchmarking computer-use agents on long-horizon real-world tasks <small>2026-06-26 · osworld-v2.xlang.ai ↗</small></a></li><li><i>418</i><a href="https://developers.openai.com/api/docs/guides/trace-grading" target="_blank" rel="noopener noreferrer">Evaluate agent traces | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>419</i><a href="https://google.github.io/adk-docs/evaluate/" target="_blank" rel="noopener noreferrer">Agent Development Kit (ADK) <small>google.github.io ↗</small></a></li><li><i>417</i><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents <small>anthropic.com ↗</small></a></li><li><i>400</i><a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener noreferrer">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains <small>arXiv 2406.12045 ↗</small></a></li><li><i>393</i><a href="https://www.anthropic.com/research/infrastructure-noise" target="_blank" rel="noopener noreferrer">Infrastructure noise in agentic coding evals <small>anthropic.com ↗</small></a></li><li><i>413</i><a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/" target="_blank" rel="noopener noreferrer">Why we no longer evaluate SWE-bench Verified <small>openai.com ↗</small></a></li><li><i>423</i><a href="https://www.anthropic.com/research/eval-awareness-browsecomp" target="_blank" rel="noopener noreferrer">Eval awareness in Opus 4.6 on BrowseComp <small>anthropic.com ↗</small></a></li><li><i>424</i><a href="https://www.anthropic.com/research/building-strong-safety-evaluations" target="_blank" rel="noopener noreferrer">Building strong safety evaluations <small>anthropic.com ↗</small></a></li><li><i>398</i><a href="https://arxiv.org/abs/2404.07972" target="_blank" rel="noopener noreferrer">OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments <small>arXiv 2404.07972 ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-compare-measure-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-measure-1" aria-label="本组链接 · 接口与过程">01</a><i></i>4 个节点</div>
+      <h2>接口与过程</h2>
+      <div class="analysis">
+      <h3 class="essay-title">工具每次都调对了，还可能输在哪里？</h3>
+      <p>函数评测检查工具及参数，有状态环境记录前后依赖，追踪把步骤串起来。过程评分还要区分必须遵守的限制和可自由选择的实现路线。</p>
+      <div class="scene"><h4>举个例子</h4><p>一张退款单先发通知后核实金额，两次调用格式都对，顾客却先收到了错误承诺。只看参数无法发现次序问题。</p></div>
+      <h4>近期进展</h4><p>多工具任务和可观察轨迹让检查从单次选择延伸到整段行为。</p>
+      <div class="further"><a href="bench.html#node-bfcl">BFCL 函数调用榜</a><a href="bench.html#node-toolsandbox">ToolSandbox 有状态工具</a><a href="eval.html#node-trace">Trace 与 Span 执行追踪</a><a href="eval.html#node-tracegrade">Trace Grading 轨迹评分</a><a href="bench.html#node-mcpbench">MCP-Bench 跨工具任务</a></div>
+      <h4>我的判断</h4><p>给评分器一条合法替代路径也是必要测试，避免把示范顺序变成唯一标准。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计接口评分将更常配合状态断言。检查新系统究竟少填错了几个字段，还是少办错了几件事。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>401</i><a href="https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html" target="_blank" rel="noopener noreferrer">Berkeley Function Calling Leaderboard <small>gorilla.cs.berkeley.edu ↗</small></a></li><li><i>402</i><a href="https://gorilla.cs.berkeley.edu/leaderboard.html" target="_blank" rel="noopener noreferrer">Berkeley Function Calling Leaderboard <small>gorilla.cs.berkeley.edu ↗</small></a></li><li><i>403</i><a href="https://arxiv.org/abs/2408.04682" target="_blank" rel="noopener noreferrer">ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities <small>arXiv 2408.04682 ↗</small></a></li><li><i>181</i><a href="https://openai.com/index/new-tools-for-building-agents/" target="_blank" rel="noopener noreferrer">New tools for building agents <small>openai.com ↗</small></a></li><li><i>416</i><a href="https://openai.github.io/openai-agents-python/tracing/" target="_blank" rel="noopener noreferrer">Tracing - OpenAI Agents SDK <small>openai.github.io ↗</small></a></li><li><i>418</i><a href="https://developers.openai.com/api/docs/guides/trace-grading" target="_blank" rel="noopener noreferrer">Evaluate agent traces | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>419</i><a href="https://google.github.io/adk-docs/evaluate/" target="_blank" rel="noopener noreferrer">Agent Development Kit (ADK) <small>google.github.io ↗</small></a></li><li><i>405</i><a href="https://arxiv.org/abs/2508.20453" target="_blank" rel="noopener noreferrer">MCP-Bench: Benchmarking Tool-Using LLM Agents with Complex Real-World Tasks via MCP Servers <small>arXiv 2508.20453 ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="bench.html#node-bfcl"><span>BFCL 函数调用榜</span><time>2024.08</time></a></li><li><a href="bench.html#node-toolsandbox"><span>ToolSandbox 有状态工具</span><time>2024.08</time></a></li><li><a href="eval.html#node-trace"><span>Trace 与 Span 执行追踪</span><time>2025.03</time></a></li><li><a href="eval.html#node-tracegrade"><span>Trace Grading 轨迹评分</span><time>跨期</time></a></li></ul>
+    </section><section id="group-compare-measure-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-measure-2" aria-label="本组链接 · 真实任务终态">02</a><i></i>4 个节点</div>
+      <h2>真实任务终态</h2>
+      <div class="analysis">
+      <h3 class="essay-title">终点放在哪里，才能代表用户真正拿到的结果？</h3>
+      <p>代码题可以运行回归测试，桌面题可以重新打开文件，模拟公司要求把产物送到正确位置，论文复现还得重做实验。每种验收都有盲区。</p>
+      <div class="scene"><h4>举个例子</h4><p>一份排班表算得正确，却存在助手的临时机器上。若任务要求分店周一能打开，验收必须走到分店账号可读取为止。</p></div>
+      <h4>近期进展</h4><p>OSWorld 2.0 提供更长电脑任务，τ-bench 2.0 扩展多语言和语音条件，目标能否在不同交互方式下实现更容易对照。</p>
+      <div class="further"><a href="bench.html#node-swebench">SWE-bench 真实仓库修复</a><a href="bench.html#node-osworld">OSWorld 电脑任务</a><a href="bench.html#node-company">TheAgentCompany 模拟公司</a><a href="bench.html#node-paperbench">PaperBench 论文复现</a><a href="bench.html#node-tau2">τ²-bench 双方控制</a></div>
+      <h4>我的判断</h4><p>让下一位实际使用者从干净入口接手，是很有力的验收。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>接收方验收有望成为专业任务的一部分。可以统计无需原始对话就能使用的产物比例，以及需要补交和人工修补的次数。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>440</i><a href="https://os-world.github.io/" target="_blank" rel="noopener noreferrer">OSWorld · 2.0 release announcement <small>2026-06-26 · os-world.github.io ↗</small></a></li><li><i>441</i><a href="https://osworld-v2.xlang.ai/" target="_blank" rel="noopener noreferrer">OSWorld 2.0: Benchmarking computer-use agents on long-horizon real-world tasks <small>2026-06-26 · osworld-v2.xlang.ai ↗</small></a></li><li><i>442</i><a href="https://github.com/sierra-research/tau2-bench" target="_blank" rel="noopener noreferrer">τ-bench 2.0 · Multilingual text and full-duplex voice <small>github.com ↗</small></a></li><li><i>411</i><a href="https://arxiv.org/abs/2310.06770" target="_blank" rel="noopener noreferrer">SWE-bench: Can Language Models Resolve Real-World GitHub Issues? <small>arXiv 2310.06770 ↗</small></a></li><li><i>398</i><a href="https://arxiv.org/abs/2404.07972" target="_blank" rel="noopener noreferrer">OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments <small>arXiv 2404.07972 ↗</small></a></li><li><i>408</i><a href="https://arxiv.org/abs/2412.14161" target="_blank" rel="noopener noreferrer">TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks <small>arXiv 2412.14161 ↗</small></a></li><li><i>409</i><a href="https://openai.com/index/paperbench/" target="_blank" rel="noopener noreferrer">PaperBench: Evaluating AI's Ability to Replicate AI Research <small>openai.com ↗</small></a></li><li><i>404</i><a href="https://arxiv.org/abs/2506.07982" target="_blank" rel="noopener noreferrer">τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment <small>arXiv 2506.07982 ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="bench.html#node-swebench"><span>SWE-bench 真实仓库修复</span><time>2023.10</time></a></li><li><a href="bench.html#node-osworld"><span>OSWorld 电脑任务</span><time>2024.04</time></a></li><li><a href="bench.html#node-company"><span>TheAgentCompany 模拟公司</span><time>2024.12</time></a></li><li><a href="bench.html#node-paperbench"><span>PaperBench 论文复现</span><time>2025.04</time></a></li></ul>
+    </section><section id="group-compare-measure-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-measure-3" aria-label="本组链接 · 重试、成本与时间">03</a><i></i>4 个节点</div>
+      <h2>重试、成本与时间</h2>
+      <div class="analysis">
+      <h3 class="essay-title">多试、多等、多派人，哪一种省了钱？</h3>
+      <p>至少成功一次和稳定全对分别度量探索与可靠性，人类基准耗时刻画难度，关键路径近似并行延迟。总成本还要把失败尝试和验收算进去。</p>
+      <div class="scene"><h4>举个例子</h4><p>一百次任务共花六百元，最终交付八十份合格结果。按合格交付算每份七元五角。若还要专人挑答案，审核时间也应计入。</p></div>
+      <h4>近期进展</h4><p>预算敏感性研究和异构并行案例都提示速度、总消耗与正确率可能朝不同方向变化。</p>
+      <div class="further"><a href="eval.html#node-passk">pass@k 与 pass^k</a><a href="eval.html#node-horizon">METR 任务时间跨度</a><a href="collective.html#node-critical">Critical Steps 关键步骤</a><a href="eval.html#node-budget">环境与资源预算对照</a><a href="collective.html#node-kimi32">K3.1 Pro 与 K3.2 Flash 分工</a></div>
+      <h4>我的判断</h4><p>要先固定用户愿意等待的时间，再比较这个时间里有多少可交付结果。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计排行榜会允许选择预算区间。把时限减半后，哪套方案仍能交付最重要的任务，可能更有采购价值。</p>
+      <details class="references"><summary>延伸资料<span>7</span></summary><ol><li><i>417</i><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents <small>anthropic.com ↗</small></a></li><li><i>400</i><a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener noreferrer">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains <small>arXiv 2406.12045 ↗</small></a></li><li><i>420</i><a href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener noreferrer">Measuring AI Ability to Complete Long Software Tasks <small>arXiv 2503.14499 ↗</small></a></li><li><i>421</i><a href="https://metr.org/time-horizons/" target="_blank" rel="noopener noreferrer">Task-Completion Time Horizons of Frontier AI Models <small>metr.org ↗</small></a></li><li><i>214</i><a href="https://www.kimi.com/blog/kimi-k2-5.html" target="_blank" rel="noopener noreferrer">Kimi K2.5 Tech Blog: Visual Agentic Intelligence <small>kimi.com ↗</small></a></li><li><i>393</i><a href="https://www.anthropic.com/research/infrastructure-noise" target="_blank" rel="noopener noreferrer">Infrastructure noise in agentic coding evals <small>anthropic.com ↗</small></a></li><li><i>217</i><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash" target="_blank" rel="noopener noreferrer">Kimi K3.2 Flash Tech Blog: Cost-Efficient and Fast AI <small>kimi.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="eval.html#node-passk"><span>pass@k 与 pass^k</span><time>2026.01</time></a></li><li><a href="eval.html#node-horizon"><span>METR 任务时间跨度</span><time>2025.03</time></a></li><li><a href="collective.html#node-critical"><span>Critical Steps 关键步骤</span><time>2026.01</time></a></li><li><a href="eval.html#node-budget"><span>环境与资源预算对照</span><time>2026.02</time></a></li></ul>
+    </section><section id="group-compare-measure-4" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-measure-4" aria-label="本组链接 · 结论有效性">04</a><i></i>4 个节点</div>
+      <h2>结论有效性</h2>
+      <div class="analysis">
+      <h3 class="essay-title">最令人信服的进步，怎样经得起换一套题？</h3>
+      <p>历史失败集用于防止复发，独立保留集估计迁移。测试前要检查旧题曝光、环境提示和评分器是否真的能看见目标行为。</p>
+      <div class="scene"><h4>举个例子</h4><p>让客服系统在相同政策下接待另一批顾客，换说法、换顺序、增加一处合理例外。若只记住了固定问句，分数会迅速回落。</p></div>
+      <h4>近期进展</h4><p>从基准污染、评测感知到安全评测有效性，近期研究分别检查了数据来源、作答过程和评价设计。</p>
+      <div class="further"><a href="eval.html#node-contamination">基准污染与测试缺陷</a><a href="eval.html#node-awareness">Eval Awareness 评测感知</a><a href="eval.html#node-regression">失败集、回归集与留出集</a><a href="eval.html#node-safetygrade">安全评测的有效性</a></div>
+      <h4>我的判断</h4><p>我会主动寻找能够推翻乐观解释的样本。若没有这样的机会，漂亮分数很难降低决策风险。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计重要结论会更多接受时间上后移的盲测，并公布失败原因。新旧题差异若能由明确环境变化解释，结论就更稳。</p>
+      <details class="references"><summary>延伸资料<span>5</span></summary><ol><li><i>413</i><a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/" target="_blank" rel="noopener noreferrer">Why we no longer evaluate SWE-bench Verified <small>openai.com ↗</small></a></li><li><i>423</i><a href="https://www.anthropic.com/research/eval-awareness-browsecomp" target="_blank" rel="noopener noreferrer">Eval awareness in Opus 4.6 on BrowseComp <small>anthropic.com ↗</small></a></li><li><i>394</i><a href="https://developers.openai.com/api/docs/guides/agent-evals" target="_blank" rel="noopener noreferrer">OpenAI - Agent evaluations <small>developers.openai.com ↗</small></a></li><li><i>417</i><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents <small>anthropic.com ↗</small></a></li><li><i>424</i><a href="https://www.anthropic.com/research/building-strong-safety-evaluations" target="_blank" rel="noopener noreferrer">Building strong safety evaluations <small>anthropic.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="eval.html#node-contamination"><span>基准污染与测试缺陷</span><time>2026.02</time></a></li><li><a href="eval.html#node-awareness"><span>Eval Awareness 评测感知</span><time>2026.03</time></a></li><li><a href="eval.html#node-regression"><span>失败集、回归集与留出集</span><time>跨期</time></a></li><li><a href="eval.html#node-safetygrade"><span>安全评测的有效性</span><time>2026.11</time></a></li></ul>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="compare-embody.html"><small>← 上一章</small>从文本到实体动作</a><span></span></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

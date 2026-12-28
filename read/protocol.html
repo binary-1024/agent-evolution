@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工具与智能体互操作 · Agent Atlas 研读手册</title><meta name="description" content="我是在借一件工具，还是把工作托付给另一位办事人？ 互操作的第一道问题是双方承诺交换什么。MCP 让应用发现和使用服务提供的工具、资源等能力。A2A 允许一个独立智能体接下一份工作，自己决定内部做法，再交回状态和产物。两者都能处理耗时请求…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/protocol.html"><meta property="og:title" content="工具与智能体互操作 · Agent Atlas 研读手册"><meta property="og:description" content="我是在借一件工具，还是把工作托付给另一位办事人？ 互操作的第一道问题是双方承诺交换什么。MCP 让应用发现和使用服务提供的工具、资源等能力。A2A 允许一个独立智能体接下一份工作，自己决定内部做法，再交回状态和产物。两者都能处理耗时请求…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/protocol.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="org"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-protocol">工具与智能体互操作</a><a class="group-link" href="#group-protocol-1">01　MCP 能力模型</a><a class="note-link" href="#node-mcp">MCP 模型上下文协议</a><a class="note-link" href="#node-mcpcap">Tools、Resources 与 Prompts</a><a class="note-link" href="#node-streamhttp">Streamable HTTP 传输</a><a class="note-link" href="#node-elicitation">MCP 补充输入与结构化结果</a><a class="note-link" href="#node-registry">MCP Registry 服务发现</a><a class="note-link" href="#node-mcpauth">MCP 授权与传输</a><a class="group-link" href="#group-protocol-2">02　协议演进与扩展</a><a class="note-link" href="#node-mcpexp">实验性 MCP Tasks</a><a class="note-link" href="#node-mcpapps">MCP Apps 交互视图</a><a class="note-link" href="#node-mcp26">MCP 2026-07-28 版本</a><a class="note-link" href="#node-mrtr">MRTR 多轮请求</a><a class="note-link" href="#node-mcptask">MCP Tasks 扩展</a><a class="note-link" href="#node-mcpskill">Skills over MCP</a><a class="group-link" href="#group-protocol-3">03　A2A 智能体之间的任务</a><a class="note-link" href="#node-a2a">A2A 智能体互操作</a><a class="note-link" href="#node-a2acard">Agent Card 能力声明</a><a class="note-link" href="#node-a2atask">Message、Task 与 Artifact</a><a class="note-link" href="#node-aaif">AAIF 开放项目治理</a><a class="note-link" href="#node-a2av1">A2A 1.0 版本协商</a><a class="note-link" href="#node-a2afnd">A2A 加入 AAIF</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-protocol">工具与智能体互操作</a><a class="group-link" href="#group-protocol-1">01　MCP 能力模型</a><a class="note-link" href="#node-mcp">MCP 模型上下文协议</a><a class="note-link" href="#node-mcpcap">Tools、Resources 与 Prompts</a><a class="note-link" href="#node-streamhttp">Streamable HTTP 传输</a><a class="note-link" href="#node-elicitation">MCP 补充输入与结构化结果</a><a class="note-link" href="#node-registry">MCP Registry 服务发现</a><a class="note-link" href="#node-mcpauth">MCP 授权与传输</a><a class="group-link" href="#group-protocol-2">02　协议演进与扩展</a><a class="note-link" href="#node-mcpexp">实验性 MCP Tasks</a><a class="note-link" href="#node-mcpapps">MCP Apps 交互视图</a><a class="note-link" href="#node-mcp26">MCP 2026-07-28 版本</a><a class="note-link" href="#node-mrtr">MRTR 多轮请求</a><a class="note-link" href="#node-mcptask">MCP Tasks 扩展</a><a class="note-link" href="#node-mcpskill">Skills over MCP</a><a class="group-link" href="#group-protocol-3">03　A2A 智能体之间的任务</a><a class="note-link" href="#node-a2a">A2A 智能体互操作</a><a class="note-link" href="#node-a2acard">Agent Card 能力声明</a><a class="note-link" href="#node-a2atask">Message、Task 与 Artifact</a><a class="note-link" href="#node-aaif">AAIF 开放项目治理</a><a class="note-link" href="#node-a2av1">A2A 1.0 版本协商</a><a class="note-link" href="#node-a2afnd">A2A 加入 AAIF</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-protocol" class="chapter" data-listing>
+        <div class="mark">分支 14<i aria-hidden="true"></i><a href="org.html">组织与互操作</a><a class="source-map" href="../#topics/org/protocol">查看原树 ↗</a></div>
+        <h1>工具与智能体互操作</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">我是在借一件工具，还是把工作托付给另一位办事人？</h2>
+      <p>互操作的第一道问题是双方承诺交换什么。MCP 让应用发现和使用服务提供的工具、资源等能力。A2A 允许一个独立智能体接下一份工作，自己决定内部做法，再交回状态和产物。两者都能处理耗时请求。分界应当看双方的职责和协议对象，不能只看哪一边等得更久。</p>
+      <div class="scene"><h3>举个例子</h3><p>请旅行助手安排团建。它可以通过 MCP 读取公司差旅规则，再向独立的会务助手委托场地比选。会务助手自己联系供应商，缺人数时回问，最后交付一份带报价日期的方案。此时旅行助手仍要核对预算，两边都无须公开内部的每一轮讨论。</p></div>
+      <h3>近期进展</h3><p>2026 年 3 月的 A2A 1.0 明确多种协议绑定和版本协商。7 月的 MCP 修订移除协议层会话，引入新的能力发现与补充输入方式，并把长任务放到扩展中。8 月 A2A 宣布加入 AAIF。标准治理逐渐靠拢，各自的消息与任务语义仍须分别理解。</p>
+      <div class="further"><a href="protocol.html#node-mcp">MCP 模型上下文协议</a><a href="protocol.html#node-a2av1">A2A 1.0 版本协商</a><a href="protocol.html#node-mcp26">MCP 2026-07-28 版本</a><a href="protocol.html#node-mrtr">MRTR 多轮请求</a><a href="protocol.html#node-mcptask">MCP Tasks 扩展</a><a href="protocol.html#node-a2afnd">A2A 加入 AAIF</a></div>
+      <h3>我的判断</h3><p>我会从异常时刻判断互通程度。双方都能发出第一条请求只是开始。缺字段、用户改口、网络断开、结果晚到时，能否认出同一份工作，决定了协作是否可靠。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计跨实现的一致性测试会成为互操作项目的重要交付物。由不同供应商分别实现两端，轮流制造暂停、补件、取消和恢复。若无需专门适配就能得到相同的最终业务状态，协议才真正降低了集成成本。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>220</i><a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener noreferrer">Introducing the Model Context Protocol <small>anthropic.com ↗</small></a></li><li><i>221</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/architecture" target="_blank" rel="noopener noreferrer">Architecture - Model Context Protocol <small>modelcontextprotocol.io ↗</small></a></li><li><i>250</i><a href="https://a2a-protocol.org/latest/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/" target="_blank" rel="noopener noreferrer">A2A Protocol Ships v1.0 <small>a2a-protocol.org ↗</small></a></li><li><i>245</i><a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener noreferrer">Agent2Agent (A2A) Protocol Specification v1.0 <small>a2a-protocol.org ↗</small></a></li><li><i>240</i><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" target="_blank" rel="noopener noreferrer">The 2026-07-28 Model Context Protocol Specification <small>blog.modelcontextprotocol.io ↗</small></a></li><li><i>237</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noopener noreferrer">MCP 2026-07-28 - Key changes <small>modelcontextprotocol.io ↗</small></a></li><li><i>241</i><a href="https://modelcontextprotocol.io/extensions/tasks/overview" target="_blank" rel="noopener noreferrer">MCP Tasks - Official extension <small>modelcontextprotocol.io ↗</small></a></li><li><i>251</i><a href="https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/" target="_blank" rel="noopener noreferrer">A New Chapter for A2A: Joining the Agentic AI Foundation <small>a2a-protocol.org ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-protocol-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-protocol-1" aria-label="本组链接 · MCP 能力模型">01</a><i></i>6 个节点</div>
+      <h2>MCP 能力模型</h2>
+      <div class="analysis">
+      <h3 class="essay-title">接上一台服务，助手就能随便用里面的东西吗？</h3>
+      <p>发现能力、获准访问、实际调用和理解回执是四个不同动作。协议使描述更统一，宿主和服务仍要在各自边界执行授权与数据检查。</p>
+      <div class="scene"><h4>举个例子</h4><p>酒店提供房型目录、订房工具和行程模板。游客能读目录，订房还需身份和确认，模板也不能替任何人授权。</p></div>
+      <h4>近期进展</h4><p>MCP 服务目录和新版能力发现机制让客户端更容易定位实现。部署方式仍决定连接与授权的具体处理。</p>
+      <div class="further"><a href="protocol.html#node-mcp">MCP 模型上下文协议</a><a href="protocol.html#node-mcpcap">Tools、Resources 与 Prompts</a><a href="protocol.html#node-registry">MCP Registry 服务发现</a><a href="protocol.html#node-mcpauth">MCP 授权与传输</a><a href="protocol.html#node-mcp26">MCP 2026-07-28 版本</a></div>
+      <h4>我的判断</h4><p>要求一个工具清楚说明它会改变什么，比把工具数量写进产品介绍更有价值。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>客户端的能力列表可能分开标注可见、可调用与需确认。收回授权后，旧界面上的动作也应及时失效。</p>
+      <details class="references"><summary>延伸资料<span>13</span></summary><ol><li><i>220</i><a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener noreferrer">Introducing the Model Context Protocol <small>anthropic.com ↗</small></a></li><li><i>221</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/architecture" target="_blank" rel="noopener noreferrer">Architecture - Model Context Protocol <small>modelcontextprotocol.io ↗</small></a></li><li><i>222</i><a href="https://modelcontextprotocol.io/specification/2024-11-05" target="_blank" rel="noopener noreferrer">MCP 2024-11-05 - Specification <small>modelcontextprotocol.io ↗</small></a></li><li><i>223</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" target="_blank" rel="noopener noreferrer">Tools - Model Context Protocol <small>modelcontextprotocol.io ↗</small></a></li><li><i>224</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/resources" target="_blank" rel="noopener noreferrer">Resources - Model Context Protocol <small>modelcontextprotocol.io ↗</small></a></li><li><i>225</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/prompts" target="_blank" rel="noopener noreferrer">Prompts - Model Context Protocol <small>modelcontextprotocol.io ↗</small></a></li><li><i>231</i><a href="https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/" target="_blank" rel="noopener noreferrer">Introducing the MCP Registry <small>blog.modelcontextprotocol.io ↗</small></a></li><li><i>232</i><a href="https://modelcontextprotocol.io/registry/about" target="_blank" rel="noopener noreferrer">The MCP Registry - Model Context Protocol <small>modelcontextprotocol.io ↗</small></a></li><li><i>233</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" target="_blank" rel="noopener noreferrer">MCP 2026-07-28 - Authorization <small>modelcontextprotocol.io ↗</small></a></li><li><i>234</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports" target="_blank" rel="noopener noreferrer">Overview - Model Context Protocol <small>modelcontextprotocol.io ↗</small></a></li><li><i>235</i><a href="https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices" target="_blank" rel="noopener noreferrer">Security Best Practices - Model Context Protocol <small>modelcontextprotocol.io ↗</small></a></li><li><i>240</i><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" target="_blank" rel="noopener noreferrer">The 2026-07-28 Model Context Protocol Specification <small>blog.modelcontextprotocol.io ↗</small></a></li><li><i>237</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noopener noreferrer">MCP 2026-07-28 - Key changes <small>modelcontextprotocol.io ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-mcp" data-listing>
+      <div class="mark"><a href="#node-mcp" aria-label="本篇链接 · MCP 模型上下文协议">14.1.01</a><i></i>2024.11 · 协议<button type="button" aria-label="复制MCP 模型上下文协议的链接" data-copy="#node-mcp">复制链接</button></div>
+      <h3><a href="#node-mcp">MCP 模型上下文协议</a></h3>
+      <h4 class="essay-title">怎样让不同助手共用同一套服务？</h4>
+      <p>模型上下文协议给宿主应用和外部服务提供共同的能力描述与交互约定。服务可以说明自己提供什么，应用中的客户端负责按协议访问。这样不同应用就有机会复用同一个服务实现。</p>
+      <div class="scene"><h5>举个例子</h5><p>一座图书馆提供目录检索和馆藏详情。写作助手、读书应用都可以接入这台服务，各自决定怎样展示和使用结果。即使连接方式统一，借阅权限、读者身份以及资料是否适合引用，仍要分别判断。</p></div>
+      <dl><dt>核心机制</dt><dd>用统一的客户端与服务端协议把模型应用连接到数据源和工具。</dd><dt>适用边界</dt><dd>协议让接口可互认，工具调用的权限、数据可信度与运行策略仍由系统管理。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="tools.html#node-function">Function Calling 函数调用</a><a href="protocol.html#node-a2a">A2A 智能体互操作</a><a href="protocol.html#node-mcp26">MCP 2026-07-28 版本</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>220</i><a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener noreferrer">Introducing the Model Context Protocol <small>anthropic.com ↗</small></a></li><li><i>221</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/architecture" target="_blank" rel="noopener noreferrer">Architecture - Model Context Protocol <small>modelcontextprotocol.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/mcp">在图谱看关系 ↗</a><a href="#group-protocol-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-mcpcap" data-listing>
+      <div class="mark"><a href="#node-mcpcap" aria-label="本篇链接 · Tools、Resources 与 Prompts">14.1.02</a><i></i>2024.11 · 协议<button type="button" aria-label="复制Tools、Resources 与 Prompts的链接" data-copy="#node-mcpcap">复制链接</button></div>
+      <h3><a href="#node-mcpcap">Tools、Resources 与 Prompts</a></h3>
+      <h4 class="essay-title">工具、资源和提示模板，拿到手的究竟是什么？</h4>
+      <p>工具像可执行的操作，资源像能被读取的材料，提示模板像预先备好的任务说明。它们分别帮助应用做事、提供背景和组织交互。三种能力可以围绕同一项业务同时存在。</p>
+      <div class="scene"><h5>举个例子</h5><p>做一套报销服务。差旅制度原文适合做资源，“按发票号查状态”可以做工具，“检查这份差旅报告”可以做提示模板。选了检查模板只说明要开始哪类工作，不能据此就自动提交报销。</p></div>
+      <dl><dt>核心机制</dt><dd>分别暴露可调用操作、可读取资源和可复用提示模板。</dd><dt>适用边界</dt><dd>模型建议调用、应用读取数据和用户选择模板有不同控制边界。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="protocol.html#node-mcpskill">Skills over MCP</a><a href="tools.html#node-toolsearch">Tool Search 按需发现</a></aside>
+      <details class="references"><summary>原始资料<span>4</span></summary><ol><li><i>222</i><a href="https://modelcontextprotocol.io/specification/2024-11-05" target="_blank" rel="noopener noreferrer">MCP 2024-11-05 - Specification <small>modelcontextprotocol.io ↗</small></a></li><li><i>223</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" target="_blank" rel="noopener noreferrer">Tools - Model Context Protocol <small>modelcontextprotocol.io ↗</small></a></li><li><i>224</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/resources" target="_blank" rel="noopener noreferrer">Resources - Model Context Protocol <small>modelcontextprotocol.io ↗</small></a></li><li><i>225</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/prompts" target="_blank" rel="noopener noreferrer">Prompts - Model Context Protocol <small>modelcontextprotocol.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/mcpcap">在图谱看关系 ↗</a><a href="#group-protocol-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-streamhttp" data-listing>
+      <div class="mark"><a href="#node-streamhttp" aria-label="本篇链接 · Streamable HTTP 传输">14.1.03</a><i></i>2025.03 · 协议<button type="button" aria-label="复制Streamable HTTP 传输的链接" data-copy="#node-streamhttp">复制链接</button></div>
+      <h3><a href="#node-streamhttp">Streamable HTTP 传输</a></h3>
+      <h4 class="essay-title">流式返回和保持一段业务会话是一回事吗？</h4>
+      <p>Streamable HTTP 规定 MCP 消息怎样通过 HTTP 交换。服务可以按请求返回普通响应，也可以借助事件流逐步传递消息。连接是运输通道，某个长期业务对象能保留多久还要看具体协议版本和应用设计。</p>
+      <div class="scene"><h5>举个例子</h5><p>听电台直播和查询一件快递进度都可能持续接收消息。网络断开后，电台节目仍在播，快递也可能已送达。恢复时应核对业务编号和最新状态，不能从“刚刚重新连上”推断工作也重新开始了。</p></div>
+      <dl><dt>核心机制</dt><dd>MCP 2025-03-26 修订用 Streamable HTTP 替换此前的 HTTP 与 SSE 传输方案。</dd><dt>适用边界</dt><dd>SSE 仍可作为流式返回形式。传输、连接和业务会话是三层概念。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="protocol.html#node-mcp26">MCP 2026-07-28 版本</a><a href="protocol.html#node-mcpauth">MCP 授权与传输</a></aside>
+      <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>226</i><a href="https://modelcontextprotocol.io/specification/2025-03-26/changelog" target="_blank" rel="noopener noreferrer">MCP 2025-03-26 - Key changes <small>modelcontextprotocol.io ↗</small></a></li><li><i>227</i><a href="https://modelcontextprotocol.io/specification/2025-03-26/basic/transports" target="_blank" rel="noopener noreferrer">MCP 2025-03-26 - Transports <small>modelcontextprotocol.io ↗</small></a></li><li><i>228</i><a href="https://modelcontextprotocol.io/specification/2024-11-05/basic/transports" target="_blank" rel="noopener noreferrer">Transports - Model Context Protocol <small>modelcontextprotocol.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/streamhttp">在图谱看关系 ↗</a><a href="#group-protocol-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-elicitation" data-listing>
+      <div class="mark"><a href="#node-elicitation" aria-label="本篇链接 · MCP 补充输入与结构化结果">14.1.04</a><i></i>2025.06 · 协议<button type="button" aria-label="复制MCP 补充输入与结构化结果的链接" data-copy="#node-elicitation">复制链接</button></div>
+      <h3><a href="#node-elicitation">MCP 补充输入与结构化结果</a></h3>
+      <h4 class="essay-title">服务发现缺了一项信息，怎样把问题交还给用户？</h4>
+      <p>补充输入机制允许服务通过客户端向用户取得完成请求所需的信息。客户端可以呈现明确的字段和选择。结构化工具结果处理另一个方向的问题，让应用更容易理解服务返回了什么。</p>
+      <div class="scene"><h5>举个例子</h5><p>预约会议室时填了日期和人数，服务发现同一园区有两栋楼，便请求用户选择楼栋。选定后返回房间编号与时段。补问和返回各有结构。接入不同年代的实现时还要核对这一轮交互该怎样关联。</p></div>
+      <dl><dt>核心机制</dt><dd>2025-06-18 引入 Elicitation，支持服务端请求用户补充信息，并增强工具结果约束。</dd><dt>适用边界</dt><dd>2026 年新版用多轮请求承接补充输入，集成前先确认版本。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="protocol.html#node-mrtr">MRTR 多轮请求</a><a href="tools.html#node-strict">Structured Outputs 结构化输出</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>229</i><a href="https://modelcontextprotocol.io/specification/2025-06-18/changelog" target="_blank" rel="noopener noreferrer">MCP 2025-06-18 - Key changes <small>modelcontextprotocol.io ↗</small></a></li><li><i>230</i><a href="https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation" target="_blank" rel="noopener noreferrer">Elicitation - Model Context Protocol <small>modelcontextprotocol.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/elicitation">在图谱看关系 ↗</a><a href="#group-protocol-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-registry" data-listing>
+      <div class="mark"><a href="#node-registry" aria-label="本篇链接 · MCP Registry 服务发现">14.1.05</a><i></i>2025.09 · 服务<button type="button" aria-label="复制MCP Registry 服务发现的链接" data-copy="#node-registry">复制链接</button></div>
+      <h3><a href="#node-registry">MCP Registry 服务发现</a></h3>
+      <h4 class="essay-title">能找到一个服务，离放心使用它还有几步？</h4>
+      <p>MCP Registry 提供有关服务实现、发布版本和接入方式等元数据，便于其他目录或客户端发现可选服务。它更像一本产品目录，真正提供能力的是登记在目录背后的程序或远程服务。</p>
+      <div class="scene"><h5>举个例子</h5><p>团队想找能读日历的服务，目录里有两个同名实现。可以先核对发布者、支持的平台和版本，再确认部署位置和请求的授权范围。排在搜索结果前面无法说明它适合处理公司的私人日程。</p></div>
+      <dl><dt>核心机制</dt><dd>发布与检索服务端元数据，帮助客户端或分发平台定位实现。</dd><dt>适用边界</dt><dd>注册信息解决发现问题。运行前还要确认来源、版本和授权。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="protocol.html#node-mcp">MCP 模型上下文协议</a><a href="tools.html#node-toolsearch">Tool Search 按需发现</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>231</i><a href="https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/" target="_blank" rel="noopener noreferrer">Introducing the MCP Registry <small>blog.modelcontextprotocol.io ↗</small></a></li><li><i>232</i><a href="https://modelcontextprotocol.io/registry/about" target="_blank" rel="noopener noreferrer">The MCP Registry - Model Context Protocol <small>modelcontextprotocol.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/registry">在图谱看关系 ↗</a><a href="#group-protocol-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-mcpauth" data-listing>
+      <div class="mark"><a href="#node-mcpauth" aria-label="本篇链接 · MCP 授权与传输">14.1.06</a><i></i>跨期 · 规范<button type="button" aria-label="复制MCP 授权与传输的链接" data-copy="#node-mcpauth">复制链接</button></div>
+      <h3><a href="#node-mcpauth">MCP 授权与传输</a></h3>
+      <h4 class="essay-title">本地运行和远程使用，权限为什么要分别考虑？</h4>
+      <p>本地进程的可见范围常受启动方式、操作系统和传入配置影响。远程 HTTP 服务还需要辨认调用方、资源和允许的访问范围。两种场景都要把实际权限限制在当前任务所需的部分。</p>
+      <div class="scene"><h5>举个例子</h5><p>给助手读一个项目的文档。本地版本只提供选定工作目录，远程版本只允许读取相应资料库。即使两边工具都叫“搜索”，也要分别确认能看到哪些文件，撤销授权后能否停止后续访问。</p></div>
+      <dl><dt>核心机制</dt><dd>区分本地进程通信与远程 HTTP，按部署和授权规范限制资源访问。</dd><dt>适用边界</dt><dd>能发现某个工具并不意味着已获得调用权限。每个资源仍要校验身份和范围。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="runtime.html#node-sandbox">沙箱文件与网络边界</a><a href="govern.html#node-guardtools">工具级策略检查</a></aside>
+      <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>233</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" target="_blank" rel="noopener noreferrer">MCP 2026-07-28 - Authorization <small>modelcontextprotocol.io ↗</small></a></li><li><i>234</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports" target="_blank" rel="noopener noreferrer">Overview - Model Context Protocol <small>modelcontextprotocol.io ↗</small></a></li><li><i>235</i><a href="https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices" target="_blank" rel="noopener noreferrer">Security Best Practices - Model Context Protocol <small>modelcontextprotocol.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/mcpauth">在图谱看关系 ↗</a><a href="#group-protocol-1">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-protocol-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-protocol-2" aria-label="本组链接 · 协议演进与扩展">02</a><i></i>6 个节点</div>
+      <h2>协议演进与扩展</h2>
+      <div class="analysis">
+      <h3 class="essay-title">连接断了，刚才那件工作还在吗？</h3>
+      <p>连接维持传输，业务任务依靠明确标识和服务端状态延续。版本变化可能重新划分这两者的责任。</p>
+      <div class="scene"><h4>举个例子</h4><p>上传视频后关闭页面。稍后拿处理编号查进度，不必假设新页面还连着最初那条网络连接。</p></div>
+      <h4>近期进展</h4><p>MCP 2026 年修订将核心交互无状态化，补充输入通过关联请求处理，长期任务由可选扩展承载。</p>
+      <div class="further"><a href="protocol.html#node-mcpexp">实验性 MCP Tasks</a><a href="protocol.html#node-mcp26">MCP 2026-07-28 版本</a><a href="protocol.html#node-mrtr">MRTR 多轮请求</a><a href="protocol.html#node-mcptask">MCP Tasks 扩展</a></div>
+      <h4>我的判断</h4><p>无状态核心反而要求业务状态更清楚。以前藏在连接里的上下文，可能需要明确写进参数或句柄。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计跨版本迁移测试会重点覆盖恢复和重复提交。重连后既能继续工作又不多执行一次，是最直观的标准。</p>
+      <details class="references"><summary>延伸资料<span>4</span></summary><ol><li><i>236</i><a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/tasks" target="_blank" rel="noopener noreferrer">MCP 2025-11-25 - Tasks (experimental) <small>modelcontextprotocol.io ↗</small></a></li><li><i>237</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noopener noreferrer">MCP 2026-07-28 - Key changes <small>modelcontextprotocol.io ↗</small></a></li><li><i>240</i><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" target="_blank" rel="noopener noreferrer">The 2026-07-28 Model Context Protocol Specification <small>blog.modelcontextprotocol.io ↗</small></a></li><li><i>241</i><a href="https://modelcontextprotocol.io/extensions/tasks/overview" target="_blank" rel="noopener noreferrer">MCP Tasks - Official extension <small>modelcontextprotocol.io ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-mcpexp" data-listing>
+      <div class="mark"><a href="#node-mcpexp" aria-label="本篇链接 · 实验性 MCP Tasks">14.2.01</a><i></i>2025.11 · 协议<button type="button" aria-label="复制实验性 MCP Tasks的链接" data-copy="#node-mcpexp">复制链接</button></div>
+      <h3><a href="#node-mcpexp">实验性 MCP Tasks</a></h3>
+      <h4 class="essay-title">为什么协议要给一件慢工作发编号？</h4>
+      <p>2025 年的实验性任务机制尝试把发起请求和取得最终结果分开。调用者先拿到可以跟踪的任务信息，稍后再看工作进度。这让长时间运行、等待人工参与等情形有了可表达的生命周期。</p>
+      <div class="scene"><h5>举个例子</h5><p>交一份长文档做格式转换，服务可以先告诉你“已排队”，过一会儿再提供成品。若接入方升级到后来的 Tasks 扩展，要重新核对支持声明、状态与取回结果的方式，不能照搬旧版实验代码。</p></div>
+      <dl><dt>核心机制</dt><dd>在 2025-11-25 规范中给长耗时工作增加可跟踪的异步任务。</dd><dt>适用边界</dt><dd>后续 2026-07-28 版本把任务迁到扩展，生命周期接口也有变化。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="protocol.html#node-mcptask">MCP Tasks 扩展</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>236</i><a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/tasks" target="_blank" rel="noopener noreferrer">MCP 2025-11-25 - Tasks (experimental) <small>modelcontextprotocol.io ↗</small></a></li><li><i>237</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noopener noreferrer">MCP 2026-07-28 - Key changes <small>modelcontextprotocol.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/mcpexp">在图谱看关系 ↗</a><a href="#group-protocol-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-mcpapps" data-listing>
+      <div class="mark"><a href="#node-mcpapps" aria-label="本篇链接 · MCP Apps 交互视图">14.2.02</a><i></i>2026.01 · 扩展<button type="button" aria-label="复制MCP Apps 交互视图的链接" data-copy="#node-mcpapps">复制链接</button></div>
+      <h3><a href="#node-mcpapps">MCP Apps 交互视图</a></h3>
+      <h4 class="essay-title">为什么有些工具结果可以直接点、拖、选？</h4>
+      <p>MCP Apps 扩展让工具与可嵌入宿主的交互视图配合。用户可以在界面中查看、筛选和选择对象，减少把每个操作都改写成长段文字的负担。宿主决定是否支持这些界面以及允许哪些交互。</p>
+      <div class="scene"><h5>举个例子</h5><p>查询会议场地后展示平面图，用户直接点选靠窗的两个座位。视图把选择结果传回应用，订座动作仍可单独确认。能在图上点到座位，只说明完成选择，还要等服务返回是否锁位成功。</p></div>
+      <dl><dt>核心机制</dt><dd>工具可返回宿主内展示的交互界面，让用户直接操作可视化结果。</dd><dt>适用边界</dt><dd>宿主要支持相应扩展，并明确界面与工具能交换的数据范围。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="interface.html#node-agui">AG-UI 事件流</a><a href="interface.html#node-a2ui">A2UI 声明式界面</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>238</i><a href="https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/" target="_blank" rel="noopener noreferrer">MCP Apps - Bringing UI Capabilities To MCP Clients <small>blog.modelcontextprotocol.io ↗</small></a></li><li><i>239</i><a href="https://modelcontextprotocol.io/extensions/apps/overview" target="_blank" rel="noopener noreferrer">MCP Apps - Official extension <small>modelcontextprotocol.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/mcpapps">在图谱看关系 ↗</a><a href="#group-protocol-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-mcp26" data-listing>
+      <div class="mark"><a href="#node-mcp26" aria-label="本篇链接 · MCP 2026-07-28 版本">14.2.03</a><i></i>2026.07 · 协议<button type="button" aria-label="复制MCP 2026-07-28 版本的链接" data-copy="#node-mcp26">复制链接</button></div>
+      <h3><a href="#node-mcp26">MCP 2026-07-28 版本</a></h3>
+      <h4 class="essay-title">去掉协议层会话，服务靠什么认出下一次请求？</h4>
+      <p>MCP 的 2026 年七月修订让请求携带必要的版本和客户端能力信息，并用 server/discover 等方式了解服务能力。需要跨调用延续的业务对象可以采用明确的服务端标识，避免依赖连接暗中保存的上下文。</p>
+      <div class="scene"><h5>举个例子</h5><p>应用先创建一个报告草稿，服务返回草稿编号。稍后从另一条连接继续编辑，应用带上同一编号并接受权限检查。服务可以找到正确草稿。真正延续下去的是草稿状态，换网络并不要求从零起草。</p></div>
+      <dl><dt>核心机制</dt><dd>引入 server/discover，移除协议层会话，在单次请求上声明版本和能力。</dd><dt>适用边界</dt><dd>去掉协议层会话并未取消业务状态。任务状态和授权仍由应用管理。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="protocol.html#node-mcp">MCP 模型上下文协议</a><a href="protocol.html#node-mrtr">MRTR 多轮请求</a><a href="protocol.html#node-mcptask">MCP Tasks 扩展</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>240</i><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" target="_blank" rel="noopener noreferrer">The 2026-07-28 Model Context Protocol Specification <small>blog.modelcontextprotocol.io ↗</small></a></li><li><i>237</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noopener noreferrer">MCP 2026-07-28 - Key changes <small>modelcontextprotocol.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/mcp26">在图谱看关系 ↗</a><a href="#group-protocol-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-mrtr" data-listing>
+      <div class="mark"><a href="#node-mrtr" aria-label="本篇链接 · MRTR 多轮请求">14.2.04</a><i></i>2026.07 · 协议<button type="button" aria-label="复制MRTR 多轮请求的链接" data-copy="#node-mrtr">复制链接</button></div>
+      <h3><a href="#node-mrtr">MRTR 多轮请求</a></h3>
+      <h4 class="essay-title">为什么补完一个字段，还要重新提交原请求？</h4>
+      <p>多轮请求让服务明确表示当前缺少输入。客户端取得补充信息后，按照约定把它与原请求重新关联，再提交给服务继续处理。每一轮需要什么内容、对应哪一次工作，都可以被明确识别。</p>
+      <div class="scene"><h5>举个例子</h5><p>用户要求生成年度报表，服务返回需要选择财年起始月。客户端请用户补选四月，再带着原来的报表条件继续。若用户在等待时改成了另一家公司，之前的选择就不能未经核对地沿用到新请求。</p></div>
+      <dl><dt>核心机制</dt><dd>服务端用 input_required 请求补充输入，客户端携带输入再提交原请求。</dd><dt>适用边界</dt><dd>需保留请求关联，补充信息的重试不能造成业务动作重复。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="runtime.html#node-replay">持久执行 Durable Execution</a><a href="protocol.html#node-mcp26">MCP 2026-07-28 版本</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>237</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noopener noreferrer">MCP 2026-07-28 - Key changes <small>modelcontextprotocol.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/mrtr">在图谱看关系 ↗</a><a href="#group-protocol-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-mcptask" data-listing>
+      <div class="mark"><a href="#node-mcptask" aria-label="本篇链接 · MCP Tasks 扩展">14.2.05</a><i></i>2026.07 · 扩展<button type="button" aria-label="复制MCP Tasks 扩展的链接" data-copy="#node-mcptask">复制链接</button></div>
+      <h3><a href="#node-mcptask">MCP Tasks 扩展</a></h3>
+      <h4 class="essay-title">怎样跟进一个跨越多次连接的工具任务？</h4>
+      <p>MCP Tasks 扩展允许耗时操作返回可持有的任务句柄。客户端保存标识，随后查询进展、按需提供输入，并在工作结束后取得结果。双方必须确认支持相应扩展和能力。</p>
+      <div class="scene"><h5>举个例子</h5><p>把两小时的访谈转成带时间码的文字，服务先返回处理编号。半小时后用户换了设备，可以在授权范围内根据编号查看状态。若服务报告“需要选择语言”，客户端应补充输入，反复轮询本身不会消除这个缺口。</p></div>
+      <dl><dt>核心机制</dt><dd>新扩展用任务句柄、轮询和输入更新承载耗时调用的后续交互。</dd><dt>适用边界</dt><dd>客户端和服务器要共同声明支持。它与 A2A 的 Task 是两套协议对象。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="protocol.html#node-mcpexp">实验性 MCP Tasks</a><a href="protocol.html#node-a2atask">Message、Task 与 Artifact</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>241</i><a href="https://modelcontextprotocol.io/extensions/tasks/overview" target="_blank" rel="noopener noreferrer">MCP Tasks - Official extension <small>modelcontextprotocol.io ↗</small></a></li><li><i>237</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noopener noreferrer">MCP 2026-07-28 - Key changes <small>modelcontextprotocol.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/mcptask">在图谱看关系 ↗</a><a href="#group-protocol-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-mcpskill" data-listing>
+      <div class="mark"><a href="#node-mcpskill" aria-label="本篇链接 · Skills over MCP">14.2.06</a><i></i>跨期 · 扩展<button type="button" aria-label="复制Skills over MCP的链接" data-copy="#node-mcpskill">复制链接</button></div>
+      <h3><a href="#node-mcpskill">Skills over MCP</a></h3>
+      <h4 class="essay-title">传来一套办事说明，等于把工具也装好了吗？</h4>
+      <p>Skills over MCP 借助资源能力让应用发现技能、读取元数据，并按需取得说明与配套文件。技能提供组织工作的办法，真正能用来读写外部系统的能力还需要由宿主和服务另行提供。</p>
+      <div class="scene"><h5>举个例子</h5><p>你拿到一套“按季度核对库存”的技能，里面列明字段、计算规则和报表模板。如果当前助手只有读取权限，就可以做差异分析，却不能回写库存。能读操作手册与获准操作设备要分别确认。</p></div>
+      <dl><dt>核心机制</dt><dd>借资源机制发现技能、获取元数据、读取说明和配套文件。</dd><dt>适用边界</dt><dd>技能包描述做事方法，服务端工具提供动作接口。两者各有信任边界。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="skill.html#node-skill">Agent Skills 技能包</a><a href="protocol.html#node-mcp">MCP 模型上下文协议</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>242</i><a href="https://modelcontextprotocol.io/extensions/skills/overview" target="_blank" rel="noopener noreferrer">Skills over MCP - Official extension <small>modelcontextprotocol.io ↗</small></a></li><li><i>243</i><a href="https://github.com/modelcontextprotocol/ext-skills" target="_blank" rel="noopener noreferrer">Model Context Protocol - Skills extension <small>GitHub / modelcontextprotocol ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/mcpskill">在图谱看关系 ↗</a><a href="#group-protocol-2">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-protocol-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-protocol-3" aria-label="本组链接 · A2A 智能体之间的任务">03</a><i></i>6 个节点</div>
+      <h2>A2A 智能体之间的任务</h2>
+      <div class="analysis">
+      <h3 class="essay-title">怎样和不了解内部实现的另一位助手协作？</h3>
+      <p>先通过能力声明了解对方能接什么，再约定请求与交付物，最后按状态跟进。对方怎样分解工作、使用什么模型，都可以留在自己的系统内。</p>
+      <div class="scene"><h4>举个例子</h4><p>旅行社向酒店助手询问能否容纳三十人。对方可以立即回答，也可以建立任务等待会议室审批。审批文件才是最后要保存的材料。</p></div>
+      <h4>近期进展</h4><p>A2A 1.0 明确版本与绑定，加入 AAIF 则改变项目治理。这两件事分别影响技术适配和共同维护。</p>
+      <div class="further"><a href="protocol.html#node-a2a">A2A 智能体互操作</a><a href="protocol.html#node-a2acard">Agent Card 能力声明</a><a href="protocol.html#node-a2atask">Message、Task 与 Artifact</a><a href="protocol.html#node-a2av1">A2A 1.0 版本协商</a><a href="protocol.html#node-a2afnd">A2A 加入 AAIF</a></div>
+      <h4>我的判断</h4><p>互操作最难的词经常是“完成”。对方完成了询价，并不意味着我方已经完成下单。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>若行业逐步形成通用交付规范，同一种任务更换服务商后，调用方的验收逻辑应能保留下来。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>244</i><a href="https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/" target="_blank" rel="noopener noreferrer">Announcing the Agent2Agent Protocol (A2A) <small>developers.googleblog.com ↗</small></a></li><li><i>245</i><a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener noreferrer">Agent2Agent (A2A) Protocol Specification v1.0 <small>a2a-protocol.org ↗</small></a></li><li><i>246</i><a href="https://a2a-protocol.org/latest/topics/key-concepts/" target="_blank" rel="noopener noreferrer">A2A - Core Concepts <small>a2a-protocol.org ↗</small></a></li><li><i>247</i><a href="https://a2a-protocol.org/latest/topics/life-of-a-task/" target="_blank" rel="noopener noreferrer">A2A - Life of a Task <small>a2a-protocol.org ↗</small></a></li><li><i>250</i><a href="https://a2a-protocol.org/latest/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/" target="_blank" rel="noopener noreferrer">A2A Protocol Ships v1.0 <small>a2a-protocol.org ↗</small></a></li><li><i>251</i><a href="https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/" target="_blank" rel="noopener noreferrer">A New Chapter for A2A: Joining the Agentic AI Foundation <small>a2a-protocol.org ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-a2a" data-listing>
+      <div class="mark"><a href="#node-a2a" aria-label="本篇链接 · A2A 智能体互操作">14.3.01</a><i></i>2025.04 · 协议<button type="button" aria-label="复制A2A 智能体互操作的链接" data-copy="#node-a2a">复制链接</button></div>
+      <h3><a href="#node-a2a">A2A 智能体互操作</a></h3>
+      <h4 class="essay-title">怎样把工作交给另一个独立运行的助手？</h4>
+      <p>A2A 约定了独立智能体之间发现能力、发送请求、跟踪任务和接收成果的方式。调用方可以告诉对端希望得到什么，而不需要知道它内部有多少个模型、连接哪些服务或怎样安排人员。</p>
+      <div class="scene"><h5>举个例子</h5><p>会议助手请翻译助手在周五前交一版双语议程。翻译方可能先自动翻译再请人校对，会议助手只需处理补充术语、等待进度和接收成品。交付时仍要依据会议自己的要求核对姓名和时间。</p></div>
+      <dl><dt>核心机制</dt><dd>让独立服务发现能力、发起工作并交换结果，保留各自内部实现。</dd><dt>适用边界</dt><dd>A2A 能承载跨系统协作。具体使用主管、接力或其他拓扑由应用决定。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="protocol.html#node-mcp">MCP 模型上下文协议</a><a href="protocol.html#node-a2acard">Agent Card 能力声明</a><a href="protocol.html#node-a2atask">Message、Task 与 Artifact</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>244</i><a href="https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/" target="_blank" rel="noopener noreferrer">Announcing the Agent2Agent Protocol (A2A) <small>developers.googleblog.com ↗</small></a></li><li><i>245</i><a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener noreferrer">Agent2Agent (A2A) Protocol Specification v1.0 <small>a2a-protocol.org ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/a2a">在图谱看关系 ↗</a><a href="#group-protocol-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-a2acard" data-listing>
+      <div class="mark"><a href="#node-a2acard" aria-label="本篇链接 · Agent Card 能力声明">14.3.02</a><i></i>2025.04 · 协议<button type="button" aria-label="复制Agent Card 能力声明的链接" data-copy="#node-a2acard">复制链接</button></div>
+      <h3><a href="#node-a2acard">Agent Card 能力声明</a></h3>
+      <h4 class="essay-title">一个陌生助手怎样递出自己的名片？</h4>
+      <p>Agent Card 用机器可读的方式描述服务名称、可完成的技能、通信地址、支持的输入输出形式以及身份验证要求。调用方据此筛选候选，决定下一步该用什么方式联系。</p>
+      <div class="scene"><h5>举个例子</h5><p>找一个能整理票据的助手。甲只收文字，乙能读图片并交回表格。名片足以帮助选择乙，但没说明它识别手写数字有多准。正式委托前还可以拿一份已知答案的样本核实。</p></div>
+      <dl><dt>核心机制</dt><dd>用机器可读文档描述角色、服务地址、技能与身份验证要求。</dd><dt>适用边界</dt><dd>能力描述用于发现与选择。实际身份、在线状态和完成质量还要单独判断。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="protocol.html#node-a2a">A2A 智能体互操作</a><a href="skill.html#node-skill">Agent Skills 技能包</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>244</i><a href="https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/" target="_blank" rel="noopener noreferrer">Announcing the Agent2Agent Protocol (A2A) <small>developers.googleblog.com ↗</small></a></li><li><i>246</i><a href="https://a2a-protocol.org/latest/topics/key-concepts/" target="_blank" rel="noopener noreferrer">A2A - Core Concepts <small>a2a-protocol.org ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/a2acard">在图谱看关系 ↗</a><a href="#group-protocol-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-a2atask" data-listing>
+      <div class="mark"><a href="#node-a2atask" aria-label="本篇链接 · Message、Task 与 Artifact">14.3.03</a><i></i>2025.04 · 协议<button type="button" aria-label="复制Message、Task 与 Artifact的链接" data-copy="#node-a2atask">复制链接</button></div>
+      <h3><a href="#node-a2atask">Message、Task 与 Artifact</a></h3>
+      <h4 class="essay-title">一句回复、一张工单和一份成果，怎样区分？</h4>
+      <p>Message 承载一次交流，Task 给持续的工作分配身份和状态，Artifact 表达工作产生的交付物。短问题可以只用消息解决，耗时工作则可能在同一任务中经过多次交流才拿到成果。</p>
+      <div class="scene"><h5>举个例子</h5><p>用户委托翻译一本手册。“请提供术语表”是一条消息，正在等待输入的是那份翻译任务，后来返回的双语文件则是成果。若任务被取消，中途生成的半份草稿也不能自动视为正式交付。</p></div>
+      <dl><dt>核心机制</dt><dd>短交互可返回消息，持续工作用任务跟踪状态，成果通过产物交付。</dd><dt>适用边界</dt><dd>要分别处理需要补充输入、完成、失败与取消。收到消息不代表任务完成。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="protocol.html#node-a2a">A2A 智能体互操作</a><a href="protocol.html#node-mcptask">MCP Tasks 扩展</a></aside>
+      <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>247</i><a href="https://a2a-protocol.org/latest/topics/life-of-a-task/" target="_blank" rel="noopener noreferrer">A2A - Life of a Task <small>a2a-protocol.org ↗</small></a></li><li><i>246</i><a href="https://a2a-protocol.org/latest/topics/key-concepts/" target="_blank" rel="noopener noreferrer">A2A - Core Concepts <small>a2a-protocol.org ↗</small></a></li><li><i>244</i><a href="https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/" target="_blank" rel="noopener noreferrer">Announcing the Agent2Agent Protocol (A2A) <small>developers.googleblog.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/a2atask">在图谱看关系 ↗</a><a href="#group-protocol-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-aaif" data-listing>
+      <div class="mark"><a href="#node-aaif" aria-label="本篇链接 · AAIF 开放项目治理">14.3.04</a><i></i>2025.12 · 治理<button type="button" aria-label="复制AAIF 开放项目治理的链接" data-copy="#node-aaif">复制链接</button></div>
+      <h3><a href="#node-aaif">AAIF 开放项目治理</a></h3>
+      <h4 class="essay-title">为什么技术图谱里会出现一家基金会？</h4>
+      <p>Agentic AI Foundation 为多个智能体相关开源项目提供共同治理环境。项目怎样维护、讨论修改和吸收贡献，会影响标准能否被不同组织长期采用。治理组织本身并不替应用运行任何一项任务。</p>
+      <div class="scene"><h5>举个例子</h5><p>把它想成几家单位共同维护行业规范的协会。MCP 规定部分连接方式，goose 是可运行的软件，AGENTS.md 记录项目协作说明。它们可以由同一个组织支持，却不能拿其中一份说明文件代替通信协议。</p></div>
+      <dl><dt>核心机制</dt><dd>Linux Foundation 宣布以 MCP、goose 和 AGENTS.md 等项目成立基金会。</dd><dt>适用边界</dt><dd>基金会是治理组织，协议、运行程序和项目说明文件各自解决不同问题。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="protocol.html#node-mcp">MCP 模型上下文协议</a><a href="skill.html#node-agentsmd">AGENTS.md 项目约定</a><a href="skill.html#node-skillstd">Agent Skills 开放格式</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>248</i><a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">Linux Foundation Announces the Formation of the Agentic AI Foundation <small>linuxfoundation.org ↗</small></a></li><li><i>249</i><a href="https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">Donating MCP to the Agentic AI Foundation <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/aaif">在图谱看关系 ↗</a><a href="#group-protocol-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-a2av1" data-listing>
+      <div class="mark"><a href="#node-a2av1" aria-label="本篇链接 · A2A 1.0 版本协商">14.3.05</a><i></i>2026.03 · 协议<button type="button" aria-label="复制A2A 1.0 版本协商的链接" data-copy="#node-a2av1">复制链接</button></div>
+      <h3><a href="#node-a2av1">A2A 1.0 版本协商</a></h3>
+      <h4 class="essay-title">两边都声称支持同一协议，为什么还要协商版本？</h4>
+      <p>A2A 1.0 明确了共同的语义模型，也支持不同的通信绑定和版本选择。同一项发送消息或查询任务的含义，可以映射到不同的传输接口。通信前要找到双方实际都支持的组合。</p>
+      <div class="scene"><h5>举个例子</h5><p>一家供应商通过一种绑定提供任务查询，另一家只启用不同的绑定。两边都认识“任务已完成”这个概念，却未必能直接互发请求。先核对版本、绑定与必需扩展，再测试一次完整往返，才能确认兼容。</p></div>
+      <dl><dt>核心机制</dt><dd>稳定核心语义并支持多协议绑定与版本协商。</dd><dt>适用边界</dt><dd>跨实现互通要对齐双方支持的绑定、扩展和版本，不能只比较协议名称。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="protocol.html#node-a2a">A2A 智能体互操作</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>250</i><a href="https://a2a-protocol.org/latest/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/" target="_blank" rel="noopener noreferrer">A2A Protocol Ships v1.0 <small>a2a-protocol.org ↗</small></a></li><li><i>245</i><a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener noreferrer">Agent2Agent (A2A) Protocol Specification v1.0 <small>a2a-protocol.org ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/a2av1">在图谱看关系 ↗</a><a href="#group-protocol-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-a2afnd" data-listing>
+      <div class="mark"><a href="#node-a2afnd" aria-label="本篇链接 · A2A 加入 AAIF">14.3.06</a><i></i>2026.08 · 治理<button type="button" aria-label="复制A2A 加入 AAIF的链接" data-copy="#node-a2afnd">复制链接</button></div>
+      <h3><a href="#node-a2afnd">A2A 加入 AAIF</a></h3>
+      <h4 class="essay-title">进入同一个基金会，两套协议会自动合并吗？</h4>
+      <p>A2A 在 2026 年八月宣布加入 AAIF，意味着它在新的共同治理环境里继续发展。协议的语义仍来自各自的规范和版本。读到治理公告时，要把维护组织的变化和应用接口的变化分开。</p>
+      <div class="scene"><h5>举个例子</h5><p>同一家旅行应用可以用 MCP 读日历，又用 A2A 委派会务工作。即使两套标准由同一基金会支持，日历工具的任务编号仍不能直接拿去查询会务助手的任务。跨系统映射仍由应用建立。</p></div>
+      <dl><dt>核心机制</dt><dd>A2A 项目公告加入 Agentic AI Foundation，继续维护智能体之间的互操作。</dd><dt>适用边界</dt><dd>共享治理组织不表示 A2A 与 MCP 的角色、消息与任务对象已经合并。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="protocol.html#node-aaif">AAIF 开放项目治理</a><a href="protocol.html#node-a2a">A2A 智能体互操作</a><a href="protocol.html#node-mcp">MCP 模型上下文协议</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>251</i><a href="https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/" target="_blank" rel="noopener noreferrer">A New Chapter for A2A: Joining the Agentic AI Foundation <small>a2a-protocol.org ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/a2afnd">在图谱看关系 ↗</a><a href="#group-protocol-3">回看分支分析 ↑</a></div>
+    </article>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="collective.html"><small>← 上一章</small>分布式智能与蜂群</a><a href="interface.html"><small>下一章 →</small>交互界面与行业协议</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单体行动与知识 · Agent Atlas 研读手册</title><meta name="description" content="一个人办事，最贵的一步常常是回头找依据 单体智能体像一位坐在工作台前的调查员。行动循环决定接下来做什么，工具让动作真正落地，检索提供外部证据，记忆留下值得复用的经验，上下文工程把眼前需要的几件材料摆到一起。它们合起来解决的是一…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/action.html"><meta property="og:title" content="单体行动与知识 · Agent Atlas 研读手册"><meta property="og:description" content="一个人办事，最贵的一步常常是回头找依据 单体智能体像一位坐在工作台前的调查员。行动循环决定接下来做什么，工具让动作真正落地，检索提供外部证据，记忆留下值得复用的经验，上下文工程把眼前需要的几件材料摆到一起。它们合起来解决的是一…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/action.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="action"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-action">单体行动与知识</a><a class="group-link" href="loop.html">单智能体行动循环</a><a class="group-link" href="tools.html">工具学习与函数调用</a><a class="group-link" href="retrieval.html">知识检索与 Agentic RAG</a><a class="group-link" href="memory.html">短期状态与长期记忆</a><a class="group-link" href="context.html">上下文工程</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-action">单体行动与知识</a><a class="group-link" href="loop.html">单智能体行动循环</a><a class="group-link" href="tools.html">工具学习与函数调用</a><a class="group-link" href="retrieval.html">知识检索与 Agentic RAG</a><a class="group-link" href="memory.html">短期状态与长期记忆</a><a class="group-link" href="context.html">上下文工程</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-action" class="chapter" data-listing>
+        <div class="mark">主干 02<i aria-hidden="true"></i><a class="source-map" href="../#topics/action">查看原树 ↗</a></div>
+        <h1>单体行动与知识</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">一个人办事，最贵的一步常常是回头找依据</h2>
+      <p>单体智能体像一位坐在工作台前的调查员。行动循环决定接下来做什么，工具让动作真正落地，检索提供外部证据，记忆留下值得复用的经验，上下文工程把眼前需要的几件材料摆到一起。它们合起来解决的是一项工作怎样在事实不断变化时持续向前。</p>
+      <div class="scene"><h3>举个例子</h3><p>帮朋友找一支绝版钢笔。第一次搜索找到了相近款，照片里的笔夹却不对。你记下排除原因，改用旧型号查产品目录，再给店家询问库存。隔天回来，最有价值的资料是原始照片、型号差异和店家的实际回复。那几十条已经排除的商品介绍没有必要全部重读。</p></div>
+      <h3>近期进展</h3><p>工具按需发现、递归查阅长输入和后台记忆整理，都在改变信息进入模型的时机。OpenAI 的独立验收机制则让执行结束后还有一个环节可以重新核对证据。这些做法可以并存，分工也各不相同。</p>
+      <div class="further"><a href="loop.html#node-loop">Agent Loop 运行循环</a><a href="tools.html#node-toolsearch">Tool Search 按需发现</a><a href="context.html#node-rlm">RLM 递归语言模型</a><a href="memory.html#node-dream">Claude 记忆巩固实验</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a></div>
+      <h3>我的判断</h3><p>我会检查同一条信息的三段旅程。它是怎样取得的，为什么被选进这一次输入，最后支撑了哪一个动作？任何一段说不清，系统都可能把一次偶然猜对误当成稳定能力。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计单体助手会更像可接手的工作台。把一项任务分给两个互不共享对话的会话，第二个只看状态、材料与回执，仍能正确继续，才说明工作真正从聊天记录里独立出来。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>073</i><a href="https://openai.com/index/unrolling-the-codex-agent-loop/" target="_blank" rel="noopener noreferrer">Unrolling the Codex agent loop <small>openai.com ↗</small></a></li><li><i>071</i><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener noreferrer">ReAct: Synergizing Reasoning and Acting in Language Models <small>arXiv 2210.03629 ↗</small></a></li><li><i>097</i><a href="https://www.anthropic.com/research/advanced-tool-use" target="_blank" rel="noopener noreferrer">Introducing advanced tool use for Claude <small>anthropic.com ↗</small></a></li><li><i>100</i><a href="https://developers.openai.com/api/docs/guides/tools-tool-search" target="_blank" rel="noopener noreferrer">Tool search | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>148</i><a href="https://arxiv.org/abs/2512.24601" target="_blank" rel="noopener noreferrer">Recursive Language Models <small>arXiv 2512.24601 ↗</small></a></li><li><i>136</i><a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener noreferrer">The components of agent memory <small>anthropic.com ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      </header><div class="rows"><a href="loop.html" data-tone="action">
+      <span>分支 06</span><div><b>单智能体行动循环</b><small>让助手继续做下去容易，怎样让它知道该停了？</small></div><em>↗</em></a><a href="tools.html" data-tone="action">
+      <span>分支 07</span><div><b>工具学习与函数调用</b><small>模型伸出的“手”，究竟由谁控制？</small></div><em>↗</em></a><a href="retrieval.html" data-tone="action">
+      <span>分支 08</span><div><b>知识检索与 Agentic RAG</b><small>找到了相关材料，离一个可信答案还有多远？</small></div><em>↗</em></a><a href="memory.html" data-tone="action">
+      <span>分支 09</span><div><b>短期状态与长期记忆</b><small>一个可靠的助手，为什么必须学会忘记？</small></div><em>↗</em></a><a href="context.html" data-tone="action">
+      <span>分支 10</span><div><b>上下文工程</b><small>桌子更大，为什么仍然找不到那张关键便签？</small></div><em>↗</em></a></div>
+      <nav class="sequence" aria-label="章节翻页"><a href="reason.html"><small>← 上一章</small>推理、分解与搜索</a><a href="loop.html"><small>下一章 →</small>单智能体行动循环</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

@@ -1,4 +1,4 @@
-import {catalogue, dateRange, seq, eraNames, hashes, familyPath, simplify} from './model.js';
+import {catalogue, dateRange, seq, eraNames, hashes, familyPath, simplify, readerTarget} from './model.js?v=reader1';
 import {canopy} from './canopy.js';
 
 const $=(selector,scope=document)=>scope.querySelector(selector);
@@ -130,11 +130,15 @@ function readRow(key){
   return '<li>'+navLink(topic?familyPath(item):'#node/'+key,'<time>'+esc(topic?item.nodes.length+' 项':item.date)+'</time><b>'+
     esc(topic?item.title:item.name)+'</b><span class="summary">'+esc(topic?item.question:item.how)+'</span>'+icon('right'),'class="node-line"')+'</li>';
 }
+function guideLink(page,fragment,label,cls='read-more'){
+  return navLink('read/'+page+'.html'+fragment,icon('book')+'<span>'+esc(label)+'</span>'+icon('right'),'class="'+cls+'"');
+}
 function groupHTML(g){
   const name=g.href?navLink(g.href,esc(g.title)+icon('upRight'),'class="open-branch"'):esc(g.title);
   const head='<h3 class="branch-label"><span class="bud" aria-hidden="true"></span><b>'+name+'</b><small>'+g.nodes.length+'</small></h3>';
   const explain=g.explain&&(showDetails||part.showNotes)?'<p class="branch-note">'+esc(g.explain)+'</p>':'';
-  return '<section class="'+(showDetails?'read-group':'wood-section')+'" data-tone="'+g.domain+'">'+head+explain+
+  const extra=showDetails?guideLink(...readerTarget(view,g,part.groups.indexOf(g)),g.href?'读分支分析':'读这一组的分析'):'';
+  return '<section class="'+(showDetails?'read-group':'wood-section')+'" data-tone="'+g.domain+'">'+head+explain+extra+
     '<ul class="'+(showDetails?'read-rows':'twigs')+'">'+map(g.nodes,showDetails?readRow:treeRow)+'</ul></section>';
 }
 function woods(groups=part.groups){
@@ -153,7 +157,7 @@ function fullTree(){
     const families=map(d.families,k=>{
       const f=lib.F[k];
       return '<section class="full-branch"><h3>'+navLink(familyPath(f),esc(f.title)+icon('upRight'))+'</h3>'+
-        '<p>'+esc(f.question)+'</p>'+woods(f.groups.map(g=>({...g,domain:d.id})))+'</section>';
+        '<p>'+esc(f.question)+'</p>'+woods(f.groups.map((g,index)=>({...g,domain:d.id,chapter:f.id,number:index+1})))+'</section>';
     });
     return '<details open data-tone="'+d.id+'"><summary><span>'+seq(i+1)+'</span><b>'+esc(d.name)+'</b><small>'+size+' 个节点</small>'+icon('down')+'</summary>'+families+'</details>';
   })+'</div>';
@@ -170,6 +174,7 @@ function chapterHTML(){
   return '<article><div class="chapter-top"><div class="chapter-mark"><span class="ord">'+label+'</span><i class="mark-line"></i>'+
      '<span>'+esc(part.caption)+'</span><span class="chapter-sub">'+count+more+'</span></div>'+navControls()+'</div>'+
      '<h2>'+esc(part.title)+'</h2><p class="lede">'+(part.question?'<b>'+esc(part.question)+'</b> ':'')+esc(part.summary)+'</p>'+
+     guideLink(...readerTarget(view),part.full||part.overview?'打开研读手册':view.tab==='era'?'读时代回顾与展望':view.tab==='compare'?'读专题分析与展望':'读分支分析与展望')+
      (part.full?'<button class="text-button fold-tree" data-action="fold">收起全部主干</button>'+fullTree():
      (part.overview?navLink('#topics/nodes','浏览完整技术树'+icon('arrow'),'class="see-all"'):'')+woods())+foot+
      (part.full?'':'<nav class="chapter-end" aria-label="相邻章节">'+
@@ -186,6 +191,7 @@ function sourcesHTML(){
   activeKeys=[];
   return '<div class="chapter-top"><div class="chapter-mark">REFERENCES</div><a class="button" href="output/pdf/agent-evolution.pdf" target="_blank" rel="noopener">'+icon('book')+'打开图册</a></div>'+
      '<h2>'+esc(part.title)+'</h2><p class="lede">论文、规范、项目仓库与官方发布。选择标题查看原文，选择下方的技术名称回到引用它的节点。</p>'+
+     guideLink('index','#supplement','查看手册增补的 10 份资料')+
      '<div class="source-controls"><input id="ref-query" type="search" placeholder="按标题、站点、编号或节点查找" aria-label="筛选资料" value="'+esc(refQuery)+'"><span id="ref-size" role="status"></span></div>'+
      '<div id="ref-results"></div>';
 }
@@ -219,6 +225,26 @@ async function copyLink(){
   }
   clearTimeout(feedbackTimer);feedbackTimer=setTimeout(resetCopy,1900);
 }
+const drafts=new Map();
+async function fillEssay(n,slot){
+  const key=n.family;
+  if(!drafts.has(key)){
+    drafts.set(key,fetch(new URL('../data/essays/'+key+'.json',import.meta.url))
+      .then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}));
+  }
+  try{
+    const chapter=await drafts.get(key);
+    if(!slot.isConnected)return;
+    const copy=chapter.entries[n.id];
+    slot.innerHTML='<h3 class="entry-hook">'+esc(copy.title)+'</h3><p>'+esc(copy.idea)+'</p>'+
+      '<div class="entry-example"><h4>举个例子</h4><p>'+esc(copy.example)+'</p></div>';
+    slot.setAttribute('aria-busy','false');
+  }catch{
+    drafts.delete(key);
+    slot.innerHTML=guideLink(key,'#node-'+n.id,'打开手册中的完整短文');
+    slot.setAttribute('aria-busy','false');
+  }
+}
 function readNode(id){
   const n=lib.N[id],f=lib.F[n.family],e=lib.eras[n.era],ties=lib.pairings[id];
   const d=lib.domains[f.domain],group=f.groups[n.group];
@@ -238,12 +264,15 @@ function readNode(id){
     '<div class="reader-path">'+navLink('#topics/'+d.id,esc(d.name))+icon('right')+navLink(familyPath(f),esc(f.title))+'</div>'+
     '<h2 id="entry-title">'+esc(n.name)+'</h2>'+
     '<div class="detail-eyebrow"><span class="tag-dot"></span><time>'+esc(n.date)+'</time><i></i>'+esc(n.kind)+'<i></i>'+esc(group.title)+'</div>'+
-    '<h3>工作机制</h3><p>'+esc(n.how)+'</p><h3>条件与局限</h3><p>'+esc(n.limit)+'</p>'+
+    '<section id="entry-prose" aria-busy="true"><p>正在载入短文…</p></section>'+
+    '<dl class="entry-keys"><dt>核心机制</dt><dd>'+esc(n.how)+'</dd><dt>适用边界</dt><dd>'+esc(n.limit)+'</dd></dl>'+
+    '<div class="continue-reading">'+guideLink(f.id,'#node-'+n.id,'整页阅读')+guideLink(f.id,'#group-'+f.id+'-'+(n.group+1),'本组分析与展望')+'</div>'+
     (ties.length?'<h3>技术之间的联系</h3><ul class="ties">'+map(ties,relate)+'</ul>':'')+
     (siblings.length?'<h3>相关节点</h3><div class="related">'+map(siblings,k=>navLink('#node/'+k,esc(lib.N[k].name)))+'</div>':'')+
     '<h3>参考资料</h3><ul class="citations">'+map(n.refs,k=>sourceEntry(lib.S[k]))+'</ul>'+
     '<nav class="in-context" aria-label="节点所在位置">'+more('#era/'+e.id,'年代',dateRange(e)+' · '+e.title)+more(familyPath(f),'分支',f.title)+
     map(lib.comparisons[id],r=>more('#compare/'+r.id,'对照',r.title))+'</nav><small class="entry-foot">日期采用代表性资料时间，可能晚于概念最早提出的时间。</small>';
+  fillEssay(n,$('#entry-prose',body));
   focusNode=id;
   resetCopy();
   if(!reader.open)reader.showModal();
@@ -354,6 +383,7 @@ function searchResults(){
   $('#hits').scrollTop=0;
 }
 const downloads=[
+  ['output/agent-atlas-reader.html','研读手册','HTML','374 篇短文、分支分析与展望','离线全书'],
   ['agent-evolution-timeline.png','年代演进长图','PNG','5,310 × 10,605','7.4 MB'],
   ['agent-evolution.png','技术全景树','PNG','6,090 × 7,710','6.7 MB'],
   ['output/pdf/agent-evolution.pdf','可跳转图册','PDF','42 页，含书签和资料索引','1.5 MB'],
@@ -369,12 +399,12 @@ function displayShelf(kind){
   const smallLink=(file,label)=>'<a href="'+file+'" target="_blank" rel="noopener">'+label+icon('upRight')+'</a>';
   $('#shelf-body').innerHTML=about?
     '<div class="explanation"><h3>这棵树怎样读</h3><p>年代演进展示同一时期出现或受到关注的不同方案。技术分支按用途归类，概念对照从共同问题出发，区分控制权、状态与反馈的差别。</p>'+
-    '<h3>时间与范围</h3><p>资料截至 2026 年 12 月 28 日。13 个时期按技术问题归纳，重点是大模型智能体，并回溯经典控制、规划和分布式智能。</p>'+
+    '<h3>研读手册</h3><p>从任意节点阅读概念短文与示例，或沿章节查阅分支进展。例子用于教学，个人判断与 2027–2028 年预测均有单独标注。</p><h3>时间与范围</h3><p>资料截至 2026 年 12 月 28 日。13 个时期按技术问题归纳，重点是大模型智能体，并回溯经典控制、规划和分布式智能。</p>'+
     '<p>313 个日期对应所引论文、系统公告、公开版本或案例，可能晚于概念首次提出的时间。61 个持续维护的项目、通用构型和实践归入跨期类别。</p>'+
     '<h3>树枝与联系</h3><p>五条主干分别表示决策基础、单体能力、组织协作、能力应用与运行治理。同一节点在每棵分类树中各出现一次。直接继承需要明确的来源支持，关联阅读也包括并行方法与反例。</p>'+
-    '<h3>原始资料</h3><p>资料编号与 PDF 图册一致。厂商资料用于说明已有实现，判断性能还要看任务条件、成本与评测设置。</p>'+
+    '<h3>原始资料</h3><p>图谱 001–432 号资料与 PDF 图册一致，研读手册另附 433–442 号增补资料。厂商资料用于说明已有实现，判断性能还要看任务条件、成本与评测设置。</p>'+
     '<div class="related">'+smallLink('https://github.com/binary-1024/agent-evolution','GitHub 仓库')+smallLink('https://github.com/binary-1024/agent-evolution/issues/new','提交勘误')+'</div></div>':
-    '<a class="cta" download href="output/agent-evolution-bundle.zip"><span><b>下载完整资料包</b><small>ZIP · 15.3 MB · 含全部 8 份文件及阅读说明</small></span>'+icon('download')+'</a>'+
+    '<a class="cta" download href="output/agent-evolution-bundle.zip"><span><b>下载图谱与研读手册</b><small>ZIP · 含原图、图册、离线交互版和研读全书</small></span>'+icon('download')+'</a>'+
     '<ul class="shelf-list">'+map(downloads,([file,label,type,desc,size])=>
       '<li><a class="download-row" download href="'+file+'"><span class="format">'+type+'</span><span class="file-label">'+label+'<small>'+desc+'</small></span><span class="filesize">'+size+'</span>'+icon('download')+'</a></li>')+'</ul>';
   if(!shelf.open)shelf.showModal();
@@ -472,5 +502,5 @@ async function start(){
 start().catch(error=>{
   console.error(error);
   article.setAttribute('aria-busy','false');
-  article.innerHTML='<section class="before-js"><h2>暂时无法读取图谱数据</h2><p>请刷新页面，或直接打开离线版、长图和图册。</p><a href="agent-evolution.html">离线交互版</a><a href="agent-evolution-timeline.png">年代长图</a><a href="output/pdf/agent-evolution.pdf">PDF 图册</a></section>';
+  article.innerHTML='<section class="before-js"><h2>暂时无法读取图谱数据</h2><p>请刷新页面，或直接打开离线版、长图和图册。</p><a href="read/index.html">研读手册</a><a href="agent-evolution.html">离线交互版</a><a href="agent-evolution-timeline.png">年代长图</a><a href="output/pdf/agent-evolution.pdf">PDF 图册</a></section>';
 });

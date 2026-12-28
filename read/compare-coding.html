@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>代码智能体的交付路径 · Agent Atlas 研读手册</title><meta name="description" content="让助手修好一个错误，验收的最小单位是什么？ 一段能编译的代码只回答了局部问题。仓库任务要找对改动位置，建立可复现环境，保护未涉及的行为，并把证据交给评审者。长程开发还要在会话中断、多人并行和需求变动时保持这些条件。…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/compare-coding.html"><meta property="og:title" content="代码智能体的交付路径 · Agent Atlas 研读手册"><meta property="og:description" content="让助手修好一个错误，验收的最小单位是什么？ 一段能编译的代码只回答了局部问题。仓库任务要找对改动位置，建立可复现环境，保护未涉及的行为，并把证据交给评审者。长程开发还要在会话中断、多人并行和需求变动时保持这些条件。…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/compare-coding.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="org"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-compare-coding">代码智能体的交付路径</a><a class="group-link" href="#group-compare-coding-1">01　读懂与操作仓库</a><a class="group-link" href="#group-compare-coding-2">02　工作位置</a><a class="group-link" href="#group-compare-coding-3">03　长期进度</a><a class="group-link" href="#group-compare-coding-4">04　团队与回归</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-compare-coding">代码智能体的交付路径</a><a class="group-link" href="#group-compare-coding-1">01　读懂与操作仓库</a><a class="group-link" href="#group-compare-coding-2">02　工作位置</a><a class="group-link" href="#group-compare-coding-3">03　长期进度</a><a class="group-link" href="#group-compare-coding-4">04　团队与回归</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-compare-coding" class="chapter" data-listing>
+        <div class="mark">对照 06<i aria-hidden="true"></i><a class="source-map" href="../#compare/coding">查看原树 ↗</a></div>
+        <h1>代码智能体的交付路径</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">让助手修好一个错误，验收的最小单位是什么？</h2>
+      <p>一段能编译的代码只回答了局部问题。仓库任务要找对改动位置，建立可复现环境，保护未涉及的行为，并把证据交给评审者。长程开发还要在会话中断、多人并行和需求变动时保持这些条件。</p><table class="matrix">
+      <caption>速查表 <small>点第一列跳到对应分析</small></caption>
+      <thead><tr><th scope="col">工作阶段</th><th scope="col">需要的能力</th><th scope="col">拿什么验收</th></tr></thead>
+      <tbody><tr>
+        <th scope="row"><a href="#group-compare-coding-1">仓库定位</a></th>
+        <td>找到实际生效的实现</td><td>旧版上可重现的失败</td></tr><tr>
+        <th scope="row"><a href="#group-compare-coding-2">环境准备</a></th>
+        <td>固定版本和依赖</td><td>干净环境可重跑</td></tr><tr>
+        <th scope="row"><a href="#group-compare-coding-3">增量实现</a></th>
+        <td>分步修改并留交接记录</td><td>新行为通过，旧行为仍在</td></tr><tr>
+        <th scope="row"><a href="#group-compare-coding-4">团队集成</a></th>
+        <td>协调依赖、合并与回归</td><td>共同版本的端到端结果</td></tr></tbody>
+    </table>
+      <div class="scene"><h3>举个例子</h3><p>给订阅系统修“二月重复扣款”。一份可信交付最好带着一条能在旧版重现的失败测试，新版同一测试的结果，正常续费与退款的回归结果，以及可审查的修改。涉及支付的情境可以在模拟环境检查。</p></div>
+      <h3>近期进展</h3><p>2026 年的仓库工程实践把结构约束变成可执行检查，Symphony 将工单与工作区连接，客户端运行服务提供跨界面的事件记录。不同团队还在尝试并行生成、集中验收与固定模型改进环境。</p>
+      <div class="further"><a href="coding.html#node-aci">SWE-agent 与 ACI</a><a href="harness.html#node-repoengineering">Harness Engineering 仓库设计</a><a href="coding.html#node-happ">Codex App Server</a><a href="coding.html#node-symph">Symphony 工单编排</a><a href="collab.html#node-compiler">并行编译器项目</a><a href="harness.html#node-harnessopt">固定模型改进运行框架</a><a href="eval.html#node-regression">失败集、回归集与留出集</a></div>
+      <h3>我的判断</h3><p>我把评审者重建关键证据所需的时间也算成交付成本。如果写补丁只用三分钟，却要同事花半天猜当时的输入，自动化很可能只挪动了工作。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计代码智能体会更常提交可在干净环境重放的验证材料。可以比较同类修改的首次评审耗时、集成后的回归数和工单重开率。</p>
+      <details class="references"><summary>延伸资料<span>10</span></summary><ol><li><i>307</i><a href="https://arxiv.org/abs/2405.15793" target="_blank" rel="noopener noreferrer">SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering <small>arXiv 2405.15793 ↗</small></a></li><li><i>389</i><a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">Harness engineering: leveraging Codex in an agent-first world <small>openai.com ↗</small></a></li><li><i>320</i><a href="https://openai.com/index/unlocking-the-codex-harness/" target="_blank" rel="noopener noreferrer">Unlocking the Codex harness: how we built the App Server <small>openai.com ↗</small></a></li><li><i>321</i><a href="https://developers.openai.com/codex/app-server" target="_blank" rel="noopener noreferrer">Codex App Server | ChatGPT Learn <small>developers.openai.com ↗</small></a></li><li><i>322</i><a href="https://openai.com/index/open-source-codex-orchestration-symphony/" target="_blank" rel="noopener noreferrer">An open-source spec for Codex orchestration: Symphony. <small>openai.com ↗</small></a></li><li><i>200</i><a href="https://www.anthropic.com/research/building-c-compiler" target="_blank" rel="noopener noreferrer">Building a C compiler with parallel Claudes <small>anthropic.com ↗</small></a></li><li><i>392</i><a href="https://blog.langchain.com/improving-deep-agents-with-harness-engineering/" target="_blank" rel="noopener noreferrer">Improving Deep Agents with harness engineering <small>blog.langchain.com ↗</small></a></li><li><i>393</i><a href="https://www.anthropic.com/research/infrastructure-noise" target="_blank" rel="noopener noreferrer">Infrastructure noise in agentic coding evals <small>anthropic.com ↗</small></a></li><li><i>394</i><a href="https://developers.openai.com/api/docs/guides/agent-evals" target="_blank" rel="noopener noreferrer">OpenAI - Agent evaluations <small>developers.openai.com ↗</small></a></li><li><i>417</i><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents <small>anthropic.com ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-compare-coding-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-coding-1" aria-label="本组链接 · 读懂与操作仓库">01</a><i></i>4 个节点</div>
+      <h2>读懂与操作仓库</h2>
+      <div class="analysis">
+      <h3 class="essay-title">能写出一个正确函数，为什么仍会改错文件？</h3>
+      <p>代码模型处理局部实现，仓库地图指向定义与引用，面向智能体的接口帮助观察改动。找到实际被调用的那份实现，是另一项能力。</p>
+      <div class="scene"><h4>举个例子</h4><p>订阅页面和后台定时任务各有一份日期函数。改页面让账单预览正常，后台仍可能在月底扣两次。</p></div>
+      <h4>近期进展</h4><p>可观测应用允许从真实运行记录反查调用位置，减少在相似文件间猜测。</p>
+      <div class="further"><a href="language.html#node-code21">Codex 代码模型</a><a href="coding.html#node-repomap">Aider 仓库地图</a><a href="coding.html#node-aci">SWE-agent 与 ACI</a><a href="coding.html#node-openhands">OpenHands 软件开发平台</a><a href="harness.html#node-inspect">让应用对智能体可观测</a></div>
+      <h4>我的判断</h4><p>动手前先让失败样例走过目标位置，再决定落刀处。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计定位评测会加入名称相同却已废弃的实现，测量首次有效修改率与无关改动量。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>048</i><a href="https://openai.com/index/openai-codex/" target="_blank" rel="noopener noreferrer">OpenAI Codex <small>openai.com ↗</small></a></li><li><i>311</i><a href="https://aider.chat/docs/repomap.html" target="_blank" rel="noopener noreferrer">Repository map <small>aider.chat ↗</small></a></li><li><i>307</i><a href="https://arxiv.org/abs/2405.15793" target="_blank" rel="noopener noreferrer">SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering <small>arXiv 2405.15793 ↗</small></a></li><li><i>309</i><a href="https://arxiv.org/abs/2407.16741" target="_blank" rel="noopener noreferrer">OpenHands: An Open Platform for AI Software Developers as Generalist Agents <small>arXiv 2407.16741 ↗</small></a></li><li><i>310</i><a href="https://github.com/OpenHands/OpenHands" target="_blank" rel="noopener noreferrer">OpenHands/OpenHands - Project repository <small>GitHub / OpenHands ↗</small></a></li><li><i>389</i><a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">Harness engineering: leveraging Codex in an agent-first world <small>openai.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="language.html#node-code21"><span>Codex 代码模型</span><time>2021.08</time></a></li><li><a href="coding.html#node-repomap"><span>Aider 仓库地图</span><time>跨期</time></a></li><li><a href="coding.html#node-aci"><span>SWE-agent 与 ACI</span><time>2024.05</time></a></li><li><a href="coding.html#node-openhands"><span>OpenHands 软件开发平台</span><time>2024.07</time></a></li></ul>
+    </section><section id="group-compare-coding-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-coding-2" aria-label="本组链接 · 工作位置">02</a><i></i>4 个节点</div>
+      <h2>工作位置</h2>
+      <div class="analysis">
+      <h3 class="essay-title">同一份代码，在哪里改和在哪里测一样重要吗？</h3>
+      <p>编辑器便于人及时修正方向，终端能复用现有工具，云任务获得独立环境。工作树隔开文件，外部状态仍需单独准备。</p>
+      <div class="scene"><h4>举个例子</h4><p>开发者本机是二月末，云端按另一时区已经进入三月。相同脚本的结果不同，排查时先固定时钟与时区。</p></div>
+      <h4>近期进展</h4><p>客户端与运行服务拆分使跨端接续更自然，也增加了明确环境差异的必要。</p>
+      <div class="further"><a href="coding.html#node-copilot">GitHub Copilot Agent Mode</a><a href="coding.html#node-cc">Claude Code 终端智能体</a><a href="coding.html#node-codex">Codex 云端编程任务</a><a href="coding.html#node-worktree">Git Worktree 并行工作区</a><a href="coding.html#node-happ">Codex App Server</a></div>
+      <h4>我的判断</h4><p>每份测试报告都值得带上提交、环境和失败样本标识。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计会更常给同一补丁做跨环境复跑。若只在原机器成功，应能快速指出是哪项隐含配置造成。</p>
+      <details class="references"><summary>延伸资料<span>7</span></summary><ol><li><i>312</i><a href="https://github.blog/news-insights/product-news/github-copilot-the-agent-awakens/" target="_blank" rel="noopener noreferrer">GitHub Copilot: The agent awakens <small>github.blog ↗</small></a></li><li><i>313</i><a href="https://www.anthropic.com/news/claude-3-7-sonnet" target="_blank" rel="noopener noreferrer">Claude 3.7 Sonnet and Claude Code <small>anthropic.com ↗</small></a></li><li><i>314</i><a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer">Overview - Claude Code Docs <small>code.claude.com ↗</small></a></li><li><i>315</i><a href="https://openai.com/index/introducing-codex/" target="_blank" rel="noopener noreferrer">Introducing Codex <small>openai.com ↗</small></a></li><li><i>323</i><a href="https://developers.openai.com/codex/app/worktrees" target="_blank" rel="noopener noreferrer">Worktrees | ChatGPT Learn <small>developers.openai.com ↗</small></a></li><li><i>320</i><a href="https://openai.com/index/unlocking-the-codex-harness/" target="_blank" rel="noopener noreferrer">Unlocking the Codex harness: how we built the App Server <small>openai.com ↗</small></a></li><li><i>321</i><a href="https://developers.openai.com/codex/app-server" target="_blank" rel="noopener noreferrer">Codex App Server | ChatGPT Learn <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="coding.html#node-copilot"><span>GitHub Copilot Agent Mode</span><time>2025.02</time></a></li><li><a href="coding.html#node-cc"><span>Claude Code 终端智能体</span><time>2025.02</time></a></li><li><a href="coding.html#node-codex"><span>Codex 云端编程任务</span><time>2025.05</time></a></li><li><a href="coding.html#node-worktree"><span>Git Worktree 并行工作区</span><time>跨期</time></a></li></ul>
+    </section><section id="group-compare-coding-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-coding-3" aria-label="本组链接 · 长期进度">03</a><i></i>5 个节点</div>
+      <h2>长期进度</h2>
+      <div class="analysis">
+      <h3 class="essay-title">下一次会话从代码开始，还是从上次总结开始？</h3>
+      <p>规格说明为什么改，功能清单说明怎样算通过，提交与测试说明当前做到了哪一步。交接笔记帮助找到证据，需要接受证据的纠正。</p>
+      <div class="scene"><h4>举个例子</h4><p>笔记写着“月末处理已完成”。下一位发现测试只覆盖平年，便补上闰年和跨时区样例，再决定原来的勾选是否成立。</p></div>
+      <h4>近期进展</h4><p>长程运行框架和工单调度让多个会话可以围绕同一组验收条件接力。</p>
+      <div class="further"><a href="coding.html#node-spec">Spec Kit 规格驱动开发</a><a href="harness.html#node-initrun">初始化智能体</a><a href="harness.html#node-features">功能清单与验收条件</a><a href="harness.html#node-progress">跨会话进度交接</a><a href="harness.html#node-increment">增量执行与端到端检查</a><a href="coding.html#node-symph">Symphony 工单编排</a></div>
+      <h4>我的判断</h4><p>把“做过”和“验证过”分开写，接手者会少猜许多。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计会用随机中断衡量交接。清空会话后，看下一位能否找到还未覆盖的场景并继续。</p>
+      <details class="references"><summary>延伸资料<span>4</span></summary><ol><li><i>318</i><a href="https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/" target="_blank" rel="noopener noreferrer">Spec-driven development with AI: Get started with a new open source toolkit <small>github.blog ↗</small></a></li><li><i>319</i><a href="https://github.com/github/spec-kit" target="_blank" rel="noopener noreferrer">github/spec-kit - Project repository <small>GitHub / github ↗</small></a></li><li><i>388</i><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">Effective harnesses for long-running agents <small>anthropic.com ↗</small></a></li><li><i>322</i><a href="https://openai.com/index/open-source-codex-orchestration-symphony/" target="_blank" rel="noopener noreferrer">An open-source spec for Codex orchestration: Symphony. <small>openai.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="coding.html#node-spec"><span>Spec Kit 规格驱动开发</span><time>2025.09</time></a></li><li><a href="harness.html#node-initrun"><span>初始化智能体</span><time>2025.11</time></a></li><li><a href="harness.html#node-features"><span>功能清单与验收条件</span><time>2025.11</time></a></li><li><a href="harness.html#node-progress"><span>跨会话进度交接</span><time>2025.11</time></a></li><li><a href="harness.html#node-increment"><span>增量执行与端到端检查</span><time>2025.11</time></a></li></ul>
+    </section><section id="group-compare-coding-4" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-coding-4" aria-label="本组链接 · 团队与回归">04</a><i></i>4 个节点</div>
+      <h2>团队与回归</h2>
+      <div class="analysis">
+      <h3 class="essay-title">每个分支都绿了，为什么合起来仍会失败？</h3>
+      <p>团队成员可能依赖不同版本的接口，局部测试只能验证各自的假设。最终候选需要在共同版本上复跑目标行为与回归案例。</p>
+      <div class="scene"><h4>举个例子</h4><p>一人把账单日期改为本地时间，另一人恰好在导出时也做了一次转换。两份单测各自正确，合并后同一日期被换算两次。</p></div>
+      <h4>近期进展</h4><p>编译器团队实验与工单编排都让集成和协调成为独立工作，基础设施差异也会干扰判断。</p>
+      <div class="further"><a href="collab.html#node-cteam">Claude Code Agent Teams</a><a href="collab.html#node-compiler">并行编译器项目</a><a href="coding.html#node-symph">Symphony 工单编排</a><a href="eval.html#node-regression">失败集、回归集与留出集</a><a href="eval.html#node-budget">环境与资源预算对照</a></div>
+      <h4>我的判断</h4><p>团队越大，越要给跨模块规则指定复核者。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计调度会按依赖关系安排合并。观察集成返工量能否随并发提高而保持平稳。</p>
+      <details class="references"><summary>延伸资料<span>7</span></summary><ol><li><i>198</i><a href="https://www.anthropic.com/news/claude-opus-4-6" target="_blank" rel="noopener noreferrer">Claude Opus 4.6 <small>anthropic.com ↗</small></a></li><li><i>199</i><a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener noreferrer">Orchestrate teams of Claude Code sessions - Claude Code Docs <small>code.claude.com ↗</small></a></li><li><i>200</i><a href="https://www.anthropic.com/research/building-c-compiler" target="_blank" rel="noopener noreferrer">Building a C compiler with parallel Claudes <small>anthropic.com ↗</small></a></li><li><i>322</i><a href="https://openai.com/index/open-source-codex-orchestration-symphony/" target="_blank" rel="noopener noreferrer">An open-source spec for Codex orchestration: Symphony. <small>openai.com ↗</small></a></li><li><i>394</i><a href="https://developers.openai.com/api/docs/guides/agent-evals" target="_blank" rel="noopener noreferrer">OpenAI - Agent evaluations <small>developers.openai.com ↗</small></a></li><li><i>417</i><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents <small>anthropic.com ↗</small></a></li><li><i>393</i><a href="https://www.anthropic.com/research/infrastructure-noise" target="_blank" rel="noopener noreferrer">Infrastructure noise in agentic coding evals <small>anthropic.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="collab.html#node-cteam"><span>Claude Code Agent Teams</span><time>2026.02</time></a></li><li><a href="collab.html#node-compiler"><span>并行编译器项目</span><time>2026.02</time></a></li><li><a href="coding.html#node-symph"><span>Symphony 工单编排</span><time>2026.04</time></a></li><li><a href="eval.html#node-regression"><span>失败集、回归集与留出集</span><time>跨期</time></a></li></ul>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="compare-interfaces.html"><small>← 上一章</small>工具、协议和技能</a><a href="compare-learning.html"><small>下一章 →</small>系统到底学到了什么</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

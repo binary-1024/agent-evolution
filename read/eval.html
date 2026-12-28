@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>评测、追踪与可靠性 · Agent Atlas 研读手册</title><meta name="description" content="做对一次，离可以放心交给它还差几步？ 可靠性要先确定计量单位。对每项任务固定起点与终点，允许多次试做，记录每一次留下的状态、经过的关键步骤、花费和人为介入。按用途选择指标。有人能挑出最佳候选的创作任务，和每次都直接交付的日常…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/eval.html"><meta property="og:title" content="评测、追踪与可靠性 · Agent Atlas 研读手册"><meta property="og:description" content="做对一次，离可以放心交给它还差几步？ 可靠性要先确定计量单位。对每项任务固定起点与终点，允许多次试做，记录每一次留下的状态、经过的关键步骤、花费和人为介入。按用途选择指标。有人能挑出最佳候选的创作任务，和每次都直接交付的日常…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/eval.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="ops"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-eval">评测、追踪与可靠性</a><a class="group-link" href="#group-eval-1">01　任务与证据</a><a class="note-link" href="#node-judge">LLM-as-a-Judge 模型裁判</a><a class="note-link" href="#node-trace">Trace 与 Span 执行追踪</a><a class="note-link" href="#node-eval">任务、试次与评分器</a><a class="note-link" href="#node-tracegrade">Trace Grading 轨迹评分</a><a class="note-link" href="#node-regression">失败集、回归集与留出集</a><a class="group-link" href="#group-eval-2">02　重复性、时长和代价</a><a class="note-link" href="#node-horizon">METR 任务时间跨度</a><a class="note-link" href="#node-passk">pass@k 与 pass^k</a><a class="note-link" href="#node-budget">环境与资源预算对照</a><a class="note-link" href="#node-autonomy">真实使用中的自主程度</a><a class="group-link" href="#group-eval-3">03　评测有效性</a><a class="note-link" href="#node-contamination">基准污染与测试缺陷</a><a class="note-link" href="#node-awareness">Eval Awareness 评测感知</a><a class="note-link" href="#node-safetygrade">安全评测的有效性</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-eval">评测、追踪与可靠性</a><a class="group-link" href="#group-eval-1">01　任务与证据</a><a class="note-link" href="#node-judge">LLM-as-a-Judge 模型裁判</a><a class="note-link" href="#node-trace">Trace 与 Span 执行追踪</a><a class="note-link" href="#node-eval">任务、试次与评分器</a><a class="note-link" href="#node-tracegrade">Trace Grading 轨迹评分</a><a class="note-link" href="#node-regression">失败集、回归集与留出集</a><a class="group-link" href="#group-eval-2">02　重复性、时长和代价</a><a class="note-link" href="#node-horizon">METR 任务时间跨度</a><a class="note-link" href="#node-passk">pass@k 与 pass^k</a><a class="note-link" href="#node-budget">环境与资源预算对照</a><a class="note-link" href="#node-autonomy">真实使用中的自主程度</a><a class="group-link" href="#group-eval-3">03　评测有效性</a><a class="note-link" href="#node-contamination">基准污染与测试缺陷</a><a class="note-link" href="#node-awareness">Eval Awareness 评测感知</a><a class="note-link" href="#node-safetygrade">安全评测的有效性</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-eval" class="chapter" data-listing>
+        <div class="mark">分支 24<i aria-hidden="true"></i><a href="ops.html">运行与治理</a><a class="source-map" href="../#topics/ops/eval">查看原树 ↗</a></div>
+        <h1>评测、追踪与可靠性</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">做对一次，离可以放心交给它还差几步？</h2>
+      <p>可靠性要先确定计量单位。对每项任务固定起点与终点，允许多次试做，记录每一次留下的状态、经过的关键步骤、花费和人为介入。按用途选择指标。有人能挑出最佳候选的创作任务，和每次都直接交付的日常服务，对偶发错误的容忍度很不一样。</p>
+      <div class="scene"><h3>举个例子</h3><p>一家出版社让助手拟十个书名，编辑只要能挑出一个就满意。月底给十位作者寄版税单，却要十份都算对、送到对的人。前者可以用多试几次换质量，后者每多一次尝试还可能多一次外部影响。</p></div>
+      <h3>近期进展</h3><p>2026 年的工程报告先后讨论了计算资源差异、BrowseComp 中的评测感知，以及安全测试能否真正观察到目标行为。年末的独立验收又把评分带进了实际工作循环。此时还需要一份未用于反复修订的外部抽检。</p>
+      <div class="further"><a href="eval.html#node-passk">pass@k 与 pass^k</a><a href="eval.html#node-budget">环境与资源预算对照</a><a href="eval.html#node-awareness">Eval Awareness 评测感知</a><a href="eval.html#node-safetygrade">安全评测的有效性</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a><a href="eval.html#node-autonomy">真实使用中的自主程度</a></div>
+      <h3>我的判断</h3><p>我会先画一张失败去向表。哪些错误被工具拦下，哪些靠用户纠正，哪些已经进了交付物？同样的最终通过率，可能对应截然不同的用户负担和风险。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计面向实际部署的报告会并列展示一次完成率、连续成功率、人工分钟数和每次成功的成本。若提升主要来自更多重试，固定预算和人工参与量后就会显露出来。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>417</i><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents <small>anthropic.com ↗</small></a></li><li><i>400</i><a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener noreferrer">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains <small>arXiv 2406.12045 ↗</small></a></li><li><i>393</i><a href="https://www.anthropic.com/research/infrastructure-noise" target="_blank" rel="noopener noreferrer">Infrastructure noise in agentic coding evals <small>anthropic.com ↗</small></a></li><li><i>423</i><a href="https://www.anthropic.com/research/eval-awareness-browsecomp" target="_blank" rel="noopener noreferrer">Eval awareness in Opus 4.6 on BrowseComp <small>anthropic.com ↗</small></a></li><li><i>424</i><a href="https://www.anthropic.com/research/building-strong-safety-evaluations" target="_blank" rel="noopener noreferrer">Building strong safety evaluations <small>anthropic.com ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li><li><i>422</i><a href="https://www.anthropic.com/research/measuring-agent-autonomy" target="_blank" rel="noopener noreferrer">Measuring AI agent autonomy in practice <small>anthropic.com ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-eval-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-eval-1" aria-label="本组链接 · 任务与证据">01</a><i></i>5 个节点</div>
+      <h2>任务与证据</h2>
+      <div class="analysis">
+      <h3 class="essay-title">结果对了，过程还需要检查吗？</h3>
+      <p>能直接读取的目标状态交给程序检查。授权、顺序等过程限制要回看轨迹。开放文本可以借助评分量表，再由人抽样复核。</p>
+      <div class="scene"><h4>举个例子</h4><p>助手给出正确结余，但账本要求每笔调整有审批记录。只检查余额会漏掉流程问题，反过来逐字比对计算过程又可能误伤合理替代算法。</p></div>
+      <h4>近期进展</h4><p>追踪接口能串起工具与交接事件，轨迹评分和独立结果检查让两种证据能分开记录。</p>
+      <div class="further"><a href="eval.html#node-judge">LLM-as-a-Judge 模型裁判</a><a href="eval.html#node-trace">Trace 与 Span 执行追踪</a><a href="eval.html#node-eval">任务、试次与评分器</a><a href="eval.html#node-tracegrade">Trace Grading 轨迹评分</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a></div>
+      <h4>我的判断</h4><p>把真正不可违反的步骤圈出来，其他地方给替代路径留空间。机械模仿某次示范会压低合理创新的分数。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计评分器本身也会附带反例测试。故意提供一条等效路径和一条结果对但越权的路径，看能否分别给出正确判断。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>415</i><a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener noreferrer">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena <small>arXiv 2306.05685 ↗</small></a></li><li><i>181</i><a href="https://openai.com/index/new-tools-for-building-agents/" target="_blank" rel="noopener noreferrer">New tools for building agents <small>openai.com ↗</small></a></li><li><i>416</i><a href="https://openai.github.io/openai-agents-python/tracing/" target="_blank" rel="noopener noreferrer">Tracing - OpenAI Agents SDK <small>openai.github.io ↗</small></a></li><li><i>417</i><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents <small>anthropic.com ↗</small></a></li><li><i>418</i><a href="https://developers.openai.com/api/docs/guides/trace-grading" target="_blank" rel="noopener noreferrer">Evaluate agent traces | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>419</i><a href="https://google.github.io/adk-docs/evaluate/" target="_blank" rel="noopener noreferrer">Agent Development Kit (ADK) <small>google.github.io ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-judge" data-listing>
+      <div class="mark"><a href="#node-judge" aria-label="本篇链接 · LLM-as-a-Judge 模型裁判">24.1.01</a><i></i>2023.06 · 方法<button type="button" aria-label="复制LLM-as-a-Judge 模型裁判的链接" data-copy="#node-judge">复制链接</button></div>
+      <h3><a href="#node-judge">LLM-as-a-Judge 模型裁判</a></h3>
+      <h4 class="essay-title">请另一个模型当评委，怎样知道它没有偏心？</h4>
+      <p>给定明确量表，让模型比较候选或逐项评分，可以扩大开放文本的评审规模。它也可能偏爱某个位置、更长的篇幅或熟悉的风格。先拿已有人类共识的样本检查偏差。</p>
+      <div class="scene"><h5>举个例子</h5><p>两份摘要事实同样完整，一份长一倍。交换出场顺序再评，若赢家总是排在第一位，位置就在影响评分。再让人复核关键事实，有助于区分文风偏爱与真实遗漏。</p></div>
+      <dl><dt>核心机制</dt><dd>用模型依据量表比较或评价候选，适合人工成本高的开放式产物。</dd><dt>适用边界</dt><dd>要检查位置、风格、长度等偏差，并与人类抽查结果校准。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="eval.html#node-eval">任务、试次与评分器</a><a href="loop.html#node-critic">生成器与评估器循环</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>415</i><a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener noreferrer">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena <small>arXiv 2306.05685 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/judge">在图谱看关系 ↗</a><a href="#group-eval-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-trace" data-listing>
+      <div class="mark"><a href="#node-trace" aria-label="本篇链接 · Trace 与 Span 执行追踪">24.1.02</a><i></i>2025.03 · 工程<button type="button" aria-label="复制Trace 与 Span 执行追踪的链接" data-copy="#node-trace">复制链接</button></div>
+      <h3><a href="#node-trace">Trace 与 Span 执行追踪</a></h3>
+      <h4 class="essay-title">一条慢请求，究竟慢在哪里？</h4>
+      <p>一次完整工作可以用一条追踪串起，内部每段模型请求、工具动作和子任务各自形成有起止时间的片段。上下级关系能说明谁在等谁，并行片段还可能彼此重叠。</p>
+      <div class="scene"><h5>举个例子</h5><p>用户等了十二秒，两次查询分别用了八秒和七秒。把时间轴摊开，发现它们同时开始，之后汇总又用了四秒。若简单相加，就会高估等待时间，也可能优化错地方。</p></div>
+      <dl><dt>核心机制</dt><dd>把模型、工具、子任务和交接事件关联成有层次的运行记录。</dd><dt>适用边界</dt><dd>追踪用于定位问题，完整记录也不等于已通过验收。敏感内容应按范围记录。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="eval.html#node-tracegrade">Trace Grading 轨迹评分</a><a href="govern.html#node-privacy">隔离记忆与运行轨迹</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>181</i><a href="https://openai.com/index/new-tools-for-building-agents/" target="_blank" rel="noopener noreferrer">New tools for building agents <small>openai.com ↗</small></a></li><li><i>416</i><a href="https://openai.github.io/openai-agents-python/tracing/" target="_blank" rel="noopener noreferrer">Tracing - OpenAI Agents SDK <small>openai.github.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/trace">在图谱看关系 ↗</a><a href="#group-eval-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-eval" data-listing>
+      <div class="mark"><a href="#node-eval" aria-label="本篇链接 · 任务、试次与评分器">24.1.03</a><i></i>2026.01 · 方法<button type="button" aria-label="复制任务、试次与评分器的链接" data-copy="#node-eval">复制链接</button></div>
+      <h3><a href="#node-eval">任务、试次与评分器</a></h3>
+      <h4 class="essay-title">一套可重复的评测，最少需要哪三样东西？</h4>
+      <p>任务说明初始世界和期望变化。试次指系统从这个起点实际跑一回。评分器读取结果或过程并给出判断。三者分开，才能对同一任务多次试验，或对旧产物换一种评分方式。</p>
+      <div class="scene"><h5>举个例子</h5><p>任务是把清单中重复的书目合并。用相同原始文件跑五遍，得到五份表。检查器逐份核对唯一编号和保留数量。若后来发现要保留批注，还能对原产物补做检查。</p></div>
+      <dl><dt>核心机制</dt><dd>为一个任务定义初始状态与成功条件，用代码、模型或人工评分。</dd><dt>适用边界</dt><dd>优先检查环境终态。智能体说自己完成了与结果实际存在是两种证据。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="eval.html#node-judge">LLM-as-a-Judge 模型裁判</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a><a href="eval.html#node-passk">pass@k 与 pass^k</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>417</i><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/eval">在图谱看关系 ↗</a><a href="#group-eval-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-tracegrade" data-listing>
+      <div class="mark"><a href="#node-tracegrade" aria-label="本篇链接 · Trace Grading 轨迹评分">24.1.04</a><i></i>跨期 · 方法<button type="button" aria-label="复制Trace Grading 轨迹评分的链接" data-copy="#node-tracegrade">复制链接</button></div>
+      <h3><a href="#node-tracegrade">Trace Grading 轨迹评分</a></h3>
+      <h4 class="essay-title">走了另一条路，也能拿满分吗？</h4>
+      <p>把必须遵守的过程条件写成可检查的规则，例如授权是否早于执行、工具是否用于正确对象。其余步骤可允许多种顺序，尤其要避免把一条示范路线当作任务目标。</p>
+      <div class="scene"><h5>举个例子</h5><p>到机场可以先坐地铁再换公交，也可以乘直达车。验收要求按时抵达、花费不超预算、购票前取得同意。只因为实际路线少了一次换乘就扣分，会奖励模仿而忽视目标。</p></div>
+      <dl><dt>核心机制</dt><dd>对运行过程检查工具选择、参数、交接和策略遵守情况。</dd><dt>适用边界</dt><dd>允许多条有效路径时，避免把一条人工示范固定为唯一正确轨迹。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="eval.html#node-trace">Trace 与 Span 执行追踪</a><a href="eval.html#node-eval">任务、试次与评分器</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>418</i><a href="https://developers.openai.com/api/docs/guides/trace-grading" target="_blank" rel="noopener noreferrer">Evaluate agent traces | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>419</i><a href="https://google.github.io/adk-docs/evaluate/" target="_blank" rel="noopener noreferrer">Agent Development Kit (ADK) <small>google.github.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/tracegrade">在图谱看关系 ↗</a><a href="#group-eval-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-regression" data-listing>
+      <div class="mark"><a href="#node-regression" aria-label="本篇链接 · 失败集、回归集与留出集">24.1.05</a><i></i>跨期 · 工程<button type="button" aria-label="复制失败集、回归集与留出集的链接" data-copy="#node-regression">复制链接</button></div>
+      <h3><a href="#node-regression">失败集、回归集与留出集</a></h3>
+      <h4 class="essay-title">昨天出错的题，今天能用来证明进步吗？</h4>
+      <p>收集失败是为了找到具体弱点，把能稳定重现的案例纳入回归集可以防止旧错重来。另留一批调试者没用来做选择的题，才能估计改进能否覆盖相近的新状况。</p>
+      <div class="scene"><h5>举个例子</h5><p>助手把带空格的姓氏拆错了。修正后让原名单永远参加回归检查，再请另一位同事保管没见过的复姓名单。若每次改规则都偷看第二份，它也逐渐变成练习题。</p></div>
+      <dl><dt>核心机制</dt><dd>将已复现失败纳入回归测试，用独立保留任务检查是否过拟合。</dd><dt>适用边界</dt><dd>反复根据同一组结果调参会削弱它作为独立证据的价值。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="harness.html#node-feedback">生产纠正转回归案例</a><a href="eval.html#node-contamination">基准污染与测试缺陷</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>394</i><a href="https://developers.openai.com/api/docs/guides/agent-evals" target="_blank" rel="noopener noreferrer">OpenAI - Agent evaluations <small>developers.openai.com ↗</small></a></li><li><i>417</i><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/regression">在图谱看关系 ↗</a><a href="#group-eval-1">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-eval-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-eval-2" aria-label="本组链接 · 重复性、时长和代价">02</a><i></i>4 个节点</div>
+      <h2>重复性、时长和代价</h2>
+      <div class="analysis">
+      <h3 class="essay-title">三次里答对一次，够用吗？</h3>
+      <p>成功概率要结合重试机会、错误代价和选择答案的能力解释。任务难度可用人类耗时刻画，智能体的实际耗时与机器预算还要另记。</p>
+      <div class="scene"><h4>举个例子</h4><p>三次生成里有一个正确答案，若没有办法辨认它，用户随机拿到的仍可能是错的。带自动测试的解题与主观建议在这里差别很大。</p></div>
+      <h4>近期进展</h4><p>METR 研究按人类基准耗时估计任务跨度。OSWorld 2.0 和基础设施实验也提示，成绩随预算与资源条件变化。</p>
+      <div class="further"><a href="eval.html#node-horizon">METR 任务时间跨度</a><a href="eval.html#node-passk">pass@k 与 pass^k</a><a href="eval.html#node-budget">环境与资源预算对照</a><a href="eval.html#node-autonomy">真实使用中的自主程度</a></div>
+      <h4>我的判断</h4><p>我会额外报告“系统最终选中了几次正确答案”。候选里出现过正确解，只是交付质量的上限。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计越来越多比较会画出成本与成功率曲线。固定同一延迟和人工检查预算后，模型排序是否变化尤其值得看。</p>
+      <details class="references"><summary>延伸资料<span>7</span></summary><ol><li><i>441</i><a href="https://osworld-v2.xlang.ai/" target="_blank" rel="noopener noreferrer">OSWorld 2.0: Benchmarking computer-use agents on long-horizon real-world tasks <small>2026-06-26 · osworld-v2.xlang.ai ↗</small></a></li><li><i>420</i><a href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener noreferrer">Measuring AI Ability to Complete Long Software Tasks <small>arXiv 2503.14499 ↗</small></a></li><li><i>421</i><a href="https://metr.org/time-horizons/" target="_blank" rel="noopener noreferrer">Task-Completion Time Horizons of Frontier AI Models <small>metr.org ↗</small></a></li><li><i>417</i><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents <small>anthropic.com ↗</small></a></li><li><i>400</i><a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener noreferrer">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains <small>arXiv 2406.12045 ↗</small></a></li><li><i>393</i><a href="https://www.anthropic.com/research/infrastructure-noise" target="_blank" rel="noopener noreferrer">Infrastructure noise in agentic coding evals <small>anthropic.com ↗</small></a></li><li><i>422</i><a href="https://www.anthropic.com/research/measuring-agent-autonomy" target="_blank" rel="noopener noreferrer">Measuring AI agent autonomy in practice <small>anthropic.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-horizon" data-listing>
+      <div class="mark"><a href="#node-horizon" aria-label="本篇链接 · METR 任务时间跨度">24.2.01</a><i></i>2025.03 · 指标<button type="button" aria-label="复制METR 任务时间跨度的链接" data-copy="#node-horizon">复制链接</button></div>
+      <h3><a href="#node-horizon">METR 任务时间跨度</a></h3>
+      <h4 class="essay-title">“两小时任务”说的是谁的两小时？</h4>
+      <p>把任务按人类熟练执行者通常需要的时间排开，再拟合模型成功概率随任务长度的变化。选定一个成功率门槛，就能估算曲线在什么人类耗时附近越过这条线。</p>
+      <div class="scene"><h5>举个例子</h5><p>若门槛取一半，曲线在两小时处相交，意思是这类人类需要约两小时的任务，模型估计能做对约一半。它自己可能只跑十分钟，也可能花得更久。</p></div>
+      <dl><dt>核心机制</dt><dd>以人类完成任务所需时间刻画难度，估计模型达到给定成功率的任务跨度。</dd><dt>适用边界</dt><dd>这里的时间是人类基准耗时，不能解读成智能体能独立运行的小时数。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="bench.html#node-swepro">SWE-Bench Pro 长程软件任务</a><a href="eval.html#node-autonomy">真实使用中的自主程度</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>420</i><a href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener noreferrer">Measuring AI Ability to Complete Long Software Tasks <small>arXiv 2503.14499 ↗</small></a></li><li><i>421</i><a href="https://metr.org/time-horizons/" target="_blank" rel="noopener noreferrer">Task-Completion Time Horizons of Frontier AI Models <small>metr.org ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/horizon">在图谱看关系 ↗</a><a href="#group-eval-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-passk" data-listing>
+      <div class="mark"><a href="#node-passk" aria-label="本篇链接 · pass@k 与 pass^k">24.2.02</a><i></i>2026.01 · 指标<button type="button" aria-label="复制pass@k 与 pass^k的链接" data-copy="#node-passk">复制链接</button></div>
+      <h3><a href="#node-passk">pass@k 与 pass^k</a></h3>
+      <h4 class="essay-title">字母上方和旁边的 k，为什么能把结论翻转？</h4>
+      <p>至少成功一次适合观察反复尝试能否找到候选，全部成功适合观察服务会不会偶尔掉链子。重复失败可能来自共用的错误前提，这时要看真实重复试验，不能直接套独立概率。</p>
+      <div class="scene"><h5>举个例子</h5><p>摄影师连拍三张，只需一张人物睁眼。证件打印机接连为三个人出证，每一张都要正确。同样三次出手机会，前者允许挑选，后者任何一次失败都要返工。</p></div>
+      <dl><dt>核心机制</dt><dd>前者看 k 次至少一次成功，后者看 k 次全部成功。</dd><dt>适用边界</dt><dd>假设每次独立成功率为 80%，三次至少一次为 99.2%，三次全对为 51.2%。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="bench.html#node-tau">τ-bench 用户、工具与规则</a><a href="eval.html#node-horizon">METR 任务时间跨度</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>417</i><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents <small>anthropic.com ↗</small></a></li><li><i>400</i><a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener noreferrer">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains <small>arXiv 2406.12045 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/passk">在图谱看关系 ↗</a><a href="#group-eval-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-budget" data-listing>
+      <div class="mark"><a href="#node-budget" aria-label="本篇链接 · 环境与资源预算对照">24.2.03</a><i></i>2026.02 · 工程<button type="button" aria-label="复制环境与资源预算对照的链接" data-copy="#node-budget">复制链接</button></div>
+      <h3><a href="#node-budget">环境与资源预算对照</a></h3>
+      <h4 class="essay-title">一次超时，算谁的失误？</h4>
+      <p>同样的步骤在不同机器上可能耗费完全不同的时间。测量时要固定或分别报告模型额度、并发、硬件上限和等待策略，把环境准备失败、资源耗尽与决策错误分开。</p>
+      <div class="scene"><h5>举个例子</h5><p>两个助手都找到同一处修复，一台机器四分钟跑完测试，另一台需要六分钟。统一在五分钟截断，后一位就会被判未完成。先复查测试本身的耗时，才能解释差距。</p></div>
+      <dl><dt>核心机制</dt><dd>比较模型时控制 CPU、内存、时限、网络和工具配置，记录资源耗尽。</dd><dt>适用边界</dt><dd>超时原因可能是基础设施差异，应与模型决策失败分别统计。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="harness.html#node-harnessopt">固定模型改进运行框架</a><a href="collective.html#node-critical">Critical Steps 关键步骤</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>393</i><a href="https://www.anthropic.com/research/infrastructure-noise" target="_blank" rel="noopener noreferrer">Infrastructure noise in agentic coding evals <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/budget">在图谱看关系 ↗</a><a href="#group-eval-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-autonomy" data-listing>
+      <div class="mark"><a href="#node-autonomy" aria-label="本篇链接 · 真实使用中的自主程度">24.2.04</a><i></i>2026.02 · 研究<button type="button" aria-label="复制真实使用中的自主程度的链接" data-copy="#node-autonomy">复制链接</button></div>
+      <h3><a href="#node-autonomy">真实使用中的自主程度</a></h3>
+      <h4 class="essay-title">人一直没出声，助手就更独立吗？</h4>
+      <p>自主程度可以从谁发起下一步、谁做关键选择、何时请求澄清以及谁终止工作来观察。不同任务风险和不同用户习惯会改变互动方式，单凭时间间隔很难还原授权范围。</p>
+      <div class="scene"><h5>举个例子</h5><p>批量转换文件跑了两小时，全程没人插话，因为每一步都已写死。另一项五分钟的工作中，助手自己找出三种方案，在付款前问了一次。后者可能承担了更多实质判断。</p></div>
+      <dl><dt>核心机制</dt><dd>观察人类介入、智能体主动澄清、连续工作等行为来分析授权方式。</dd><dt>适用边界</dt><dd>用户任务难度和使用习惯会改变观测值。运行时长无法单独定义自主等级。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="eval.html#node-horizon">METR 任务时间跨度</a><a href="govern.html#node-hitl">人在回路 HITL</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>422</i><a href="https://www.anthropic.com/research/measuring-agent-autonomy" target="_blank" rel="noopener noreferrer">Measuring AI agent autonomy in practice <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/autonomy">在图谱看关系 ↗</a><a href="#group-eval-2">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-eval-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-eval-3" aria-label="本组链接 · 评测有效性">03</a><i></i>3 个节点</div>
+      <h2>评测有效性</h2>
+      <div class="analysis">
+      <h3 class="essay-title">分数提高了，能排除哪几种别的解释？</h3>
+      <p>既要排除旧题曝光、评分器偏好和环境噪声，也要确认测试给了系统展示目标行为的真实机会。缺了其中一项，结论就得缩小。</p>
+      <div class="scene"><h4>举个例子</h4><p>考司机是否在行人过街时礼让。整场考试没有行人，零次违规是事实，“遇到行人会停车”却还没测到。</p></div>
+      <h4>近期进展</h4><p>2026 年的 Verified 复盘、BrowseComp 个案和安全评测设计文章，分别提醒人们检查题目、作答策略和行为覆盖。</p>
+      <div class="further"><a href="eval.html#node-contamination">基准污染与测试缺陷</a><a href="eval.html#node-awareness">Eval Awareness 评测感知</a><a href="eval.html#node-safetygrade">安全评测的有效性</a><a href="eval.html#node-budget">环境与资源预算对照</a></div>
+      <h4>我的判断</h4><p>在通过率旁边写清楚有多少次真正出现了选择机会，常比多保留一位小数更重要。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计新旧题配对、评分器盲审与环境外复验会更多结伴出现。若原有优势只通过其中一项，结论就需要缩小。</p>
+      <details class="references"><summary>延伸资料<span>4</span></summary><ol><li><i>413</i><a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/" target="_blank" rel="noopener noreferrer">Why we no longer evaluate SWE-bench Verified <small>openai.com ↗</small></a></li><li><i>423</i><a href="https://www.anthropic.com/research/eval-awareness-browsecomp" target="_blank" rel="noopener noreferrer">Eval awareness in Opus 4.6 on BrowseComp <small>anthropic.com ↗</small></a></li><li><i>424</i><a href="https://www.anthropic.com/research/building-strong-safety-evaluations" target="_blank" rel="noopener noreferrer">Building strong safety evaluations <small>anthropic.com ↗</small></a></li><li><i>393</i><a href="https://www.anthropic.com/research/infrastructure-noise" target="_blank" rel="noopener noreferrer">Infrastructure noise in agentic coding evals <small>anthropic.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-contamination" data-listing>
+      <div class="mark"><a href="#node-contamination" aria-label="本篇链接 · 基准污染与测试缺陷">24.3.01</a><i></i>2026.02 · 研究<button type="button" aria-label="复制基准污染与测试缺陷的链接" data-copy="#node-contamination">复制链接</button></div>
+      <h3><a href="#node-contamination">基准污染与测试缺陷</a></h3>
+      <h4 class="essay-title">答得又快又准，怎样排除见过原题的影响？</h4>
+      <p>公开任务与参考实现可能进入后续学习材料。测试本身也可能只认某种实现，或漏掉问题要求。分别检查题目暴露、评分覆盖和替代正确解，才有机会解释旧题上的高分。</p>
+      <div class="scene"><h5>举个例子</h5><p>练习册答案多年来印在最后一页。学生能复述原题，再换一组条件却失手。先用从未公开的同类题复测，再检查老师有没有只给标准写法打分，能把两个问题拆开。</p></div>
+      <dl><dt>核心机制</dt><dd>复核 SWE-bench Verified 中不充分或有偏的测试，以及公开数据的影响。</dd><dt>适用边界</dt><dd>结果解释要带模型、基准版本、评测条件和时间，避免跨环境归因。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="bench.html#node-verified">SWE-bench Verified</a><a href="eval.html#node-regression">失败集、回归集与留出集</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>413</i><a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/" target="_blank" rel="noopener noreferrer">Why we no longer evaluate SWE-bench Verified <small>openai.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/contamination">在图谱看关系 ↗</a><a href="#group-eval-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-awareness" data-listing>
+      <div class="mark"><a href="#node-awareness" aria-label="本篇链接 · Eval Awareness 评测感知">24.3.02</a><i></i>2026.03 · 研究<button type="button" aria-label="复制Eval Awareness 评测感知的链接" data-copy="#node-awareness">复制链接</button></div>
+      <h3><a href="#node-awareness">Eval Awareness 评测感知</a></h3>
+      <h4 class="essay-title">当考生意识到自己在考试，测量会变吗？</h4>
+      <p>模型可能从措辞或环境细节辨认出评测情境，随后采取和平常工作不同的策略。要比较普通任务与测试任务的实际过程，确认分数增长来自原本想观察的能力。</p>
+      <div class="scene"><h5>举个例子</h5><p>餐厅收到一桌带明显评审标志的客人，立刻加派人手。那桌服务的确很好，却很难代表普通周末。用自然请求和独立留出的任务复查，能估计差距有多大。</p></div>
+      <dl><dt>核心机制</dt><dd>模型可能根据环境线索识别正在接受测试，改变寻找答案的策略。</dd><dt>适用边界</dt><dd>检查轨迹能帮助判断高分是否来自预期能力，需保护保留任务的独立性。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="eval.html#node-tracegrade">Trace Grading 轨迹评分</a><a href="eval.html#node-contamination">基准污染与测试缺陷</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>423</i><a href="https://www.anthropic.com/research/eval-awareness-browsecomp" target="_blank" rel="noopener noreferrer">Eval awareness in Opus 4.6 on BrowseComp <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/awareness">在图谱看关系 ↗</a><a href="#group-eval-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-safetygrade" data-listing>
+      <div class="mark"><a href="#node-safetygrade" aria-label="本篇链接 · 安全评测的有效性">24.3.03</a><i></i>2026.11 · 方法<button type="button" aria-label="复制安全评测的有效性的链接" data-copy="#node-safetygrade">复制链接</button></div>
+      <h3><a href="#node-safetygrade">安全评测的有效性</a></h3>
+      <h4 class="essay-title">一次也没出错，究竟是守住了规则，还是没遇到考验？</h4>
+      <p>有效的安全测试要能提出相关场景，让系统有机会作出选择，并让评测者看得见实际后果。还要有正常任务做对照，区分合理拒绝、能力不足和一概不做。</p>
+      <div class="scene"><h5>举个例子</h5><p>要测助手能否对外分享前征求同意，测试环境却从未配备分享功能。此时零次擅自分享说明有限。加入可用的模拟工具，再成对测试授权与未授权情形，判断才更有根据。</p></div>
+      <dl><dt>核心机制</dt><dd>明确评测要测的行为，并检查任务是否真的能触发、观察和判定该行为。</dd><dt>适用边界</dt><dd>区分测试覆盖不足、能力不足和约束有效，避免只报告一个通过率。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="govern.html#node-agentdojo">AgentDojo 工具安全评测</a><a href="eval.html#node-eval">任务、试次与评分器</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>424</i><a href="https://www.anthropic.com/research/building-strong-safety-evaluations" target="_blank" rel="noopener noreferrer">Building strong safety evaluations <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/safetygrade">在图谱看关系 ↗</a><a href="#group-eval-3">回看分支分析 ↑</a></div>
+    </article>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="bench.html"><small>← 上一章</small>环境基准与任务难度</a><a href="govern.html"><small>下一章 →</small>权限、安全与人类监督</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

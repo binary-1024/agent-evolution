@@ -1,0 +1,144 @@
+[
+  {
+    "id": "gem25",
+    "num": 433,
+    "title": "Gemini Robotics 2.5 accelerates real-world general dexterity",
+    "date": "2026-11-10",
+    "url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
+    "site": "deepmind.google",
+    "sections": [
+      "build",
+      "embodied",
+      "embodied/3",
+      "compare-embody",
+      "compare-embody/3",
+      "compare-embody/4",
+      "era-state/4"
+    ]
+  },
+  {
+    "id": "pi07",
+    "num": 434,
+    "title": "π0.7: a Steerable Model with Emergent Capabilities",
+    "date": "2026-04-16",
+    "url": "https://www.pi.website/blog/pi07",
+    "site": "pi.website",
+    "sections": [
+      "embodied/2",
+      "embodied/3",
+      "compare-embody",
+      "compare-embody/3"
+    ]
+  },
+  {
+    "id": "pimem",
+    "num": 435,
+    "title": "VLAs with Long and Short-Term Memory",
+    "date": "2026-03-03",
+    "url": "https://www.pi.website/research/memory",
+    "site": "pi.website",
+    "sections": [
+      "embodied",
+      "embodied/2",
+      "compare-embody/4"
+    ]
+  },
+  {
+    "id": "gemguard",
+    "num": 436,
+    "title": "Bringing real-time security oversight to AI agents",
+    "date": "2026-12-21",
+    "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+    "site": "deepmind.google",
+    "sections": [
+      "govern",
+      "govern/2",
+      "ops",
+      "compare-decide",
+      "compare-runtime",
+      "compare-runtime/3",
+      "era-distributed",
+      "era-managed/4"
+    ]
+  },
+  {
+    "id": "plans",
+    "num": 437,
+    "title": "Speeding up planning decisions with AI",
+    "date": "2026-10-31",
+    "url": "https://deepmind.google/blog/speeding-up-planning-decisions-with-ai/",
+    "site": "deepmind.google",
+    "sections": [
+      "applications",
+      "applications/1"
+    ]
+  },
+  {
+    "id": "antjudge",
+    "num": 438,
+    "title": "How AI agents shape experts’ judgment calls",
+    "date": "2026-10-27",
+    "url": "https://www.anthropic.com/research/agents-judgment-calls",
+    "site": "anthropic.com",
+    "sections": [
+      "applications/2",
+      "govern/3"
+    ]
+  },
+  {
+    "id": "antmulti",
+    "num": 439,
+    "title": "The political economy of multi-agent governance",
+    "date": "2026-12-09",
+    "url": "https://www.anthropic.com/research/multi-agent-governance",
+    "site": "anthropic.com",
+    "sections": [
+      "compare-swarm/1"
+    ]
+  },
+  {
+    "id": "oslive",
+    "num": 440,
+    "title": "OSWorld · 2.0 release announcement",
+    "date": "2026-06-26",
+    "url": "https://os-world.github.io/",
+    "site": "os-world.github.io",
+    "sections": [
+      "bench",
+      "bench/1",
+      "compare-embody/2",
+      "compare-measure/2"
+    ]
+  },
+  {
+    "id": "osv2",
+    "num": 441,
+    "title": "OSWorld 2.0: Benchmarking computer-use agents on long-horizon real-world tasks",
+    "date": "2026-06-26",
+    "url": "https://osworld-v2.xlang.ai/",
+    "site": "osworld-v2.xlang.ai",
+    "sections": [
+      "bench",
+      "bench/1",
+      "eval/2",
+      "compare-embody",
+      "compare-embody/2",
+      "compare-embody/4",
+      "compare-measure",
+      "compare-measure/2"
+    ]
+  },
+  {
+    "id": "tau3",
+    "num": 442,
+    "title": "τ-bench 2.0 · Multilingual text and full-duplex voice",
+    "date": "",
+    "url": "https://github.com/sierra-research/tau2-bench",
+    "site": "github.com",
+    "sections": [
+      "bench",
+      "bench/2",
+      "compare-measure/2"
+    ]
+  }
+]

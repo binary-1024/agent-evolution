@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>协议、托管与记忆巩固 · Agent Atlas 研读手册</title><meta name="description" content="平台接手越来越多工作，应用还必须握住什么？ 2026 年下半年，协议更新、托管运行、后台记忆与异构调度同时推进。工具可以稍后返回，任务可以换环境继续，经验可以在用户离线时整理，结果还可以由另一位评估者检查。它们共同延长了一次委托的…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/era-managed.html"><meta property="og:title" content="协议、托管与记忆巩固 · Agent Atlas 研读手册"><meta property="og:description" content="平台接手越来越多工作，应用还必须握住什么？ 2026 年下半年，协议更新、托管运行、后台记忆与异构调度同时推进。工具可以稍后返回，任务可以换环境继续，经验可以在用户离线时整理，结果还可以由另一位评估者检查。它们共同延长了一次委托的…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/era-managed.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="base"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-era-managed">协议、托管与记忆巩固</a><a class="group-link" href="#group-era-managed-1">01　协议版本与开放治理</a><a class="group-link" href="#group-era-managed-2">02　交互、托管与独立验收</a><a class="group-link" href="#group-era-managed-3">03　多域训练与异构执行</a><a class="group-link" href="#group-era-managed-4">04　记忆维护和运行边界</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-era-managed">协议、托管与记忆巩固</a><a class="group-link" href="#group-era-managed-1">01　协议版本与开放治理</a><a class="group-link" href="#group-era-managed-2">02　交互、托管与独立验收</a><a class="group-link" href="#group-era-managed-3">03　多域训练与异构执行</a><a class="group-link" href="#group-era-managed-4">04　记忆维护和运行边界</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-era-managed" class="chapter" data-listing>
+        <div class="mark">年代 13 · 2026 下半年<i aria-hidden="true"></i><a class="source-map" href="../#era/managed">查看原树 ↗</a></div>
+        <h1>协议、托管与记忆巩固</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">平台接手越来越多工作，应用还必须握住什么？</h2>
+      <p>2026 年下半年，协议更新、托管运行、后台记忆与异构调度同时推进。工具可以稍后返回，任务可以换环境继续，经验可以在用户离线时整理，结果还可以由另一位评估者检查。它们共同延长了一次委托的影响。应用仍要说清原意、有效期和最后由谁承担判断。</p>
+      <div class="scene"><h3>举个例子</h3><p>委托助手在一周内找三家印厂打样，前两天收到两份报价，第三天用户改了纸张。此后返回的旧报价要标出适用版本，已形成的偏好要能更正，最后验收也要对照新纸张。只保存“找三份报价”会让整个系统一起做错。</p></div>
+      <h3>近期进展</h3><p>7 月的 MCP 版本调整了多轮交互和任务扩展。9 月 OpenAI Agents API 进入公测。11 月 Anthropic 讨论离线整理记忆的实验。12 月 Kimi 展示异构分工，OpenAI 的 Outcomes 也提供了独立检查与限轮修订。</p>
+      <div class="further"><a href="protocol.html#node-mcp26">MCP 2026-07-28 版本</a><a href="runtime.html#node-agentapi">OpenAI Agents API</a><a href="memory.html#node-dream">Claude 记忆巩固实验</a><a href="collective.html#node-kimi32">K3.1 Pro 与 K3.2 Flash 分工</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a></div>
+      <h3>我的判断</h3><p>我会给任务保留一份能追溯的目标版本。拥有更大的上下文、更耐久的会话和更多执行者，都可能放大一个已经过期的目标。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>预计长任务服务会把目标变更一路传到分支、记忆和验收。中途撤回一个条件，若全部后续产物都能指出遵循了哪一版，便是明确进展。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>240</i><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" target="_blank" rel="noopener noreferrer">The 2026-07-28 Model Context Protocol Specification <small>blog.modelcontextprotocol.io ↗</small></a></li><li><i>237</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noopener noreferrer">MCP 2026-07-28 - Key changes <small>modelcontextprotocol.io ↗</small></a></li><li><i>383</i><a href="https://openai.com/index/introducing-the-agents-api/" target="_blank" rel="noopener noreferrer">Introducing the Agents API <small>openai.com ↗</small></a></li><li><i>384</i><a href="https://developers.openai.com/api/docs/guides/agents-api/overview" target="_blank" rel="noopener noreferrer">OpenAI Agents API - Overview <small>developers.openai.com ↗</small></a></li><li><i>136</i><a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener noreferrer">The components of agent memory <small>anthropic.com ↗</small></a></li><li><i>217</i><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash" target="_blank" rel="noopener noreferrer">Kimi K3.2 Flash Tech Blog: Cost-Efficient and Fast AI <small>kimi.com ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-era-managed-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-era-managed-1" aria-label="本组链接 · 协议版本与开放治理">01</a><i></i>5 个节点</div>
+      <h2>协议版本与开放治理</h2>
+      <div class="analysis">
+      <h3 class="essay-title">同在一个基金会，协议就能互相代替吗？</h3>
+      <p>协议规定交互对象，扩展声明可选能力，治理组织维护协作过程。相同归属不会抹掉工具调用、智能体任务和技能目录之间的界线。</p>
+      <div class="scene"><h4>举个例子</h4><p>图书馆同时管理书目、借阅和馆际调拨规则。知道一本书在哪个书架，不等于已经借到它。</p></div>
+      <h4>近期进展</h4><p>7 月 MCP 发布新版多轮请求机制，并将长任务放进扩展。8 月 A2A 加入 AAIF。10 月，Anthropic 宣布将 Agent Skills 规范贡献给基金会。</p>
+      <div class="further"><a href="protocol.html#node-mcp26">MCP 2026-07-28 版本</a><a href="protocol.html#node-mrtr">MRTR 多轮请求</a><a href="protocol.html#node-mcptask">MCP Tasks 扩展</a><a href="protocol.html#node-a2afnd">A2A 加入 AAIF</a><a href="skill.html#node-aaifskill">技能规范加入 AAIF</a></div>
+      <h4>我的判断</h4><p>看兼容性先找双方声明的版本和能力，再查组织名称。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计公共测试会更常检验缺少某个扩展时能否退回可用流程，并清楚告知调用方限制。</p>
+      <details class="references"><summary>延伸资料<span>5</span></summary><ol><li><i>240</i><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" target="_blank" rel="noopener noreferrer">The 2026-07-28 Model Context Protocol Specification <small>blog.modelcontextprotocol.io ↗</small></a></li><li><i>237</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noopener noreferrer">MCP 2026-07-28 - Key changes <small>modelcontextprotocol.io ↗</small></a></li><li><i>241</i><a href="https://modelcontextprotocol.io/extensions/tasks/overview" target="_blank" rel="noopener noreferrer">MCP Tasks - Official extension <small>modelcontextprotocol.io ↗</small></a></li><li><i>251</i><a href="https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/" target="_blank" rel="noopener noreferrer">A New Chapter for A2A: Joining the Agentic AI Foundation <small>a2a-protocol.org ↗</small></a></li><li><i>295</i><a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">Donating Agent Skills to the Agentic AI Foundation <small>anthropic.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="protocol.html#node-mcp26"><span>MCP 2026-07-28 版本</span><time>2026.07</time></a></li><li><a href="protocol.html#node-mrtr"><span>MRTR 多轮请求</span><time>2026.07</time></a></li><li><a href="protocol.html#node-mcptask"><span>MCP Tasks 扩展</span><time>2026.07</time></a></li><li><a href="protocol.html#node-a2afnd"><span>A2A 加入 AAIF</span><time>2026.08</time></a></li><li><a href="skill.html#node-aaifskill"><span>技能规范加入 AAIF</span><time>2026.10</time></a></li></ul>
+    </section><section id="group-era-managed-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-era-managed-2" aria-label="本组链接 · 交互、托管与独立验收">02</a><i></i>4 个节点</div>
+      <h2>交互、托管与独立验收</h2>
+      <div class="analysis">
+      <h3 class="essay-title">用户中途改口，最后那位评委听见了吗？</h3>
+      <p>实时交互负责接收更改，托管会话维护过程，按需选材影响执行者能读到的内容，独立验收检查当前产物。这几处可能对目标有不同理解。</p>
+      <div class="scene"><h4>举个例子</h4><p>要求先做十页讲义，后来改成六页。执行者已按新要求精简，验收仍按十页打分，就会让下一轮重新加回删掉的内容。</p></div>
+      <h4>近期进展</h4><p>实时打断、Agents API、Cascade 和 Outcomes 展示了这条工作线上的不同能力，接入时仍要自行核对版本传递。</p>
+      <div class="further"><a href="interface.html#node-live">实时输入与打断处理</a><a href="runtime.html#node-agentapi">OpenAI Agents API</a><a href="harness.html#node-cascade">Manus 2.0 Cascade</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a></div>
+      <h4>我的判断</h4><p>独立检查最需要共享的是最新目标，最值得保持独立的是对产物的判断。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计验收会绑定目标版本。开始前临时改一个标准，检查新旧结果能否分别标注，过期的修订要求是否停止。</p>
+      <details class="references"><summary>延伸资料<span>7</span></summary><ol><li><i>264</i><a href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/" target="_blank" rel="noopener noreferrer">How we built a realtime system for responsive voice AI in six months <small>openai.com ↗</small></a></li><li><i>383</i><a href="https://openai.com/index/introducing-the-agents-api/" target="_blank" rel="noopener noreferrer">Introducing the Agents API <small>openai.com ↗</small></a></li><li><i>384</i><a href="https://developers.openai.com/api/docs/guides/agents-api/overview" target="_blank" rel="noopener noreferrer">OpenAI Agents API - Overview <small>developers.openai.com ↗</small></a></li><li><i>391</i><a href="https://manus.im/blog/introducing-manus-2-0" target="_blank" rel="noopener noreferrer">Introducing Manus 2.0 <small>manus.im ↗</small></a></li><li><i>194</i><a href="https://manus.im/blog/" target="_blank" rel="noopener noreferrer">Manus - Product and engineering archive <small>manus.im ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="interface.html#node-live"><span>实时输入与打断处理</span><time>2026.08</time></a></li><li><a href="runtime.html#node-agentapi"><span>OpenAI Agents API</span><time>2026.09</time></a></li><li><a href="harness.html#node-cascade"><span>Manus 2.0 Cascade</span><time>2026.09</time></a></li><li><a href="loop.html#node-outcomes"><span>Outcomes 独立验收</span><time>2026.12</time></a></li></ul>
+    </section><section id="group-era-managed-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-era-managed-3" aria-label="本组链接 · 多域训练与异构执行">03</a><i></i>2 个节点</div>
+      <h2>多域训练与异构执行</h2>
+      <div class="analysis">
+      <h3 class="essay-title">一个模型学很多任务，和一群模型分头做事，能同时成立吗？</h3>
+      <p>联合训练影响单个模型能承担的任务范围，异构执行在任务发生时决定哪部分交给哪种模型。前者改变候选能力，后者组织现有能力。</p>
+      <div class="scene"><h4>举个例子</h4><p>全科医生也可以把一批影像交给专科复核。通用训练让他更会判断何时需要转诊。</p></div>
+      <h4>近期进展</h4><p>Kimi 在 10 月介绍 K3.1 Pro 的多域联合训练，12 月给出与 K3.2 Flash 配合进行并行探索的案例。厂商案例仍需在具体任务上对照。</p>
+      <div class="further"><a href="training.html#node-jointrl">Kimi K3.1 Pro 多域联合训练</a><a href="collective.html#node-kimi32">K3.1 Pro 与 K3.2 Flash 分工</a><a href="collective.html#node-critical">Critical Steps 关键步骤</a></div>
+      <h4>我的判断</h4><p>分工的瓶颈可能在识别难题。如果困难样本被当成简单样本，节约的成本会被返工吞掉。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计分流会更多利用阶段性失败信号。比较全程单模型与动态升级方案的延迟、费用和漏错率就能检验。</p>
+      <details class="references"><summary>延伸资料<span>3</span></summary><ol><li><i>285</i><a href="https://www.kimi.com/en/blog/kimi-k3-1-pro" target="_blank" rel="noopener noreferrer">Kimi K3.1 Pro Tech Blog: Advancing Open Intelligence <small>kimi.com ↗</small></a></li><li><i>217</i><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash" target="_blank" rel="noopener noreferrer">Kimi K3.2 Flash Tech Blog: Cost-Efficient and Fast AI <small>kimi.com ↗</small></a></li><li><i>214</i><a href="https://www.kimi.com/blog/kimi-k2-5.html" target="_blank" rel="noopener noreferrer">Kimi K2.5 Tech Blog: Visual Agentic Intelligence <small>kimi.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="training.html#node-jointrl"><span>Kimi K3.1 Pro 多域联合训练</span><time>2026.10</time></a></li><li><a href="collective.html#node-kimi32"><span>K3.1 Pro 与 K3.2 Flash 分工</span><time>2026.12</time></a></li></ul>
+    </section><section id="group-era-managed-4" class="sub" data-listing>
+      <div class="mark"><a href="#group-era-managed-4" aria-label="本组链接 · 记忆维护和运行边界">04</a><i></i>3 个节点</div>
+      <h2>记忆维护和运行边界</h2>
+      <div class="analysis">
+      <h3 class="essay-title">记忆在后台变化，谁来检查变化是否合适？</h3>
+      <p>离线整理让旧经验在任务结束后仍能影响未来。运行边界控制可以接触的资料，评测则要确认更新后的行为符合预期。</p>
+      <div class="scene"><h4>举个例子</h4><p>上次出差临时住在机场旁，回顾时把它归成“长期偏爱机场酒店”，下一次推荐便会偏离真实需要。</p></div>
+      <h4>近期进展</h4><p>11 月的 Claude 记忆研究、安全评测文章与沙箱工程说明分别讨论整理、验证和隔离。12 月 Google DeepMind 还披露了行动前实时监督的早期评估。</p>
+      <div class="further"><a href="memory.html#node-dream">Claude 记忆巩固实验</a><a href="eval.html#node-safetygrade">安全评测的有效性</a><a href="govern.html#node-scopeperm">执行隔离与最小权限</a><a href="govern.html#node-privacy">隔离记忆与运行轨迹</a></div>
+      <h4>我的判断</h4><p>记忆写入本身也会改变未来行为，值得和一次外部写入一样保留更正路径。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计用户会更常看到一条偏好的出处与生效范围。删除或纠正后，可用相邻任务复测旧结论是否仍在影响选择。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>436</i><a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener noreferrer">Bringing real-time security oversight to AI agents <small>2026-12-21 · deepmind.google ↗</small></a></li><li><i>136</i><a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener noreferrer">The components of agent memory <small>anthropic.com ↗</small></a></li><li><i>424</i><a href="https://www.anthropic.com/research/building-strong-safety-evaluations" target="_blank" rel="noopener noreferrer">Building strong safety evaluations <small>anthropic.com ↗</small></a></li><li><i>381</i><a href="https://openai.com/index/inside-the-codex-sandbox/" target="_blank" rel="noopener noreferrer">Inside the Codex sandbox <small>openai.com ↗</small></a></li><li><i>428</i><a href="https://www.anthropic.com/research/how-we-contain-claude" target="_blank" rel="noopener noreferrer">How we contain Claude across products <small>anthropic.com ↗</small></a></li><li><i>363</i><a href="https://docs.openclaw.ai/concepts/session" target="_blank" rel="noopener noreferrer">Session management · OpenClaw <small>docs.openclaw.ai ↗</small></a></li><li><i>416</i><a href="https://openai.github.io/openai-agents-python/tracing/" target="_blank" rel="noopener noreferrer">Tracing - OpenAI Agents SDK <small>openai.github.io ↗</small></a></li><li><i>128</i><a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/" target="_blank" rel="noopener noreferrer">Memory and new controls for ChatGPT <small>openai.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="memory.html#node-dream"><span>Claude 记忆巩固实验</span><time>2026.11</time></a></li><li><a href="eval.html#node-safetygrade"><span>安全评测的有效性</span><time>2026.11</time></a></li><li><a href="govern.html#node-scopeperm"><span>执行隔离与最小权限</span><time>2026.11</time></a></li></ul>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="era-scaling.html"><small>← 上一章</small>并行调度与长程运行框架</a><a href="era-shared.html"><small>下一章 →</small>通用构型与工程实践</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>决策与模型基础 · Agent Atlas 研读手册</title><meta name="description" content="从“我看到了什么”到“我该做什么” 一台智能体总要跨过一道缝隙。它眼前只有有限线索，行动后果却落在更大的世界里。反馈用后来的观察修正判断，规划在行动前试走可能路径，学习让经历改变下一次决策，语言模型又让指令、代码和图像成为…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/base.html"><meta property="og:title" content="决策与模型基础 · Agent Atlas 研读手册"><meta property="og:description" content="从“我看到了什么”到“我该做什么” 一台智能体总要跨过一道缝隙。它眼前只有有限线索，行动后果却落在更大的世界里。反馈用后来的观察修正判断，规划在行动前试走可能路径，学习让经历改变下一次决策，语言模型又让指令、代码和图像成为…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/base.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="base"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-base">决策与模型基础</a><a class="group-link" href="agent.html">智能体的基本构型</a><a class="group-link" href="control.html">经典智能体与规划</a><a class="group-link" href="learning.html">强化学习与世界模型</a><a class="group-link" href="language.html">语言模型与行动接口</a><a class="group-link" href="reason.html">推理、分解与搜索</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-base">决策与模型基础</a><a class="group-link" href="agent.html">智能体的基本构型</a><a class="group-link" href="control.html">经典智能体与规划</a><a class="group-link" href="learning.html">强化学习与世界模型</a><a class="group-link" href="language.html">语言模型与行动接口</a><a class="group-link" href="reason.html">推理、分解与搜索</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-base" class="chapter" data-listing>
+        <div class="mark">主干 01<i aria-hidden="true"></i><a class="source-map" href="../#topics/base">查看原树 ↗</a></div>
+        <h1>决策与模型基础</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">从“我看到了什么”到“我该做什么”</h2>
+      <p>一台智能体总要跨过一道缝隙。它眼前只有有限线索，行动后果却落在更大的世界里。反馈用后来的观察修正判断，规划在行动前试走可能路径，学习让经历改变下一次决策，语言模型又让指令、代码和图像成为可以组合的线索。读这一部分时，始终可以沿着“信息从哪里来，决定根据什么作出”两条线往下找。</p>
+      <div class="scene"><h3>举个例子</h3><p>半夜醒来听见水声。你先判断是窗外下雨还是厨房漏水，再决定开灯、关阀门或回去睡觉。若地板正在积水，先关阀门比细查管道型号重要。修好以后，你记住这段经历，下次出门前会多检查一个地方。这个小场景里同时有不完全观察、信息收集、风险偏好、动作和经验更新。</p></div>
+      <h3>近期进展</h3><p>策略学习、试时推理和工具反馈开始在同一任务中并用。多域联合训练试图把经验重用到不同任务，实时多模态接口不断带来新的观察，独立验收则为行动结果引入另一条判断路径。经典的状态与目标问题并没有消失。</p>
+      <div class="further"><a href="agent.html#node-rational">理性智能体 Rational Agent</a><a href="learning.html#node-pomdp">POMDP 部分可观测决策</a><a href="reason.html#node-testtime">按难度分配推理计算</a><a href="interface.html#node-live">实时输入与打断处理</a><a href="training.html#node-jointrl">Kimi K3.1 Pro 多域联合训练</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a></div>
+      <h3>我的判断</h3><p>真正容易被忽略的是“观察也有代价”。读完整本手册、先问用户一句、请另一个模型复核，都是用时间换信息的动作。判断它们是否值得，应当看这条信息能否改变选择。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计能表达不确定性、主动选择核实方式的系统会更受重视。在同样的准确率要求下，若系统能把昂贵的复核集中在少数关键分歧上，又不会漏掉高代价错误，就能看见这种能力的价值。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>002</i><a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, 4e, Chapter 2 - Intelligent Agents <small>aima.cs.berkeley.edu ↗</small></a></li><li><i>001</i><a href="https://aima.cs.berkeley.edu/slides-pdf/chapter02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, Chapter 2 - Intelligent Agents (slides) <small>aima.cs.berkeley.edu ↗</small></a></li><li><i>029</i><a href="https://doi.org/10.1016/S0004-3702(98)00023-X" target="_blank" rel="noopener noreferrer">Planning and acting in partially observable stochastic domains <small>doi 10.1016/S0004-3702(98)00023-X ↗</small></a></li><li><i>067</i><a href="https://arxiv.org/abs/2408.03314" target="_blank" rel="noopener noreferrer">Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters <small>arXiv 2408.03314 ↗</small></a></li><li><i>264</i><a href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/" target="_blank" rel="noopener noreferrer">How we built a realtime system for responsive voice AI in six months <small>openai.com ↗</small></a></li><li><i>285</i><a href="https://www.kimi.com/en/blog/kimi-k3-1-pro" target="_blank" rel="noopener noreferrer">Kimi K3.1 Pro Tech Blog: Advancing Open Intelligence <small>kimi.com ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      </header><div class="rows"><a href="agent.html" data-tone="base">
+      <span>分支 01</span><div><b>智能体的基本构型</b><small>一台会聊天的机器，什么时候开始像个办事人？</small></div><em>↗</em></a><a href="control.html" data-tone="base">
+      <span>分支 02</span><div><b>经典智能体与规划</b><small>导航软件说“重新规划路线”的那一刻，究竟发生了什么？</small></div><em>↗</em></a><a href="learning.html" data-tone="base">
+      <span>分支 03</span><div><b>强化学习与世界模型</b><small>能在脑中预演的事，还要亲自试多少次？</small></div><em>↗</em></a><a href="language.html" data-tone="base">
+      <span>分支 04</span><div><b>语言模型与行动接口</b><small>一句人话，怎样穿过模型抵达现实？</small></div><em>↗</em></a><a href="reason.html" data-tone="base">
+      <span>分支 05</span><div><b>推理、分解与搜索</b><small>多想一会儿，什么时候真的有用？</small></div><em>↗</em></a></div>
+      <nav class="sequence" aria-label="章节翻页"><a href="index.html#chapter-prelude"><small>← 上一章</small>从反馈到协作</a><a href="agent.html"><small>下一章 →</small>智能体的基本构型</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

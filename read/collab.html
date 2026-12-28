@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多智能体组织与协作 · Agent Atlas 研读手册</title><meta name="description" content="给团队多加一个人，什么时候反而拖慢了所有人？ 多智能体协作能把不同证据、不同工具和不同工作记忆分开处理，也让团队多了一道新题。谁负责定义任务，成员之间交换什么，发现冲突谁来裁决，最终由谁面对用户？把一个角色改成五个名字很容易，把五份…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/collab.html"><meta property="og:title" content="多智能体组织与协作 · Agent Atlas 研读手册"><meta property="og:description" content="给团队多加一个人，什么时候反而拖慢了所有人？ 多智能体协作能把不同证据、不同工具和不同工作记忆分开处理，也让团队多了一道新题。谁负责定义任务，成员之间交换什么，发现冲突谁来裁决，最终由谁面对用户？把一个角色改成五个名字很容易，把五份…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/collab.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="org"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-collab">多智能体组织与协作</a><a class="group-link" href="#group-collab-1">01　对话与组织结构</a><a class="note-link" href="#node-camel">CAMEL 角色扮演</a><a class="note-link" href="#node-debate">Multi-Agent Debate 多方辩论</a><a class="note-link" href="#node-chatdev">ChatDev 软件团队</a><a class="note-link" href="#node-metagpt">MetaGPT 与 SOP</a><a class="note-link" href="#node-autogen">AutoGen 可对话智能体</a><a class="note-link" href="#node-moa">Mixture-of-Agents 分层聚合</a><a class="note-link" href="#node-crew">CrewAI 分工流程</a><a class="group-link" href="#group-collab-2">02　控制权与信息边界</a><a class="note-link" href="#node-ledger">Magentic-One 双层账本</a><a class="note-link" href="#node-sdk">OpenAI Agents SDK</a><a class="note-link" href="#node-manager">主管委派 Agents as Tools</a><a class="note-link" href="#node-handoff">Handoff 控制权交接</a><a class="note-link" href="#node-subagent">Subagent 独立子上下文</a><a class="note-link" href="#node-msft">Microsoft Agent Framework</a><a class="group-link" href="#group-collab-3">03　团队执行与故障</a><a class="note-link" href="#node-mapfail">MAST 多智能体失败分类</a><a class="note-link" href="#node-researchmulti">并行研究与证据汇总</a><a class="note-link" href="#node-wide">Manus Wide Research</a><a class="note-link" href="#node-scaling">多智能体扩展规律</a><a class="note-link" href="#node-cursor">Cursor 规划者与执行者</a><a class="note-link" href="#node-cteam">Claude Code Agent Teams</a><a class="note-link" href="#node-compiler">并行编译器项目</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-collab">多智能体组织与协作</a><a class="group-link" href="#group-collab-1">01　对话与组织结构</a><a class="note-link" href="#node-camel">CAMEL 角色扮演</a><a class="note-link" href="#node-debate">Multi-Agent Debate 多方辩论</a><a class="note-link" href="#node-chatdev">ChatDev 软件团队</a><a class="note-link" href="#node-metagpt">MetaGPT 与 SOP</a><a class="note-link" href="#node-autogen">AutoGen 可对话智能体</a><a class="note-link" href="#node-moa">Mixture-of-Agents 分层聚合</a><a class="note-link" href="#node-crew">CrewAI 分工流程</a><a class="group-link" href="#group-collab-2">02　控制权与信息边界</a><a class="note-link" href="#node-ledger">Magentic-One 双层账本</a><a class="note-link" href="#node-sdk">OpenAI Agents SDK</a><a class="note-link" href="#node-manager">主管委派 Agents as Tools</a><a class="note-link" href="#node-handoff">Handoff 控制权交接</a><a class="note-link" href="#node-subagent">Subagent 独立子上下文</a><a class="note-link" href="#node-msft">Microsoft Agent Framework</a><a class="group-link" href="#group-collab-3">03　团队执行与故障</a><a class="note-link" href="#node-mapfail">MAST 多智能体失败分类</a><a class="note-link" href="#node-researchmulti">并行研究与证据汇总</a><a class="note-link" href="#node-wide">Manus Wide Research</a><a class="note-link" href="#node-scaling">多智能体扩展规律</a><a class="note-link" href="#node-cursor">Cursor 规划者与执行者</a><a class="note-link" href="#node-cteam">Claude Code Agent Teams</a><a class="note-link" href="#node-compiler">并行编译器项目</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-collab" class="chapter" data-listing>
+        <div class="mark">分支 12<i aria-hidden="true"></i><a href="org.html">组织与互操作</a><a class="source-map" href="../#topics/org/collab">查看原树 ↗</a></div>
+        <h1>多智能体组织与协作</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">给团队多加一个人，什么时候反而拖慢了所有人？</h2>
+      <p>多智能体协作能把不同证据、不同工具和不同工作记忆分开处理，也让团队多了一道新题。谁负责定义任务，成员之间交换什么，发现冲突谁来裁决，最终由谁面对用户？把一个角色改成五个名字很容易，把五份结果重新拼成一个正确答案才难。</p>
+      <div class="scene"><h3>举个例子</h3><p>你要调查一家连锁餐厅为何客流下降。财务、门店和顾客访谈可以同时展开。若三路各用不同的“客流”定义，财务统计订单、门店统计进门人数、访谈统计回头客，即使三份报告分别准确，也无法直接相加。分工前先约定口径，分工后再找矛盾。</p></div>
+      <h3>近期进展</h3><p>《Towards a Science of Scaling Agent Systems》在给定模型、工具与评测任务下发现，协作对可拆分财务推理和顺序规划的收益可呈相反方向。2026 年的 Cursor 长程实验、Claude Code 团队与并行编译器项目，又把规划、任务认领和集成测试摆到实际开发流程中。</p>
+      <div class="further"><a href="collab.html#node-scaling">多智能体扩展规律</a><a href="collab.html#node-cursor">Cursor 规划者与执行者</a><a href="collab.html#node-cteam">Claude Code Agent Teams</a><a href="collab.html#node-compiler">并行编译器项目</a><a href="collective.html#node-kimi32">K3.1 Pro 与 K3.2 Flash 分工</a></div>
+      <h3>我的判断</h3><p>我会把新增成员的贡献算成两笔。它带来了多少原来缺失的证据，又制造了多少需要别人消解的冲突？一个能发现共同假设错误的独立审阅者，有时比五个同意原方案的写作者更管用。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计编排器会根据任务依赖自动缩编，尤其在进入集成阶段后。固定总费用和完成标准，比较单体、固定团队和动态团队的重复工作、收尾时间与失败率，就能看清它是否学会了适时减员。</p>
+      <details class="references"><summary>延伸资料<span>7</span></summary><ol><li><i>195</i><a href="https://arxiv.org/abs/2512.08296" target="_blank" rel="noopener noreferrer">Towards a Science of Scaling Agent Systems <small>arXiv 2512.08296 ↗</small></a></li><li><i>196</i><a href="https://cursor.com/blog/scaling-agents" target="_blank" rel="noopener noreferrer">Scaling long-running autonomous coding · Cursor <small>cursor.com ↗</small></a></li><li><i>197</i><a href="https://cursor.com/blog/long-running-agents" target="_blank" rel="noopener noreferrer">Expanding our long-running agents research preview · Cursor <small>cursor.com ↗</small></a></li><li><i>198</i><a href="https://www.anthropic.com/news/claude-opus-4-6" target="_blank" rel="noopener noreferrer">Claude Opus 4.6 <small>anthropic.com ↗</small></a></li><li><i>199</i><a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener noreferrer">Orchestrate teams of Claude Code sessions - Claude Code Docs <small>code.claude.com ↗</small></a></li><li><i>200</i><a href="https://www.anthropic.com/research/building-c-compiler" target="_blank" rel="noopener noreferrer">Building a C compiler with parallel Claudes <small>anthropic.com ↗</small></a></li><li><i>217</i><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash" target="_blank" rel="noopener noreferrer">Kimi K3.2 Flash Tech Blog: Cost-Efficient and Fast AI <small>kimi.com ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-collab-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-collab-1" aria-label="本组链接 · 对话与组织结构">01</a><i></i>7 个节点</div>
+      <h2>对话与组织结构</h2>
+      <div class="analysis">
+      <h3 class="essay-title">给两个模型不同的职位，就能得到两个视角吗？</h3>
+      <p>角色说明影响关注点，信息来源和评价标准决定彼此能否真正纠错。如果都照抄同一份旧表格，再激烈的辩论也可能只是重复。</p>
+      <div class="scene"><h4>举个例子</h4><p>让一人按合同原文查费用，一人按银行流水核对实际支付。两份结果若不同，才有机会发现隐藏的附加费。</p></div>
+      <h4>近期进展</h4><p>从角色对话、标准流程到分层聚合，团队设计逐渐能显式安排独立提案、互评与最终裁决。团队式编程又开放了成员直接沟通。</p>
+      <div class="further"><a href="collab.html#node-camel">CAMEL 角色扮演</a><a href="collab.html#node-debate">Multi-Agent Debate 多方辩论</a><a href="collab.html#node-metagpt">MetaGPT 与 SOP</a><a href="collab.html#node-moa">Mixture-of-Agents 分层聚合</a><a href="collab.html#node-cteam">Claude Code Agent Teams</a></div>
+      <h4>我的判断</h4><p>先独立调查再公开讨论，能降低较早发言的人给整个团队定调的影响。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计团队评测会更多地记录独立意见被采纳的比例，以及讨论前后错误是否减少。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>169</i><a href="https://arxiv.org/abs/2303.17760" target="_blank" rel="noopener noreferrer">CAMEL: Communicative Agents for &quot;Mind&quot; Exploration of Large Language Model Society <small>arXiv 2303.17760 ↗</small></a></li><li><i>170</i><a href="https://arxiv.org/abs/2305.14325" target="_blank" rel="noopener noreferrer">Improving Factuality and Reasoning in Language Models through Multiagent Debate <small>arXiv 2305.14325 ↗</small></a></li><li><i>171</i><a href="https://arxiv.org/abs/1805.00899" target="_blank" rel="noopener noreferrer">AI safety via debate <small>arXiv 1805.00899 ↗</small></a></li><li><i>173</i><a href="https://arxiv.org/abs/2308.00352" target="_blank" rel="noopener noreferrer">MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework <small>arXiv 2308.00352 ↗</small></a></li><li><i>175</i><a href="https://arxiv.org/abs/2406.04692" target="_blank" rel="noopener noreferrer">Mixture-of-Agents Enhances Large Language Model Capabilities <small>arXiv 2406.04692 ↗</small></a></li><li><i>176</i><a href="https://www.together.ai/blog/together-moa" target="_blank" rel="noopener noreferrer">Together MoA - collective intelligence of open-source models pushing the frontier of LLM capabilities <small>together.ai ↗</small></a></li><li><i>198</i><a href="https://www.anthropic.com/news/claude-opus-4-6" target="_blank" rel="noopener noreferrer">Claude Opus 4.6 <small>anthropic.com ↗</small></a></li><li><i>199</i><a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener noreferrer">Orchestrate teams of Claude Code sessions - Claude Code Docs <small>code.claude.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-camel" data-listing>
+      <div class="mark"><a href="#node-camel" aria-label="本篇链接 · CAMEL 角色扮演">12.1.01</a><i></i>2023.03 · 论文<button type="button" aria-label="复制CAMEL 角色扮演的链接" data-copy="#node-camel">复制链接</button></div>
+      <h3><a href="#node-camel">CAMEL 角色扮演</a></h3>
+      <h4 class="essay-title">为什么给两位助手写角色卡，能让对话更有方向？</h4>
+      <p>CAMEL 用角色设定与明确任务组织两个语言智能体的交流。一方不断提出具体要求，另一方回应和执行，初始说明帮助它们保持分工。这里可以研究任务怎样通过多轮自然语言逐渐变得具体。</p>
+      <div class="scene"><h5>举个例子</h5><p>让一位助手扮演博物馆策展人，另一位扮演讲解稿作者。策展人指出观众是小学生，作者据此换掉几个术语。若目标只写“讨论展览”，双方也可能不断礼貌赞同，却一直交不出可用的讲解稿。</p></div>
+      <dl><dt>核心机制</dt><dd>为两个对话角色设定身份与任务，让它们通过交流推进工作。</dd><dt>适用边界</dt><dd>对话需要明确任务、允许的动作和结束条件，否则可能只是在相互附和。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collab.html#node-autogen">AutoGen 可对话智能体</a><a href="collab.html#node-chatdev">ChatDev 软件团队</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>169</i><a href="https://arxiv.org/abs/2303.17760" target="_blank" rel="noopener noreferrer">CAMEL: Communicative Agents for &quot;Mind&quot; Exploration of Large Language Model Society <small>arXiv 2303.17760 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/camel">在图谱看关系 ↗</a><a href="#group-collab-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-debate" data-listing>
+      <div class="mark"><a href="#node-debate" aria-label="本篇链接 · Multi-Agent Debate 多方辩论">12.1.02</a><i></i>2023.05 · 方法<button type="button" aria-label="复制Multi-Agent Debate 多方辩论的链接" data-copy="#node-debate">复制链接</button></div>
+      <h3><a href="#node-debate">Multi-Agent Debate 多方辩论</a></h3>
+      <h4 class="essay-title">让几个人互相挑错，为什么有时越辩越错？</h4>
+      <p>多方辩论先收集独立候选，再允许成员看到他人的理由、提出异议和修正判断。有效的分歧能暴露遗漏，但最有说服力的表述可能恰好属于错误答案，讨论也会传播偏见。</p>
+      <div class="scene"><h5>举个例子</h5><p>三位助手核对一座古塔的年代。一位找到始建记载，一位找到重建碑文，讨论能澄清年份指向不同事件。若第三位只因另两位语气坚定就改口，人数增加并没有带来新的史料。</p></div>
+      <dl><dt>核心机制</dt><dd>多个模型提出候选并相互质疑，再依据讨论修订答案。</dd><dt>适用边界</dt><dd>成员可能共享训练偏差。保留独立证据比单纯增加辩论轮数更重要。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="reason.html#node-consistency">Self-Consistency 自洽采样</a><a href="loop.html#node-critic">生成器与评估器循环</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>170</i><a href="https://arxiv.org/abs/2305.14325" target="_blank" rel="noopener noreferrer">Improving Factuality and Reasoning in Language Models through Multiagent Debate <small>arXiv 2305.14325 ↗</small></a></li><li><i>171</i><a href="https://arxiv.org/abs/1805.00899" target="_blank" rel="noopener noreferrer">AI safety via debate <small>arXiv 1805.00899 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/debate">在图谱看关系 ↗</a><a href="#group-collab-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-chatdev" data-listing>
+      <div class="mark"><a href="#node-chatdev" aria-label="本篇链接 · ChatDev 软件团队">12.1.03</a><i></i>2023.07 · 系统<button type="button" aria-label="复制ChatDev 软件团队的链接" data-copy="#node-chatdev">复制链接</button></div>
+      <h3><a href="#node-chatdev">ChatDev 软件团队</a></h3>
+      <h4 class="essay-title">把软件开发排成一串角色对话，能解决什么问题？</h4>
+      <p>ChatDev 用虚拟软件团队把需求、设计、编码和测试等阶段串起来。每一段对话围绕具体职责进行，前一阶段的结果成为下一阶段的输入，便于观察误解在哪一次交接产生。</p>
+      <div class="scene"><h5>举个例子</h5><p>做一只倒计时钟，产品角色要求暂停后继续计时，开发角色实现按钮，测试角色检查恢复时剩余秒数是否正确。若测试角色只说“看起来很好”，真正运行时漏掉的一秒仍然不会被发现。</p></div>
+      <dl><dt>核心机制</dt><dd>将设计、编码和测试等职责安排成不同角色之间的对话链。</dd><dt>适用边界</dt><dd>角色边界能组织工作，但需要真实构建和测试来检验产物。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collab.html#node-metagpt">MetaGPT 与 SOP</a><a href="coding.html#node-aci">SWE-agent 与 ACI</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>172</i><a href="https://arxiv.org/abs/2307.07924" target="_blank" rel="noopener noreferrer">ChatDev: Communicative Agents for Software Development <small>arXiv 2307.07924 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/chatdev">在图谱看关系 ↗</a><a href="#group-collab-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-metagpt" data-listing>
+      <div class="mark"><a href="#node-metagpt" aria-label="本篇链接 · MetaGPT 与 SOP">12.1.04</a><i></i>2023.08 · 框架<button type="button" aria-label="复制MetaGPT 与 SOP的链接" data-copy="#node-metagpt">复制链接</button></div>
+      <h3><a href="#node-metagpt">MetaGPT 与 SOP</a></h3>
+      <h4 class="essay-title">为什么一张规格表有时胜过十轮讨论？</h4>
+      <p>MetaGPT 把标准作业流程引入多智能体协作。产品、架构、开发等角色按约定生产结构化文档或代码，下游直接使用能检查的交付物。流程减少了每次交接重新解释需求的负担。</p>
+      <div class="scene"><h5>举个例子</h5><p>做一个借书系统，产品角色先列借阅期限与例外，架构角色据此定义记录字段，开发和测试共同使用这份约定。若后来新增续借次数限制，先更新规格和接口，再通知相关角色，能减少版本错位。</p></div>
+      <dl><dt>核心机制</dt><dd>用标准流程和结构化产物规定各专业角色之间的交付物。</dd><dt>适用边界</dt><dd>有助于减轻自由对话的歧义。新情况仍需要异常处理和重规划。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collab.html#node-chatdev">ChatDev 软件团队</a><a href="collective.html#node-contract">合同网 Contract Net</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>173</i><a href="https://arxiv.org/abs/2308.00352" target="_blank" rel="noopener noreferrer">MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework <small>arXiv 2308.00352 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/metagpt">在图谱看关系 ↗</a><a href="#group-collab-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-autogen" data-listing>
+      <div class="mark"><a href="#node-autogen" aria-label="本篇链接 · AutoGen 可对话智能体">12.1.05</a><i></i>2023.08 · 框架<button type="button" aria-label="复制AutoGen 可对话智能体的链接" data-copy="#node-autogen">复制链接</button></div>
+      <h3><a href="#node-autogen">AutoGen 可对话智能体</a></h3>
+      <h4 class="essay-title">怎样把会说话的人、会算的程序和模型接在一起？</h4>
+      <p>AutoGen 把协作者包装成可以接收消息并按规则作出响应的对象。响应可以来自模型、程序执行或人工输入。开发者配置谁能发言、收到什么就继续、出现什么结果就停止。</p>
+      <div class="scene"><h5>举个例子</h5><p>数据助手提出一段统计程序，执行角色运行后返回列名错误，数据助手据此修订。遇到两个同名字段时，再请业务人员决定口径。若不设失败后的退出条件，两位机器人可能围着同一条错误来回改写。</p></div>
+      <dl><dt>核心机制</dt><dd>用可编程对话连接模型、工具、人工参与者和执行环境。</dd><dt>适用边界</dt><dd>发言规则、可见历史与终止条件会直接改变团队行为。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collective.html#node-autoswarm">AutoGen Swarm 团队</a><a href="workflow.html#node-scope">AgentScope 消息与分布式运行</a><a href="collab.html#node-msft">Microsoft Agent Framework</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>174</i><a href="https://arxiv.org/abs/2308.08155" target="_blank" rel="noopener noreferrer">AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation <small>arXiv 2308.08155 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/autogen">在图谱看关系 ↗</a><a href="#group-collab-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-moa" data-listing>
+      <div class="mark"><a href="#node-moa" aria-label="本篇链接 · Mixture-of-Agents 分层聚合">12.1.06</a><i></i>2024.06 · 架构<button type="button" aria-label="复制Mixture-of-Agents 分层聚合的链接" data-copy="#node-moa">复制链接</button></div>
+      <h3><a href="#node-moa">Mixture-of-Agents 分层聚合</a></h3>
+      <h4 class="essay-title">把几份候选回答交给另一层模型，会得到什么？</h4>
+      <p>Mixture-of-Agents 让第一层多个模型形成不同提案，后一层读取这些提案并重新组织答案，必要时再经过更多层。模型之间传递的是已经生成的内容，后层可以利用前层的互补细节。</p>
+      <div class="scene"><h5>举个例子</h5><p>三位讲解员分别从机械结构、历史和日常用途解释自行车。编辑读完以后写一版面向儿童的说明，可能比任何初稿都完整。若三份材料都说错发明年代，编辑仍要另查史料才能发现。</p></div>
+      <dl><dt>核心机制</dt><dd>多位提案者生成候选，后续层读取并综合上层的多个回答。</dd><dt>适用边界</dt><dd>MoA 融合的是多次模型输出，MoE 路由的是模型内部子网络。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="language.html#node-moe">MoE 稀疏专家路由</a><a href="collab.html#node-debate">Multi-Agent Debate 多方辩论</a><a href="workflow.html#node-parallel">并行拆分与投票</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>175</i><a href="https://arxiv.org/abs/2406.04692" target="_blank" rel="noopener noreferrer">Mixture-of-Agents Enhances Large Language Model Capabilities <small>arXiv 2406.04692 ↗</small></a></li><li><i>176</i><a href="https://www.together.ai/blog/together-moa" target="_blank" rel="noopener noreferrer">Together MoA - collective intelligence of open-source models pushing the frontier of LLM capabilities <small>together.ai ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/moa">在图谱看关系 ↗</a><a href="#group-collab-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-crew" data-listing>
+      <div class="mark"><a href="#node-crew" aria-label="本篇链接 · CrewAI 分工流程">12.1.07</a><i></i>跨期 · 框架<button type="button" aria-label="复制CrewAI 分工流程的链接" data-copy="#node-crew">复制链接</button></div>
+      <h3><a href="#node-crew">CrewAI 分工流程</a></h3>
+      <h4 class="essay-title">角色、任务和团队流程，各自负责什么？</h4>
+      <p>CrewAI 让角色说明描述擅长的工作和可用工具，让任务说明交付物，再由流程安排任务先后或交给管理者协调。把三个层次分开后，换一个执行者不一定需要重写整套流程。</p>
+      <div class="scene"><h5>举个例子</h5><p>旅行策划中，研究员负责找候选地点，预算员负责核算总价，编辑负责写出行程。若研究员没有交代报价日期，预算员就无法判断价格是否有效。写清任务交付字段，比只说“你是一名资深专家”更重要。</p></div>
+      <dl><dt>核心机制</dt><dd>将角色与任务组合成团队，通过顺序流程或层级管理协调执行。</dd><dt>适用边界</dt><dd>应确认每个角色能看到哪些材料，交付给谁，以及出了冲突怎样裁决。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collab.html#node-manager">主管委派 Agents as Tools</a><a href="collab.html#node-metagpt">MetaGPT 与 SOP</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>177</i><a href="https://docs.crewai.com/en/concepts/processes" target="_blank" rel="noopener noreferrer">Processes - CrewAI <small>docs.crewai.com ↗</small></a></li><li><i>178</i><a href="https://github.com/crewAIInc/crewAI" target="_blank" rel="noopener noreferrer">crewAIInc/crewAI - Project repository <small>GitHub / crewAIInc ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/crew">在图谱看关系 ↗</a><a href="#group-collab-1">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-collab-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-collab-2" aria-label="本组链接 · 控制权与信息边界">02</a><i></i>6 个节点</div>
+      <h2>控制权与信息边界</h2>
+      <div class="analysis">
+      <h3 class="essay-title">请专家帮忙，和把客户交给专家，有什么不同？</h3>
+      <p>主管委派保留答复责任，交接则更换当前负责人。独立上下文解决的是谁能看到哪些资料。这三项可以分别选择。</p>
+      <div class="scene"><h4>举个例子</h4><p>全科医生请影像科读片，拿到意见后继续接诊，属于委派。把后续治疗转给专科医生，更接近交接。两次传递的病历范围也可能不同。</p></div>
+      <h4>近期进展</h4><p>Agents SDK 等运行库提供交接和委派，独立子任务及团队模式让信息边界有更多配置方式。</p>
+      <div class="further"><a href="collab.html#node-sdk">OpenAI Agents SDK</a><a href="collab.html#node-manager">主管委派 Agents as Tools</a><a href="collab.html#node-handoff">Handoff 控制权交接</a><a href="collab.html#node-subagent">Subagent 独立子上下文</a><a href="collab.html#node-cteam">Claude Code Agent Teams</a></div>
+      <h4>我的判断</h4><p>每次转交都应能指出下一条用户消息归谁处理。否则系统很容易让两位专家分别承诺不同结果。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>角色交接会逐步携带结构化的未决事项、所需证据与授权范围。跨应用接手后重复询问是否减少，是最直观的检验。</p>
+      <details class="references"><summary>延伸资料<span>10</span></summary><ol><li><i>181</i><a href="https://openai.com/index/new-tools-for-building-agents/" target="_blank" rel="noopener noreferrer">New tools for building agents <small>openai.com ↗</small></a></li><li><i>182</i><a href="https://github.com/openai/swarm" target="_blank" rel="noopener noreferrer">OpenAI Swarm - README, migration to Agents SDK <small>GitHub / openai ↗</small></a></li><li><i>183</i><a href="https://github.com/openai/openai-agents-python" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK for Python <small>GitHub / openai ↗</small></a></li><li><i>184</i><a href="https://developers.openai.com/api/docs/guides/agents/orchestration" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK - Orchestration and handoffs <small>developers.openai.com ↗</small></a></li><li><i>185</i><a href="https://docs.langchain.com/oss/python/langchain/multi-agent/subagents" target="_blank" rel="noopener noreferrer">Subagents - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>186</i><a href="https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs" target="_blank" rel="noopener noreferrer">Handoffs - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>187</i><a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener noreferrer">Create custom subagents - Claude Code Docs <small>code.claude.com ↗</small></a></li><li><i>188</i><a href="https://developers.openai.com/codex/subagents" target="_blank" rel="noopener noreferrer">Subagents | ChatGPT Learn <small>developers.openai.com ↗</small></a></li><li><i>198</i><a href="https://www.anthropic.com/news/claude-opus-4-6" target="_blank" rel="noopener noreferrer">Claude Opus 4.6 <small>anthropic.com ↗</small></a></li><li><i>199</i><a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener noreferrer">Orchestrate teams of Claude Code sessions - Claude Code Docs <small>code.claude.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-ledger" data-listing>
+      <div class="mark"><a href="#node-ledger" aria-label="本篇链接 · Magentic-One 双层账本">12.2.01</a><i></i>2024.11 · 架构<button type="button" aria-label="复制Magentic-One 双层账本的链接" data-copy="#node-ledger">复制链接</button></div>
+      <h3><a href="#node-ledger">Magentic-One 双层账本</a></h3>
+      <h4 class="essay-title">为什么要把计划和进度分成两本账？</h4>
+      <p>Magentic-One 的协调者维护相对长久的任务账本，也反复更新当前进度记录。前者回答已知什么、还缺什么、总体怎么做。后者判断是否在重复、目标是否完成，以及现在轮到谁行动。</p>
+      <div class="scene"><h5>举个例子</h5><p>团队在查一份统计公报。大计划写着“确认三年的口径差异”，进度记录却显示三轮都只找到今年的材料。协调者可以据此换查旧版年鉴，若仍无进展，再修改原计划并明确证据缺口。</p></div>
+      <dl><dt>核心机制</dt><dd>调度者分别记录任务事实与计划、当前进展与下一位执行者。</dd><dt>适用边界</dt><dd>区分“计划是什么”和“是否真的前进”，遇到停滞时修订方案。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collective.html#node-board">黑板系统 Blackboard</a><a href="loop.html#node-replan">Plan-and-Execute 动态重规划</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>179</i><a href="https://arxiv.org/abs/2411.04468" target="_blank" rel="noopener noreferrer">Magentic-One: A Generalist Multi-Agent System for Solving Complex Tasks <small>arXiv 2411.04468 ↗</small></a></li><li><i>180</i><a href="https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/magentic-one.html" target="_blank" rel="noopener noreferrer">Magentic-One - AutoGen <small>microsoft.github.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/ledger">在图谱看关系 ↗</a><a href="#group-collab-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-sdk" data-listing>
+      <div class="mark"><a href="#node-sdk" aria-label="本篇链接 · OpenAI Agents SDK">12.2.02</a><i></i>2025.03 · 框架<button type="button" aria-label="复制OpenAI Agents SDK的链接" data-copy="#node-sdk">复制链接</button></div>
+      <h3><a href="#node-sdk">OpenAI Agents SDK</a></h3>
+      <h4 class="essay-title">Swarm 的交接思想怎样进入更完整的开发工具？</h4>
+      <p>OpenAI Agents SDK 将角色说明、可调用工具、交接、护栏和追踪等能力组织到可编程的运行循环中。开发者可以明确智能体之间的关系，并在一次运行结束后查看发生过哪些调用和交接。</p>
+      <div class="scene"><h5>举个例子</h5><p>一名接待助手将报销请求交给财务助手。运行记录显示何时换人、调用了哪次查询、最后返回什么。若误把咨询送进实付流程，开发者可以沿记录检查路由和权限。是否把环境和恢复也交给服务商，是另一层部署选择。</p></div>
+      <dl><dt>核心机制</dt><dd>承接 Swarm，提供智能体、工具、交接、护栏与追踪等运行抽象。</dd><dt>适用边界</dt><dd>由应用管理运行循环的接入方式和托管 Agents API 有不同生命周期。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collective.html#node-swarm">OpenAI Swarm 任务交接</a><a href="collab.html#node-manager">主管委派 Agents as Tools</a><a href="collab.html#node-handoff">Handoff 控制权交接</a><a href="runtime.html#node-agentapi">OpenAI Agents API</a></aside>
+      <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>181</i><a href="https://openai.com/index/new-tools-for-building-agents/" target="_blank" rel="noopener noreferrer">New tools for building agents <small>openai.com ↗</small></a></li><li><i>182</i><a href="https://github.com/openai/swarm" target="_blank" rel="noopener noreferrer">OpenAI Swarm - README, migration to Agents SDK <small>GitHub / openai ↗</small></a></li><li><i>183</i><a href="https://github.com/openai/openai-agents-python" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK for Python <small>GitHub / openai ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/sdk">在图谱看关系 ↗</a><a href="#group-collab-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-manager" data-listing>
+      <div class="mark"><a href="#node-manager" aria-label="本篇链接 · 主管委派 Agents as Tools">12.2.03</a><i></i>跨期 · 模式<button type="button" aria-label="复制主管委派 Agents as Tools的链接" data-copy="#node-manager">复制链接</button></div>
+      <h3><a href="#node-manager">主管委派 Agents as Tools</a></h3>
+      <h4 class="essay-title">主助手怎样借用专家，又不把整段对话交出去？</h4>
+      <p>主管委派把专家包装成一个可调用的能力。主助手给出子问题，等待专门结果，再决定怎样组合、是否追问、最终如何回复。专家内部即使运行许多步骤，对主管而言仍是一段有输入和输出的工作。</p>
+      <div class="scene"><h5>举个例子</h5><p>用户要一份搬家预算。主管分别请运输、包装和保险助手报价，回来后核对币种、时间与重复项目，再给用户一张总表。保险助手无权自行答应购买，用户的下一句仍由主管处理。</p></div>
+      <dl><dt>核心机制</dt><dd>主智能体将专家当作可调用工具，自己继续持有任务并合成答复。</dd><dt>适用边界</dt><dd>适合需要统一结论的任务，主管必须能判断各返回值是否可合并。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collab.html#node-handoff">Handoff 控制权交接</a><a href="collective.html#node-parl">Kimi K2.5 · PARL</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>184</i><a href="https://developers.openai.com/api/docs/guides/agents/orchestration" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK - Orchestration and handoffs <small>developers.openai.com ↗</small></a></li><li><i>185</i><a href="https://docs.langchain.com/oss/python/langchain/multi-agent/subagents" target="_blank" rel="noopener noreferrer">Subagents - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/manager">在图谱看关系 ↗</a><a href="#group-collab-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-handoff" data-listing>
+      <div class="mark"><a href="#node-handoff" aria-label="本篇链接 · Handoff 控制权交接">12.2.04</a><i></i>跨期 · 模式<button type="button" aria-label="复制Handoff 控制权交接的链接" data-copy="#node-handoff">复制链接</button></div>
+      <h3><a href="#node-handoff">Handoff 控制权交接</a></h3>
+      <h4 class="essay-title">什么时候应该把话筒真正交给别人？</h4>
+      <p>交接把后续对话的主导权移交给另一个角色。原角色可以附带已确认的事实、待解决的问题和允许传递的历史。新角色根据自己的指令和工具继续与用户互动。</p>
+      <div class="scene"><h5>举个例子</h5><p>售前助手发现用户讨论的是已购买设备的保修。交给售后时，传递产品型号和购买日期即可，先前谈过的其他客户资料无需随行。之后用户补充故障照片，应该由售后继续处理，直到再次明确交接。</p></div>
+      <dl><dt>核心机制</dt><dd>当前角色选定下一位专家并传递所需上下文，由专家继续响应。</dd><dt>适用边界</dt><dd>重点是后续负责人改变。历史可按权限过滤，避免上下文无界传递。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collective.html#node-swarm">OpenAI Swarm 任务交接</a><a href="collab.html#node-manager">主管委派 Agents as Tools</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>184</i><a href="https://developers.openai.com/api/docs/guides/agents/orchestration" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK - Orchestration and handoffs <small>developers.openai.com ↗</small></a></li><li><i>186</i><a href="https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs" target="_blank" rel="noopener noreferrer">Handoffs - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/handoff">在图谱看关系 ↗</a><a href="#group-collab-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-subagent" data-listing>
+      <div class="mark"><a href="#node-subagent" aria-label="本篇链接 · Subagent 独立子上下文">12.2.05</a><i></i>跨期 · 模式<button type="button" aria-label="复制Subagent 独立子上下文的链接" data-copy="#node-subagent">复制链接</button></div>
+      <h3><a href="#node-subagent">Subagent 独立子上下文</a></h3>
+      <h4 class="essay-title">给子任务一间单独的办公室，有什么好处？</h4>
+      <p>子智能体拥有相对独立的上下文和工具范围。父任务给出问题与交付标准，让它消化局部信息，再接收精简结果。这种隔离即使按顺序执行也有价值，并发只是一种调度选择。</p>
+      <div class="scene"><h5>举个例子</h5><p>主助手写年度总结，派一个子助手读完几十份客服记录，只带回三类常见问题、样本量和原文位置。主助手不用逐条保留聊天内容。若它需要判断样本是否偏向某一地区，还得有办法查看分组依据。</p></div>
+      <dl><dt>核心机制</dt><dd>给子任务独立的上下文与工具范围，完成后向上级返回结果。</dd><dt>适用边界</dt><dd>可串行也可并行。父子关系与独立启动多少模型实例是两个问题。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="context.html#node-isolate">子任务上下文隔离</a><a href="collab.html#node-cteam">Claude Code Agent Teams</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>187</i><a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener noreferrer">Create custom subagents - Claude Code Docs <small>code.claude.com ↗</small></a></li><li><i>188</i><a href="https://developers.openai.com/codex/subagents" target="_blank" rel="noopener noreferrer">Subagents | ChatGPT Learn <small>developers.openai.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/subagent">在图谱看关系 ↗</a><a href="#group-collab-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-msft" data-listing>
+      <div class="mark"><a href="#node-msft" aria-label="本篇链接 · Microsoft Agent Framework">12.2.06</a><i></i>跨期 · 框架<button type="button" aria-label="复制Microsoft Agent Framework的链接" data-copy="#node-msft">复制链接</button></div>
+      <h3><a href="#node-msft">Microsoft Agent Framework</a></h3>
+      <h4 class="essay-title">把一个对话团队迁到工作流框架，最易丢掉什么？</h4>
+      <p>Microsoft Agent Framework 把单个智能体与跨步骤工作流放在一套接口体系里，配套上下文、工具及中间件。迁移时要核对消息如何进入状态，错误由哪一层处理，暂停后怎样继续。</p>
+      <div class="scene"><h5>举个例子</h5><p>旧系统中“客服已读”只表示有人看过消息，新工作流若把它映射成“已处理”，工单就会提前关闭。拿一条包含转交、补件和重开的真实流程逐步比对，比只验证程序能启动更有意义。</p></div>
+      <dl><dt>核心机制</dt><dd>以智能体和工作流接口组织工具、上下文、中间件和跨服务运行。</dd><dt>适用边界</dt><dd>从 AutoGen 迁移需核对状态、消息、工具和工作流的实际语义。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collab.html#node-autogen">AutoGen 可对话智能体</a><a href="workflow.html#node-graph">LangGraph 有状态图</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>189</i><a href="https://learn.microsoft.com/en-us/agent-framework/overview/" target="_blank" rel="noopener noreferrer">Microsoft Agent Framework Overview <small>learn.microsoft.com ↗</small></a></li><li><i>190</i><a href="https://github.com/microsoft/agent-framework" target="_blank" rel="noopener noreferrer">microsoft/agent-framework - Project repository <small>GitHub / microsoft ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/msft">在图谱看关系 ↗</a><a href="#group-collab-2">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-collab-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-collab-3" aria-label="本组链接 · 团队执行与故障">03</a><i></i>7 个节点</div>
+      <h2>团队执行与故障</h2>
+      <div class="analysis">
+      <h3 class="essay-title">一群助手都说“我做完了”，项目为什么还没完成？</h3>
+      <p>局部任务通过只是集成的前提。成员必须使用兼容的假设、遵循认领规则，并有人核查合并后的整体状态。</p>
+      <div class="scene"><h4>举个例子</h4><p>两组人分头修一座桥，各自的半边桥都验收合格，合龙时却发现标高不同。缺的是共同基准和中途的接缝测量。</p></div>
+      <h4>近期进展</h4><p>并行编程实验引入共享测试和任务占用记录，MAST 也把跨成员不一致、错误收尾列成可诊断的故障。</p>
+      <div class="further"><a href="collab.html#node-mapfail">MAST 多智能体失败分类</a><a href="collab.html#node-scaling">多智能体扩展规律</a><a href="collab.html#node-cursor">Cursor 规划者与执行者</a><a href="collab.html#node-compiler">并行编译器项目</a></div>
+      <h4>我的判断</h4><p>协调成本最容易藏在“最后百分之十”。我会把独立完成和全部通过集成之间的时间单独记录。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>若团队工具开始提前验证接口兼容性，同样大的项目增加成员后，收尾阶段占总工期的比例应该下降。</p>
+      <details class="references"><summary>延伸资料<span>5</span></summary><ol><li><i>191</i><a href="https://arxiv.org/abs/2503.13657" target="_blank" rel="noopener noreferrer">Why Do Multi-Agent LLM Systems Fail? <small>arXiv 2503.13657 ↗</small></a></li><li><i>195</i><a href="https://arxiv.org/abs/2512.08296" target="_blank" rel="noopener noreferrer">Towards a Science of Scaling Agent Systems <small>arXiv 2512.08296 ↗</small></a></li><li><i>196</i><a href="https://cursor.com/blog/scaling-agents" target="_blank" rel="noopener noreferrer">Scaling long-running autonomous coding · Cursor <small>cursor.com ↗</small></a></li><li><i>197</i><a href="https://cursor.com/blog/long-running-agents" target="_blank" rel="noopener noreferrer">Expanding our long-running agents research preview · Cursor <small>cursor.com ↗</small></a></li><li><i>200</i><a href="https://www.anthropic.com/research/building-c-compiler" target="_blank" rel="noopener noreferrer">Building a C compiler with parallel Claudes <small>anthropic.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-mapfail" data-listing>
+      <div class="mark"><a href="#node-mapfail" aria-label="本篇链接 · MAST 多智能体失败分类">12.3.01</a><i></i>2025.03 · 研究<button type="button" aria-label="复制MAST 多智能体失败分类的链接" data-copy="#node-mapfail">复制链接</button></div>
+      <h3><a href="#node-mapfail">MAST 多智能体失败分类</a></h3>
+      <h4 class="essay-title">一群表现不错的助手，为什么合在一起会失败？</h4>
+      <p>MAST 根据实际多智能体运行中的故障归纳出多类失败。问题可能早在系统职责设计时就埋下，也可能发生在成员之间的理解偏差，或最终验证与结束判断。分类有助于把“团队不行”变成具体检查点。</p>
+      <div class="scene"><h5>举个例子</h5><p>两位助手负责核账，一位统计税前金额，另一位使用含税金额。最后汇总者没核对口径就宣布完成。这里既有分工约定不清，也有结尾漏检。再加一位同样不了解口径的计算员，未必能修好流程。</p></div>
+      <dl><dt>核心机制</dt><dd>把常见失败归为系统设计、智能体间不一致与验证或终止等问题。</dd><dt>适用边界</dt><dd>先定位团队失败环节。增加角色可能放大遗漏和交接成本。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collab.html#node-ledger">Magentic-One 双层账本</a><a href="eval.html#node-eval">任务、试次与评分器</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>191</i><a href="https://arxiv.org/abs/2503.13657" target="_blank" rel="noopener noreferrer">Why Do Multi-Agent LLM Systems Fail? <small>arXiv 2503.13657 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/mapfail">在图谱看关系 ↗</a><a href="#group-collab-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-researchmulti" data-listing>
+      <div class="mark"><a href="#node-researchmulti" aria-label="本篇链接 · 并行研究与证据汇总">12.3.02</a><i></i>2025.06 · 系统<button type="button" aria-label="复制并行研究与证据汇总的链接" data-copy="#node-researchmulti">复制链接</button></div>
+      <h3><a href="#node-researchmulti">并行研究与证据汇总</a></h3>
+      <h4 class="essay-title">并行研究怎样避免变成几份重复的搜索结果？</h4>
+      <p>主研究者先划分互补的问题和信息来源，把不同方向交给独立助手。各路带回可追溯证据后，再检查冲突、重复引用和仍然空白的部分。收益主要来自同时探索互不依赖的材料。</p>
+      <div class="scene"><h5>举个例子</h5><p>调查某城市自行车道的使用情况，一路看交通部门统计，一路读居民调查，一路查季节天气。若三篇新闻都引用同一份普查，汇总时应按一份原始统计看待，不能当作三次独立验证。</p></div>
+      <dl><dt>核心机制</dt><dd>主研究者并行委派不同角度的调研，收回结果并处理引用。</dd><dt>适用边界</dt><dd>广度探索容易受益，强依赖或频繁共享同一状态的任务协调成本更高。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="applications.html#node-deepres">Deep Research 深度研究</a><a href="context.html#node-isolate">子任务上下文隔离</a><a href="collab.html#node-manager">主管委派 Agents as Tools</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>143</i><a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener noreferrer">How we built our multi-agent research system <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/researchmulti">在图谱看关系 ↗</a><a href="#group-collab-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-wide" data-listing>
+      <div class="mark"><a href="#node-wide" aria-label="本篇链接 · Manus Wide Research">12.3.03</a><i></i>2025.07 · 产品<button type="button" aria-label="复制Manus Wide Research的链接" data-copy="#node-wide">复制链接</button></div>
+      <h3><a href="#node-wide">Manus Wide Research</a></h3>
+      <h4 class="essay-title">一百家供应商，怎样避免查到第八十家时忘掉第一家？</h4>
+      <p>Wide Research 把大量相似对象分到彼此独立的工作上下文中，给每份调查同样的字段和证据要求。最后再把结果汇成可以横向比较的表格，减少一条长对话里材料彼此挤占。</p>
+      <div class="scene"><h5>举个例子</h5><p>比较一百家酒店能否免费取消，每位助手只看一家，交回最晚时间、时区、适用房型与出处。若还要找出同一集团旗下的不同品牌，单家调查结论并不够，需要一次跨行关联与复核。</p></div>
+      <dl><dt>核心机制</dt><dd>为同构条目分别分配独立上下文并行调研，再按一致字段合并结果。</dd><dt>适用边界</dt><dd>适合大量相似、互相独立的对象。关系紧密的跨项推理另需综合核查。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collab.html#node-researchmulti">并行研究与证据汇总</a><a href="collective.html#node-parl">Kimi K2.5 · PARL</a><a href="workflow.html#node-mapreduce">动态分发与归并</a></aside>
+      <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>192</i><a href="https://manus.im/blog/introducing-wide-research" target="_blank" rel="noopener noreferrer">Introducing Wide Research <small>manus.im ↗</small></a></li><li><i>193</i><a href="https://manus.im/blog/manus-wide-research-solve-context-problem" target="_blank" rel="noopener noreferrer">Wide Research: Beyond the Context Window <small>manus.im ↗</small></a></li><li><i>194</i><a href="https://manus.im/blog/" target="_blank" rel="noopener noreferrer">Manus - Product and engineering archive <small>manus.im ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/wide">在图谱看关系 ↗</a><a href="#group-collab-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-scaling" data-listing>
+      <div class="mark"><a href="#node-scaling" aria-label="本篇链接 · 多智能体扩展规律">12.3.04</a><i></i>2025.12 · 研究<button type="button" aria-label="复制多智能体扩展规律的链接" data-copy="#node-scaling">复制链接</button></div>
+      <h3><a href="#node-scaling">多智能体扩展规律</a></h3>
+      <h4 class="essay-title">把一个助手换成五个，能提前预测收益吗？</h4>
+      <p>多智能体扩展研究会控制模型、工具与计算等条件，比较不同组织方式相对单体基线的得失。任务能否独立拆分、工具成本和成员之间需要同步多少信息，都会改变结果。</p>
+      <div class="scene"><h5>举个例子</h5><p>分别整理五家公司的公开报表，各路可以同时做。解一道每一步都取决于上一手棋局的题，频繁交接却会拖慢工作。相关研究在可分解财务推理与顺序规划上观察到相反的收益方向，具体幅度属于当时的实验设置。</p></div>
+      <dl><dt>核心机制</dt><dd>控制模型、工具和任务条件，比较协作拓扑相对单智能体的收益。</dd><dt>适用边界</dt><dd>在该研究的任务上，可并行程度、工具开销和协调方式影响净收益。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collab.html#node-mapfail">MAST 多智能体失败分类</a><a href="collective.html#node-parl">Kimi K2.5 · PARL</a><a href="collective.html#node-critical">Critical Steps 关键步骤</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>195</i><a href="https://arxiv.org/abs/2512.08296" target="_blank" rel="noopener noreferrer">Towards a Science of Scaling Agent Systems <small>arXiv 2512.08296 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/scaling">在图谱看关系 ↗</a><a href="#group-collab-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-cursor" data-listing>
+      <div class="mark"><a href="#node-cursor" aria-label="本篇链接 · Cursor 规划者与执行者">12.3.05</a><i></i>2026.01 · 工程<button type="button" aria-label="复制Cursor 规划者与执行者的链接" data-copy="#node-cursor">复制链接</button></div>
+      <h3><a href="#node-cursor">Cursor 规划者与执行者</a></h3>
+      <h4 class="essay-title">几周的代码工程，谁持续决定下一件值得做的事？</h4>
+      <p>Cursor 的长程编程实验把持续探索和规划交给一类角色，把范围明确的实现工作交给另一类角色。规划者能继续发现缺口，执行者则尽量只关心手里的任务，减少全员反复协调的开销。</p>
+      <div class="scene"><h5>举个例子</h5><p>迁移一个大型界面库，规划者不断寻找仍依赖旧组件的页面。执行者各自改一批页面并运行局部检查。如果公用按钮的参数同时改变，原先独立的任务就重新产生依赖，需要统一版本和集成检查。</p></div>
+      <dl><dt>核心机制</dt><dd>长程代码实验中拆开持续探索的规划者和专注单项产出的执行者。</dd><dt>适用边界</dt><dd>需要处理任务划分、队列和集成冲突。更高并发不保证等比例提速。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collab.html#node-compiler">并行编译器项目</a><a href="collective.html#node-parl">Kimi K2.5 · PARL</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>196</i><a href="https://cursor.com/blog/scaling-agents" target="_blank" rel="noopener noreferrer">Scaling long-running autonomous coding · Cursor <small>cursor.com ↗</small></a></li><li><i>197</i><a href="https://cursor.com/blog/long-running-agents" target="_blank" rel="noopener noreferrer">Expanding our long-running agents research preview · Cursor <small>cursor.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/cursor">在图谱看关系 ↗</a><a href="#group-collab-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-cteam" data-listing>
+      <div class="mark"><a href="#node-cteam" aria-label="本篇链接 · Claude Code Agent Teams">12.3.06</a><i></i>2026.02 · 产品<button type="button" aria-label="复制Claude Code Agent Teams的链接" data-copy="#node-cteam">复制链接</button></div>
+      <h3><a href="#node-cteam">Claude Code Agent Teams</a></h3>
+      <h4 class="essay-title">能互相说话的队友，和只向负责人汇报的助手差在哪？</h4>
+      <p>Claude Code Agent Teams 让多个会话拥有各自上下文，可以围绕共享任务列表认领工作，也可以直接交换消息。负责人进行协调，成员之间的横向联系减少某些转述，同时带来额外的沟通成本。</p>
+      <div class="scene"><h5>举个例子</h5><p>前端成员发现接口缺少分页总数，可以直接询问后端成员并约定字段，再告知测试成员更新样例。若三人各改一份彼此无关的说明书，频繁互发进度反而会打断专注，独立子任务就足够。</p></div>
+      <dl><dt>核心机制</dt><dd>多会话成员使用任务列表和成员间通信协作，由团队负责人协调。</dd><dt>适用边界</dt><dd>与只向父级交结果的子任务相比，成员间消息会增加协调和上下文成本。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collab.html#node-subagent">Subagent 独立子上下文</a><a href="collab.html#node-compiler">并行编译器项目</a><a href="collective.html#node-board">黑板系统 Blackboard</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>198</i><a href="https://www.anthropic.com/news/claude-opus-4-6" target="_blank" rel="noopener noreferrer">Claude Opus 4.6 <small>anthropic.com ↗</small></a></li><li><i>199</i><a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener noreferrer">Orchestrate teams of Claude Code sessions - Claude Code Docs <small>code.claude.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/cteam">在图谱看关系 ↗</a><a href="#group-collab-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-compiler" data-listing>
+      <div class="mark"><a href="#node-compiler" aria-label="本篇链接 · 并行编译器项目">12.3.07</a><i></i>2026.02 · 工程<button type="button" aria-label="复制并行编译器项目的链接" data-copy="#node-compiler">复制链接</button></div>
+      <h3><a href="#node-compiler">并行编译器项目</a></h3>
+      <h4 class="essay-title">为什么一个编译器项目会成为团队协作的压力测试？</h4>
+      <p>并行构建编译器的公开实验用共享代码库、任务占用记录和自动测试协调多个相对独立的会话。难点在于各部分彼此依赖，一个成员改动的内部约定可能让另一个成员昨天通过的用例失效。</p>
+      <div class="scene"><h5>举个例子</h5><p>把处理源码、生成中间表示和生成目标代码分别交给几路助手。它们都能通过自己的小例子，但若对一个整数的宽度理解不同，完整程序运行就会出错。跨环节测试能让这类接缝问题变得可见。</p></div>
+      <dl><dt>核心机制</dt><dd>多个独立会话通过代码库、任务占用和测试反馈共同推进一个项目。</dd><dt>适用边界</dt><dd>共享状态需要任务互斥、集成检查和能暴露失败的测试。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collective.html#node-stigmergy">环境介导协作 Stigmergy</a><a href="collab.html#node-cteam">Claude Code Agent Teams</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>200</i><a href="https://www.anthropic.com/research/building-c-compiler" target="_blank" rel="noopener noreferrer">Building a C compiler with parallel Claudes <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/compiler">在图谱看关系 ↗</a><a href="#group-collab-3">回看分支分析 ↑</a></div>
+    </article>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="workflow.html"><small>← 上一章</small>工作流与图编排</a><a href="collective.html"><small>下一章 →</small>分布式智能与蜂群</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

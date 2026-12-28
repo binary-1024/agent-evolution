@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swarm 与群体智能 · Agent Atlas 研读手册</title><meta name="description" content="跟着一项任务，看清三种“蜂群” Swarm 有三种常见用法。作为思想，它讨论个体只看局部信息时，整体怎样协调。作为框架名称，它可能指一套角色交接规则。作为产品能力，它也可能表示模型把大任务拆开、并行分给不同执行者、最后…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/compare-swarm.html"><meta property="og:title" content="Swarm 与群体智能 · Agent Atlas 研读手册"><meta property="og:description" content="跟着一项任务，看清三种“蜂群” Swarm 有三种常见用法。作为思想，它讨论个体只看局部信息时，整体怎样协调。作为框架名称，它可能指一套角色交接规则。作为产品能力，它也可能表示模型把大任务拆开、并行分给不同执行者、最后…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/compare-swarm.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="org"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-compare-swarm">Swarm 与群体智能</a><a class="group-link" href="#group-compare-swarm-1">01　局部规则与涌现</a><a class="group-link" href="#group-compare-swarm-2">02　角色之间的交接</a><a class="group-link" href="#group-compare-swarm-3">03　训练出来的并行编排</a><a class="group-link" href="#group-compare-swarm-4">04　容易混淆的“多专家”</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-compare-swarm">Swarm 与群体智能</a><a class="group-link" href="#group-compare-swarm-1">01　局部规则与涌现</a><a class="group-link" href="#group-compare-swarm-2">02　角色之间的交接</a><a class="group-link" href="#group-compare-swarm-3">03　训练出来的并行编排</a><a class="group-link" href="#group-compare-swarm-4">04　容易混淆的“多专家”</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-compare-swarm" class="chapter" data-listing>
+        <div class="mark">对照 01<i aria-hidden="true"></i><a class="source-map" href="../#compare/swarm">查看原树 ↗</a></div>
+        <h1>Swarm 与群体智能</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">跟着一项任务，看清三种“蜂群”</h2>
+      <p>Swarm 有三种常见用法。作为思想，它讨论个体只看局部信息时，整体怎样协调。作为框架名称，它可能指一套角色交接规则。作为产品能力，它也可能表示模型把大任务拆开、并行分给不同执行者、最后合并。一个系统可以同时用到三种机制，名字本身推不出控制结构。</p><table class="matrix">
+      <caption>速查表 <small>点第一列跳到对应分析</small></caption>
+      <thead><tr><th scope="col">协作形式</th><th scope="col">谁决定下一步</th><th scope="col">看哪条证据</th></tr></thead>
+      <tbody><tr>
+        <th scope="row"><a href="#group-compare-swarm-1">局部协调</a></th>
+        <td>个体看邻居或环境</td><td>没有派工，仍能分散探索</td></tr><tr>
+        <th scope="row"><a href="#group-compare-swarm-2">角色交接</a></th>
+        <td>当前角色指定接手者</td><td>下一轮由谁继续对话</td></tr><tr>
+        <th scope="row"><a href="#group-compare-swarm-3">并行编排</a></th>
+        <td>调度者切分与收件</td><td>支线在时间上重叠</td></tr><tr>
+        <th scope="row"><a href="#group-compare-swarm-4">模型内专家</a></th>
+        <td>门控网络选择子网络</td><td>同一次模型计算里的路由</td></tr><tr>
+        <th scope="row"><a href="#group-compare-swarm-4">答案聚合</a></th>
+        <td>后续层综合多个候选</td><td>汇总的是答案还是任务</td></tr></tbody>
+    </table>
+      <div class="scene"><h3>举个例子</h3><p>用一张失物招领图来试。志愿者看地图哪里还没人去，就自行选区搜索，靠的是公共痕迹。前台把来电转到车站服务台，是一次交接。负责人让十个人分查十条线路、统一核对时间与物品特征，则是集中派工。</p></div>
+      <h3>近期进展</h3><p>OpenAI Swarm 是轻量的交接范例，官方后续推荐 Agents SDK。Kimi K2.5 的 PARL 专门训练调度者，K2.6 展示不同专长的并行工作。2026 年 12 月，Kimi 又给出 K3.1 Pro 负责复杂分解、K3.2 Flash 并行探索的案例。</p>
+      <div class="further"><a href="collective.html#node-ant">ACO 蚁群优化</a><a href="collective.html#node-stigmergy">环境介导协作 Stigmergy</a><a href="collective.html#node-swarm">OpenAI Swarm 任务交接</a><a href="collab.html#node-sdk">OpenAI Agents SDK</a><a href="collective.html#node-parl">Kimi K2.5 · PARL</a><a href="collective.html#node-kimi26">Kimi K2.6 异构并行</a><a href="collective.html#node-kimi32">K3.1 Pro 与 K3.2 Flash 分工</a><a href="collective.html#node-critical">Critical Steps 关键步骤</a></div>
+      <h3>我的判断</h3><p>我会要求看一条任务记录。谁提出子目标，是否真有时间重叠，分支能否互相看见，谁有权结束？再让汇总者临时离线，系统依赖哪一处通常会立刻显现。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计“最多能开多少人”的宣传会逐渐遇到更有用的对照。在同一质量要求和总成本下，比较单体、串行接力与动态并行的交付时间，并另外计算重复劳动。只有可拆分性高时，扩群才应稳定占优。</p>
+      <details class="references"><summary>延伸资料<span>11</span></summary><ol><li><i>206</i><a href="https://doi.org/10.1109/3477.484436" target="_blank" rel="noopener noreferrer">Ant system: optimization by a colony of cooperating agents <small>doi 10.1109/3477.484436 ↗</small></a></li><li><i>207</i><a href="https://doi.org/10.1162/106454699568700" target="_blank" rel="noopener noreferrer">A Brief History of Stigmergy <small>doi 10.1162/106454699568700 ↗</small></a></li><li><i>212</i><a href="https://github.com/openai/swarm/tree/9db581cecaacea0d46a933d6453c312b034dbf47" target="_blank" rel="noopener noreferrer">OpenAI Swarm - October 2024 snapshot (9db581c) <small>GitHub / openai ↗</small></a></li><li><i>182</i><a href="https://github.com/openai/swarm" target="_blank" rel="noopener noreferrer">OpenAI Swarm - README, migration to Agents SDK <small>GitHub / openai ↗</small></a></li><li><i>213</i><a href="https://github.com/openai/swarm/commits/main/" target="_blank" rel="noopener noreferrer">OpenAI Swarm - public commit history <small>GitHub / openai ↗</small></a></li><li><i>181</i><a href="https://openai.com/index/new-tools-for-building-agents/" target="_blank" rel="noopener noreferrer">New tools for building agents <small>openai.com ↗</small></a></li><li><i>183</i><a href="https://github.com/openai/openai-agents-python" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK for Python <small>GitHub / openai ↗</small></a></li><li><i>214</i><a href="https://www.kimi.com/blog/kimi-k2-5.html" target="_blank" rel="noopener noreferrer">Kimi K2.5 Tech Blog: Visual Agentic Intelligence <small>kimi.com ↗</small></a></li><li><i>215</i><a href="https://arxiv.org/abs/2602.02276" target="_blank" rel="noopener noreferrer">Kimi K2.5: Visual Agentic Intelligence <small>arXiv 2602.02276 ↗</small></a></li><li><i>216</i><a href="https://www.kimi.com/en/blog/kimi-k2-6" target="_blank" rel="noopener noreferrer">Kimi K2.6 Tech Blog: Advancing Open-Source Coding <small>kimi.com ↗</small></a></li><li><i>217</i><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash" target="_blank" rel="noopener noreferrer">Kimi K3.2 Flash Tech Blog: Cost-Efficient and Fast AI <small>kimi.com ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-compare-swarm-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-swarm-1" aria-label="本组链接 · 局部规则与涌现">01</a><i></i>5 个节点</div>
+      <h2>局部规则与涌现</h2>
+      <div class="analysis">
+      <h3 class="essay-title">不发任务单，成员怎么知道该去哪？</h3>
+      <p>邻居的方向、环境中的足迹、候选巢址的到场数量，都可以成为局部决策的输入。痕迹留下多长时间、异议能否抑制跟随，决定群体会不会过早锁定一个方向。</p>
+      <div class="scene"><h4>举个例子</h4><p>失物地图上，志愿者走过一段路就画一道线。后来者只看还没检查过的空白。昨夜的记录若一直不褪色，今天可能漏查一整片区域。</p></div>
+      <h4>近期进展</h4><p>多智能体治理研究开始比较明确指令、激励和同伴制约。实验设置不同，不能直接把生物群体的经验移植成软件团队的结论。</p>
+      <div class="further"><a href="collective.html#node-boids">Boids 群集行为</a><a href="collective.html#node-ant">ACO 蚁群优化</a><a href="collective.html#node-stigmergy">环境介导协作 Stigmergy</a><a href="collective.html#node-quorum">蜜蜂选址与法定数</a><a href="collective.html#node-stop">停止信号与交叉抑制</a></div>
+      <h4>我的判断</h4><p>我会先问，撤掉中央派工之后，成员能否自行扩大搜索范围？只看到团队共用一张表格，还无法判断它有多少自组织能力。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计共享线索会带有时效与独立来源数。人为放入一条错误早期线索，看团队多久能自行纠正。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>439</i><a href="https://www.anthropic.com/research/multi-agent-governance" target="_blank" rel="noopener noreferrer">The political economy of multi-agent governance <small>2026-12-09 · anthropic.com ↗</small></a></li><li><i>203</i><a href="https://doi.org/10.1145/37401.37406" target="_blank" rel="noopener noreferrer">Flocks, herds and schools: A distributed behavioral model <small>doi 10.1145/37401.37406 ↗</small></a></li><li><i>206</i><a href="https://doi.org/10.1109/3477.484436" target="_blank" rel="noopener noreferrer">Ant system: optimization by a colony of cooperating agents <small>doi 10.1109/3477.484436 ↗</small></a></li><li><i>207</i><a href="https://doi.org/10.1162/106454699568700" target="_blank" rel="noopener noreferrer">A Brief History of Stigmergy <small>doi 10.1162/106454699568700 ↗</small></a></li><li><i>208</i><a href="https://doi.org/10.1007/s00265-003-0664-6" target="_blank" rel="noopener noreferrer">Choosing a home: how the scouts in a honey bee swarm perceive the completion of their group decision making <small>doi 10.1007/s00265-003-0664-6 ↗</small></a></li><li><i>209</i><a href="https://doi.org/10.1126/science.1210361" target="_blank" rel="noopener noreferrer">Stop Signals Provide Cross Inhibition in Collective Decision-Making by Honeybee Swarms <small>doi 10.1126/science.1210361 ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="collective.html#node-boids"><span>Boids 群集行为</span><time>1987</time></a></li><li><a href="collective.html#node-ant"><span>ACO 蚁群优化</span><time>1996</time></a></li><li><a href="collective.html#node-stigmergy"><span>环境介导协作 Stigmergy</span><time>1999</time></a></li><li><a href="collective.html#node-quorum"><span>蜜蜂选址与法定数</span><time>2003</time></a></li><li><a href="collective.html#node-stop"><span>停止信号与交叉抑制</span><time>2012</time></a></li></ul>
+    </section><section id="group-compare-swarm-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-swarm-2" aria-label="本组链接 · 角色之间的交接">02</a><i></i>4 个节点</div>
+      <h2>角色之间的交接</h2>
+      <div class="analysis">
+      <h3 class="essay-title">转交电话以后，谁还负责？</h3>
+      <p>交接改变下一轮活跃角色。主管委派则保留最后决定权，等助手带回结果。两种方式都能涉及许多角色，但都可以全程串行。</p>
+      <div class="scene"><h4>举个例子</h4><p>车站前台把电话直接转到站台，旅客接下来和站台沟通。若前台让同事去后台查询，自己在线等待再答复，责任仍留在前台。</p></div>
+      <h4>近期进展</h4><p>OpenAI Swarm、AutoGen Swarm 和 LangGraph Swarm 都提供交接表达，活跃角色、共享历史与停止条件的具体规则要分框架看。</p>
+      <div class="further"><a href="collective.html#node-swarm">OpenAI Swarm 任务交接</a><a href="collective.html#node-autoswarm">AutoGen Swarm 团队</a><a href="collective.html#node-langswarm">LangGraph Swarm 接力</a><a href="collab.html#node-handoff">Handoff 控制权交接</a><a href="collab.html#node-manager">主管委派 Agents as Tools</a></div>
+      <h4>我的判断</h4><p>最快的辨别办法是追踪下一条用户消息。它送到谁那里，谁就持有当下的对话控制权。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计交接会更多附带原因、未决事项与允许携带的字段。换角色后无需重复询问、又不会带出无关信息，就是进步。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>212</i><a href="https://github.com/openai/swarm/tree/9db581cecaacea0d46a933d6453c312b034dbf47" target="_blank" rel="noopener noreferrer">OpenAI Swarm - October 2024 snapshot (9db581c) <small>GitHub / openai ↗</small></a></li><li><i>182</i><a href="https://github.com/openai/swarm" target="_blank" rel="noopener noreferrer">OpenAI Swarm - README, migration to Agents SDK <small>GitHub / openai ↗</small></a></li><li><i>213</i><a href="https://github.com/openai/swarm/commits/main/" target="_blank" rel="noopener noreferrer">OpenAI Swarm - public commit history <small>GitHub / openai ↗</small></a></li><li><i>218</i><a href="https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/swarm.html" target="_blank" rel="noopener noreferrer">Swarm - AutoGen <small>microsoft.github.io ↗</small></a></li><li><i>219</i><a href="https://github.com/langchain-ai/langgraph-swarm-py" target="_blank" rel="noopener noreferrer">langchain-ai/langgraph-swarm-py - Project repository <small>GitHub / langchain-ai ↗</small></a></li><li><i>184</i><a href="https://developers.openai.com/api/docs/guides/agents/orchestration" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK - Orchestration and handoffs <small>developers.openai.com ↗</small></a></li><li><i>186</i><a href="https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs" target="_blank" rel="noopener noreferrer">Handoffs - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>185</i><a href="https://docs.langchain.com/oss/python/langchain/multi-agent/subagents" target="_blank" rel="noopener noreferrer">Subagents - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="collective.html#node-swarm"><span>OpenAI Swarm 任务交接</span><time>2024.10</time></a></li><li><a href="collective.html#node-autoswarm"><span>AutoGen Swarm 团队</span><time>跨期</time></a></li><li><a href="collective.html#node-langswarm"><span>LangGraph Swarm 接力</span><time>跨期</time></a></li><li><a href="collab.html#node-handoff"><span>Handoff 控制权交接</span><time>跨期</time></a></li></ul>
+    </section><section id="group-compare-swarm-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-swarm-3" aria-label="本组链接 · 训练出来的并行编排">03</a><i></i>4 个节点</div>
+      <h2>训练出来的并行编排</h2>
+      <div class="analysis">
+      <h3 class="essay-title">并行团队为什么常常快不到人数的倍数？</h3>
+      <p>调度者要先拆分，多个成员同时工作，下一轮还要等必要结果。PARL 训练调度者时可冻结执行者参数，帮助研究拆分策略本身的贡献。</p>
+      <div class="scene"><h4>举个例子</h4><p>假设拆分用两步，三条支线各用三、五、八步，汇总用一步。完全并行时最长路径是十一，累计工作却有十九步。若八步的那条全是等待，实际耗时还可能更长。</p></div>
+      <h4>近期进展</h4><p>K2.6 扩展动态分工，后续 K3.1 Pro 与 K3.2 Flash 的案例又按模型能力和速度分配工作。</p>
+      <div class="further"><a href="collective.html#node-parl">Kimi K2.5 · PARL</a><a href="collective.html#node-critical">Critical Steps 关键步骤</a><a href="collective.html#node-kimi26">Kimi K2.6 异构并行</a><a href="collective.html#node-kimi32">K3.1 Pro 与 K3.2 Flash 分工</a></div>
+      <h4>我的判断</h4><p>关键步骤只近似反映延迟。总调用、用时、费用与最终质量需要放在同一份记录里。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计调度器会在发现支线重复时合并或提前终止。固定预算比较重复查询率和最慢路径，就能看出是否真的节约。</p>
+      <details class="references"><summary>延伸资料<span>4</span></summary><ol><li><i>214</i><a href="https://www.kimi.com/blog/kimi-k2-5.html" target="_blank" rel="noopener noreferrer">Kimi K2.5 Tech Blog: Visual Agentic Intelligence <small>kimi.com ↗</small></a></li><li><i>215</i><a href="https://arxiv.org/abs/2602.02276" target="_blank" rel="noopener noreferrer">Kimi K2.5: Visual Agentic Intelligence <small>arXiv 2602.02276 ↗</small></a></li><li><i>216</i><a href="https://www.kimi.com/en/blog/kimi-k2-6" target="_blank" rel="noopener noreferrer">Kimi K2.6 Tech Blog: Advancing Open-Source Coding <small>kimi.com ↗</small></a></li><li><i>217</i><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash" target="_blank" rel="noopener noreferrer">Kimi K3.2 Flash Tech Blog: Cost-Efficient and Fast AI <small>kimi.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="collective.html#node-parl"><span>Kimi K2.5 · PARL</span><time>2026.01</time></a></li><li><a href="collective.html#node-critical"><span>Critical Steps 关键步骤</span><time>2026.01</time></a></li><li><a href="collective.html#node-kimi26"><span>Kimi K2.6 异构并行</span><time>2026.04</time></a></li><li><a href="collective.html#node-kimi32"><span>K3.1 Pro 与 K3.2 Flash 分工</span><time>2026.12</time></a></li></ul>
+    </section><section id="group-compare-swarm-4" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-swarm-4" aria-label="本组链接 · 容易混淆的“多专家”">04</a><i></i>4 个节点</div>
+      <h2>容易混淆的“多专家”</h2>
+      <div class="analysis">
+      <h3 class="essay-title">模型有许多专家，是否等于有许多智能体？</h3>
+      <p>MoE 的专家是模型内部参与计算的子网络。分层聚合把多个答案送入下一层。主管委派与团队协作还涉及任务所有权、工作区及成员能否互相发消息。</p>
+      <div class="scene"><h4>举个例子</h4><p>一本词典有很多学科栏目，编辑也可以请多位审稿人来写意见，或组织一支能自行认领章节的团队。栏目数量、意见份数和团队人数互相推不出来。</p></div>
+      <h4>近期进展</h4><p>多会话编程团队和异构模型调度可以叠加使用，底层模型甚至还能自己采用稀疏专家结构。</p>
+      <div class="further"><a href="language.html#node-moe">MoE 稀疏专家路由</a><a href="collab.html#node-moa">Mixture-of-Agents 分层聚合</a><a href="collab.html#node-manager">主管委派 Agents as Tools</a><a href="collab.html#node-cteam">Claude Code Agent Teams</a><a href="collective.html#node-kimi32">K3.1 Pro 与 K3.2 Flash 分工</a></div>
+      <h4>我的判断</h4><p>先找每个参与者有没有能持续改变的任务状态和行动机会，再数有多少个智能体。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计系统说明会分别报告模型计算、候选数量与实际执行会话。能把三项独立调小并复测，贡献才容易辨认。</p>
+      <details class="references"><summary>延伸资料<span>9</span></summary><ol><li><i>040</i><a href="https://arxiv.org/abs/1701.06538" target="_blank" rel="noopener noreferrer">Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer <small>arXiv 1701.06538 ↗</small></a></li><li><i>041</i><a href="https://arxiv.org/abs/2101.03961" target="_blank" rel="noopener noreferrer">Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity <small>arXiv 2101.03961 ↗</small></a></li><li><i>175</i><a href="https://arxiv.org/abs/2406.04692" target="_blank" rel="noopener noreferrer">Mixture-of-Agents Enhances Large Language Model Capabilities <small>arXiv 2406.04692 ↗</small></a></li><li><i>176</i><a href="https://www.together.ai/blog/together-moa" target="_blank" rel="noopener noreferrer">Together MoA - collective intelligence of open-source models pushing the frontier of LLM capabilities <small>together.ai ↗</small></a></li><li><i>184</i><a href="https://developers.openai.com/api/docs/guides/agents/orchestration" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK - Orchestration and handoffs <small>developers.openai.com ↗</small></a></li><li><i>185</i><a href="https://docs.langchain.com/oss/python/langchain/multi-agent/subagents" target="_blank" rel="noopener noreferrer">Subagents - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>198</i><a href="https://www.anthropic.com/news/claude-opus-4-6" target="_blank" rel="noopener noreferrer">Claude Opus 4.6 <small>anthropic.com ↗</small></a></li><li><i>199</i><a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener noreferrer">Orchestrate teams of Claude Code sessions - Claude Code Docs <small>code.claude.com ↗</small></a></li><li><i>217</i><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash" target="_blank" rel="noopener noreferrer">Kimi K3.2 Flash Tech Blog: Cost-Efficient and Fast AI <small>kimi.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="language.html#node-moe"><span>MoE 稀疏专家路由</span><time>2017.01</time></a></li><li><a href="collab.html#node-moa"><span>Mixture-of-Agents 分层聚合</span><time>2024.06</time></a></li><li><a href="collab.html#node-manager"><span>主管委派 Agents as Tools</span><time>跨期</time></a></li><li><a href="collab.html#node-cteam"><span>Claude Code Agent Teams</span><time>2026.02</time></a></li></ul>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="era-shared.html"><small>← 上一章</small>通用构型与工程实践</a><a href="compare-decide.html"><small>下一章 →</small>谁决定下一步</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

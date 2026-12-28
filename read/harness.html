@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harness 与长程任务工程 · Agent Atlas 研读手册</title><meta name="description" content="一位能干的临时工，走进怎样的工坊才能持续交付？ 模型负责读懂眼前材料和提出行动。运行框架决定它上班时先看到什么、能用什么工具、结果怎样送回、遇到故障怎样续工、凭什么宣布完成。长任务中，任何一次会话都可能成为最后一次。好的工作环境让下一…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/harness.html"><meta property="og:title" content="Harness 与长程任务工程 · Agent Atlas 研读手册"><meta property="og:description" content="一位能干的临时工，走进怎样的工坊才能持续交付？ 模型负责读懂眼前材料和提出行动。运行框架决定它上班时先看到什么、能用什么工具、结果怎样送回、遇到故障怎样续工、凭什么宣布完成。长任务中，任何一次会话都可能成为最后一次。好的工作环境让下一…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/harness.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="ops"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-harness">Harness 与长程任务工程</a><a class="group-link" href="#group-harness-1">01　运行框架的职责</a><a class="note-link" href="#node-prompt">Prompt Engineering 提示工程</a><a class="note-link" href="#node-harness">Agent Harness 智能体运行框架</a><a class="note-link" href="#node-runner">Runner 调度循环</a><a class="group-link" href="#group-harness-2">02　在多次会话之间接力</a><a class="note-link" href="#node-initrun">初始化智能体</a><a class="note-link" href="#node-features">功能清单与验收条件</a><a class="note-link" href="#node-progress">跨会话进度交接</a><a class="note-link" href="#node-increment">增量执行与端到端检查</a><a class="group-link" href="#group-harness-3">03　把环境做成可自检系统</a><a class="note-link" href="#node-repoengineering">Harness Engineering 仓库设计</a><a class="note-link" href="#node-structural">结构约束与自定义检查</a><a class="note-link" href="#node-inspect">让应用对智能体可观测</a><a class="note-link" href="#node-harness2">规划、生成、评估分离</a><a class="note-link" href="#node-cascade">Manus 2.0 Cascade</a><a class="group-link" href="#group-harness-4">04　持续改进</a><a class="note-link" href="#node-harnessopt">固定模型改进运行框架</a><a class="note-link" href="#node-feedback">生产纠正转回归案例</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-harness">Harness 与长程任务工程</a><a class="group-link" href="#group-harness-1">01　运行框架的职责</a><a class="note-link" href="#node-prompt">Prompt Engineering 提示工程</a><a class="note-link" href="#node-harness">Agent Harness 智能体运行框架</a><a class="note-link" href="#node-runner">Runner 调度循环</a><a class="group-link" href="#group-harness-2">02　在多次会话之间接力</a><a class="note-link" href="#node-initrun">初始化智能体</a><a class="note-link" href="#node-features">功能清单与验收条件</a><a class="note-link" href="#node-progress">跨会话进度交接</a><a class="note-link" href="#node-increment">增量执行与端到端检查</a><a class="group-link" href="#group-harness-3">03　把环境做成可自检系统</a><a class="note-link" href="#node-repoengineering">Harness Engineering 仓库设计</a><a class="note-link" href="#node-structural">结构约束与自定义检查</a><a class="note-link" href="#node-inspect">让应用对智能体可观测</a><a class="note-link" href="#node-harness2">规划、生成、评估分离</a><a class="note-link" href="#node-cascade">Manus 2.0 Cascade</a><a class="group-link" href="#group-harness-4">04　持续改进</a><a class="note-link" href="#node-harnessopt">固定模型改进运行框架</a><a class="note-link" href="#node-feedback">生产纠正转回归案例</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-harness" class="chapter" data-listing>
+        <div class="mark">分支 22<i aria-hidden="true"></i><a href="ops.html">运行与治理</a><a class="source-map" href="../#topics/ops/harness">查看原树 ↗</a></div>
+        <h1>Harness 与长程任务工程</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">一位能干的临时工，走进怎样的工坊才能持续交付？</h2>
+      <p>模型负责读懂眼前材料和提出行动。运行框架决定它上班时先看到什么、能用什么工具、结果怎样送回、遇到故障怎样续工、凭什么宣布完成。长任务中，任何一次会话都可能成为最后一次。好的工作环境让下一位接手者能够很快查明事实。</p>
+      <div class="scene"><h3>举个例子</h3><p>修复一家老影院，换班时把钥匙、图纸和已验收区域标清。写“二楼差不多了”没有多少用。写“二楼出口灯已通电，断电测试还没做，测试开关在楼梯间”，下一班立刻知道该做什么，验收人也知道还欠哪份证据。</p></div>
+      <h3>近期进展</h3><p>2026 年的公开实践里，OpenAI 把仓库约束和可观测性作为开发环境的一部分，Anthropic 比较了规划、生成、评估分开的长程流程，Manus 介绍 Cascade 的按需装配，年末的 Outcomes 又把独立检查接进会话结束前。</p>
+      <div class="further"><a href="harness.html#node-harness">Agent Harness 智能体运行框架</a><a href="harness.html#node-repoengineering">Harness Engineering 仓库设计</a><a href="harness.html#node-harness2">规划、生成、评估分离</a><a href="harness.html#node-cascade">Manus 2.0 Cascade</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a><a href="harness.html#node-harnessopt">固定模型改进运行框架</a></div>
+      <h3>我的判断</h3><p>我最看重框架能否暴露“上一步其实没做成”。一条带现场信息的错误反馈可以改变下一步决定。一百条只说“请认真检查”的提醒，仍会让模型在错误前提上越走越远。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计团队会分别发布模型与运行框架的版本，并用固定模型做交叉对照。若改良后在陌生仓库里也能更快发现失败、接手所需时间更短，才算改到了通用能力。</p>
+      <details class="references"><summary>延伸资料<span>10</span></summary><ol><li><i>388</i><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">Effective harnesses for long-running agents <small>anthropic.com ↗</small></a></li><li><i>320</i><a href="https://openai.com/index/unlocking-the-codex-harness/" target="_blank" rel="noopener noreferrer">Unlocking the Codex harness: how we built the App Server <small>openai.com ↗</small></a></li><li><i>389</i><a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">Harness engineering: leveraging Codex in an agent-first world <small>openai.com ↗</small></a></li><li><i>390</i><a href="https://www.anthropic.com/research/harness-design-long-running-apps" target="_blank" rel="noopener noreferrer">Harness design for long-running apps <small>anthropic.com ↗</small></a></li><li><i>391</i><a href="https://manus.im/blog/introducing-manus-2-0" target="_blank" rel="noopener noreferrer">Introducing Manus 2.0 <small>manus.im ↗</small></a></li><li><i>194</i><a href="https://manus.im/blog/" target="_blank" rel="noopener noreferrer">Manus - Product and engineering archive <small>manus.im ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li><li><i>392</i><a href="https://blog.langchain.com/improving-deep-agents-with-harness-engineering/" target="_blank" rel="noopener noreferrer">Improving Deep Agents with harness engineering <small>blog.langchain.com ↗</small></a></li><li><i>393</i><a href="https://www.anthropic.com/research/infrastructure-noise" target="_blank" rel="noopener noreferrer">Infrastructure noise in agentic coding evals <small>anthropic.com ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-harness-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-harness-1" aria-label="本组链接 · 运行框架的职责">01</a><i></i>3 个节点</div>
+      <h2>运行框架的职责</h2>
+      <div class="analysis">
+      <h3 class="essay-title">一句提示能管到哪一步？</h3>
+      <p>提示影响模型如何判断，调度循环负责把判断变成实际调用，外围框架还安排权限、记录和验收。分清它们才能找到最便宜的修复位置。</p>
+      <div class="scene"><h4>举个例子</h4><p>用户要求“寄出前给我看”。提示可以提醒助手，运行器可以暂停等待，邮件服务还可要求有效批准。三道措施各自抵御不同的失误。</p></div>
+      <h4>近期进展</h4><p>公开的 Runner 与托管接口让这些职责更容易逐项核对，独立验收又给结束条件增加了选择。</p>
+      <div class="further"><a href="harness.html#node-prompt">Prompt Engineering 提示工程</a><a href="harness.html#node-runner">Runner 调度循环</a><a href="harness.html#node-harness">Agent Harness 智能体运行框架</a><a href="runtime.html#node-agentapi">OpenAI Agents API</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a></div>
+      <h4>我的判断</h4><p>若一条要求必须每次成立，就要找得到真正检查它的位置。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计更多运行记录会显示停止原因与最后一个可验证结果。可故意让一次工具失败，检查会话会不会仍报成功。</p>
+      <details class="references"><summary>延伸资料<span>10</span></summary><ol><li><i>055</i><a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models <small>arXiv 2201.11903 ↗</small></a></li><li><i>142</i><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Effective context engineering for AI agents <small>anthropic.com ↗</small></a></li><li><i>073</i><a href="https://openai.com/index/unrolling-the-codex-agent-loop/" target="_blank" rel="noopener noreferrer">Unrolling the Codex agent loop <small>openai.com ↗</small></a></li><li><i>183</i><a href="https://github.com/openai/openai-agents-python" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK for Python <small>GitHub / openai ↗</small></a></li><li><i>388</i><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">Effective harnesses for long-running agents <small>anthropic.com ↗</small></a></li><li><i>320</i><a href="https://openai.com/index/unlocking-the-codex-harness/" target="_blank" rel="noopener noreferrer">Unlocking the Codex harness: how we built the App Server <small>openai.com ↗</small></a></li><li><i>383</i><a href="https://openai.com/index/introducing-the-agents-api/" target="_blank" rel="noopener noreferrer">Introducing the Agents API <small>openai.com ↗</small></a></li><li><i>384</i><a href="https://developers.openai.com/api/docs/guides/agents-api/overview" target="_blank" rel="noopener noreferrer">OpenAI Agents API - Overview <small>developers.openai.com ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-prompt" data-listing>
+      <div class="mark"><a href="#node-prompt" aria-label="本篇链接 · Prompt Engineering 提示工程">22.1.01</a><i></i>2022.01 · 方法<button type="button" aria-label="复制Prompt Engineering 提示工程的链接" data-copy="#node-prompt">复制链接</button></div>
+      <h3><a href="#node-prompt">Prompt Engineering 提示工程</a></h3>
+      <h4 class="essay-title">同一道题，换种问法为什么会改变结果？</h4>
+      <p>指令、背景、例子与输出格式共同影响模型怎样理解任务。一个清楚的反例尤其有用，它能标出容易混淆的边界。改变问法可以引导判断，执行后的事实仍要从工具和环境取得。</p>
+      <div class="scene"><h5>举个例子</h5><p>让助手整理采访笔记，先给一条“嘉宾亲口说的”和一条“记者推测的”示范，要求分栏。若还要求把表格存进共享盘，就得另外检查文件是否真的写入。</p></div>
+      <dl><dt>核心机制</dt><dd>以指令、示例和格式约定影响模型的输出，以分步提示为例。</dd><dt>适用边界</dt><dd>提示可以指导操作，却无法保证底层权限、重试、落盘和测试真正发生。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="context.html#node-context">Context Engineering 上下文工程</a><a href="harness.html#node-harness">Agent Harness 智能体运行框架</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>055</i><a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models <small>arXiv 2201.11903 ↗</small></a></li><li><i>142</i><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Effective context engineering for AI agents <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/prompt">在图谱看关系 ↗</a><a href="#group-harness-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-harness" data-listing>
+      <div class="mark"><a href="#node-harness" aria-label="本篇链接 · Agent Harness 智能体运行框架">22.1.02</a><i></i>2025.11 · 工程<button type="button" aria-label="复制Agent Harness 智能体运行框架的链接" data-copy="#node-harness">复制链接</button></div>
+      <h3><a href="#node-harness">Agent Harness 智能体运行框架</a></h3>
+      <h4 class="essay-title">模型之外，谁把一件事从头管到尾？</h4>
+      <p>运行框架把模型能读到的材料、能调用的工具、执行动作的环境、长期记录与停止规则组合成工作系统。不同组合会改变同一个模型犯错、纠错和交接的机会。</p>
+      <div class="scene"><h5>举个例子</h5><p>同一个厨师走进两间厨房。一边有食谱、秤、温度计和出菜检查，另一边只有一张订单。手艺没有变，忙到第三十桌时，两边的稳定性却可能相差很大。</p></div>
+      <dl><dt>核心机制</dt><dd>在模型外围组织上下文、工具、执行环境、状态、约束和反馈。</dd><dt>适用边界</dt><dd>同一模型在不同运行框架中表现可能不同。比较结果应记录完整配置。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="harness.html#node-runner">Runner 调度循环</a><a href="harness.html#node-repoengineering">Harness Engineering 仓库设计</a><a href="runtime.html#node-managed">Claude Managed Agents</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>388</i><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">Effective harnesses for long-running agents <small>anthropic.com ↗</small></a></li><li><i>320</i><a href="https://openai.com/index/unlocking-the-codex-harness/" target="_blank" rel="noopener noreferrer">Unlocking the Codex harness: how we built the App Server <small>openai.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/harness">在图谱看关系 ↗</a><a href="#group-harness-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-runner" data-listing>
+      <div class="mark"><a href="#node-runner" aria-label="本篇链接 · Runner 调度循环">22.1.03</a><i></i>2026.01 · 工程<button type="button" aria-label="复制Runner 调度循环的链接" data-copy="#node-runner">复制链接</button></div>
+      <h3><a href="#node-runner">Runner 调度循环</a></h3>
+      <h4 class="essay-title">一次运行里面，可以有多少次问答和动作？</h4>
+      <p>调度循环把当前输入交给模型，解释返回的工具请求，等待工具给出观察，再决定继续、暂停或结束。它维护一次运行的顺序与预算，具体有哪些分支取决于宿主规则。</p>
+      <div class="scene"><h5>举个例子</h5><p>查周末天气再推荐路线，模型先同时请求两个城市的预报，拿到结果后又查一条道路的封闭时间。用户只问了一次，里面已经有三次工具调用和多轮模型判断。</p></div>
+      <dl><dt>核心机制</dt><dd>把模型请求、工具调用、工具结果和停止理由组成一次运行。</dd><dt>适用边界</dt><dd>不同调用可能串行、并发或暂停。要区分模型轮次、工具次数和任务数量。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="loop.html#node-loop">Agent Loop 运行循环</a><a href="interface.html#node-events">WebSocket 多轮工具链</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>073</i><a href="https://openai.com/index/unrolling-the-codex-agent-loop/" target="_blank" rel="noopener noreferrer">Unrolling the Codex agent loop <small>openai.com ↗</small></a></li><li><i>183</i><a href="https://github.com/openai/openai-agents-python" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK for Python <small>GitHub / openai ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/runner">在图谱看关系 ↗</a><a href="#group-harness-1">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-harness-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-harness-2" aria-label="本组链接 · 在多次会话之间接力">02</a><i></i>4 个节点</div>
+      <h2>在多次会话之间接力</h2>
+      <div class="analysis">
+      <h3 class="essay-title">下一位接手者，第一分钟能确认什么？</h3>
+      <p>初始会话准备可用环境，后续会话读取清单、核对成果、完成一个可验收增量。交接材料应当能被新现场反驳和修正。</p>
+      <div class="scene"><h4>举个例子</h4><p>接手一间新店，账上写着“能退货”。先拿一笔模拟订单从顾客端试退，再核对库存与退款记录，很快就知道还缺哪一步。</p></div>
+      <h4>近期进展</h4><p>长任务实践把功能清单、进度日志与端到端验证制度化。工单编排还把交接范围扩展到不同工作区。</p>
+      <div class="further"><a href="harness.html#node-initrun">初始化智能体</a><a href="harness.html#node-features">功能清单与验收条件</a><a href="harness.html#node-progress">跨会话进度交接</a><a href="harness.html#node-increment">增量执行与端到端检查</a><a href="coding.html#node-symph">Symphony 工单编排</a></div>
+      <h4>我的判断</h4><p>交接最有用的一行通常是“下一条能暴露问题的检查”。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计长程测试会随机清空对话，只保留正常交接物。比较新会话恢复时间与遗漏任务数，可以检验交接质量。</p>
+      <details class="references"><summary>延伸资料<span>2</span></summary><ol><li><i>388</i><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">Effective harnesses for long-running agents <small>anthropic.com ↗</small></a></li><li><i>322</i><a href="https://openai.com/index/open-source-codex-orchestration-symphony/" target="_blank" rel="noopener noreferrer">An open-source spec for Codex orchestration: Symphony. <small>openai.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-initrun" data-listing>
+      <div class="mark"><a href="#node-initrun" aria-label="本篇链接 · 初始化智能体">22.2.01</a><i></i>2025.11 · 模式<button type="button" aria-label="复制初始化智能体的链接" data-copy="#node-initrun">复制链接</button></div>
+      <h3><a href="#node-initrun">初始化智能体</a></h3>
+      <h4 class="essay-title">开工第一天，为什么值得先花时间搭脚手架？</h4>
+      <p>初始化运行把模糊的大目标转成能启动、能检验、有起点版本的工作环境。将启动步骤、待办与基本检查留下来，后面的会话就可以专注于一项具体变化。</p>
+      <div class="scene"><h5>举个例子</h5><p>做在线相册，第一天建立空项目、准备样张、记录怎样运行预览，列出上传、删除和分享的验收条件。首页能打开只证明可以开工，三个功能仍然都在待办里。</p></div>
+      <dl><dt>核心机制</dt><dd>初次运行建立环境启动方法、需求清单、进度记录与初始版本。</dd><dt>适用边界</dt><dd>初始化的完成标准是后续任务能够开始并验证，不能提前宣告全部功能完成。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="harness.html#node-features">功能清单与验收条件</a><a href="harness.html#node-progress">跨会话进度交接</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>388</i><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">Effective harnesses for long-running agents <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/initrun">在图谱看关系 ↗</a><a href="#group-harness-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-features" data-listing>
+      <div class="mark"><a href="#node-features" aria-label="本篇链接 · 功能清单与验收条件">22.2.02</a><i></i>2025.11 · 工程<button type="button" aria-label="复制功能清单与验收条件的链接" data-copy="#node-features">复制链接</button></div>
+      <h3><a href="#node-features">功能清单与验收条件</a></h3>
+      <h4 class="essay-title">“搜索已经做完”到底包含哪几种行为？</h4>
+      <p>把功能写成有前提、操作和可观察结果的条目，就能逐项判断成功。正常、空结果、异常和跨步骤状态往往要各写一项，避免同一个勾号掩盖不同完成程度。</p>
+      <div class="scene"><h5>举个例子</h5><p>输入“桂花”时返回正确书目，输入不存在的书名时清空旧结果，清掉关键词后恢复全部书目。只展示第一张成功截图，完全看不出后两种场景还会保留旧列表。</p></div>
+      <dl><dt>核心机制</dt><dd>把笼统目标拆成可以独立检查的行为及通过条件，逐项跟踪。</dd><dt>适用边界</dt><dd>测试未覆盖和验收通过要分开记录。不得仅凭模型主观判断勾选完成。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="coding.html#node-spec">Spec Kit 规格驱动开发</a><a href="eval.html#node-eval">任务、试次与评分器</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>388</i><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">Effective harnesses for long-running agents <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/features">在图谱看关系 ↗</a><a href="#group-harness-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-progress" data-listing>
+      <div class="mark"><a href="#node-progress" aria-label="本篇链接 · 跨会话进度交接">22.2.03</a><i></i>2025.11 · 工程<button type="button" aria-label="复制跨会话进度交接的链接" data-copy="#node-progress">复制链接</button></div>
+      <h3><a href="#node-progress">跨会话进度交接</a></h3>
+      <h4 class="essay-title">一份好交接，怎样让接班人敢于纠正它？</h4>
+      <p>同时交代改了什么、对应哪个版本、怎样重现结果、哪些地方还没查。把事实和推测分别写清，接手者就能用少量可重复的动作重新辨认现场，避免把上一轮猜测继续传下去。</p>
+      <div class="scene"><h5>举个例子</h5><p>上班时看到“导出超时，可能是网络，样本在测试目录”。先用同一份样本在本机运行，发现总卡在空行。能找到原样本，才有机会推翻先前的网络猜测。</p></div>
+      <dl><dt>核心机制</dt><dd>保存本轮改动、可复现命令、未完成事项与提交历史，下一轮重新校验。</dd><dt>适用边界</dt><dd>模型摘要与仓库状态冲突时，以可验证文件、测试和执行回执为准。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="context.html#node-scratch">待办与工作笔记</a><a href="runtime.html#node-checkpoint">Checkpoint 状态检查点</a><a href="coding.html#node-ralph">Ralph 外部迭代循环</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>388</i><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">Effective harnesses for long-running agents <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/progress">在图谱看关系 ↗</a><a href="#group-harness-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-increment" data-listing>
+      <div class="mark"><a href="#node-increment" aria-label="本篇链接 · 增量执行与端到端检查">22.2.04</a><i></i>2025.11 · 模式<button type="button" aria-label="复制增量执行与端到端检查的链接" data-copy="#node-increment">复制链接</button></div>
+      <h3><a href="#node-increment">增量执行与端到端检查</a></h3>
+      <h4 class="essay-title">小步交付为何要走一遍真实入口？</h4>
+      <p>把一次改动限制在一条能从输入走到结果的路径，既缩小定位范围，也让验证覆盖模块之间的缝隙。每轮结束都留下可启动的版本，下一轮还能辨别新错误从何时出现。</p>
+      <div class="scene"><h5>举个例子</h5><p>先做单张图片上传。存储接口测试通过，再从浏览器选图、看到缩略图、刷新后确认还在。若只测接口，就会漏掉页面根本没把文件送过去的错误。</p></div>
+      <dl><dt>核心机制</dt><dd>每次聚焦有限功能，运行真实入口验证，再留下可继续的工作状态。</dd><dt>适用边界</dt><dd>单元测试可能漏掉集成问题。浏览器、服务或其他入口需要独立核对。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="harness.html#node-features">功能清单与验收条件</a><a href="coding.html#node-aci">SWE-agent 与 ACI</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>388</i><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">Effective harnesses for long-running agents <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/increment">在图谱看关系 ↗</a><a href="#group-harness-2">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-harness-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-harness-3" aria-label="本组链接 · 把环境做成可自检系统">03</a><i></i>5 个节点</div>
+      <h2>把环境做成可自检系统</h2>
+      <div class="analysis">
+      <h3 class="essay-title">怎样让环境自己指出错在哪里？</h3>
+      <p>把规范放在可找到的地方，把关键约束做成检查，再让运行者能看见界面、日志和产物。可执行反馈能把模糊的“不对”缩小到可改动的位置。</p>
+      <div class="scene"><h4>举个例子</h4><p>页面要求所有图片有说明。提交时给出缺少说明的文件位置，预览时再由人判断“图片一”这样的文字是否有意义。</p></div>
+      <h4>近期进展</h4><p>仓库工程把约束变成工具反馈，分角色评估检查整体行为，Cascade 等产品还尝试按工作阶段提供相关材料。</p>
+      <div class="further"><a href="harness.html#node-repoengineering">Harness Engineering 仓库设计</a><a href="harness.html#node-structural">结构约束与自定义检查</a><a href="harness.html#node-inspect">让应用对智能体可观测</a><a href="harness.html#node-harness2">规划、生成、评估分离</a><a href="harness.html#node-cascade">Manus 2.0 Cascade</a></div>
+      <h4>我的判断</h4><p>能被精确检查的条件适合交给程序，含义和体验需要另一套证据。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>检查工具会更常返回局部示例和修订建议。若反馈真正有用，同一处错误连续出现的次数就会减少。</p>
+      <details class="references"><summary>延伸资料<span>4</span></summary><ol><li><i>389</i><a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">Harness engineering: leveraging Codex in an agent-first world <small>openai.com ↗</small></a></li><li><i>390</i><a href="https://www.anthropic.com/research/harness-design-long-running-apps" target="_blank" rel="noopener noreferrer">Harness design for long-running apps <small>anthropic.com ↗</small></a></li><li><i>391</i><a href="https://manus.im/blog/introducing-manus-2-0" target="_blank" rel="noopener noreferrer">Introducing Manus 2.0 <small>manus.im ↗</small></a></li><li><i>194</i><a href="https://manus.im/blog/" target="_blank" rel="noopener noreferrer">Manus - Product and engineering archive <small>manus.im ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-repoengineering" data-listing>
+      <div class="mark"><a href="#node-repoengineering" aria-label="本篇链接 · Harness Engineering 仓库设计">22.3.01</a><i></i>2026.02 · 工程<button type="button" aria-label="复制Harness Engineering 仓库设计的链接" data-copy="#node-repoengineering">复制链接</button></div>
+      <h3><a href="#node-repoengineering">Harness Engineering 仓库设计</a></h3>
+      <h4 class="essay-title">一个仓库怎样给陌生的执行者指路？</h4>
+      <p>把架构地图、局部规则、重要决策和可运行的验证入口按层组织，跟代码一起维护。目录负责引路，细节靠近它约束的模块，变更时就能顺手核对说明有没有过期。</p>
+      <div class="scene"><h5>举个例子</h5><p>新同事要改优惠券，在仓库入口先找到结算模块，再读到“运费单独计价”的决策记录，旁边就有验证样本。原来要逐个问老员工的三件事，可以一路查下来。</p></div>
+      <dl><dt>核心机制</dt><dd>把约束、决策与入口沉淀到版本库，为智能体提供可导航的事实来源。</dd><dt>适用边界</dt><dd>规则需要能被找到、保持更新，并在必要时由工具强制检查。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="skill.html#node-agentsmd">AGENTS.md 项目约定</a><a href="harness.html#node-structural">结构约束与自定义检查</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>389</i><a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">Harness engineering: leveraging Codex in an agent-first world <small>openai.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/repoengineering">在图谱看关系 ↗</a><a href="#group-harness-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-structural" data-listing>
+      <div class="mark"><a href="#node-structural" aria-label="本篇链接 · 结构约束与自定义检查">22.3.02</a><i></i>2026.02 · 工程<button type="button" aria-label="复制结构约束与自定义检查的链接" data-copy="#node-structural">复制链接</button></div>
+      <h3><a href="#node-structural">结构约束与自定义检查</a></h3>
+      <h4 class="essay-title">哪类团队约定值得写成自动检查？</h4>
+      <p>当约定能从文件结构、依赖方向或语法形式稳定判定时，程序可以在修改早期给出位置和修复线索。检查还要容纳合理例外，并用反例防止把个人习惯变成团队门槛。</p>
+      <div class="scene"><h5>举个例子</h5><p>团队规定界面层通过服务层取数据。检查发现页面直接引用数据库模块，就指向现成的服务接口。若新建演示样例本来不受这条规则约束，检查范围也该明确排除。</p></div>
+      <dl><dt>核心机制</dt><dd>用静态检查和结构测试落实依赖方向等约束，错误信息给出修订线索。</dd><dt>适用边界</dt><dd>强制约束要对应真实工程要求，避免把偏好变成无端阻塞。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="skill.html#node-hooks">Hooks 生命周期钩子</a><a href="govern.html#node-guardtools">工具级策略检查</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>389</i><a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">Harness engineering: leveraging Codex in an agent-first world <small>openai.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/structural">在图谱看关系 ↗</a><a href="#group-harness-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-inspect" data-listing>
+      <div class="mark"><a href="#node-inspect" aria-label="本篇链接 · 让应用对智能体可观测">22.3.03</a><i></i>2026.02 · 工程<button type="button" aria-label="复制让应用对智能体可观测的链接" data-copy="#node-inspect">复制链接</button></div>
+      <h3><a href="#node-inspect">让应用对智能体可观测</a></h3>
+      <h4 class="essay-title">怎样证明眼前跑的就是刚改的版本？</h4>
+      <p>把界面状态、版本标识、请求日志和追踪关联起来，智能体才能从用户看到的现象追到具体执行过程。新旧实例同时存在时，先对齐时间、请求与版本，再解释结果。</p>
+      <div class="scene"><h5>举个例子</h5><p>修好按钮后刷新网页，显示依旧异常。查看构建编号发现浏览器还连着昨天的预览服务。切到当前实例再试，才有资格判断这次修改是否生效。</p></div>
+      <dl><dt>核心机制</dt><dd>让运行中的界面、日志、指标和追踪可用于定位错误与验证改动。</dd><dt>适用边界</dt><dd>能看见材料仍需确定版本与时间范围，避免拿旧进程证明新代码。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="eval.html#node-trace">Trace 与 Span 执行追踪</a><a href="coding.html#node-worktree">Git Worktree 并行工作区</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>389</i><a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">Harness engineering: leveraging Codex in an agent-first world <small>openai.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/inspect">在图谱看关系 ↗</a><a href="#group-harness-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-harness2" data-listing>
+      <div class="mark"><a href="#node-harness2" aria-label="本篇链接 · 规划、生成、评估分离">22.3.04</a><i></i>2026.03 · 架构<button type="button" aria-label="复制规划、生成、评估分离的链接" data-copy="#node-harness2">复制链接</button></div>
+      <h3><a href="#node-harness2">规划、生成、评估分离</a></h3>
+      <h4 class="essay-title">让另一个角色验收，怎样避免只换了个说法？</h4>
+      <p>规划者把目标变成可检验条件，生成者产出候选，评估者从用户要求和真实结果出发寻找差距。独立性取决于评估依据，若三方完全依赖同一份错误摘要，仍会一起漏检。</p>
+      <div class="scene"><h5>举个例子</h5><p>做儿童读物网站，生成者展示了漂亮的书架。评估者拿小屏设备真正打开一本书，发现下一页按钮被遮住。把视口尺寸和操作过程送回去，比笼统地要求改进体验有用。</p></div>
+      <dl><dt>核心机制</dt><dd>把规划、实现、评估拆成独立职责，让生成者按外部反馈多轮修正。</dd><dt>适用边界</dt><dd>评估开销和目标清晰程度决定是否值得分角色。评估器也可能偏离需求。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="loop.html#node-critic">生成器与评估器循环</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a><a href="collab.html#node-manager">主管委派 Agents as Tools</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>390</i><a href="https://www.anthropic.com/research/harness-design-long-running-apps" target="_blank" rel="noopener noreferrer">Harness design for long-running apps <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/harness2">在图谱看关系 ↗</a><a href="#group-harness-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-cascade" data-listing>
+      <div class="mark"><a href="#node-cascade" aria-label="本篇链接 · Manus 2.0 Cascade">22.3.05</a><i></i>2026.09 · 产品<button type="button" aria-label="复制Manus 2.0 Cascade的链接" data-copy="#node-cascade">复制链接</button></div>
+      <h3><a href="#node-cascade">Manus 2.0 Cascade</a></h3>
+      <h4 class="essay-title">项目很大，开工时要把所有工具都摊开吗？</h4>
+      <p>按 Manus 对 Cascade 的介绍，可以先带着较小的项目背景进入任务，再根据眼前工作引入所需的专业能力和已有产物。减少无关材料的同时，系统也要能及时找到刚好缺少的那一份。</p>
+      <div class="scene"><h5>举个例子</h5><p>为展览先写导览，再排海报。起草时只看展品清单与策展说明，排版时再调入尺寸、图片和品牌规范。若尺寸会限制字数，就应该提前把这一条约束带到写作阶段。</p></div>
+      <dl><dt>核心机制</dt><dd>从较小的项目上下文开始，按任务需要引入专长能力与项目产物。</dd><dt>适用边界</dt><dd>这是厂商描述的运行框架实例。性能数字只有在相同任务与预算下才可比较。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="context.html#node-select">即时装载 JIT Context</a><a href="harness.html#node-harness">Agent Harness 智能体运行框架</a><a href="loop.html#node-deepagent">Deep Agents 长程组合</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>391</i><a href="https://manus.im/blog/introducing-manus-2-0" target="_blank" rel="noopener noreferrer">Introducing Manus 2.0 <small>manus.im ↗</small></a></li><li><i>194</i><a href="https://manus.im/blog/" target="_blank" rel="noopener noreferrer">Manus - Product and engineering archive <small>manus.im ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/cascade">在图谱看关系 ↗</a><a href="#group-harness-3">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-harness-4" class="sub" data-listing>
+      <div class="mark"><a href="#group-harness-4" aria-label="本组链接 · 持续改进">04</a><i></i>2 个节点</div>
+      <h2>持续改进</h2>
+      <div class="analysis">
+      <h3 class="essay-title">改框架真的提高了能力，还是多给了资源？</h3>
+      <p>固定模型与题目，控制时间、预算和机器条件，把一次改动放进对照实验。先从失败记录找到原因，再用未参与调试的任务验证。</p>
+      <div class="scene"><h4>举个例子</h4><p>给助手一台更快的电脑，原先超时的测试通过了。用户确实得到了更好结果，但还不能据此断定新的提示让它学会了定位错误。</p></div>
+      <h4>近期进展</h4><p>基础设施噪声研究提醒人们记录资源上限，专业文档案例则展示了怎样把专家纠正变成可重复检查的样本。</p>
+      <div class="further"><a href="harness.html#node-harnessopt">固定模型改进运行框架</a><a href="harness.html#node-feedback">生产纠正转回归案例</a><a href="applications.html#node-longrun">税务文档智能体经验迭代</a></div>
+      <h4>我的判断</h4><p>每条新规则都该有一条受益样本和一条不该被它影响的相邻样本。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计改动报告会更多列出单位成功成本和新增失败类型。若只在反复调过的题上提高，收益应当打折。</p>
+      <details class="references"><summary>延伸资料<span>4</span></summary><ol><li><i>392</i><a href="https://blog.langchain.com/improving-deep-agents-with-harness-engineering/" target="_blank" rel="noopener noreferrer">Improving Deep Agents with harness engineering <small>blog.langchain.com ↗</small></a></li><li><i>393</i><a href="https://www.anthropic.com/research/infrastructure-noise" target="_blank" rel="noopener noreferrer">Infrastructure noise in agentic coding evals <small>anthropic.com ↗</small></a></li><li><i>359</i><a href="https://openai.com/index/building-self-improving-tax-agents-with-codex/" target="_blank" rel="noopener noreferrer">Building self-improving tax agents with Codex <small>openai.com ↗</small></a></li><li><i>394</i><a href="https://developers.openai.com/api/docs/guides/agent-evals" target="_blank" rel="noopener noreferrer">OpenAI - Agent evaluations <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-harnessopt" data-listing>
+      <div class="mark"><a href="#node-harnessopt" aria-label="本篇链接 · 固定模型改进运行框架">22.4.01</a><i></i>2026.02 · 工程<button type="button" aria-label="复制固定模型改进运行框架的链接" data-copy="#node-harnessopt">复制链接</button></div>
+      <h3><a href="#node-harnessopt">固定模型改进运行框架</a></h3>
+      <h4 class="essay-title">保持模型不动，还能怎样改善成绩？</h4>
+      <p>从失败轨迹中寻找重复出现的障碍，例如环境准备过慢、错误输出过长或工具用法难猜。每次只改一个环节，在固定资源下回放，并把新情况和原有收益放在一起比较。</p>
+      <div class="scene"><h5>举个例子</h5><p>测试失败总打印几千行，助手容易漏看第一条有用报错。改成先展示摘要并保留完整日志入口，再拿另一组需要深入日志的任务检查，避免只帮到了最简单的题。</p></div>
+      <dl><dt>核心机制</dt><dd>分析失败轨迹，调整环境说明、工具和验收环节，再用同一基线比较。</dd><dt>适用边界</dt><dd>新增约束可能修好一类题却损害另一类，需看保留集与资源开销。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="eval.html#node-eval">任务、试次与评分器</a><a href="eval.html#node-passk">pass@k 与 pass^k</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>392</i><a href="https://blog.langchain.com/improving-deep-agents-with-harness-engineering/" target="_blank" rel="noopener noreferrer">Improving Deep Agents with harness engineering <small>blog.langchain.com ↗</small></a></li><li><i>393</i><a href="https://www.anthropic.com/research/infrastructure-noise" target="_blank" rel="noopener noreferrer">Infrastructure noise in agentic coding evals <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/harnessopt">在图谱看关系 ↗</a><a href="#group-harness-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-feedback" data-listing>
+      <div class="mark"><a href="#node-feedback" aria-label="本篇链接 · 生产纠正转回归案例">22.4.02</a><i></i>2026.05 · 工程<button type="button" aria-label="复制生产纠正转回归案例的链接" data-copy="#node-feedback">复制链接</button></div>
+      <h3><a href="#node-feedback">生产纠正转回归案例</a></h3>
+      <h4 class="essay-title">一次人工修订，怎样变成下周还能用的检查？</h4>
+      <p>保留当时的输入、运行过程、错误结果和专家解释，抽取一条可判定的预期行为。修复之后把旧样例与新样例一起回放，就能在以后改动模型或工具时及时发现同类错误。</p>
+      <div class="scene"><h5>举个例子</h5><p>专家把“未填写”从零分改成缺失值。团队保留空白样例，再配一份真的考了零分的答卷。下一次升级若把所有零分都当成缺失，第二份样例就会报警。</p></div>
+      <dl><dt>核心机制</dt><dd>把专家修正关联到原始任务轨迹，生成可复验案例，再验证系统改动。</dd><dt>适用边界</dt><dd>只有改进能迁移到未见案例，才说明系统能力有更广泛的提升。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="applications.html#node-longrun">税务文档智能体经验迭代</a><a href="eval.html#node-regression">失败集、回归集与留出集</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>359</i><a href="https://openai.com/index/building-self-improving-tax-agents-with-codex/" target="_blank" rel="noopener noreferrer">Building self-improving tax agents with Codex <small>openai.com ↗</small></a></li><li><i>394</i><a href="https://developers.openai.com/api/docs/guides/agent-evals" target="_blank" rel="noopener noreferrer">OpenAI - Agent evaluations <small>developers.openai.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/feedback">在图谱看关系 ↗</a><a href="#group-harness-4">回看分支分析 ↑</a></div>
+    </article>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="runtime.html"><small>← 上一章</small>状态、持久执行与托管</a><a href="bench.html"><small>下一章 →</small>环境基准与任务难度</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

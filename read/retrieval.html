@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知识检索与 Agentic RAG · Agent Atlas 研读手册</title><meta name="description" content="找到了相关材料，离一个可信答案还有多远？ 检索增强生成把答题分成找证据和用证据两件事。进入智能体以后，系统还能决定去哪儿找、何时换一个说法追问、何时承认材料不足。每增加一次自由选择，就多一个可能改善答案的机会，也多一个可能把无关…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/retrieval.html"><meta property="og:title" content="知识检索与 Agentic RAG · Agent Atlas 研读手册"><meta property="og:description" content="找到了相关材料，离一个可信答案还有多远？ 检索增强生成把答题分成找证据和用证据两件事。进入智能体以后，系统还能决定去哪儿找、何时换一个说法追问、何时承认材料不足。每增加一次自由选择，就多一个可能改善答案的机会，也多一个可能把无关…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/retrieval.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="action"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-retrieval">知识检索与 Agentic RAG</a><a class="group-link" href="#group-retrieval-1">01　索引、召回与重排</a><a class="note-link" href="#node-rerank">BERT 段落重排</a><a class="note-link" href="#node-colbert">ColBERT 后期交互</a><a class="note-link" href="#node-dpr">DPR 稠密检索</a><a class="note-link" href="#node-bge">BGE-M3 混合检索表示</a><a class="note-link" href="#node-chunk">切片与元数据</a><a class="group-link" href="#group-retrieval-2">02　检索增强生成</a><a class="note-link" href="#node-rag">RAG 检索增强生成</a><a class="note-link" href="#node-hyde">HyDE 假设文档</a><a class="note-link" href="#node-recomp">RECOMP 检索内容压缩</a><a class="note-link" href="#node-raptor">RAPTOR 层次摘要树</a><a class="note-link" href="#node-graphrag">GraphRAG 实体与社区</a><a class="note-link" href="#node-contextual">上下文化检索</a><a class="group-link" href="#group-retrieval-3">03　检索控制与证据核验</a><a class="note-link" href="#node-ragas">RAGAS 分解检索误差</a><a class="note-link" href="#node-selfrag">Self-RAG 检索与自评</a><a class="note-link" href="#node-crag">CRAG 纠正式检索</a><a class="note-link" href="#node-agenticrag">Agentic RAG 检索智能体</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-retrieval">知识检索与 Agentic RAG</a><a class="group-link" href="#group-retrieval-1">01　索引、召回与重排</a><a class="note-link" href="#node-rerank">BERT 段落重排</a><a class="note-link" href="#node-colbert">ColBERT 后期交互</a><a class="note-link" href="#node-dpr">DPR 稠密检索</a><a class="note-link" href="#node-bge">BGE-M3 混合检索表示</a><a class="note-link" href="#node-chunk">切片与元数据</a><a class="group-link" href="#group-retrieval-2">02　检索增强生成</a><a class="note-link" href="#node-rag">RAG 检索增强生成</a><a class="note-link" href="#node-hyde">HyDE 假设文档</a><a class="note-link" href="#node-recomp">RECOMP 检索内容压缩</a><a class="note-link" href="#node-raptor">RAPTOR 层次摘要树</a><a class="note-link" href="#node-graphrag">GraphRAG 实体与社区</a><a class="note-link" href="#node-contextual">上下文化检索</a><a class="group-link" href="#group-retrieval-3">03　检索控制与证据核验</a><a class="note-link" href="#node-ragas">RAGAS 分解检索误差</a><a class="note-link" href="#node-selfrag">Self-RAG 检索与自评</a><a class="note-link" href="#node-crag">CRAG 纠正式检索</a><a class="note-link" href="#node-agenticrag">Agentic RAG 检索智能体</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-retrieval" class="chapter" data-listing>
+        <div class="mark">分支 08<i aria-hidden="true"></i><a href="action.html">单体行动与知识</a><a class="source-map" href="../#topics/action/retrieval">查看原树 ↗</a></div>
+        <h1>知识检索与 Agentic RAG</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">找到了相关材料，离一个可信答案还有多远？</h2>
+      <p>检索增强生成把答题分成找证据和用证据两件事。进入智能体以后，系统还能决定去哪儿找、何时换一个说法追问、何时承认材料不足。每增加一次自由选择，就多一个可能改善答案的机会，也多一个可能把无关内容带进来的入口。</p>
+      <div class="scene"><h3>举个例子</h3><p>你问“今年春节能把折扣票退成现金吗？”检索器找到了标题完全匹配的去年通知，又找到了今年通用退票规则。只有继续查到折扣票的特别条款，把年份、票种和退款方式对齐，才有条件回答。若正文只有“原路退回”，还得先知道购票时用的是什么支付方式。</p></div>
+      <h3>近期进展</h3><p>混合检索、上下文化切片和图式检索分别改善词语匹配、片段背景和跨文档归纳。Agentic RAG 把重查决策交给循环，Search-R1 等研究进一步将搜索选择放入训练。面向长资料的递归处理又增加了按需检查原文的办法。</p>
+      <div class="further"><a href="retrieval.html#node-bge">BGE-M3 混合检索表示</a><a href="retrieval.html#node-contextual">上下文化检索</a><a href="retrieval.html#node-graphrag">GraphRAG 实体与社区</a><a href="retrieval.html#node-agenticrag">Agentic RAG 检索智能体</a><a href="training.html#node-searchr1">Search-R1 搜索强化学习</a><a href="context.html#node-rlm">RLM 递归语言模型</a></div>
+      <h3>我的判断</h3><p>检索系统最值得保存的是被排除的那几条近似证据及理由。只给出最终引用，无法知道系统有没有认真处理去年版本和折扣票例外。把排除理由留给复核者，常比再多给五条链接有用。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计检索会更明确地围绕待核实的主张组织。一项结论若缺少日期、范围或反例检查，系统会针对缺口补查。测试时混入一份措辞极像的旧文件，观察误引用率和新增搜索成本。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>107</i><a href="https://arxiv.org/abs/2402.03216" target="_blank" rel="noopener noreferrer">M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation <small>arXiv 2402.03216 ↗</small></a></li><li><i>109</i><a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="noopener noreferrer">Contextual retrieval in AI systems <small>anthropic.com ↗</small></a></li><li><i>114</i><a href="https://arxiv.org/abs/2404.16130" target="_blank" rel="noopener noreferrer">From Local to Global: A Graph RAG Approach to Query-Focused Summarization <small>arXiv 2404.16130 ↗</small></a></li><li><i>118</i><a href="https://arxiv.org/abs/2501.09136" target="_blank" rel="noopener noreferrer">Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG <small>arXiv 2501.09136 ↗</small></a></li><li><i>119</i><a href="https://docs.langchain.com/oss/python/langgraph/agentic-rag" target="_blank" rel="noopener noreferrer">Build a custom RAG agent with LangGraph - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>120</i><a href="https://docs.langchain.com/oss/python/langchain/retrieval" target="_blank" rel="noopener noreferrer">Retrieval - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>277</i><a href="https://arxiv.org/abs/2503.09516" target="_blank" rel="noopener noreferrer">Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning <small>arXiv 2503.09516 ↗</small></a></li><li><i>148</i><a href="https://arxiv.org/abs/2512.24601" target="_blank" rel="noopener noreferrer">Recursive Language Models <small>arXiv 2512.24601 ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-retrieval-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-retrieval-1" aria-label="本组链接 · 索引、召回与重排">01</a><i></i>5 个节点</div>
+      <h2>索引、召回与重排</h2>
+      <div class="analysis">
+      <h3 class="essay-title">究竟该找得多，还是排得准？</h3>
+      <p>召回负责把有用材料带进候选，重排负责把它送到读者眼前。两道工序可以分别优化，也会出现上一步做得好、下一步丢掉答案的情况。</p>
+      <div class="scene"><h4>举个例子</h4><p>图书管理员先找到一车交通史资料，研究者再挑出记载老桥通车日期的那一页。若关键年鉴根本没上车，挑得再细也没用。</p></div>
+      <h4>近期进展</h4><p>多路检索和带背景的索引让语义、字面、上下文共同提供候选。按需工具检索也遇到相似的召回问题。</p>
+      <div class="further"><a href="retrieval.html#node-dpr">DPR 稠密检索</a><a href="retrieval.html#node-colbert">ColBERT 后期交互</a><a href="retrieval.html#node-bge">BGE-M3 混合检索表示</a><a href="retrieval.html#node-contextual">上下文化检索</a><a href="tools.html#node-toolsearch">Tool Search 按需发现</a></div>
+      <h4>我的判断</h4><p>同义改写和精确编号应该分开出题，平均分容易掩盖其中一类退步。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计系统会按查询特征切换召回组合。相同等待预算下，产品型号与口语描述两组都应保持较高覆盖。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>106</i><a href="https://arxiv.org/abs/2004.04906" target="_blank" rel="noopener noreferrer">Dense Passage Retrieval for Open-Domain Question Answering <small>arXiv 2004.04906 ↗</small></a></li><li><i>105</i><a href="https://arxiv.org/abs/2004.12832" target="_blank" rel="noopener noreferrer">ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT <small>arXiv 2004.12832 ↗</small></a></li><li><i>107</i><a href="https://arxiv.org/abs/2402.03216" target="_blank" rel="noopener noreferrer">M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation <small>arXiv 2402.03216 ↗</small></a></li><li><i>109</i><a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="noopener noreferrer">Contextual retrieval in AI systems <small>anthropic.com ↗</small></a></li><li><i>097</i><a href="https://www.anthropic.com/research/advanced-tool-use" target="_blank" rel="noopener noreferrer">Introducing advanced tool use for Claude <small>anthropic.com ↗</small></a></li><li><i>100</i><a href="https://developers.openai.com/api/docs/guides/tools-tool-search" target="_blank" rel="noopener noreferrer">Tool search | OpenAI API <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-rerank" data-listing>
+      <div class="mark"><a href="#node-rerank" aria-label="本篇链接 · BERT 段落重排">08.1.01</a><i></i>2019.01 · 算法<button type="button" aria-label="复制BERT 段落重排的链接" data-copy="#node-rerank">复制链接</button></div>
+      <h3><a href="#node-rerank">BERT 段落重排</a></h3>
+      <h4 class="essay-title">为什么图书馆找书要先粗选，再精读？</h4>
+      <p>段落重排器把查询和一段候选文字放在一起编码。问题中的每个条件有机会与段落中的词相互作用，从而识别只靠整体相似度容易漏掉的细微差别。逐段细读很费计算，通常放在第二轮。</p>
+      <div class="scene"><h5>举个例子</h5><p>用户问“儿童票能不能退现金”。初筛找出儿童票购买、成人退票、儿童票退款三段材料。重排时同时查看“儿童”和“退款”是否指向同一条规则，第三段才有机会排到最前面。</p></div>
+      <dl><dt>核心机制</dt><dd>把问题和候选段落一起输入模型，重新估计相关性并排序。</dd><dt>适用边界</dt><dd>联合计算较贵，常用于候选集。候选集缺失的证据无法靠排序补回。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="retrieval.html#node-dpr">DPR 稠密检索</a><a href="retrieval.html#node-contextual">上下文化检索</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>104</i><a href="https://arxiv.org/abs/1901.04085" target="_blank" rel="noopener noreferrer">Passage Re-ranking with BERT <small>arXiv 1901.04085 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/rerank">在图谱看关系 ↗</a><a href="#group-retrieval-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-colbert" data-listing>
+      <div class="mark"><a href="#node-colbert" aria-label="本篇链接 · ColBERT 后期交互">08.1.02</a><i></i>2020.04 · 算法<button type="button" aria-label="复制ColBERT 后期交互的链接" data-copy="#node-colbert">复制链接</button></div>
+      <h3><a href="#node-colbert">ColBERT 后期交互</a></h3>
+      <h4 class="essay-title">一段话能保留多张“小名片”吗？</h4>
+      <p>ColBERT 给查询和文档各自保留一组词元向量。比较时，让查询里的每个词元到文档中找它最匹配的位置，再汇总这些匹配分数。文档侧可以预先计算，细节又比单个整体向量丰富。</p>
+      <div class="scene"><h5>举个例子</h5><p>查“红色折叠自行车的铝合金车架”，一篇商品介绍里“折叠”出现在标题，“铝合金”在规格表。分散在不同位置的线索都可能贡献分数。若铝合金实际说的是脚踏板，仍需要更深入的语义核对。</p></div>
+      <dl><dt>核心机制</dt><dd>先独立编码查询和文档，再用词元级匹配保留细粒度关联。</dd><dt>适用边界</dt><dd>相比单向量可保留更多局部信息，同时增加存储与查询负担。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="language.html#node-bert">BERT 双向表示</a><a href="retrieval.html#node-dpr">DPR 稠密检索</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>105</i><a href="https://arxiv.org/abs/2004.12832" target="_blank" rel="noopener noreferrer">ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT <small>arXiv 2004.12832 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/colbert">在图谱看关系 ↗</a><a href="#group-retrieval-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-dpr" data-listing>
+      <div class="mark"><a href="#node-dpr" aria-label="本篇链接 · DPR 稠密检索">08.1.03</a><i></i>2020.04 · 算法<button type="button" aria-label="复制DPR 稠密检索的链接" data-copy="#node-dpr">复制链接</button></div>
+      <h3><a href="#node-dpr">DPR 稠密检索</a></h3>
+      <h4 class="essay-title">没有相同关键词，机器怎么找到意思接近的段落？</h4>
+      <p>DPR 分别把问题和候选段落编码成向量，训练让能回答问题的段落在相似度上更靠近查询。大量文档可以提前编码建立索引，提问时只需计算新问题的表示并查找近邻。</p>
+      <div class="scene"><h5>举个例子</h5><p>用户问“下雨天比赛还办吗”，公告写的是“赛事遇恶劣天气将延期”。虽然字面重叠不多，两段话在语义上很近。若同一场馆还有一场室内比赛，语义相似之外仍得核对日期和赛事名称。</p></div>
+      <dl><dt>核心机制</dt><dd>用双编码器分别生成问题和段落向量，再按相似度召回。</dd><dt>适用边界</dt><dd>语义近似不保证实体、版本、时间完全一致，精确词匹配仍有用。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="retrieval.html#node-rag">RAG 检索增强生成</a><a href="retrieval.html#node-bge">BGE-M3 混合检索表示</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>106</i><a href="https://arxiv.org/abs/2004.04906" target="_blank" rel="noopener noreferrer">Dense Passage Retrieval for Open-Domain Question Answering <small>arXiv 2004.04906 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/dpr">在图谱看关系 ↗</a><a href="#group-retrieval-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-bge" data-listing>
+      <div class="mark"><a href="#node-bge" aria-label="本篇链接 · BGE-M3 混合检索表示">08.1.04</a><i></i>2024.02 · 模型<button type="button" aria-label="复制BGE-M3 混合检索表示的链接" data-copy="#node-bge">复制链接</button></div>
+      <h3><a href="#node-bge">BGE-M3 混合检索表示</a></h3>
+      <h4 class="essay-title">为什么找产品编号和找故障描述，最好用不同的线索？</h4>
+      <p>BGE-M3 能提供整段语义向量、稀疏词项权重和多向量表示。可以依据任务选择或融合这些匹配方式。一种擅长找相近意思，一种保留特殊字面，另一种进一步照顾词元之间的局部对应。</p>
+      <div class="scene"><h5>举个例子</h5><p>顾客说“XJ17 开机嘎吱响”。型号必须准确匹配，声音描述却可能写成“启动时出现异响”。把两路结果结合，能优先找到对应型号的维修手册。若语义分压过了型号，隔壁机型又可能跑到前面。</p></div>
+      <dl><dt>核心机制</dt><dd>用同一模型支持稠密、稀疏词项和多向量匹配等检索方式。</dd><dt>适用边界</dt><dd>不同信号适合不同问题，融合权重和召回规模要在目标语料上验证。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="retrieval.html#node-dpr">DPR 稠密检索</a><a href="retrieval.html#node-contextual">上下文化检索</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>107</i><a href="https://arxiv.org/abs/2402.03216" target="_blank" rel="noopener noreferrer">M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation <small>arXiv 2402.03216 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/bge">在图谱看关系 ↗</a><a href="#group-retrieval-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-chunk" data-listing>
+      <div class="mark"><a href="#node-chunk" aria-label="本篇链接 · 切片与元数据">08.1.05</a><i></i>跨期 · 工程<button type="button" aria-label="复制切片与元数据的链接" data-copy="#node-chunk">复制链接</button></div>
+      <h3><a href="#node-chunk">切片与元数据</a></h3>
+      <h4 class="essay-title">把书撕成小纸条之后，怎样还知道每条在说什么？</h4>
+      <p>切片决定检索器一次能拿回多少上下文。标题层级、页码、发布日期、适用对象和原文位置等元数据，就像每张纸条背后的索引。合适的边界尽量保留一个完整的语义单位。</p>
+      <div class="scene"><h5>举个例子</h5><p>一份公园规定写着“周一闭园，法定节假日除外”。若恰好在逗号后切开，第一块文字会支持错误的绝对结论。按条款切片，连同所属公园和生效年份一起保存，复核时就能找回完整条件。</p></div>
+      <dl><dt>核心机制</dt><dd>按文档结构拆段，为每段保留来源、位置与版本等可追踪字段。</dd><dt>适用边界</dt><dd>块太短会切断条件，块太长会稀释线索。可用原文定位核对召回。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="retrieval.html#node-contextual">上下文化检索</a><a href="retrieval.html#node-rag">RAG 检索增强生成</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>108</i><a href="https://docs.langchain.com/oss/python/langchain/knowledge-base" target="_blank" rel="noopener noreferrer">Build a semantic search engine with LangChain - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>109</i><a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="noopener noreferrer">Contextual retrieval in AI systems <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/chunk">在图谱看关系 ↗</a><a href="#group-retrieval-1">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-retrieval-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-retrieval-2" aria-label="本组链接 · 检索增强生成">02</a><i></i>6 个节点</div>
+      <h2>检索增强生成</h2>
+      <div class="analysis">
+      <h3 class="essay-title">给模型一本书，该先递目录还是原文？</h3>
+      <p>检索单元决定系统擅长回答哪类问题。段落适合查细节，层次摘要适合掌握全貌，关系图适合沿人物或事件追踪联系。</p>
+      <div class="scene"><h4>举个例子</h4><p>问小说中钥匙放在哪里，找原句最稳。问几代人为何反目，可能要跨章节追三组人物关系。</p></div>
+      <h4>近期进展</h4><p>层次摘要、实体社区与递归查阅提供三种跨出单段文本的路径。近期长上下文系统也让“何时回看原始证据”更值得比较。</p>
+      <div class="further"><a href="retrieval.html#node-rag">RAG 检索增强生成</a><a href="retrieval.html#node-raptor">RAPTOR 层次摘要树</a><a href="retrieval.html#node-graphrag">GraphRAG 实体与社区</a><a href="context.html#node-rlm">RLM 递归语言模型</a></div>
+      <h4>我的判断</h4><p>摘要最适合带路，涉及数额、否定和例外的结论应该回到原句。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计更常见的是两层答复，先给跨文档结论，再为每个关键限定附上能展开的原文。</p>
+      <details class="references"><summary>延伸资料<span>4</span></summary><ol><li><i>110</i><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks <small>arXiv 2005.11401 ↗</small></a></li><li><i>113</i><a href="https://arxiv.org/abs/2401.18059" target="_blank" rel="noopener noreferrer">RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval <small>arXiv 2401.18059 ↗</small></a></li><li><i>114</i><a href="https://arxiv.org/abs/2404.16130" target="_blank" rel="noopener noreferrer">From Local to Global: A Graph RAG Approach to Query-Focused Summarization <small>arXiv 2404.16130 ↗</small></a></li><li><i>148</i><a href="https://arxiv.org/abs/2512.24601" target="_blank" rel="noopener noreferrer">Recursive Language Models <small>arXiv 2512.24601 ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-rag" data-listing>
+      <div class="mark"><a href="#node-rag" aria-label="本篇链接 · RAG 检索增强生成">08.2.01</a><i></i>2020.05 · 论文<button type="button" aria-label="复制RAG 检索增强生成的链接" data-copy="#node-rag">复制链接</button></div>
+      <h3><a href="#node-rag">RAG 检索增强生成</a></h3>
+      <h4 class="essay-title">让语言模型开卷答题，最关键的变化在哪里？</h4>
+      <p>RAG 把一部分知识留在可以更新的外部资料库中。提问后先检索相关材料，再让生成器结合这些内容回答。更新一项规定可以先更新文档和索引，无须每次都重新训练模型。</p>
+      <div class="scene"><h5>举个例子</h5><p>学生问今年奖学金何时截止。助手先找当年通知，再提取日期和适用专业。若搜索系统只返回去年的文件，回答即使忠实引用也可能已经过期。开卷的优势有一个前提，桌上得摆着正确的那一版书。</p></div>
+      <dl><dt>核心机制</dt><dd>把参数化生成模型与外部文档检索结合，让生成依赖取回的材料。</dd><dt>适用边界</dt><dd>固定检索一次也可做 RAG。是否继续检索要看控制逻辑。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="retrieval.html#node-selfrag">Self-RAG 检索与自评</a><a href="retrieval.html#node-agenticrag">Agentic RAG 检索智能体</a><a href="memory.html#node-memgpt">MemGPT 分层记忆</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>110</i><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks <small>arXiv 2005.11401 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/rag">在图谱看关系 ↗</a><a href="#group-retrieval-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-hyde" data-listing>
+      <div class="mark"><a href="#node-hyde" aria-label="本篇链接 · HyDE 假设文档">08.2.02</a><i></i>2022.12 · 算法<button type="button" aria-label="复制HyDE 假设文档的链接" data-copy="#node-hyde">复制链接</button></div>
+      <h3><a href="#node-hyde">HyDE 假设文档</a></h3>
+      <h4 class="essay-title">为什么先写一个可能出错的答案，反而能帮助搜索？</h4>
+      <p>HyDE 借助模型写一段像目标文档的假想文字，再用它的向量寻找真正相近的资料。短问题有时与专业文档的写法差距很大，假想段落起到把日常表达翻成资料库语言的作用。</p>
+      <div class="scene"><h5>举个例子</h5><p>用户问“相机为什么拍灯会有一条条黑纹”。假想说明可能提到快门扫描和灯光频率。用这些线索更容易找到相机手册。假想说明里若还编了一个具体频率，最终答案必须先从真实材料核实。</p></div>
+      <dl><dt>核心机制</dt><dd>先生成一段可能的答案，再用它的向量到真实语料中查找近邻。</dd><dt>适用边界</dt><dd>生成的假设用于搜索，引用和结论应落在真实文档上。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="retrieval.html#node-dpr">DPR 稠密检索</a><a href="retrieval.html#node-rag">RAG 检索增强生成</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>111</i><a href="https://arxiv.org/abs/2212.10496" target="_blank" rel="noopener noreferrer">Precise Zero-Shot Dense Retrieval without Relevance Labels <small>arXiv 2212.10496 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/hyde">在图谱看关系 ↗</a><a href="#group-retrieval-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-recomp" data-listing>
+      <div class="mark"><a href="#node-recomp" aria-label="本篇链接 · RECOMP 检索内容压缩">08.2.03</a><i></i>2023.10 · 算法<button type="button" aria-label="复制RECOMP 检索内容压缩的链接" data-copy="#node-recomp">复制链接</button></div>
+      <h3><a href="#node-recomp">RECOMP 检索内容压缩</a></h3>
+      <h4 class="essay-title">十页检索结果，怎样压成一张有用的便签？</h4>
+      <p>RECOMP 研究面向当前问题的检索压缩。可以直接挑出关键句，也可以把多段材料浓缩成一小段文字。材料没有帮助时，允许传递很少甚至不传内容，避免把无关信息一起塞给生成器。</p>
+      <div class="scene"><h5>举个例子</h5><p>用户只问退房最晚时间。酒店手册里有早餐、泳池和停车说明，留下“通常十二点，会员可延至两点”就足够。若省掉会员条件，短便签会变成误导，因此保留原页入口很重要。</p></div>
+      <dl><dt>核心机制</dt><dd>先抽取或概括对当前问题有效的检索内容，再交给生成模型。</dd><dt>适用边界</dt><dd>如果压缩删掉反例，短上下文会掩盖错误。需要可回查原文。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="context.html#node-compact">Compaction 上下文压缩</a><a href="retrieval.html#node-rag">RAG 检索增强生成</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>112</i><a href="https://arxiv.org/abs/2310.04408" target="_blank" rel="noopener noreferrer">RECOMP: Improving Retrieval-Augmented LMs with Compression and Selective Augmentation <small>arXiv 2310.04408 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/recomp">在图谱看关系 ↗</a><a href="#group-retrieval-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-raptor" data-listing>
+      <div class="mark"><a href="#node-raptor" aria-label="本篇链接 · RAPTOR 层次摘要树">08.2.04</a><i></i>2024.01 · 算法<button type="button" aria-label="复制RAPTOR 层次摘要树的链接" data-copy="#node-raptor">复制链接</button></div>
+      <h3><a href="#node-raptor">RAPTOR 层次摘要树</a></h3>
+      <h4 class="essay-title">一本很长的书怎样同时支持查细节和看全貌？</h4>
+      <p>RAPTOR 把相近文本聚在一起生成摘要，再把摘要继续聚类和概括，逐级长成一棵树。检索时可以选择靠近原文的叶子，也能选择覆盖更广主题的上层节点。</p>
+      <div class="scene"><h5>举个例子</h5><p>阅读一年的用户访谈，问“大家为什么停用产品”时，先看多个主题摘要。追问“是谁提到夜间通知太频繁”时，再沿相关摘要回到原始访谈。高层结论有多可靠，取决于摘要保留了哪些分歧。</p></div>
+      <dl><dt>核心机制</dt><dd>对文本分块、聚类并递归生成摘要，在不同层级检索。</dd><dt>适用边界</dt><dd>适合跨段问题。摘要可能遗漏例外，细节仍需回到叶子原文。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="retrieval.html#node-graphrag">GraphRAG 实体与社区</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>113</i><a href="https://arxiv.org/abs/2401.18059" target="_blank" rel="noopener noreferrer">RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval <small>arXiv 2401.18059 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/raptor">在图谱看关系 ↗</a><a href="#group-retrieval-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-graphrag" data-listing>
+      <div class="mark"><a href="#node-graphrag" aria-label="本篇链接 · GraphRAG 实体与社区">08.2.05</a><i></i>2024.04 · 算法<button type="button" aria-label="复制GraphRAG 实体与社区的链接" data-copy="#node-graphrag">复制链接</button></div>
+      <h3><a href="#node-graphrag">GraphRAG 实体与社区</a></h3>
+      <h4 class="essay-title">分散在许多文件里的人和事，怎样连成一张图？</h4>
+      <p>GraphRAG 从文档中提取实体与关系，找出联系紧密的群组，并为这些群组组织摘要。回答全局问题时，可以结合不同群组的材料，减少只读到少数高相似段落的偏差。</p>
+      <div class="scene"><h5>举个例子</h5><p>几十份城市建设纪要分别提到河道、学校和道路施工。沿项目与地点的关系整理后，也许会发现多处延期都与同一座桥有关。若两个区各有一座同名大桥，先解决实体混淆比扩大搜索更重要。</p></div>
+      <dl><dt>核心机制</dt><dd>从语料构造实体关系图与社区摘要，支持跨文档全局问题。</dd><dt>适用边界</dt><dd>图构建和维护有成本。抽取错误可能在社区摘要中被继续放大。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="retrieval.html#node-raptor">RAPTOR 层次摘要树</a><a href="memory.html#node-zep">Zep 时间知识图谱</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>114</i><a href="https://arxiv.org/abs/2404.16130" target="_blank" rel="noopener noreferrer">From Local to Global: A Graph RAG Approach to Query-Focused Summarization <small>arXiv 2404.16130 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/graphrag">在图谱看关系 ↗</a><a href="#group-retrieval-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-contextual" data-listing>
+      <div class="mark"><a href="#node-contextual" aria-label="本篇链接 · 上下文化检索">08.2.06</a><i></i>2024.09 · 工程<button type="button" aria-label="复制上下文化检索的链接" data-copy="#node-contextual">复制链接</button></div>
+      <h3><a href="#node-contextual">上下文化检索</a></h3>
+      <h4 class="essay-title">一段文字离开原文后，丢了哪些信息？</h4>
+      <p>上下文化检索先参考整篇文档，给片段补一小段定位说明，再把补充后的文字用于语义或关键词索引。这样即便原段落只出现代词、季度或数字，检索器也能知道它说的是谁。</p>
+      <div class="scene"><h5>举个例子</h5><p>财报里一句“本季度增长百分之八”脱离标题后几乎无从搜索。给它补上公司、年份、季度和“海外订阅收入”的背景，问题便更容易命中。展示结论时仍要区分原始财报和机器生成的定位说明。</p></div>
+      <dl><dt>核心机制</dt><dd>索引前为片段补充来自整篇文档的背景，再做向量和词项检索。</dd><dt>适用边界</dt><dd>补充背景要能追溯到原文。改进切片检索与扩大提示窗口解决不同问题。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="retrieval.html#node-chunk">切片与元数据</a><a href="retrieval.html#node-rerank">BERT 段落重排</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>109</i><a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="noopener noreferrer">Contextual retrieval in AI systems <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/contextual">在图谱看关系 ↗</a><a href="#group-retrieval-2">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-retrieval-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-retrieval-3" aria-label="本组链接 · 检索控制与证据核验">03</a><i></i>4 个节点</div>
+      <h2>检索控制与证据核验</h2>
+      <div class="analysis">
+      <h3 class="essay-title">下一次搜索应该查什么，怎样知道已经够了？</h3>
+      <p>先把问题拆成需要证据的几项主张。若已有材料只支持其中两项，就针对第三项查，避免重复搜回同一堆页面。</p>
+      <div class="scene"><h4>举个例子</h4><p>确认一家店周日能否带宠物。营业时间已查清，缺少的是宠物政策，这时搜索节假日营业表不会增加把握。</p></div>
+      <h4>近期进展</h4><p>Self-RAG、CRAG 和搜索强化学习分别把决策落在自评、外部纠偏和交互训练上。</p>
+      <div class="further"><a href="retrieval.html#node-selfrag">Self-RAG 检索与自评</a><a href="retrieval.html#node-crag">CRAG 纠正式检索</a><a href="retrieval.html#node-agenticrag">Agentic RAG 检索智能体</a><a href="training.html#node-searchr1">Search-R1 搜索强化学习</a><a href="retrieval.html#node-ragas">RAGAS 分解检索误差</a></div>
+      <h4>我的判断</h4><p>“查到一条相似结果”很难当停止条件。能否指出仍未解决的关键分歧更重要。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>主动检索会更重视何时放弃。用一组确实缺答案和一组需要再查一次的题，检验它能否既少编答案，也少过早停下。</p>
+      <details class="references"><summary>延伸资料<span>7</span></summary><ol><li><i>116</i><a href="https://arxiv.org/abs/2310.11511" target="_blank" rel="noopener noreferrer">Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection <small>arXiv 2310.11511 ↗</small></a></li><li><i>117</i><a href="https://arxiv.org/abs/2401.15884" target="_blank" rel="noopener noreferrer">Corrective Retrieval Augmented Generation <small>arXiv 2401.15884 ↗</small></a></li><li><i>118</i><a href="https://arxiv.org/abs/2501.09136" target="_blank" rel="noopener noreferrer">Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG <small>arXiv 2501.09136 ↗</small></a></li><li><i>119</i><a href="https://docs.langchain.com/oss/python/langgraph/agentic-rag" target="_blank" rel="noopener noreferrer">Build a custom RAG agent with LangGraph - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>120</i><a href="https://docs.langchain.com/oss/python/langchain/retrieval" target="_blank" rel="noopener noreferrer">Retrieval - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>277</i><a href="https://arxiv.org/abs/2503.09516" target="_blank" rel="noopener noreferrer">Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning <small>arXiv 2503.09516 ↗</small></a></li><li><i>115</i><a href="https://arxiv.org/abs/2309.15217" target="_blank" rel="noopener noreferrer">Ragas: Automated Evaluation of Retrieval Augmented Generation <small>arXiv 2309.15217 ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-ragas" data-listing>
+      <div class="mark"><a href="#node-ragas" aria-label="本篇链接 · RAGAS 分解检索误差">08.3.01</a><i></i>2023.09 · 评测<button type="button" aria-label="复制RAGAS 分解检索误差的链接" data-copy="#node-ragas">复制链接</button></div>
+      <h3><a href="#node-ragas">RAGAS 分解检索误差</a></h3>
+      <h4 class="essay-title">问答系统答错了，应该先修搜索还是先修生成？</h4>
+      <p>RAGAS 把检索与回答质量拆成若干可分别检查的维度。取回的内容与问题相关吗，答案有没有回应用户，答案中的说法能否由材料支持？这些指标帮助定位不同故障。</p>
+      <div class="scene"><h5>举个例子</h5><p>用户问退票费率。材料准确写了百分之五，助手却答百分之十，问题在使用证据。若材料全是改签说明，生成器再谨慎也很难给出费率。自动评审可以先筛选样本，边界情况还要看人工复核。</p></div>
+      <dl><dt>核心机制</dt><dd>分别评估上下文相关性、答案相关性及回答对材料的忠实程度。</dd><dt>适用边界</dt><dd>评测器自身也有误差。命中正确文档与忠实使用文档需要分别验证。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="eval.html#node-judge">LLM-as-a-Judge 模型裁判</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>115</i><a href="https://arxiv.org/abs/2309.15217" target="_blank" rel="noopener noreferrer">Ragas: Automated Evaluation of Retrieval Augmented Generation <small>arXiv 2309.15217 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/ragas">在图谱看关系 ↗</a><a href="#group-retrieval-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-selfrag" data-listing>
+      <div class="mark"><a href="#node-selfrag" aria-label="本篇链接 · Self-RAG 检索与自评">08.3.02</a><i></i>2023.10 · 算法<button type="button" aria-label="复制Self-RAG 检索与自评的链接" data-copy="#node-selfrag">复制链接</button></div>
+      <h3><a href="#node-selfrag">Self-RAG 检索与自评</a></h3>
+      <h4 class="essay-title">模型可以学会在该翻书的时候自己翻书吗？</h4>
+      <p>Self-RAG 在训练中引入专门的反思标记，让模型表达是否需要检索、段落是否相关、回答有没有得到支持以及整体效果如何。生成过程因而能受到这些信号影响，查询次数也可以随任务变化。</p>
+      <div class="scene"><h5>举个例子</h5><p>写一封普通感谢信时，外部资料帮助有限。补上一句“奖项设立于哪一年”就引入了具体事实，值得检索。如果找回的是另一项同名奖的介绍，自评还要有能力发现对象不匹配。</p></div>
+      <dl><dt>核心机制</dt><dd>训练模型按需发起检索，评价材料相关性和回答是否得到支持。</dd><dt>适用边界</dt><dd>模型自评可能失准，需用外部标注或可核对引用复验。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="retrieval.html#node-rag">RAG 检索增强生成</a><a href="retrieval.html#node-crag">CRAG 纠正式检索</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>116</i><a href="https://arxiv.org/abs/2310.11511" target="_blank" rel="noopener noreferrer">Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection <small>arXiv 2310.11511 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/selfrag">在图谱看关系 ↗</a><a href="#group-retrieval-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-crag" data-listing>
+      <div class="mark"><a href="#node-crag" aria-label="本篇链接 · CRAG 纠正式检索">08.3.03</a><i></i>2024.01 · 算法<button type="button" aria-label="复制CRAG 纠正式检索的链接" data-copy="#node-crag">复制链接</button></div>
+      <h3><a href="#node-crag">CRAG 纠正式检索</a></h3>
+      <h4 class="essay-title">第一次找错材料以后，系统怎样换路？</h4>
+      <p>纠正式检索先评估取回资料的可靠程度，再按判断选择保留、提炼、补充或改查其他来源。这个评估器像分诊台，决定哪些材料值得继续加工，哪些缺口必须另找证据。</p>
+      <div class="scene"><h5>举个例子</h5><p>你问列车明天是否停运，内部库只有常规时刻表。即使车次完全匹配，也缺少临时调度信息。系统应当转去查运营方的最新通知。若只因网页更新较新就采信无关线路，纠偏也会引入新错。</p></div>
+      <dl><dt>核心机制</dt><dd>评价检索结果质量，必要时补充网络搜索或整理证据。</dd><dt>适用边界</dt><dd>评价器阈值和搜索源质量会影响是否该重查。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="retrieval.html#node-agenticrag">Agentic RAG 检索智能体</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>117</i><a href="https://arxiv.org/abs/2401.15884" target="_blank" rel="noopener noreferrer">Corrective Retrieval Augmented Generation <small>arXiv 2401.15884 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/crag">在图谱看关系 ↗</a><a href="#group-retrieval-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-agenticrag" data-listing>
+      <div class="mark"><a href="#node-agenticrag" aria-label="本篇链接 · Agentic RAG 检索智能体">08.3.04</a><i></i>2025.01 · 架构<button type="button" aria-label="复制Agentic RAG 检索智能体的链接" data-copy="#node-agenticrag">复制链接</button></div>
+      <h3><a href="#node-agenticrag">Agentic RAG 检索智能体</a></h3>
+      <h4 class="essay-title">让助手自己决定下一次检索，究竟多了什么？</h4>
+      <p>Agentic RAG 把检索做成可选动作，允许系统阅读结果后改写查询、切换资料库、拆出子问题，或在证据充分时结束。它比一次固定检索多出的能力，是让刚刚看到的事实改变下一次查找。</p>
+      <div class="scene"><h5>举个例子</h5><p>查某场演出能否带儿童入场。场馆通则允许儿童，演出海报却提到年龄限制。助手应进一步查该场次的售票细则，并说明特别条款的适用范围。如果几轮都只有转述，就应标出尚未核实。</p></div>
+      <dl><dt>核心机制</dt><dd>把检索封装为工具，允许选库、改写问题、评估材料、再次检索或停止。</dd><dt>适用边界</dt><dd>可用循环预算和证据要求防止反复搜索。固定问答也可以走简单路径。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="loop.html#node-react">ReAct 推理与行动交替</a><a href="applications.html#node-deepres">Deep Research 深度研究</a></aside>
+      <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>118</i><a href="https://arxiv.org/abs/2501.09136" target="_blank" rel="noopener noreferrer">Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG <small>arXiv 2501.09136 ↗</small></a></li><li><i>119</i><a href="https://docs.langchain.com/oss/python/langgraph/agentic-rag" target="_blank" rel="noopener noreferrer">Build a custom RAG agent with LangGraph - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>120</i><a href="https://docs.langchain.com/oss/python/langchain/retrieval" target="_blank" rel="noopener noreferrer">Retrieval - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/agenticrag">在图谱看关系 ↗</a><a href="#group-retrieval-3">回看分支分析 ↑</a></div>
+    </article>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="tools.html"><small>← 上一章</small>工具学习与函数调用</a><a href="memory.html"><small>下一章 →</small>短期状态与长期记忆</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

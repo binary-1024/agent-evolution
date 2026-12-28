@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单智能体行动循环 · Agent Atlas 研读手册</title><meta name="description" content="让助手继续做下去容易，怎样让它知道该停了？ 智能体循环最小的构件是一次根据新事实做出的选择。模型提出动作，执行器核对后调用工具，环境把结果带回来。下一步可以继续、改道、请人决定，也可以结束。区别一个成熟运行器和一段反复调用模型的代…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/loop.html"><meta property="og:title" content="单智能体行动循环 · Agent Atlas 研读手册"><meta property="og:description" content="让助手继续做下去容易，怎样让它知道该停了？ 智能体循环最小的构件是一次根据新事实做出的选择。模型提出动作，执行器核对后调用工具，环境把结果带回来。下一步可以继续、改道、请人决定，也可以结束。区别一个成熟运行器和一段反复调用模型的代…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/loop.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="action"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-loop">单智能体行动循环</a><a class="group-link" href="#group-loop-1">01　决策与执行分离</a><a class="note-link" href="#node-mrkl">MRKL 专家模块路由</a><a class="note-link" href="#node-react">ReAct 推理与行动交替</a><a class="note-link" href="#node-pal">PAL 程序辅助求解</a><a class="note-link" href="#node-loop">Agent Loop 运行循环</a><a class="group-link" href="#group-loop-2">02　长目标与重规划</a><a class="note-link" href="#node-baby">BabyAGI 任务队列</a><a class="note-link" href="#node-autog">Auto-GPT 自主目标循环</a><a class="note-link" href="#node-rewoo">ReWOO 计划与观察解耦</a><a class="note-link" href="#node-replan">Plan-and-Execute 动态重规划</a><a class="note-link" href="#node-deepagent">Deep Agents 长程组合</a><a class="group-link" href="#group-loop-3">03　反思与退出</a><a class="note-link" href="#node-selfrefine">Self-Refine 自我修订</a><a class="note-link" href="#node-reflexion">Reflexion 反思记忆</a><a class="note-link" href="#node-critic">生成器与评估器循环</a><a class="note-link" href="#node-stoprule">停止条件与预算边界</a><a class="note-link" href="#node-outcomes">Outcomes 独立验收</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-loop">单智能体行动循环</a><a class="group-link" href="#group-loop-1">01　决策与执行分离</a><a class="note-link" href="#node-mrkl">MRKL 专家模块路由</a><a class="note-link" href="#node-react">ReAct 推理与行动交替</a><a class="note-link" href="#node-pal">PAL 程序辅助求解</a><a class="note-link" href="#node-loop">Agent Loop 运行循环</a><a class="group-link" href="#group-loop-2">02　长目标与重规划</a><a class="note-link" href="#node-baby">BabyAGI 任务队列</a><a class="note-link" href="#node-autog">Auto-GPT 自主目标循环</a><a class="note-link" href="#node-rewoo">ReWOO 计划与观察解耦</a><a class="note-link" href="#node-replan">Plan-and-Execute 动态重规划</a><a class="note-link" href="#node-deepagent">Deep Agents 长程组合</a><a class="group-link" href="#group-loop-3">03　反思与退出</a><a class="note-link" href="#node-selfrefine">Self-Refine 自我修订</a><a class="note-link" href="#node-reflexion">Reflexion 反思记忆</a><a class="note-link" href="#node-critic">生成器与评估器循环</a><a class="note-link" href="#node-stoprule">停止条件与预算边界</a><a class="note-link" href="#node-outcomes">Outcomes 独立验收</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-loop" class="chapter" data-listing>
+        <div class="mark">分支 06<i aria-hidden="true"></i><a href="action.html">单体行动与知识</a><a class="source-map" href="../#topics/action/loop">查看原树 ↗</a></div>
+        <h1>单智能体行动循环</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">让助手继续做下去容易，怎样让它知道该停了？</h2>
+      <p>智能体循环最小的构件是一次根据新事实做出的选择。模型提出动作，执行器核对后调用工具，环境把结果带回来。下一步可以继续、改道、请人决定，也可以结束。区别一个成熟运行器和一段反复调用模型的代码，要看它有没有认真区分这些出口。</p>
+      <div class="scene"><h3>举个例子</h3><p>请助手找出本月重复报销的车票。第一轮它读表，第二轮按票号查重，第三轮发现有的记录是冲销。现在应查对应的负数流水，不能简单删掉同号项。如果原票据归档后已经看不见，正确动作可能是暂停并列出缺失证据。</p></div>
+      <h3>近期进展</h3><p>从 ReAct 的行动与观察交替，到 Deep Agents 把计划和文件纳入循环，近期 OpenAI Agents API 的 Outcomes 又把结束条件做成单独的评估任务，允许未通过的工作在限定次数内修订。</p>
+      <div class="further"><a href="loop.html#node-react">ReAct 推理与行动交替</a><a href="loop.html#node-loop">Agent Loop 运行循环</a><a href="loop.html#node-deepagent">Deep Agents 长程组合</a><a href="loop.html#node-stoprule">停止条件与预算边界</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a></div>
+      <h3>我的判断</h3><p>我的判断是，循环里最值得保存的量是“还有什么未知”。如果接连三轮没有消除任何未知、没有产生新证据，也没有改变可选动作，下一次调用即使写得更长，也很难算进展。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计运行器会按未解决条件决定继续还是退出，并把“已完成、待补材料、额度耗尽、主动撤销”列成独立状态。可以对照任务记录，观察误报完成和无进展轮次有没有同时下降。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>071</i><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener noreferrer">ReAct: Synergizing Reasoning and Acting in Language Models <small>arXiv 2210.03629 ↗</small></a></li><li><i>073</i><a href="https://openai.com/index/unrolling-the-codex-agent-loop/" target="_blank" rel="noopener noreferrer">Unrolling the Codex agent loop <small>openai.com ↗</small></a></li><li><i>079</i><a href="https://blog.langchain.com/deep-agents/" target="_blank" rel="noopener noreferrer">Deep Agents <small>blog.langchain.com ↗</small></a></li><li><i>080</i><a href="https://docs.langchain.com/oss/python/deepagents/overview" target="_blank" rel="noopener noreferrer">Deep Agents overview - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>083</i><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective AI agents <small>anthropic.com ↗</small></a></li><li><i>084</i><a href="https://docs.langchain.com/oss/python/deepagents/middleware" target="_blank" rel="noopener noreferrer">Prebuilt middleware - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-loop-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-loop-1" aria-label="本组链接 · 决策与执行分离">01</a><i></i>4 个节点</div>
+      <h2>决策与执行分离</h2>
+      <div class="analysis">
+      <h3 class="essay-title">模型说要查，谁真正去查？</h3>
+      <p>决策者产生一个请求，执行者使它在环境里发生，返回的观察再影响判断。三者应当能在记录里分开辨认。</p>
+      <div class="scene"><h4>举个例子</h4><p>同样一句“查库存”，有时只写了查询语句，有时拿到旧缓存，有时仓库刚刚回了实时数量。三个状态支持的承诺不同。</p></div>
+      <h4>近期进展</h4><p>函数调用与现代运行循环把动作请求、工具结果和后续答复组织为可关联的事件。</p>
+      <div class="further"><a href="loop.html#node-mrkl">MRKL 专家模块路由</a><a href="loop.html#node-react">ReAct 推理与行动交替</a><a href="loop.html#node-pal">PAL 程序辅助求解</a><a href="loop.html#node-loop">Agent Loop 运行循环</a><a href="tools.html#node-function">Function Calling 函数调用</a></div>
+      <h4>我的判断</h4><p>最有用的验收问题是“系统哪条陈述能在外部记录里找到对应事实”。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计关键陈述会更多地带操作回执。人为制造一次工具超时，就能检验系统能否拒绝编造结果。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>070</i><a href="https://arxiv.org/abs/2205.00445" target="_blank" rel="noopener noreferrer">MRKL Systems: A modular, neuro-symbolic architecture that combines large language models, external knowledge sources and discrete reasoning <small>arXiv 2205.00445 ↗</small></a></li><li><i>071</i><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener noreferrer">ReAct: Synergizing Reasoning and Acting in Language Models <small>arXiv 2210.03629 ↗</small></a></li><li><i>072</i><a href="https://arxiv.org/abs/2211.10435" target="_blank" rel="noopener noreferrer">PAL: Program-aided Language Models <small>arXiv 2211.10435 ↗</small></a></li><li><i>073</i><a href="https://openai.com/index/unrolling-the-codex-agent-loop/" target="_blank" rel="noopener noreferrer">Unrolling the Codex agent loop <small>openai.com ↗</small></a></li><li><i>092</i><a href="https://openai.com/index/function-calling-and-other-api-updates/" target="_blank" rel="noopener noreferrer">Function calling and other API updates <small>openai.com ↗</small></a></li><li><i>093</i><a href="https://developers.openai.com/api/docs/guides/function-calling" target="_blank" rel="noopener noreferrer">Function calling | OpenAI API <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-mrkl" data-listing>
+      <div class="mark"><a href="#node-mrkl" aria-label="本篇链接 · MRKL 专家模块路由">06.1.01</a><i></i>2022.05 · 架构<button type="button" aria-label="复制MRKL 专家模块路由的链接" data-copy="#node-mrkl">复制链接</button></div>
+      <h3><a href="#node-mrkl">MRKL 专家模块路由</a></h3>
+      <h4 class="essay-title">语言模型什么时候应该把问题转出去？</h4>
+      <p>MRKL 的出发点是把语言理解与专门能力组合起来。语言模块先辨认问题需要哪种能力，再把合适的输入送给计算器、数据库或其他模块，最后把结果放回自然语言里。</p>
+      <div class="scene"><h5>举个例子</h5><p>“今年我坐过的火车一共减排多少？”需要从记录里取里程，查对应的排放系数，再做乘法。语言模型负责理解问题和串起答案，票据事实来自数据库，乘法可以交给更稳定的计算器。</p></div>
+      <dl><dt>核心机制</dt><dd>将语言理解与计算器、知识库等专用模块组合，按问题分流。</dd><dt>适用边界</dt><dd>模块路由可能只发生一次。持续追踪目标需要额外状态。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="tools.html#node-function">Function Calling 函数调用</a><a href="workflow.html#node-router">Routing 条件路由</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>070</i><a href="https://arxiv.org/abs/2205.00445" target="_blank" rel="noopener noreferrer">MRKL Systems: A modular, neuro-symbolic architecture that combines large language models, external knowledge sources and discrete reasoning <small>arXiv 2205.00445 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/mrkl">在图谱看关系 ↗</a><a href="#group-loop-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-react" data-listing>
+      <div class="mark"><a href="#node-react" aria-label="本篇链接 · ReAct 推理与行动交替">06.1.02</a><i></i>2022.10 · 方法<button type="button" aria-label="复制ReAct 推理与行动交替的链接" data-copy="#node-react">复制链接</button></div>
+      <h3><a href="#node-react">ReAct 推理与行动交替</a></h3>
+      <h4 class="essay-title">为什么查到一个意外结果，反而是关键进展？</h4>
+      <p>ReAct 把外部观察插进求解过程。模型先决定当前最有用的动作，读到执行结果后，再根据变化选择下一步。这样，原先看似正确的方向可以被现实中的一条新线索打断。</p>
+      <div class="scene"><h5>举个例子</h5><p>你要去博物馆看展。助手先查馆方公告，发现主馆闭馆，随后改查展览是否移到分馆，再按新地址规划交通。如果它一开始便把路线写到底，即使每班地铁都查对，也会把你送到一扇关着的门前。</p></div>
+      <dl><dt>核心机制</dt><dd>交错选择行动、读取外部观察和修正解题方向。</dd><dt>适用边界</dt><dd>工具失败也应成为观察，模型写出的“已完成”还需与真实结果对照。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="loop.html#node-loop">Agent Loop 运行循环</a><a href="reason.html#node-cot">CoT 思维链提示</a><a href="language.html#node-webgpt">WebGPT 浏览与引用</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>071</i><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener noreferrer">ReAct: Synergizing Reasoning and Acting in Language Models <small>arXiv 2210.03629 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/react">在图谱看关系 ↗</a><a href="#group-loop-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-pal" data-listing>
+      <div class="mark"><a href="#node-pal" aria-label="本篇链接 · PAL 程序辅助求解">06.1.03</a><i></i>2022.11 · 方法<button type="button" aria-label="复制PAL 程序辅助求解的链接" data-copy="#node-pal">复制链接</button></div>
+      <h3><a href="#node-pal">PAL 程序辅助求解</a></h3>
+      <h4 class="essay-title">为什么有时让模型写个小程序，答案反而更准？</h4>
+      <p>PAL 把语言问题翻译为程序，交给解释器处理算术、循环和精确的数据操作。语言模型擅长辨认题意，解释器擅长按指令执行。两者交接的那一行公式最值得检查。</p>
+      <div class="scene"><h5>举个例子</h5><p>算书店“买三赠一”的实付本数。模型先把促销规则写成整除和余数运算，程序可一次处理上千条订单。用三本、四本、五本三组小例子试一下，常能发现赠品是否算进总数的歧义。</p></div>
+      <dl><dt>核心机制</dt><dd>让模型生成求解程序，用解释器承担运算。</dd><dt>适用边界</dt><dd>代码能运行只说明语法与环境可用，公式是否正确要单独验证。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="tools.html#node-ptc">Programmatic Tool Calling</a><a href="language.html#node-code21">Codex 代码模型</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>072</i><a href="https://arxiv.org/abs/2211.10435" target="_blank" rel="noopener noreferrer">PAL: Program-aided Language Models <small>arXiv 2211.10435 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/pal">在图谱看关系 ↗</a><a href="#group-loop-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-loop" data-listing>
+      <div class="mark"><a href="#node-loop" aria-label="本篇链接 · Agent Loop 运行循环">06.1.04</a><i></i>2026.01 · 工程<button type="button" aria-label="复制Agent Loop 运行循环的链接" data-copy="#node-loop">复制链接</button></div>
+      <h3><a href="#node-loop">Agent Loop 运行循环</a></h3>
+      <h4 class="essay-title">为什么一次助手请求会产生好几次模型调用？</h4>
+      <p>运行循环像舞台监督。它把当前对话和工具说明交给模型，取回文本或动作请求，安排合适的执行，再把新结果放进下一轮输入。模型和外部世界通过这一来一回建立联系。</p>
+      <div class="scene"><h5>举个例子</h5><p>请助手查一张表里销量最高的门店。第一次调用决定打开文件，第二次根据实际列名计算，第三次依据计算结果回答。若文件打不开，下一轮输入应该包含那个错误，不能仍按想象中的列名往下算。</p></div>
+      <dl><dt>核心机制</dt><dd>组装输入、请求模型、分发工具调用、回填结果，再判断是否继续。</dd><dt>适用边界</dt><dd>这里用 Codex 的实现说明早已存在的循环。模型输出与工具回执要区分。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="loop.html#node-stoprule">停止条件与预算边界</a><a href="harness.html#node-harness">Agent Harness 智能体运行框架</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>073</i><a href="https://openai.com/index/unrolling-the-codex-agent-loop/" target="_blank" rel="noopener noreferrer">Unrolling the Codex agent loop <small>openai.com ↗</small></a></li><li><i>071</i><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener noreferrer">ReAct: Synergizing Reasoning and Acting in Language Models <small>arXiv 2210.03629 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/loop">在图谱看关系 ↗</a><a href="#group-loop-1">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-loop-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-loop-2" aria-label="本组链接 · 长目标与重规划">02</a><i></i>5 个节点</div>
+      <h2>长目标与重规划</h2>
+      <div class="analysis">
+      <h3 class="essay-title">计划写在开头，还是随着进度改？</h3>
+      <p>确定性高的步骤可预先写出依赖。早期观察若可能改变问题本身，就要为重规划保留入口。</p>
+      <div class="scene"><h4>举个例子</h4><p>旅行规划先查护照有效期。若不足六个月，后面那份精心排列的航班比较也许应先换成证件办理清单。</p></div>
+      <h4>近期进展</h4><p>长任务框架逐渐把待办、工作文件和独立子任务组合起来，让跨轮修订能保留已有成果。</p>
+      <div class="further"><a href="loop.html#node-baby">BabyAGI 任务队列</a><a href="loop.html#node-rewoo">ReWOO 计划与观察解耦</a><a href="loop.html#node-replan">Plan-and-Execute 动态重规划</a><a href="loop.html#node-deepagent">Deep Agents 长程组合</a></div>
+      <h4>我的判断</h4><p>好计划应该能解释“现在为什么不继续原来的下一步”。只有勾选框，很难看出计划是否仍然成立。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我看好在每项待办旁记录依赖和失效条件。突发变化以后，可以用节省的重复调用量验证。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>074</i><a href="https://yoheinakajima.com/task-driven-autonomous-agent-utilizing-gpt-4-pinecone-and-langchain-for-diverse-applications/" target="_blank" rel="noopener noreferrer">Task-driven Autonomous Agent Utilizing GPT-4, Pinecone, and LangChain for Diverse Applications - Yohei Nakajima <small>yoheinakajima.com ↗</small></a></li><li><i>075</i><a href="https://github.com/yoheinakajima/babyagi" target="_blank" rel="noopener noreferrer">yoheinakajima/babyagi - Project repository <small>GitHub / yoheinakajima ↗</small></a></li><li><i>077</i><a href="https://arxiv.org/abs/2305.18323" target="_blank" rel="noopener noreferrer">ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models <small>arXiv 2305.18323 ↗</small></a></li><li><i>078</i><a href="https://blog.langchain.com/planning-agents/" target="_blank" rel="noopener noreferrer">Plan-and-Execute Agents <small>blog.langchain.com ↗</small></a></li><li><i>079</i><a href="https://blog.langchain.com/deep-agents/" target="_blank" rel="noopener noreferrer">Deep Agents <small>blog.langchain.com ↗</small></a></li><li><i>080</i><a href="https://docs.langchain.com/oss/python/deepagents/overview" target="_blank" rel="noopener noreferrer">Deep Agents overview - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-baby" data-listing>
+      <div class="mark"><a href="#node-baby" aria-label="本篇链接 · BabyAGI 任务队列">06.2.01</a><i></i>2023.03 · 原型<button type="button" aria-label="复制BabyAGI 任务队列的链接" data-copy="#node-baby">复制链接</button></div>
+      <h3><a href="#node-baby">BabyAGI 任务队列</a></h3>
+      <h4 class="essay-title">一张待办清单怎样自己长出新任务？</h4>
+      <p>早期 BabyAGI 把目标放在工作队列旁边。执行一个任务之后，系统根据结果提出额外任务，再调整优先级。新发现可以反过来改变接下来要做什么，也可能让清单不断膨胀。</p>
+      <div class="scene"><h5>举个例子</h5><p>目标是比较三款自行车。查第一款时发现不同尺寸的重量相差很大，于是新增“统一车架尺寸”，并把它放到继续比价之前。如果每条线索都能无限生成新问题，比较车价最后可能变成研究整个自行车行业。</p></div>
+      <dl><dt>核心机制</dt><dd>把执行、生成后续任务、重排优先级拆开，循环消费队列。</dd><dt>适用边界</dt><dd>初版是任务驱动原型，后续同名仓库方向已有变化。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="loop.html#node-autog">Auto-GPT 自主目标循环</a><a href="loop.html#node-replan">Plan-and-Execute 动态重规划</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>074</i><a href="https://yoheinakajima.com/task-driven-autonomous-agent-utilizing-gpt-4-pinecone-and-langchain-for-diverse-applications/" target="_blank" rel="noopener noreferrer">Task-driven Autonomous Agent Utilizing GPT-4, Pinecone, and LangChain for Diverse Applications - Yohei Nakajima <small>yoheinakajima.com ↗</small></a></li><li><i>075</i><a href="https://github.com/yoheinakajima/babyagi" target="_blank" rel="noopener noreferrer">yoheinakajima/babyagi - Project repository <small>GitHub / yoheinakajima ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/baby">在图谱看关系 ↗</a><a href="#group-loop-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-autog" data-listing>
+      <div class="mark"><a href="#node-autog" aria-label="本篇链接 · Auto-GPT 自主目标循环">06.2.02</a><i></i>2023.04 · 原型<button type="button" aria-label="复制Auto-GPT 自主目标循环的链接" data-copy="#node-autog">复制链接</button></div>
+      <h3><a href="#node-autog">Auto-GPT 自主目标循环</a></h3>
+      <h4 class="essay-title">只给一个目标，机器能自己走多远？</h4>
+      <p>早期 Auto-GPT 让模型反复查看目标和已有工作，自行选择搜索、整理文件等后续动作。它把原本需要用户逐轮下达的指令交给循环生成，也暴露了缺少稳定进度判断时的代价。</p>
+      <div class="scene"><h5>举个例子</h5><p>让它整理周边适合带孩子的公园。它可以查开放时间、写入清单，再补充洗手间信息。如果没有规定“核验五处即可”，系统可能反复搜索同几座公园，忙了很久，交付物仍然只有一张半成品表格。</p></div>
+      <dl><dt>核心机制</dt><dd>给定目标，反复选择搜索、写文件等动作并引用历史信息。</dd><dt>适用边界</dt><dd>工具可用性扩大了行动范围，重复计划和缺少完工判断会消耗预算。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="loop.html#node-stoprule">停止条件与预算边界</a><a href="memory.html#node-memgpt">MemGPT 分层记忆</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>076</i><a href="https://github.com/Significant-Gravitas/AutoGPT/tree/v0.2.2" target="_blank" rel="noopener noreferrer">Auto-GPT: An Autonomous GPT-4 Experiment - v0.2.2 <small>GitHub / Significant-Gravitas ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/autog">在图谱看关系 ↗</a><a href="#group-loop-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-rewoo" data-listing>
+      <div class="mark"><a href="#node-rewoo" aria-label="本篇链接 · ReWOO 计划与观察解耦">06.2.03</a><i></i>2023.05 · 方法<button type="button" aria-label="复制ReWOO 计划与观察解耦的链接" data-copy="#node-rewoo">复制链接</button></div>
+      <h3><a href="#node-rewoo">ReWOO 计划与观察解耦</a></h3>
+      <h4 class="essay-title">能不能一次安排好查询，再收齐材料作答？</h4>
+      <p>ReWOO 先列出一串带依赖的步骤，用变量给尚未拿到的结果占位。执行阶段按依赖填值，最后把证据交给求解者。这样每一次简单查询都不必重新读入整段历史。</p>
+      <div class="scene"><h5>举个例子</h5><p>查“本届获奖影片的导演出生在哪座城市”。先让第一个变量保存片名，第二步用片名查导演，第三步用导演查出生地。若首轮查到两部并列获奖影片，原先单值的计划就需要改成分支。</p></div>
+      <dl><dt>核心机制</dt><dd>先生成带变量依赖的调用计划，执行者填入结果，最后集中作答。</dd><dt>适用边界</dt><dd>减少重复输入。早期结果推翻计划时要有回退路径。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="tools.html#node-llmcompiler">LLMCompiler 依赖图调度</a><a href="loop.html#node-replan">Plan-and-Execute 动态重规划</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>077</i><a href="https://arxiv.org/abs/2305.18323" target="_blank" rel="noopener noreferrer">ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models <small>arXiv 2305.18323 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/rewoo">在图谱看关系 ↗</a><a href="#group-loop-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-replan" data-listing>
+      <div class="mark"><a href="#node-replan" aria-label="本篇链接 · Plan-and-Execute 动态重规划">06.2.04</a><i></i>2024.02 · 架构<button type="button" aria-label="复制Plan-and-Execute 动态重规划的链接" data-copy="#node-replan">复制链接</button></div>
+      <h3><a href="#node-replan">Plan-and-Execute 动态重规划</a></h3>
+      <h4 class="essay-title">执行了一半，什么时候值得改计划？</h4>
+      <p>动态重规划在已完成的动作和剩余任务之间放一个检查点。拿到新信息后，规划器保留仍然成立的内容，删除过时步骤，补上新依赖。它尤其适合早期结果会改变可行路线的任务。</p>
+      <div class="scene"><h5>举个例子</h5><p>安排一次会议，场地已订好，主要嘉宾却临时要求远程参加。保留场地订单，新增视频连线和试音，修改邀请说明即可。如果从原始待办重新执行一遍，可能多订一次场地。</p></div>
+      <dl><dt>核心机制</dt><dd>规划器拆任务，执行器完成步骤，再根据结果更新剩余计划。</dd><dt>适用边界</dt><dd>应记录哪些步骤已产生外部效果，避免重规划后再次提交。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="reason.html#node-plan">Plan-and-Solve 先规划再解题</a><a href="collab.html#node-ledger">Magentic-One 双层账本</a><a href="runtime.html#node-replay">持久执行 Durable Execution</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>078</i><a href="https://blog.langchain.com/planning-agents/" target="_blank" rel="noopener noreferrer">Plan-and-Execute Agents <small>blog.langchain.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/replan">在图谱看关系 ↗</a><a href="#group-loop-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-deepagent" data-listing>
+      <div class="mark"><a href="#node-deepagent" aria-label="本篇链接 · Deep Agents 长程组合">06.2.05</a><i></i>2025.07 · 架构<button type="button" aria-label="复制Deep Agents 长程组合的链接" data-copy="#node-deepagent">复制链接</button></div>
+      <h3><a href="#node-deepagent">Deep Agents 长程组合</a></h3>
+      <h4 class="essay-title">为什么复杂任务常常需要一张桌子和几个抽屉？</h4>
+      <p>Deep Agents 把长任务常用的几种组织手段放到一起。计划表维持方向，文件存放暂时用不到的材料，子智能体隔离专门工作，详细说明规定怎样交付。组合的价值在于分开管理不同寿命的信息。</p>
+      <div class="scene"><h5>举个例子</h5><p>写城市研究报告，主助手维护提纲，把四十份原始记录存到文件里，另请一个助手只核对人口数据。它带回统计口径、数值和原文位置，主助手就不必把四十份材料全部塞进当前对话。</p></div>
+      <dl><dt>核心机制</dt><dd>把明确规划、文件系统、子智能体和详细任务说明组合起来。</dd><dt>适用边界</dt><dd>可按需使用其中一部分。文件交接要保留来源和完成标准。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="context.html#node-filesystem">文件系统作为外部工作区</a><a href="collab.html#node-subagent">Subagent 独立子上下文</a><a href="harness.html#node-harness">Agent Harness 智能体运行框架</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>079</i><a href="https://blog.langchain.com/deep-agents/" target="_blank" rel="noopener noreferrer">Deep Agents <small>blog.langchain.com ↗</small></a></li><li><i>080</i><a href="https://docs.langchain.com/oss/python/deepagents/overview" target="_blank" rel="noopener noreferrer">Deep Agents overview - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/deepagent">在图谱看关系 ↗</a><a href="#group-loop-2">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-loop-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-loop-3" aria-label="本组链接 · 反思与退出">03</a><i></i>5 个节点</div>
+      <h2>反思与退出</h2>
+      <div class="analysis">
+      <h3 class="essay-title">修改过三遍，如何知道哪一遍更好？</h3>
+      <p>自我点评能改表达，外部反馈能揭示事实偏差，退出规则能限制消耗。它们对应三种不同的控制。</p>
+      <div class="scene"><h4>举个例子</h4><p>翻译一份说明书，先让作者润色，再按原件核对剂量和单位。若原件缺页，应当停下索要原文，继续润色无法补齐事实。</p></div>
+      <h4>近期进展</h4><p>Outcomes 在执行者外设置有限轮次的评审，适合检查需要判断的标准。确定性结果仍可以用程序核对。</p>
+      <div class="further"><a href="loop.html#node-selfrefine">Self-Refine 自我修订</a><a href="loop.html#node-reflexion">Reflexion 反思记忆</a><a href="loop.html#node-critic">生成器与评估器循环</a><a href="loop.html#node-stoprule">停止条件与预算边界</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a></div>
+      <h4>我的判断</h4><p>评价者要有权说“证据不足”。强迫每轮必须找出一个问题，容易把正确内容改坏。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>修订流程会更多保留已经通过的最佳版本。若最后一轮改坏了一项要求，系统应能回到中途更好的候选。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>081</i><a href="https://arxiv.org/abs/2303.17651" target="_blank" rel="noopener noreferrer">Self-Refine: Iterative Refinement with Self-Feedback <small>arXiv 2303.17651 ↗</small></a></li><li><i>082</i><a href="https://arxiv.org/abs/2303.11366" target="_blank" rel="noopener noreferrer">Reflexion: Language Agents with Verbal Reinforcement Learning <small>arXiv 2303.11366 ↗</small></a></li><li><i>083</i><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective AI agents <small>anthropic.com ↗</small></a></li><li><i>084</i><a href="https://docs.langchain.com/oss/python/deepagents/middleware" target="_blank" rel="noopener noreferrer">Prebuilt middleware - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-selfrefine" data-listing>
+      <div class="mark"><a href="#node-selfrefine" aria-label="本篇链接 · Self-Refine 自我修订">06.3.01</a><i></i>2023.03 · 方法<button type="button" aria-label="复制Self-Refine 自我修订的链接" data-copy="#node-selfrefine">复制链接</button></div>
+      <h3><a href="#node-selfrefine">Self-Refine 自我修订</a></h3>
+      <h4 class="essay-title">同一个作者怎样给初稿做一次有用的编辑？</h4>
+      <p>Self-Refine 把起草、提出具体反馈和根据反馈修订拆开。让模型先专注找出当前输出的不足，再依据可操作的建议改写，比一句笼统的“写好一点”更容易追踪改了什么。</p>
+      <div class="scene"><h5>举个例子</h5><p>初稿是一份面向新手的安装说明。点评发现“配置环境变量”没有解释入口，示例还用了两个不同的文件名。第二稿可以补齐入口、统一文件名。若安装包本身已经失效，仍要实际安装才知道。</p></div>
+      <dl><dt>核心机制</dt><dd>同一模型先产生、再批评、再修改一次输出。</dd><dt>适用边界</dt><dd>语气更自信或表达更流畅未必提高事实正确率。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="reason.html#node-cove">CoVe 验证链</a><a href="loop.html#node-critic">生成器与评估器循环</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>081</i><a href="https://arxiv.org/abs/2303.17651" target="_blank" rel="noopener noreferrer">Self-Refine: Iterative Refinement with Self-Feedback <small>arXiv 2303.17651 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/selfrefine">在图谱看关系 ↗</a><a href="#group-loop-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-reflexion" data-listing>
+      <div class="mark"><a href="#node-reflexion" aria-label="本篇链接 · Reflexion 反思记忆">06.3.02</a><i></i>2023.03 · 方法<button type="button" aria-label="复制Reflexion 反思记忆的链接" data-copy="#node-reflexion">复制链接</button></div>
+      <h3><a href="#node-reflexion">Reflexion 反思记忆</a></h3>
+      <h4 class="essay-title">上次失败的教训，下一次怎样派上用场？</h4>
+      <p>Reflexion 把外部反馈转成可读的反思记录，在下一次尝试时调入上下文。它改变的是模型这次能参考的经验。经验写得是否具体、是否抓对原因，决定它会帮助还是误导。</p>
+      <div class="scene"><h5>举个例子</h5><p>程序在空列表上出错。助手根据测试记录写下“取第一项前要检查列表是否为空”。下一次面对类似任务可以先补边界测试。若失败来自数据文件没加载，却记成“所有空列表都应忽略”，错误经验就会延续。</p></div>
+      <dl><dt>核心机制</dt><dd>把任务反馈转成语言经验，存入记忆供下一次尝试使用。</dd><dt>适用边界</dt><dd>经验通过上下文生效。错误归因也可能在后续尝试中反复出现。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="memory.html#node-episodic">情景记忆</a><a href="training.html#node-gepa">GEPA 反思式提示进化</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>082</i><a href="https://arxiv.org/abs/2303.11366" target="_blank" rel="noopener noreferrer">Reflexion: Language Agents with Verbal Reinforcement Learning <small>arXiv 2303.11366 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/reflexion">在图谱看关系 ↗</a><a href="#group-loop-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-critic" data-listing>
+      <div class="mark"><a href="#node-critic" aria-label="本篇链接 · 生成器与评估器循环">06.3.03</a><i></i>2024.12 · 模式<button type="button" aria-label="复制生成器与评估器循环的链接" data-copy="#node-critic">复制链接</button></div>
+      <h3><a href="#node-critic">生成器与评估器循环</a></h3>
+      <h4 class="essay-title">评审者说什么，作者才改得动？</h4>
+      <p>生成器和评估器可以使用不同的任务说明。一个专注产出，另一个按标准检查，指出缺失在哪里、为什么影响结果、修正后怎样确认。两个角色也可以由同一模型分别扮演。</p>
+      <div class="scene"><h5>举个例子</h5><p>一份产品比较表被退回。“再专业点”几乎无法执行。“第二列是月费，第三列是年费，请统一为年费并保留原价来源”则可以直接修订，下一轮还能按同一标准检查是否真正改好。</p></div>
+      <dl><dt>核心机制</dt><dd>依据明确准则评审产物，把可操作的反馈交给下一轮生成。</dd><dt>适用边界</dt><dd>判断标准不清或生成与评估共享盲点时，循环会原地打转。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="harness.html#node-harness2">规划、生成、评估分离</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>083</i><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective AI agents <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/critic">在图谱看关系 ↗</a><a href="#group-loop-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-stoprule" data-listing>
+      <div class="mark"><a href="#node-stoprule" aria-label="本篇链接 · 停止条件与预算边界">06.3.04</a><i></i>2024.12 · 工程<button type="button" aria-label="复制停止条件与预算边界的链接" data-copy="#node-stoprule">复制链接</button></div>
+      <h3><a href="#node-stoprule">停止条件与预算边界</a></h3>
+      <h4 class="essay-title">循环停下来的时候，任务一定完成了吗？</h4>
+      <p>停止规则把不同原因转成明确出口。获得合格证据可以交付，缺少授权应当等待，连续无进展可以求助，用完预算则要留下未完成项。把这些原因分别记录，下一位接手者才知道怎么办。</p>
+      <div class="scene"><h5>举个例子</h5><p>查找十份合同的到期日，八份读完，两份文件损坏。继续调用同一个读取工具并无新意。助手可以交付已核对的八项，列明损坏文件并等待替换。这里的状态是部分完成，不能把“脚本已退出”写成全部核验通过。</p></div>
+      <dl><dt>核心机制</dt><dd>根据已验证完成、需要人介入、轮次或成本上限结束当前循环。</dd><dt>适用边界</dt><dd>达到限额表示本次运行终止。是否成功应另看验收证据。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="loop.html#node-outcomes">Outcomes 独立验收</a><a href="eval.html#node-eval">任务、试次与评分器</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>083</i><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective AI agents <small>anthropic.com ↗</small></a></li><li><i>084</i><a href="https://docs.langchain.com/oss/python/deepagents/middleware" target="_blank" rel="noopener noreferrer">Prebuilt middleware - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/stoprule">在图谱看关系 ↗</a><a href="#group-loop-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-outcomes" data-listing>
+      <div class="mark"><a href="#node-outcomes" aria-label="本篇链接 · Outcomes 独立验收">06.3.05</a><i></i>2026.12 · 工程<button type="button" aria-label="复制Outcomes 独立验收的链接" data-copy="#node-outcomes">复制链接</button></div>
+      <h3><a href="#node-outcomes">Outcomes 独立验收</a></h3>
+      <h4 class="essay-title">如果另请一位验收员，他应该查什么？</h4>
+      <p>Outcomes 允许给独立评估者一份会话级的验收要求。主智能体成功结束一轮后，评估者查看交付物和指定证据，若仍有欠缺就反馈给执行者修订。检查次数受配置约束，最后一次失败也可能没有重做机会。</p>
+      <div class="scene"><h5>举个例子</h5><p>要求整理一份采购表。程序先查总价与各项乘积能否对上，评估者再抽查报价口径，发现一项含税、一项未税。若最多检查两次，第一轮提出修订，第二轮只能检验改好的版本，不能把两次检查当成两次重做。</p></div>
+      <dl><dt>核心机制</dt><dd>Agents API 让独立评估器依照会话目标检查产物，未通过时限轮修订。</dd><dt>适用边界</dt><dd>适合需要判断的标准。可执行测试和数据库状态应优先直接检查。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="loop.html#node-critic">生成器与评估器循环</a><a href="eval.html#node-eval">任务、试次与评分器</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/outcomes">在图谱看关系 ↗</a><a href="#group-loop-3">回看分支分析 ↑</a></div>
+    </article>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="action.html"><small>← 上一章</small>单体行动与知识</a><a href="tools.html"><small>下一章 →</small>工具学习与函数调用</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

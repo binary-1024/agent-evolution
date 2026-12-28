@@ -19,7 +19,7 @@ export const topicsText={
   embody:'先分清观察来自网页结构、屏幕像素还是传感器，再看动作怎样传给环境。',
   measure:'比较结果之前，先对齐任务分布、试次、预算、执行环境和验收规则。'
 };
-const aliases={
+export const aliases={
   swarm:'Swarm 蜂群 OpenAI handoff', autoswarm:'蜂群 AutoGen', langswarm:'蜂群 LangGraph',parl:'蜂群 Agent Swarm Kimi 调度者',
   boids:'swarm intelligence 蜂群 鸟群',ant:'swarm intelligence 蚂蚁算法 ant colony',pso:'swarm intelligence particle swarm',
   stigmergy:'蜂群 间接协作',quorum:'蜂群 选址',stop:'蜂群 负反馈',sdk:'agents sdk OpenAI',moe:'mixture of experts 混合专家',
@@ -36,6 +36,16 @@ export const seq=(i,n=2)=>String(i).padStart(n,'0');
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const byId=rows=>Object.fromEntries(rows.map(r=>[r.id,r]));
 export const familyPath=f=>'#topics/'+f.domain+'/'+f.id;
+// The tree and the static reader share chapter and group identifiers.
+export function readerTarget(view,group,index){
+  const {tab,id,family}=view;
+  const chapter=tab==='era'||tab==='compare'?tab+'-'+id:
+    tab==='topics'&&id!=='all'&&id!=='nodes'?family||id:'index';
+  if(!group)return [chapter,''];
+  if(group.href)return [group.href.split('/').at(-1),''];
+  const key=group.chapter||chapter;
+  return [key,'#group-'+key+'-'+(group.number??index+1)];
+}
 const allTerms=groups=>groups.flatMap(g=>g.nodes);
 export function catalogue(db){
   const {nodes:N,families:F,periods:P,sources:S}=db;

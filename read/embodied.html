@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网页、桌面与具身智能 · Agent Atlas 研读手册</title><meta name="description" content="点一个按钮和拿起一只杯子，哪里相似？ 两种任务都要把语言里的目标，落到眼前可以操作的位置。观察、定位、选择动作、重新观察，缺一环都可能做错。差别在于物理世界还在动作过程中持续变化。网页可以重新取一份结构，机械臂还得跟上物体滑…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/embodied.html"><meta property="og:title" content="网页、桌面与具身智能 · Agent Atlas 研读手册"><meta property="og:description" content="点一个按钮和拿起一只杯子，哪里相似？ 两种任务都要把语言里的目标，落到眼前可以操作的位置。观察、定位、选择动作、重新观察，缺一环都可能做错。差别在于物理世界还在动作过程中持续变化。网页可以重新取一份结构，机械臂还得跟上物体滑…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/embodied.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="build"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-embodied">网页、桌面与具身智能</a><a class="group-link" href="#group-embodied-1">01　从网页结构到屏幕操作</a><a class="note-link" href="#node-mind2web">Mind2Web 网页操作示范</a><a class="note-link" href="#node-webvoyager">WebVoyager 视觉网页导航</a><a class="note-link" href="#node-computer">Claude Computer Use</a><a class="note-link" href="#node-cua">CUA 与 Operator</a><a class="note-link" href="#node-uitars">UI-TARS 原生 GUI 智能体</a><a class="note-link" href="#node-rpa">RPA 规则化界面自动化</a><a class="note-link" href="#node-playwright">Playwright MCP 结构化网页操作</a><a class="note-link" href="#node-autoglm">Open-AutoGLM 手机操作</a><a class="group-link" href="#group-embodied-2">02　语言落地到机器人技能</a><a class="note-link" href="#node-saycan">SayCan 语言与可行性</a><a class="note-link" href="#node-cap">Code as Policies</a><a class="note-link" href="#node-rt1">RT-1 机器人策略</a><a class="group-link" href="#group-embodied-3">03　视觉、语言与动作联合建模</a><a class="note-link" href="#node-palme">PaLM-E 具身多模态模型</a><a class="note-link" href="#node-rt2">RT-2 与 VLA</a><a class="note-link" href="#node-rtx">Open X-Embodiment 与 RT-X</a><a class="note-link" href="#node-octo">Octo 通用机器人策略</a><a class="note-link" href="#node-openvla">OpenVLA 开放视觉动作模型</a><a class="note-link" href="#node-pi0">π0 连续动作流匹配</a><a class="note-link" href="#node-gemrobot">Gemini Robotics 1.5</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-embodied">网页、桌面与具身智能</a><a class="group-link" href="#group-embodied-1">01　从网页结构到屏幕操作</a><a class="note-link" href="#node-mind2web">Mind2Web 网页操作示范</a><a class="note-link" href="#node-webvoyager">WebVoyager 视觉网页导航</a><a class="note-link" href="#node-computer">Claude Computer Use</a><a class="note-link" href="#node-cua">CUA 与 Operator</a><a class="note-link" href="#node-uitars">UI-TARS 原生 GUI 智能体</a><a class="note-link" href="#node-rpa">RPA 规则化界面自动化</a><a class="note-link" href="#node-playwright">Playwright MCP 结构化网页操作</a><a class="note-link" href="#node-autoglm">Open-AutoGLM 手机操作</a><a class="group-link" href="#group-embodied-2">02　语言落地到机器人技能</a><a class="note-link" href="#node-saycan">SayCan 语言与可行性</a><a class="note-link" href="#node-cap">Code as Policies</a><a class="note-link" href="#node-rt1">RT-1 机器人策略</a><a class="group-link" href="#group-embodied-3">03　视觉、语言与动作联合建模</a><a class="note-link" href="#node-palme">PaLM-E 具身多模态模型</a><a class="note-link" href="#node-rt2">RT-2 与 VLA</a><a class="note-link" href="#node-rtx">Open X-Embodiment 与 RT-X</a><a class="note-link" href="#node-octo">Octo 通用机器人策略</a><a class="note-link" href="#node-openvla">OpenVLA 开放视觉动作模型</a><a class="note-link" href="#node-pi0">π0 连续动作流匹配</a><a class="note-link" href="#node-gemrobot">Gemini Robotics 1.5</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-embodied" class="chapter" data-listing>
+        <div class="mark">分支 19<i aria-hidden="true"></i><a href="build.html">能力扩展与应用</a><a class="source-map" href="../#topics/build/embodied">查看原树 ↗</a></div>
+        <h1>网页、桌面与具身智能</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">点一个按钮和拿起一只杯子，哪里相似？</h2>
+      <p>两种任务都要把语言里的目标，落到眼前可以操作的位置。观察、定位、选择动作、重新观察，缺一环都可能做错。差别在于物理世界还在动作过程中持续变化。网页可以重新取一份结构，机械臂还得跟上物体滑动的速度，顾及力和接触。</p>
+      <div class="scene"><h3>举个例子</h3><p>“把蓝杯放回左边柜子。”桌上有两只蓝杯，先要判断目标。柜门关着，先得腾出一只手。杯子被人挪动，伸手前要重新定位。最后还要看杯底有没有放稳。若换成拖动桌面文件，重名、遮挡、窗口移动和确认归档也会依次出现。</p></div>
+      <h3>近期进展</h3><p>2026 年 3 月，Physical Intelligence 的 MEM 用近期视频和较久的语言记录支持长任务。11 月，Google DeepMind 发布 Gemini Robotics 2.5，介绍如何用真实场景建立仿真副本，配合真机示范加快适配。两项工作分别追问怎样记住现场、怎样增加练习机会。</p>
+      <div class="further"><a href="embodied.html#node-computer">Claude Computer Use</a><a href="embodied.html#node-playwright">Playwright MCP 结构化网页操作</a><a href="embodied.html#node-saycan">SayCan 语言与可行性</a><a href="embodied.html#node-pi0">π0 连续动作流匹配</a><a href="embodied.html#node-gemrobot">Gemini Robotics 1.5</a><a href="interface.html#node-live">实时输入与打断处理</a></div>
+      <h3>我的判断</h3><p>我更关心系统错过过什么变化。两次观测之间，物体可能已经移动，网页也可能换了排序。给出最近一次确认的时间和条件，有助于决定能否继续用旧计划。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计评测会更多加入中途挪动物体、弹出窗口和临时改口。值得记录的是发现变化用了多久、能否安全停住，以及需要多少次人工接管才能完成余下步骤。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>433</i><a href="https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/" target="_blank" rel="noopener noreferrer">Gemini Robotics 2.5 accelerates real-world general dexterity <small>2026-11-10 · deepmind.google ↗</small></a></li><li><i>435</i><a href="https://www.pi.website/research/memory" target="_blank" rel="noopener noreferrer">VLAs with Long and Short-Term Memory <small>2026-03-03 · pi.website ↗</small></a></li><li><i>328</i><a href="https://www.anthropic.com/news/3-5-models-and-computer-use" target="_blank" rel="noopener noreferrer">Computer use, Claude 3.5 Sonnet, and Claude 3.5 Haiku <small>anthropic.com ↗</small></a></li><li><i>334</i><a href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer">microsoft/playwright-mcp - Project repository <small>GitHub / microsoft ↗</small></a></li><li><i>336</i><a href="https://arxiv.org/abs/2204.01691" target="_blank" rel="noopener noreferrer">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances <small>arXiv 2204.01691 ↗</small></a></li><li><i>345</i><a href="https://arxiv.org/abs/2410.24164" target="_blank" rel="noopener noreferrer">π0: A Vision-Language-Action Flow Model for General Robot Control <small>arXiv 2410.24164 ↗</small></a></li><li><i>346</i><a href="https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/" target="_blank" rel="noopener noreferrer">Gemini Robotics 1.5 brings AI agents into the physical world <small>deepmind.google ↗</small></a></li><li><i>264</i><a href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/" target="_blank" rel="noopener noreferrer">How we built a realtime system for responsive voice AI in six months <small>openai.com ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-embodied-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-embodied-1" aria-label="本组链接 · 从网页结构到屏幕操作">01</a><i></i>8 个节点</div>
+      <h2>从网页结构到屏幕操作</h2>
+      <div class="analysis">
+      <h3 class="essay-title">页面上有三个“确定”，该点哪个？</h3>
+      <p>结构信息说明控件身份和所属区域，屏幕图像说明它此刻看起来在哪里。既有流程、结构化浏览和视觉操作，各自覆盖一种页面条件。</p>
+      <div class="scene"><h4>举个例子</h4><p>表格里每行都有“编辑”。用行名和列名可以锁定订单，弹窗盖住按钮时还得看看遮挡。刷新列表以后要重新确认那一行。</p></div>
+      <h4>近期进展</h4><p>Playwright MCP 利用可访问性快照，UI-TARS、手机操作模型等则研究从画面直接生成动作。对照这些方法时，可以先问页面是否提供了可靠的结构信息。</p>
+      <div class="further"><a href="embodied.html#node-playwright">Playwright MCP 结构化网页操作</a><a href="embodied.html#node-uitars">UI-TARS 原生 GUI 智能体</a><a href="embodied.html#node-autoglm">Open-AutoGLM 手机操作</a><a href="embodied.html#node-rpa">RPA 规则化界面自动化</a></div>
+      <h4>我的判断</h4><p>单次点击命中率容易掩盖点错之后的恢复成本。要看最后修改的是不是预期对象。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计宿主会按页面条件切换结构与视觉。给同一任务加一次重排，比较错点、重复提交和等待时间，就能判断收益。</p>
+      <details class="references"><summary>延伸资料<span>5</span></summary><ol><li><i>334</i><a href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer">microsoft/playwright-mcp - Project repository <small>GitHub / microsoft ↗</small></a></li><li><i>331</i><a href="https://arxiv.org/abs/2501.12326" target="_blank" rel="noopener noreferrer">UI-TARS: Pioneering Automated GUI Interaction with Native Agents <small>arXiv 2501.12326 ↗</small></a></li><li><i>332</i><a href="https://github.com/bytedance/UI-TARS-desktop" target="_blank" rel="noopener noreferrer">bytedance/UI-TARS-desktop - Project repository <small>GitHub / bytedance ↗</small></a></li><li><i>335</i><a href="https://github.com/zai-org/Open-AutoGLM" target="_blank" rel="noopener noreferrer">zai-org/Open-AutoGLM - Project repository <small>GitHub / zai-org ↗</small></a></li><li><i>333</i><a href="https://www.uipath.com/rpa/robotic-process-automation" target="_blank" rel="noopener noreferrer">What is Robotic Process Automation - RPA Software | UiPath <small>uipath.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-mind2web" data-listing>
+      <div class="mark"><a href="#node-mind2web" aria-label="本篇链接 · Mind2Web 网页操作示范">19.1.01</a><i></i>2023.06 · 数据<button type="button" aria-label="复制Mind2Web 网页操作示范的链接" data-copy="#node-mind2web">复制链接</button></div>
+      <h3><a href="#node-mind2web">Mind2Web 网页操作示范</a></h3>
+      <h4 class="essay-title">看过许多人的点击记录，能学会逛新网站吗？</h4>
+      <p>把一个网页任务拆成人类当时看到的页面、选中的元素和执行的动作，就能研究模型在没见过的网站上如何找到功能相似的控件。跨站测试比记住某一页的位置更接近迁移问题。</p>
+      <div class="scene"><h5>举个例子</h5><p>在一家旅行网站上，选出发日要先点日历图标。另一家直接展示日期网格。两处的任务相同，按钮长相却不同。即使下一步猜对了，也还没遇到之后可能出现的余票变化。</p></div>
+      <dl><dt>核心机制</dt><dd>收集跨网站的自然语言任务、目标元素及动作，研究网页操作迁移。</dd><dt>适用边界</dt><dd>离线预测下一步正确，与连续在线完成整个任务有不同的误差来源。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="bench.html#node-webarena">WebArena 网页任务</a><a href="embodied.html#node-webvoyager">WebVoyager 视觉网页导航</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>326</i><a href="https://arxiv.org/abs/2306.06070" target="_blank" rel="noopener noreferrer">Mind2Web: Towards a Generalist Agent for the Web <small>arXiv 2306.06070 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/mind2web">在图谱看关系 ↗</a><a href="#group-embodied-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-webvoyager" data-listing>
+      <div class="mark"><a href="#node-webvoyager" aria-label="本篇链接 · WebVoyager 视觉网页导航">19.1.02</a><i></i>2024.01 · 系统<button type="button" aria-label="复制WebVoyager 视觉网页导航的链接" data-copy="#node-webvoyager">复制链接</button></div>
+      <h3><a href="#node-webvoyager">WebVoyager 视觉网页导航</a></h3>
+      <h4 class="essay-title">每走一步，为什么都要重新看屏幕？</h4>
+      <p>视觉导航把网页当成不断变化的现场。模型结合目标和当前画面挑选动作，工具执行后再把新画面作为下一步依据。为候选元素加标记可以帮助它表达想点的位置。</p>
+      <div class="scene"><h5>举个例子</h5><p>查博物馆周一是否开放，主页底部只写“参观信息”。点开之后出现新菜单，向下滚动又发现节假日例外。若一直照第一页预想的路线点，就会错过最后的说明。</p></div>
+      <dl><dt>核心机制</dt><dd>依据任务和页面观测选元素、滚动或输入，并在下一轮观察新画面。</dd><dt>适用边界</dt><dd>页面会变化。每一步都要重新确认目标和先前操作是否生效。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="embodied.html#node-mind2web">Mind2Web 网页操作示范</a><a href="embodied.html#node-cua">CUA 与 Operator</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>327</i><a href="https://arxiv.org/abs/2401.13919" target="_blank" rel="noopener noreferrer">WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models <small>arXiv 2401.13919 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/webvoyager">在图谱看关系 ↗</a><a href="#group-embodied-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-computer" data-listing>
+      <div class="mark"><a href="#node-computer" aria-label="本篇链接 · Claude Computer Use">19.1.03</a><i></i>2024.10 · 接口<button type="button" aria-label="复制Claude Computer Use的链接" data-copy="#node-computer">复制链接</button></div>
+      <h3><a href="#node-computer">Claude Computer Use</a></h3>
+      <h4 class="essay-title">是谁真的按下鼠标？</h4>
+      <p>模型从截图判断位置，返回希望执行的操作，接入它的程序负责移动指针、输入字符和拍下下一张图。这条分界让程序有机会限制操作范围，也决定了模型何时能知道动作结果。</p>
+      <div class="scene"><h5>举个例子</h5><p>保存海报时，助手请求点击“导出”，系统却弹出了同名文件提醒。下一张截图里出现“替换”和“取消”，只有重新读懂这个选择，才有机会保留原作。</p></div>
+      <dl><dt>核心机制</dt><dd>模型接收屏幕图像并请求点击、键入和移动，客户端执行后返回新观测。</dd><dt>适用边界</dt><dd>页面延迟、遮挡和误定位会让操作偏离目标，需要复核状态。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="embodied.html#node-cua">CUA 与 Operator</a><a href="bench.html#node-osworld">OSWorld 电脑任务</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>328</i><a href="https://www.anthropic.com/news/3-5-models-and-computer-use" target="_blank" rel="noopener noreferrer">Computer use, Claude 3.5 Sonnet, and Claude 3.5 Haiku <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/computer">在图谱看关系 ↗</a><a href="#group-embodied-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-cua" data-listing>
+      <div class="mark"><a href="#node-cua" aria-label="本篇链接 · CUA 与 Operator">19.1.04</a><i></i>2025.01 · 模型<button type="button" aria-label="复制CUA 与 Operator的链接" data-copy="#node-cua">复制链接</button></div>
+      <h3><a href="#node-cua">CUA 与 Operator</a></h3>
+      <h4 class="essay-title">操作网页的本领和一款代办产品怎样区分？</h4>
+      <p>CUA 描述了利用屏幕、鼠标和键盘连续完成任务的模型能力。早期产品 Operator 为这种能力提供浏览器、用户交互与接管方式。评价体验时还要考虑产品怎样安排关键确认。</p>
+      <div class="scene"><h5>举个例子</h5><p>助手能搜到合适的车次、填好人数和日期。用户在付款前看到的确认页面由产品组织。换一个接入方，即使调用同一类模型，交接时机也可能不同。</p></div>
+      <dl><dt>核心机制</dt><dd>用屏幕观测和鼠标键盘操作通用网站，将视觉识别和连续决策结合。</dd><dt>适用边界</dt><dd>CUA 指模型能力，Operator 是当时承载该能力的产品。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="embodied.html#node-computer">Claude Computer Use</a><a href="applications.html#node-chatagent">ChatGPT Agent 研究与行动</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>329</i><a href="https://openai.com/index/computer-using-agent/" target="_blank" rel="noopener noreferrer">Computer-Using Agent <small>openai.com ↗</small></a></li><li><i>330</i><a href="https://openai.com/index/introducing-operator/" target="_blank" rel="noopener noreferrer">Introducing Operator <small>openai.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/cua">在图谱看关系 ↗</a><a href="#group-embodied-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-uitars" data-listing>
+      <div class="mark"><a href="#node-uitars" aria-label="本篇链接 · UI-TARS 原生 GUI 智能体">19.1.05</a><i></i>2025.01 · 模型<button type="button" aria-label="复制UI-TARS 原生 GUI 智能体的链接" data-copy="#node-uitars">复制链接</button></div>
+      <h3><a href="#node-uitars">UI-TARS 原生 GUI 智能体</a></h3>
+      <h4 class="essay-title">从看懂图标到准确点中，中间差哪一步？</h4>
+      <p>把屏幕理解、空间定位和多步动作放进同一视觉语言策略中学习，模型必须把“我要找的功能”对应到一片具体像素，还要根据动作后的变化调整接下来的操作。</p>
+      <div class="scene"><h5>举个例子</h5><p>工具栏最右边有两个箭头，一个撤销，一个重做。模型说出“应该撤销”只答对了语义题。点中左弯箭头，再观察文字确实恢复，才走完动作题。</p></div>
+      <dl><dt>核心机制</dt><dd>把界面感知、操作定位和连续行动放进统一的视觉语言策略。</dd><dt>适用边界</dt><dd>识别按钮语义、点击坐标和完成跨应用任务是不同评测层级。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="language.html#node-llava">LLaVA 视觉指令微调</a><a href="bench.html#node-android">AndroidWorld 手机任务</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>331</i><a href="https://arxiv.org/abs/2501.12326" target="_blank" rel="noopener noreferrer">UI-TARS: Pioneering Automated GUI Interaction with Native Agents <small>arXiv 2501.12326 ↗</small></a></li><li><i>332</i><a href="https://github.com/bytedance/UI-TARS-desktop" target="_blank" rel="noopener noreferrer">bytedance/UI-TARS-desktop - Project repository <small>GitHub / bytedance ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/uitars">在图谱看关系 ↗</a><a href="#group-embodied-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-rpa" data-listing>
+      <div class="mark"><a href="#node-rpa" aria-label="本篇链接 · RPA 规则化界面自动化">19.1.06</a><i></i>跨期 · 对照<button type="button" aria-label="复制RPA 规则化界面自动化的链接" data-copy="#node-rpa">复制链接</button></div>
+      <h3><a href="#node-rpa">RPA 规则化界面自动化</a></h3>
+      <h4 class="essay-title">固定流程为何在某些办公室里很难被替代？</h4>
+      <p>当输入格式、页面位置和业务规则长期稳定时，可以把每一步明确写好，重复运行。异常分支也能预先指定如何退出。语言智能体可以在外面处理模糊请求，再调用这段成熟流程。</p>
+      <div class="scene"><h5>举个例子</h5><p>每晚把同一格式的考勤表导入工资系统。程序按列核对工号和日期，遇到缺列就暂停交给人。若新版页面把“工号”换成另一种控件，原有定位条件也要跟着更新。</p></div>
+      <dl><dt>核心机制</dt><dd>通过预先配置的步骤与选择器重复执行业务流程。</dd><dt>适用边界</dt><dd>界面变化可能破坏定位逻辑。也可以把已有 RPA 流程封装成智能体工具。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="workflow.html#node-chain">Prompt Chaining 顺序链</a><a href="embodied.html#node-cua">CUA 与 Operator</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>333</i><a href="https://www.uipath.com/rpa/robotic-process-automation" target="_blank" rel="noopener noreferrer">What is Robotic Process Automation - RPA Software | UiPath <small>uipath.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/rpa">在图谱看关系 ↗</a><a href="#group-embodied-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-playwright" data-listing>
+      <div class="mark"><a href="#node-playwright" aria-label="本篇链接 · Playwright MCP 结构化网页操作">19.1.07</a><i></i>跨期 · 工具<button type="button" aria-label="复制Playwright MCP 结构化网页操作的链接" data-copy="#node-playwright">复制链接</button></div>
+      <h3><a href="#node-playwright">Playwright MCP 结构化网页操作</a></h3>
+      <h4 class="essay-title">浏览器能不能直接告诉助手哪个是按钮？</h4>
+      <p>可访问性树用角色、名称和层级描述页面，让智能体能找到“搜索框”“提交按钮”这样的对象，随后用当次快照里的引用操作它们。页面能提供多少语义，决定了这种方法看得多清楚。</p>
+      <div class="scene"><h5>举个例子</h5><p>一页里有导航搜索和商品搜索。根据它们所在区域可以选中后者，窗口变宽也不用重算坐标。若整个页面只是一张没有标注的画布，树里可能找不到对应商品。</p></div>
+      <dl><dt>核心机制</dt><dd>通过浏览器可访问性快照和元素引用定位交互目标。</dd><dt>适用边界</dt><dd>依赖页面语义与可访问性信息。动态页面变化后要重新取得有效引用。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="interface.html#node-webmcp">WebMCP 网页原生工具</a><a href="embodied.html#node-computer">Claude Computer Use</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>334</i><a href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer">microsoft/playwright-mcp - Project repository <small>GitHub / microsoft ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/playwright">在图谱看关系 ↗</a><a href="#group-embodied-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-autoglm" data-listing>
+      <div class="mark"><a href="#node-autoglm" aria-label="本篇链接 · Open-AutoGLM 手机操作">19.1.08</a><i></i>跨期 · 系统<button type="button" aria-label="复制Open-AutoGLM 手机操作的链接" data-copy="#node-autoglm">复制链接</button></div>
+      <h3><a href="#node-autoglm">Open-AutoGLM 手机操作</a></h3>
+      <h4 class="essay-title">手指滑一下，助手怎么知道到了哪里？</h4>
+      <p>手机屏幕一次只能展示有限区域。模型要把当前截图和先前步骤联系起来，选择滑动、点按或输入，再判断页面是否切换，目标有没有出现，以及是否需要用户接管。</p>
+      <div class="scene"><h5>举个例子</h5><p>在地图应用里找一间有无障碍入口的咖啡馆，滑动介绍页后，标题已经离开视野。回到列表前记住店名，再核对下一家详情，可以避免把两家设施记混。</p></div>
+      <dl><dt>核心机制</dt><dd>把手机画面转成观察，按任务规划点击、滑动或输入，再核对下一屏。</dd><dt>适用边界</dt><dd>设备权限、应用版本和弹窗都会影响能否继续。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="embodied.html#node-uitars">UI-TARS 原生 GUI 智能体</a><a href="bench.html#node-android">AndroidWorld 手机任务</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>335</i><a href="https://github.com/zai-org/Open-AutoGLM" target="_blank" rel="noopener noreferrer">zai-org/Open-AutoGLM - Project repository <small>GitHub / zai-org ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/autoglm">在图谱看关系 ↗</a><a href="#group-embodied-1">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-embodied-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-embodied-2" aria-label="本组链接 · 语言落地到机器人技能">02</a><i></i>3 个节点</div>
+      <h2>语言落地到机器人技能</h2>
+      <div class="analysis">
+      <h3 class="essay-title">动作很合情理，机器人够得着吗？</h3>
+      <p>语言决定哪一步有用，环境和身体决定哪一步可行。选择现成技能、编写动作程序、直接预测控制量，分别把判断放在不同层次。</p>
+      <div class="scene"><h4>举个例子</h4><p>拿高处的书，先靠近书架才有可能够到。若书已经被同事取走，机器人还得记得刚才谁把它放去了哪里。</p></div>
+      <h4>近期进展</h4><p>SayCan 显式组合相关性与可行性。近期 π0.7 可借目标画面说明想要的摆法，MEM 探索如何接续已经做过的步骤。</p>
+      <div class="further"><a href="embodied.html#node-saycan">SayCan 语言与可行性</a><a href="embodied.html#node-cap">Code as Policies</a><a href="embodied.html#node-rt1">RT-1 机器人策略</a><a href="embodied.html#node-gemrobot">Gemini Robotics 1.5</a></div>
+      <h4>我的判断</h4><p>“目标清楚”和“现场允许”要各有一次检查。把目标说得再详细也不会增加手臂长度。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计机器人会更常主动要求移动遮挡或补拍视角。可测它在不可达场景中无效尝试的次数和求助的准确性。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>434</i><a href="https://www.pi.website/blog/pi07" target="_blank" rel="noopener noreferrer">π0.7: a Steerable Model with Emergent Capabilities <small>2026-04-16 · pi.website ↗</small></a></li><li><i>435</i><a href="https://www.pi.website/research/memory" target="_blank" rel="noopener noreferrer">VLAs with Long and Short-Term Memory <small>2026-03-03 · pi.website ↗</small></a></li><li><i>336</i><a href="https://arxiv.org/abs/2204.01691" target="_blank" rel="noopener noreferrer">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances <small>arXiv 2204.01691 ↗</small></a></li><li><i>337</i><a href="https://arxiv.org/abs/2209.07753" target="_blank" rel="noopener noreferrer">Code as Policies: Language Model Programs for Embodied Control <small>arXiv 2209.07753 ↗</small></a></li><li><i>338</i><a href="https://arxiv.org/abs/2212.06817" target="_blank" rel="noopener noreferrer">RT-1: Robotics Transformer for Real-World Control at Scale <small>arXiv 2212.06817 ↗</small></a></li><li><i>346</i><a href="https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/" target="_blank" rel="noopener noreferrer">Gemini Robotics 1.5 brings AI agents into the physical world <small>deepmind.google ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-saycan" data-listing>
+      <div class="mark"><a href="#node-saycan" aria-label="本篇链接 · SayCan 语言与可行性">19.2.01</a><i></i>2022.04 · 方法<button type="button" aria-label="复制SayCan 语言与可行性的链接" data-copy="#node-saycan">复制链接</button></div>
+      <h3><a href="#node-saycan">SayCan 语言与可行性</a></h3>
+      <h4 class="essay-title">怎样把“下一步最好做什么”和“我能做什么”合在一起？</h4>
+      <p>语言模型给候选技能排出与任务有关的优先次序，另一个估计反映机器人在眼前状态下做成它的机会。综合两项评分，有机会避开听起来合理、当下却很难完成的动作。</p>
+      <div class="scene"><h5>举个例子</h5><p>有人打翻饮料，请机器人帮忙。拿抹布很有用，但抹布在另一间屋，眼前直接抓取的成功率很低。先走到抹布旁，再重新给各项技能评分，顺序就变了。</p></div>
+      <dl><dt>核心机制</dt><dd>结合语言模型对技能相关性的判断与机器人对执行成功率的估计。</dd><dt>适用边界</dt><dd>“应该做什么”和“当前做得到什么”由不同信息约束。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="control.html#node-shakey">Shakey 机器人</a><a href="embodied.html#node-rt1">RT-1 机器人策略</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>336</i><a href="https://arxiv.org/abs/2204.01691" target="_blank" rel="noopener noreferrer">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances <small>arXiv 2204.01691 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/saycan">在图谱看关系 ↗</a><a href="#group-embodied-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-cap" data-listing>
+      <div class="mark"><a href="#node-cap" aria-label="本篇链接 · Code as Policies">19.2.02</a><i></i>2022.09 · 方法<button type="button" aria-label="复制Code as Policies的链接" data-copy="#node-cap">复制链接</button></div>
+      <h3><a href="#node-cap">Code as Policies</a></h3>
+      <h4 class="essay-title">一句“整齐排好”，怎样变成可执行的程序？</h4>
+      <p>语言模型能把高层要求译成调用既有感知和控制函数的代码。循环可以处理不定数量的物体，条件判断可以跳过不符合要求的目标。程序中的位置与动作仍须对应真实接口。</p>
+      <div class="scene"><h5>举个例子</h5><p>要把红积木排成一行，程序先找出所有红块，再按数量计算间距，逐个调用放置动作。如果相机给的是像素，机械臂需要的是桌面坐标，就必须先完成转换。</p></div>
+      <dl><dt>核心机制</dt><dd>把自然语言指令转成调用感知和运动接口的程序。</dd><dt>适用边界</dt><dd>生成代码依赖底层接口的单位、坐标系和安全控制。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="loop.html#node-pal">PAL 程序辅助求解</a><a href="embodied.html#node-saycan">SayCan 语言与可行性</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>337</i><a href="https://arxiv.org/abs/2209.07753" target="_blank" rel="noopener noreferrer">Code as Policies: Language Model Programs for Embodied Control <small>arXiv 2209.07753 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/cap">在图谱看关系 ↗</a><a href="#group-embodied-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-rt1" data-listing>
+      <div class="mark"><a href="#node-rt1" aria-label="本篇链接 · RT-1 机器人策略">19.2.03</a><i></i>2022.12 · 模型<button type="button" aria-label="复制RT-1 机器人策略的链接" data-copy="#node-rt1">复制链接</button></div>
+      <h3><a href="#node-rt1">RT-1 机器人策略</a></h3>
+      <h4 class="essay-title">示范里的一段视频，如何教会机器人动手？</h4>
+      <p>机器人示范同时记录看见的画面、给出的指令和实际执行的动作。RT-1 把一小段连续观察与语言结合，预测离散化的控制命令，再根据新观察继续预测。</p>
+      <div class="scene"><h5>举个例子</h5><p>两次看到同一把抽屉拉手，一次听到“打开”，一次听到“关上”。指令帮助区分运动方向，接下来的画面让策略判断抽屉已经移动了多远、是否还要继续。</p></div>
+      <dl><dt>核心机制</dt><dd>用机器人示范训练 Transformer，把视觉和语言指令映射到动作。</dd><dt>适用边界</dt><dd>动作空间和训练平台会限制迁移，换硬件通常还要适配。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="embodied.html#node-rt2">RT-2 与 VLA</a><a href="learning.html#node-dt">Decision Transformer</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>338</i><a href="https://arxiv.org/abs/2212.06817" target="_blank" rel="noopener noreferrer">RT-1: Robotics Transformer for Real-World Control at Scale <small>arXiv 2212.06817 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/rt1">在图谱看关系 ↗</a><a href="#group-embodied-2">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-embodied-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-embodied-3" aria-label="本组链接 · 视觉、语言与动作联合建模">03</a><i></i>7 个节点</div>
+      <h2>视觉、语言与动作联合建模</h2>
+      <div class="analysis">
+      <h3 class="essay-title">换一双手，过去的练习还管用吗？</h3>
+      <p>联合训练可以共享物体、空间和任务的知识。要把这种知识变成动作，还要解决关节结构、控制频率和相机视角的差别。</p>
+      <div class="scene"><h4>举个例子</h4><p>新手看别人折毛巾能学会对角线对齐。若自己只有一只夹爪，就得重新寻找固定另一角的方法。</p></div>
+      <h4>近期进展</h4><p>从 RT-X 的跨平台数据到 π0 的连续动作，再到 π0.7 的目标图提示和 Gemini Robotics 2.5 的场景适配，研究在尝试分离通用知识与局部练习。</p>
+      <div class="further"><a href="embodied.html#node-rt2">RT-2 与 VLA</a><a href="embodied.html#node-rtx">Open X-Embodiment 与 RT-X</a><a href="embodied.html#node-octo">Octo 通用机器人策略</a><a href="embodied.html#node-openvla">OpenVLA 开放视觉动作模型</a><a href="embodied.html#node-pi0">π0 连续动作流匹配</a><a href="embodied.html#node-gemrobot">Gemini Robotics 1.5</a></div>
+      <h4>我的判断</h4><p>换平台时应同时报告用了多少目标机器的示范。大量重新练习可能遮住迁移的真实贡献。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>机器人适配可能越来越依赖少量校准示范。更换相机或夹爪后，比较恢复到相同成功率需要的真机练习时间，就能读出迁移收益。</p>
+      <details class="references"><summary>延伸资料<span>9</span></summary><ol><li><i>433</i><a href="https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/" target="_blank" rel="noopener noreferrer">Gemini Robotics 2.5 accelerates real-world general dexterity <small>2026-11-10 · deepmind.google ↗</small></a></li><li><i>434</i><a href="https://www.pi.website/blog/pi07" target="_blank" rel="noopener noreferrer">π0.7: a Steerable Model with Emergent Capabilities <small>2026-04-16 · pi.website ↗</small></a></li><li><i>340</i><a href="https://arxiv.org/abs/2307.15818" target="_blank" rel="noopener noreferrer">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control <small>arXiv 2307.15818 ↗</small></a></li><li><i>341</i><a href="https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/" target="_blank" rel="noopener noreferrer">RT-2: New model translates vision and language into action <small>deepmind.google ↗</small></a></li><li><i>342</i><a href="https://arxiv.org/abs/2310.08864" target="_blank" rel="noopener noreferrer">Open X-Embodiment: Robotic Learning Datasets and RT-X Models <small>arXiv 2310.08864 ↗</small></a></li><li><i>343</i><a href="https://arxiv.org/abs/2405.12213" target="_blank" rel="noopener noreferrer">Octo: An Open-Source Generalist Robot Policy <small>arXiv 2405.12213 ↗</small></a></li><li><i>344</i><a href="https://arxiv.org/abs/2406.09246" target="_blank" rel="noopener noreferrer">OpenVLA: An Open-Source Vision-Language-Action Model <small>arXiv 2406.09246 ↗</small></a></li><li><i>345</i><a href="https://arxiv.org/abs/2410.24164" target="_blank" rel="noopener noreferrer">π0: A Vision-Language-Action Flow Model for General Robot Control <small>arXiv 2410.24164 ↗</small></a></li><li><i>346</i><a href="https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/" target="_blank" rel="noopener noreferrer">Gemini Robotics 1.5 brings AI agents into the physical world <small>deepmind.google ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-palme" data-listing>
+      <div class="mark"><a href="#node-palme" aria-label="本篇链接 · PaLM-E 具身多模态模型">19.3.01</a><i></i>2023.03 · 模型<button type="button" aria-label="复制PaLM-E 具身多模态模型的链接" data-copy="#node-palme">复制链接</button></div>
+      <h3><a href="#node-palme">PaLM-E 具身多模态模型</a></h3>
+      <h4 class="essay-title">语言模型怎样知道桌上还剩几块积木？</h4>
+      <p>把图像或传感器读数变成模型能与文字共同处理的向量，规划时就能参考当前现场。执行一段动作后，新的感知输入还可以成为调整计划的依据。</p>
+      <div class="scene"><h5>举个例子</h5><p>计划先拿红块再拿蓝块。第一步完成后，镜头显示蓝块被碰到了盒子后面。下一句计划要先找到它的新位置，若只读原先的清单就不会发现这一变化。</p></div>
+      <dl><dt>核心机制</dt><dd>把视觉、传感器状态等连续输入接入语言模型，支持具身规划。</dd><dt>适用边界</dt><dd>从传感器推理到稳定运动控制仍需动作接口与反馈。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="embodied.html#node-rt2">RT-2 与 VLA</a><a href="language.html#node-llava">LLaVA 视觉指令微调</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>339</i><a href="https://arxiv.org/abs/2303.03378" target="_blank" rel="noopener noreferrer">PaLM-E: An Embodied Multimodal Language Model <small>arXiv 2303.03378 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/palme">在图谱看关系 ↗</a><a href="#group-embodied-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-rt2" data-listing>
+      <div class="mark"><a href="#node-rt2" aria-label="本篇链接 · RT-2 与 VLA">19.3.02</a><i></i>2023.07 · 模型<button type="button" aria-label="复制RT-2 与 VLA的链接" data-copy="#node-rt2">复制链接</button></div>
+      <h3><a href="#node-rt2">RT-2 与 VLA</a></h3>
+      <h4 class="essay-title">在网页上学到的常识，怎么帮机械臂挑东西？</h4>
+      <p>将机器人动作编码成与文字相似的离散序列，让模型在视觉语言任务和机器人示范之间共享一部分表示。网页知识可以帮助解释抽象指令，示范则提供具体的移动与抓取经验。</p>
+      <div class="scene"><h5>举个例子</h5><p>桌上有一支笔、一块橡皮和一只杯子。听到“把能擦掉铅笔字的东西拿来”，常识帮助选中橡皮。怎样捏住又不把它推走，还得靠真实抓取经验。</p></div>
+      <dl><dt>核心机制</dt><dd>将机器人动作表示成词元，联合网页视觉语言知识与机器人数据训练。</dd><dt>适用边界</dt><dd>语义迁移有助于理解新物体，真正可执行的动作仍受机器人能力约束。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="embodied.html#node-rt1">RT-1 机器人策略</a><a href="embodied.html#node-openvla">OpenVLA 开放视觉动作模型</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>340</i><a href="https://arxiv.org/abs/2307.15818" target="_blank" rel="noopener noreferrer">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control <small>arXiv 2307.15818 ↗</small></a></li><li><i>341</i><a href="https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/" target="_blank" rel="noopener noreferrer">RT-2: New model translates vision and language into action <small>deepmind.google ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/rt2">在图谱看关系 ↗</a><a href="#group-embodied-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-rtx" data-listing>
+      <div class="mark"><a href="#node-rtx" aria-label="本篇链接 · Open X-Embodiment 与 RT-X">19.3.03</a><i></i>2023.10 · 数据<button type="button" aria-label="复制Open X-Embodiment 与 RT-X的链接" data-copy="#node-rtx">复制链接</button></div>
+      <h3><a href="#node-rtx">Open X-Embodiment 与 RT-X</a></h3>
+      <h4 class="essay-title">不同实验室的机器人，能否合用一本练习册？</h4>
+      <p>将多个团队的轨迹汇集到可共同读取的数据结构里，再研究多种实体上学到的规律能否互相帮助。共用格式解决读取问题，动作含义和视角差异仍会影响迁移。</p>
+      <div class="scene"><h5>举个例子</h5><p>两台机械臂都记录“向前一点”。一台相机在手腕，另一台固定在天花板。相同方向在画面里可能一上一下，合并示范时必须弄清参照系。</p></div>
+      <dl><dt>核心机制</dt><dd>聚合来自多种机器人平台的数据，研究跨实体策略迁移。</dd><dt>适用边界</dt><dd>观测、控制频率和动作定义需要对齐，数据量本身不能解决这些差异。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="embodied.html#node-octo">Octo 通用机器人策略</a><a href="embodied.html#node-openvla">OpenVLA 开放视觉动作模型</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>342</i><a href="https://arxiv.org/abs/2310.08864" target="_blank" rel="noopener noreferrer">Open X-Embodiment: Robotic Learning Datasets and RT-X Models <small>arXiv 2310.08864 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/rtx">在图谱看关系 ↗</a><a href="#group-embodied-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-octo" data-listing>
+      <div class="mark"><a href="#node-octo" aria-label="本篇链接 · Octo 通用机器人策略">19.3.04</a><i></i>2024.05 · 模型<button type="button" aria-label="复制Octo 通用机器人策略的链接" data-copy="#node-octo">复制链接</button></div>
+      <h3><a href="#node-octo">Octo 通用机器人策略</a></h3>
+      <h4 class="essay-title">通用策略换到新机器上，哪些部分值得保留？</h4>
+      <p>先用多任务示范训练共享的策略主体，再为目标传感器和控制方式适配输入输出。语言描述或目标画面可以指明任务，使用者还要用少量目标数据检查是否学到了合适的动作。</p>
+      <div class="scene"><h5>举个例子</h5><p>练习过从桌上取碗的机器换了夹爪。碗在哪里、哪边是开口仍有参考价值，夹爪闭合的距离却要重新校准。可以逐步增加新示范，观察什么时候能稳定拿起。</p></div>
+      <dl><dt>核心机制</dt><dd>用多任务、多机器人示范预训练可适配不同观测和动作空间的策略。</dd><dt>适用边界</dt><dd>换实体时要检查传感器和动作接口，仍需针对任务评估。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="embodied.html#node-rtx">Open X-Embodiment 与 RT-X</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>343</i><a href="https://arxiv.org/abs/2405.12213" target="_blank" rel="noopener noreferrer">Octo: An Open-Source Generalist Robot Policy <small>arXiv 2405.12213 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/octo">在图谱看关系 ↗</a><a href="#group-embodied-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-openvla" data-listing>
+      <div class="mark"><a href="#node-openvla" aria-label="本篇链接 · OpenVLA 开放视觉动作模型">19.3.05</a><i></i>2024.06 · 模型<button type="button" aria-label="复制OpenVLA 开放视觉动作模型的链接" data-copy="#node-openvla">复制链接</button></div>
+      <h3><a href="#node-openvla">OpenVLA 开放视觉动作模型</a></h3>
+      <h4 class="essay-title">开放一个动作模型，研究者能多做什么？</h4>
+      <p>有了可下载的模型权重和训练方法，实验室可以从相同起点适配自己的机械臂，在固定场景里比较数据、微调方法和控制接口的差异。能复查过程是开放模型的重要价值。</p>
+      <div class="scene"><h5>举个例子</h5><p>两组同学都让机械臂收餐具。一组增加侧面视角的示范，一组只增加正面数量。用同一批被遮挡的勺子做测试，就能讨论视角究竟贡献了什么。</p></div>
+      <dl><dt>核心机制</dt><dd>提供可在任务与平台上适配的开放视觉语言动作模型。</dd><dt>适用边界</dt><dd>模型迁移效果需要在目标机器上测试，视觉问答分数覆盖不了运动控制。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="embodied.html#node-rt2">RT-2 与 VLA</a><a href="embodied.html#node-pi0">π0 连续动作流匹配</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>344</i><a href="https://arxiv.org/abs/2406.09246" target="_blank" rel="noopener noreferrer">OpenVLA: An Open-Source Vision-Language-Action Model <small>arXiv 2406.09246 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/openvla">在图谱看关系 ↗</a><a href="#group-embodied-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-pi0" data-listing>
+      <div class="mark"><a href="#node-pi0" aria-label="本篇链接 · π0 连续动作流匹配">19.3.06</a><i></i>2024.10 · 模型<button type="button" aria-label="复制π0 连续动作流匹配的链接" data-copy="#node-pi0">复制链接</button></div>
+      <h3><a href="#node-pi0">π0 连续动作流匹配</a></h3>
+      <h4 class="essay-title">怎样一次画出一小段连续动作？</h4>
+      <p>流匹配让模型学习一个随时间变化的方向场，把初始噪声逐渐推向符合当前画面与指令的动作序列。预先生成一小段相互衔接的控制量，有助于表达需要连贯运动的任务。</p>
+      <div class="scene"><h5>举个例子</h5><p>拉平一块起皱的布，夹住、抬起、向外拉和松手要接得顺。可以把候选轨迹想成逐渐理顺的一根线。布料若中途滑脱，仍得看新画面，放弃余下的旧轨迹。</p></div>
+      <dl><dt>核心机制</dt><dd>用视觉语言条件和流匹配生成连续动作序列，服务于多种机器人任务。</dd><dt>适用边界</dt><dd>生成的是动作序列，安全执行还依赖低层控制、时序和真实反馈。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="embodied.html#node-rt2">RT-2 与 VLA</a><a href="embodied.html#node-openvla">OpenVLA 开放视觉动作模型</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>345</i><a href="https://arxiv.org/abs/2410.24164" target="_blank" rel="noopener noreferrer">π0: A Vision-Language-Action Flow Model for General Robot Control <small>arXiv 2410.24164 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/pi0">在图谱看关系 ↗</a><a href="#group-embodied-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-gemrobot" data-listing>
+      <div class="mark"><a href="#node-gemrobot" aria-label="本篇链接 · Gemini Robotics 1.5">19.3.07</a><i></i>2025.09 · 系统<button type="button" aria-label="复制Gemini Robotics 1.5的链接" data-copy="#node-gemrobot">复制链接</button></div>
+      <h3><a href="#node-gemrobot">Gemini Robotics 1.5</a></h3>
+      <h4 class="essay-title">搬好一桌餐具，需要哪两种本领？</h4>
+      <p>具身推理模型可以理解目标、考虑空间关系并选择子任务，视觉语言动作模型则把较具体的要求落实为身体动作。两者之间需要传回实际结果，高层才知道能否进入下一步。</p>
+      <div class="scene"><h5>举个例子</h5><p>收餐桌时先把杯中剩水倒掉再叠杯子，属于次序判断。杯子湿滑时能否握稳，属于控制问题。若第一只杯子仍有水，就应重新检查，不能只数发过多少次动作指令。</p></div>
+      <dl><dt>核心机制</dt><dd>以具身推理模型规划和调度，配合视觉语言动作模型控制实体。</dd><dt>适用边界</dt><dd>需要分别验证高层任务理解和具体动作的稳定性。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="embodied.html#node-rt2">RT-2 与 VLA</a><a href="embodied.html#node-saycan">SayCan 语言与可行性</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>346</i><a href="https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/" target="_blank" rel="noopener noreferrer">Gemini Robotics 1.5 brings AI agents into the physical world <small>deepmind.google ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/gemrobot">在图谱看关系 ↗</a><a href="#group-embodied-3">回看分支分析 ↑</a></div>
+    </article>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="coding.html"><small>← 上一章</small>编程智能体与代码仓库</a><a href="applications.html"><small>下一章 →</small>研究、科学发现与常驻助手</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

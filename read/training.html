@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>智能体训练与自我改进 · Agent Atlas 研读手册</title><meta name="description" content="一次成功，到底留在了哪里？ 智能体表现变好可能有几种来源。提示换了一版，下次能看见更好的示范。经验库多了一条，以后能检索到类似案例。训练修改了模型参数，即使不带那份示范，行为分布也可能改变。说系统“学会了”之前，先…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/training.html"><meta property="og:title" content="智能体训练与自我改进 · Agent Atlas 研读手册"><meta property="og:description" content="一次成功，到底留在了哪里？ 智能体表现变好可能有几种来源。提示换了一版，下次能看见更好的示范。经验库多了一条，以后能检索到类似案例。训练修改了模型参数，即使不带那份示范，行为分布也可能改变。说系统“学会了”之前，先…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/training.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="build"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-training">智能体训练与自我改进</a><a class="group-link" href="#group-training-1">01　改提示、改经验或改权重</a><a class="note-link" href="#node-dpo">DPO 直接偏好优化</a><a class="note-link" href="#node-dspy">DSPy 声明式模型程序</a><a class="note-link" href="#node-gepa">GEPA 反思式提示进化</a><a class="group-link" href="#group-training-2">02　可验证奖励与推理训练</a><a class="note-link" href="#node-grpo">GRPO 组相对策略优化</a><a class="note-link" href="#node-rlvr">RLVR 可验证奖励</a><a class="note-link" href="#node-r1">DeepSeek-R1 与 R1-Zero</a><a class="group-link" href="#group-training-3">03　带环境的工具强化学习</a><a class="note-link" href="#node-searchr1">Search-R1 搜索强化学习</a><a class="note-link" href="#node-deepresearcher">DeepResearcher 真实网页训练</a><a class="note-link" href="#node-toolrl">ToolRL 工具奖励设计</a><a class="note-link" href="#node-synthtools">Kimi K2 工具轨迹合成</a><a class="note-link" href="#node-agentlightning">Agent Lightning 执行训练解耦</a><a class="group-link" href="#group-training-4">04　软件与多域任务训练</a><a class="note-link" href="#node-swegym">SWE-Gym 软件任务环境</a><a class="note-link" href="#node-swerl">SWE-RL 代码变更奖励</a><a class="note-link" href="#node-swesmith">SWE-smith 任务合成</a><a class="note-link" href="#node-jointrl">Kimi K3.1 Pro 多域联合训练</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-training">智能体训练与自我改进</a><a class="group-link" href="#group-training-1">01　改提示、改经验或改权重</a><a class="note-link" href="#node-dpo">DPO 直接偏好优化</a><a class="note-link" href="#node-dspy">DSPy 声明式模型程序</a><a class="note-link" href="#node-gepa">GEPA 反思式提示进化</a><a class="group-link" href="#group-training-2">02　可验证奖励与推理训练</a><a class="note-link" href="#node-grpo">GRPO 组相对策略优化</a><a class="note-link" href="#node-rlvr">RLVR 可验证奖励</a><a class="note-link" href="#node-r1">DeepSeek-R1 与 R1-Zero</a><a class="group-link" href="#group-training-3">03　带环境的工具强化学习</a><a class="note-link" href="#node-searchr1">Search-R1 搜索强化学习</a><a class="note-link" href="#node-deepresearcher">DeepResearcher 真实网页训练</a><a class="note-link" href="#node-toolrl">ToolRL 工具奖励设计</a><a class="note-link" href="#node-synthtools">Kimi K2 工具轨迹合成</a><a class="note-link" href="#node-agentlightning">Agent Lightning 执行训练解耦</a><a class="group-link" href="#group-training-4">04　软件与多域任务训练</a><a class="note-link" href="#node-swegym">SWE-Gym 软件任务环境</a><a class="note-link" href="#node-swerl">SWE-RL 代码变更奖励</a><a class="note-link" href="#node-swesmith">SWE-smith 任务合成</a><a class="note-link" href="#node-jointrl">Kimi K3.1 Pro 多域联合训练</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-training" class="chapter" data-listing>
+        <div class="mark">分支 16<i aria-hidden="true"></i><a href="build.html">能力扩展与应用</a><a class="source-map" href="../#topics/build/training">查看原树 ↗</a></div>
+        <h1>智能体训练与自我改进</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">一次成功，到底留在了哪里？</h2>
+      <p>智能体表现变好可能有几种来源。提示换了一版，下次能看见更好的示范。经验库多了一条，以后能检索到类似案例。训练修改了模型参数，即使不带那份示范，行为分布也可能改变。说系统“学会了”之前，先指出变更留在哪儿、用什么反馈筛选、能不能退回原版。</p>
+      <div class="scene"><h3>举个例子</h3><p>同一家面包店想减少漏单。可以把“先问取货时间”贴在柜台，可以建一本特殊订单记录，也可以让店员经过反复训练养成确认习惯。拿走告示、换一本记录簿或换一位新店员，三种改进会呈现完全不同的失效模式。</p></div>
+      <h3>近期进展</h3><p>从偏好训练、可验证奖励，到直接在搜索与软件环境中学习，反馈开始覆盖行动的实际结果。GEPA 探索用轨迹改写提示，Kimi K3.1 Pro 的技术博客披露了多域联合强化学习。不同工作改变的对象和所需算力差异很大。</p>
+      <div class="further"><a href="training.html#node-dpo">DPO 直接偏好优化</a><a href="training.html#node-gepa">GEPA 反思式提示进化</a><a href="training.html#node-rlvr">RLVR 可验证奖励</a><a href="training.html#node-searchr1">Search-R1 搜索强化学习</a><a href="training.html#node-swegym">SWE-Gym 软件任务环境</a><a href="training.html#node-jointrl">Kimi K3.1 Pro 多域联合训练</a></div>
+      <h3>我的判断</h3><p>我更愿意先投资判题能力，再扩大训练。一个只能认出参考措辞的奖励函数，会惩罚有用的新解法。一份很便宜、能复现用户最终目标的小测试，有时比再收集许多成功对话更值得。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计系统会在更新提示、补案例、改工具和训练模型之间做更明确的成本比较。固定反馈样本和独立测试集，观察哪种改动迁移到陌生任务，还能在出错时准确回退。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>271</i><a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener noreferrer">Direct Preference Optimization: Your Language Model is Secretly a Reward Model <small>arXiv 2305.18290 ↗</small></a></li><li><i>273</i><a href="https://arxiv.org/abs/2507.19457" target="_blank" rel="noopener noreferrer">GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning <small>arXiv 2507.19457 ↗</small></a></li><li><i>275</i><a href="https://arxiv.org/abs/2411.15124" target="_blank" rel="noopener noreferrer">Tulu 3: Pushing Frontiers in Open Language Model Post-Training <small>arXiv 2411.15124 ↗</small></a></li><li><i>277</i><a href="https://arxiv.org/abs/2503.09516" target="_blank" rel="noopener noreferrer">Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning <small>arXiv 2503.09516 ↗</small></a></li><li><i>282</i><a href="https://arxiv.org/abs/2412.21139" target="_blank" rel="noopener noreferrer">Training Software Engineering Agents and Verifiers with SWE-Gym <small>arXiv 2412.21139 ↗</small></a></li><li><i>285</i><a href="https://www.kimi.com/en/blog/kimi-k3-1-pro" target="_blank" rel="noopener noreferrer">Kimi K3.1 Pro Tech Blog: Advancing Open Intelligence <small>kimi.com ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-training-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-training-1" aria-label="本组链接 · 改提示、改经验或改权重">01</a><i></i>3 个节点</div>
+      <h2>改提示、改经验或改权重</h2>
+      <div class="analysis">
+      <h3 class="essay-title">提示变了和参数变了，怎样做一个干净的比较？</h3>
+      <p>先固定模型、输入和工具，分别替换提示、案例库和模型版本。只有区分这些变量，才能判断下一次表现改善由什么引起。</p>
+      <div class="scene"><h4>举个例子</h4><p>两组客服都学会询问订单号。甲每次看得到新提示，乙使用经过训练的新模型。去掉提示再比较，能看出行为是否依赖这张提醒卡。</p></div>
+      <h4>近期进展</h4><p>DSPy 和 GEPA 将示例、指令等可读组件纳入优化，案例记忆则更新可检索的经验。</p>
+      <div class="further"><a href="training.html#node-dpo">DPO 直接偏好优化</a><a href="training.html#node-dspy">DSPy 声明式模型程序</a><a href="training.html#node-gepa">GEPA 反思式提示进化</a><a href="memory.html#node-memento">Memento 案例记忆学习</a></div>
+      <h4>我的判断</h4><p>可读的提示也会过拟合。它甚至可能把评测题里的专有名词当成通用规则。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计自动优化会更常报告规则的适用范围和回退依据，尤其要验证新客户和新任务类型。</p>
+      <details class="references"><summary>延伸资料<span>4</span></summary><ol><li><i>271</i><a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener noreferrer">Direct Preference Optimization: Your Language Model is Secretly a Reward Model <small>arXiv 2305.18290 ↗</small></a></li><li><i>272</i><a href="https://arxiv.org/abs/2310.03714" target="_blank" rel="noopener noreferrer">DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines <small>arXiv 2310.03714 ↗</small></a></li><li><i>273</i><a href="https://arxiv.org/abs/2507.19457" target="_blank" rel="noopener noreferrer">GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning <small>arXiv 2507.19457 ↗</small></a></li><li><i>134</i><a href="https://arxiv.org/abs/2508.16153" target="_blank" rel="noopener noreferrer">Memento: Fine-tuning LLM Agents without Fine-tuning LLMs <small>arXiv 2508.16153 ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-dpo" data-listing>
+      <div class="mark"><a href="#node-dpo" aria-label="本篇链接 · DPO 直接偏好优化">16.1.01</a><i></i>2023.05 · 训练<button type="button" aria-label="复制DPO 直接偏好优化的链接" data-copy="#node-dpo">复制链接</button></div>
+      <h3><a href="#node-dpo">DPO 直接偏好优化</a></h3>
+      <h4 class="essay-title">能不能只告诉模型“这两个回答，我更喜欢这个”？</h4>
+      <p>直接偏好优化使用同一请求下成对的优选与落选回答。训练推动模型相对于参考策略更倾向于优选回答，省去先单独拟合一个显式奖励模型、再通过另一套强化学习流程优化的步骤。</p>
+      <div class="scene"><h5>举个例子</h5><p>两份退款说明都算对金额，一份清楚写出到账时间与例外，另一份只说“请耐心等待”。标注者选择前一份，许多这样的比较能塑造回答习惯。若标注者没查到账时间是否真实，模型也可能学会自信地报错日期。</p></div>
+      <dl><dt>核心机制</dt><dd>用偏好样本对直接更新模型，省去单独训练显式奖励模型的步骤。</dd><dt>适用边界</dt><dd>偏好与实际任务成功率可能有差异，要对执行结果做独立评测。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="language.html#node-instruct">InstructGPT 与 RLHF</a><a href="language.html#node-preferences">人类偏好学习</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>271</i><a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener noreferrer">Direct Preference Optimization: Your Language Model is Secretly a Reward Model <small>arXiv 2305.18290 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/dpo">在图谱看关系 ↗</a><a href="#group-training-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-dspy" data-listing>
+      <div class="mark"><a href="#node-dspy" aria-label="本篇链接 · DSPy 声明式模型程序">16.1.02</a><i></i>2023.10 · 框架<button type="button" aria-label="复制DSPy 声明式模型程序的链接" data-copy="#node-dspy">复制链接</button></div>
+      <h3><a href="#node-dspy">DSPy 声明式模型程序</a></h3>
+      <h4 class="essay-title">能不能先说清希望模块做到什么，再自动寻找合适的提示？</h4>
+      <p>DSPy 用输入、输出和模块组合描述语言模型程序，再借样本和任务指标优化其中的示例或指令等部分。开发者把一些原本凭感觉调措辞的工作，转成可以反复比较的程序优化问题。</p>
+      <div class="scene"><h5>举个例子</h5><p>做邮件分类，先规定输入是邮件，输出是类别和原文依据。优化器可以比较几组示范。若只奖励分类猜中，模型可能随意抄一句作为理由。把依据是否支持类别也写入评价，优化方向才更接近真实需要。</p></div>
+      <dl><dt>核心机制</dt><dd>以输入输出约定和指标描述模块，自动优化提示、示例或相关参数。</dd><dt>适用边界</dt><dd>优化器会追逐给定指标，需防止训练样本和评测样本泄漏。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="training.html#node-gepa">GEPA 反思式提示进化</a><a href="harness.html#node-prompt">Prompt Engineering 提示工程</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>272</i><a href="https://arxiv.org/abs/2310.03714" target="_blank" rel="noopener noreferrer">DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines <small>arXiv 2310.03714 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/dspy">在图谱看关系 ↗</a><a href="#group-training-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-gepa" data-listing>
+      <div class="mark"><a href="#node-gepa" aria-label="本篇链接 · GEPA 反思式提示进化">16.1.03</a><i></i>2025.07 · 算法<button type="button" aria-label="复制GEPA 反思式提示进化的链接" data-copy="#node-gepa">复制链接</button></div>
+      <h3><a href="#node-gepa">GEPA 反思式提示进化</a></h3>
+      <h4 class="essay-title">读一份失败记录，怎样改进下一版提示？</h4>
+      <p>GEPA 利用运行轨迹和文字反馈反思候选提示，提出局部修改，并保留在不同样本上有优势的版本。不同提示可能各擅长一类题，保留多样性有助于避免过早只沿一个平均分较高的方向改下去。</p>
+      <div class="scene"><h5>举个例子</h5><p>分析发票时，一版提示总漏外币单位，另一版遇到手写日期反而准确。根据两组失败记录修改抽取说明，再拿没参与修改的新票据核对。若它只记住了训练集中某两家供应商的版式，换店就会失效。</p></div>
+      <dl><dt>核心机制</dt><dd>读取运行轨迹和文字反馈，提出多种提示变体并保留有优势的候选。</dd><dt>适用边界</dt><dd>更新的是可读的程序组件或提示，验证时要看样本外收益与预算。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="training.html#node-dspy">DSPy 声明式模型程序</a><a href="context.html#node-ace">ACE 增量经验手册</a><a href="applications.html#node-evolve">AlphaEvolve 进化搜索</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>273</i><a href="https://arxiv.org/abs/2507.19457" target="_blank" rel="noopener noreferrer">GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning <small>arXiv 2507.19457 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/gepa">在图谱看关系 ↗</a><a href="#group-training-1">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-training-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-training-2" aria-label="本组链接 · 可验证奖励与推理训练">02</a><i></i>3 个节点</div>
+      <h2>可验证奖励与推理训练</h2>
+      <div class="analysis">
+      <h3 class="essay-title">一个可执行的判题器，能教会模型什么？</h3>
+      <p>奖励决定哪些行为能在训练中占优势。客观题可以核对最终值，程序可以运行测试。组内比较还需要候选之间确实出现可辨认的差别。</p>
+      <div class="scene"><h4>举个例子</h4><p>只给总价打分，模型也许在这批题里碰巧忽略了税费。把不同地区的计税例外加进检查，学习信号才会区分两种算法。</p></div>
+      <h4>近期进展</h4><p>GRPO 和可验证奖励在推理训练中引起广泛关注，多域训练又要求把不同任务的分数放到一起处理。</p>
+      <div class="further"><a href="training.html#node-grpo">GRPO 组相对策略优化</a><a href="training.html#node-rlvr">RLVR 可验证奖励</a><a href="training.html#node-r1">DeepSeek-R1 与 R1-Zero</a><a href="training.html#node-jointrl">Kimi K3.1 Pro 多域联合训练</a></div>
+      <h4>我的判断</h4><p>最重要的对照是一组能得高训练分却违背真实要求的样例。它能直接指出判题器缺了什么。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计奖励设计会同时报告判题器误判率。若策略分数提高而独立复核退步，就该先修反馈。</p>
+      <details class="references"><summary>延伸资料<span>4</span></summary><ol><li><i>274</i><a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener noreferrer">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models <small>arXiv 2402.03300 ↗</small></a></li><li><i>275</i><a href="https://arxiv.org/abs/2411.15124" target="_blank" rel="noopener noreferrer">Tulu 3: Pushing Frontiers in Open Language Model Post-Training <small>arXiv 2411.15124 ↗</small></a></li><li><i>276</i><a href="https://arxiv.org/abs/2501.12948" target="_blank" rel="noopener noreferrer">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning <small>arXiv 2501.12948 ↗</small></a></li><li><i>285</i><a href="https://www.kimi.com/en/blog/kimi-k3-1-pro" target="_blank" rel="noopener noreferrer">Kimi K3.1 Pro Tech Blog: Advancing Open Intelligence <small>kimi.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-grpo" data-listing>
+      <div class="mark"><a href="#node-grpo" aria-label="本篇链接 · GRPO 组相对策略优化">16.2.01</a><i></i>2024.02 · 算法<button type="button" aria-label="复制GRPO 组相对策略优化的链接" data-copy="#node-grpo">复制链接</button></div>
+      <h3><a href="#node-grpo">GRPO 组相对策略优化</a></h3>
+      <h4 class="essay-title">同一道题做几遍，为什么能帮助训练？</h4>
+      <p>GRPO 对同一输入采样一组候选，用组内奖励的相对高低估计哪些行为更值得加强。它减少了对单独价值模型的依赖。若整组都成功或都失败，单靠组内差异就难以给出方向。</p>
+      <div class="scene"><h5>举个例子</h5><p>四份解答分别得到零、一、一、零分，正确样本提供了清楚对照。换成四份都答错的难题，分数里看不出哪份最接近成功。增加有区分力的练习，可能比盲目加大每组人数更有用。</p></div>
+      <dl><dt>核心机制</dt><dd>对同一问题采样多个结果，根据组内相对奖励估计优势。</dd><dt>适用边界</dt><dd>组内样本奖励过于相近时，区分好坏的信号有限。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="learning.html#node-ppo">PPO 近端策略优化</a><a href="training.html#node-r1">DeepSeek-R1 与 R1-Zero</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>274</i><a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener noreferrer">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models <small>arXiv 2402.03300 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/grpo">在图谱看关系 ↗</a><a href="#group-training-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-rlvr" data-listing>
+      <div class="mark"><a href="#node-rlvr" aria-label="本篇链接 · RLVR 可验证奖励">16.2.02</a><i></i>2024.11 · 训练<button type="button" aria-label="复制RLVR 可验证奖励的链接" data-copy="#node-rlvr">复制链接</button></div>
+      <h3><a href="#node-rlvr">RLVR 可验证奖励</a></h3>
+      <h4 class="essay-title">让程序直接当裁判，有什么好处和盲区？</h4>
+      <p>可验证奖励利用能够自动检查的标准，为一批候选提供一致反馈。数学答案、格式要求和软件测试都能承担一部分判题工作。验证器实际检查了哪些性质，就决定了高分意味着什么。</p>
+      <div class="scene"><h5>举个例子</h5><p>要求生成一个日期转换函数。检查普通日期、闰年二月和无效月份，就能给大量候选打分。若测试从没覆盖跨时区输入，一段在本地样本上全对的代码仍可能让远方用户的日期差一天。</p></div>
+      <dl><dt>核心机制</dt><dd>用可执行判题、规则或测试提供训练反馈，Tülu 3 是代表实例。</dd><dt>适用边界</dt><dd>验证器只覆盖其可检查的性质，需关注奖励被钻空子和未测约束。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="reason.html#node-prm">过程奖励与结果奖励</a><a href="training.html#node-r1">DeepSeek-R1 与 R1-Zero</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>275</i><a href="https://arxiv.org/abs/2411.15124" target="_blank" rel="noopener noreferrer">Tulu 3: Pushing Frontiers in Open Language Model Post-Training <small>arXiv 2411.15124 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/rlvr">在图谱看关系 ↗</a><a href="#group-training-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-r1" data-listing>
+      <div class="mark"><a href="#node-r1" aria-label="本篇链接 · DeepSeek-R1 与 R1-Zero">16.2.03</a><i></i>2025.01 · 模型<button type="button" aria-label="复制DeepSeek-R1 与 R1-Zero的链接" data-copy="#node-r1">复制链接</button></div>
+      <h3><a href="#node-r1">DeepSeek-R1 与 R1-Zero</a></h3>
+      <h4 class="essay-title">强化学习能让模型自己摸索出哪些解题习惯？</h4>
+      <p>DeepSeek-R1-Zero 研究在基础模型上直接进行大规模强化学习时推理行为怎样变化。R1 的训练路线又引入冷启动样本和多阶段改进，兼顾可读性及更广泛的实际任务。两者适合用来比较反馈和示范各自承担的作用。</p>
+      <div class="scene"><h5>举个例子</h5><p>教学生解逻辑题，可以只给对错反馈，让他逐渐发现复查矛盾有用。也可以先给少量清晰的解题示范，再大量练习。两种训练都可能提高成绩，但表达是否清楚、换题后是否仍有效，需要另外观察。</p></div>
+      <dl><dt>核心机制</dt><dd>研究强化学习如何形成复杂推理行为，并结合冷启动数据等方法完善模型。</dd><dt>适用边界</dt><dd>推理策略改善不能代替外部接口、长期任务状态和权限控制。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="training.html#node-grpo">GRPO 组相对策略优化</a><a href="training.html#node-rlvr">RLVR 可验证奖励</a><a href="reason.html#node-o1">o1 推理模型</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>276</i><a href="https://arxiv.org/abs/2501.12948" target="_blank" rel="noopener noreferrer">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning <small>arXiv 2501.12948 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/r1">在图谱看关系 ↗</a><a href="#group-training-2">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-training-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-training-3" aria-label="本组链接 · 带环境的工具强化学习">03</a><i></i>5 个节点</div>
+      <h2>带环境的工具强化学习</h2>
+      <div class="analysis">
+      <h3 class="essay-title">工具返回的结果，怎样变成下一次行动的老师？</h3>
+      <p>在环境里学习时，动作会改变接下来的观察。模型要学会找到工具、填写参数、消化回执，也要知道什么时候再调用已经没有价值。</p>
+      <div class="scene"><h4>举个例子</h4><p>查活动日期时，搜索返回两篇相互矛盾的文章。继续找主办方通知可能有收益，重复打开同一篇转载只增加成本。</p></div>
+      <h4>近期进展</h4><p>Search-R1 把检索放进强化学习，真实网页训练引入不断变化的材料，Agent Lightning 则拆开执行与训练过程。</p>
+      <div class="further"><a href="training.html#node-searchr1">Search-R1 搜索强化学习</a><a href="training.html#node-deepresearcher">DeepResearcher 真实网页训练</a><a href="training.html#node-toolrl">ToolRL 工具奖励设计</a><a href="training.html#node-synthtools">Kimi K2 工具轨迹合成</a><a href="training.html#node-agentlightning">Agent Lightning 执行训练解耦</a></div>
+      <h4>我的判断</h4><p>如果训练环境永远即时成功，模型很难学会应付慢响应、空结果和条件缺失。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>工具训练可能更多采用会改名、超时或只返回部分结果的环境。若策略学到了纠错，陌生接口上的额外调用量应减少。</p>
+      <details class="references"><summary>延伸资料<span>5</span></summary><ol><li><i>277</i><a href="https://arxiv.org/abs/2503.09516" target="_blank" rel="noopener noreferrer">Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning <small>arXiv 2503.09516 ↗</small></a></li><li><i>278</i><a href="https://arxiv.org/abs/2504.03160" target="_blank" rel="noopener noreferrer">DeepResearcher: Scaling Deep Research via Reinforcement Learning in Real-world Environments <small>arXiv 2504.03160 ↗</small></a></li><li><i>279</i><a href="https://arxiv.org/abs/2504.13958" target="_blank" rel="noopener noreferrer">ToolRL: Reward is All Tool Learning Needs <small>arXiv 2504.13958 ↗</small></a></li><li><i>280</i><a href="https://www.kimi.com/en/blog/kimi-k2" target="_blank" rel="noopener noreferrer">Kimi K2: Open Agentic Intelligence <small>kimi.com ↗</small></a></li><li><i>281</i><a href="https://arxiv.org/abs/2508.03680" target="_blank" rel="noopener noreferrer">Agent Lightning: Train ANY AI Agents with Reinforcement Learning <small>arXiv 2508.03680 ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-searchr1" data-listing>
+      <div class="mark"><a href="#node-searchr1" aria-label="本篇链接 · Search-R1 搜索强化学习">16.3.01</a><i></i>2025.03 · 训练<button type="button" aria-label="复制Search-R1 搜索强化学习的链接" data-copy="#node-searchr1">复制链接</button></div>
+      <h3><a href="#node-searchr1">Search-R1 搜索强化学习</a></h3>
+      <h4 class="essay-title">搜索一次还是三次，能从最终答案里学出来吗？</h4>
+      <p>Search-R1 让模型在求解过程中产生检索请求，收到文档后继续处理，再利用任务反馈更新策略。检索因而成为可以学习的行动。训练时用的语料和检索器也成了影响行为的一部分。</p>
+      <div class="scene"><h5>举个例子</h5><p>问一位作家的出生地现在属于哪个行政区。第一次查询找到旧地名，第二次应查区划变化。若只反复搜索作家姓名，拿到再多传记也难补上第二段证据。最终答案有机会帮助策略区分这两种路径。</p></div>
+      <dl><dt>核心机制</dt><dd>让策略在推理中发出检索，接回材料，再依据最终任务反馈优化。</dd><dt>适用边界</dt><dd>检索器版本和语料会改变训练环境，比较时须记录。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="retrieval.html#node-agenticrag">Agentic RAG 检索智能体</a><a href="training.html#node-deepresearcher">DeepResearcher 真实网页训练</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>277</i><a href="https://arxiv.org/abs/2503.09516" target="_blank" rel="noopener noreferrer">Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning <small>arXiv 2503.09516 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/searchr1">在图谱看关系 ↗</a><a href="#group-training-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-deepresearcher" data-listing>
+      <div class="mark"><a href="#node-deepresearcher" aria-label="本篇链接 · DeepResearcher 真实网页训练">16.3.02</a><i></i>2025.04 · 训练<button type="button" aria-label="复制DeepResearcher 真实网页训练的链接" data-copy="#node-deepresearcher">复制链接</button></div>
+      <h3><a href="#node-deepresearcher">DeepResearcher 真实网页训练</a></h3>
+      <h4 class="essay-title">在真实网页上练习研究，难点在哪里？</h4>
+      <p>DeepResearcher 把搜索、访问网页、筛选信息和多步回答放到真实网络环境中训练。模型会面对不相关页面、不同来源的矛盾和不完整的线索。与固定文档库相比，环境本身也会随时间改变。</p>
+      <div class="scene"><h5>举个例子</h5><p>查一场赛事最终举办地。旧新闻保留了申办方案，新公告才确认变更。能找到新公告是有效进步。如果半年后原网页下线，重放同一任务就会变难，因此要记录访问日期和当时实际看到的证据。</p></div>
+      <dl><dt>核心机制</dt><dd>把网页检索、阅读与多步推理纳入真实环境中的强化学习。</dd><dt>适用边界</dt><dd>网页内容和访问条件会漂移，复现实验需要记录时间与可用工具。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="applications.html#node-deepres">Deep Research 深度研究</a><a href="training.html#node-searchr1">Search-R1 搜索强化学习</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>278</i><a href="https://arxiv.org/abs/2504.03160" target="_blank" rel="noopener noreferrer">DeepResearcher: Scaling Deep Research via Reinforcement Learning in Real-world Environments <small>arXiv 2504.03160 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/deepresearcher">在图谱看关系 ↗</a><a href="#group-training-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-toolrl" data-listing>
+      <div class="mark"><a href="#node-toolrl" aria-label="本篇链接 · ToolRL 工具奖励设计">16.3.03</a><i></i>2025.04 · 训练<button type="button" aria-label="复制ToolRL 工具奖励设计的链接" data-copy="#node-toolrl">复制链接</button></div>
+      <h3><a href="#node-toolrl">ToolRL 工具奖励设计</a></h3>
+      <h4 class="essay-title">工具名选对了，却填错一个参数，训练应该怎样给分？</h4>
+      <p>ToolRL 研究更细的工具反馈。选哪一个函数、参数名称与值是否正确、多次调用之间是否配合，可以提供不同粒度的奖励。细分有助于指出错误来源，最终仍要确认整件事有没有办成。</p>
+      <div class="scene"><h5>举个例子</h5><p>查上海明天的天气，模型选对天气接口，城市正确，却把日期填成今天。只给整题零分很难说明错在哪里。单独评价日期字段能提供方向，但若所有字段都合规却查成另一个同名地点，还需终态核验。</p></div>
+      <dl><dt>核心机制</dt><dd>比较如何为工具选择、多个参数和调用组合提供细粒度奖励。</dd><dt>适用边界</dt><dd>调用形态正确仍可能没有达成用户意图，需同时评估终态。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="tools.html#node-function">Function Calling 函数调用</a><a href="tools.html#node-toolformer">Toolformer 自监督用工具</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>279</i><a href="https://arxiv.org/abs/2504.13958" target="_blank" rel="noopener noreferrer">ToolRL: Reward is All Tool Learning Needs <small>arXiv 2504.13958 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/toolrl">在图谱看关系 ↗</a><a href="#group-training-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-synthtools" data-listing>
+      <div class="mark"><a href="#node-synthtools" aria-label="本篇链接 · Kimi K2 工具轨迹合成">16.3.04</a><i></i>2025.07 · 训练<button type="button" aria-label="复制Kimi K2 工具轨迹合成的链接" data-copy="#node-synthtools">复制链接</button></div>
+      <h3><a href="#node-synthtools">Kimi K2 工具轨迹合成</a></h3>
+      <h4 class="essay-title">没有足够的真实操作记录，怎样让模型练习新工具？</h4>
+      <p>Kimi K2 的技术工作描述了合成工具、用户场景和多轮交互轨迹的做法。模拟环境可以安排许多不同的接口组合，再筛选有学习价值的成功过程，降低完全依靠真人示范的成本。</p>
+      <div class="scene"><h5>举个例子</h5><p>给虚拟图书馆设计搜索、预约和取消三个接口，生成读者改期、图书被借走和同名书混淆等练习。模型能学会先查状态再预约。正式接入真实图书馆后，身份过期和服务延迟仍可能打乱这套经验。</p></div>
+      <dl><dt>核心机制</dt><dd>构造工具、场景与多步交互，筛选训练轨迹来扩大可学的工具使用范围。</dd><dt>适用边界</dt><dd>合成环境覆盖广，但真实服务中的权限、异常和延迟仍要单测。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="training.html#node-toolrl">ToolRL 工具奖励设计</a><a href="collective.html#node-parl">Kimi K2.5 · PARL</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>280</i><a href="https://www.kimi.com/en/blog/kimi-k2" target="_blank" rel="noopener noreferrer">Kimi K2: Open Agentic Intelligence <small>kimi.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/synthtools">在图谱看关系 ↗</a><a href="#group-training-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-agentlightning" data-listing>
+      <div class="mark"><a href="#node-agentlightning" aria-label="本篇链接 · Agent Lightning 执行训练解耦">16.3.05</a><i></i>2025.08 · 框架<button type="button" aria-label="复制Agent Lightning 执行训练解耦的链接" data-copy="#node-agentlightning">复制链接</button></div>
+      <h3><a href="#node-agentlightning">Agent Lightning 执行训练解耦</a></h3>
+      <h4 class="essay-title">原来的智能体应用一定要改写成训练程序吗？</h4>
+      <p>Agent Lightning 研究把应用执行与强化学习训练分离。运行时留下有结构的轨迹，训练侧再从中提取状态、动作和结果之间的联系，并决定最终奖励怎样分配到不同步骤。</p>
+      <div class="scene"><h5>举个例子</h5><p>售后助手先查订单，再判保修期，最后给方案。用户认可答案，但第二步曾因日期格式错误重试两次。轨迹若保留每一步的输入输出，训练者就能分析该加强哪次正确判断，而不必把最后的好评平均发给所有动作。</p></div>
+      <dl><dt>核心机制</dt><dd>从运行轨迹拆出训练转移并分配奖励，让既有应用接入强化学习。</dd><dt>适用边界</dt><dd>末端成功未必说明每一步都正确，信用分配需要保留步骤关联。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="eval.html#node-trace">Trace 与 Span 执行追踪</a><a href="training.html#node-toolrl">ToolRL 工具奖励设计</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>281</i><a href="https://arxiv.org/abs/2508.03680" target="_blank" rel="noopener noreferrer">Agent Lightning: Train ANY AI Agents with Reinforcement Learning <small>arXiv 2508.03680 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/agentlightning">在图谱看关系 ↗</a><a href="#group-training-3">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-training-4" class="sub" data-listing>
+      <div class="mark"><a href="#group-training-4" aria-label="本组链接 · 软件与多域任务训练">04</a><i></i>4 个节点</div>
+      <h2>软件与多域任务训练</h2>
+      <div class="analysis">
+      <h3 class="essay-title">跑通一道修复题，模型学到的是工程能力还是改写习惯？</h3>
+      <p>真实仓库、合成任务和参考改动能提供不同反馈。可执行测试接近行为目标，参考相似度便宜，合成样本可补数量。它们的盲点也不同。</p>
+      <div class="scene"><h4>举个例子</h4><p>排序函数写错时，交换两行代码和换用标准库都可能正确。只按参考改动相似度打分，后者可能吃亏。</p></div>
+      <h4>近期进展</h4><p>SWE-Gym 和 SWE-smith 提供两种任务来源，多域联合训练还尝试让程序之外的经验参与同一轮学习。</p>
+      <div class="further"><a href="training.html#node-swegym">SWE-Gym 软件任务环境</a><a href="training.html#node-swerl">SWE-RL 代码变更奖励</a><a href="training.html#node-swesmith">SWE-smith 任务合成</a><a href="training.html#node-jointrl">Kimi K3.1 Pro 多域联合训练</a></div>
+      <h4>我的判断</h4><p>训练集要按仓库、时间或问题家族隔离。近乎相同的修复同时出现在两边，会高估迁移。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>多域训练报告可能更多列出陌生仓库上的收益与旧任务的退步。新领域变好而原有能力明显下滑，将暴露需要调整的训练配比。</p>
+      <details class="references"><summary>延伸资料<span>4</span></summary><ol><li><i>282</i><a href="https://arxiv.org/abs/2412.21139" target="_blank" rel="noopener noreferrer">Training Software Engineering Agents and Verifiers with SWE-Gym <small>arXiv 2412.21139 ↗</small></a></li><li><i>283</i><a href="https://arxiv.org/abs/2502.18449" target="_blank" rel="noopener noreferrer">SWE-RL: Advancing LLM Reasoning via Reinforcement Learning on Open Software Evolution <small>arXiv 2502.18449 ↗</small></a></li><li><i>284</i><a href="https://arxiv.org/abs/2504.21798" target="_blank" rel="noopener noreferrer">SWE-smith: Scaling Data for Software Engineering Agents <small>arXiv 2504.21798 ↗</small></a></li><li><i>285</i><a href="https://www.kimi.com/en/blog/kimi-k3-1-pro" target="_blank" rel="noopener noreferrer">Kimi K3.1 Pro Tech Blog: Advancing Open Intelligence <small>kimi.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-swegym" data-listing>
+      <div class="mark"><a href="#node-swegym" aria-label="本篇链接 · SWE-Gym 软件任务环境">16.4.01</a><i></i>2024.12 · 数据<button type="button" aria-label="复制SWE-Gym 软件任务环境的链接" data-copy="#node-swegym">复制链接</button></div>
+      <h3><a href="#node-swegym">SWE-Gym 软件任务环境</a></h3>
+      <h4 class="essay-title">为什么训练修复程序的助手，还要给它配一间实验室？</h4>
+      <p>SWE-Gym 把实际软件问题、对应仓库、依赖环境和测试配到一起。智能体可以提出修改、运行验证、读取结果，训练者也能研究怎样选择较好的修复。环境是否可重复直接影响反馈质量。</p>
+      <div class="scene"><h5>举个例子</h5><p>一道题要求修复导出文件漏最后一行的问题。若训练容器连表格依赖都没装好，所有候选都会在加载阶段失败。先确认原问题能复现、正常样例能运行，才有资格把测试失败解释为修复能力不足。</p></div>
+      <dl><dt>核心机制</dt><dd>配套代码仓库、问题、执行环境和测试，供训练智能体及验证器。</dd><dt>适用边界</dt><dd>构建失败、环境差异和测试覆盖会直接污染学习信号。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="bench.html#node-swebench">SWE-bench 真实仓库修复</a><a href="training.html#node-swesmith">SWE-smith 任务合成</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>282</i><a href="https://arxiv.org/abs/2412.21139" target="_blank" rel="noopener noreferrer">Training Software Engineering Agents and Verifiers with SWE-Gym <small>arXiv 2412.21139 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/swegym">在图谱看关系 ↗</a><a href="#group-training-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-swerl" data-listing>
+      <div class="mark"><a href="#node-swerl" aria-label="本篇链接 · SWE-RL 代码变更奖励">16.4.02</a><i></i>2025.02 · 训练<button type="button" aria-label="复制SWE-RL 代码变更奖励的链接" data-copy="#node-swerl">复制链接</button></div>
+      <h3><a href="#node-swerl">SWE-RL 代码变更奖励</a></h3>
+      <h4 class="essay-title">像历史上的正确改动，就一定修对了吗？</h4>
+      <p>SWE-RL 利用真实软件演进材料，把候选代码变更与参考改动之间的规则化相似度用作反馈。这类信号便于覆盖大量历史样本，说明候选接近已有做法的程度，和运行行为完全正确仍有距离。</p>
+      <div class="scene"><h5>举个例子</h5><p>原作者修复重复条目时加了一张集合，另一位开发者改用按键归并的字典。两者可能都满足需求，文本相似度却不高。反过来，把参考改动抄得很像却漏了一个边界条件，也可能得到不错的相似分。</p></div>
+      <dl><dt>核心机制</dt><dd>利用真实代码演化样本及规则化相似度反馈训练修复能力。</dd><dt>适用边界</dt><dd>和参考补丁相似只是代理信号，等价正确解也可能写法不同。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="training.html#node-swegym">SWE-Gym 软件任务环境</a><a href="training.html#node-rlvr">RLVR 可验证奖励</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>283</i><a href="https://arxiv.org/abs/2502.18449" target="_blank" rel="noopener noreferrer">SWE-RL: Advancing LLM Reasoning via Reinforcement Learning on Open Software Evolution <small>arXiv 2502.18449 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/swerl">在图谱看关系 ↗</a><a href="#group-training-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-swesmith" data-listing>
+      <div class="mark"><a href="#node-swesmith" aria-label="本篇链接 · SWE-smith 任务合成">16.4.03</a><i></i>2025.04 · 数据<button type="button" aria-label="复制SWE-smith 任务合成的链接" data-copy="#node-swesmith">复制链接</button></div>
+      <h3><a href="#node-swesmith">SWE-smith 任务合成</a></h3>
+      <h4 class="essay-title">怎样从一套会通过的测试，造出一批有答案的练习题？</h4>
+      <p>SWE-smith 利用已有代码和测试构造可检测的行为变化，筛出会触发测试失败的实例，提供给修复智能体练习。已知正常版本和可执行检查，方便确认一份候选是否恢复了目标行为。</p>
+      <div class="scene"><h5>举个例子</h5><p>课程表程序规定一节课五十分钟。把练习版本中的结束时间算错一分钟，原有的课程衔接测试就会发现。若全部练习都靠类似数字偏差生成，助手可能很会修小错，却不擅长处理真实需求里的歧义。</p></div>
+      <dl><dt>核心机制</dt><dd>围绕现有代码与测试制造能导致测试失败的变更，批量构造修复任务。</dd><dt>适用边界</dt><dd>可规模化产生可测样本，仍要检查与真实问题的分布差异。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="training.html#node-swegym">SWE-Gym 软件任务环境</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>284</i><a href="https://arxiv.org/abs/2504.21798" target="_blank" rel="noopener noreferrer">SWE-smith: Scaling Data for Software Engineering Agents <small>arXiv 2504.21798 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/swesmith">在图谱看关系 ↗</a><a href="#group-training-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-jointrl" data-listing>
+      <div class="mark"><a href="#node-jointrl" aria-label="本篇链接 · Kimi K3.1 Pro 多域联合训练">16.4.04</a><i></i>2026.10 · 训练<button type="button" aria-label="复制Kimi K3.1 Pro 多域联合训练的链接" data-copy="#node-jointrl">复制链接</button></div>
+      <h3><a href="#node-jointrl">Kimi K3.1 Pro 多域联合训练</a></h3>
+      <h4 class="essay-title">把写代码、推理和工具使用放到一起训练，会互相帮助吗？</h4>
+      <p>Kimi K3.1 Pro 的技术博客介绍了合并多种任务开展强化学习的工作。不同领域带来不同长度的轨迹、反馈频率和成功标准。如何配平样本、检查数据并分配长任务计算，会影响各领域最终受益多少。</p>
+      <div class="scene"><h5>举个例子</h5><p>训练营同时安排算账、查资料和写程序。算账很容易立即知道对错，查资料要等几轮才能核实。若只按短时间内拿到的正反馈次数分配练习，算账就可能挤走研究任务。应分别看每一科和新组合题的表现。</p></div>
+      <dl><dt>核心机制</dt><dd>厂商披露将多类任务合并到大规模强化学习，并配套长上下文推理和数据检查。</dd><dt>适用边界</dt><dd>同一模型在不同领域的增益应分别验证，联合训练本身不证明迁移成功。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collective.html#node-parl">Kimi K2.5 · PARL</a><a href="collective.html#node-kimi32">K3.1 Pro 与 K3.2 Flash 分工</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>285</i><a href="https://www.kimi.com/en/blog/kimi-k3-1-pro" target="_blank" rel="noopener noreferrer">Kimi K3.1 Pro Tech Blog: Advancing Open Intelligence <small>kimi.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/jointrl">在图谱看关系 ↗</a><a href="#group-training-4">回看分支分析 ↑</a></div>
+    </article>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="build.html"><small>← 上一章</small>能力扩展与应用</a><a href="skill.html"><small>下一章 →</small>项目指令、技能与扩展</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

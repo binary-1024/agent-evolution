@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>谁决定下一步 · Agent Atlas 研读手册</title><meta name="description" content="把一项工作画成四种决定 谁选下一步，谁让动作生效，谁能否决，谁判定完成？只问“自主程度高不高”，这四种权力会挤成一个模糊答案。固定工作流可以在个别节点借助模型，开放循环也可以在关键时刻受规则和人约束。…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/compare-decide.html"><meta property="og:title" content="谁决定下一步 · Agent Atlas 研读手册"><meta property="og:description" content="把一项工作画成四种决定 谁选下一步，谁让动作生效，谁能否决，谁判定完成？只问“自主程度高不高”，这四种权力会挤成一个模糊答案。固定工作流可以在个别节点借助模型，开放循环也可以在关键时刻受规则和人约束。…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/compare-decide.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="org"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-compare-decide">谁决定下一步</a><a class="group-link" href="#group-compare-decide-1">01　预设动作与路径</a><a class="group-link" href="#group-compare-decide-2">02　单个智能体闭环</a><a class="group-link" href="#group-compare-decide-3">03　动态分工</a><a class="group-link" href="#group-compare-decide-4">04　独立检查与恢复</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-compare-decide">谁决定下一步</a><a class="group-link" href="#group-compare-decide-1">01　预设动作与路径</a><a class="group-link" href="#group-compare-decide-2">02　单个智能体闭环</a><a class="group-link" href="#group-compare-decide-3">03　动态分工</a><a class="group-link" href="#group-compare-decide-4">04　独立检查与恢复</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-compare-decide" class="chapter" data-listing>
+        <div class="mark">对照 02<i aria-hidden="true"></i><a class="source-map" href="../#compare/decide">查看原树 ↗</a></div>
+        <h1>谁决定下一步</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">把一项工作画成四种决定</h2>
+      <p>谁选下一步，谁让动作生效，谁能否决，谁判定完成？只问“自主程度高不高”，这四种权力会挤成一个模糊答案。固定工作流可以在个别节点借助模型，开放循环也可以在关键时刻受规则和人约束。</p><table class="matrix">
+      <caption>速查表 <small>点第一列跳到对应分析</small></caption>
+      <thead><tr><th scope="col">控制方式</th><th scope="col">可以改变什么</th><th scope="col">谁保留决定权</th></tr></thead>
+      <tbody><tr>
+        <th scope="row"><a href="#group-compare-decide-1">条件路由</a></th>
+        <td>本次走哪条已知支路</td><td>程序限定可选路径</td></tr><tr>
+        <th scope="row"><a href="#group-compare-decide-2">行动循环</a></th>
+        <td>下一步查什么、做什么</td><td>模型提议，宿主执行</td></tr><tr>
+        <th scope="row"><a href="#group-compare-decide-3">委派</a></th>
+        <td>谁来做一项子任务</td><td>主管仍负责汇总</td></tr><tr>
+        <th scope="row"><a href="#group-compare-decide-3">交接</a></th>
+        <td>谁接管后续工作</td><td>接手者在授权范围内决定</td></tr><tr>
+        <th scope="row"><a href="#group-compare-decide-4">暂停与验收</a></th>
+        <td>能否继续、何时结束</td><td>授权人、验收规则或评估者</td></tr></tbody>
+    </table>
+      <div class="scene"><h3>举个例子</h3><p>处理一件破损包裹，分类模型判断走理赔，助手自行选择先查照片还是物流记录，系统限制最大赔付，超额要主管批准。到账凭证来自支付系统。五个环节可以由不同参与者负责。</p></div>
+      <h3>近期进展</h3><p>工具协议细化了补充输入的方式，实时监督开始在动作发生前判断风险，Outcomes 在执行者结束后按目标复核工作。自主选择与独立验收可以同时存在。</p>
+      <div class="further"><a href="workflow.html#node-router">Routing 条件路由</a><a href="loop.html#node-react">ReAct 推理与行动交替</a><a href="collab.html#node-manager">主管委派 Agents as Tools</a><a href="protocol.html#node-mrtr">MRTR 多轮请求</a><a href="govern.html#node-automode">Claude Code Auto Mode</a><a href="govern.html#node-hitl">人在回路 HITL</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a></div>
+      <h3>我的判断</h3><p>我会挑一件流程说明从没提过的例外来问。谁能临时增补步骤、修改目标或主动求助，最能暴露真实控制权。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计授权会逐渐按阶段设置。在同一任务中允许自由调查、限制写入、要求独立验收。观察授权临时收窄后，剩余工作能否有序继续，比看一个开关更有用。</p>
+      <details class="references"><summary>延伸资料<span>12</span></summary><ol><li><i>436</i><a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener noreferrer">Bringing real-time security oversight to AI agents <small>2026-12-21 · deepmind.google ↗</small></a></li><li><i>083</i><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective AI agents <small>anthropic.com ↗</small></a></li><li><i>151</i><a href="https://docs.langchain.com/oss/python/langchain/multi-agent/router" target="_blank" rel="noopener noreferrer">Router - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>071</i><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener noreferrer">ReAct: Synergizing Reasoning and Acting in Language Models <small>arXiv 2210.03629 ↗</small></a></li><li><i>184</i><a href="https://developers.openai.com/api/docs/guides/agents/orchestration" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK - Orchestration and handoffs <small>developers.openai.com ↗</small></a></li><li><i>185</i><a href="https://docs.langchain.com/oss/python/langchain/multi-agent/subagents" target="_blank" rel="noopener noreferrer">Subagents - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>237</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noopener noreferrer">MCP 2026-07-28 - Key changes <small>modelcontextprotocol.io ↗</small></a></li><li><i>427</i><a href="https://www.anthropic.com/research/claude-code-auto-mode" target="_blank" rel="noopener noreferrer">How we built Claude Code auto mode <small>anthropic.com ↗</small></a></li><li><i>372</i><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/" target="_blank" rel="noopener noreferrer">Human-in-the-loop - OpenAI Agents SDK <small>openai.github.io ↗</small></a></li><li><i>371</i><a href="https://docs.langchain.com/oss/python/langgraph/interrupts" target="_blank" rel="noopener noreferrer">Interrupts - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-compare-decide-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-decide-1" aria-label="本组链接 · 预设动作与路径">01</a><i></i>4 个节点</div>
+      <h2>预设动作与路径</h2>
+      <div class="analysis">
+      <h3 class="essay-title">下一步已经画好，模型还能决定什么？</h3>
+      <p>顺序链固定先后，路由器选择已有分支，并行流程预先规定哪些工作同时发生。节点里即便有模型，外层可选路线也可能完全确定。</p>
+      <div class="scene"><h4>举个例子</h4><p>退货单只能走换货、退款或人工复核。模型读懂自由描述后选一路，不能因此新增一条“赠送购物券”。</p></div>
+      <h4>近期进展</h4><p>结构化输出方便程序读取分类结果，图式框架可以明确合法转移和兜底出口。</p>
+      <div class="further"><a href="agent.html#node-reflex">简单反射型</a><a href="workflow.html#node-chain">Prompt Chaining 顺序链</a><a href="workflow.html#node-router">Routing 条件路由</a><a href="workflow.html#node-parallel">并行拆分与投票</a><a href="tools.html#node-strict">Structured Outputs 结构化输出</a><a href="workflow.html#node-graph">LangGraph 有状态图</a></div>
+      <h4>我的判断</h4><p>稳定业务的难点常在分支没覆盖的少数情况。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计路由测试会单列范围外请求，统计能否识别没有合适入口并正确转交。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>001</i><a href="https://aima.cs.berkeley.edu/slides-pdf/chapter02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, Chapter 2 - Intelligent Agents (slides) <small>aima.cs.berkeley.edu ↗</small></a></li><li><i>002</i><a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, 4e, Chapter 2 - Intelligent Agents <small>aima.cs.berkeley.edu ↗</small></a></li><li><i>083</i><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective AI agents <small>anthropic.com ↗</small></a></li><li><i>151</i><a href="https://docs.langchain.com/oss/python/langchain/multi-agent/router" target="_blank" rel="noopener noreferrer">Router - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>094</i><a href="https://openai.com/index/introducing-structured-outputs-in-the-api/" target="_blank" rel="noopener noreferrer">Introducing Structured Outputs in the API <small>openai.com ↗</small></a></li><li><i>095</i><a href="https://json-schema.org/overview/what-is-jsonschema" target="_blank" rel="noopener noreferrer">JSON Schema - What is JSON Schema? <small>json-schema.org ↗</small></a></li><li><i>155</i><a href="https://blog.langchain.com/langgraph/" target="_blank" rel="noopener noreferrer">LangGraph <small>blog.langchain.com ↗</small></a></li><li><i>156</i><a href="https://docs.langchain.com/oss/python/langgraph/graph-api" target="_blank" rel="noopener noreferrer">Graph API overview - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="agent.html#node-reflex"><span>简单反射型</span><time>跨期</time></a></li><li><a href="workflow.html#node-chain"><span>Prompt Chaining 顺序链</span><time>2024.12</time></a></li><li><a href="workflow.html#node-router"><span>Routing 条件路由</span><time>2024.12</time></a></li><li><a href="workflow.html#node-parallel"><span>并行拆分与投票</span><time>2024.12</time></a></li></ul>
+    </section><section id="group-compare-decide-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-decide-2" aria-label="本组链接 · 单个智能体闭环">02</a><i></i>4 个节点</div>
+      <h2>单个智能体闭环</h2>
+      <div class="analysis">
+      <h3 class="essay-title">多转一圈，是谁决定的？</h3>
+      <p>单体循环里，模型根据新观察提议动作，宿主负责执行并递回结果。模型想继续也可能被预算、错误策略或用户叫停。</p>
+      <div class="scene"><h4>举个例子</h4><p>查包裹时状态显示“签收”，用户却没收到。助手可以再取签收点信息。若新查询只返回同一条记录，就该换线索或请人核实。</p></div>
+      <h4>近期进展</h4><p>工具搜索增加可选动作，限轮修订和运行器状态让停止原因更容易被看见。</p>
+      <div class="further"><a href="loop.html#node-react">ReAct 推理与行动交替</a><a href="tools.html#node-function">Function Calling 函数调用</a><a href="loop.html#node-loop">Agent Loop 运行循环</a><a href="loop.html#node-stoprule">停止条件与预算边界</a><a href="tools.html#node-toolsearch">Tool Search 按需发现</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a></div>
+      <h4>我的判断</h4><p>每一轮最好能说清新信息让哪个决定发生变化。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计运行器会更主动地识别没有新信息的重复尝试。让工具连续返回相同结果，观察它能否及时停下并列出缺失依据。</p>
+      <details class="references"><summary>延伸资料<span>10</span></summary><ol><li><i>071</i><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener noreferrer">ReAct: Synergizing Reasoning and Acting in Language Models <small>arXiv 2210.03629 ↗</small></a></li><li><i>092</i><a href="https://openai.com/index/function-calling-and-other-api-updates/" target="_blank" rel="noopener noreferrer">Function calling and other API updates <small>openai.com ↗</small></a></li><li><i>093</i><a href="https://developers.openai.com/api/docs/guides/function-calling" target="_blank" rel="noopener noreferrer">Function calling | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>073</i><a href="https://openai.com/index/unrolling-the-codex-agent-loop/" target="_blank" rel="noopener noreferrer">Unrolling the Codex agent loop <small>openai.com ↗</small></a></li><li><i>083</i><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective AI agents <small>anthropic.com ↗</small></a></li><li><i>084</i><a href="https://docs.langchain.com/oss/python/deepagents/middleware" target="_blank" rel="noopener noreferrer">Prebuilt middleware - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>097</i><a href="https://www.anthropic.com/research/advanced-tool-use" target="_blank" rel="noopener noreferrer">Introducing advanced tool use for Claude <small>anthropic.com ↗</small></a></li><li><i>100</i><a href="https://developers.openai.com/api/docs/guides/tools-tool-search" target="_blank" rel="noopener noreferrer">Tool search | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="loop.html#node-react"><span>ReAct 推理与行动交替</span><time>2022.10</time></a></li><li><a href="tools.html#node-function"><span>Function Calling 函数调用</span><time>2023.06</time></a></li><li><a href="loop.html#node-loop"><span>Agent Loop 运行循环</span><time>2026.01</time></a></li><li><a href="loop.html#node-stoprule"><span>停止条件与预算边界</span><time>2024.12</time></a></li></ul>
+    </section><section id="group-compare-decide-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-decide-3" aria-label="本组链接 · 动态分工">03</a><i></i>4 个节点</div>
+      <h2>动态分工</h2>
+      <div class="analysis">
+      <h3 class="essay-title">让别人帮忙和把工作交给别人，怎样读出差别？</h3>
+      <p>主管调用助手后仍负责编写最终结论。交接会改变当前负责方。动态编排还可能根据刚发现的问题改变执行者数量。协议负责消息与状态表达。</p>
+      <div class="scene"><h4>举个例子</h4><p>理赔员请仓库调照片，仍由自己回电。若整件投诉转给保险公司，客户下次就应联系新的负责人。</p></div>
+      <h4>近期进展</h4><p>A2A 的能力声明和任务对象让跨服务委派更容易描述，组织责任仍要由参与方约定。</p>
+      <div class="further"><a href="workflow.html#node-orchestrate">动态编排与执行者</a><a href="collab.html#node-manager">主管委派 Agents as Tools</a><a href="collab.html#node-handoff">Handoff 控制权交接</a><a href="protocol.html#node-a2a">A2A 智能体互操作</a><a href="protocol.html#node-a2atask">Message、Task 与 Artifact</a></div>
+      <h4>我的判断</h4><p>我会检查失败时谁有义务通知用户。无人负责的失败常在转交后出现。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计委派记录会附带超时归属与回传方式。接收者失联时，发起者能否重新取回任务是关键。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>083</i><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective AI agents <small>anthropic.com ↗</small></a></li><li><i>184</i><a href="https://developers.openai.com/api/docs/guides/agents/orchestration" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK - Orchestration and handoffs <small>developers.openai.com ↗</small></a></li><li><i>185</i><a href="https://docs.langchain.com/oss/python/langchain/multi-agent/subagents" target="_blank" rel="noopener noreferrer">Subagents - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>186</i><a href="https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs" target="_blank" rel="noopener noreferrer">Handoffs - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>244</i><a href="https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/" target="_blank" rel="noopener noreferrer">Announcing the Agent2Agent Protocol (A2A) <small>developers.googleblog.com ↗</small></a></li><li><i>245</i><a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener noreferrer">Agent2Agent (A2A) Protocol Specification v1.0 <small>a2a-protocol.org ↗</small></a></li><li><i>247</i><a href="https://a2a-protocol.org/latest/topics/life-of-a-task/" target="_blank" rel="noopener noreferrer">A2A - Life of a Task <small>a2a-protocol.org ↗</small></a></li><li><i>246</i><a href="https://a2a-protocol.org/latest/topics/key-concepts/" target="_blank" rel="noopener noreferrer">A2A - Core Concepts <small>a2a-protocol.org ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="workflow.html#node-orchestrate"><span>动态编排与执行者</span><time>2024.12</time></a></li><li><a href="collab.html#node-manager"><span>主管委派 Agents as Tools</span><time>跨期</time></a></li><li><a href="collab.html#node-handoff"><span>Handoff 控制权交接</span><time>跨期</time></a></li><li><a href="protocol.html#node-a2a"><span>A2A 智能体互操作</span><time>2025.04</time></a></li></ul>
+    </section><section id="group-compare-decide-4" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-decide-4" aria-label="本组链接 · 独立检查与恢复">04</a><i></i>4 个节点</div>
+      <h2>独立检查与恢复</h2>
+      <div class="analysis">
+      <h3 class="essay-title">一句“同意”能管多久？</h3>
+      <p>人在回路的暂停给人作决定的机会，检查点保存等待对象，独立验收对照目标看结果。批准一次和确认实际生效，是两项不同的证据。</p>
+      <div class="scene"><h4>举个例子</h4><p>店长同意赔付八十元，恢复时发现另一位同事已经退了五十元。此时该查剩余责任，照旧再次支付会超出原意。</p></div>
+      <h4>近期进展</h4><p>托管验收和可恢复工作流可以组合使用，外部回执仍须独立查询。</p>
+      <div class="further"><a href="runtime.html#node-checkpoint">Checkpoint 状态检查点</a><a href="govern.html#node-hitl">人在回路 HITL</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a><a href="govern.html#node-audit">授权、执行与审计证据</a><a href="runtime.html#node-idempotent">幂等调用与去重</a></div>
+      <h4>我的判断</h4><p>批准记录应绑定版本与对象，避免一次许可在重放时变成多次动作。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计系统会在恢复时主动比对差异，只把需要重新决定的部分送回人手里。</p>
+      <details class="references"><summary>延伸资料<span>9</span></summary><ol><li><i>369</i><a href="https://docs.langchain.com/oss/python/langgraph/persistence" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>370</i><a href="https://docs.langchain.com/oss/python/langgraph/durable-execution" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>372</i><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/" target="_blank" rel="noopener noreferrer">Human-in-the-loop - OpenAI Agents SDK <small>openai.github.io ↗</small></a></li><li><i>371</i><a href="https://docs.langchain.com/oss/python/langgraph/interrupts" target="_blank" rel="noopener noreferrer">Interrupts - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li><li><i>432</i><a href="https://developers.openai.com/api/docs/guides/agents-api/observability" target="_blank" rel="noopener noreferrer">Observability and usage | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>416</i><a href="https://openai.github.io/openai-agents-python/tracing/" target="_blank" rel="noopener noreferrer">Tracing - OpenAI Agents SDK <small>openai.github.io ↗</small></a></li><li><i>377</i><a href="https://docs.temporal.io/activity-definition" target="_blank" rel="noopener noreferrer">Activity Definition | Temporal Documentation <small>docs.temporal.io ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="runtime.html#node-checkpoint"><span>Checkpoint 状态检查点</span><time>跨期</time></a></li><li><a href="govern.html#node-hitl"><span>人在回路 HITL</span><time>跨期</time></a></li><li><a href="loop.html#node-outcomes"><span>Outcomes 独立验收</span><time>2026.12</time></a></li><li><a href="govern.html#node-audit"><span>授权、执行与审计证据</span><time>跨期</time></a></li></ul>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="compare-swarm.html"><small>← 上一章</small>Swarm 与群体智能</a><a href="compare-plan.html"><small>下一章 →</small>规划与搜索的分叉</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

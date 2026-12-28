@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>规划与搜索的分叉 · Agent Atlas 研读手册</title><meta name="description" content="写出五个步骤，就已经搜索过了吗？ 分解回答要完成哪些子目标，规划还要安排依赖，搜索会在若干可选路径之间作比较，重规划则在事实变化后重新决定。它们可以一起使用。判断一段“计划”有多可靠，先看它有没有明确前提、考虑过什么替代…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/compare-plan.html"><meta property="og:title" content="规划与搜索的分叉 · Agent Atlas 研读手册"><meta property="og:description" content="写出五个步骤，就已经搜索过了吗？ 分解回答要完成哪些子目标，规划还要安排依赖，搜索会在若干可选路径之间作比较，重规划则在事实变化后重新决定。它们可以一起使用。判断一段“计划”有多可靠，先看它有没有明确前提、考虑过什么替代…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/compare-plan.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="org"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-compare-plan">规划与搜索的分叉</a><a class="group-link" href="#group-compare-plan-1">01　显式模型</a><a class="group-link" href="#group-compare-plan-2">02　语言分解</a><a class="group-link" href="#group-compare-plan-3">03　模拟与候选</a><a class="group-link" href="#group-compare-plan-4">04　验证与预算</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-compare-plan">规划与搜索的分叉</a><a class="group-link" href="#group-compare-plan-1">01　显式模型</a><a class="group-link" href="#group-compare-plan-2">02　语言分解</a><a class="group-link" href="#group-compare-plan-3">03　模拟与候选</a><a class="group-link" href="#group-compare-plan-4">04　验证与预算</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-compare-plan" class="chapter" data-listing>
+        <div class="mark">对照 03<i aria-hidden="true"></i><a class="source-map" href="../#compare/plan">查看原树 ↗</a></div>
+        <h1>规划与搜索的分叉</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">写出五个步骤，就已经搜索过了吗？</h2>
+      <p>分解回答要完成哪些子目标，规划还要安排依赖，搜索会在若干可选路径之间作比较，重规划则在事实变化后重新决定。它们可以一起使用。判断一段“计划”有多可靠，先看它有没有明确前提、考虑过什么替代方案、遇到什么信号会改道。</p><table class="matrix">
+      <caption>速查表 <small>点第一列跳到对应分析</small></caption>
+      <thead><tr><th scope="col">方法</th><th scope="col">要回答的问题</th><th scope="col">关键依据</th></tr></thead>
+      <tbody><tr>
+        <th scope="row"><a href="#group-compare-plan-1">显式规划</a></th>
+        <td>哪些步骤可行</td><td>状态、前提、动作后果</td></tr><tr>
+        <th scope="row"><a href="#group-compare-plan-2">任务分解</a></th>
+        <td>先解决哪件事</td><td>子目标及依赖</td></tr><tr>
+        <th scope="row"><a href="#group-compare-plan-2">重规划</a></th>
+        <td>哪些步骤已经失效</td><td>新观察与原假设的差异</td></tr><tr>
+        <th scope="row"><a href="#group-compare-plan-3">候选搜索</a></th>
+        <td>哪条路径更值得走</td><td>代价、模拟结果或环境反馈</td></tr><tr>
+        <th scope="row"><a href="#group-compare-plan-4">验证与停止</a></th>
+        <td>再试一次值不值</td><td>候选质量与剩余预算</td></tr></tbody>
+    </table>
+      <div class="scene"><h3>举个例子</h3><p>从火车站去山顶赶日出。列出打车、登山、看日出是分解。算清索道首班时间是查约束。比较两条登山路线是搜索。半路收到封路消息，再改去东峰是重规划。只有实际买票还会牵涉费用与撤销。</p></div>
+      <h3>近期进展</h3><p>试时计算、语言树搜索和带环境观察的行动循环提供了更多试路方式。独立验收能帮助判断终点是否合格，仍要看评分信号能否区分两个都说得通的候选。</p>
+      <div class="further"><a href="control.html#node-htn">HTN 层次任务网络</a><a href="control.html#node-astar">A* 启发式搜索</a><a href="loop.html#node-replan">Plan-and-Execute 动态重规划</a><a href="reason.html#node-lats">LATS 语言智能体树搜索</a><a href="reason.html#node-testtime">按难度分配推理计算</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a></div>
+      <h3>我的判断</h3><p>我会先找最便宜的排除证据。一个“索道明早停运”的公告，能一次剪掉几百条无用行程。搜索深度很难弥补一张错误的地图。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>预计规划系统会更多比较查一条事实与再生成一个方案的边际收益。让关键约束中途变化，观察失效分支能否及时退出，其他子计划能否保留。</p>
+      <details class="references"><summary>延伸资料<span>7</span></summary><ol><li><i>019</i><a href="https://cdn.aaai.org/AAAI/1994/AAAI94-173.pdf" target="_blank" rel="noopener noreferrer">HTN Planning: Complexity and Expressivity (AAAI 1994) <small>cdn.aaai.org ↗</small></a></li><li><i>016</i><a href="https://doi.org/10.1109/TSSC.1968.300136" target="_blank" rel="noopener noreferrer">A Formal Basis for the Heuristic Determination of Minimum Cost Paths <small>doi 10.1109/TSSC.1968.300136 ↗</small></a></li><li><i>078</i><a href="https://blog.langchain.com/planning-agents/" target="_blank" rel="noopener noreferrer">Plan-and-Execute Agents <small>blog.langchain.com ↗</small></a></li><li><i>063</i><a href="https://arxiv.org/abs/2310.04406" target="_blank" rel="noopener noreferrer">Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models <small>arXiv 2310.04406 ↗</small></a></li><li><i>067</i><a href="https://arxiv.org/abs/2408.03314" target="_blank" rel="noopener noreferrer">Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters <small>arXiv 2408.03314 ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-compare-plan-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-plan-1" aria-label="本组链接 · 显式模型">01</a><i></i>4 个节点</div>
+      <h2>显式模型</h2>
+      <div class="analysis">
+      <h3 class="essay-title">规则写到什么程度，程序才有办法替你求解？</h3>
+      <p>动作模型说明一次选择需要什么、改变什么。层次方法提供拆法，搜索结合代价估计寻找路径。描述语言帮助把一个问题交给不同求解器。</p>
+      <div class="scene"><h4>举个例子</h4><p>登山巴士只能在入口站乘坐，八点以后开行。把位置和时间条件写清，求解器才知道七点从半山腰上车不可行。</p></div>
+      <h4>近期进展</h4><p>如今的工具契约也强调输入条件。若只写字段格式，往往还缺动作对世界的影响。</p>
+      <div class="further"><a href="control.html#node-astar">A* 启发式搜索</a><a href="control.html#node-strips">STRIPS 动作模型</a><a href="control.html#node-htn">HTN 层次任务网络</a><a href="control.html#node-pddl">PDDL 规划描述语言</a><a href="tools.html#node-strict">Structured Outputs 结构化输出</a></div>
+      <h4>我的判断</h4><p>形式化最贵的是维护规则与现实的一致。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计可查询的工具状态会更多参与计划校验。临时停运后，旧方案应当在出发前失效。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>016</i><a href="https://doi.org/10.1109/TSSC.1968.300136" target="_blank" rel="noopener noreferrer">A Formal Basis for the Heuristic Determination of Minimum Cost Paths <small>doi 10.1109/TSSC.1968.300136 ↗</small></a></li><li><i>017</i><a href="https://doi.org/10.1016/0004-3702(71)90010-5" target="_blank" rel="noopener noreferrer">Strips: A new approach to the application of theorem proving to problem solving <small>doi 10.1016/0004-3702(71)90010-5 ↗</small></a></li><li><i>019</i><a href="https://cdn.aaai.org/AAAI/1994/AAAI94-173.pdf" target="_blank" rel="noopener noreferrer">HTN Planning: Complexity and Expressivity (AAAI 1994) <small>cdn.aaai.org ↗</small></a></li><li><i>020</i><a href="https://www.cs.cmu.edu/~mmv/planning/readings/98aips-PDDL.pdf" target="_blank" rel="noopener noreferrer">PDDL - The Planning Domain Definition Language, v1.2 (AIPS 1998) <small>cs.cmu.edu ↗</small></a></li><li><i>094</i><a href="https://openai.com/index/introducing-structured-outputs-in-the-api/" target="_blank" rel="noopener noreferrer">Introducing Structured Outputs in the API <small>openai.com ↗</small></a></li><li><i>095</i><a href="https://json-schema.org/overview/what-is-jsonschema" target="_blank" rel="noopener noreferrer">JSON Schema - What is JSON Schema? <small>json-schema.org ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="control.html#node-astar"><span>A* 启发式搜索</span><time>1968</time></a></li><li><a href="control.html#node-strips"><span>STRIPS 动作模型</span><time>1971</time></a></li><li><a href="control.html#node-htn"><span>HTN 层次任务网络</span><time>1994</time></a></li><li><a href="control.html#node-pddl"><span>PDDL 规划描述语言</span><time>1998</time></a></li></ul>
+    </section><section id="group-compare-plan-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-plan-2" aria-label="本组链接 · 语言分解">02</a><i></i>4 个节点</div>
+      <h2>语言分解</h2>
+      <div class="analysis">
+      <h3 class="essay-title">一次排完所有步骤，还是走一步看一步？</h3>
+      <p>依赖关系固定时，语言分解可以提前列出工作并引用待取得的中间值。观察结果若会改变后续问题，就需要保留改写计划的机会。</p>
+      <div class="scene"><h4>举个例子</h4><p>算四人的车费可以先列人数乘单价。若是否包车取决于剩余座位，就得查完余票再决定是否询价。</p></div>
+      <h4>近期进展</h4><p>计划与执行分离的工作流可以结合动态重规划，用显式状态保留完成部分。</p>
+      <div class="further"><a href="reason.html#node-least">Least-to-Most 由简到繁</a><a href="reason.html#node-plan">Plan-and-Solve 先规划再解题</a><a href="loop.html#node-rewoo">ReWOO 计划与观察解耦</a><a href="loop.html#node-replan">Plan-and-Execute 动态重规划</a><a href="workflow.html#node-graph">LangGraph 有状态图</a></div>
+      <h4>我的判断</h4><p>区分缺一个数和缺一个决定。前者可以先留空，后者会改变整段路线。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计计划将更多标注依赖哪条观察。余票变化时，只刷新相关步骤，避免无谓重算。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>057</i><a href="https://arxiv.org/abs/2205.10625" target="_blank" rel="noopener noreferrer">Least-to-Most Prompting Enables Complex Reasoning in Large Language Models <small>arXiv 2205.10625 ↗</small></a></li><li><i>058</i><a href="https://arxiv.org/abs/2305.04091" target="_blank" rel="noopener noreferrer">Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models <small>arXiv 2305.04091 ↗</small></a></li><li><i>077</i><a href="https://arxiv.org/abs/2305.18323" target="_blank" rel="noopener noreferrer">ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models <small>arXiv 2305.18323 ↗</small></a></li><li><i>078</i><a href="https://blog.langchain.com/planning-agents/" target="_blank" rel="noopener noreferrer">Plan-and-Execute Agents <small>blog.langchain.com ↗</small></a></li><li><i>155</i><a href="https://blog.langchain.com/langgraph/" target="_blank" rel="noopener noreferrer">LangGraph <small>blog.langchain.com ↗</small></a></li><li><i>156</i><a href="https://docs.langchain.com/oss/python/langgraph/graph-api" target="_blank" rel="noopener noreferrer">Graph API overview - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="reason.html#node-least"><span>Least-to-Most 由简到繁</span><time>2022.05</time></a></li><li><a href="reason.html#node-plan"><span>Plan-and-Solve 先规划再解题</span><time>2023.05</time></a></li><li><a href="loop.html#node-rewoo"><span>ReWOO 计划与观察解耦</span><time>2023.05</time></a></li><li><a href="loop.html#node-replan"><span>Plan-and-Execute 动态重规划</span><time>2024.02</time></a></li></ul>
+    </section><section id="group-compare-plan-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-plan-3" aria-label="本组链接 · 模拟与候选">03</a><i></i>5 个节点</div>
+      <h2>模拟与候选</h2>
+      <div class="analysis">
+      <h3 class="essay-title">试一条路，还得真的走上去吗？</h3>
+      <p>树搜索在候选之间分配尝试，世界模型预测后果，语言模型也可以生成中间方案。可重置环境能提供更接近现场的反馈，错误模拟则会误导排序。</p>
+      <div class="scene"><h4>举个例子</h4><p>研究登山线路可以先看地形，再用一次短走校准速度。若模拟把台阶当平路，计算出的最快路线很可能恰好最慢。</p></div>
+      <h4>近期进展</h4><p>语言智能体树搜索会结合执行反馈，沙箱则给部分动作提供低影响的试验场。</p>
+      <div class="further"><a href="learning.html#node-mcts">UCT 与蒙特卡洛树搜索</a><a href="learning.html#node-world">World Models 世界模型</a><a href="reason.html#node-tot">ToT 思维树</a><a href="reason.html#node-rap">RAP 以世界模型作规划</a><a href="reason.html#node-lats">LATS 语言智能体树搜索</a><a href="runtime.html#node-sandbox">沙箱文件与网络边界</a></div>
+      <h4>我的判断</h4><p>先用少量真实观察校准模拟器，比盲目把树展开得更深划算。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计搜索会更多记录预测与实测的偏差。误差扩大后，系统应缩短预演距离或直接补查。</p>
+      <details class="references"><summary>延伸资料<span>7</span></summary><ol><li><i>031</i><a href="https://doi.org/10.1007/11871842_29" target="_blank" rel="noopener noreferrer">Bandit Based Monte-Carlo Planning <small>doi 10.1007/11871842_29 ↗</small></a></li><li><i>036</i><a href="https://arxiv.org/abs/1803.10122" target="_blank" rel="noopener noreferrer">World Models <small>arXiv 1803.10122 ↗</small></a></li><li><i>060</i><a href="https://arxiv.org/abs/2305.10601" target="_blank" rel="noopener noreferrer">Tree of Thoughts: Deliberate Problem Solving with Large Language Models <small>arXiv 2305.10601 ↗</small></a></li><li><i>061</i><a href="https://arxiv.org/abs/2305.14992" target="_blank" rel="noopener noreferrer">Reasoning with Language Model is Planning with World Model <small>arXiv 2305.14992 ↗</small></a></li><li><i>063</i><a href="https://arxiv.org/abs/2310.04406" target="_blank" rel="noopener noreferrer">Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models <small>arXiv 2310.04406 ↗</small></a></li><li><i>380</i><a href="https://www.anthropic.com/research/claude-code-sandboxing" target="_blank" rel="noopener noreferrer">Making Claude Code safer with sandboxing <small>anthropic.com ↗</small></a></li><li><i>381</i><a href="https://openai.com/index/inside-the-codex-sandbox/" target="_blank" rel="noopener noreferrer">Inside the Codex sandbox <small>openai.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="learning.html#node-mcts"><span>UCT 与蒙特卡洛树搜索</span><time>2006</time></a></li><li><a href="learning.html#node-world"><span>World Models 世界模型</span><time>2018</time></a></li><li><a href="reason.html#node-tot"><span>ToT 思维树</span><time>2023.05</time></a></li><li><a href="reason.html#node-rap"><span>RAP 以世界模型作规划</span><time>2023.05</time></a></li><li><a href="reason.html#node-lats"><span>LATS 语言智能体树搜索</span><time>2023.10</time></a></li></ul>
+    </section><section id="group-compare-plan-4" class="sub" data-listing>
+      <div class="mark"><a href="#group-compare-plan-4" aria-label="本组链接 · 验证与预算">04</a><i></i>4 个节点</div>
+      <h2>验证与预算</h2>
+      <div class="analysis">
+      <h3 class="essay-title">最后十分钟，该再想一条路线还是核对手上这条？</h3>
+      <p>验证器比较候选，过程反馈定位疑点，预算控制决定还能花多少计算。最有用的投入取决于缺的是好方案，还是识别好方案的能力。</p>
+      <div class="scene"><h4>举个例子</h4><p>已有两条路线都要过同一座桥。再想第三条经过它的路线，通常不如打电话确认桥有没有开放。</p></div>
+      <h4>近期进展</h4><p>试时扩展和限轮独立验收使额外计算既能用于生成，也能用于纠错。</p>
+      <div class="further"><a href="reason.html#node-verify">候选验证器 Verifier</a><a href="reason.html#node-prm">过程奖励与结果奖励</a><a href="reason.html#node-testtime">按难度分配推理计算</a><a href="reason.html#node-s1">s1 推理预算控制</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a></div>
+      <h4>我的判断</h4><p>分别统计候选中有解的比例与最后挑对的比例，才知道钱该花在哪一边。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计预算分配会随分歧变化。用同样费用比较固定重试与主动核对，看最终可执行方案多了多少。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>064</i><a href="https://arxiv.org/abs/2110.14168" target="_blank" rel="noopener noreferrer">Training Verifiers to Solve Math Word Problems <small>arXiv 2110.14168 ↗</small></a></li><li><i>065</i><a href="https://arxiv.org/abs/2305.20050" target="_blank" rel="noopener noreferrer">Let's Verify Step by Step <small>arXiv 2305.20050 ↗</small></a></li><li><i>067</i><a href="https://arxiv.org/abs/2408.03314" target="_blank" rel="noopener noreferrer">Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters <small>arXiv 2408.03314 ↗</small></a></li><li><i>069</i><a href="https://arxiv.org/abs/2501.19393" target="_blank" rel="noopener noreferrer">s1: Simple test-time scaling <small>arXiv 2501.19393 ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="reason.html#node-verify"><span>候选验证器 Verifier</span><time>2021.10</time></a></li><li><a href="reason.html#node-prm"><span>过程奖励与结果奖励</span><time>2023.05</time></a></li><li><a href="reason.html#node-testtime"><span>按难度分配推理计算</span><time>2024.08</time></a></li><li><a href="reason.html#node-s1"><span>s1 推理预算控制</span><time>2025.01</time></a></li></ul>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="compare-decide.html"><small>← 上一章</small>谁决定下一步</a><a href="compare-knowledge.html"><small>下一章 →</small>RAG、上下文与记忆</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

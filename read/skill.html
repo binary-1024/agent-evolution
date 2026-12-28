@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>项目指令、技能与扩展 · Agent Atlas 研读手册</title><meta name="description" content="一位老手离开，怎样把他的判断留给团队？ 工作手册最难写的地方，往往是老手觉得“看一眼就知道”的那一步。智能体同样需要知道何时用某套方法、要准备什么、哪里容易误判、怎样确认做完。项目约定提供共同前提，技能组织一项工作的做法，钩子…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/skill.html"><meta property="og:title" content="项目指令、技能与扩展 · Agent Atlas 研读手册"><meta property="og:description" content="一位老手离开，怎样把他的判断留给团队？ 工作手册最难写的地方，往往是老手觉得“看一眼就知道”的那一步。智能体同样需要知道何时用某套方法、要准备什么、哪里容易误判、怎样确认做完。项目约定提供共同前提，技能组织一项工作的做法，钩子…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/skill.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="build"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-skill">项目指令、技能与扩展</a><a class="group-link" href="#group-skill-1">01　可复用经验</a><a class="note-link" href="#node-voyager">Voyager 代码技能库</a><a class="note-link" href="#node-agentsmd">AGENTS.md 项目约定</a><a class="note-link" href="#node-claudemd">CLAUDE.md 与自动记忆</a><a class="group-link" href="#group-skill-2">02　技能包与按需加载</a><a class="note-link" href="#node-skill">Agent Skills 技能包</a><a class="note-link" href="#node-progressive">渐进式披露</a><a class="note-link" href="#node-skillstd">Agent Skills 开放格式</a><a class="note-link" href="#node-aaifskill">技能规范加入 AAIF</a><a class="group-link" href="#group-skill-3">03　运行时扩展点</a><a class="note-link" href="#node-skillbench">SkillsBench 技能增益</a><a class="note-link" href="#node-slash">斜杠命令与显式调用</a><a class="note-link" href="#node-hooks">Hooks 生命周期钩子</a><a class="note-link" href="#node-pluginpack">插件与分发包</a><a class="note-link" href="#node-hermes">Hermes Agent 经验沉淀</a><a class="note-link" href="#node-superpower">Superpowers 技能工作流</a><a class="note-link" href="#node-skilltrigger">技能触发与执行分测</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-skill">项目指令、技能与扩展</a><a class="group-link" href="#group-skill-1">01　可复用经验</a><a class="note-link" href="#node-voyager">Voyager 代码技能库</a><a class="note-link" href="#node-agentsmd">AGENTS.md 项目约定</a><a class="note-link" href="#node-claudemd">CLAUDE.md 与自动记忆</a><a class="group-link" href="#group-skill-2">02　技能包与按需加载</a><a class="note-link" href="#node-skill">Agent Skills 技能包</a><a class="note-link" href="#node-progressive">渐进式披露</a><a class="note-link" href="#node-skillstd">Agent Skills 开放格式</a><a class="note-link" href="#node-aaifskill">技能规范加入 AAIF</a><a class="group-link" href="#group-skill-3">03　运行时扩展点</a><a class="note-link" href="#node-skillbench">SkillsBench 技能增益</a><a class="note-link" href="#node-slash">斜杠命令与显式调用</a><a class="note-link" href="#node-hooks">Hooks 生命周期钩子</a><a class="note-link" href="#node-pluginpack">插件与分发包</a><a class="note-link" href="#node-hermes">Hermes Agent 经验沉淀</a><a class="note-link" href="#node-superpower">Superpowers 技能工作流</a><a class="note-link" href="#node-skilltrigger">技能触发与执行分测</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-skill" class="chapter" data-listing>
+        <div class="mark">分支 17<i aria-hidden="true"></i><a href="build.html">能力扩展与应用</a><a class="source-map" href="../#topics/build/skill">查看原树 ↗</a></div>
+        <h1>项目指令、技能与扩展</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">一位老手离开，怎样把他的判断留给团队？</h2>
+      <p>工作手册最难写的地方，往往是老手觉得“看一眼就知道”的那一步。智能体同样需要知道何时用某套方法、要准备什么、哪里容易误判、怎样确认做完。项目约定提供共同前提，技能组织一项工作的做法，钩子在指定事件上执行检查。这三种载体可以各自更新。</p>
+      <div class="scene"><h3>举个例子</h3><p>编辑部每周发一份榜单。所有人遵守“数字须可追溯”的社规。做榜单时才翻出计算并列排名的手册。出版前，印刷系统再逐条检查脚注能否找到相应数据表。修改排名规则时，只需换掉那几页手册。</p></div>
+      <h3>近期进展</h3><p>2026 年，SkillsBench 把人工编写、自行生成和没有技能的条件放到相同任务里比较。10 月，Anthropic 将 Agent Skills 规范贡献给 AAIF。共同格式让跨工具比较更可行，实际收益仍须在每个宿主上重测。</p>
+      <div class="further"><a href="skill.html#node-agentsmd">AGENTS.md 项目约定</a><a href="skill.html#node-skill">Agent Skills 技能包</a><a href="skill.html#node-hooks">Hooks 生命周期钩子</a><a href="skill.html#node-skillbench">SkillsBench 技能增益</a><a href="skill.html#node-aaifskill">技能规范加入 AAIF</a><a href="skill.html#node-skilltrigger">技能触发与执行分测</a></div>
+      <h3>我的判断</h3><p>我会把技能里最值钱的内容留给“何时停用”。一张已经改版的表格可能仍能跑通老脚本，结果却悄悄错列。写清识别版本的方法，常常比多写十个示范步骤更有帮助。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计技能库会逐步带上小型验收集。看团队换模型或升级依赖时，能否自动发现误触发、漏触发和结果退化，并指出是哪次修改引入的。</p>
+      <details class="references"><summary>延伸资料<span>11</span></summary><ol><li><i>248</i><a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">Linux Foundation Announces the Formation of the Agentic AI Foundation <small>linuxfoundation.org ↗</small></a></li><li><i>287</i><a href="https://agents.md/" target="_blank" rel="noopener noreferrer">AGENTS.md <small>agents.md ↗</small></a></li><li><i>288</i><a href="https://developers.openai.com/codex/guides/agents-md" target="_blank" rel="noopener noreferrer">Custom instructions with AGENTS.md | ChatGPT Learn <small>developers.openai.com ↗</small></a></li><li><i>290</i><a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener noreferrer">Equipping agents with Agent Skills <small>anthropic.com ↗</small></a></li><li><i>291</i><a href="https://www.anthropic.com/news/skills" target="_blank" rel="noopener noreferrer">Introducing Agent Skills <small>anthropic.com ↗</small></a></li><li><i>298</i><a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener noreferrer">Hooks reference - Claude Code Docs <small>code.claude.com ↗</small></a></li><li><i>299</i><a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener noreferrer">Automate actions with hooks - Claude Code Docs <small>code.claude.com ↗</small></a></li><li><i>296</i><a href="https://arxiv.org/abs/2602.12670" target="_blank" rel="noopener noreferrer">SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks <small>arXiv 2602.12670 ↗</small></a></li><li><i>295</i><a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">Donating Agent Skills to the Agentic AI Foundation <small>anthropic.com ↗</small></a></li><li><i>304</i><a href="https://agentskills.io/skill-creation/optimizing-descriptions" target="_blank" rel="noopener noreferrer">Optimizing skill descriptions - Agent Skills <small>agentskills.io ↗</small></a></li><li><i>305</i><a href="https://agentskills.io/skill-creation/evaluating-skills" target="_blank" rel="noopener noreferrer">Evaluating skill output quality - Agent Skills <small>agentskills.io ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-skill-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-skill-1" aria-label="本组链接 · 可复用经验">01</a><i></i>3 个节点</div>
+      <h2>可复用经验</h2>
+      <div class="analysis">
+      <h3 class="essay-title">一条经验该记在什么地方？</h3>
+      <p>长期适用的共同约定值得常驻，成功过一次的做法要带上当时条件。有了这层区分，新成员才知道哪些内容可以改。</p>
+      <div class="scene"><h4>举个例子</h4><p>“结账用人民币”是店规。“上回给一位外宾展示过美元估价”是经历。把后者也写进店规，每位客人都会多看一列无关数字。</p></div>
+      <h4>近期进展</h4><p>Voyager 保存能执行的技能，项目指令和自动记忆系统则让人工规则与经验摘要并存。</p>
+      <div class="further"><a href="skill.html#node-voyager">Voyager 代码技能库</a><a href="skill.html#node-agentsmd">AGENTS.md 项目约定</a><a href="skill.html#node-claudemd">CLAUDE.md 与自动记忆</a></div>
+      <h4>我的判断</h4><p>经验升级成团队规范之前，最好先找一个它会出错的例子。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计项目工具会更明确地标出规则作者与适用目录。检验方法是让个人偏好与团队约定冲突，查看最终行为能否解释。</p>
+      <details class="references"><summary>延伸资料<span>5</span></summary><ol><li><i>286</i><a href="https://arxiv.org/abs/2305.16291" target="_blank" rel="noopener noreferrer">Voyager: An Open-Ended Embodied Agent with Large Language Models <small>arXiv 2305.16291 ↗</small></a></li><li><i>248</i><a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">Linux Foundation Announces the Formation of the Agentic AI Foundation <small>linuxfoundation.org ↗</small></a></li><li><i>287</i><a href="https://agents.md/" target="_blank" rel="noopener noreferrer">AGENTS.md <small>agents.md ↗</small></a></li><li><i>288</i><a href="https://developers.openai.com/codex/guides/agents-md" target="_blank" rel="noopener noreferrer">Custom instructions with AGENTS.md | ChatGPT Learn <small>developers.openai.com ↗</small></a></li><li><i>289</i><a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">How Claude remembers your project - Claude Code Docs <small>code.claude.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-voyager" data-listing>
+      <div class="mark"><a href="#node-voyager" aria-label="本篇链接 · Voyager 代码技能库">17.1.01</a><i></i>2023.05 · 系统<button type="button" aria-label="复制Voyager 代码技能库的链接" data-copy="#node-voyager">复制链接</button></div>
+      <h3><a href="#node-voyager">Voyager 代码技能库</a></h3>
+      <h4 class="essay-title">怎样把一次偶然的成功变成下一次的起点？</h4>
+      <p>Voyager 把探索新目标、尝试写程序、观察环境反馈和保存技能连起来。学过的程序有文字说明，后来遇到复杂目标时，可以找回其中几个，像搭积木那样组成一段新操作。</p>
+      <div class="scene"><h5>举个例子</h5><p>刚开始让角色做石镐，要先学采木头、做工作台。下回要造石斧时，前两项已经会了。倘若背包里没有石料，调用造斧程序仍会失败，角色得先补上缺的材料。</p></div>
+      <dl><dt>核心机制</dt><dd>在环境中自动提出任务，用执行反馈修正程序，把成功程序加入技能库。</dd><dt>适用边界</dt><dd>复用的是可执行代码与说明，需要环境接口与测试条件保持兼容。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="memory.html#node-procedural">程序性记忆</a><a href="skill.html#node-skill">Agent Skills 技能包</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>286</i><a href="https://arxiv.org/abs/2305.16291" target="_blank" rel="noopener noreferrer">Voyager: An Open-Ended Embodied Agent with Large Language Models <small>arXiv 2305.16291 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/voyager">在图谱看关系 ↗</a><a href="#group-skill-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-agentsmd" data-listing>
+      <div class="mark"><a href="#node-agentsmd" aria-label="本篇链接 · AGENTS.md 项目约定">17.1.02</a><i></i>2025.12 · 规范<button type="button" aria-label="复制AGENTS.md 项目约定的链接" data-copy="#node-agentsmd">复制链接</button></div>
+      <h3><a href="#node-agentsmd">AGENTS.md 项目约定</a></h3>
+      <h4 class="essay-title">刚进一个仓库，先读哪张告示？</h4>
+      <p>许多项目有自己的工作边界。哪些文件由工具生成，哪个命令能验证改动，测试要从哪个目录运行，都很难从文件名猜准。把约定和代码一起维护，能让后来的执行者少走弯路。</p>
+      <div class="scene"><h5>举个例子</h5><p>一本书由各章原稿排版成 PDF。新编辑看见封面错字，项目说明提醒他改封面原稿再重新排版。直接涂改 PDF 看起来也能修好，到下一次出版就会被覆盖。</p></div>
+      <dl><dt>核心机制</dt><dd>把仓库说明、构建测试方式和局部规则放在机器可读取的项目文件。</dd><dt>适用边界</dt><dd>这里取加入 AAIF 的时间。具体查找层级和覆盖规则由客户端决定。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="skill.html#node-claudemd">CLAUDE.md 与自动记忆</a><a href="skill.html#node-skill">Agent Skills 技能包</a></aside>
+      <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>248</i><a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">Linux Foundation Announces the Formation of the Agentic AI Foundation <small>linuxfoundation.org ↗</small></a></li><li><i>287</i><a href="https://agents.md/" target="_blank" rel="noopener noreferrer">AGENTS.md <small>agents.md ↗</small></a></li><li><i>288</i><a href="https://developers.openai.com/codex/guides/agents-md" target="_blank" rel="noopener noreferrer">Custom instructions with AGENTS.md | ChatGPT Learn <small>developers.openai.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/agentsmd">在图谱看关系 ↗</a><a href="#group-skill-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-claudemd" data-listing>
+      <div class="mark"><a href="#node-claudemd" aria-label="本篇链接 · CLAUDE.md 与自动记忆">17.1.03</a><i></i>跨期 · 工程<button type="button" aria-label="复制CLAUDE.md 与自动记忆的链接" data-copy="#node-claudemd">复制链接</button></div>
+      <h3><a href="#node-claudemd">CLAUDE.md 与自动记忆</a></h3>
+      <h4 class="essay-title">哪些话代表项目，哪些只是上次的经验？</h4>
+      <p>手写指令适合保存经过确认的规则，自动记忆能留下调试过程中发现的细节。判断一条提醒是否可信，要看它属于哪个项目、谁写的、根据哪个版本得出的结论。</p>
+      <div class="scene"><h5>举个例子</h5><p>团队要求每次修改都跑单元测试。上周临时搬服务器时，助手记下某组测试连不上。今天机器已经恢复，仍按旧笔记跳过检查，就把一条短期观察误当成了长期豁免。</p></div>
+      <dl><dt>核心机制</dt><dd>人工项目说明和由智能体积累的记忆可在不同范围参与上下文。</dd><dt>适用边界</dt><dd>需要区分人工约定和模型总结。过期规则会直接影响后续任务。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="skill.html#node-agentsmd">AGENTS.md 项目约定</a><a href="memory.html#node-semantic">语义记忆</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>289</i><a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">How Claude remembers your project - Claude Code Docs <small>code.claude.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/claudemd">在图谱看关系 ↗</a><a href="#group-skill-1">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-skill-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-skill-2" aria-label="本组链接 · 技能包与按需加载">02</a><i></i>4 个节点</div>
+      <h2>技能包与按需加载</h2>
+      <div class="analysis">
+      <h3 class="essay-title">同一本手册，换个工位还能用吗？</h3>
+      <p>统一的目录和摘要方便发现，执行仍依赖工位上的软件、权限和材料。可移植性至少要过“能发现、能读懂、能完成”三关。</p>
+      <div class="scene"><h4>举个例子</h4><p>饼干配方带着温度和时间，换成风炉后仍得试烤。包装写明烤箱类型和成品颜色，下一家店才知道怎样调整。</p></div>
+      <h4>近期进展</h4><p>开放格式和 AAIF 治理给技能作者提供共同约定，渐进式披露让宿主可以先看目录再读详情。</p>
+      <div class="further"><a href="skill.html#node-skill">Agent Skills 技能包</a><a href="skill.html#node-progressive">渐进式披露</a><a href="skill.html#node-skillstd">Agent Skills 开放格式</a><a href="skill.html#node-aaifskill">技能规范加入 AAIF</a></div>
+      <h4>我的判断</h4><p>一份好的技能摘要要能帮助系统排除相邻任务，堆关键词会让不同技能互相争抢。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>技能安装可能增加依赖预检。把同一技能放到两个不同客户端，缺件的一端应能在开工前指出缺少哪项条件。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>290</i><a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener noreferrer">Equipping agents with Agent Skills <small>anthropic.com ↗</small></a></li><li><i>291</i><a href="https://www.anthropic.com/news/skills" target="_blank" rel="noopener noreferrer">Introducing Agent Skills <small>anthropic.com ↗</small></a></li><li><i>292</i><a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">Agent Skills - Format specification <small>agentskills.io ↗</small></a></li><li><i>293</i><a href="https://claude.com/blog/organization-skills-and-directory" target="_blank" rel="noopener noreferrer">Skills for organizations, partners, the ecosystem <small>claude.com ↗</small></a></li><li><i>294</i><a href="https://developers.openai.com/codex/skills" target="_blank" rel="noopener noreferrer">Build skills | ChatGPT Learn <small>developers.openai.com ↗</small></a></li><li><i>295</i><a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">Donating Agent Skills to the Agentic AI Foundation <small>anthropic.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-skill" data-listing>
+      <div class="mark"><a href="#node-skill" aria-label="本篇链接 · Agent Skills 技能包">17.2.01</a><i></i>2025.10 · 机制<button type="button" aria-label="复制Agent Skills 技能包的链接" data-copy="#node-skill">复制链接</button></div>
+      <h3><a href="#node-skill">Agent Skills 技能包</a></h3>
+      <h4 class="essay-title">交给助手一套方法，里面应当装什么？</h4>
+      <p>一种实用的拆法是把判断留在说明里，把固定计算交给脚本，把偶尔用到的细节放进参考资料。任务换一批输入仍能照做，遇到特殊情况也能回头查依据。</p>
+      <div class="scene"><h5>举个例子</h5><p>核对报销时，手册说明如何识别跨月发票，计算器负责加总，附录列出不同地区的标准。收到一张退票单，助手先查负数怎样入账，再调用同一个计算器。</p></div>
+      <dl><dt>核心机制</dt><dd>把某类任务的工作方法、脚本与参考资料放进可发现的目录。</dd><dt>适用边界</dt><dd>技能指导如何使用已有能力。是否能运行某个工具由环境和权限另行决定。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="skill.html#node-voyager">Voyager 代码技能库</a><a href="skill.html#node-progressive">渐进式披露</a><a href="protocol.html#node-mcpskill">Skills over MCP</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>290</i><a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener noreferrer">Equipping agents with Agent Skills <small>anthropic.com ↗</small></a></li><li><i>291</i><a href="https://www.anthropic.com/news/skills" target="_blank" rel="noopener noreferrer">Introducing Agent Skills <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/skill">在图谱看关系 ↗</a><a href="#group-skill-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-progressive" data-listing>
+      <div class="mark"><a href="#node-progressive" aria-label="本篇链接 · 渐进式披露">17.2.02</a><i></i>2025.10 · 机制<button type="button" aria-label="复制渐进式披露的链接" data-copy="#node-progressive">复制链接</button></div>
+      <h3><a href="#node-progressive">渐进式披露</a></h3>
+      <h4 class="essay-title">为什么书架可以很大，桌面却要很小？</h4>
+      <p>模型能同时处理的信息有限。先让它看到足以判断用途的短描述，选中后再读操作说明，走到某一步才查对应附录。这样，罕见情形的长文档不会占住每次任务的阅读空间。</p>
+      <div class="scene"><h5>举个例子</h5><p>医院导诊台先问哪儿不舒服，再送到合适科室。医生开了某项检查才拿出准备须知。若所有科室门口都只写“解决健康问题”，第一步就很难分对。</p></div>
+      <dl><dt>核心机制</dt><dd>先加载名称和描述，匹配任务后读 SKILL.md，需要时再读脚本和资料。</dd><dt>适用边界</dt><dd>描述决定是否触发技能。写得过宽会误触发，过窄会漏掉适用场景。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="context.html#node-select">即时装载 JIT Context</a><a href="skill.html#node-skillbench">SkillsBench 技能增益</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>290</i><a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener noreferrer">Equipping agents with Agent Skills <small>anthropic.com ↗</small></a></li><li><i>292</i><a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">Agent Skills - Format specification <small>agentskills.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/progressive">在图谱看关系 ↗</a><a href="#group-skill-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-skillstd" data-listing>
+      <div class="mark"><a href="#node-skillstd" aria-label="本篇链接 · Agent Skills 开放格式">17.2.03</a><i></i>2025.12 · 规范<button type="button" aria-label="复制Agent Skills 开放格式的链接" data-copy="#node-skillstd">复制链接</button></div>
+      <h3><a href="#node-skillstd">Agent Skills 开放格式</a></h3>
+      <h4 class="essay-title">一份技能如何被不同软件认出来？</h4>
+      <p>开放格式规定了入口文件、名称、用途等基本信息，给脚本和参考资料留出约定的位置。客户端可以据此建立自己的技能目录，作者也能把方法连同依赖说明放在一起分发。</p>
+      <div class="scene"><h5>举个例子</h5><p>拿到一套展览安装图，换个城市仍能找到总图和零件表。当地工人读得懂图纸，却可能缺专用扳手。移植技能时也应先检查依赖，再试跑一份样例。</p></div>
+      <dl><dt>核心机制</dt><dd>将目录、元数据、主文件及可选资源约定成跨工具可读的规范。</dd><dt>适用边界</dt><dd>移植时仍需确认脚本依赖、工具名称和权限环境是否一致。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="skill.html#node-skill">Agent Skills 技能包</a><a href="skill.html#node-aaifskill">技能规范加入 AAIF</a></aside>
+      <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>293</i><a href="https://claude.com/blog/organization-skills-and-directory" target="_blank" rel="noopener noreferrer">Skills for organizations, partners, the ecosystem <small>claude.com ↗</small></a></li><li><i>292</i><a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">Agent Skills - Format specification <small>agentskills.io ↗</small></a></li><li><i>294</i><a href="https://developers.openai.com/codex/skills" target="_blank" rel="noopener noreferrer">Build skills | ChatGPT Learn <small>developers.openai.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/skillstd">在图谱看关系 ↗</a><a href="#group-skill-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-aaifskill" data-listing>
+      <div class="mark"><a href="#node-aaifskill" aria-label="本篇链接 · 技能规范加入 AAIF">17.2.04</a><i></i>2026.10 · 治理<button type="button" aria-label="复制技能规范加入 AAIF的链接" data-copy="#node-aaifskill">复制链接</button></div>
+      <h3><a href="#node-aaifskill">技能规范加入 AAIF</a></h3>
+      <h4 class="essay-title">把规范交给基金会，使用者得到什么？</h4>
+      <p>规范进入共同治理后，多个实现者有了讨论兼容性和后续修订的公共场所。文件格式定义了大家怎样交付内容，基金会承接治理，某个技能写得好不好仍由作者和使用者检验。</p>
+      <div class="scene"><h5>举个例子</h5><p>各家出版社约定相同的书目卡，图书馆就容易统一编目。将来要增加“有声版”字段，可以共同讨论旧系统如何处理。一本新书的事实是否准确，还要单独审校。</p></div>
+      <dl><dt>核心机制</dt><dd>Anthropic 公布将 Agent Skills 贡献给 Agentic AI Foundation。</dd><dt>适用边界</dt><dd>治理归属、技能内容和某个宿主的具体实现是三个不同层次。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="protocol.html#node-aaif">AAIF 开放项目治理</a><a href="skill.html#node-skillstd">Agent Skills 开放格式</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>295</i><a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">Donating Agent Skills to the Agentic AI Foundation <small>anthropic.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/aaifskill">在图谱看关系 ↗</a><a href="#group-skill-2">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-skill-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-skill-3" aria-label="本组链接 · 运行时扩展点">03</a><i></i>7 个节点</div>
+      <h2>运行时扩展点</h2>
+      <div class="analysis">
+      <h3 class="essay-title">是谁叫来了这道工序？</h3>
+      <p>用户点名、模型自主匹配、运行器遇到事件后调用，三条入口对应三种可靠性要求。定位问题时先看调用记录。</p>
+      <div class="scene"><h4>举个例子</h4><p>一份印样少了校色。可能是编辑忘了点校色，也可能是系统没识别彩页，或印刷机的开机检查被关掉了。三处修法各异。</p></div>
+      <h4>近期进展</h4><p>SkillsBench 开始测实际增益。技能文档又把触发测试和产物评估分开，插件则一次交付多种入口。</p>
+      <div class="further"><a href="skill.html#node-slash">斜杠命令与显式调用</a><a href="skill.html#node-hooks">Hooks 生命周期钩子</a><a href="skill.html#node-pluginpack">插件与分发包</a><a href="skill.html#node-skillbench">SkillsBench 技能增益</a><a href="skill.html#node-skilltrigger">技能触发与执行分测</a></div>
+      <h4>我的判断</h4><p>手动演示最容易遮住自动匹配的问题。验收时应保留用户没提技能名称的自然问法。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计安装工具会列出各组件的触发时机和执行范围。可用一次简单请求检查有没有意外启动昂贵流程。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>297</i><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">Extend Claude with skills - Claude Code Docs <small>code.claude.com ↗</small></a></li><li><i>294</i><a href="https://developers.openai.com/codex/skills" target="_blank" rel="noopener noreferrer">Build skills | ChatGPT Learn <small>developers.openai.com ↗</small></a></li><li><i>298</i><a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener noreferrer">Hooks reference - Claude Code Docs <small>code.claude.com ↗</small></a></li><li><i>299</i><a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener noreferrer">Automate actions with hooks - Claude Code Docs <small>code.claude.com ↗</small></a></li><li><i>300</i><a href="https://code.claude.com/docs/en/plugins" target="_blank" rel="noopener noreferrer">Plugins overview - Claude Code Docs <small>code.claude.com ↗</small></a></li><li><i>296</i><a href="https://arxiv.org/abs/2602.12670" target="_blank" rel="noopener noreferrer">SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks <small>arXiv 2602.12670 ↗</small></a></li><li><i>304</i><a href="https://agentskills.io/skill-creation/optimizing-descriptions" target="_blank" rel="noopener noreferrer">Optimizing skill descriptions - Agent Skills <small>agentskills.io ↗</small></a></li><li><i>305</i><a href="https://agentskills.io/skill-creation/evaluating-skills" target="_blank" rel="noopener noreferrer">Evaluating skill output quality - Agent Skills <small>agentskills.io ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-skillbench" data-listing>
+      <div class="mark"><a href="#node-skillbench" aria-label="本篇链接 · SkillsBench 技能增益">17.3.01</a><i></i>2026.02 · 评测<button type="button" aria-label="复制SkillsBench 技能增益的链接" data-copy="#node-skillbench">复制链接</button></div>
+      <h3><a href="#node-skillbench">SkillsBench 技能增益</a></h3>
+      <h4 class="essay-title">多给一份手册，到底帮了多少忙？</h4>
+      <p>固定任务、模型和检查方式，改变可用技能，再比较成功率与成本，能更接近技能本身的贡献。人工整理的诀窍和模型临时写给自己的提示，信息来源与有效性可能很不一样。</p>
+      <div class="scene"><h5>举个例子</h5><p>给三组人同一批杂乱账单。一组自己摸索，一组领到老会计的规则，一组先自己写步骤。把漏记退款的次数和处理时间都记下，才能看出哪种准备值得投入。</p></div>
+      <dl><dt>核心机制</dt><dd>在可检查任务上比较提供人工技能、自生成技能与未提供技能的结果。</dd><dt>适用边界</dt><dd>技能价值依赖任务和执行模型，应检查失败、额外成本与触发率。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="skill.html#node-progressive">渐进式披露</a><a href="eval.html#node-eval">任务、试次与评分器</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>296</i><a href="https://arxiv.org/abs/2602.12670" target="_blank" rel="noopener noreferrer">SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks <small>arXiv 2602.12670 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/skillbench">在图谱看关系 ↗</a><a href="#group-skill-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-slash" data-listing>
+      <div class="mark"><a href="#node-slash" aria-label="本篇链接 · 斜杠命令与显式调用">17.3.02</a><i></i>跨期 · 交互<button type="button" aria-label="复制斜杠命令与显式调用的链接" data-copy="#node-slash">复制链接</button></div>
+      <h3><a href="#node-slash">斜杠命令与显式调用</a></h3>
+      <h4 class="essay-title">什么时候值得直接点名？</h4>
+      <p>明确知道要用哪套流程时，按名称调用可以省掉匹配环节，并把这次的参数交给流程。主动选择也留下了清晰记录，便于分辨用户指定的做法和助手自行选择的做法。</p>
+      <div class="scene"><h5>举个例子</h5><p>同一句“看一下这篇稿子”可能指校对、核实事实或压缩篇幅。值班编辑选择约定的“校对”命令并指定第二章，就能保留作者文风，把检查限制在错字和标点上。</p></div>
+      <dl><dt>核心机制</dt><dd>用户按名称选择技能或快捷任务，把参数放进当前会话。</dd><dt>适用边界</dt><dd>同一个技能也可能由模型按描述自动匹配，触发路径由宿主支持情况决定。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="skill.html#node-progressive">渐进式披露</a><a href="skill.html#node-hooks">Hooks 生命周期钩子</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>297</i><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">Extend Claude with skills - Claude Code Docs <small>code.claude.com ↗</small></a></li><li><i>294</i><a href="https://developers.openai.com/codex/skills" target="_blank" rel="noopener noreferrer">Build skills | ChatGPT Learn <small>developers.openai.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/slash">在图谱看关系 ↗</a><a href="#group-skill-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-hooks" data-listing>
+      <div class="mark"><a href="#node-hooks" aria-label="本篇链接 · Hooks 生命周期钩子">17.3.03</a><i></i>跨期 · 工程<button type="button" aria-label="复制Hooks 生命周期钩子的链接" data-copy="#node-hooks">复制链接</button></div>
+      <h3><a href="#node-hooks">Hooks 生命周期钩子</a></h3>
+      <h4 class="essay-title">提醒一次和每次都检查，差别在哪里？</h4>
+      <p>钩子把一段程序挂到运行器能观察的事件上。提交前的检查有机会拦住不合格操作，完成后的处理适合留记录。设计时应先弄清事件发生的顺序，以及检查失效时流程如何继续。</p>
+      <div class="scene"><h5>举个例子</h5><p>出版社要求交稿带上图片授权。排版前若缺证明，系统退回补件。装订后才发消息提醒，仍有审计价值，却已来不及省下纸张和工时。</p></div>
+      <dl><dt>核心机制</dt><dd>运行器在特定事件前后调用已配置的检查或处理程序。</dd><dt>适用边界</dt><dd>只有宿主支持阻断且配置正确的钩子，才能在执行前实际阻止动作。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="workflow.html#node-middleware">Middleware 中间件</a><a href="govern.html#node-guardtools">工具级策略检查</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>298</i><a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener noreferrer">Hooks reference - Claude Code Docs <small>code.claude.com ↗</small></a></li><li><i>299</i><a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener noreferrer">Automate actions with hooks - Claude Code Docs <small>code.claude.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/hooks">在图谱看关系 ↗</a><a href="#group-skill-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-pluginpack" data-listing>
+      <div class="mark"><a href="#node-pluginpack" aria-label="本篇链接 · 插件与分发包">17.3.04</a><i></i>跨期 · 工程<button type="button" aria-label="复制插件与分发包的链接" data-copy="#node-pluginpack">复制链接</button></div>
+      <h3><a href="#node-pluginpack">插件与分发包</a></h3>
+      <h4 class="essay-title">点一次安装，究竟装了几样东西？</h4>
+      <p>一个插件可以同时交付方法、角色、事件处理程序和外部服务连接。理解它的行为，要把包装拆开，逐项看谁在什么时间读资料、调用工具、改变本地或远端状态。</p>
+      <div class="scene"><h5>举个例子</h5><p>安装一套摄影工作室工具，可能得到调色教程、批处理按钮和导出后同步相册的程序。只想学调色的人，应当能辨认哪些部分会自动传送照片。</p></div>
+      <dl><dt>核心机制</dt><dd>把技能、子智能体、钩子和 MCP 配置等组合并安装到宿主。</dd><dt>适用边界</dt><dd>插件是分发和装配单位，不保证各组件能跨不同客户端直接运行。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="skill.html#node-skill">Agent Skills 技能包</a><a href="protocol.html#node-mcp">MCP 模型上下文协议</a><a href="skill.html#node-hooks">Hooks 生命周期钩子</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>300</i><a href="https://code.claude.com/docs/en/plugins" target="_blank" rel="noopener noreferrer">Plugins overview - Claude Code Docs <small>code.claude.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/pluginpack">在图谱看关系 ↗</a><a href="#group-skill-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-hermes" data-listing>
+      <div class="mark"><a href="#node-hermes" aria-label="本篇链接 · Hermes Agent 经验沉淀">17.3.05</a><i></i>跨期 · 系统<button type="button" aria-label="复制Hermes Agent 经验沉淀的链接" data-copy="#node-hermes">复制链接</button></div>
+      <h3><a href="#node-hermes">Hermes Agent 经验沉淀</a></h3>
+      <h4 class="essay-title">助手怎样给未来的自己写交接单？</h4>
+      <p>任务完成后，把可复用的步骤、前提和踩过的坑整理为下次能检索的技能。后续使用还能修订条目。经验存在外部文件中，因此人可以审阅、回退，或决定某条经验是否值得保留。</p>
+      <div class="scene"><h5>举个例子</h5><p>每次做月报都要把旧系统里的时间换成本地日期。第一次发现跨午夜的交易总差一天，就留下检查样本。数据源升级后再跑一次，若日期已经转换，就删掉旧步骤。</p></div>
+      <dl><dt>核心机制</dt><dd>在持续使用中把可复用工作方法写入技能库，并在后续任务读取或修订。</dd><dt>适用边界</dt><dd>经验沉淀需要审查环境假设与触发条件。更新技能文件与训练模型是两条路径。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="memory.html#node-procedural">程序性记忆</a><a href="skill.html#node-skill">Agent Skills 技能包</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>301</i><a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer">NousResearch/hermes-agent - Project repository <small>GitHub / NousResearch ↗</small></a></li><li><i>302</i><a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/skills/" target="_blank" rel="noopener noreferrer">Skills System <small>hermes-agent.nousresearch.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/hermes">在图谱看关系 ↗</a><a href="#group-skill-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-superpower" data-listing>
+      <div class="mark"><a href="#node-superpower" aria-label="本篇链接 · Superpowers 技能工作流">17.3.06</a><i></i>跨期 · 框架<button type="button" aria-label="复制Superpowers 技能工作流的链接" data-copy="#node-superpower">复制链接</button></div>
+      <h3><a href="#node-superpower">Superpowers 技能工作流</a></h3>
+      <h4 class="essay-title">一组小技能怎样串成开发方法？</h4>
+      <p>把澄清问题、确认设计、拆解计划、写测试和检查结果分别做成可组合的工作方法。每一步的产物给下一步提供依据，中途也能回到一处具体分歧，改正后再往下走。</p>
+      <div class="scene"><h5>举个例子</h5><p>给日历加“工作日重复”，先拿节假日调休问清口径，写出跨春节的预期日期，再修改代码。若只改一个按钮错字，完整走一遍设计流程的成本可能远高于改动。</p></div>
+      <dl><dt>核心机制</dt><dd>以一组可组合技能引导需求澄清、设计、计划、测试驱动实现和审查。</dd><dt>适用边界</dt><dd>流程本身可复用，是否适合当前项目仍需结合任务规模和仓库约定。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="coding.html#node-spec">Spec Kit 规格驱动开发</a><a href="skill.html#node-skill">Agent Skills 技能包</a><a href="skill.html#node-hooks">Hooks 生命周期钩子</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>303</i><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener noreferrer">obra/superpowers - Project repository <small>GitHub / obra ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/superpower">在图谱看关系 ↗</a><a href="#group-skill-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-skilltrigger" data-listing>
+      <div class="mark"><a href="#node-skilltrigger" aria-label="本篇链接 · 技能触发与执行分测">17.3.07</a><i></i>跨期 · 评测<button type="button" aria-label="复制技能触发与执行分测的链接" data-copy="#node-skilltrigger">复制链接</button></div>
+      <h3><a href="#node-skilltrigger">技能触发与执行分测</a></h3>
+      <h4 class="essay-title">成绩差，究竟是没选对还是没做好？</h4>
+      <p>用自然说法和容易混淆的反例测技能选择，再指定使用技能检查产物，就能把两种失败分开。自动选择有波动，重复几次还可以看出哪些边界最不稳定。</p>
+      <div class="scene"><h5>举个例子</h5><p>“把发票上的金额抄下来”应触发识别，“解释这笔费用”可能只需阅读。若前者常被漏掉，先改技能描述。点名识别后仍把小数点看错，才该去改识别步骤。</p></div>
+      <dl><dt>核心机制</dt><dd>用应触发与不应触发的请求检查描述匹配，再单独评估技能产物。</dd><dt>适用边界</dt><dd>即使脚本总能正确完成任务，技能漏触发时用户也得不到这项能力。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="skill.html#node-progressive">渐进式披露</a><a href="skill.html#node-skillbench">SkillsBench 技能增益</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>304</i><a href="https://agentskills.io/skill-creation/optimizing-descriptions" target="_blank" rel="noopener noreferrer">Optimizing skill descriptions - Agent Skills <small>agentskills.io ↗</small></a></li><li><i>305</i><a href="https://agentskills.io/skill-creation/evaluating-skills" target="_blank" rel="noopener noreferrer">Evaluating skill output quality - Agent Skills <small>agentskills.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/skilltrigger">在图谱看关系 ↗</a><a href="#group-skill-3">回看分支分析 ↑</a></div>
+    </article>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="training.html"><small>← 上一章</small>智能体训练与自我改进</a><a href="coding.html"><small>下一章 →</small>编程智能体与代码仓库</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

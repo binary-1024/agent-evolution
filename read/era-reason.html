@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>语言模型进入行动循环 · Agent Atlas 研读手册</title><meta name="description" content="什么时候，一段新信息能改变原来的答案？ 2022 年有两条容易混淆的进步。一条改善如何组织已有知识，例如把问题拆开、比较多份候选。另一条把获取新信息变成求解过程的一部分。模型可以让计算器真正算一次，或让机器人先看看能不能够到。…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/era-reason.html"><meta property="og:title" content="语言模型进入行动循环 · Agent Atlas 研读手册"><meta property="og:description" content="什么时候，一段新信息能改变原来的答案？ 2022 年有两条容易混淆的进步。一条改善如何组织已有知识，例如把问题拆开、比较多份候选。另一条把获取新信息变成求解过程的一部分。模型可以让计算器真正算一次，或让机器人先看看能不能够到。…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/era-reason.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="base"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-era-reason">语言模型进入行动循环</a><a class="group-link" href="#group-era-reason-1">01　指令跟随与对齐</a><a class="group-link" href="#group-era-reason-2">02　分解问题与候选采样</a><a class="group-link" href="#group-era-reason-3">03　工具与执行循环</a><a class="group-link" href="#group-era-reason-4">04　检索、网页与机器人</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-era-reason">语言模型进入行动循环</a><a class="group-link" href="#group-era-reason-1">01　指令跟随与对齐</a><a class="group-link" href="#group-era-reason-2">02　分解问题与候选采样</a><a class="group-link" href="#group-era-reason-3">03　工具与执行循环</a><a class="group-link" href="#group-era-reason-4">04　检索、网页与机器人</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-era-reason" class="chapter" data-listing>
+        <div class="mark">年代 05 · 2022<i aria-hidden="true"></i><a class="source-map" href="../#era/reason">查看原树 ↗</a></div>
+        <h1>语言模型进入行动循环</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">什么时候，一段新信息能改变原来的答案？</h2>
+      <p>2022 年有两条容易混淆的进步。一条改善如何组织已有知识，例如把问题拆开、比较多份候选。另一条把获取新信息变成求解过程的一部分。模型可以让计算器真正算一次，或让机器人先看看能不能够到。答案从此有机会跟着外界改变。</p>
+      <div class="scene"><h3>举个例子</h3><p>“十二个人，明晚还有靠窗长桌吗？”分解问题有助于算出需要拼几张桌子。店里突然来了包场客人，这件事只有查实时预订表才知道。查完以后，助手还得放弃先前看似完美的拼桌方案。</p></div>
+      <h3>近期进展</h3><p>工具搜索、程序化调用和主动检索已经把外部观察扩展到更多服务。独立验收又把相似的思想放在任务终点，请另一条判断路径检查交付。</p>
+      <div class="further"><a href="reason.html#node-cot">CoT 思维链提示</a><a href="reason.html#node-least">Least-to-Most 由简到繁</a><a href="loop.html#node-mrkl">MRKL 专家模块路由</a><a href="loop.html#node-react">ReAct 推理与行动交替</a><a href="loop.html#node-pal">PAL 程序辅助求解</a><a href="embodied.html#node-saycan">SayCan 语言与可行性</a><a href="tools.html#node-ptc">Programmatic Tool Calling</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a></div>
+      <h3>我的判断</h3><p>判断一个循环是否有用，我会把工具返回值替换成相反的事实，看看下一步是否随之改变。这比数它调用了几次工具更有辨别力。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计这类配对试题会增加。两道题只换一条库存或日期信息，若系统能随之改变行动并正确解释依据，才证明它用到了观察。</p>
+      <details class="references"><summary>延伸资料<span>10</span></summary><ol><li><i>055</i><a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models <small>arXiv 2201.11903 ↗</small></a></li><li><i>057</i><a href="https://arxiv.org/abs/2205.10625" target="_blank" rel="noopener noreferrer">Least-to-Most Prompting Enables Complex Reasoning in Large Language Models <small>arXiv 2205.10625 ↗</small></a></li><li><i>070</i><a href="https://arxiv.org/abs/2205.00445" target="_blank" rel="noopener noreferrer">MRKL Systems: A modular, neuro-symbolic architecture that combines large language models, external knowledge sources and discrete reasoning <small>arXiv 2205.00445 ↗</small></a></li><li><i>071</i><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener noreferrer">ReAct: Synergizing Reasoning and Acting in Language Models <small>arXiv 2210.03629 ↗</small></a></li><li><i>072</i><a href="https://arxiv.org/abs/2211.10435" target="_blank" rel="noopener noreferrer">PAL: Program-aided Language Models <small>arXiv 2211.10435 ↗</small></a></li><li><i>336</i><a href="https://arxiv.org/abs/2204.01691" target="_blank" rel="noopener noreferrer">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances <small>arXiv 2204.01691 ↗</small></a></li><li><i>097</i><a href="https://www.anthropic.com/research/advanced-tool-use" target="_blank" rel="noopener noreferrer">Introducing advanced tool use for Claude <small>anthropic.com ↗</small></a></li><li><i>101</i><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling" target="_blank" rel="noopener noreferrer">Programmatic tool calling <small>platform.claude.com ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-era-reason-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-era-reason-1" aria-label="本组链接 · 指令跟随与对齐">01</a><i></i>3 个节点</div>
+      <h2>指令跟随与对齐</h2>
+      <div class="analysis">
+      <h3 class="essay-title">更愿意听指令，就更接近好助手吗？</h3>
+      <p>人类示范、偏好比较和书面原则可以引导回应方式。多轮使用还会遇到改口、歧义和用户自己也没发现的矛盾。</p>
+      <div class="scene"><h4>举个例子</h4><p>用户先说周六，随后改成周日。助手要保留地点和人数，只替换日期，不能把两次请求都当作新订单。</p></div>
+      <h4>近期进展</h4><p>实时助手进一步压缩了从改口到停止旧动作的时间，指令跟随也有了时序要求。</p>
+      <div class="further"><a href="language.html#node-instruct">InstructGPT 与 RLHF</a><a href="language.html#node-chatgpt">ChatGPT 多轮助手</a><a href="language.html#node-cai">Constitutional AI</a><a href="interface.html#node-live">实时输入与打断处理</a></div>
+      <h4>我的判断</h4><p>恰当地补问一次有时比立即照办更符合委托。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>中途改口可能成为指令跟随的常规测试。更改一个参数，观察旧动作是否停下、未更改的条件是否保留。</p>
+      <details class="references"><summary>延伸资料<span>4</span></summary><ol><li><i>052</i><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener noreferrer">Training language models to follow instructions with human feedback <small>arXiv 2203.02155 ↗</small></a></li><li><i>053</i><a href="https://openai.com/index/chatgpt/" target="_blank" rel="noopener noreferrer">Introducing ChatGPT <small>openai.com ↗</small></a></li><li><i>054</i><a href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener noreferrer">Constitutional AI: Harmlessness from AI Feedback <small>arXiv 2212.08073 ↗</small></a></li><li><i>264</i><a href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/" target="_blank" rel="noopener noreferrer">How we built a realtime system for responsive voice AI in six months <small>openai.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="language.html#node-instruct"><span>InstructGPT 与 RLHF</span><time>2022.03</time></a></li><li><a href="language.html#node-chatgpt"><span>ChatGPT 多轮助手</span><time>2022.11</time></a></li><li><a href="language.html#node-cai"><span>Constitutional AI</span><time>2022.12</time></a></li></ul>
+    </section><section id="group-era-reason-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-era-reason-2" aria-label="本组链接 · 分解问题与候选采样">02</a><i></i>5 个节点</div>
+      <h2>分解问题与候选采样</h2>
+      <div class="analysis">
+      <h3 class="essay-title">把难题拆细，和多做几遍，各自修什么错？</h3>
+      <p>分解帮助处理有依赖关系的步骤，多次采样可以发现不同路径的分歧。若所有候选都接受同一个错误前提，投票也救不了它。</p>
+      <div class="scene"><h4>举个例子</h4><p>算旅行费用时先统一币种，再分别加总。五份答案若都漏掉税费，完全一致也只说明遗漏很稳定。</p></div>
+      <h4>近期进展</h4><p>试时推理与预算控制把多想多久变成可调整的选择，验证器可以帮助筛掉部分候选。</p>
+      <div class="further"><a href="reason.html#node-cot">CoT 思维链提示</a><a href="reason.html#node-zero">Zero-shot CoT</a><a href="reason.html#node-least">Least-to-Most 由简到繁</a><a href="reason.html#node-consistency">Self-Consistency 自洽采样</a><a href="reason.html#node-verify">候选验证器 Verifier</a><a href="reason.html#node-testtime">按难度分配推理计算</a></div>
+      <h4>我的判断</h4><p>在多采一次和核实一个前提之间，我会先判断错误是否可能来自同一来源。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计自适应计算会在候选共享假设时转去查证。可用含共同误导条件的题目看多余采样会不会减少。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>055</i><a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models <small>arXiv 2201.11903 ↗</small></a></li><li><i>056</i><a href="https://arxiv.org/abs/2205.11916" target="_blank" rel="noopener noreferrer">Large Language Models are Zero-Shot Reasoners <small>arXiv 2205.11916 ↗</small></a></li><li><i>057</i><a href="https://arxiv.org/abs/2205.10625" target="_blank" rel="noopener noreferrer">Least-to-Most Prompting Enables Complex Reasoning in Large Language Models <small>arXiv 2205.10625 ↗</small></a></li><li><i>059</i><a href="https://arxiv.org/abs/2203.11171" target="_blank" rel="noopener noreferrer">Self-Consistency Improves Chain of Thought Reasoning in Language Models <small>arXiv 2203.11171 ↗</small></a></li><li><i>064</i><a href="https://arxiv.org/abs/2110.14168" target="_blank" rel="noopener noreferrer">Training Verifiers to Solve Math Word Problems <small>arXiv 2110.14168 ↗</small></a></li><li><i>067</i><a href="https://arxiv.org/abs/2408.03314" target="_blank" rel="noopener noreferrer">Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters <small>arXiv 2408.03314 ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="harness.html#node-prompt"><span>Prompt Engineering 提示工程</span><time>2022.01</time></a></li><li><a href="reason.html#node-cot"><span>CoT 思维链提示</span><time>2022.01</time></a></li><li><a href="reason.html#node-consistency"><span>Self-Consistency 自洽采样</span><time>2022.03</time></a></li><li><a href="reason.html#node-zero"><span>Zero-shot CoT</span><time>2022.05</time></a></li><li><a href="reason.html#node-least"><span>Least-to-Most 由简到繁</span><time>2022.05</time></a></li></ul>
+    </section><section id="group-era-reason-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-era-reason-3" aria-label="本组链接 · 工具与执行循环">03</a><i></i>4 个节点</div>
+      <h2>工具与执行循环</h2>
+      <div class="analysis">
+      <h3 class="essay-title">计算交出去以后，模型还要做什么？</h3>
+      <p>模块路由选择合适的能力，程序辅助求解把精确运算交给解释器，ReAct 则让真实结果影响接下来的动作。</p>
+      <div class="scene"><h4>举个例子</h4><p>算墙漆用量，程序能算面积。查到厂家只卖五升装后，还得把余量和包装规格算进购买计划。</p></div>
+      <h4>近期进展</h4><p>如今工具可以被动态发现，也可由短程序批量调用。模型需要决定哪些中间结果值得读回。</p>
+      <div class="further"><a href="loop.html#node-mrkl">MRKL 专家模块路由</a><a href="workflow.html#node-langchain">LangChain 组件与链</a><a href="loop.html#node-react">ReAct 推理与行动交替</a><a href="loop.html#node-pal">PAL 程序辅助求解</a><a href="tools.html#node-toolsearch">Tool Search 按需发现</a><a href="tools.html#node-ptc">Programmatic Tool Calling</a></div>
+      <h4>我的判断</h4><p>把一个环节外包，恰好暴露了上下游怎样衔接的问题。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>批量工具可能默认返回合计与异常清单。和只返回汇总相比，关键例外应较少被遗漏，同时仍能节省阅读量。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>070</i><a href="https://arxiv.org/abs/2205.00445" target="_blank" rel="noopener noreferrer">MRKL Systems: A modular, neuro-symbolic architecture that combines large language models, external knowledge sources and discrete reasoning <small>arXiv 2205.00445 ↗</small></a></li><li><i>149</i><a href="https://pypi.org/project/langchain/0.0.1/" target="_blank" rel="noopener noreferrer">LangChain 0.0.1 - PyPI release history <small>pypi.org ↗</small></a></li><li><i>150</i><a href="https://docs.langchain.com/oss/python/langchain/overview" target="_blank" rel="noopener noreferrer">LangChain overview - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>071</i><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener noreferrer">ReAct: Synergizing Reasoning and Acting in Language Models <small>arXiv 2210.03629 ↗</small></a></li><li><i>072</i><a href="https://arxiv.org/abs/2211.10435" target="_blank" rel="noopener noreferrer">PAL: Program-aided Language Models <small>arXiv 2211.10435 ↗</small></a></li><li><i>097</i><a href="https://www.anthropic.com/research/advanced-tool-use" target="_blank" rel="noopener noreferrer">Introducing advanced tool use for Claude <small>anthropic.com ↗</small></a></li><li><i>100</i><a href="https://developers.openai.com/api/docs/guides/tools-tool-search" target="_blank" rel="noopener noreferrer">Tool search | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>101</i><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling" target="_blank" rel="noopener noreferrer">Programmatic tool calling <small>platform.claude.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="loop.html#node-mrkl"><span>MRKL 专家模块路由</span><time>2022.05</time></a></li><li><a href="workflow.html#node-langchain"><span>LangChain 组件与链</span><time>2022.10</time></a></li><li><a href="loop.html#node-react"><span>ReAct 推理与行动交替</span><time>2022.10</time></a></li><li><a href="loop.html#node-pal"><span>PAL 程序辅助求解</span><time>2022.11</time></a></li></ul>
+    </section><section id="group-era-reason-4" class="sub" data-listing>
+      <div class="mark"><a href="#group-era-reason-4" aria-label="本组链接 · 检索、网页与机器人">04</a><i></i>5 个节点</div>
+      <h2>检索、网页与机器人</h2>
+      <div class="analysis">
+      <h3 class="essay-title">“找一个适合的”怎样落到不同世界？</h3>
+      <p>检索需要找到语义相近的材料，网页任务要选对具体规格，机器人还要满足可达性。语言给出方向，各环境提供自己的成功标准。</p>
+      <div class="scene"><h4>举个例子</h4><p>“找一把合适的椅子”在目录里看尺寸，在商店里查存货，在房间里还要看能否移过狭窄门框。</p></div>
+      <h4>近期进展</h4><p>视觉语言动作模型已能在更多场景联合处理图像、指令和动作。落地时仍要逐层检查约束。</p>
+      <div class="further"><a href="retrieval.html#node-hyde">HyDE 假设文档</a><a href="bench.html#node-webshop">WebShop 模拟购物</a><a href="embodied.html#node-saycan">SayCan 语言与可行性</a><a href="embodied.html#node-cap">Code as Policies</a><a href="embodied.html#node-rt1">RT-1 机器人策略</a><a href="embodied.html#node-rt2">RT-2 与 VLA</a></div>
+      <h4>我的判断</h4><p>抽象要求通常藏着一个尚未说出的参照物。知道椅子给谁坐，搜索才有边界。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计跨场景任务会增加主动澄清环节，用问一次能否避免后续无效行动来计分。</p>
+      <details class="references"><summary>延伸资料<span>7</span></summary><ol><li><i>111</i><a href="https://arxiv.org/abs/2212.10496" target="_blank" rel="noopener noreferrer">Precise Zero-Shot Dense Retrieval without Relevance Labels <small>arXiv 2212.10496 ↗</small></a></li><li><i>396</i><a href="https://arxiv.org/abs/2207.01206" target="_blank" rel="noopener noreferrer">WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents <small>arXiv 2207.01206 ↗</small></a></li><li><i>336</i><a href="https://arxiv.org/abs/2204.01691" target="_blank" rel="noopener noreferrer">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances <small>arXiv 2204.01691 ↗</small></a></li><li><i>337</i><a href="https://arxiv.org/abs/2209.07753" target="_blank" rel="noopener noreferrer">Code as Policies: Language Model Programs for Embodied Control <small>arXiv 2209.07753 ↗</small></a></li><li><i>338</i><a href="https://arxiv.org/abs/2212.06817" target="_blank" rel="noopener noreferrer">RT-1: Robotics Transformer for Real-World Control at Scale <small>arXiv 2212.06817 ↗</small></a></li><li><i>340</i><a href="https://arxiv.org/abs/2307.15818" target="_blank" rel="noopener noreferrer">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control <small>arXiv 2307.15818 ↗</small></a></li><li><i>341</i><a href="https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/" target="_blank" rel="noopener noreferrer">RT-2: New model translates vision and language into action <small>deepmind.google ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="embodied.html#node-saycan"><span>SayCan 语言与可行性</span><time>2022.04</time></a></li><li><a href="bench.html#node-webshop"><span>WebShop 模拟购物</span><time>2022.07</time></a></li><li><a href="embodied.html#node-cap"><span>Code as Policies</span><time>2022.09</time></a></li><li><a href="retrieval.html#node-hyde"><span>HyDE 假设文档</span><time>2022.12</time></a></li><li><a href="embodied.html#node-rt1"><span>RT-1 机器人策略</span><time>2022.12</time></a></li></ul>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="era-pretrain.html"><small>← 上一章</small>预训练、检索与可迁移表示</a><a href="era-agents.html"><small>下一章 →</small>工具契约与自主任务</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

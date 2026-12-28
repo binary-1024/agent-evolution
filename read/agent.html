@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>智能体的基本构型 · Agent Atlas 研读手册</title><meta name="description" content="一台会聊天的机器，什么时候开始像个办事人？ 看一个智能体，先把模型名字遮住。它能看见什么，手里有什么工具，记得哪些过去的事，又用什么标准判断做得好不好？这些条件共同决定了它下一步能做什么。同一套语言模型换一副“眼睛”和“手”，就可…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/agent.html"><meta property="og:title" content="智能体的基本构型 · Agent Atlas 研读手册"><meta property="og:description" content="一台会聊天的机器，什么时候开始像个办事人？ 看一个智能体，先把模型名字遮住。它能看见什么，手里有什么工具，记得哪些过去的事，又用什么标准判断做得好不好？这些条件共同决定了它下一步能做什么。同一套语言模型换一副“眼睛”和“手”，就可…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/agent.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="base"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-agent">智能体的基本构型</a><a class="group-link" href="#group-agent-1">01　先定义任务环境</a><a class="note-link" href="#node-peas">PEAS 任务说明</a><a class="note-link" href="#node-rational">理性智能体 Rational Agent</a><a class="group-link" href="#group-agent-2">02　内部怎样选动作</a><a class="note-link" href="#node-reflex">简单反射型</a><a class="note-link" href="#node-stateful">基于模型的反射型</a><a class="note-link" href="#node-goaldirected">目标导向型</a><a class="note-link" href="#node-utility">效用导向型</a><a class="note-link" href="#node-adaptive">学习型智能体</a><a class="group-link" href="#group-agent-3">03　从逻辑程序到多智能体平台</a><a class="note-link" href="#node-agentspeak">AgentSpeak(L) 逻辑编程</a><a class="note-link" href="#node-jade">JADE 与 FIPA 消息</a><a class="note-link" href="#node-jason">Jason 解释器</a><a class="group-link" href="#group-agent-4">04　从受限语言环境到任务型助手</a><a class="note-link" href="#node-shrdlu">SHRDLU 积木世界</a><a class="note-link" href="#node-siri">Siri 语音任务助手</a><a class="note-link" href="#node-rasa">Rasa NLU 与对话管理</a><a class="note-link" href="#node-alexa">Alexa 自定义技能</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-agent">智能体的基本构型</a><a class="group-link" href="#group-agent-1">01　先定义任务环境</a><a class="note-link" href="#node-peas">PEAS 任务说明</a><a class="note-link" href="#node-rational">理性智能体 Rational Agent</a><a class="group-link" href="#group-agent-2">02　内部怎样选动作</a><a class="note-link" href="#node-reflex">简单反射型</a><a class="note-link" href="#node-stateful">基于模型的反射型</a><a class="note-link" href="#node-goaldirected">目标导向型</a><a class="note-link" href="#node-utility">效用导向型</a><a class="note-link" href="#node-adaptive">学习型智能体</a><a class="group-link" href="#group-agent-3">03　从逻辑程序到多智能体平台</a><a class="note-link" href="#node-agentspeak">AgentSpeak(L) 逻辑编程</a><a class="note-link" href="#node-jade">JADE 与 FIPA 消息</a><a class="note-link" href="#node-jason">Jason 解释器</a><a class="group-link" href="#group-agent-4">04　从受限语言环境到任务型助手</a><a class="note-link" href="#node-shrdlu">SHRDLU 积木世界</a><a class="note-link" href="#node-siri">Siri 语音任务助手</a><a class="note-link" href="#node-rasa">Rasa NLU 与对话管理</a><a class="note-link" href="#node-alexa">Alexa 自定义技能</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-agent" class="chapter" data-listing>
+        <div class="mark">分支 01<i aria-hidden="true"></i><a href="base.html">决策与模型基础</a><a class="source-map" href="../#topics/base/agent">查看原树 ↗</a></div>
+        <h1>智能体的基本构型</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">一台会聊天的机器，什么时候开始像个办事人？</h2>
+      <p>看一个智能体，先把模型名字遮住。它能看见什么，手里有什么工具，记得哪些过去的事，又用什么标准判断做得好不好？这些条件共同决定了它下一步能做什么。同一套语言模型换一副“眼睛”和“手”，就可能从答疑助手变成能够完成任务的代理人。</p>
+      <div class="scene"><h3>举个例子</h3><p>拿“帮我找回落在出租车上的伞”来说。只会问答的助手可以教你联系司机。读得到行程的助手能找到车次。若获准代为发送消息，它还要知道什么信息可以透露，何时应停止催问，以及司机确认找到了伞和伞已送回家之间的差别。</p></div>
+      <h3>近期进展</h3><p>2026 年，托管智能体服务把会话和恢复做进基础设施，独立验收器又把成功条件从执行过程里分出来。经典的感知、行动、评价三件事，在现代系统里可以由不同组件承担。</p>
+      <div class="further"><a href="agent.html#node-peas">PEAS 任务说明</a><a href="agent.html#node-rational">理性智能体 Rational Agent</a><a href="runtime.html#node-agentapi">OpenAI Agents API</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a></div>
+      <h3>我的判断</h3><p>我会用“删去一项能力”做诊断。关掉历史记录、拿走写权限、延迟一次回执，分别看哪一步先失效。这比追问系统算不算真正的智能体更有设计价值。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计更多产品会给出可检查的任务说明，列明可见范围、授权动作和结束证据。一个实用检验是，更换底层模型后，这三项约定能否继续生效。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>001</i><a href="https://aima.cs.berkeley.edu/slides-pdf/chapter02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, Chapter 2 - Intelligent Agents (slides) <small>aima.cs.berkeley.edu ↗</small></a></li><li><i>002</i><a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, 4e, Chapter 2 - Intelligent Agents <small>aima.cs.berkeley.edu ↗</small></a></li><li><i>383</i><a href="https://openai.com/index/introducing-the-agents-api/" target="_blank" rel="noopener noreferrer">Introducing the Agents API <small>openai.com ↗</small></a></li><li><i>384</i><a href="https://developers.openai.com/api/docs/guides/agents-api/overview" target="_blank" rel="noopener noreferrer">OpenAI Agents API - Overview <small>developers.openai.com ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-agent-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-agent-1" aria-label="本组链接 · 先定义任务环境">01</a><i></i>2 个节点</div>
+      <h2>先定义任务环境</h2>
+      <div class="analysis">
+      <h3 class="essay-title">任务写得好不好，怎样一眼看出？</h3>
+      <p>先把成功判据写成另一个人也能检查的事实，再列出看得见的证据和做得到的动作。差距会立刻暴露出来。</p>
+      <div class="scene"><h4>举个例子</h4><p>要求助手保证快递送达，却只给查询物流的权限。这里缺少的是干预配送的能力，继续优化措辞也补不上。</p></div>
+      <h4>近期进展</h4><p>Outcomes 一类机制允许单独声明验收条件，并在执行结束后复查。</p>
+      <div class="further"><a href="agent.html#node-peas">PEAS 任务说明</a><a href="agent.html#node-rational">理性智能体 Rational Agent</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a></div>
+      <h4>我的判断</h4><p>最便宜的改进往往是把一个不可观察的目标改写为几项可核对的承诺。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计任务配置会加入证据来源字段。没有可用来源时，系统应先报告缺口。</p>
+      <details class="references"><summary>延伸资料<span>4</span></summary><ol><li><i>001</i><a href="https://aima.cs.berkeley.edu/slides-pdf/chapter02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, Chapter 2 - Intelligent Agents (slides) <small>aima.cs.berkeley.edu ↗</small></a></li><li><i>002</i><a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, 4e, Chapter 2 - Intelligent Agents <small>aima.cs.berkeley.edu ↗</small></a></li><li><i>085</i><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes" target="_blank" rel="noopener noreferrer">Check an agent's work with outcomes | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-peas" data-listing>
+      <div class="mark"><a href="#node-peas" aria-label="本篇链接 · PEAS 任务说明">01.1.01</a><i></i>跨期 · 概念<button type="button" aria-label="复制PEAS 任务说明的链接" data-copy="#node-peas">复制链接</button></div>
+      <h3><a href="#node-peas">PEAS 任务说明</a></h3>
+      <h4 class="essay-title">写一个任务之前，为什么要先列四张清单？</h4>
+      <p>PEAS 的四个字母分别指表现标准、环境、执行器和传感器。把它们翻成日常话，就是怎样算做好、在什么地方做、手能伸多远、眼能看多清。四者共同规定了一个决策问题。</p>
+      <div class="scene"><h5>举个例子</h5><p>设计温室助手。好成绩是幼苗成活且节水，环境有土壤和天气，它能控制滴灌阀门，只读得到湿度计。若只考核每天浇水次数，它可能勤快得很，却把根泡坏了。</p></div>
+      <dl><dt>核心机制</dt><dd>先写绩效标准、环境、执行器与传感器，再决定如何做决策。</dd><dt>适用边界</dt><dd>以订票为例，看到可选航班、能够下单、收到出票确认是三个不同事实。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="control.html#node-agency">自主、反应、主动与社会性</a><a href="eval.html#node-eval">任务、试次与评分器</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>001</i><a href="https://aima.cs.berkeley.edu/slides-pdf/chapter02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, Chapter 2 - Intelligent Agents (slides) <small>aima.cs.berkeley.edu ↗</small></a></li><li><i>002</i><a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, 4e, Chapter 2 - Intelligent Agents <small>aima.cs.berkeley.edu ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/peas">在图谱看关系 ↗</a><a href="#group-agent-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-rational" data-listing>
+      <div class="mark"><a href="#node-rational" aria-label="本篇链接 · 理性智能体 Rational Agent">01.1.02</a><i></i>跨期 · 概念<button type="button" aria-label="复制理性智能体 Rational Agent的链接" data-copy="#node-rational">复制链接</button></div>
+      <h3><a href="#node-rational">理性智能体 Rational Agent</a></h3>
+      <h4 class="essay-title">一场没下的雨，能证明带伞是错的吗？</h4>
+      <p>理性要放回作决定的时刻考察。列出当时知道的事、可选的动作和各自可能带来的后果，再比较预期表现。主动多问一句、花钱取得信息也可以是一个合理动作。</p>
+      <div class="scene"><h5>举个例子</h5><p>出门前预报有七成概率下雨，你带着珍贵的纸质图稿，伞又很轻。最后晴了一天，带伞依然有道理。若只是下楼走几步，且全程都有雨棚，相同预报下就可以作出另一种选择。</p></div>
+      <dl><dt>核心机制</dt><dd>基于已有观察、知识和可选动作，选择预期表现最好的行动。</dd><dt>适用边界</dt><dd>理性取决于当时可用信息。结果不理想不能单独证明当时决策不合理。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="agent.html#node-peas">PEAS 任务说明</a><a href="agent.html#node-utility">效用导向型</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>002</i><a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, 4e, Chapter 2 - Intelligent Agents <small>aima.cs.berkeley.edu ↗</small></a></li><li><i>001</i><a href="https://aima.cs.berkeley.edu/slides-pdf/chapter02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, Chapter 2 - Intelligent Agents (slides) <small>aima.cs.berkeley.edu ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/rational">在图谱看关系 ↗</a><a href="#group-agent-1">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-agent-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-agent-2" aria-label="本组链接 · 内部怎样选动作">02</a><i></i>5 个节点</div>
+      <h2>内部怎样选动作</h2>
+      <div class="analysis">
+      <h3 class="essay-title">同一台扫地机，里面能装几种决策方式？</h3>
+      <p>即时反应、状态估计、目标搜索、偏好权衡和经验更新可以分工。每一种都回答了不同的问题。</p>
+      <div class="scene"><h4>举个例子</h4><p>碰到墙就停是反应，记住哪间房扫过是状态，先扫客厅还是先回去充电则要比较目标与代价。</p></div>
+      <h4>近期进展</h4><p>今天的长任务运行框架常把快速限制交给固定规则，把较慢的规划交给模型。</p>
+      <div class="further"><a href="agent.html#node-reflex">简单反射型</a><a href="agent.html#node-utility">效用导向型</a><a href="agent.html#node-adaptive">学习型智能体</a><a href="harness.html#node-harness">Agent Harness 智能体运行框架</a><a href="govern.html#node-guardtools">工具级策略检查</a></div>
+      <h4>我的判断</h4><p>把最便宜、最可靠的判断留在离动作最近的地方，通常能减少等待。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>更可能普及的做法是按难度选择决策方式。若普通请求走更短的固定路径后，省出的预算能减少难题失误，就有了可量化的收益。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>001</i><a href="https://aima.cs.berkeley.edu/slides-pdf/chapter02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, Chapter 2 - Intelligent Agents (slides) <small>aima.cs.berkeley.edu ↗</small></a></li><li><i>002</i><a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, 4e, Chapter 2 - Intelligent Agents <small>aima.cs.berkeley.edu ↗</small></a></li><li><i>388</i><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">Effective harnesses for long-running agents <small>anthropic.com ↗</small></a></li><li><i>320</i><a href="https://openai.com/index/unlocking-the-codex-harness/" target="_blank" rel="noopener noreferrer">Unlocking the Codex harness: how we built the App Server <small>openai.com ↗</small></a></li><li><i>426</i><a href="https://openai.github.io/openai-agents-python/guardrails/" target="_blank" rel="noopener noreferrer">Guardrails - OpenAI Agents SDK <small>openai.github.io ↗</small></a></li><li><i>429</i><a href="https://docs.langchain.com/oss/python/langchain/guardrails" target="_blank" rel="noopener noreferrer">Guardrails - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-reflex" data-listing>
+      <div class="mark"><a href="#node-reflex" aria-label="本篇链接 · 简单反射型">01.2.01</a><i></i>跨期 · 架构<button type="button" aria-label="复制简单反射型的链接" data-copy="#node-reflex">复制链接</button></div>
+      <h3><a href="#node-reflex">简单反射型</a></h3>
+      <h4 class="essay-title">只看眼前一刻，什么时候已经足够？</h4>
+      <p>简单反射把观察直接接到动作上，像一张很短的“如果……就……”表。省掉记忆与推演，响应可以非常快。它成立的前提是此刻的读数已经包含决策所需的关键差别。</p>
+      <div class="scene"><h5>举个例子</h5><p>自动门感应到有人靠近便打开，规则通常很好用。若感应器只能看到门口一小块地方，轮椅使用者离开感应区时可能仍在门缝中。这时“没人”这个读数就不足以支持立即关门。</p></div>
+      <dl><dt>核心机制</dt><dd>只按当前观察匹配条件与动作，在可见信息充足时快速响应。</dd><dt>适用边界</dt><dd>若两个隐藏状态具有相同表象却需要相反动作，只看当前观察就会选错。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="agent.html#node-stateful">基于模型的反射型</a><a href="control.html#node-subsumption">包容架构 Subsumption</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>001</i><a href="https://aima.cs.berkeley.edu/slides-pdf/chapter02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, Chapter 2 - Intelligent Agents (slides) <small>aima.cs.berkeley.edu ↗</small></a></li><li><i>002</i><a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, 4e, Chapter 2 - Intelligent Agents <small>aima.cs.berkeley.edu ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/reflex">在图谱看关系 ↗</a><a href="#group-agent-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-stateful" data-listing>
+      <div class="mark"><a href="#node-stateful" aria-label="本篇链接 · 基于模型的反射型">01.2.02</a><i></i>跨期 · 架构<button type="button" aria-label="复制基于模型的反射型的链接" data-copy="#node-stateful">复制链接</button></div>
+      <h3><a href="#node-stateful">基于模型的反射型</a></h3>
+      <h4 class="essay-title">看不见的事情，机器怎样记在心里？</h4>
+      <p>内部状态像一幅不断修订的草图。系统根据刚才做过的动作推测现在的情形，再使用新读数校正草图。即使传感器一时看不见某件事，决策也能利用先前的信息。</p>
+      <div class="scene"><h5>举个例子</h5><p>扫地机刚离开厨房，摄像头只看见走廊。它仍记得厨房已清扫，于是转向卧室。若中途被人抱到另一个楼层，旧地图就可能误导它，需要重新定位后再决定往哪走。</p></div>
+      <dl><dt>核心机制</dt><dd>结合过去内部状态、新观测和动作效果，估计当前环境再选择响应。</dd><dt>适用边界</dt><dd>这里的“模型”指对状态变化的描述，可以完全由规则实现。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="agent.html#node-reflex">简单反射型</a><a href="learning.html#node-pomdp">POMDP 部分可观测决策</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>001</i><a href="https://aima.cs.berkeley.edu/slides-pdf/chapter02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, Chapter 2 - Intelligent Agents (slides) <small>aima.cs.berkeley.edu ↗</small></a></li><li><i>002</i><a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, 4e, Chapter 2 - Intelligent Agents <small>aima.cs.berkeley.edu ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/stateful">在图谱看关系 ↗</a><a href="#group-agent-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-goaldirected" data-listing>
+      <div class="mark"><a href="#node-goaldirected" aria-label="本篇链接 · 目标导向型">01.2.03</a><i></i>跨期 · 架构<button type="button" aria-label="复制目标导向型的链接" data-copy="#node-goaldirected">复制链接</button></div>
+      <h3><a href="#node-goaldirected">目标导向型</a></h3>
+      <h4 class="essay-title">同一张地图，为什么能支持不同任务？</h4>
+      <p>目标导向系统把想要达到的状态单独表示。遇到岔路时，它可以先在心里试走几条路，比较哪些动作会让目标变得可达。换一个目标，原来的地图和动作规则仍有用。</p>
+      <div class="scene"><h5>举个例子</h5><p>送餐机器人原定把餐送到大厅，顾客临时改到二楼。它沿用“电梯能换楼层、门禁需要凭证”的知识，重新寻找一条路。电梯停运时，还要判断目标是否暂时无法实现。</p></div>
+      <dl><dt>核心机制</dt><dd>依据目标状态判断候选行动的后果，可通过搜索或规划选择动作。</dd><dt>适用边界</dt><dd>当多种路径都能达到目标时，还需其他标准区分成本和风险。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="control.html#node-strips">STRIPS 动作模型</a><a href="agent.html#node-utility">效用导向型</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>001</i><a href="https://aima.cs.berkeley.edu/slides-pdf/chapter02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, Chapter 2 - Intelligent Agents (slides) <small>aima.cs.berkeley.edu ↗</small></a></li><li><i>002</i><a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, 4e, Chapter 2 - Intelligent Agents <small>aima.cs.berkeley.edu ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/goaldirected">在图谱看关系 ↗</a><a href="#group-agent-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-utility" data-listing>
+      <div class="mark"><a href="#node-utility" aria-label="本篇链接 · 效用导向型">01.2.04</a><i></i>跨期 · 架构<button type="button" aria-label="复制效用导向型的链接" data-copy="#node-utility">复制链接</button></div>
+      <h3><a href="#node-utility">效用导向型</a></h3>
+      <h4 class="essay-title">两条路都能到，为什么还需要效用？</h4>
+      <p>目标只告诉我们哪些结果合格，效用则表达不同结果有多值得。把每种可能结果的价值按其发生概率加权，就能在速度、舒适度和不确定性之间做有依据的取舍。</p>
+      <div class="scene"><h5>举个例子</h5><p>去机场有两条路。高速通常三十分钟，偶尔堵到九十分钟，地铁稳定五十分钟。普通出游可能偏爱高速，赶一班错过就要等两天的航班时，误机的代价足以让地铁更有吸引力。</p></div>
+      <dl><dt>核心机制</dt><dd>用效用函数比较结果的偏好，在有不确定性时权衡多种可能后果。</dd><dt>适用边界</dt><dd>效用定义遗漏的目标不会自动得到满足，必须核对优化标准。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="learning.html#node-mdp">MDP 马尔可夫决策过程</a><a href="language.html#node-preferences">人类偏好学习</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>001</i><a href="https://aima.cs.berkeley.edu/slides-pdf/chapter02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, Chapter 2 - Intelligent Agents (slides) <small>aima.cs.berkeley.edu ↗</small></a></li><li><i>002</i><a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, 4e, Chapter 2 - Intelligent Agents <small>aima.cs.berkeley.edu ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/utility">在图谱看关系 ↗</a><a href="#group-agent-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-adaptive" data-listing>
+      <div class="mark"><a href="#node-adaptive" aria-label="本篇链接 · 学习型智能体">01.2.05</a><i></i>跨期 · 架构<button type="button" aria-label="复制学习型智能体的链接" data-copy="#node-adaptive">复制链接</button></div>
+      <h3><a href="#node-adaptive">学习型智能体</a></h3>
+      <h4 class="essay-title">怎样分辨一次碰巧做对和真正学会？</h4>
+      <p>学习型智能体会利用反馈改变下一次决策。行动者负责尝试，评价者告诉它结果好坏，学习过程据此更新选择办法。有时还要主动试一条陌生路线，才能知道旧办法是不是最好。</p>
+      <div class="scene"><h5>举个例子</h5><p>外卖骑手连续几次在午高峰遇到学校门口堵车，系统便调高这一路段午间的预计耗时。下周换一笔订单，它仍会绕开这里。若只在这次聊天里提醒“别走校门”，跨任务的改进就无从谈起。</p></div>
+      <dl><dt>核心机制</dt><dd>根据经验反馈改进后续表现，区分行动、评价、学习和探索等职能。</dd><dt>适用边界</dt><dd>学习可以改变策略、经验库或其他组件，需指出到底更新了什么。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="learning.html#node-q">Q-learning</a><a href="loop.html#node-reflexion">Reflexion 反思记忆</a><a href="training.html#node-agentlightning">Agent Lightning 执行训练解耦</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>001</i><a href="https://aima.cs.berkeley.edu/slides-pdf/chapter02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, Chapter 2 - Intelligent Agents (slides) <small>aima.cs.berkeley.edu ↗</small></a></li><li><i>002</i><a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap02.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence: A Modern Approach, 4e, Chapter 2 - Intelligent Agents <small>aima.cs.berkeley.edu ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/adaptive">在图谱看关系 ↗</a><a href="#group-agent-2">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-agent-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-agent-3" aria-label="本组链接 · 从逻辑程序到多智能体平台">03</a><i></i>3 个节点</div>
+      <h2>从逻辑程序到多智能体平台</h2>
+      <div class="analysis">
+      <h3 class="essay-title">为什么有了自然语言，还要保留显式计划？</h3>
+      <p>显式计划把触发条件、执行次序和失败出口写清。解释器负责运行，通信平台负责把事件交给合适的对象。</p>
+      <div class="scene"><h4>举个例子</h4><p>仓库缺货时先查邻库，查不到再联系采购。规则可以审阅，运行日志也能解释是哪条条件触发了补货。</p></div>
+      <h4>近期进展</h4><p>图编排和跨智能体协议让人重新遇到计划库、服务发现和消息语义这些老问题。</p>
+      <div class="further"><a href="agent.html#node-agentspeak">AgentSpeak(L) 逻辑编程</a><a href="agent.html#node-jade">JADE 与 FIPA 消息</a><a href="agent.html#node-jason">Jason 解释器</a><a href="workflow.html#node-graph">LangGraph 有状态图</a><a href="protocol.html#node-a2av1">A2A 1.0 版本协商</a></div>
+      <h4>我的判断</h4><p>容易出错的地方常在一条消息究竟表示请求、承诺还是完成。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计对话与结构化事件会并存。若任务能被另一套实现接手而无须重读聊天记录，这条路线就有实际收益。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>003</i><a href="https://doi.org/10.1007/BFb0031845" target="_blank" rel="noopener noreferrer">AgentSpeak(L): BDI agents speak out in a logical computable language <small>doi 10.1007/BFb0031845 ↗</small></a></li><li><i>004</i><a href="https://doi.org/10.1002/9780470058411" target="_blank" rel="noopener noreferrer">Developing Multi-Agent Systems with JADE <small>doi 10.1002/9780470058411 ↗</small></a></li><li><i>005</i><a href="https://doi.org/10.1002/9780470061848" target="_blank" rel="noopener noreferrer">Programming Multi-Agent Systems in AgentSpeak using Jason <small>doi 10.1002/9780470061848 ↗</small></a></li><li><i>006</i><a href="https://jason-lang.github.io/" target="_blank" rel="noopener noreferrer">Jason, a BDI agent programming language <small>jason-lang.github.io ↗</small></a></li><li><i>155</i><a href="https://blog.langchain.com/langgraph/" target="_blank" rel="noopener noreferrer">LangGraph <small>blog.langchain.com ↗</small></a></li><li><i>156</i><a href="https://docs.langchain.com/oss/python/langgraph/graph-api" target="_blank" rel="noopener noreferrer">Graph API overview - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>250</i><a href="https://a2a-protocol.org/latest/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/" target="_blank" rel="noopener noreferrer">A2A Protocol Ships v1.0 <small>a2a-protocol.org ↗</small></a></li><li><i>245</i><a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener noreferrer">Agent2Agent (A2A) Protocol Specification v1.0 <small>a2a-protocol.org ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-agentspeak" data-listing>
+      <div class="mark"><a href="#node-agentspeak" aria-label="本篇链接 · AgentSpeak(L) 逻辑编程">01.3.01</a><i></i>1996 · 语言<button type="button" aria-label="复制AgentSpeak(L) 逻辑编程的链接" data-copy="#node-agentspeak">复制链接</button></div>
+      <h3><a href="#node-agentspeak">AgentSpeak(L) 逻辑编程</a></h3>
+      <h4 class="essay-title">一句“想做到”，怎样变成可执行的程序？</h4>
+      <p>AgentSpeak 把触发事件、当前信念和计划正文连起来。新目标来了，先找能响应这个事件的计划，再检查适用条件，最后把选中的计划放进正在执行的意图里。</p>
+      <div class="scene"><h5>举个例子</h5><p>机器人收到“把书送给小陈”。它相信小陈在阅览室，便采用送往阅览室的计划。若途中收到闭馆通知，就要更新信念，转入联系收件人或另约时间的处理计划。</p></div>
+      <dl><dt>核心机制</dt><dd>用事件、信念、目标和计划库实现 BDI 风格的决策。</dd><dt>适用边界</dt><dd>计划集合来自显式程序。碰到未覆盖的目标要有失败处理方式。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="control.html#node-bdi">BDI 信念、愿望、意图</a><a href="agent.html#node-jason">Jason 解释器</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>003</i><a href="https://doi.org/10.1007/BFb0031845" target="_blank" rel="noopener noreferrer">AgentSpeak(L): BDI agents speak out in a logical computable language <small>doi 10.1007/BFb0031845 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/agentspeak">在图谱看关系 ↗</a><a href="#group-agent-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-jade" data-listing>
+      <div class="mark"><a href="#node-jade" aria-label="本篇链接 · JADE 与 FIPA 消息">01.3.02</a><i></i>2007 · 框架<button type="button" aria-label="复制JADE 与 FIPA 消息的链接" data-copy="#node-jade">复制链接</button></div>
+      <h3><a href="#node-jade">JADE 与 FIPA 消息</a></h3>
+      <h4 class="essay-title">一群软件助手怎么找到彼此？</h4>
+      <p>JADE 像一栋带通讯录、收发室和物业的办公楼。助手可以登记自己提供的服务、查找合作对象，并用带有明确交际意图的消息通信。平台还负责启动、管理和结束这些助手。</p>
+      <div class="scene"><h5>举个例子</h5><p>一家旅馆助手向目录登记“提供空房查询”。旅行助手按服务类型找到它并发出询问，旅馆回复房量。能找到对方和能读懂“这间房已替你保留”仍是两层约定，需要共同的业务语义。</p></div>
+      <dl><dt>核心机制</dt><dd>分布式平台围绕智能体生命周期、服务发现和标准消息组织交互。</dd><dt>适用边界</dt><dd>日期取专著年份。服务发现与消息交换在大语言模型兴起前就已存在。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collective.html#node-contract">合同网 Contract Net</a><a href="protocol.html#node-a2a">A2A 智能体互操作</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>004</i><a href="https://doi.org/10.1002/9780470058411" target="_blank" rel="noopener noreferrer">Developing Multi-Agent Systems with JADE <small>doi 10.1002/9780470058411 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/jade">在图谱看关系 ↗</a><a href="#group-agent-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-jason" data-listing>
+      <div class="mark"><a href="#node-jason" aria-label="本篇链接 · Jason 解释器">01.3.03</a><i></i>2007 · 框架<button type="button" aria-label="复制Jason 解释器的链接" data-copy="#node-jason">复制链接</button></div>
+      <h3><a href="#node-jason">Jason 解释器</a></h3>
+      <h4 class="essay-title">计划库写好以后，谁来让它跑起来？</h4>
+      <p>Jason 为扩展的 AgentSpeak 提供解释执行环境。它处理新事件，更新信念，从适用计划中作选择，并让已有意图继续推进。这样多条尚未完成的工作可以交替向前。</p>
+      <div class="scene"><h5>举个例子</h5><p>图书馆助手正在核对还书清单，收到预约通知后又有了“保留这本书”的目标。解释器按选择策略安排两件事的下一步。若书已经破损，程序得有对应的例外计划，解释器不会凭空补齐馆规。</p></div>
+      <dl><dt>核心机制</dt><dd>在扩展的 AgentSpeak 语义上运行计划、事件处理与多智能体通信。</dd><dt>适用边界</dt><dd>此处采用专著年份。模型驱动的自由规划与预定义计划库各有适用场景。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="agent.html#node-agentspeak">AgentSpeak(L) 逻辑编程</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>005</i><a href="https://doi.org/10.1002/9780470061848" target="_blank" rel="noopener noreferrer">Programming Multi-Agent Systems in AgentSpeak using Jason <small>doi 10.1002/9780470061848 ↗</small></a></li><li><i>006</i><a href="https://jason-lang.github.io/" target="_blank" rel="noopener noreferrer">Jason, a BDI agent programming language <small>jason-lang.github.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/jason">在图谱看关系 ↗</a><a href="#group-agent-3">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-agent-4" class="sub" data-listing>
+      <div class="mark"><a href="#group-agent-4" aria-label="本组链接 · 从受限语言环境到任务型助手">04</a><i></i>4 个节点</div>
+      <h2>从受限语言环境到任务型助手</h2>
+      <div class="analysis">
+      <h3 class="essay-title">一句口语怎样落到真实动作上？</h3>
+      <p>语言接口先把指代、时间和对象落实，再匹配服务能力。开放表达和有限动作可以并存。</p>
+      <div class="scene"><h4>举个例子</h4><p>用户说“把明早那个会往后挪”。日历里有两个会，先问是哪一个，比直接生成精致的确认邮件更重要。</p></div>
+      <h4>近期进展</h4><p>实时语音系统进一步要求处理打断，工具调用还要跟上用户临时改口。</p>
+      <div class="further"><a href="agent.html#node-shrdlu">SHRDLU 积木世界</a><a href="agent.html#node-siri">Siri 语音任务助手</a><a href="agent.html#node-rasa">Rasa NLU 与对话管理</a><a href="agent.html#node-alexa">Alexa 自定义技能</a><a href="interface.html#node-live">实时输入与打断处理</a></div>
+      <h4>我的判断</h4><p>真正难的是决定哪一句已经足够稳定，可以开始产生外部影响。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>未来语音助手可能更明确地区分预览、确认与提交。可以用半句话中途改口来检查它有没有误操作。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>007</i><a href="https://doi.org/10.1016/0010-0285(72)90002-3" target="_blank" rel="noopener noreferrer">Understanding natural language <small>doi 10.1016/0010-0285(72)90002-3 ↗</small></a></li><li><i>008</i><a href="https://www.apple.com/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/" target="_blank" rel="noopener noreferrer">Apple Launches iPhone 4S, iOS 5 &amp; iCloud <small>apple.com ↗</small></a></li><li><i>009</i><a href="https://arxiv.org/abs/1712.05181" target="_blank" rel="noopener noreferrer">Rasa: Open Source Language Understanding and Dialogue Management <small>arXiv 1712.05181 ↗</small></a></li><li><i>010</i><a href="https://rasa.com/docs/reference/primitives/flows" target="_blank" rel="noopener noreferrer">Business Logic with Flows - Rasa Documentation <small>rasa.com ↗</small></a></li><li><i>011</i><a href="https://developer.amazon.com/en-US/docs/alexa/custom-skills/understanding-custom-skills.html" target="_blank" rel="noopener noreferrer">Understand Custom Skills | Alexa Skills Kit <small>developer.amazon.com ↗</small></a></li><li><i>264</i><a href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/" target="_blank" rel="noopener noreferrer">How we built a realtime system for responsive voice AI in six months <small>openai.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-shrdlu" data-listing>
+      <div class="mark"><a href="#node-shrdlu" aria-label="本篇链接 · SHRDLU 积木世界">01.4.01</a><i></i>1972 · 系统<button type="button" aria-label="复制SHRDLU 积木世界的链接" data-copy="#node-shrdlu">复制链接</button></div>
+      <h3><a href="#node-shrdlu">SHRDLU 积木世界</a></h3>
+      <h4 class="essay-title">为什么一个小小的积木世界能展示语言理解？</h4>
+      <p>在这个微型世界里，词语可以指向具体物体，动词可以对应可检验的操作。“它”指谁取决于上一句提过什么，“能不能拿起”取决于积木上是否压着别的东西。</p>
+      <div class="scene"><h5>举个例子</h5><p>先说“找出红色方块”，再说“把它放到蓝色方块上”。若红块上还有一只小锥体，系统必须考虑先移开障碍。把场景换成杂乱的真实厨房，识别对象和理解动作便都难得多。</p></div>
+      <dl><dt>核心机制</dt><dd>在受限积木环境中把语言指代、推理和虚拟物体操作相连接。</dd><dt>适用边界</dt><dd>环境中对象和可行动作有限，迁移到开放环境需要新的表示与约束。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="control.html#node-eliza">ELIZA 模式对话</a><a href="control.html#node-shakey">Shakey 机器人</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>007</i><a href="https://doi.org/10.1016/0010-0285(72)90002-3" target="_blank" rel="noopener noreferrer">Understanding natural language <small>doi 10.1016/0010-0285(72)90002-3 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/shrdlu">在图谱看关系 ↗</a><a href="#group-agent-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-siri" data-listing>
+      <div class="mark"><a href="#node-siri" aria-label="本篇链接 · Siri 语音任务助手">01.4.02</a><i></i>2011.10 · 产品<button type="button" aria-label="复制Siri 语音任务助手的链接" data-copy="#node-siri">复制链接</button></div>
+      <h3><a href="#node-siri">Siri 语音任务助手</a></h3>
+      <h4 class="essay-title">“明早叫我起床”里藏着几道工序？</h4>
+      <p>语音任务助手要先把声音转成可以处理的请求，再确定用户想做什么、时间指哪一天，最后把参数交给系统服务。人听到的是一句自然回答，任务结果却保存在闹钟或提醒应用中。</p>
+      <div class="scene"><h5>举个例子</h5><p>周五深夜说“明天七点提醒我带伞”。识别出七点还不够，助手得算出本地日期，创建正确的提醒，再依据服务回执告诉用户。验证办法很简单，打开提醒列表看那条记录是否真的存在。</p></div>
+      <dl><dt>核心机制</dt><dd>识别自然语言请求，借系统服务完成信息查询和提醒等任务。</dd><dt>适用边界</dt><dd>任务集合受当时可接入的服务限制，语音只是交互模态。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="agent.html#node-rasa">Rasa NLU 与对话管理</a><a href="interface.html#node-voice">实时语音与工具调用</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>008</i><a href="https://www.apple.com/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/" target="_blank" rel="noopener noreferrer">Apple Launches iPhone 4S, iOS 5 &amp; iCloud <small>apple.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/siri">在图谱看关系 ↗</a><a href="#group-agent-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-rasa" data-listing>
+      <div class="mark"><a href="#node-rasa" aria-label="本篇链接 · Rasa NLU 与对话管理">01.4.03</a><i></i>2017.12 · 框架<button type="button" aria-label="复制Rasa NLU 与对话管理的链接" data-copy="#node-rasa">复制链接</button></div>
+      <h3><a href="#node-rasa">Rasa NLU 与对话管理</a></h3>
+      <h4 class="essay-title">为什么一句“换成周五”也能被理解？</h4>
+      <p>对话管理保留了前面几轮积累的任务状态。语言理解模块提取意图和关键信息，策略根据已有槽位判断是补问、修改，还是调用后端。短短一句话可以只更新其中一个字段。</p>
+      <div class="scene"><h5>举个例子</h5><p>用户先说“帮我订周四去上海的票”，接着说“换成周五”。系统保留目的地，只改日期，随后询问缺失的出发地。如果前一轮已经完成出票，同样一句话就应该进入改签流程。</p></div>
+      <dl><dt>核心机制</dt><dd>把意图、实体等语言理解结果交给有状态的对话策略来选择下一步。</dd><dt>适用边界</dt><dd>结构明确的流程可追踪，开放任务需要额外规划或工具发现。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="workflow.html#node-router">Routing 条件路由</a><a href="language.html#node-chatgpt">ChatGPT 多轮助手</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>009</i><a href="https://arxiv.org/abs/1712.05181" target="_blank" rel="noopener noreferrer">Rasa: Open Source Language Understanding and Dialogue Management <small>arXiv 1712.05181 ↗</small></a></li><li><i>010</i><a href="https://rasa.com/docs/reference/primitives/flows" target="_blank" rel="noopener noreferrer">Business Logic with Flows - Rasa Documentation <small>rasa.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/rasa">在图谱看关系 ↗</a><a href="#group-agent-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-alexa" data-listing>
+      <div class="mark"><a href="#node-alexa" aria-label="本篇链接 · Alexa 自定义技能">01.4.04</a><i></i>跨期 · 接口<button type="button" aria-label="复制Alexa 自定义技能的链接" data-copy="#node-alexa">复制链接</button></div>
+      <h3><a href="#node-alexa">Alexa 自定义技能</a></h3>
+      <h4 class="essay-title">语音助手说的“技能”，到底放在哪里？</h4>
+      <p>一项 Alexa 自定义技能通常包含对话入口、能识别的意图、要填入的参数，以及真正办理业务的服务。平台把多种自然说法整理成结构化请求，由技能服务决定返回什么。</p>
+      <div class="scene"><h5>举个例子</h5><p>给公交查询做一项技能。“下一班几时来”和“还要等多久”都可映射到到站查询，站名和线路填进槽位。服务拿到班次数据后组织答复。如果没有接通实时数据，换十种问法也不能得到真实到站时间。</p></div>
+      <dl><dt>核心机制</dt><dd>把用户话语映射成意图与槽位，通过服务处理请求并返回结果。</dd><dt>适用边界</dt><dd>语音平台中的技能通常定义可交互服务，与文件化 Agent Skills 的装载机制不同。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="skill.html#node-skill">Agent Skills 技能包</a><a href="agent.html#node-rasa">Rasa NLU 与对话管理</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>011</i><a href="https://developer.amazon.com/en-US/docs/alexa/custom-skills/understanding-custom-skills.html" target="_blank" rel="noopener noreferrer">Understand Custom Skills | Alexa Skills Kit <small>developer.amazon.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/alexa">在图谱看关系 ↗</a><a href="#group-agent-4">回看分支分析 ↑</a></div>
+    </article>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="base.html"><small>← 上一章</small>决策与模型基础</a><a href="control.html"><small>下一章 →</small>经典智能体与规划</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

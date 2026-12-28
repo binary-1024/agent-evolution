@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>状态、持久执行与托管 · Agent Atlas 研读手册</title><meta name="description" content="断线以后，哪一份记录说了算？ 一个长任务同时生活在几处。对话记着用户要什么，运行器记着走到哪一步，工作区放着半成品，外部系统保存真正发生的交易。恢复时先确定每一种事实由谁负责，再把几处记录对齐。恢复了流畅的对话，只能…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/runtime.html"><meta property="og:title" content="状态、持久执行与托管 · Agent Atlas 研读手册"><meta property="og:description" content="断线以后，哪一份记录说了算？ 一个长任务同时生活在几处。对话记着用户要什么，运行器记着走到哪一步，工作区放着半成品，外部系统保存真正发生的交易。恢复时先确定每一种事实由谁负责，再把几处记录对齐。恢复了流畅的对话，只能…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/runtime.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="ops"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-runtime">状态、持久执行与托管</a><a class="group-link" href="#group-runtime-1">01　状态的边界</a><a class="note-link" href="#node-session">Session 与 Thread</a><a class="note-link" href="#node-checkpoint">Checkpoint 状态检查点</a><a class="note-link" href="#node-interrupt">Interrupt 中断与恢复</a><a class="note-link" href="#node-timetravel">历史回放与状态分叉</a><a class="group-link" href="#group-runtime-2">02　副作用与故障恢复</a><a class="note-link" href="#node-compensate">Saga 补偿事务</a><a class="note-link" href="#node-replay">持久执行 Durable Execution</a><a class="note-link" href="#node-idempotent">幂等调用与去重</a><a class="note-link" href="#node-cancel">任务状态与取消</a><a class="group-link" href="#group-runtime-3">03　隔离执行与基础设施</a><a class="note-link" href="#node-aios">AIOS 智能体操作系统</a><a class="note-link" href="#node-sandbox">沙箱文件与网络边界</a><a class="note-link" href="#node-managed">Claude Managed Agents</a><a class="note-link" href="#node-agentapi">OpenAI Agents API</a><a class="note-link" href="#node-compute">控制器与计算沙箱</a><a class="note-link" href="#node-agentcore">Amazon Bedrock AgentCore</a><a class="note-link" href="#node-artifacts">Artifact 结果交付</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-runtime">状态、持久执行与托管</a><a class="group-link" href="#group-runtime-1">01　状态的边界</a><a class="note-link" href="#node-session">Session 与 Thread</a><a class="note-link" href="#node-checkpoint">Checkpoint 状态检查点</a><a class="note-link" href="#node-interrupt">Interrupt 中断与恢复</a><a class="note-link" href="#node-timetravel">历史回放与状态分叉</a><a class="group-link" href="#group-runtime-2">02　副作用与故障恢复</a><a class="note-link" href="#node-compensate">Saga 补偿事务</a><a class="note-link" href="#node-replay">持久执行 Durable Execution</a><a class="note-link" href="#node-idempotent">幂等调用与去重</a><a class="note-link" href="#node-cancel">任务状态与取消</a><a class="group-link" href="#group-runtime-3">03　隔离执行与基础设施</a><a class="note-link" href="#node-aios">AIOS 智能体操作系统</a><a class="note-link" href="#node-sandbox">沙箱文件与网络边界</a><a class="note-link" href="#node-managed">Claude Managed Agents</a><a class="note-link" href="#node-agentapi">OpenAI Agents API</a><a class="note-link" href="#node-compute">控制器与计算沙箱</a><a class="note-link" href="#node-agentcore">Amazon Bedrock AgentCore</a><a class="note-link" href="#node-artifacts">Artifact 结果交付</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-runtime" class="chapter" data-listing>
+        <div class="mark">分支 21<i aria-hidden="true"></i><a href="ops.html">运行与治理</a><a class="source-map" href="../#topics/ops/runtime">查看原树 ↗</a></div>
+        <h1>状态、持久执行与托管</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">断线以后，哪一份记录说了算？</h2>
+      <p>一个长任务同时生活在几处。对话记着用户要什么，运行器记着走到哪一步，工作区放着半成品，外部系统保存真正发生的交易。恢复时先确定每一种事实由谁负责，再把几处记录对齐。恢复了流畅的对话，只能说明第一处接上了。</p>
+      <div class="scene"><h3>举个例子</h3><p>帮同事订两张车票，付款后网络中断。会话里最后一句是“准备付款”，铁路系统可能已经出票。先按订单号查结果，有票就取回凭证，确认失败再重试。若只买到一张，还要按事先约定决定保留、退订或请人选择。</p></div>
+      <h3>近期进展</h3><p>Claude Managed Agents 在 2026 年 4 月介绍了会话、执行循环与计算环境的拆分。7 月的 MCP Tasks 扩展让耗时工具调用能凭任务标识继续交互。9 月，OpenAI Agents API 公测把调度和恢复等职责放进托管环境。</p>
+      <div class="further"><a href="runtime.html#node-checkpoint">Checkpoint 状态检查点</a><a href="runtime.html#node-replay">持久执行 Durable Execution</a><a href="runtime.html#node-idempotent">幂等调用与去重</a><a href="runtime.html#node-managed">Claude Managed Agents</a><a href="protocol.html#node-mcptask">MCP Tasks 扩展</a><a href="runtime.html#node-agentapi">OpenAI Agents API</a></div>
+      <h3>我的判断</h3><p>我会故意选择最难的时点拔掉网线，即对端刚完成、本地还没记下回执的瞬间。这里最能看出系统究竟保存了恢复所需的证据，还是仅保存了看似完整的日志。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计长任务服务会公开更细的恢复承诺。检验时分别重启控制器、回收计算环境、让审批晚到一天，记录重做了几步、是否重复扣费、产物还能否打开。</p>
+      <details class="references"><summary>延伸资料<span>11</span></summary><ol><li><i>369</i><a href="https://docs.langchain.com/oss/python/langgraph/persistence" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>370</i><a href="https://docs.langchain.com/oss/python/langgraph/durable-execution" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>375</i><a href="https://docs.langchain.com/oss/python/langgraph/functional-api" target="_blank" rel="noopener noreferrer">Functional API overview - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>376</i><a href="https://docs.temporal.io/workflow-execution" target="_blank" rel="noopener noreferrer">Temporal Workflow Execution overview | Temporal Documentation <small>docs.temporal.io ↗</small></a></li><li><i>377</i><a href="https://docs.temporal.io/activity-definition" target="_blank" rel="noopener noreferrer">Activity Definition | Temporal Documentation <small>docs.temporal.io ↗</small></a></li><li><i>125</i><a href="https://www.anthropic.com/research/managed-agents" target="_blank" rel="noopener noreferrer">Scaling Managed Agents with stable interfaces <small>anthropic.com ↗</small></a></li><li><i>382</i><a href="https://platform.claude.com/docs/en/managed-agents/overview" target="_blank" rel="noopener noreferrer">Claude Managed Agents overview <small>platform.claude.com ↗</small></a></li><li><i>241</i><a href="https://modelcontextprotocol.io/extensions/tasks/overview" target="_blank" rel="noopener noreferrer">MCP Tasks - Official extension <small>modelcontextprotocol.io ↗</small></a></li><li><i>237</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noopener noreferrer">MCP 2026-07-28 - Key changes <small>modelcontextprotocol.io ↗</small></a></li><li><i>383</i><a href="https://openai.com/index/introducing-the-agents-api/" target="_blank" rel="noopener noreferrer">Introducing the Agents API <small>openai.com ↗</small></a></li><li><i>384</i><a href="https://developers.openai.com/api/docs/guides/agents-api/overview" target="_blank" rel="noopener noreferrer">OpenAI Agents API - Overview <small>developers.openai.com ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-runtime-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-runtime-1" aria-label="本组链接 · 状态的边界">01</a><i></i>4 个节点</div>
+      <h2>状态的边界</h2>
+      <div class="analysis">
+      <h3 class="essay-title">把昨天的工作接回来，要保存哪些东西？</h3>
+      <p>线程提供身份，检查点给出流程位置，中断记录在等谁的答案，分叉让人保留旧路径做比较。它们描述的都是系统内部状态。</p>
+      <div class="scene"><h4>举个例子</h4><p>编辑把稿件送审后关机。次日打开同一会话，仍应看到待审的是第三稿。若作者已上传第四稿，旧批注不能直接当成新版批准。</p></div>
+      <h4>近期进展</h4><p>图运行器提供中断与历史分叉，托管会话把事件保存在临时进程之外，开发者有更多选择来决定恢复粒度。</p>
+      <div class="further"><a href="runtime.html#node-session">Session 与 Thread</a><a href="runtime.html#node-checkpoint">Checkpoint 状态检查点</a><a href="runtime.html#node-interrupt">Interrupt 中断与恢复</a><a href="runtime.html#node-timetravel">历史回放与状态分叉</a><a href="runtime.html#node-managed">Claude Managed Agents</a></div>
+      <h4>我的判断</h4><p>待办事项必须和它对应的版本放在一起。只有一句“同意”，无法识别同意了什么。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计更常看到暂停时记录输入版本，恢复时先查变更。可以用审批中途替换文件来测试它。</p>
+      <details class="references"><summary>延伸资料<span>9</span></summary><ol><li><i>368</i><a href="https://openai.github.io/openai-agents-python/sessions/" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK - Sessions <small>openai.github.io ↗</small></a></li><li><i>369</i><a href="https://docs.langchain.com/oss/python/langgraph/persistence" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>321</i><a href="https://developers.openai.com/codex/app-server" target="_blank" rel="noopener noreferrer">Codex App Server | ChatGPT Learn <small>developers.openai.com ↗</small></a></li><li><i>370</i><a href="https://docs.langchain.com/oss/python/langgraph/durable-execution" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>371</i><a href="https://docs.langchain.com/oss/python/langgraph/interrupts" target="_blank" rel="noopener noreferrer">Interrupts - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>372</i><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/" target="_blank" rel="noopener noreferrer">Human-in-the-loop - OpenAI Agents SDK <small>openai.github.io ↗</small></a></li><li><i>373</i><a href="https://docs.langchain.com/oss/python/langgraph/use-time-travel" target="_blank" rel="noopener noreferrer">Use time-travel - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>125</i><a href="https://www.anthropic.com/research/managed-agents" target="_blank" rel="noopener noreferrer">Scaling Managed Agents with stable interfaces <small>anthropic.com ↗</small></a></li><li><i>382</i><a href="https://platform.claude.com/docs/en/managed-agents/overview" target="_blank" rel="noopener noreferrer">Claude Managed Agents overview <small>platform.claude.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-session" data-listing>
+      <div class="mark"><a href="#node-session" aria-label="本篇链接 · Session 与 Thread">21.1.01</a><i></i>跨期 · 工程<button type="button" aria-label="复制Session 与 Thread的链接" data-copy="#node-session">复制链接</button></div>
+      <h3><a href="#node-session">Session 与 Thread</a></h3>
+      <h4 class="essay-title">同一段对话，背后一定是同一台机器吗？</h4>
+      <p>会话标识像档案号，把多轮输入、工具结果和任务进度串在一起。下一次请求到来时，服务可以按这个号码找回已保存的记录，选择其中一部分交给模型继续处理。</p>
+      <div class="scene"><h5>举个例子</h5><p>电话客服换了班，你报出工单号，新同事就能查到上次的沟通。如果旧同事只把一项承诺记在自己手边的便签上，接班者即使查到了正确工单也无从得知。</p></div>
+      <dl><dt>核心机制</dt><dd>按会话或线程标识组织多轮消息和任务状态，允许跨请求续接。</dd><dt>适用边界</dt><dd>相同标识不保证同一个后台进程一直存活。恢复依赖实际持久化内容。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="memory.html#node-short">短期状态与工作记忆</a><a href="runtime.html#node-managed">Claude Managed Agents</a></aside>
+      <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>368</i><a href="https://openai.github.io/openai-agents-python/sessions/" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK - Sessions <small>openai.github.io ↗</small></a></li><li><i>369</i><a href="https://docs.langchain.com/oss/python/langgraph/persistence" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>321</i><a href="https://developers.openai.com/codex/app-server" target="_blank" rel="noopener noreferrer">Codex App Server | ChatGPT Learn <small>developers.openai.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/session">在图谱看关系 ↗</a><a href="#group-runtime-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-checkpoint" data-listing>
+      <div class="mark"><a href="#node-checkpoint" aria-label="本篇链接 · Checkpoint 状态检查点">21.1.02</a><i></i>跨期 · 工程<button type="button" aria-label="复制Checkpoint 状态检查点的链接" data-copy="#node-checkpoint">复制链接</button></div>
+      <h3><a href="#node-checkpoint">Checkpoint 状态检查点</a></h3>
+      <h4 class="essay-title">存档时，除了做到哪儿，还要记住什么？</h4>
+      <p>运行图在可恢复的位置保存当前数据，以及接下来有哪些步骤可以执行。有些分支已经完成，另一些仍在等输入。保留这份待办关系，恢复后才知道要继续哪几条线。</p>
+      <div class="scene"><h5>举个例子</h5><p>一本书分给三人校对，两人已经交回修改，一人在等作者确认。存档要记下各章版本和待答问题。只记“完成三分之二”，接班编辑仍要逐一打听。</p></div>
+      <dl><dt>核心机制</dt><dd>在图运行的边界保存状态快照、待执行节点和元数据。</dd><dt>适用边界</dt><dd>流程快照不会自动包含外部系统状态，数据库和文件可能早已变化。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="runtime.html#node-replay">持久执行 Durable Execution</a><a href="coding.html#node-ccresume">代码检查点与回退</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>369</i><a href="https://docs.langchain.com/oss/python/langgraph/persistence" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>370</i><a href="https://docs.langchain.com/oss/python/langgraph/durable-execution" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/checkpoint">在图谱看关系 ↗</a><a href="#group-runtime-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-interrupt" data-listing>
+      <div class="mark"><a href="#node-interrupt" aria-label="本篇链接 · Interrupt 中断与恢复">21.1.03</a><i></i>跨期 · 工程<button type="button" aria-label="复制Interrupt 中断与恢复的链接" data-copy="#node-interrupt">复制链接</button></div>
+      <h3><a href="#node-interrupt">Interrupt 中断与恢复</a></h3>
+      <h4 class="essay-title">等人签字的两天里，需要一直开着程序吗？</h4>
+      <p>遇到必须由外部回答的问题时，可以把等待原因、待确认内容和流程状态写下来，释放正在占用的资源。回复到达后，运行器把答案带回正确的暂停位置，重新进入后续流程。</p>
+      <div class="scene"><h5>举个例子</h5><p>订场地要负责人选日期，助手列出周六和周日后暂停。两天后收到“周六”，应先核对原报价是否还有效。若重进这一段又寄了一封相同询问信，就说明暂停前的动作要去重。</p></div>
+      <dl><dt>核心机制</dt><dd>将需要外部输入的工作暂停，保存状态，收到人或系统的结果再续行。</dd><dt>适用边界</dt><dd>有些运行器会从节点开头重新执行，暂停前的写入要可识别。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="govern.html#node-hitl">人在回路 HITL</a><a href="runtime.html#node-replay">持久执行 Durable Execution</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>371</i><a href="https://docs.langchain.com/oss/python/langgraph/interrupts" target="_blank" rel="noopener noreferrer">Interrupts - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>372</i><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/" target="_blank" rel="noopener noreferrer">Human-in-the-loop - OpenAI Agents SDK <small>openai.github.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/interrupt">在图谱看关系 ↗</a><a href="#group-runtime-1">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-timetravel" data-listing>
+      <div class="mark"><a href="#node-timetravel" aria-label="本篇链接 · 历史回放与状态分叉">21.1.04</a><i></i>跨期 · 工程<button type="button" aria-label="复制历史回放与状态分叉的链接" data-copy="#node-timetravel">复制链接</button></div>
+      <h3><a href="#node-timetravel">历史回放与状态分叉</a></h3>
+      <h4 class="essay-title">回到上一步试另一条路，原来的结果还在吗？</h4>
+      <p>历史检查点允许观察当时信息，或从同一位置派生一条采用不同输入的新路径。两条路径可以分别保留，便于比较选择的影响。真正的业务系统有自己的时间线。</p>
+      <div class="scene"><h5>举个例子</h5><p>把上周的旅行方案从“住市中心”改成“住车站旁”，重新计算通勤费。这个分支可以和原方案比较，但上周已经付过的酒店订金不会随计算结果自行退回。</p></div>
+      <dl><dt>核心机制</dt><dd>从旧检查点观察、重新执行后续步骤或派生修改过的新分支。</dd><dt>适用边界</dt><dd>分叉的是运行状态。已经发送的消息和真实订单不会随之倒退。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="runtime.html#node-checkpoint">Checkpoint 状态检查点</a><a href="runtime.html#node-compensate">Saga 补偿事务</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>373</i><a href="https://docs.langchain.com/oss/python/langgraph/use-time-travel" target="_blank" rel="noopener noreferrer">Use time-travel - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/timetravel">在图谱看关系 ↗</a><a href="#group-runtime-1">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-runtime-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-runtime-2" aria-label="本组链接 · 副作用与故障恢复">02</a><i></i>4 个节点</div>
+      <h2>副作用与故障恢复</h2>
+      <div class="analysis">
+      <h3 class="essay-title">没收到回音，再按一次会怎样？</h3>
+      <p>外部请求可能已完成，也可能尚未到达。稳定的操作标识能让服务识别重试，状态查询帮助确认结果，补偿负责处理已经发生却需要改变的部分。</p>
+      <div class="scene"><h4>举个例子</h4><p>买联票时景区扣款成功，接驳车满座。重复购买景区票没有帮助，下一步应是改班次或申请退票，还要保留退票回执。</p></div>
+      <h4>近期进展</h4><p>持久执行框架记录已完成的步骤，任务协议提供长调用的查询方式。它们要和业务方的去重、取消及补偿规则配合。</p>
+      <div class="further"><a href="runtime.html#node-compensate">Saga 补偿事务</a><a href="runtime.html#node-replay">持久执行 Durable Execution</a><a href="runtime.html#node-idempotent">幂等调用与去重</a><a href="runtime.html#node-cancel">任务状态与取消</a><a href="protocol.html#node-mcptask">MCP Tasks 扩展</a></div>
+      <h4>我的判断</h4><p>“结果未知”值得单独占一个状态，太早写成失败会诱发危险的重复尝试。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>恢复界面有望把重放、补查和补偿分开显示。重复消息与迟到回执同时出现时，最终仍应只有一份有效订单。</p>
+      <details class="references"><summary>延伸资料<span>9</span></summary><ol><li><i>374</i><a href="https://doi.org/10.1145/38713.38742" target="_blank" rel="noopener noreferrer">Sagas <small>doi 10.1145/38713.38742 ↗</small></a></li><li><i>370</i><a href="https://docs.langchain.com/oss/python/langgraph/durable-execution" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>375</i><a href="https://docs.langchain.com/oss/python/langgraph/functional-api" target="_blank" rel="noopener noreferrer">Functional API overview - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>376</i><a href="https://docs.temporal.io/workflow-execution" target="_blank" rel="noopener noreferrer">Temporal Workflow Execution overview | Temporal Documentation <small>docs.temporal.io ↗</small></a></li><li><i>377</i><a href="https://docs.temporal.io/activity-definition" target="_blank" rel="noopener noreferrer">Activity Definition | Temporal Documentation <small>docs.temporal.io ↗</small></a></li><li><i>247</i><a href="https://a2a-protocol.org/latest/topics/life-of-a-task/" target="_blank" rel="noopener noreferrer">A2A - Life of a Task <small>a2a-protocol.org ↗</small></a></li><li><i>245</i><a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener noreferrer">Agent2Agent (A2A) Protocol Specification v1.0 <small>a2a-protocol.org ↗</small></a></li><li><i>241</i><a href="https://modelcontextprotocol.io/extensions/tasks/overview" target="_blank" rel="noopener noreferrer">MCP Tasks - Official extension <small>modelcontextprotocol.io ↗</small></a></li><li><i>237</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noopener noreferrer">MCP 2026-07-28 - Key changes <small>modelcontextprotocol.io ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-compensate" data-listing>
+      <div class="mark"><a href="#node-compensate" aria-label="本篇链接 · Saga 补偿事务">21.2.01</a><i></i>1987 · 理论<button type="button" aria-label="复制Saga 补偿事务的链接" data-copy="#node-compensate">复制链接</button></div>
+      <h3><a href="#node-compensate">Saga 补偿事务</a></h3>
+      <h4 class="essay-title">已经办成一半的事，怎样收尾？</h4>
+      <p>长事务可以拆成多笔各自提交的本地操作。后面的步骤失败时，根据业务关系给先前步骤安排相反或补救的动作。每次补救也会留下新记录，甚至可能再次失败。</p>
+      <div class="scene"><h5>举个例子</h5><p>办读书会先租教室，再订茶点。场地临时停用，可以取消尚未制作的订单，已烤好的点心却可能只能改送别处。不同损失需要各自的补救规则和责任人。</p></div>
+      <dl><dt>核心机制</dt><dd>将长事务拆成局部事务，在失败时为已完成步骤执行相应补偿。</dd><dt>适用边界</dt><dd>这里借用分布式系统原理。有些动作无法完全逆转，需设计人工处理路径。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="runtime.html#node-replay">持久执行 Durable Execution</a><a href="govern.html#node-hitl">人在回路 HITL</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>374</i><a href="https://doi.org/10.1145/38713.38742" target="_blank" rel="noopener noreferrer">Sagas <small>doi 10.1145/38713.38742 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/compensate">在图谱看关系 ↗</a><a href="#group-runtime-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-replay" data-listing>
+      <div class="mark"><a href="#node-replay" aria-label="本篇链接 · 持久执行 Durable Execution">21.2.02</a><i></i>跨期 · 工程<button type="button" aria-label="复制持久执行 Durable Execution的链接" data-copy="#node-replay">复制链接</button></div>
+      <h3><a href="#node-replay">持久执行 Durable Execution</a></h3>
+      <h4 class="essay-title">把过程再走一遍，怎样避免把事情再做一遍？</h4>
+      <p>持久执行记录关键步骤的结果。恢复时，控制逻辑可以重新计算到原来的位置，已完成的外部动作则尽量从记录取得结果。当前时间、随机选择和模型输出等变化因素也要明确处理。</p>
+      <div class="scene"><h5>举个例子</h5><p>制作证书时，系统已领到编号才突然重启。恢复过程读回原编号，从排版继续。若重跑时又去领一个，登记簿就多出一张没有对应收件人的证书。</p></div>
+      <dl><dt>核心机制</dt><dd>持久化进度，隔离非确定性动作和副作用，让中断后可从记录恢复。</dd><dt>适用边界</dt><dd>重放控制逻辑与再做一次外部操作需要不同语义。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="runtime.html#node-checkpoint">Checkpoint 状态检查点</a><a href="runtime.html#node-idempotent">幂等调用与去重</a></aside>
+      <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>370</i><a href="https://docs.langchain.com/oss/python/langgraph/durable-execution" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>375</i><a href="https://docs.langchain.com/oss/python/langgraph/functional-api" target="_blank" rel="noopener noreferrer">Functional API overview - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>376</i><a href="https://docs.temporal.io/workflow-execution" target="_blank" rel="noopener noreferrer">Temporal Workflow Execution overview | Temporal Documentation <small>docs.temporal.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/replay">在图谱看关系 ↗</a><a href="#group-runtime-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-idempotent" data-listing>
+      <div class="mark"><a href="#node-idempotent" aria-label="本篇链接 · 幂等调用与去重">21.2.03</a><i></i>跨期 · 工程<button type="button" aria-label="复制幂等调用与去重的链接" data-copy="#node-idempotent">复制链接</button></div>
+      <h3><a href="#node-idempotent">幂等调用与去重</a></h3>
+      <h4 class="essay-title">同一请求送达两次，如何只算一笔？</h4>
+      <p>给一次业务意图分配稳定标识，重试沿用它，服务端按标识和请求内容核对已有结果。这样可以把“又送来一次同一请求”和“用户真的又买了一份”区分开。</p>
+      <div class="scene"><h5>举个例子</h5><p>点一杯咖啡后屏幕转圈，重发同一订单号，店里返回原来的取餐码。朋友后来也想喝一杯，需要新订单号。只按商品和金额去重，会误删这第二杯。</p></div>
+      <dl><dt>核心机制</dt><dd>让同一业务动作携带稳定标识，重试前核对回执或已有结果。</dd><dt>适用边界</dt><dd>超时只代表未按时拿到结果，服务端可能已经完成写入。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="runtime.html#node-replay">持久执行 Durable Execution</a><a href="runtime.html#node-compensate">Saga 补偿事务</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>377</i><a href="https://docs.temporal.io/activity-definition" target="_blank" rel="noopener noreferrer">Activity Definition | Temporal Documentation <small>docs.temporal.io ↗</small></a></li><li><i>370</i><a href="https://docs.langchain.com/oss/python/langgraph/durable-execution" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/idempotent">在图谱看关系 ↗</a><a href="#group-runtime-2">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-cancel" data-listing>
+      <div class="mark"><a href="#node-cancel" aria-label="本篇链接 · 任务状态与取消">21.2.04</a><i></i>跨期 · 工程<button type="button" aria-label="复制任务状态与取消的链接" data-copy="#node-cancel">复制链接</button></div>
+      <h3><a href="#node-cancel">任务状态与取消</a></h3>
+      <h4 class="essay-title">按下停止，哪些事来得及停？</h4>
+      <p>取消请求要传到实际执行者，并与可能同时到达的完成结果核对。尚未开始的步骤可以移出队列，运行中的步骤要等确认，已经发生的影响需要另行处理。</p>
+      <div class="scene"><h5>举个例子</h5><p>打印一百份讲义时按下停止，屏幕显示“正在取消”。机器吐出最后两张，共印了十七份。最终记录要同时说明剩余任务已停、已用纸十七张，才能据此结算。</p></div>
+      <dl><dt>核心机制</dt><dd>区分执行中、等待输入、成功、失败、取消等状态，保留可核对的结果。</dd><dt>适用边界</dt><dd>请求取消与对端确认取消分属两个时刻，已完成部分需单独处理。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="protocol.html#node-a2atask">Message、Task 与 Artifact</a><a href="loop.html#node-stoprule">停止条件与预算边界</a></aside>
+      <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>247</i><a href="https://a2a-protocol.org/latest/topics/life-of-a-task/" target="_blank" rel="noopener noreferrer">A2A - Life of a Task <small>a2a-protocol.org ↗</small></a></li><li><i>245</i><a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener noreferrer">Agent2Agent (A2A) Protocol Specification v1.0 <small>a2a-protocol.org ↗</small></a></li><li><i>241</i><a href="https://modelcontextprotocol.io/extensions/tasks/overview" target="_blank" rel="noopener noreferrer">MCP Tasks - Official extension <small>modelcontextprotocol.io ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/cancel">在图谱看关系 ↗</a><a href="#group-runtime-2">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-runtime-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-runtime-3" aria-label="本组链接 · 隔离执行与基础设施">03</a><i></i>7 个节点</div>
+      <h2>隔离执行与基础设施</h2>
+      <div class="analysis">
+      <h3 class="essay-title">计算机已经回收，任务怎么还在？</h3>
+      <p>让长期记录与短期算力分开保存，就可以在需要时重新准备环境。权限、文件和依赖也得有清楚的重建办法。</p>
+      <div class="scene"><h4>举个例子</h4><p>渲染一部短片，机器用完就还。保留工程文件和素材清单，下次才能接着改。只留下聊天里的“已渲染”，换台机器就找不到成片。</p></div>
+      <h4>近期进展</h4><p>从 AIOS 的资源管理研究，到 AgentCore 和两家托管运行服务，会话、工具、身份与计算正在出现可独立替换的边界。</p>
+      <div class="further"><a href="runtime.html#node-aios">AIOS 智能体操作系统</a><a href="runtime.html#node-agentcore">Amazon Bedrock AgentCore</a><a href="runtime.html#node-managed">Claude Managed Agents</a><a href="runtime.html#node-agentapi">OpenAI Agents API</a><a href="runtime.html#node-compute">控制器与计算沙箱</a><a href="runtime.html#node-artifacts">Artifact 结果交付</a></div>
+      <h4>我的判断</h4><p>真正的便携性要靠在空环境里重建一次证明。先把原机器关掉再验收，最容易发现隐藏依赖。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计产物清单会带上生成版本和依赖说明。一个可检查的信号是换到新沙箱后，关键结果仍能被读取或重算。</p>
+      <details class="references"><summary>延伸资料<span>10</span></summary><ol><li><i>378</i><a href="https://arxiv.org/abs/2403.16971" target="_blank" rel="noopener noreferrer">AIOS: LLM Agent Operating System <small>arXiv 2403.16971 ↗</small></a></li><li><i>379</i><a href="https://github.com/agiresearch/AIOS" target="_blank" rel="noopener noreferrer">agiresearch/AIOS - Project repository <small>GitHub / agiresearch ↗</small></a></li><li><i>387</i><a href="https://aws.amazon.com/bedrock/agentcore/" target="_blank" rel="noopener noreferrer">Amazon Bedrock AgentCore - AWS <small>aws.amazon.com ↗</small></a></li><li><i>125</i><a href="https://www.anthropic.com/research/managed-agents" target="_blank" rel="noopener noreferrer">Scaling Managed Agents with stable interfaces <small>anthropic.com ↗</small></a></li><li><i>382</i><a href="https://platform.claude.com/docs/en/managed-agents/overview" target="_blank" rel="noopener noreferrer">Claude Managed Agents overview <small>platform.claude.com ↗</small></a></li><li><i>383</i><a href="https://openai.com/index/introducing-the-agents-api/" target="_blank" rel="noopener noreferrer">Introducing the Agents API <small>openai.com ↗</small></a></li><li><i>384</i><a href="https://developers.openai.com/api/docs/guides/agents-api/overview" target="_blank" rel="noopener noreferrer">OpenAI Agents API - Overview <small>developers.openai.com ↗</small></a></li><li><i>385</i><a href="https://developers.openai.com/api/docs/guides/agents/sandboxes" target="_blank" rel="noopener noreferrer">Sandbox Agents | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>386</i><a href="https://e2b.dev/docs" target="_blank" rel="noopener noreferrer">E2B Documentation - E2B Docs <small>e2b.dev ↗</small></a></li><li><i>246</i><a href="https://a2a-protocol.org/latest/topics/key-concepts/" target="_blank" rel="noopener noreferrer">A2A - Core Concepts <small>a2a-protocol.org ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-aios" data-listing>
+      <div class="mark"><a href="#node-aios" aria-label="本篇链接 · AIOS 智能体操作系统">21.3.01</a><i></i>2024.03 · 架构<button type="button" aria-label="复制AIOS 智能体操作系统的链接" data-copy="#node-aios">复制链接</button></div>
+      <h3><a href="#node-aios">AIOS 智能体操作系统</a></h3>
+      <h4 class="essay-title">几十个智能体共用一台机器，谁先用模型？</h4>
+      <p>AIOS 把模型请求、上下文切换、工具和存储访问等共性问题集中到一层统一调度。这个研究思路借鉴操作系统，让应用只表达需求，由共享服务协调稀缺资源。</p>
+      <div class="scene"><h5>举个例子</h5><p>图书馆只有一台扫描仪。一个人要扫五百页，另一人只需一张。管理员可以在长任务间隙安排短任务，并替双方记住进度。至于谁有权读取馆藏原件，仍需门禁和许可。</p></div>
+      <dl><dt>核心机制</dt><dd>研究在共享内核中管理智能体的模型调度、上下文、存储和资源访问。</dd><dt>适用边界</dt><dd>这是对运行服务的架构抽象，底层资源隔离仍要依赖实际操作系统与部署。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="runtime.html#node-managed">Claude Managed Agents</a><a href="runtime.html#node-sandbox">沙箱文件与网络边界</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>378</i><a href="https://arxiv.org/abs/2403.16971" target="_blank" rel="noopener noreferrer">AIOS: LLM Agent Operating System <small>arXiv 2403.16971 ↗</small></a></li><li><i>379</i><a href="https://github.com/agiresearch/AIOS" target="_blank" rel="noopener noreferrer">agiresearch/AIOS - Project repository <small>GitHub / agiresearch ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/aios">在图谱看关系 ↗</a><a href="#group-runtime-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-sandbox" data-listing>
+      <div class="mark"><a href="#node-sandbox" aria-label="本篇链接 · 沙箱文件与网络边界">21.3.02</a><i></i>2025.10 · 工程<button type="button" aria-label="复制沙箱文件与网络边界的链接" data-copy="#node-sandbox">复制链接</button></div>
+      <h3><a href="#node-sandbox">沙箱文件与网络边界</a></h3>
+      <h4 class="essay-title">把助手放进一间工作室，门窗该怎么开？</h4>
+      <p>沙箱在运行环境施加可执行的限制，例如只允许改动一处工作目录、只能连接指定网络服务。约束位于模型判断之外，能缩小误操作的影响面。允许范围内的动作仍需符合任务。</p>
+      <div class="scene"><h5>举个例子</h5><p>请助手整理一份照片副本，给它工作目录的读写权，原相册只读。即使它误删副本，原件还在。若副本里有两人的照片，具体选哪张入册仍需按用户要求核对。</p></div>
+      <dl><dt>核心机制</dt><dd>在操作系统或隔离环境层限制智能体能读写的目录与可访问网络。</dd><dt>适用边界</dt><dd>沙箱约束能力范围，已授权的业务操作仍需按具体意图核查。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="govern.html#node-scopeperm">执行隔离与最小权限</a><a href="govern.html#node-hitl">人在回路 HITL</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>380</i><a href="https://www.anthropic.com/research/claude-code-sandboxing" target="_blank" rel="noopener noreferrer">Making Claude Code safer with sandboxing <small>anthropic.com ↗</small></a></li><li><i>381</i><a href="https://openai.com/index/inside-the-codex-sandbox/" target="_blank" rel="noopener noreferrer">Inside the Codex sandbox <small>openai.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/sandbox">在图谱看关系 ↗</a><a href="#group-runtime-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-managed" data-listing>
+      <div class="mark"><a href="#node-managed" aria-label="本篇链接 · Claude Managed Agents">21.3.03</a><i></i>2026.04 · 架构<button type="button" aria-label="复制Claude Managed Agents的链接" data-copy="#node-managed">复制链接</button></div>
+      <h3><a href="#node-managed">Claude Managed Agents</a></h3>
+      <h4 class="essay-title">一段长期工作能拆成哪些可更换的部件？</h4>
+      <p>Claude Managed Agents 将持续保存的会话事件、驱动模型行动的循环和实际工作环境分开。执行资源可以在不同时间重新连接，模型每次读到的上下文则可从已有信息中选择。</p>
+      <div class="scene"><h5>举个例子</h5><p>周五分析数据，周一才收到新口径。会话里还看得见上次讨论，临时计算机却可能已经释放。把中间表保存在能重新取得的位置，周一就能接着算。</p></div>
+      <dl><dt>核心机制</dt><dd>把会话事件、智能体循环与执行环境解耦，按需重新连接计算资源。</dd><dt>适用边界</dt><dd>持久会话内容、当前上下文和磁盘状态要分别管理。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="runtime.html#node-session">Session 与 Thread</a><a href="runtime.html#node-agentapi">OpenAI Agents API</a><a href="context.html#node-compact">Compaction 上下文压缩</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>125</i><a href="https://www.anthropic.com/research/managed-agents" target="_blank" rel="noopener noreferrer">Scaling Managed Agents with stable interfaces <small>anthropic.com ↗</small></a></li><li><i>382</i><a href="https://platform.claude.com/docs/en/managed-agents/overview" target="_blank" rel="noopener noreferrer">Claude Managed Agents overview <small>platform.claude.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/managed">在图谱看关系 ↗</a><a href="#group-runtime-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-agentapi" data-listing>
+      <div class="mark"><a href="#node-agentapi" aria-label="本篇链接 · OpenAI Agents API">21.3.04</a><i></i>2026.09 · 接口<button type="button" aria-label="复制OpenAI Agents API的链接" data-copy="#node-agentapi">复制链接</button></div>
+      <h3><a href="#node-agentapi">OpenAI Agents API</a></h3>
+      <h4 class="essay-title">调用一次模型与交给平台一个任务，开发量差在哪里？</h4>
+      <p>托管的 Agents API 承接会话运行、调度和上下文整理等连续工作，应用围绕任务、工具与可见事件接入。业务方仍要定义什么算成功、允许访问什么，以及怎样把结果呈现给用户。</p>
+      <div class="scene"><h5>举个例子</h5><p>做一款整理访谈的应用，用户上传录音后离开。平台保管会话状态并调度工作，应用还要负责哪些人能读录音、说话人标注错了怎样修订、最终摘要应交给谁。</p></div>
+      <dl><dt>核心机制</dt><dd>通过托管的 Codex 运行环境处理会话、调度、上下文压缩和恢复。</dd><dt>适用边界</dt><dd>公测发布时的托管方式与应用自管 Agents SDK 不同，工具和执行环境仍需配置。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="collab.html#node-sdk">OpenAI Agents SDK</a><a href="runtime.html#node-managed">Claude Managed Agents</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>383</i><a href="https://openai.com/index/introducing-the-agents-api/" target="_blank" rel="noopener noreferrer">Introducing the Agents API <small>openai.com ↗</small></a></li><li><i>384</i><a href="https://developers.openai.com/api/docs/guides/agents-api/overview" target="_blank" rel="noopener noreferrer">OpenAI Agents API - Overview <small>developers.openai.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/agentapi">在图谱看关系 ↗</a><a href="#group-runtime-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-compute" data-listing>
+      <div class="mark"><a href="#node-compute" aria-label="本篇链接 · 控制器与计算沙箱">21.3.05</a><i></i>跨期 · 架构<button type="button" aria-label="复制控制器与计算沙箱的链接" data-copy="#node-compute">复制链接</button></div>
+      <h3><a href="#node-compute">控制器与计算沙箱</a></h3>
+      <h4 class="essay-title">指挥工作的人，为什么不用亲自保管每一张草稿？</h4>
+      <p>控制器负责决定下一步和分派工具，计算沙箱提供临时运行程序的环境。分开后可以按任务换机器、配依赖和限制资源。两边要约定输入如何送达、结果如何取回。</p>
+      <div class="scene"><h5>举个例子</h5><p>一批照片需要先转格式再排版，临时机器做完转码就释放。控制器若只记着那台机器上的临时路径，下一步便取不到照片。先交回文件和清单，再释放资源才可靠。</p></div>
+      <dl><dt>核心机制</dt><dd>运行器管理模型和工具调度，独立计算环境负责代码、文件与程序。</dd><dt>适用边界</dt><dd>沙箱被回收时需确认哪些文件已持久化，哪些只是临时工作产物。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="runtime.html#node-sandbox">沙箱文件与网络边界</a><a href="runtime.html#node-managed">Claude Managed Agents</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>385</i><a href="https://developers.openai.com/api/docs/guides/agents/sandboxes" target="_blank" rel="noopener noreferrer">Sandbox Agents | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>386</i><a href="https://e2b.dev/docs" target="_blank" rel="noopener noreferrer">E2B Documentation - E2B Docs <small>e2b.dev ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/compute">在图谱看关系 ↗</a><a href="#group-runtime-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-agentcore" data-listing>
+      <div class="mark"><a href="#node-agentcore" aria-label="本篇链接 · Amazon Bedrock AgentCore">21.3.06</a><i></i>跨期 · 平台<button type="button" aria-label="复制Amazon Bedrock AgentCore的链接" data-copy="#node-agentcore">复制链接</button></div>
+      <h3><a href="#node-agentcore">Amazon Bedrock AgentCore</a></h3>
+      <h4 class="essay-title">哪些底层服务适合让不同团队共用？</h4>
+      <p>运行环境、工具入口、身份管理、记忆和观测常被多个应用重复搭建。AgentCore 提供可分别采用的服务，团队可以沿用已有框架，再把某些基础职责交给托管组件。</p>
+      <div class="scene"><h5>举个例子</h5><p>退货助手和库存助手可以共用登录与日志系统，前者需要订单读写权，后者只查库位。即使都在一套平台上运行，也应分别规定能访问哪些记录和怎样验收。</p></div>
+      <dl><dt>核心机制</dt><dd>将运行、工具接入、身份、记忆和观测作为可选的托管基础设施。</dd><dt>适用边界</dt><dd>服务组合不能替代项目自己的业务验收、权限策略和故障语义。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="runtime.html#node-managed">Claude Managed Agents</a><a href="govern.html#node-identity">智能体身份与用户委托</a><a href="eval.html#node-eval">任务、试次与评分器</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>387</i><a href="https://aws.amazon.com/bedrock/agentcore/" target="_blank" rel="noopener noreferrer">Amazon Bedrock AgentCore - AWS <small>aws.amazon.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/agentcore">在图谱看关系 ↗</a><a href="#group-runtime-3">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-artifacts" data-listing>
+      <div class="mark"><a href="#node-artifacts" aria-label="本篇链接 · Artifact 结果交付">21.3.07</a><i></i>跨期 · 工程<button type="button" aria-label="复制Artifact 结果交付的链接" data-copy="#node-artifacts">复制链接</button></div>
+      <h3><a href="#node-artifacts">Artifact 结果交付</a></h3>
+      <h4 class="essay-title">“文件做好了”和“文件收到了”隔着几步？</h4>
+      <p>把工作产物作为有名称、版本、格式和来源的独立对象交付，接收者才有办法找到、复查和再次使用。对话里的完成消息可以指向这个对象，却无法替代传输与读取验证。</p>
+      <div class="scene"><h5>举个例子</h5><p>设计师说海报已完成，真正交接还要确认交的是印刷版、文件上传完整、印厂账号能够打开。若链接只在设计师自己的电脑上有效，任务仍停在“已生成”。</p></div>
+      <dl><dt>核心机制</dt><dd>把报告、代码或文件等可复核产物和聊天消息分开，记录版本与来源。</dd><dt>适用边界</dt><dd>生成文件、成功上传和对端成功读取需要分别核对。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="protocol.html#node-a2atask">Message、Task 与 Artifact</a><a href="context.html#node-filesystem">文件系统作为外部工作区</a></aside>
+      <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>246</i><a href="https://a2a-protocol.org/latest/topics/key-concepts/" target="_blank" rel="noopener noreferrer">A2A - Core Concepts <small>a2a-protocol.org ↗</small></a></li><li><i>384</i><a href="https://developers.openai.com/api/docs/guides/agents-api/overview" target="_blank" rel="noopener noreferrer">OpenAI Agents API - Overview <small>developers.openai.com ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/artifacts">在图谱看关系 ↗</a><a href="#group-runtime-3">回看分支分析 ↑</a></div>
+    </article>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="ops.html"><small>← 上一章</small>运行与治理</a><a href="harness.html"><small>下一章 →</small>Harness 与长程任务工程</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>

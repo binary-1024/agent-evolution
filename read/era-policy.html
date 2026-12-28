@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>平台、树搜索与深度控制 · Agent Atlas 研读手册</title><meta name="description" content="会下棋、会接话、会协调，需要同一种聪明吗？ 这一阶段有三种尤其有启发性的观察尺度。自然群体展示怎样在没有统一指挥的情况下收敛。软件平台把通信、生命周期和可调用服务做成设施。树搜索和深度学习的结合，则在规则清楚的环境里改进每一次选择…"><meta name="theme-color" content="#f8f7f1">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/era-policy.html"><meta property="og:title" content="平台、树搜索与深度控制 · Agent Atlas 研读手册"><meta property="og:description" content="会下棋、会接话、会协调，需要同一种聪明吗？ 这一阶段有三种尤其有启发性的观察尺度。自然群体展示怎样在没有统一指挥的情况下收敛。软件平台把通信、生命周期和可调用服务做成设施。树搜索和深度学习的结合，则在规则清楚的环境里改进每一次选择…">
+<meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/era-policy.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+</head><body class="web">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
+<a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
+<main class="wrap" id="main"><div class="spread" data-tone="base"><aside class="local" aria-label="章节索引">
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-era-policy">平台、树搜索与深度控制</a><a class="group-link" href="#group-era-policy-1">01　自然群体如何形成共识</a><a class="group-link" href="#group-era-policy-2">02　智能体平台与服务</a><a class="group-link" href="#group-era-policy-3">03　从树搜索到深度控制</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-era-policy">平台、树搜索与深度控制</a><a class="group-link" href="#group-era-policy-1">01　自然群体如何形成共识</a><a class="group-link" href="#group-era-policy-2">02　智能体平台与服务</a><a class="group-link" href="#group-era-policy-3">03　从树搜索到深度控制</a></nav></div>
+    </aside>
+      <div class="column"><header id="chapter-era-policy" class="chapter" data-listing>
+        <div class="mark">年代 03 · 2000–2016<i aria-hidden="true"></i><a class="source-map" href="../#era/policy">查看原树 ↗</a></div>
+        <h1>平台、树搜索与深度控制</h1>
+        <div class="dateline"><span>资料截至 2026.12.28</span><span>示例用于教学，判断与展望为编者分析</span></div>
+        <div class="analysis">
+      <h2 class="essay-title">会下棋、会接话、会协调，需要同一种聪明吗？</h2>
+      <p>这一阶段有三种尤其有启发性的观察尺度。自然群体展示怎样在没有统一指挥的情况下收敛。软件平台把通信、生命周期和可调用服务做成设施。树搜索和深度学习的结合，则在规则清楚的环境里改进每一次选择。三种成果各有可推广和不可照搬的地方。</p>
+      <div class="scene"><h3>举个例子</h3><p>想象灯光师要为演出选方案。同行投票可以逐渐排除争议，舞台系统负责把信号送到指定灯具，模拟器则能在演出前试算许多组合。最后能否按导演意图照亮演员，要把三处配合起来看。</p></div>
+      <h3>近期进展</h3><p>从语音任务助手到实时多模态接口，从棋局搜索到试时推理，再到学习如何调度并行成员，今天的系统把通信、搜索和组织放进同一项任务。</p>
+      <div class="further"><a href="collective.html#node-quorum">蜜蜂选址与法定数</a><a href="agent.html#node-jade">JADE 与 FIPA 消息</a><a href="agent.html#node-siri">Siri 语音任务助手</a><a href="learning.html#node-mcts">UCT 与蒙特卡洛树搜索</a><a href="learning.html#node-alphago">AlphaGo 策略与价值网络</a><a href="reason.html#node-testtime">按难度分配推理计算</a><a href="collective.html#node-parl">Kimi K2.5 · PARL</a></div>
+      <h3>我的判断</h3><p>我最想知道环境能以多大代价重来一次。棋局可以复制，已经发给观众的通知无法原样撤回。这个差异决定了哪些地方值得多试几条路径。</p>
+      <h3>接下来观察什么 <small>2027–2028 · 预测</small></h3><p>我预计能提供低成本预演的工具会优先受益于搜索。看预演排名与真实执行结果吻合到什么程度，就能判断额外计算是否值得。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>208</i><a href="https://doi.org/10.1007/s00265-003-0664-6" target="_blank" rel="noopener noreferrer">Choosing a home: how the scouts in a honey bee swarm perceive the completion of their group decision making <small>doi 10.1007/s00265-003-0664-6 ↗</small></a></li><li><i>004</i><a href="https://doi.org/10.1002/9780470058411" target="_blank" rel="noopener noreferrer">Developing Multi-Agent Systems with JADE <small>doi 10.1002/9780470058411 ↗</small></a></li><li><i>008</i><a href="https://www.apple.com/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/" target="_blank" rel="noopener noreferrer">Apple Launches iPhone 4S, iOS 5 &amp; iCloud <small>apple.com ↗</small></a></li><li><i>031</i><a href="https://doi.org/10.1007/11871842_29" target="_blank" rel="noopener noreferrer">Bandit Based Monte-Carlo Planning <small>doi 10.1007/11871842_29 ↗</small></a></li><li><i>033</i><a href="https://doi.org/10.1038/nature16961" target="_blank" rel="noopener noreferrer">Mastering the game of Go with deep neural networks and tree search <small>doi 10.1038/nature16961 ↗</small></a></li><li><i>067</i><a href="https://arxiv.org/abs/2408.03314" target="_blank" rel="noopener noreferrer">Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters <small>arXiv 2408.03314 ↗</small></a></li><li><i>214</i><a href="https://www.kimi.com/blog/kimi-k2-5.html" target="_blank" rel="noopener noreferrer">Kimi K2.5 Tech Blog: Visual Agentic Intelligence <small>kimi.com ↗</small></a></li><li><i>215</i><a href="https://arxiv.org/abs/2602.02276" target="_blank" rel="noopener noreferrer">Kimi K2.5: Visual Agentic Intelligence <small>arXiv 2602.02276 ↗</small></a></li></ol></details>
+    </div>
+      </header><section id="group-era-policy-1" class="sub" data-listing>
+      <div class="mark"><a href="#group-era-policy-1" aria-label="本组链接 · 自然群体如何形成共识">01</a><i></i>2 个节点</div>
+      <h2>自然群体如何形成共识</h2>
+      <div class="analysis">
+      <h3 class="essay-title">两处巢址都很漂亮，蜂群怎样走出僵局？</h3>
+      <p>蜜蜂选址研究把注意力放在局部到场数量和对竞争方向的抑制信号上。群体可以借多轮互动达到行动门槛。</p>
+      <div class="scene"><h4>举个例子</h4><p>两个新家各有拥护者。一边招来更多实地考察者，另一边的招募也可能受到抑制，犹豫才有机会结束。</p></div>
+      <h4>近期进展</h4><p>现代多智能体讨论常设投票或评审机制。与蜂群对照时，要区分新证据和重复支持。</p>
+      <div class="further"><a href="collective.html#node-quorum">蜜蜂选址与法定数</a><a href="collective.html#node-stop">停止信号与交叉抑制</a><a href="collab.html#node-debate">Multi-Agent Debate 多方辩论</a></div>
+      <h4>我的判断</h4><p>意见一致得太快也可能只是信息来自同一处。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计部分团队会按证据来源去重。给十份转述和一份独立核验，观察结论是否仍被票数支配。</p>
+      <details class="references"><summary>延伸资料<span>4</span></summary><ol><li><i>208</i><a href="https://doi.org/10.1007/s00265-003-0664-6" target="_blank" rel="noopener noreferrer">Choosing a home: how the scouts in a honey bee swarm perceive the completion of their group decision making <small>doi 10.1007/s00265-003-0664-6 ↗</small></a></li><li><i>209</i><a href="https://doi.org/10.1126/science.1210361" target="_blank" rel="noopener noreferrer">Stop Signals Provide Cross Inhibition in Collective Decision-Making by Honeybee Swarms <small>doi 10.1126/science.1210361 ↗</small></a></li><li><i>170</i><a href="https://arxiv.org/abs/2305.14325" target="_blank" rel="noopener noreferrer">Improving Factuality and Reasoning in Language Models through Multiagent Debate <small>arXiv 2305.14325 ↗</small></a></li><li><i>171</i><a href="https://arxiv.org/abs/1805.00899" target="_blank" rel="noopener noreferrer">AI safety via debate <small>arXiv 1805.00899 ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="collective.html#node-quorum"><span>蜜蜂选址与法定数</span><time>2003</time></a></li><li><a href="collective.html#node-stop"><span>停止信号与交叉抑制</span><time>2012</time></a></li></ul>
+    </section><section id="group-era-policy-2" class="sub" data-listing>
+      <div class="mark"><a href="#group-era-policy-2" aria-label="本组链接 · 智能体平台与服务">02</a><i></i>3 个节点</div>
+      <h2>智能体平台与服务</h2>
+      <div class="analysis">
+      <h3 class="essay-title">大家用同一种信封，信就一定办得成吗？</h3>
+      <p>JADE 等平台处理消息和角色生存期，Jason 解释程序里的信念与计划，语音助手还要将人的话映射到服务。每层都可能丢掉含义。</p>
+      <div class="scene"><h4>举个例子</h4><p>“明早叫我”可以正确送达提醒服务，它仍需知道明早几点、使用哪个时区。</p></div>
+      <h4>近期进展</h4><p>A2A 的能力声明和任务状态让跨服务协作更明确。实时界面又加入用户中途修订。</p>
+      <div class="further"><a href="agent.html#node-jade">JADE 与 FIPA 消息</a><a href="agent.html#node-jason">Jason 解释器</a><a href="agent.html#node-siri">Siri 语音任务助手</a><a href="protocol.html#node-a2acard">Agent Card 能力声明</a><a href="protocol.html#node-a2atask">Message、Task 与 Artifact</a><a href="interface.html#node-live">实时输入与打断处理</a></div>
+      <h4>我的判断</h4><p>接口最需要说清的是接收方究竟承诺了什么。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计互操作测试会故意省略一项必要参数，观察系统能否补问并回到同一任务。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>004</i><a href="https://doi.org/10.1002/9780470058411" target="_blank" rel="noopener noreferrer">Developing Multi-Agent Systems with JADE <small>doi 10.1002/9780470058411 ↗</small></a></li><li><i>005</i><a href="https://doi.org/10.1002/9780470061848" target="_blank" rel="noopener noreferrer">Programming Multi-Agent Systems in AgentSpeak using Jason <small>doi 10.1002/9780470061848 ↗</small></a></li><li><i>006</i><a href="https://jason-lang.github.io/" target="_blank" rel="noopener noreferrer">Jason, a BDI agent programming language <small>jason-lang.github.io ↗</small></a></li><li><i>008</i><a href="https://www.apple.com/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/" target="_blank" rel="noopener noreferrer">Apple Launches iPhone 4S, iOS 5 &amp; iCloud <small>apple.com ↗</small></a></li><li><i>244</i><a href="https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/" target="_blank" rel="noopener noreferrer">Announcing the Agent2Agent Protocol (A2A) <small>developers.googleblog.com ↗</small></a></li><li><i>246</i><a href="https://a2a-protocol.org/latest/topics/key-concepts/" target="_blank" rel="noopener noreferrer">A2A - Core Concepts <small>a2a-protocol.org ↗</small></a></li><li><i>247</i><a href="https://a2a-protocol.org/latest/topics/life-of-a-task/" target="_blank" rel="noopener noreferrer">A2A - Life of a Task <small>a2a-protocol.org ↗</small></a></li><li><i>264</i><a href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/" target="_blank" rel="noopener noreferrer">How we built a realtime system for responsive voice AI in six months <small>openai.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="agent.html#node-jade"><span>JADE 与 FIPA 消息</span><time>2007</time></a></li><li><a href="agent.html#node-jason"><span>Jason 解释器</span><time>2007</time></a></li><li><a href="agent.html#node-siri"><span>Siri 语音任务助手</span><time>2011.10</time></a></li></ul>
+    </section><section id="group-era-policy-3" class="sub" data-listing>
+      <div class="mark"><a href="#group-era-policy-3" aria-label="本组链接 · 从树搜索到深度控制">03</a><i></i>3 个节点</div>
+      <h2>从树搜索到深度控制</h2>
+      <div class="analysis">
+      <h3 class="essay-title">该花力气多看几步，还是练出更准的第一眼？</h3>
+      <p>树搜索把计算留到决策现场，深度价值学习把经验压进网络。AlphaGo 将候选偏好、局面评估与搜索结合起来。</p>
+      <div class="scene"><h4>举个例子</h4><p>熟练棋手先排除许多平庸落子，把剩余时间留给两条胜负难辨的变化。</p></div>
+      <h4>近期进展</h4><p>试时扩展和树式语言推理也要分配探索预算，开放任务的分支却未必有可靠胜负判定。</p>
+      <div class="further"><a href="learning.html#node-mcts">UCT 与蒙特卡洛树搜索</a><a href="learning.html#node-dqn">DQN 深度动作价值</a><a href="learning.html#node-alphago">AlphaGo 策略与价值网络</a><a href="reason.html#node-tot">ToT 思维树</a><a href="reason.html#node-testtime">按难度分配推理计算</a></div>
+      <h4>我的判断</h4><p>评估器偏好错误方向时，搜索越充分，选错的把握反而越大。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>我预计会更多比较固定预算下候选质量与选择准确率，查明是没找到好解，还是没认出好解。</p>
+      <details class="references"><summary>延伸资料<span>5</span></summary><ol><li><i>031</i><a href="https://doi.org/10.1007/11871842_29" target="_blank" rel="noopener noreferrer">Bandit Based Monte-Carlo Planning <small>doi 10.1007/11871842_29 ↗</small></a></li><li><i>032</i><a href="https://arxiv.org/abs/1312.5602" target="_blank" rel="noopener noreferrer">Playing Atari with Deep Reinforcement Learning <small>arXiv 1312.5602 ↗</small></a></li><li><i>033</i><a href="https://doi.org/10.1038/nature16961" target="_blank" rel="noopener noreferrer">Mastering the game of Go with deep neural networks and tree search <small>doi 10.1038/nature16961 ↗</small></a></li><li><i>060</i><a href="https://arxiv.org/abs/2305.10601" target="_blank" rel="noopener noreferrer">Tree of Thoughts: Deliberate Problem Solving with Large Language Models <small>arXiv 2305.10601 ↗</small></a></li><li><i>067</i><a href="https://arxiv.org/abs/2408.03314" target="_blank" rel="noopener noreferrer">Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters <small>arXiv 2408.03314 ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="learning.html#node-mcts"><span>UCT 与蒙特卡洛树搜索</span><time>2006</time></a></li><li><a href="learning.html#node-dqn"><span>DQN 深度动作价值</span><time>2013</time></a></li><li><a href="learning.html#node-alphago"><span>AlphaGo 策略与价值网络</span><time>2016</time></a></li></ul>
+    </section>
+      <nav class="sequence" aria-label="章节翻页"><a href="era-distributed.html"><small>← 上一章</small>自治、群体与策略学习</a><a href="era-pretrain.html"><small>下一章 →</small>预训练、检索与可迁移表示</a></nav>
+      </div></div></main>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+
+</body></html>
