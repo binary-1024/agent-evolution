@@ -1,0 +1,14 @@
+.DS_Store
+.AppleDouble
+*.swp
+*.tmp
+*~
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/
+node_modules/
+.cache/
+Thumbs.db
