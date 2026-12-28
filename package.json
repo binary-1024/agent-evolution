@@ -1,0 +1,7 @@
+{
+  "name": "agent-evolution",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --check assets/atlas.js && node scripts/check.mjs" }
+}
