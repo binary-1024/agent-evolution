@@ -6,11 +6,22 @@
 
 从反馈控制到多智能体协作，每一代解决了什么，又留下了哪些难题？
 
-## 配套分册 · 大模型演进图谱
+## 第三册 · Agent 评测与验证图谱
+
+[**进入评测图谱**](https://binary-1024.github.io/agent-evolution/evals/)　·　[研读手册](https://binary-1024.github.io/agent-evolution/evals/read/)　·　[375 页图册](https://binary-1024.github.io/agent-evolution/output/pdf/eval-atlas.pdf)　·　[离线包](https://binary-1024.github.io/agent-evolution/evals/downloads/eval-atlas.zip)　·　[本地评测工具](evals/kit/)
+
+两笔 80 元退款，冲正其中一笔，和只退一笔的净额相同。用户遇到的过程却不同。第三册从一条流水开始，沿 9 卷、36 章、108 个专题和 327 篇概念短文，讲清怎样验证交付、评测裁判和判断系统是否可靠。
+
+- [给判定器出题](https://binary-1024.github.io/agent-evolution/evals/#case/refund/audit)　只查期末净额会放过哪些错误？改动验收规则，逐项对照原标注。
+- [蜂群交付](https://binary-1024.github.io/agent-evolution/evals/#case/swarm)　每个角色都交了作业，全队为什么仍会重复发送？
+- [选基准](https://binary-1024.github.io/agent-evolution/evals/#bench)　按场景与验收证据筛选 66 项基准，读清它能验证什么、还漏什么。
+- [做一次评测](https://binary-1024.github.io/agent-evolution/evals/#work)　在本地读取任务契约和事件记录，或[逐对比较新旧两版](https://binary-1024.github.io/agent-evolution/evals/#work/pairs)。自带 28 条教学样本，结果只用于理解判定逻辑。详见[第三册目录与构建说明](evals/)。
+
+## 第二册 · 大模型演进图谱
 
 [**进入大模型图谱**](https://binary-1024.github.io/agent-evolution/models/)　·　[模型谱系](https://binary-1024.github.io/agent-evolution/models/#lineage)　·　[分册目录与构建说明](models/)　·　[545 页图册](https://binary-1024.github.io/agent-evolution/output/pdf/model-atlas.pdf)　·　[完整离线包](https://binary-1024.github.io/agent-evolution/models/downloads/model-atlas.zip)
 
-模型怎样从样本里学到规律，又怎样参与一次真实的行动？沿 9 条主线、48 章和 673 篇概念短文，从机器学习与深度网络读到序列决策、语言模型、后训练、多模态和评测。两个分册通过 120 处对应关系互相连接。
+模型怎样从样本里学到规律，又怎样参与一次真实的行动？沿 9 条主线、48 章和 673 篇概念短文，从机器学习与深度网络读到序列决策、语言模型、后训练、多模态和评测。大模型册与 Agent 册通过 120 处对应关系互相连接。
 
 - [第一次读大模型](https://binary-1024.github.io/agent-evolution/models/#tour/start)　跟着一封退换货来信，看分类、表示、生成和反馈怎样分工。
 - [从游戏到推理训练](https://binary-1024.github.io/agent-evolution/models/#tour/from-game-to-rlvr)　沿累计回报、优势、PPO 和 GRPO 读到可验证奖励。
@@ -70,6 +81,6 @@
 - [data/atlas.json](data/atlas.json) 包含节点、来源、年代与分支分类、技术联系和对照专题。节点的 `id` 用于分享网址，应保持稳定。
 - [assets/model.js](assets/model.js) 负责索引、检索和路由。[assets/canopy.js](assets/canopy.js) 根据节点归属绘制首页技术树。网页交互与样式分别位于 [atlas.js](assets/atlas.js) 和 [atlas.css](assets/atlas.css)。
 - [data/essays/](data/essays/) 保存各章正文。技术分支文件用 `entries` 按节点 ID 收录短文，`groups` 依照原树顺序保存小节，`links` 引用图谱中的节点。手册补充来源见 [reading-sources.json](data/reading-sources.json)。
-- 修改正文后，在 Node.js 18+ 与 Python 3.8+ 环境中运行 `npm run build`，生成两册网页、阅读手册与资料包。默认构建无须安装第三方包。Agent 册原图、PDF、OPML 和原离线交互树保持独立快照。修改大模型册正文时需要更新对应印刷文件，详见[分册构建说明](models/README.md#重新制作印刷版)。
-- 运行 `npm test`，检查两册分类、实验算例、节点覆盖、分析字段、对照表、引用索引、站内跳转、生成文件和资料包。校验链接的结构和对应关系，外站可用性以访问时为准。
+- 修改正文后，在 Node.js 18+ 与 Python 3.8+ 环境中运行 `npm run build`，生成三册网页、阅读手册与资料包。默认构建无须安装第三方包。Agent 册原图、PDF、OPML 和原离线交互树保持独立快照。修改后两册内容时还要重建相应印刷文件，详见[印刷环境](models/README.md#重新制作印刷版)和[第三册维护说明](evals/README.md#内容维护)。
+- 运行 `npm test`，检查三册分类、实验算例、节点覆盖、分析字段、对照表、引用索引、站内跳转、生成文件和资料包。校验链接的结构和对应关系，外站可用性以访问时为准。
 - GitHub Pages 从 `main` 分支根目录发布。字体随站点托管，使用 [Newsreader](assets/fonts/newsreader-OFL.txt) 和 [Noto Serif SC](assets/fonts/notoserifsc-OFL.txt) 的子集，两者均采用 SIL Open Font License 1.1。

@@ -217,7 +217,9 @@ def navigate(page,base):
     expect(page,'#drawer[open]')
     expect(page,'#drawer-swarm')
     assert page.locator('#drawer .drawer-head span').first.text_content().endswith('/ 10')
-    assert page.locator('#drawer .crossrefs a[href$="/#node/swarm"]').count()==1
+    other='https://binary-1024.github.io/agent-evolution/' if base==OFFLINE else '../'
+    for dest in ('#node/swarm','evals/#node/swarm'):
+        assert page.locator(f'#drawer .crossrefs a[href="{other}{dest}"]').count()==1
     page.locator('#drawer [data-action="close"]').click()
     page.locator('#drawer').wait_for(state='hidden')
     page.locator('[data-nav="lab"]').click()
@@ -341,7 +343,7 @@ def run(site,full=False):
         page.goto(urljoin(base,'../#node/swarm'))
         page.locator('#entry-body a[href$="models/#node/swarm"]').click()
         expect(page,'#drawer[open] .essay')
-        page.locator('#drawer .crossrefs a[href$="/#node/swarm"]').click()
+        page.locator('#drawer .crossrefs a[href="../#node/swarm"]').click()
         expect(page,'#reader[open] #entry-title')
         page.goto(base)
         expect(page,'.right')

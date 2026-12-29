@@ -7,13 +7,15 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parents[2]
-MODELS = ROOT / 'models'
-BUILD = ROOT / '.cache' / 'models'
-BOOK = ROOT / 'output/pdf/model-atlas.pdf'
-FONTS = Path(os.getenv('MODEL_ATLAS_FONTS', BUILD / 'fonts'))
+EVALUATION = '--evals' in sys.argv
+EDITION = 'evals' if EVALUATION else 'models'
+MODELS = ROOT / EDITION
+BUILD = ROOT / '.cache' / EDITION
+BOOK = ROOT / 'output/pdf' / ('eval-atlas.pdf' if EVALUATION else 'model-atlas.pdf')
+FONTS = Path(os.getenv('MODEL_ATLAS_FONTS', ROOT / '.cache/models/fonts'))
 DATA = json.loads((MODELS / 'data/atlas.json').read_text(encoding='utf-8'))
 TMP = BUILD / 'tmp/pdfs'
-URL = 'https://binary-1024.github.io/agent-evolution/models/'
+URL = 'https://binary-1024.github.io/agent-evolution/' + EDITION + '/'
 TOOLS = Path(__file__).resolve().parent
 
 
@@ -43,6 +45,10 @@ def web():
     headings = ''.join(i.get('name', i.get('title', '')) + i['question'] for i in items)
     headings += ''.join(p['name'] for area in DATA['lineages'] for lane in area['lanes'] for p in lane['points'])
     headings += ''.join(p.read_text() for folder in ('assets', 'src') for p in (MODELS / folder).glob('*.*js'))
+    if EVALUATION:
+        headings += ''.join(i['title'] + i['question'] + ''.join(t['name'] for t in i['items']) for i in DATA['cases'])
+        headings += ''.join(i['name'] + i['category'] for i in DATA['benchmarks'])
+        headings += ''.join(p.read_text() for p in (ROOT/'models/assets').glob('*.js') if p.stem in ('graph','site','views','menu'))
     font = face(FONTS / 'NotoSerifSC.ttf', {i for i in headings if '\u3400' <= i <= '\u9fff'})
     font.flavor = 'woff2'
     dest = MODELS / 'assets/title.woff2'
@@ -54,6 +60,8 @@ def prepare(serif_only=False):
     TMP.mkdir(exist_ok=True, parents=True)
     chars = json.dumps(DATA, ensure_ascii=False) + ''.join(chr(i) for i in range(32, 127))
     chars += ''.join(p.read_text() for p in TOOLS.glob('*.py'))
+    if EVALUATION:
+        chars += ''.join(p.read_text() for p in (TOOLS.parent/'evals').glob('*.py'))
     chars += '〈〉（）「」《》。，×÷√≠、？！‘’“”〈〉↓→←　·'
     for role, name, weight in [('Heading', 'NotoSerifSC', 660), ('Body', 'NotoSansSC', 410), ('Medium', 'NotoSansSC', 590)]:
         if serif_only and role != 'Heading':

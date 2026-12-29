@@ -58,6 +58,7 @@
       <div class="scene"><h5>举个例子</h5><p>要改两千行文件里的一个分支。工具返回匹配行号和附近语句，修改后立刻指出少了一个括号。若每次都送回整份文件，真正有用的变化很容易淹没在旧内容里。</p></div>
       <dl><dt>核心机制</dt><dd>专为智能体设计搜索、查看、编辑和执行反馈接口。</dd><dt>适用边界</dt><dd>同一模型换一套环境接口就可能表现不同，评测要记录两者。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-design">工具描述与返回设计</a><a href="bench.html#node-swebench">SWE-bench 真实仓库修复</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/code.html#node-terminal">终端环境与验收维护 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>307</i><a href="https://arxiv.org/abs/2405.15793" target="_blank" rel="noopener noreferrer">SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering <small>arXiv 2405.15793 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/aci">在图谱看关系 ↗</a><a href="#group-coding-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-agentless" data-listing>
@@ -78,6 +79,7 @@
       <div class="scene"><h5>举个例子</h5><p>助手发出运行测试的动作，环境返回缺少依赖。记录里能区分测试从未启动和断言真的失败。前者要准备环境，后者才值得去追业务逻辑。</p></div>
       <dl><dt>核心机制</dt><dd>提供可操作代码、命令行与网页的运行环境，用动作和观察连接策略。</dd><dt>适用边界</dt><dd>环境依赖和可用工具决定哪些测试与变更能被实际验证。</dd></dl>
       <aside class="related"><span>接着读</span><a href="coding.html#node-aci">SWE-agent 与 ACI</a><a href="runtime.html#node-sandbox">沙箱文件与网络边界</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/code.html#node-swe">真实仓库问题修复 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>309</i><a href="https://arxiv.org/abs/2407.16741" target="_blank" rel="noopener noreferrer">OpenHands: An Open Platform for AI Software Developers as Generalist Agents <small>arXiv 2407.16741 ↗</small></a></li><li><i>310</i><a href="https://github.com/OpenHands/OpenHands" target="_blank" rel="noopener noreferrer">OpenHands/OpenHands - Project repository <small>GitHub / OpenHands ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/openhands">在图谱看关系 ↗</a><a href="#group-coding-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-repomap" data-listing>
@@ -206,6 +208,7 @@
       <div class="scene"><h5>举个例子</h5><p>让助手试换一套网页主题，不满意便恢复样式文件。为了预览而另行生成的缩略图仍可能留在磁盘上，已发给同事的预览链接也依然有效。回退后要分开核对。</p></div>
       <dl><dt>核心机制</dt><dd>在会话中保存可回退的文件编辑与上下文状态。</dd><dt>适用边界</dt><dd>外部命令、服务修改和部分非工具写入不一定可撤销，需要查看追踪范围。</dd></dl>
       <aside class="related"><span>接着读</span><a href="runtime.html#node-checkpoint">Checkpoint 状态检查点</a><a href="runtime.html#node-compensate">Saga 补偿事务</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/code.html#node-starting-state">接手半成品 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>324</i><a href="https://code.claude.com/docs/en/checkpointing" target="_blank" rel="noopener noreferrer">Checkpointing - Claude Code Docs <small>code.claude.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/ccresume">在图谱看关系 ↗</a><a href="#group-coding-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-ralph" data-listing>
@@ -222,6 +225,6 @@
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="skill.html"><small>← 上一章</small>项目指令、技能与扩展</a><a href="embodied.html"><small>下一章 →</small>网页、桌面与具身智能</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

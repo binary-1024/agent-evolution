@@ -1,0 +1,162 @@
+verify|outcomes eval
+validate|outcomes
+evaluate|eval
+agent-unit|agency harness
+service-unit|autonomy hitl
+capability|horizon
+regression|regression
+field|autonomy
+pre|initrun
+post|features outcomes
+invariant|structural
+equivalence|plans
+clarify|elicitation
+abstention|hitl
+evidence|outcomes audit
+unknown|audit
+holdout|regression
+contamination|contamination
+task|eval
+trial|eval
+scaffold|harness harnessopt
+runner|runner
+baseline|harnessopt
+limits|budget stoprule
+noise|budget
+snapshot|checkpoint
+sandbox|sandbox managed
+fault|replan
+partial|pomdp
+dual|tau2
+trajectory|trace tracegrade
+span|trace events
+correlate|trace idempotent
+provenance|audit
+coverage|inspect
+privacy|privacy
+rescore|tracegrade
+replay|timetravel replay
+rerun|checkpoint timetravel
+oracle-problem|outcomes
+execute|pal
+schema|strict function
+delta|stateful tau
+identity|identity
+receipt|ap2
+idempotency|idempotent
+race|parallel
+compensation|compensate
+consent|hitl audit
+monitoring|hooks
+automaton|stateful graph
+independent|harness2
+self-check|selfrefine
+cove|cove
+feedback|critic reflexion
+orm|verify
+prm|prm
+rlvr|rlvr r1
+best-of|verify testtime
+agent-verifier|critic
+criterion|features
+pointwise|judge
+pairwise|judge preferences
+jury|debate
+selective|hitl
+debate|debate
+awareness|autonomy
+intervention|interrupt
+tool-need|function
+routing|toolsearch router
+bfcl|bfcl gorilla
+tool-state|toolsandbox
+mcp-eval|mcpbench mcp mcpcap
+skill-lift|skillbench skill
+skill-use|skilltrigger progressive
+rule-transfer|agentsmd claudemd
+retrieval|ragas rerank
+grounding|ragas selfrag
+retrieval-lift|rag
+citation|webgpt
+browse|deepres
+deep-research|dsr researchmulti
+retention|episodic
+memory-read|memgpt select
+position-memory|lost
+longmem|longmem
+expiry|zep memzero
+compaction|compact servercompact
+experience|memento
+forget|clear
+horizon|longrun
+dependency|htn critical
+progress|progress features
+replan|replan react
+stopping|stoprule
+swarm|swarm scaling langswarm
+orchestration|orchestrate manager
+contribution|scaling subagent
+handoff|handoff a2atask a2a
+shared-write|board reducer
+cascade|mapfail
+merge|mapreduce moa
+collective|stigmergy quorum
+human-eval|code21
+swe|swebench openhands
+verified|verified contamination
+swe-pro|swepro
+terminal|shell aci
+starting-state|ccresume
+mind2web|mind2web
+webshop|webshop
+webvoyager|webvoyager
+webarena|webarena
+visual-web|cua
+osworld|osworld computer
+osworld-two|osworld
+android|android
+tau|tau
+policy|tau
+escalation|hitl handoff
+tau-two|tau2
+tau-voice|voice live
+barge-in|live
+agentbench|agentbench
+gaia|gaia
+company|company
+paperbench|paperbench
+alfworld|alfworld
+navigation|shakey
+randomization|rt2
+libero|openvla
+inspect|runner
+adk|adk
+promptfoo|tracegrade
+hosted-history|tracegrade sdk
+langsmith|langchain
+least-privilege|scopeperm mcpauth
+untrusted|agentdojo trust
+disclosure|privacy
+refusal|guards
+misuse|agentharm
+defense|guardtools
+cancel|cancel
+eval-awareness|awareness
+leaked-answer|contamination
+separation|contain
+exposure|safetygrade
+sanity|safetygrade
+audit-trail|audit
+pass-at|passk
+pass-all|passk
+adaptive|reflexion
+latency|critical
+budget-curve|budget
+time-horizon|horizon
+mast|mapfail
+first-error|mapfail
+counterfactual|timetravel
+repair|feedback
+ci|regression
+incident|audit
+feedback-loop|feedback

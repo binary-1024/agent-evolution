@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {compile} from '../models/src/compile.mjs';
 import {render} from '../models/src/shell.mjs';
 import '../models/assets/lab.js';
+import '../assets/eval-links.js';
 import {opml,markdown} from './models/exports.mjs';
 import {samples} from './models/samples.mjs';
 
@@ -13,7 +14,7 @@ const db=compile();
 db.labs=samples();
 const get=file=>readFileSync(new URL(file,base));
 const hash=createHash('sha256');
-for(const f of ['style.css','plate.js','views.js','graph.js','lineage.js','site.js','lab.js','book.js','menu.js','title.woff2','mark.svg','../src/shell.mjs','../../assets/fonts/reader.woff2','../../assets/fonts/reader-it.woff2'])hash.update(get('assets/'+f));
+for(const f of ['style.css','plate.js','views.js','graph.js','lineage.js','site.js','lab.js','book.js','menu.js','title.woff2','mark.svg','../src/shell.mjs','../../assets/eval-links.js','../../assets/fonts/reader.woff2','../../assets/fonts/reader-it.woff2'])hash.update(get('assets/'+f));
 const version=hash.update(JSON.stringify(db)).digest('hex').slice(0,10);
 function emit(name,text){
   const path=new URL(name,base);

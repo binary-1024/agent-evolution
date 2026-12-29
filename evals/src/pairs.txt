@@ -1,0 +1,12 @@
+// Matched teaching runs are drawn from the annotated examples. A dash denotes an absent run.
+// Pair key | baseline fixture | candidate fixture
+P01|refund-late|refund-clean
+P02|refund-clean|refund-twice
+P03|calendar-standard|calendar-other
+P04|research-over|research-ok
+P05|swarm-good|swarm-double
+P06|patch-regress|patch-veto
+P07|handoff-ok|handoff-silent
+P08|refund-infra|refund-clean
+P09|calendar-new|-
+P10|-|patch-ok

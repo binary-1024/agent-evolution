@@ -21,7 +21,7 @@ globalThis.modelGraph=(db,ui)=>{
     for(let k=b;k;k=parent.get(k))ids.push(k);
     return flip?ids:ids.reverse();
   }
-  const examples=[
+  const examples=db.mapExamples||[
     ['ml','swarm','机器学习与蜂群'],['mdp','r1','决策过程与推理模型'],['mle','dpo','最大似然与偏好训练'],
     ['ngram','q4','N 元模型与千问'],['pca','lora','主成分与低秩适配'],['checkers','parl','跳棋与并行调度'],
     ['conv','rt2','卷积与机器人'],['entropy','hallucination','信息熵与幻觉'],['transformer','seedance','注意力架构与视频'],

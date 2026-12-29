@@ -1,6 +1,6 @@
 // Shared, deterministic HTML for the interactive atlas, the static handbook and the offline edition.
 globalThis.modelViews = (db,format='atlas') => {
-  const paper=format==='paper',offline=format==='offline';
+  const paper=format==='paper',offline=format==='offline',evaluation=db.edition==='evals';
   const index=items=>Object.fromEntries(items.map(item=>[item.id,item]));
   const {domains,chapters,nodes,eras,sources,comparisons,tours,links,lineages}=db;
   const D=index(domains),C=index(chapters),G=index(chapters.flatMap(c=>c.groups)),N=index(nodes),E=index(eras),S=index(sources),X=index(comparisons),T=index(tours);
@@ -40,7 +40,7 @@ globalThis.modelViews = (db,format='atlas') => {
   const saveLink=label=>`<button type="button" data-copy="${label}" title="复制链接" aria-label="复制链接">${icon('copy',16)}<span>复制链接</span></button>`;
   const tag=(node,forceRead=false)=>`<a class="tag" href="${paper||forceRead?readNode(node):go('node/'+node.id)}" style="--tone:${D[node.domain].color}">${escape(node.name)}</a>`;
   const tags=(ns,p=false)=>`<div class="tags">${ns.map(n=>tag(n,p)).join('')}</div>`;
-  const adjacency={};
+  const adjacency=Object.create(null);
   for(const n of nodes) adjacency[n.id]=[];
   const addEdge=(a,b,r,text)=>{
     if(adjacency[a]?.some(e=>e.to===b))return;
@@ -61,6 +61,14 @@ globalThis.modelViews = (db,format='atlas') => {
     }
     menu.unshift([go('map/'+n.id),'关联图','从这里找下一条路径']);
     for(const a of n.agents||[])menu.push([agentHome+'#node/'+a.id,'Agent 册',a.name]);
+    for(const a of n.models||[])menu.push([agentHome+'models/#node/'+a.id,'大模型册',a.name]);
+    if(evaluation&&['controls','mutation','meta-eval','confusion','independent','equivalent-mutant','vacuity'].includes(n.id))
+      menu.push([go('case/refund/audit'),'动手','判定器体检']);
+    if(evaluation&&['paired','flip','paired-drop','regression','mcnemar','denominator'].includes(n.id))
+      menu.push([go('work/pairs'),'工作台','逐对检查版本变化']);
+    for(const a of db.cases||[])if(a.links.includes(n.id))menu.push([go('case/'+a.id),'案例',a.title]);
+    for(const a of db.benchmarks||[])if(a.node===n.id)menu.push([go('bench/'+a.id),'基准',a.name]);
+    if(!evaluation)for(const a of globalThis.evalLinks?.models?.[n.id]||[])menu.push([agentHome+'evals/'+(paper?'read/'+a.chapter+'.html#node-':'#node/')+a.id,'评测册',a.name]);
     return `<article style="--tone:${d.color}" class="essay" id="${standalone?'node-':'drawer-'}${n.id}">
       <div class="kicker"><a href="${go('time/'+n.era)}">${n.year?'文献锚点 '+n.year:'跨期概念'}</a><i></i>№ ${fmt(n.num,3)}
         ${standalone?saveLink('node-'+n.id):''}</div>
@@ -98,9 +106,9 @@ globalThis.modelViews = (db,format='atlas') => {
     ${domains.map(d=>`<a class="toc-sub" style="--tone:${d.color}" href="${book('','domain-'+d.id)}">${fmt(d.num)}　${d.title}</a>`).join('')}
     <a class="toc-sub" href="${go('sources')}">资料索引</a>
     </nav></aside><section class="paper paper-index">
-    <div class="kicker">MODEL ATLAS　<i></i>　研读手册</div>
-    <h1>大模型演进图谱</h1><p class="lead">从一个可以手算的问题开始，沿 ${chapters.length} 章读懂 ${nodes.length} 个概念。每篇短文都保留例子、边界和查阅原文的入口。</p>
-    <div class="crossrefs"><a href="${agentHome}read/index.html"><b>配套分册</b>Agent 研读手册 ${icon('jump',14)}</a>${tours.slice(0,4).map(t=>`<a href="${go('tour/'+t.id)}"><b>路线</b>${escape(t.title)} ${icon('arrow',14)}</a>`).join('')}</div>
+    <div class="kicker">${evaluation?'EVAL':'MODEL'} ATLAS　<i></i>　研读手册</div>
+    <h1>${evaluation?'Agent 评测与验证图谱':'大模型演进图谱'}</h1><p class="lead">${evaluation?'从一笔需要核对的退款开始':'从一个可以手算的问题开始'}，沿 ${chapters.length} 章读懂 ${nodes.length} 个概念。每篇短文都保留例子、边界和查阅原文的入口。</p>
+    <div class="crossrefs">${evaluation?`<a href="${go('case/refund')}"><b>从这里开始</b>亲手核对一笔退款 ${icon('arrow',14)}</a><a href="${agentHome}models/read/index.html"><b>配套分册</b>大模型研读手册 ${icon('jump',14)}</a>`:`<a href="${agentHome}evals/read/index.html"><b>配套分册</b>Agent 评测与验证 ${icon('jump',14)}</a>`}<a href="${agentHome}read/index.html"><b>配套分册</b>Agent 研读手册 ${icon('jump',14)}</a>${tours.slice(0,4).map(t=>`<a href="${go('tour/'+t.id)}"><b>路线</b>${escape(t.title)} ${icon('arrow',14)}</a>`).join('')}</div>
     ${domains.map(d=>`<section class="part" id="domain-${d.id}" style="--tone:${d.color}"><div class="kicker">第 ${fmt(d.num)} 卷　<i></i> ${d.en} ${saveLink('domain-'+d.id)}</div><h2>${d.title}</h2><p class="problem">${d.question}</p>
     ${analysis(d)}
     <nav class="chapter-list">${chapters.filter(c=>c.domain===d.id).map(c=>`<a href="${book(c.id)}"><small>${fmt(c.num)}</small><div><strong>${c.title}</strong><p>${c.question}</p></div>${icon('arrow')}</a>`).join('')}</nav></section>`).join('')}</section></div>`;

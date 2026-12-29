@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {modelLinks} from '../assets/model-links.js';
 import '../models/assets/plate.js';
 import '../models/assets/views.js';
+import '../assets/eval-links.js';
 import '../models/assets/lab.js';
 import '../models/assets/graph.js';
 import '../models/assets/lineage.js';
@@ -188,6 +189,11 @@ const hashKeys={
   node:new Set(ids(nodes)),lab:new Set(ids(labs)),sources:new Set(ids(sources)),
   map:new Set(ids(nodes)),lineage:new Set(ids(lineages)),read:new Set(['index',...ids(chapters)])
 };
+const evalIds=new Set(ids(JSON.parse(read('evals/data/atlas.json')).nodes));
+for(const f of readdirSync(join(root,'evals/read')).filter(f=>f.endsWith('.html'))){
+  const file='evals/read/'+f;
+  anchors.set(file,new Set([...read(file).matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])));
+}
 function checkAnchor(hash,from){
   if(!hash)return;
   const [tab,id,end,...rest]=hash.split('/');
@@ -211,6 +217,8 @@ function inspect(from,html,offline=false){
     const hash=url.hash.slice(1);
     if(!path || path==='index.html'){
       if(hash)assert(agents[hash.split('/')[1]],from+' → '+link);
+    }else if(path==='evals/'||path==='evals/index.html'){
+      if(hash)assert(hash.startsWith('node/')&&evalIds.has(hash.slice(5)),from+' → '+link);
     }else if(['models/','models/index.html'].includes(path)||offline&&link[0]==='#'){
       checkAnchor(hash,from);
     }else{

@@ -13,8 +13,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="preload" href="../assets/title.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="../assets/style.css?v=b36d192af2">
-</head><body data-version="b36d192af2" data-edition="paper">
+<link rel="stylesheet" href="../assets/style.css?v=0b8b10ae35">
+</head><body data-version="0b8b10ae35" data-edition="paper">
 <a class="skip" href="#content">跳到正文</a>
 <header class="mast"><div class="wrap topbar">
 <a class="brand" href="../index.html" aria-label="Model Atlas 大模型演进图谱首页"><img src="../assets/mark.svg" width="36" height="36" alt=""><span>Model <i>Atlas</i></span></a>
@@ -137,7 +137,7 @@
       <div class="aliases">Continual learning Catastrophic forgetting EWC</div><p class="problem">学会新任务后，为什么以前做得好的事突然做不好了？</p>
       <div class="prose"><p>不同任务共用参数，新梯度会改写旧任务依赖的方向。EWC 用旧任务估计参数重要性，常以 Fisher 信息的对角近似加权，惩罚重要参数偏离旧值。</p><blockquote><b>举个例子</b>模型先学法语翻译，再学票据抽取。若某些权重对法语语序极关键，就让改动这些权重付出更高代价。</blockquote><p class="limit"><b>边界</b>重要性是近似值，旧任务太多也会限制学习空间。要保存跨阶段的回归题，分别量遗忘程度和新任务收益。</p><details class="refs"><summary>参考资料 <small>1</small></summary><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/1612.00796"><small>469</small><span>Overcoming catastrophic forgetting in neural networks <em>2016 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details></div>
       <details class="details-see"><summary>概念之间 · 2</summary><div class="bridges"><h5>概念之间</h5><a href="instruct.html#node-dapt"><span><small>遗忘风险</small>领域继续预训练 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span><p>领域续训可能损失过去技能。按参数重要程度限制变化是一种保护思路，还需用原领域测试验证效果。</p></a><a href="govern.html#node-unlearning"><span><small>记住与忘记</small>机器遗忘与删除验证 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span><p>持续学习要保护重要的旧能力，机器遗忘要求降低指定材料的影响。两种方向都需要同时检查目标变化和旁边能力。</p></a></div></details>
-      <div class="crossrefs"><a href="../index.html#map/ewc"><b>关联图</b>从这里找下一条路径 <svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+      <div class="crossrefs"><a href="../index.html#map/ewc"><b>关联图</b>从这里找下一条路径 <svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a href="../../evals/read/physical.html#node-libero"><b>评测册</b>终身学习与遗忘 <svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
     </article><article style="--tone:#235d79" class="essay" id="node-soup">
       <div class="kicker"><a href="../index.html#time/era-assistant">文献锚点 2022</a><i></i>№ 418
         <button type="button" data-copy="node-soup" title="复制链接" aria-label="复制链接"><svg aria-hidden="true" class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg><span>复制链接</span></button></div>
@@ -168,8 +168,8 @@
       </section></div></div>
 </main>
 <footer class="wrap"><div><a href="../index.html">Model Atlas</a>　选材截至 2026.12.29</div>
-<nav><a href="../index.html#about">编选说明</a><a href="../../">Agent 演进树 ↗</a><a href="https://github.com/binary-1024/agent-evolution/tree/main/models" target="_blank" rel="noopener">GitHub ↗</a><button data-action="top">回到顶部 ↑</button></nav></footer>
+<nav><a href="../index.html#about">编选说明</a><a href="../../">Agent 演进树 ↗</a><a href="../../evals/">评测与验证 ↗</a><a href="https://github.com/binary-1024/agent-evolution/tree/main/models" target="_blank" rel="noopener">GitHub ↗</a><button data-action="top">回到顶部 ↑</button></nav></footer>
 
 <div class="notice" role="status" aria-live="polite"></div>
-<script defer src="../assets/menu.js?v=b36d192af2"></script><script defer src="../assets/book.js?v=b36d192af2"></script>
+<script defer src="../assets/menu.js?v=0b8b10ae35"></script><script defer src="../assets/book.js?v=0b8b10ae35"></script>
 </body></html>

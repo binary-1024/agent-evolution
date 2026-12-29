@@ -48,6 +48,7 @@
       <div class="scene"><h5>举个例子</h5><p>在一家旅行网站上，选出发日要先点日历图标。另一家直接展示日期网格。两处的任务相同，按钮长相却不同。即使下一步猜对了，也还没遇到之后可能出现的余票变化。</p></div>
       <dl><dt>核心机制</dt><dd>收集跨网站的自然语言任务、目标元素及动作，研究网页操作迁移。</dd><dt>适用边界</dt><dd>离线预测下一步正确，与连续在线完成整个任务有不同的误差来源。</dd></dl>
       <aside class="related"><span>接着读</span><a href="bench.html#node-webarena">WebArena 网页任务</a><a href="embodied.html#node-webvoyager">WebVoyager 视觉网页导航</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/web.html#node-mind2web">离线网页动作预测 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>326</i><a href="https://arxiv.org/abs/2306.06070" target="_blank" rel="noopener noreferrer">Mind2Web: Towards a Generalist Agent for the Web <small>arXiv 2306.06070 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/mind2web">在图谱看关系 ↗</a><a href="#group-embodied-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-webvoyager" data-listing>
@@ -58,6 +59,7 @@
       <div class="scene"><h5>举个例子</h5><p>查博物馆周一是否开放，主页底部只写“参观信息”。点开之后出现新菜单，向下滚动又发现节假日例外。若一直照第一页预想的路线点，就会错过最后的说明。</p></div>
       <dl><dt>核心机制</dt><dd>依据任务和页面观测选元素、滚动或输入，并在下一轮观察新画面。</dd><dt>适用边界</dt><dd>页面会变化。每一步都要重新确认目标和先前操作是否生效。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-mind2web">Mind2Web 网页操作示范</a><a href="embodied.html#node-cua">CUA 与 Operator</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/web.html#node-webvoyager">真实网站上的开放交互 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>327</i><a href="https://arxiv.org/abs/2401.13919" target="_blank" rel="noopener noreferrer">WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models <small>arXiv 2401.13919 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/webvoyager">在图谱看关系 ↗</a><a href="#group-embodied-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-computer" data-listing>
@@ -69,6 +71,7 @@
       <dl><dt>核心机制</dt><dd>模型接收屏幕图像并请求点击、键入和移动，客户端执行后返回新观测。</dd><dt>适用边界</dt><dd>页面延迟、遮挡和误定位会让操作偏离目标，需要复核状态。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-cua">CUA 与 Operator</a><a href="bench.html#node-osworld">OSWorld 电脑任务</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-computer">屏幕理解与计算机操作 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/web.html#node-osworld">桌面应用与文件交付 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>328</i><a href="https://www.anthropic.com/news/3-5-models-and-computer-use" target="_blank" rel="noopener noreferrer">Computer use, Claude 3.5 Sonnet, and Claude 3.5 Haiku <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/computer">在图谱看关系 ↗</a><a href="#group-embodied-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-cua" data-listing>
@@ -79,6 +82,7 @@
       <div class="scene"><h5>举个例子</h5><p>助手能搜到合适的车次、填好人数和日期。用户在付款前看到的确认页面由产品组织。换一个接入方，即使调用同一类模型，交接时机也可能不同。</p></div>
       <dl><dt>核心机制</dt><dd>用屏幕观测和鼠标键盘操作通用网站，将视觉识别和连续决策结合。</dd><dt>适用边界</dt><dd>CUA 指模型能力，Operator 是当时承载该能力的产品。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-computer">Claude Computer Use</a><a href="applications.html#node-chatagent">ChatGPT Agent 研究与行动</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/web.html#node-visual-web">视觉线索与操作定位 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>329</i><a href="https://openai.com/index/computer-using-agent/" target="_blank" rel="noopener noreferrer">Computer-Using Agent <small>openai.com ↗</small></a></li><li><i>330</i><a href="https://openai.com/index/introducing-operator/" target="_blank" rel="noopener noreferrer">Introducing Operator <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/cua">在图谱看关系 ↗</a><a href="#group-embodied-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-uitars" data-listing>
@@ -199,6 +203,7 @@
       <dl><dt>核心机制</dt><dd>将机器人动作表示成词元，联合网页视觉语言知识与机器人数据训练。</dd><dt>适用边界</dt><dd>语义迁移有助于理解新物体，真正可执行的动作仍受机器人能力约束。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-rt1">RT-1 机器人策略</a><a href="embodied.html#node-openvla">OpenVLA 开放视觉动作模型</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/physical.html#node-rt2">视觉语言动作模型 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/physical.html#node-randomization">域随机化与实物差距 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>340</i><a href="https://arxiv.org/abs/2307.15818" target="_blank" rel="noopener noreferrer">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control <small>arXiv 2307.15818 ↗</small></a></li><li><i>341</i><a href="https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/" target="_blank" rel="noopener noreferrer">RT-2: New model translates vision and language into action <small>deepmind.google ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/rt2">在图谱看关系 ↗</a><a href="#group-embodied-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-rtx" data-listing>
@@ -231,6 +236,7 @@
       <dl><dt>核心机制</dt><dd>提供可在任务与平台上适配的开放视觉语言动作模型。</dd><dt>适用边界</dt><dd>模型迁移效果需要在目标机器上测试，视觉问答分数覆盖不了运动控制。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-rt2">RT-2 与 VLA</a><a href="embodied.html#node-pi0">π0 连续动作流匹配</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/physical.html#node-openvla">开放动作基座与适配 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/physical.html#node-libero">终身学习与遗忘 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>344</i><a href="https://arxiv.org/abs/2406.09246" target="_blank" rel="noopener noreferrer">OpenVLA: An Open-Source Vision-Language-Action Model <small>arXiv 2406.09246 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/openvla">在图谱看关系 ↗</a><a href="#group-embodied-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-pi0" data-listing>
@@ -259,6 +265,6 @@
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="coding.html"><small>← 上一章</small>编程智能体与代码仓库</a><a href="applications.html"><small>下一章 →</small>研究、科学发现与常驻助手</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

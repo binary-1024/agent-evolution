@@ -105,7 +105,7 @@ const index = file('index.html').toString();
 for (const [, url] of index.matchAll(/(?:href|src)="([^"]+)"/g)) {
   if (url.startsWith('#') && url !== '#reading') checkRoute(url);
   else if (!url.startsWith('#') && url !== './' && !url.startsWith('https:')) {
-    assert.ok(file(url).length, url);
+    assert.ok(file(url.endsWith('/') ? url+'index.html' : url).length, url);
   }
 }
 for (const [, path] of file('assets/atlas.css').toString().matchAll(/url\(([^)]+)\)/g)) {

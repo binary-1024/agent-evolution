@@ -1,5 +1,7 @@
 import {catalogue, dateRange, seq, eraNames, hashes, familyPath, simplify, readerTarget} from './model.js?v=reader1';
 import {modelLinks} from './model-links.js?v=companion1';
+import './eval-links.js?v=companions2';
+const evalLinks=globalThis.evalLinks.agents;
 import {canopy} from './canopy.js';
 
 const $=(selector,scope=document)=>scope.querySelector(selector);
@@ -268,6 +270,7 @@ function readNode(id){
     '<section id="entry-prose" aria-busy="true"><p>正在载入短文…</p></section>'+
     '<dl class="entry-keys"><dt>核心机制</dt><dd>'+esc(n.how)+'</dd><dt>适用边界</dt><dd>'+esc(n.limit)+'</dd></dl>'+
     '<div class="continue-reading">'+guideLink(f.id,'#node-'+n.id,'整页阅读')+guideLink(f.id,'#group-'+f.id+'-'+(n.group+1),'本组分析与展望')+'</div>'+
+    (evalLinks[id]?'<h3>评测册 · 如何验证</h3><div class="related">'+map(evalLinks[id],item=>navLink('evals/#node/'+item.id,esc(item.name)+icon('upRight')))+'</div>':'')+
     (modelLinks[id]?'<h3>大模型册 · 相关原理</h3><div class="related">'+map(modelLinks[id],item=>navLink('models/#node/'+item.id,esc(item.name)+icon('upRight')))+'</div>':'')+
     (ties.length?'<h3>技术之间的联系</h3><ul class="ties">'+map(ties,relate)+'</ul>':'')+
     (siblings.length?'<h3>相关节点</h3><div class="related">'+map(siblings,k=>navLink('#node/'+k,esc(lib.N[k].name)))+'</div>':'')+

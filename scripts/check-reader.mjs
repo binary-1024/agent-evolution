@@ -118,8 +118,8 @@ for(const [p,page] of pagesByPath){
   assert.equal(new Set(ids).size,ids.length,p+' duplicate id');
   anchors.set(p,new Set(ids));
 }
-for(const name of files('models/read','.html')){
-  const path='models/read/'+name;
+for(const folder of ['models/read','evals/read'])for(const name of files(folder,'.html')){
+  const path=folder+'/'+name;
   anchors.set(path,new Set([...read(path).matchAll(/ id="([^"]+)"/g)].map(m=>m[1])));
 }
 let links=0;

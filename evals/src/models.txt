@@ -1,0 +1,115 @@
+verify|verification
+evaluate|expertbench
+model-unit|foundation
+agent-unit|harness
+capability|horizon
+pre|environment
+clarify|selective
+abstention|selfeval
+population|samplingerror datasheet
+synthetic|synthetic
+holdout|split cv
+contamination|contamination leakage
+rolling|livebench
+trial|episode
+baseline|ablation
+partial|pomdp
+sim-gap|simreal
+trajectory|trajectory
+provenance|provenance
+schema|structured grammar
+execute|humaneval
+proof|lean prover
+self-check|refine selfcheck
+feedback|verification
+orm|orm rm
+prm|prm
+rlvr|rlvr grpo
+best-of|bestn ttc
+optimizer|rewardhack
+criterion|ifeval
+pointwise|judge
+pairwise|arena bt
+position|judge
+confusion|confusion
+precision|precision
+base-rate|bayes conditional
+reliability-curve|calibration
+brier|brier
+ece|calibration
+selective|selective
+awareness|oversight
+intervention|oversight
+double-blind|blind
+third-party|blind
+tool-need|function
+bfcl|function
+mcp-eval|mcp
+propagation|teacher exposure
+skill-lift|skill ablation
+retrieval|rag bm25 rerank
+grounding|ragas hallucination
+atomic|factscore
+citation|webgpt
+retention|memory
+memory-read|context memory
+position-memory|lost ruler
+compaction|context
+forget|unlearning
+replan|react
+swarm|swarm marl
+orchestration|parl
+contribution|ablation
+handoff|a2a
+human-eval|humaneval codex
+swe|swe
+verified|swe contamination
+visual-web|ground
+web-pro|agentvideo
+osworld|osworld computer
+tau-voice|duplex whisper
+barge-in|duplex
+gdpval|gdpval
+paperbench|discovery
+habitat|simreal
+alfworld|embodiedplan
+calvin|act
+randomization|simreal rt2
+libero|robotcheck ewc
+joybench|robotcheck
+shift|shift
+locale|multilingual chinesebench
+fairness|biasbench
+untrusted|hierarchyinst
+refusal|refusal
+safety-case|safetycase
+leaked-answer|contamination
+reward-hack|rewardhack
+denominator|samplingerror
+macro|macro
+pass-at|passk
+pass-all|passall
+selection|bestn
+adaptive|adaptive
+wilson|interval
+bootstrap|interval rlstats
+clusters|samplingerror
+paired|interval
+latency|latency
+throughput|batching
+cost|cost
+budget-curve|budgetcurve
+pareto|pareto
+time-horizon|horizon
+human-time-net|reviewtime
+selection-bias|causal
+expected-loss|expectation risk
+tails|tailrisk
+reliance|oversight sycophancy
+net|reviewtime
+counterfactual|causal ablation
+release-gate|safetycase
+ope|ope importance
+ab|causal
+drift|shift service
+report|modelcard datasheet

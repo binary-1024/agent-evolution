@@ -604,6 +604,10 @@ footer nav{gap:12px 24px;flex-wrap:wrap}
 .eyebrow .companion{font:500 13px/1.25 var(--sans);letter-spacing:0;color:var(--muted);border-left:1px solid var(--rule);padding-left:15px;margin-left:3px}
 .eyebrow .companion:hover{color:var(--blue);text-underline-offset:4px;text-decoration:underline}
 @media(max-width:500px){.eyebrow .companion{font-size:12px;padding-left:11px}.eyebrow i{width:52px}}
+.editions .companion:last-child{color:var(--blue)}
+@media(max-width:1150px){.editions{gap:9px}.editions i{width:40px}.editions .companion{font-size:12px;padding-left:10px}}
+@media(max-width:520px){.editions{gap:7px;letter-spacing:.03em}.editions i{width:clamp(17px,7vw,32px)}.editions .companion{padding-left:7px;margin-left:0;line-height:1.8}}
+@media(max-width:372px){.editions{gap:5px}.editions i{width:17px}.editions .companion{font-size:11px;padding-left:6px;white-space:nowrap}}
 /* Publication years along comparable model and research lines. */
 .line-note{color:var(--muted);line-height:1.8;max-width:58em;font-size:14px;margin:14px 0}
 .chronicle{--head:clamp(120px,13vw,205px);border-top:1px solid var(--rule);margin:24px 0}

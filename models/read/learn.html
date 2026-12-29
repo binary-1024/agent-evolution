@@ -13,8 +13,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="preload" href="../assets/title.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="../assets/style.css?v=b36d192af2">
-</head><body data-version="b36d192af2" data-edition="paper">
+<link rel="stylesheet" href="../assets/style.css?v=0b8b10ae35">
+</head><body data-version="0b8b10ae35" data-edition="paper">
 <a class="skip" href="#content">跳到正文</a>
 <header class="mast"><div class="wrap topbar">
 <a class="brand" href="../index.html" aria-label="Model Atlas 大模型演进图谱首页"><img src="../assets/mark.svg" width="36" height="36" alt=""><span>Model <i>Atlas</i></span></a>
@@ -114,7 +114,7 @@
       <div class="aliases">Loss ERM Empirical risk minimization 目标函数</div><p class="problem">模型怎么知道一大堆错误该先改哪一个？</p>
       <div class="prose"><p>损失把每次预测的偏差换成数字。经验风险通常是训练样本上的平均损失，优化算法在选定模型集合中尝试降低它。</p><blockquote><b>举个例子</b>两次送达分别晚 0 分和 10 分，另一个方案都晚 5 分。平均绝对误差同为 5，均方误差却分别是 50 和 25。</blockquote><p class="limit"><b>边界</b>训练时用的可微损失和业务关心的“迟到超过十五分钟的比例”可能分歧，需要一起报告。</p><details class="refs"><summary>参考资料 <small>2</small></summary><a rel="noopener noreferrer" target="_blank" class="source" href="https://cs229.stanford.edu/main_notes.pdf"><small>007</small><span>Stanford CS229 · Machine Learning <em>2026 · 教材 · cs229.stanford.edu</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://www.deeplearningbook.org/"><small>004</small><span>Deep Learning · Goodfellow, Bengio &amp; Courville <em>2016 · 教材 · deeplearningbook.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details></div>
       <details class="details-see"><summary>概念之间 · 3</summary><div class="bridges"><h5>概念之间</h5><a href="generalize.html#node-split"><span><small>估计泛化</small>训练、验证与测试 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span><p>开发阶段反复最小化的训练误差带有选择影响。独立留出的记录才更接近对新样本损失的检验。</p></a><a href="generalize.html#node-vc"><span><small>样本与容量</small>容量与 VC 维 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span><p>容量控制研究经验误差能否代表总体风险。可表达规则很多时，小样本上的好成绩尤其需要外部检验。</p></a><a href="generalize.html#node-bias"><span><small>泛化误差</small>偏差与方差 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span><p>在平方损失等设定中，系统性偏差和不同训练集导致的方差都能贡献预期预测误差。</p></a></div></details>
-      <div class="crossrefs"><a href="../index.html#map/risk"><b>关联图</b>从这里找下一条路径 <svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+      <div class="crossrefs"><a href="../index.html#map/risk"><b>关联图</b>从这里找下一条路径 <svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a href="../../evals/read/impact.html#node-expected-loss"><b>评测册</b>期望损失与严重度 <svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
     </article>
         </section><section id="part-learn-3" class="part">
           <div class="kicker">02 / 03　专题分析 <button type="button" data-copy="part-learn-3" title="复制链接" aria-label="复制链接"><svg aria-hidden="true" class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg><span>复制链接</span></button></div>
@@ -238,8 +238,8 @@
       </section></div></div>
 </main>
 <footer class="wrap"><div><a href="../index.html">Model Atlas</a>　选材截至 2026.12.29</div>
-<nav><a href="../index.html#about">编选说明</a><a href="../../">Agent 演进树 ↗</a><a href="https://github.com/binary-1024/agent-evolution/tree/main/models" target="_blank" rel="noopener">GitHub ↗</a><button data-action="top">回到顶部 ↑</button></nav></footer>
+<nav><a href="../index.html#about">编选说明</a><a href="../../">Agent 演进树 ↗</a><a href="../../evals/">评测与验证 ↗</a><a href="https://github.com/binary-1024/agent-evolution/tree/main/models" target="_blank" rel="noopener">GitHub ↗</a><button data-action="top">回到顶部 ↑</button></nav></footer>
 
 <div class="notice" role="status" aria-live="polite"></div>
-<script defer src="../assets/menu.js?v=b36d192af2"></script><script defer src="../assets/book.js?v=b36d192af2"></script>
+<script defer src="../assets/menu.js?v=0b8b10ae35"></script><script defer src="../assets/book.js?v=0b8b10ae35"></script>
 </body></html>

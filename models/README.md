@@ -2,7 +2,7 @@
 
 # 大模型演进图谱
 
-[**在线图谱**](https://binary-1024.github.io/agent-evolution/models/)　·　[研读手册](https://binary-1024.github.io/agent-evolution/models/read/)　·　[PDF](https://binary-1024.github.io/agent-evolution/output/pdf/model-atlas.pdf)　·　[下载完整资料包](https://binary-1024.github.io/agent-evolution/models/downloads/model-atlas.zip)　·　[配套 Agent 册](https://binary-1024.github.io/agent-evolution/)
+[**在线图谱**](https://binary-1024.github.io/agent-evolution/models/)　·　[研读手册](https://binary-1024.github.io/agent-evolution/models/read/)　·　[PDF](https://binary-1024.github.io/agent-evolution/output/pdf/model-atlas.pdf)　·　[下载完整资料包](https://binary-1024.github.io/agent-evolution/models/downloads/model-atlas.zip)　·　[配套 Agent 册](https://binary-1024.github.io/agent-evolution/)　·　[Agent 评测与验证](https://binary-1024.github.io/agent-evolution/evals/)
 
 “买的鞋小了，能换吗？”一封信可以出三道不同的题。
 
@@ -42,6 +42,8 @@
 
 [模型谱系](https://binary-1024.github.io/agent-evolution/models/#lineage)将 2017 至 2026 年的 182 份代表资料排在 36 行里。选择年份圆点看版本、技术变化、概念短文与出处。比如看[中文基座与推理](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese)，可以把稀疏专家、历史读取与强化学习拆开研究。谱系记录沿用原文编号，不另计为概念。
 
+如果问题是“模型能力提升后，任务真的交付了吗”，可继续读[第三册](https://binary-1024.github.io/agent-evolution/evals/)。两册之间有 148 处双向对应。例如从[模型裁判](https://binary-1024.github.io/agent-evolution/models/#node/judge)走到[判定偏差](https://binary-1024.github.io/agent-evolution/evals/#node/position)，再试[一万件里的警报队列](https://binary-1024.github.io/agent-evolution/evals/#lab/base-rate)。
+
 按 `/` 或 `⌘ / Ctrl + K` 搜索，可试 `Transformer`、`GRPO`、`Qwen4`、`2017` 或 `#160`。左右方向键翻篇，`Esc` 返回。点[资料索引](https://binary-1024.github.io/agent-evolution/models/#sources)中的“图谱引用”反查资料用在什么地方。
 
 ## 离线使用
@@ -78,8 +80,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - [domains.txt](src/domains.txt)、[eras.txt](src/eras.txt)、[tour.txt](src/tour.txt)、[compare.txt](src/compare.txt) 与 [lineages.txt](src/lineages.txt) 分别定义各卷、年代、导读、对照和谱系。[links.txt](src/links.txt) 与路线相邻站点共同定义关系。[agents.txt](src/agents.txt) 对应配套册的节点 ID。
 - [sources.json](src/sources.json) 维护资料标题、公开年份、类别和地址。[compile.mjs](src/compile.mjs) 检查引用、年代、顺序及冲突。每一条谱系记录必须引用对应概念已列出的资料。
 - [lab.js](assets/lab.js) 提供实验和计算逻辑。[observations.txt](src/observations.txt) 保存对照说明。[samples.mjs](../scripts/models/samples.mjs) 用同一组公式生成印刷算例。
-- 运行 `node scripts/models.mjs` 生成新册网页、单文件版、Markdown、OPML、JSON 与 [Agent 册反向映射](../assets/model-links.js)。随后 `npm run build` 同步两册手册和资料包。修改内容、插图或印刷脚本后，按下一节重做印刷版。
-- `npm test` 校验生成物、两册链接、资料反查路径、语义图连通性、实验边界与算例、OPML、ZIP 内容和印刷文件摘要。数量变化时请在 [check-models.mjs](../scripts/check-models.mjs) 复核对应的版本断言。默认测试不向第三方资料站点发请求。
+- 运行 `node scripts/models.mjs` 生成新册网页、单文件版、Markdown、OPML、JSON 与 [Agent 册反向映射](../assets/model-links.js)。随后 `npm run build` 同步三册手册和资料包。修改内容、插图或印刷脚本后，按下一节重做印刷版。
+- `npm test` 校验生成物、三册链接、资料反查路径、语义图连通性、实验边界与算例、OPML、ZIP 内容和印刷文件摘要。数量变化时请在 [check-models.mjs](../scripts/check-models.mjs) 复核对应的版本断言。默认测试不向第三方资料站点发请求。
 
 ## 重新制作印刷版
 
@@ -102,4 +104,4 @@ npm run test:browser
 
 `build:print` 重建标题字、扇形树、长图和 PDF，用第二个 PDF 引擎逐页检查文字、页码、书签、链接和边界，再写入 [print.json](data/print.json) 并重新打包。日常构建只比对摘要，若内容与印刷版不符会提示重新制作。不要直接修改摘要。发布前还应渲染抽查封面、正文、对照表、实验和谱系矩阵。
 
-`npm run test:print` 可单独复核 PDF 和 PNG。`npm run test:browser` 临时启动本机服务，用 Chromium 打开两册入口、十种视口、所有新册短文、各章与谱系、离线文件和实验。若要复核已发布的版本，可用 `python3 scripts/models/browser.py --site https://binary-1024.github.io/agent-evolution/models/`。
+`npm run test:print` 可单独复核 PDF 和 PNG。`npm run test:browser` 临时启动本机服务，用 Chromium 打开三册入口，并检查不同视口下的短文、各章、模型谱系、离线文件、实验和评测工作台。若要复核已发布的版本，可用 `python3 scripts/models/browser.py --site https://binary-1024.github.io/agent-evolution/models/`。

@@ -48,6 +48,7 @@
       <div class="scene"><h5>举个例子</h5><p>听写一句含混的“请把灯关掉”。声学模块先给出“灯”和“登”，语法模块发现这里需要名词，家居设备表又确认房间里有灯。几个模块无需互相认识，也能逐步收窄答案。</p></div>
       <dl><dt>核心机制</dt><dd>多个知识源读写共享的中间假设，按当前状态继续求解。</dd><dt>适用边界</dt><dd>共享空间可配合中央调度。共享数据本身无法推出自组织。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collab.html#node-ledger">Magentic-One 双层账本</a><a href="collab.html#node-cteam">Claude Code Agent Teams</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/teamwork.html#node-shared-write">共享资源与唯一交付 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>201</i><a href="https://doi.org/10.1145/356810.356816" target="_blank" rel="noopener noreferrer">The Hearsay-II Speech-Understanding System: Integrating Knowledge to Resolve Uncertainty <small>doi 10.1145/356810.356816 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/board">在图谱看关系 ↗</a><a href="#group-collective-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-contract" data-listing>
@@ -113,6 +114,7 @@
       <div class="scene"><h5>举个例子</h5><p>清晨有人在公共地图上标出断桥。后来的徒步者看到标记改道，又在另一处补上可通过的渡口。地图既是大家共同维护的结果，又不断影响下一个人的动作。若人人只按队长指令走，地图就只是一份记录。</p></div>
       <dl><dt>核心机制</dt><dd>个体改变环境，留下的痕迹影响后来个体的行动。</dd><dt>适用边界</dt><dd>此处取历史综述年份。共享任务文件也可起类似作用，取决于谁做决策。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collective.html#node-ant">ACO 蚁群优化</a><a href="collab.html#node-compiler">并行编译器项目</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/teamwork.html#node-collective">集体失灵与治理实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>207</i><a href="https://doi.org/10.1162/106454699568700" target="_blank" rel="noopener noreferrer">A Brief History of Stigmergy <small>doi 10.1162/106454699568700 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/stigmergy">在图谱看关系 ↗</a><a href="#group-collective-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-quorum" data-listing>
@@ -123,6 +125,7 @@
       <div class="scene"><h5>举个例子</h5><p>设想学生分头找自习教室。有人在同一间空教室陆续遇到好几位同学，便回去叫大队出发。这里观察的是现场聚集程度，无需先统计全校同学的选票。阈值太低容易仓促，太高又要等很久。</p></div>
       <dl><dt>核心机制</dt><dd>侦察蜂感知候选地点的支持数量，达到局部阈值后触发集体行动。</dd><dt>适用边界</dt><dd>这是自然群体的决策机制，与多个模型投票选答案应分开理解。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collective.html#node-stop">停止信号与交叉抑制</a><a href="reason.html#node-consistency">Self-Consistency 自洽采样</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/teamwork.html#node-collective">集体失灵与治理实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>208</i><a href="https://doi.org/10.1007/s00265-003-0664-6" target="_blank" rel="noopener noreferrer">Choosing a home: how the scouts in a honey bee swarm perceive the completion of their group decision making <small>doi 10.1007/s00265-003-0664-6 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/quorum">在图谱看关系 ↗</a><a href="#group-collective-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-stop" data-listing>
@@ -194,6 +197,7 @@
       <dl><dt>核心机制</dt><dd>当前智能体通过工具返回下一角色，框架继续执行对话。</dd><dt>适用边界</dt><dd>可串行交接，默认没有全体并发要求。官方后续推荐 Agents SDK。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collab.html#node-handoff">Handoff 控制权交接</a><a href="collab.html#node-sdk">OpenAI Agents SDK</a><a href="collective.html#node-parl">Kimi K2.5 · PARL</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-swarm">蜂群、交接与并行编排 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/teamwork.html#node-swarm">协作拓扑与蜂群基线 ↗</a></aside>
       <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>212</i><a href="https://github.com/openai/swarm/tree/9db581cecaacea0d46a933d6453c312b034dbf47" target="_blank" rel="noopener noreferrer">OpenAI Swarm - October 2024 snapshot (9db581c) <small>GitHub / openai ↗</small></a></li><li><i>182</i><a href="https://github.com/openai/swarm" target="_blank" rel="noopener noreferrer">OpenAI Swarm - README, migration to Agents SDK <small>GitHub / openai ↗</small></a></li><li><i>213</i><a href="https://github.com/openai/swarm/commits/main/" target="_blank" rel="noopener noreferrer">OpenAI Swarm - public commit history <small>GitHub / openai ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/swarm">在图谱看关系 ↗</a><a href="#group-collective-4">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-parl" data-listing>
@@ -216,6 +220,7 @@
       <dl><dt>核心机制</dt><dd>每轮合计协调开销和最慢分支的步数，再对多轮求和。</dd><dt>适用边界</dt><dd>这是延迟的代理指标。总调用量、端到端耗时和费用仍要分开看。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collective.html#node-parl">Kimi K2.5 · PARL</a><a href="collective.html#node-kimi32">K3.1 Pro 与 K3.2 Flash 分工</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-parl">并行智能体强化学习 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/planning.html#node-dependency">任务依赖图与关键路径 ↗</a><a href="../evals/read/resources.html#node-latency">首响与端到端延迟 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>214</i><a href="https://www.kimi.com/blog/kimi-k2-5.html" target="_blank" rel="noopener noreferrer">Kimi K2.5 Tech Blog: Visual Agentic Intelligence <small>kimi.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/critical">在图谱看关系 ↗</a><a href="#group-collective-4">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-kimi26" data-listing>
@@ -257,12 +262,13 @@
       <div class="scene"><h5>举个例子</h5><p>第一次对话中，售前将设备故障转给维修。用户隔天补充“现在指示灯闪三次”，沿用同一会话即可让维修角色继续。若此时用户改问采购合同，还需要一条明确的返回或再次交接路径。</p></div>
       <dl><dt>核心机制</dt><dd>用交接工具在多个专长角色之间切换，并记录当前活跃的角色。</dd><dt>适用边界</dt><dd>面向多轮对话时，必须定义下一轮由哪个角色接手，以及哪些状态共享。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collective.html#node-swarm">OpenAI Swarm 任务交接</a><a href="workflow.html#node-graph">LangGraph 有状态图</a><a href="collab.html#node-handoff">Handoff 控制权交接</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/teamwork.html#node-swarm">协作拓扑与蜂群基线 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>219</i><a href="https://github.com/langchain-ai/langgraph-swarm-py" target="_blank" rel="noopener noreferrer">langchain-ai/langgraph-swarm-py - Project repository <small>GitHub / langchain-ai ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/langswarm">在图谱看关系 ↗</a><a href="#group-collective-4">回看分支分析 ↑</a></div>
     </article>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="collab.html"><small>← 上一章</small>多智能体组织与协作</a><a href="protocol.html"><small>下一章 →</small>工具与智能体互操作</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

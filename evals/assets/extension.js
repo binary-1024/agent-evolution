@@ -1,0 +1,88 @@
+globalThis.atlasExtension=(db,ui,offline)=>{
+  const {N,S,fmt,icon,saveLink,go,escape:h,tags,source}=ui;
+  const bench=db.benchmarks, cases=globalThis.makeWorkbench(db,ui,offline);
+  const figure=document.querySelector('.balance');
+  function selectPath(selected){
+    figure.dataset.focus=selected;
+    for(const b of figure.querySelectorAll('[data-show]'))b.setAttribute('aria-pressed',String(b.dataset.show===selected));
+    document.querySelector('#balance-note').textContent=selected==='refund-clean'?
+      '只有一笔入账，净额 80 元。还须查验户名、金额与授权。':
+      '净额相同。第二次入账后再冲正，仍然多退过一次。';
+    document.querySelector('#open-story').href='#case/refund/'+selected;
+  }
+  for(const b of figure.querySelectorAll('[data-show]'))b.onclick=()=>selectPath(b.dataset.show);
+  selectPath('refund-twice');
+  const categories=[...new Set(bench.map(r=>r.category))];
+  const kinds=[...new Set(bench.flatMap(r=>r.kinds))];
+  let filters={query:'',category:'',kind:''};
+  const facts=r=>`<dl class="bench-facts"><dt>测什么</dt><dd>${h(r.unit)}</dd><dt>凭什么判</dt><dd>${h(r.oracle)}</dd><dt>留有盲点</dt><dd>${h(r.limit)}</dd></dl>`;
+  const badge=r=>`<small>${r.kinds.join(' · ')}　/　${r.year||'持续维护'}</small>`;
+  const row=r=>`<section class="benchmark"><div class="bench-title"><a href="#bench/${r.id}">${h(r.name)} ${icon('arrow',16)}</a>${badge(r)}</div>${facts(r)}<div class="bench-links"><a class="inline" href="#node/${r.node}">读懂 ${h(N[r.node].name)} ${icon('book',15)}</a><a class="inline" target="_blank" rel="noopener noreferrer" href="${h(S[r.ref].url)}">原文 ${icon('jump',14)}</a></div></section>`;
+  function benchView(id){
+    const item=bench.find(b=>b.id===id), category=categories.find(c=>encodeURIComponent(c)===id)||null;
+    const active=item?.category||category;
+    const side=`<aside class="rail"><div class="rail-inner"><h2>按工作场景</h2><nav>${['',...categories].map((name,i)=>`<a class="rail-link" href="#bench${name?'/'+name:''}" ${(active||'')===name?'aria-current="page"':''}><b>${i?fmt(i):icon('tree',15)}</b><span>${name||'所有场景'}</span><small>${bench.filter(r=>!name||r.category===name).length}</small></a>`).join('')}</nav><p class="rail-foot">按代表版本解读。不同工具权限、试验预算与裁判版本，不能直接比名次。</p></div></aside>`;
+    if(item){
+      const others=bench.filter(b=>b.category===item.category&&b!==item);
+      return [side,`<div class="heading"><div><div class="kicker"><a href="#bench/${item.category}">${item.category}</a><i></i>基准选读</div><h2>${h(item.name)}</h2></div>${saveLink('')}</div>${badge(item)}${facts(item)}
+      <div class="bench-source">${source(S[item.ref])}</div><div class="case-actions"><a class="primary" href="#node/${item.node}">${N[item.node].name} ${icon('arrow',15)}</a><a href="#bench" class="inline">回到全部基准</a></div>
+      <div class="prose guidance"><h3>同场景，换个判法</h3></div>${others.map(row).join('')}`,item.name+' · 基准选读'];
+    }
+    if(filters.category!==(category||''))filters={query:'',kind:'',category:category||''};
+    return [side,`<div class="heading"><div><div class="kicker">BENCHMARKS　/　${bench.length}</div><h2>这张试卷在测什么？</h2><p>先选工作场景，再看验收证据。每个条目都写明能查什么、还要补测什么。</p></div>${saveLink('')}</div>
+    <div class="bench-controls"><label class="filter">${icon('search')}<input type="search" aria-label="筛选基准" id="bench-search" placeholder="基准名、任务或局限"></label>
+    <label class="select-kind">证据<select id="kind"><option value="">全部</option>${kinds.map(k=>`<option>${k}</option>`).join('')}</select></label><button class="inline" id="clear-bench">重置</button></div>
+    <p class="result-count" id="bench-count" role="status"></p><div id="bench-list"></div>`,'基准选读'];
+  }
+  const normalize=s=>s.normalize('NFKC').replace(/[\s_：·\-²]/gu,'').toLowerCase().replaceAll('τ','tau');
+  function mountBench(root){
+    const search=root.querySelector('#bench-search');
+    if(!search)return;
+    const kind=root.querySelector('#kind');
+    kind.value=filters.kind;search.value=filters.query;
+    function update(){
+      filters.kind=kind.value;filters.query=search.value;
+      const term=normalize(search.value);
+      const results=bench.filter(r=>(!kind.value||r.kinds.includes(kind.value))&&(!filters.category||r.category===filters.category)
+        &&normalize([r.name,r.unit,r.limit,r.oracle,r.category,N[r.node].alias,r.year].join(' ')).includes(term));
+      root.querySelector('#bench-count').textContent=(filters.category||'全部场景')+'　·　匹配 '+results.length+' 项';
+      root.querySelector('#bench-list').innerHTML=results.map(row).join('')||'<p>没有符合条件的条目。可更换关键词或重置筛选。</p>';
+    }
+    kind.onchange=search.oninput=update;
+    root.querySelector('#clear-bench').onclick=()=>{kind.value='';search.value='';update();};
+    update();
+  }
+  const references=bench.map(r=>({title:'基准 · '+r.name,question:r.unit,href:'#bench/'+r.id,refs:[r.ref]}));
+  const search=[...references,{title:'版本对照',question:'逐对检查改善、退化、漏跑和缺失结果',href:'#work/pairs'},{title:'判定器体检',question:'修改验收规则，比较误放与误拒',href:'#case/refund/audit'},{title:'本地评测工作台',question:'读取 JSONL 记录，运行规则并导出结果',href:'#work'},
+    ...db.cases.flatMap(c=>[{title:'案例 · '+db.contracts.find(x=>x.id===c.id).title,question:c.question,href:go('case/'+c.id)},
+      ...c.items.map(s=>({title:s.name,question:s.why,href:go('case/'+c.id+'/'+s.id)}))])];
+  const start=`<nav class="start-tools"><a class="inline" href="#tour/start">第一次读 ${icon('arrow',15)}</a><a class="inline" href="#case/refund">试判一单 ${icon('arrow',15)}</a><a class="inline" href="#tree/all">展开整棵树 ${icon('arrow',15)}</a></nav>`;
+  const about=`<div class="prose about">
+    <h3>把三个问题分开</h3><p>验证检查一次运行是否满足明确约定。用途确认检查约定能否反映使用者的需要。系统评估还要研究许多任务、版本和环境中的表现与风险。这是本册的工作定义，具体论文的用词可能不同。</p>
+    <h3>选材与时间</h3><p>选材截至 ${db.asOf}。按任务设计、程序检验、评审与上线使用归类，年份取代表性资料的公开时间。树的层级表示归类，关联图说明方法如何一起用、如何区分。年份不代表发明优先权，连线也不能证明因果。持续演进的方法标为“跨期”。</p>
+    <h3>读研究，也读局限</h3><p>来源包括论文、预印本、工程说明、规范与项目文档。预印本的结论仍待复核，产品数据只适用于披露的版本与配置。基准选读聚焦任务和判据，不提供实时排行榜。不同论文中的结果需先对齐试题、预算、运行环境与评分程序。</p>
+    <h3>怎样验证本册的判断</h3><p>每个分支把公开进展、编者判断和 2027–2028 年展望分列。案例和实验数字为教学设定，不代表真实事故或实测性能。工作台只计算可见的结构化条件，无法确认外部数据是否完整真实。样本刻意多放反例，不能拿通过比例估计真实风险。</p>
+    <h3>使用方法</h3><p>按 / 或 ⌘ / Ctrl + K 检索。概念页可以用左右键翻篇，Esc 返回。下载离线包可在本地打开交互图谱和命令行工具，查阅外部原文与其他两册需联网。</p>
+    <div class="tags"><a class="tag" href="#sources">资料索引</a><a class="tag" href="#work">验证示例</a><a class="tag" href="https://github.com/binary-1024/agent-evolution/issues/new">提交勘误 ↗</a></div></div>`;
+  const downloads=[
+    ['downloads/eval-atlas.zip','完整资料包','离线图谱、评测工具、印刷版、长图、OPML、Markdown 与 JSON'],
+    ['downloads/eval-kit.zip','本地评测工具','6 份任务契约、28 条教学记录、判定程序和接入说明'],
+    ['downloads/atlas.html','离线交互图谱','可独立打开，含案例、工作台、手册与实验'],
+    ['../output/pdf/eval-atlas.pdf','印刷图册','全文、案例判读、算例、书签和资料链接'],
+    ['downloads/tree.png','评测树长图','按主线、章节和专题展开'],
+    ['downloads/timeline.png','评测年代长图','按代表资料的发表年份与跨期实践排列'],
+    ['downloads/tree.opml','评测树 OPML','每篇短文和来源都保留在节点笔记'],
+    ['downloads/timeline.opml','年代树 OPML','按代表年份归类'],
+    ['downloads/atlas.md','全书 Markdown','导入笔记软件或文本阅读器'],
+    ['data/atlas.json','图谱数据 JSON','可机读的概念、关系、案例、实验和资料索引']
+  ];
+  return {title:'Agent 评测与验证图谱 · Eval Atlas',url:'https://binary-1024.github.io/agent-evolution/evals/',heading:'评测全景',
+    search,references,searchTip:'可搜索 Verification、SWE-bench、pass^k、退款、2026 或 #012。',start,about,downloads,
+    views:{case:cases.readCase,work:cases.work,bench:benchView},
+    mount(tab,id,anchor,root){
+      if(tab==='case')cases.mountCase(root,id,anchor);
+      if(tab==='work')cases.mountWork(root,id);
+      if(tab==='bench')mountBench(root);
+    }
+  };
+};

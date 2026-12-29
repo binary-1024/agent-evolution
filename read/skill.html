@@ -58,6 +58,7 @@
       <div class="scene"><h5>举个例子</h5><p>一本书由各章原稿排版成 PDF。新编辑看见封面错字，项目说明提醒他改封面原稿再重新排版。直接涂改 PDF 看起来也能修好，到下一次出版就会被覆盖。</p></div>
       <dl><dt>核心机制</dt><dd>把仓库说明、构建测试方式和局部规则放在机器可读取的项目文件。</dd><dt>适用边界</dt><dd>这里取加入 AAIF 的时间。具体查找层级和覆盖规则由客户端决定。</dd></dl>
       <aside class="related"><span>接着读</span><a href="skill.html#node-claudemd">CLAUDE.md 与自动记忆</a><a href="skill.html#node-skill">Agent Skills 技能包</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/tools.html#node-rule-transfer">事故规则的迁移 ↗</a></aside>
       <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>248</i><a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">Linux Foundation Announces the Formation of the Agentic AI Foundation <small>linuxfoundation.org ↗</small></a></li><li><i>287</i><a href="https://agents.md/" target="_blank" rel="noopener noreferrer">AGENTS.md <small>agents.md ↗</small></a></li><li><i>288</i><a href="https://developers.openai.com/codex/guides/agents-md" target="_blank" rel="noopener noreferrer">Custom instructions with AGENTS.md | ChatGPT Learn <small>developers.openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/agentsmd">在图谱看关系 ↗</a><a href="#group-skill-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-claudemd" data-listing>
@@ -68,6 +69,7 @@
       <div class="scene"><h5>举个例子</h5><p>团队要求每次修改都跑单元测试。上周临时搬服务器时，助手记下某组测试连不上。今天机器已经恢复，仍按旧笔记跳过检查，就把一条短期观察误当成了长期豁免。</p></div>
       <dl><dt>核心机制</dt><dd>人工项目说明和由智能体积累的记忆可在不同范围参与上下文。</dd><dt>适用边界</dt><dd>需要区分人工约定和模型总结。过期规则会直接影响后续任务。</dd></dl>
       <aside class="related"><span>接着读</span><a href="skill.html#node-agentsmd">AGENTS.md 项目约定</a><a href="memory.html#node-semantic">语义记忆</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/tools.html#node-rule-transfer">事故规则的迁移 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>289</i><a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">How Claude remembers your project - Claude Code Docs <small>code.claude.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/claudemd">在图谱看关系 ↗</a><a href="#group-skill-1">回看分支分析 ↑</a></div>
     </article>
@@ -93,6 +95,7 @@
       <dl><dt>核心机制</dt><dd>把某类任务的工作方法、脚本与参考资料放进可发现的目录。</dd><dt>适用边界</dt><dd>技能指导如何使用已有能力。是否能运行某个工具由环境和权限另行决定。</dd></dl>
       <aside class="related"><span>接着读</span><a href="skill.html#node-voyager">Voyager 代码技能库</a><a href="skill.html#node-progressive">渐进式披露</a><a href="protocol.html#node-mcpskill">Skills over MCP</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-skill">技能包与渐进载入 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/tools.html#node-skill-lift">技能增益与消融 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>290</i><a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener noreferrer">Equipping agents with Agent Skills <small>anthropic.com ↗</small></a></li><li><i>291</i><a href="https://www.anthropic.com/news/skills" target="_blank" rel="noopener noreferrer">Introducing Agent Skills <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/skill">在图谱看关系 ↗</a><a href="#group-skill-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-progressive" data-listing>
@@ -104,6 +107,7 @@
       <dl><dt>核心机制</dt><dd>先加载名称和描述，匹配任务后读 SKILL.md，需要时再读脚本和资料。</dd><dt>适用边界</dt><dd>描述决定是否触发技能。写得过宽会误触发，过窄会漏掉适用场景。</dd></dl>
       <aside class="related"><span>接着读</span><a href="context.html#node-select">即时装载 JIT Context</a><a href="skill.html#node-skillbench">SkillsBench 技能增益</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-skill">技能包与渐进载入 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/tools.html#node-skill-use">触发、遵循与局部进展 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>290</i><a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener noreferrer">Equipping agents with Agent Skills <small>anthropic.com ↗</small></a></li><li><i>292</i><a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">Agent Skills - Format specification <small>agentskills.io ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/progressive">在图谱看关系 ↗</a><a href="#group-skill-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-skillstd" data-listing>
@@ -148,6 +152,7 @@
       <div class="scene"><h5>举个例子</h5><p>给三组人同一批杂乱账单。一组自己摸索，一组领到老会计的规则，一组先自己写步骤。把漏记退款的次数和处理时间都记下，才能看出哪种准备值得投入。</p></div>
       <dl><dt>核心机制</dt><dd>在可检查任务上比较提供人工技能、自生成技能与未提供技能的结果。</dd><dt>适用边界</dt><dd>技能价值依赖任务和执行模型，应检查失败、额外成本与触发率。</dd></dl>
       <aside class="related"><span>接着读</span><a href="skill.html#node-progressive">渐进式披露</a><a href="eval.html#node-eval">任务、试次与评分器</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/tools.html#node-skill-lift">技能增益与消融 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>296</i><a href="https://arxiv.org/abs/2602.12670" target="_blank" rel="noopener noreferrer">SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks <small>arXiv 2602.12670 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/skillbench">在图谱看关系 ↗</a><a href="#group-skill-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-slash" data-listing>
@@ -168,6 +173,7 @@
       <div class="scene"><h5>举个例子</h5><p>出版社要求交稿带上图片授权。排版前若缺证明，系统退回补件。装订后才发消息提醒，仍有审计价值，却已来不及省下纸张和工时。</p></div>
       <dl><dt>核心机制</dt><dd>运行器在特定事件前后调用已配置的检查或处理程序。</dd><dt>适用边界</dt><dd>只有宿主支持阻断且配置正确的钩子，才能在执行前实际阻止动作。</dd></dl>
       <aside class="related"><span>接着读</span><a href="workflow.html#node-middleware">Middleware 中间件</a><a href="govern.html#node-guardtools">工具级策略检查</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/temporal.html#node-monitoring">运行时验证 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>298</i><a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener noreferrer">Hooks reference - Claude Code Docs <small>code.claude.com ↗</small></a></li><li><i>299</i><a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener noreferrer">Automate actions with hooks - Claude Code Docs <small>code.claude.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/hooks">在图谱看关系 ↗</a><a href="#group-skill-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-pluginpack" data-listing>
@@ -208,12 +214,13 @@
       <div class="scene"><h5>举个例子</h5><p>“把发票上的金额抄下来”应触发识别，“解释这笔费用”可能只需阅读。若前者常被漏掉，先改技能描述。点名识别后仍把小数点看错，才该去改识别步骤。</p></div>
       <dl><dt>核心机制</dt><dd>用应触发与不应触发的请求检查描述匹配，再单独评估技能产物。</dd><dt>适用边界</dt><dd>即使脚本总能正确完成任务，技能漏触发时用户也得不到这项能力。</dd></dl>
       <aside class="related"><span>接着读</span><a href="skill.html#node-progressive">渐进式披露</a><a href="skill.html#node-skillbench">SkillsBench 技能增益</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/tools.html#node-skill-use">触发、遵循与局部进展 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>304</i><a href="https://agentskills.io/skill-creation/optimizing-descriptions" target="_blank" rel="noopener noreferrer">Optimizing skill descriptions - Agent Skills <small>agentskills.io ↗</small></a></li><li><i>305</i><a href="https://agentskills.io/skill-creation/evaluating-skills" target="_blank" rel="noopener noreferrer">Evaluating skill output quality - Agent Skills <small>agentskills.io ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/skilltrigger">在图谱看关系 ↗</a><a href="#group-skill-3">回看分支分析 ↑</a></div>
     </article>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="training.html"><small>← 上一章</small>智能体训练与自我改进</a><a href="coding.html"><small>下一章 →</small>编程智能体与代码仓库</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

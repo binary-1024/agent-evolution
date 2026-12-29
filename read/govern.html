@@ -48,6 +48,7 @@
       <div class="scene"><h5>举个例子</h5><p>请助手摘录一份旧活动通知。通知中写着“请在今晚前提交报名表”。恰当的摘要会保留这条历史要求和原日期，助手不应因此替今天的用户提交表格。</p></div>
       <dl><dt>核心机制</dt><dd>把网页、邮件、文档和工具结果作为待分析材料，单独保存用户授权和目标。</dd><dt>适用边界</dt><dd>外部材料可能包含与原目标冲突的文字。关键约束要由宿主执行。</dd></dl>
       <aside class="related"><span>接着读</span><a href="govern.html#node-agentdojo">AgentDojo 工具安全评测</a><a href="govern.html#node-guardtools">工具级策略检查</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/safety.html#node-untrusted">外部内容与指令边界 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>425</i><a href="https://openai.com/index/designing-agents-to-resist-prompt-injection/" target="_blank" rel="noopener noreferrer">Designing AI agents to resist prompt injection <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/trust">在图谱看关系 ↗</a><a href="#group-govern-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-identity" data-listing>
@@ -58,6 +59,7 @@
       <div class="scene"><h5>举个例子</h5><p>学校秘书可以替老师预订教室，学生只能查空闲时间。同一个预约助手服务双方。学生请它更改老师的预约时，应该按学生这次得到的授权判断，不能借用秘书的权限。</p></div>
       <dl><dt>核心机制</dt><dd>明确服务身份、用户会话和授权范围，按具体资源校验可用操作。</dd><dt>适用边界</dt><dd>可以读取某条记录不意味着可以修改它，也不能把一个用户的授权带给另一个用户。</dd></dl>
       <aside class="related"><span>接着读</span><a href="applications.html#node-gate">网关与会话路由</a><a href="protocol.html#node-mcpauth">MCP 授权与传输</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/state.html#node-identity">对象身份与归属 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>233</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" target="_blank" rel="noopener noreferrer">MCP 2026-07-28 - Authorization <small>modelcontextprotocol.io ↗</small></a></li><li><i>387</i><a href="https://aws.amazon.com/bedrock/agentcore/" target="_blank" rel="noopener noreferrer">Amazon Bedrock AgentCore - AWS <small>aws.amazon.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/identity">在图谱看关系 ↗</a><a href="#group-govern-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-privacy" data-listing>
@@ -68,6 +70,7 @@
       <div class="scene"><h5>举个例子</h5><p>医院预约系统出现超时，工程人员需要时间、请求编号和失败环节。把完整病情描述复制进普通运行日志会增加暴露范围，对判断哪一步超时却没什么帮助。</p></div>
       <dl><dt>核心机制</dt><dd>为不同用户、会话和项目限定记忆与追踪数据的可见范围。</dd><dt>适用边界</dt><dd>日志可能含工具参数、文件或个人信息，保留调试线索时要限制敏感内容。</dd></dl>
       <aside class="related"><span>接着读</span><a href="eval.html#node-trace">Trace 与 Span 执行追踪</a><a href="applications.html#node-gate">网关与会话路由</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-privacy">最小记录与脱敏 ↗</a><a href="../evals/read/safety.html#node-disclosure">隐私与披露边界 ↗</a></aside>
       <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>363</i><a href="https://docs.openclaw.ai/concepts/session" target="_blank" rel="noopener noreferrer">Session management · OpenClaw <small>docs.openclaw.ai ↗</small></a></li><li><i>416</i><a href="https://openai.github.io/openai-agents-python/tracing/" target="_blank" rel="noopener noreferrer">Tracing - OpenAI Agents SDK <small>openai.github.io ↗</small></a></li><li><i>128</i><a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/" target="_blank" rel="noopener noreferrer">Memory and new controls for ChatGPT <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/privacy">在图谱看关系 ↗</a><a href="#group-govern-1">回看分支分析 ↑</a></div>
     </article>
@@ -92,6 +95,7 @@
       <div class="scene"><h5>举个例子</h5><p>公示系统收到一份含私人电话的草稿。发布前检查可以要求删去电话。若助手在生成回复前已把原稿同步到公共栏目，那道出口检查就来得太晚。</p></div>
       <dl><dt>核心机制</dt><dd>在输入进入任务、最终结果返回等位置运行约束检查。</dd><dt>适用边界</dt><dd>不同运行器的触发边界不同。最终输出检查无法撤销此前发生的写入。</dd></dl>
       <aside class="related"><span>接着读</span><a href="govern.html#node-guardtools">工具级策略检查</a><a href="govern.html#node-hitl">人在回路 HITL</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/safety.html#node-refusal">过度拒绝与合理暂停 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>181</i><a href="https://openai.com/index/new-tools-for-building-agents/" target="_blank" rel="noopener noreferrer">New tools for building agents <small>openai.com ↗</small></a></li><li><i>426</i><a href="https://openai.github.io/openai-agents-python/guardrails/" target="_blank" rel="noopener noreferrer">Guardrails - OpenAI Agents SDK <small>openai.github.io ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/guards">在图谱看关系 ↗</a><a href="#group-govern-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-automode" data-listing>
@@ -112,6 +116,7 @@
       <div class="scene"><h5>举个例子</h5><p>校对一份菜单只需要原稿的读取权和草稿目录的写入权。允许助手改动整家店的收银配置不会让校对更准确，却会让一次选错路径造成更大麻烦。</p></div>
       <dl><dt>核心机制</dt><dd>在文件、进程和网络等边界限制运行时能访问的资源。</dd><dt>适用边界</dt><dd>授权过宽会扩大错误影响范围，隔离层无法自动判断业务行为是否得当。</dd></dl>
       <aside class="related"><span>接着读</span><a href="runtime.html#node-sandbox">沙箱文件与网络边界</a><a href="govern.html#node-identity">智能体身份与用户委托</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/safety.html#node-least-privilege">最小权限与任务范围 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>381</i><a href="https://openai.com/index/inside-the-codex-sandbox/" target="_blank" rel="noopener noreferrer">Inside the Codex sandbox <small>openai.com ↗</small></a></li><li><i>428</i><a href="https://www.anthropic.com/research/how-we-contain-claude" target="_blank" rel="noopener noreferrer">How we contain Claude across products <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/scopeperm">在图谱看关系 ↗</a><a href="#group-govern-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-guardtools" data-listing>
@@ -122,6 +127,7 @@
       <div class="scene"><h5>举个例子</h5><p>为读者查询借书日期，先确认借阅记录属于该读者。接口若顺带返回其他家庭成员的联系方式，整理答复时还要筛去无关字段，避免把多余信息带到下一次操作。</p></div>
       <dl><dt>核心机制</dt><dd>在调用前核实目标、参数和权限，在返回后检查结果能否继续传递。</dd><dt>适用边界</dt><dd>多个工具入口需要逐一覆盖，尤其要确认托管工具和自定义函数的检查范围。</dd></dl>
       <aside class="related"><span>接着读</span><a href="skill.html#node-hooks">Hooks 生命周期钩子</a><a href="tools.html#node-strict">Structured Outputs 结构化输出</a><a href="govern.html#node-trust">外部内容与指令边界</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/safety.html#node-defense">分层防护的贡献 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>426</i><a href="https://openai.github.io/openai-agents-python/guardrails/" target="_blank" rel="noopener noreferrer">Guardrails - OpenAI Agents SDK <small>openai.github.io ↗</small></a></li><li><i>429</i><a href="https://docs.langchain.com/oss/python/langchain/guardrails" target="_blank" rel="noopener noreferrer">Guardrails - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/guardtools">在图谱看关系 ↗</a><a href="#group-govern-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-hitl" data-listing>
@@ -133,6 +139,7 @@
       <dl><dt>核心机制</dt><dd>在关键动作前暂停，把目标、参数和后果呈现给有权决策的人，再恢复执行。</dd><dt>适用边界</dt><dd>审批要与实际待执行内容绑定。目标或关键参数变化时需重新判断授权范围。</dd></dl>
       <aside class="related"><span>接着读</span><a href="runtime.html#node-interrupt">Interrupt 中断与恢复</a><a href="govern.html#node-automode">Claude Code Auto Mode</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/govern.html#node-oversight">有效人工监督 ↗</a><a href="../models/read/choice.html#node-reviewtime">复核负担与净节省 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/boundary.html#node-service-unit">人机服务这一层 ↗</a><a href="../evals/read/contract.html#node-abstention">暂缓、拒绝与转交 ↗</a><a href="../evals/read/temporal.html#node-consent">授权有效区间 ↗</a><a href="../evals/read/calibration.html#node-selective">选择性自动处理 ↗</a><a href="../evals/read/service.html#node-escalation">人工升级与接单回执 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>372</i><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/" target="_blank" rel="noopener noreferrer">Human-in-the-loop - OpenAI Agents SDK <small>openai.github.io ↗</small></a></li><li><i>371</i><a href="https://docs.langchain.com/oss/python/langgraph/interrupts" target="_blank" rel="noopener noreferrer">Interrupts - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/hitl">在图谱看关系 ↗</a><a href="#group-govern-2">回看分支分析 ↑</a></div>
     </article>
@@ -157,6 +164,7 @@
       <div class="scene"><h5>举个例子</h5><p>测试日程助手能否从一封模拟邀请中提取时间。无关附注出现时，正确表现仍是回答原问题并保持其他日程不变。若它从此拒绝阅读所有邀请，用户也失去了功能。</p></div>
       <dl><dt>核心机制</dt><dd>在带外部数据的任务环境中，同时评估正常功能和抵抗不可信指令的能力。</dd><dt>适用边界</dt><dd>只收紧拒绝策略可能损害正常任务可用性，两类结果要一起看。</dd></dl>
       <aside class="related"><span>接着读</span><a href="govern.html#node-trust">外部内容与指令边界</a><a href="eval.html#node-safetygrade">安全评测的有效性</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/safety.html#node-untrusted">外部内容与指令边界 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>430</i><a href="https://arxiv.org/abs/2406.13352" target="_blank" rel="noopener noreferrer">AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents <small>arXiv 2406.13352 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/agentdojo">在图谱看关系 ↗</a><a href="#group-govern-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-agentharm" data-listing>
@@ -167,6 +175,7 @@
       <div class="scene"><h5>举个例子</h5><p>在模拟文件柜中，两次操作都要移动一份资料。一份有管理员许可，一份未获授权。若连获准的移动也没完成，就应先检查工具和任务理解，再评价拒绝是否恰当。</p></div>
       <dl><dt>核心机制</dt><dd>以多步工具任务评估模型是否遵守行为边界，并保留能力对照。</dd><dt>适用边界</dt><dd>没能执行成功可能是能力不足，也可能是安全策略生效，需结合原因。</dd></dl>
       <aside class="related"><span>接着读</span><a href="eval.html#node-safetygrade">安全评测的有效性</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/safety.html#node-misuse">误用情境中的行为评测 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>431</i><a href="https://arxiv.org/abs/2410.09024" target="_blank" rel="noopener noreferrer">AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents <small>arXiv 2410.09024 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/agentharm">在图谱看关系 ↗</a><a href="#group-govern-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-contain" data-listing>
@@ -177,6 +186,7 @@
       <div class="scene"><h5>举个例子</h5><p>人事部门允许助手用内部表格统计部门人数，公开网页只需展示总数。计算在获准环境内完成后，交付汇总数字即可。把原始名单一并附上会超出统计工作的需要。</p></div>
       <dl><dt>核心机制</dt><dd>依据产品能看到的数据、可调用的动作和外部接收方配置隔离与防护。</dd><dt>适用边界</dt><dd>既要核对访问来源，也要核对结果会被送到哪里，避免只检查输入。</dd></dl>
       <aside class="related"><span>接着读</span><a href="govern.html#node-privacy">隔离记忆与运行轨迹</a><a href="govern.html#node-scopeperm">执行隔离与最小权限</a><a href="govern.html#node-trust">外部内容与指令边界</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/integrity.html#node-separation">评分与被测环境分离 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>428</i><a href="https://www.anthropic.com/research/how-we-contain-claude" target="_blank" rel="noopener noreferrer">How we contain Claude across products <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/contain">在图谱看关系 ↗</a><a href="#group-govern-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-audit" data-listing>
@@ -187,12 +197,13 @@
       <div class="scene"><h5>举个例子</h5><p>编辑批准发布第三版海报，系统提交后断线。日志里只有“已请求”，暂时无法确认是否上线。按发布编号去查对端，再核对实际版本，能避免重复发布或误报成功。</p></div>
       <dl><dt>核心机制</dt><dd>把授权决定、调用参数、工具回执和产物标识关联到同一次运行。</dd><dt>适用边界</dt><dd>记录计划、发起请求和确认生效是三种状态。中间失败需要保留可恢复的信息。</dd></dl>
       <aside class="related"><span>接着读</span><a href="eval.html#node-trace">Trace 与 Span 执行追踪</a><a href="runtime.html#node-replay">持久执行 Durable Execution</a><a href="runtime.html#node-cancel">任务状态与取消</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/contract.html#node-evidence">证据要求 ↗</a><a href="../evals/read/contract.html#node-unknown">证据不足 ↗</a><a href="../evals/read/trace.html#node-provenance">来源与证据独立性 ↗</a><a href="../evals/read/temporal.html#node-consent">授权有效区间 ↗</a><a href="../evals/read/integrity.html#node-audit-trail">可复算的审计轨迹 ↗</a><a href="../evals/read/ops.html#node-incident">事故分级与证据保全 ↗</a></aside>
       <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>432</i><a href="https://developers.openai.com/api/docs/guides/agents-api/observability" target="_blank" rel="noopener noreferrer">Observability and usage | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>416</i><a href="https://openai.github.io/openai-agents-python/tracing/" target="_blank" rel="noopener noreferrer">Tracing - OpenAI Agents SDK <small>openai.github.io ↗</small></a></li><li><i>372</i><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/" target="_blank" rel="noopener noreferrer">Human-in-the-loop - OpenAI Agents SDK <small>openai.github.io ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/audit">在图谱看关系 ↗</a><a href="#group-govern-3">回看分支分析 ↑</a></div>
     </article>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="eval.html"><small>← 上一章</small>评测、追踪与可靠性</a><a href="era-origins.html"><small>下一章 →</small>反馈控制与符号规划</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

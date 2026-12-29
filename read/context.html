@@ -49,6 +49,7 @@
       <dl><dt>核心机制</dt><dd>实验中，信息出现在长输入不同位置时，模型取用能力会变化。</dd><dt>适用边界</dt><dd>大小相同的上下文也可能表现不同。结论需在目标模型和任务重测。</dd></dl>
       <aside class="related"><span>接着读</span><a href="context.html#node-select">即时装载 JIT Context</a><a href="context.html#node-compact">Compaction 上下文压缩</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/length.html#node-lost">中间信息丢失 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/memory.html#node-position-memory">长上下文中的位置效应 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>137</i><a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener noreferrer">Lost in the Middle: How Language Models Use Long Contexts <small>arXiv 2307.03172 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/lost">在图谱看关系 ↗</a><a href="#group-context-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-kv" data-listing>
@@ -126,6 +127,7 @@
       <div class="scene"><h5>举个例子</h5><p>律师先看合同目录，发现赔偿上限写在附录三，才调出对应页。若附录只是编号，没有标题或摘要，就可能根本不知道该翻哪一本。因此目录本身的描述质量也是上下文设计的一部分。</p></div>
       <dl><dt>核心机制</dt><dd>初始只保留索引或标识，遇到相应任务再读取原始资料。</dd><dt>适用边界</dt><dd>路径、元数据和检索工具必须足够清楚，否则关键材料永远不会加载。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-toolsearch">Tool Search 按需发现</a><a href="skill.html#node-progressive">渐进式披露</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/memory.html#node-memory-read">检索、读出与执行 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>142</i><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Effective context engineering for AI agents <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/select">在图谱看关系 ↗</a><a href="#group-context-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-isolate" data-listing>
@@ -160,6 +162,7 @@
       <div class="scene"><h5>举个例子</h5><p>调试网页时抓到十份相似页面快照。页面已更新，旧快照可以择要移出，但首次出现问题的画面和提交成功的订单号仍值得单独留存。重新读取今天的网页，并不能还原昨天发生过什么。</p></div>
       <dl><dt>核心机制</dt><dd>选择性移除已经失效或可重新获取的长工具输出。</dd><dt>适用边界</dt><dd>先保存仍无法重建的证据和已发生的副作用，避免重做。</dd></dl>
       <aside class="related"><span>接着读</span><a href="context.html#node-compact">Compaction 上下文压缩</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/memory.html#node-forget">删除与停止使用 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>144</i><a href="https://claude.com/blog/context-management" target="_blank" rel="noopener noreferrer">Managing context on the Claude Developer Platform <small>claude.com ↗</small></a></li><li><i>145</i><a href="https://www.anthropic.com/news/claude-sonnet-4-5" target="_blank" rel="noopener noreferrer">Introducing Claude Sonnet 4.5 <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/clear">在图谱看关系 ↗</a><a href="#group-context-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-compact" data-listing>
@@ -170,6 +173,7 @@
       <div class="scene"><h5>举个例子</h5><p>搬家清单压成“车已安排”会引出一串追问。换成“已订周六九点的车，订单号已存，仍需确认电梯时段”，下一位助手就知道该查什么。连续压缩时应防止“尚未确认”慢慢变成“已确认”。</p></div>
       <dl><dt>核心机制</dt><dd>把早期历史浓缩为任务目标、约束、进度、关键证据和未决事项。</dd><dt>适用边界</dt><dd>多次压缩容易累积省略。可把高价值细节保存在外部并保留索引。</dd></dl>
       <aside class="related"><span>接着读</span><a href="context.html#node-servercompact">服务端自动压缩</a><a href="harness.html#node-harness">Agent Harness 智能体运行框架</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/memory.html#node-compaction">上下文压缩与可恢复性 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>142</i><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Effective context engineering for AI agents <small>anthropic.com ↗</small></a></li><li><i>146</i><a href="https://developers.openai.com/api/docs/guides/compaction" target="_blank" rel="noopener noreferrer">Compaction | OpenAI API <small>developers.openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/compact">在图谱看关系 ↗</a><a href="#group-context-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-ace" data-listing>
@@ -200,12 +204,13 @@
       <div class="scene"><h5>举个例子</h5><p>助手连续处理一百份合同，长对话被服务压缩后仍可继续下一份。但每份文件是否完成、哪一条被标为例外、谁最后批准，都应能从独立清单查到。只靠压缩后的对话很难做逐项审计。</p></div>
       <dl><dt>核心机制</dt><dd>Responses API 可在达到条件时由服务端接管长对话压缩。</dd><dt>适用边界</dt><dd>压缩是运行时的上下文治理。任务状态、外部写入与审计记录要另行保留。</dd></dl>
       <aside class="related"><span>接着读</span><a href="context.html#node-compact">Compaction 上下文压缩</a><a href="runtime.html#node-managed">Claude Managed Agents</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/memory.html#node-compaction">上下文压缩与可恢复性 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>146</i><a href="https://developers.openai.com/api/docs/guides/compaction" target="_blank" rel="noopener noreferrer">Compaction | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>086</i><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API Changelog - 2026 releases <small>developers.openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/servercompact">在图谱看关系 ↗</a><a href="#group-context-3">回看分支分析 ↑</a></div>
     </article>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="memory.html"><small>← 上一章</small>短期状态与长期记忆</a><a href="org.html"><small>下一章 →</small>组织与互操作</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

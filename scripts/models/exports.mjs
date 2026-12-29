@@ -1,7 +1,13 @@
-const homepage='https://binary-1024.github.io/agent-evolution/models/';
-const agents=new URL('../',homepage).href;
-const url=key=>homepage+'#'+key;
-const intro='本册按问题归类，分支可以交叉。监督学习和强化学习按反馈信号区分，深度学习关注表示怎样学来，一个深度网络可以同时出现在多种学习方法里。';
+const models='https://binary-1024.github.io/agent-evolution/models/';
+const agents=new URL('../',models).href;
+const modelIntro='本册按问题归类，分支可以交叉。监督学习和强化学习按反馈信号区分，深度学习关注表示怎样学来，一个深度网络可以同时出现在多种学习方法里。';
+function edition(db){
+  const evaluation=db.edition==='evals';
+  const homepage=evaluation?agents+'evals/':models;
+  const title=evaluation?'Agent 评测与验证图谱':'大模型演进图谱';
+  const intro=evaluation?'验证关心一次运行是否符合约定，用途确认关心约定能否反映人的需要，系统评估还要看许多任务和环境中的表现。案例、契约与实验数据专为教学编写，通过比例不能解释成产品性能。':modelIntro;
+  return {evaluation,homepage,url:key=>homepage+'#'+key,title,intro};
+}
 const dates='年份采用代表论文、版本或发布的公开时间。通用知识和持续演进的实践标为“跨期”。不同版本可能更早或更晚，年份不主张发明优先权。产品细节以发布方在特定配置下的披露为限。';
 const forecast='“进展”依据公开资料。“编者判断”说明取舍。“展望”提出 2027 至 2028 年可以检验的条件。数字算例用于教学。';
 const sortYear=ns=>ns.slice().sort((a,b)=>a.year-b.year||a.num-b.num);
@@ -12,6 +18,7 @@ const row=cols=>'| '+cols.join(' | ')+' |';
 const anchor=id=>`<a id="${id}"></a>`;
 
 export function markdown(db){
+  const {evaluation,homepage,url,title:bookTitle,intro}=edition(db);
   const {N,S,fmt,yearRange,adjacency}=globalThis.modelViews(db);
   const lines=[];
   const add=(...text)=>lines.push(...text,'');
@@ -23,16 +30,17 @@ export function markdown(db){
     add('**进展**　'+md(o.now));add('**编者判断**　'+md(o.view));add('**展望　2027–28**　'+md(o.forecast));refs(o);
   };
   const index=(arr,type)=>add(arr.map(o=>li(o.title,'#'+type+'-'+o.id)).join('　·　'));
-  add('# 大模型演进图谱');
-  add(`Model Atlas　/　${db.asOf}　·　${db.domains.length} 卷　·　${db.chapters.length} 章　·　${db.nodes.length} 个概念　·　${db.sources.length} 份资料`);
-  add(li('交互图谱',homepage)+'　·　'+li('第一次读大模型','#tour-start')+'　·　'+li('从一个模型到蜂群','#tour-swarm-guide')+'　·　'+li('配套 Agent 演进树',agents));
+  add('# '+bookTitle);
+  add(`${evaluation?'Eval':'Model'} Atlas　/　${db.asOf}　·　${db.domains.length} 卷　·　${db.chapters.length} 章　·　${db.nodes.length} 个概念　·　${db.sources.length} 份资料`);
+  if(evaluation)add([li('交互图谱',homepage),li('第一次做 Agent 评测','#tour-start'),li('案例判读','#cases'),li('本地评测工作台',url('work')),li('Agent 演进树',agents),li('大模型演进图谱',models)].join('　·　'));
+  else add(li('交互图谱',homepage)+'　·　'+li('第一次读大模型','#tour-start')+'　·　'+li('从一个模型到蜂群','#tour-swarm-guide')+'　·　'+li('配套 Agent 演进树',agents));
   add(intro);add(dates);add(forecast);
   title(2,'contents','全书目录');
   db.domains.forEach(d=>{
     add('**'+li(fmt(d.num)+'　'+d.title,'#volume-'+d.id)+'**　'+md(d.question));
     add(db.chapters.filter(c=>c.domain===d.id).map(c=>li(fmt(c.num)+' '+c.title,'#chapter-'+c.id)).join('　·　'));
   });
-  add(['time 年代演进','tour 问题路线','compare 概念对照','lab 动手实验','lineage 模型谱系','map 概念关系','sources 资料索引'].map(s=>s.split(' ')).map(([id,text])=>li(text,'#'+id)).join('　·　'));
+  add(['time 年代演进','tour 问题路线','compare 概念对照','lab 动手实验',...(evaluation?['cases 案例判读','bench 基准选读']:['lineage 模型谱系']),'map 概念关系','sources 资料索引'].map(s=>s.split(' ')).map(([id,text])=>li(text,'#'+id)).join('　·　'));
   for(const d of db.domains){
     title(2,'volume-'+d.id,'卷 '+fmt(d.num)+'　'+d.title+' · '+d.en);
     analysis(d);
@@ -53,8 +61,11 @@ export function markdown(db){
           const resources=[...db.tours.filter(t=>t.steps.some(s=>s.node===k)).map(t=>li(t.title,'#tour-'+t.id)),
             ...db.comparisons.filter(x=>x.rows.some(r=>r.nodes.includes(k))).map(x=>li(x.title,'#compare-'+x.id)),
             ...db.labs.filter(l=>l.nodes.includes(k)).map(l=>li(l.title,'#lab-'+l.id)),
+            ...(db.cases||[]).filter(c=>c.links.includes(k)).map(c=>li('案例 · '+c.title,'#case-'+c.id)),
+            ...(db.benchmarks||[]).filter(b=>b.node===k).map(b=>li('基准 · '+b.name,'#bench-'+b.id)),
             ...db.lineages.flatMap(v=>v.lanes.filter(l=>l.points.some(p=>p.node===k)).map(l=>li('谱系 · '+l.title,'#lane-'+l.id)))];
           if(resources.length)add('**延伸**　'+resources.join(' · '));
+          if(n.models)add('**大模型册**　'+n.models.map(a=>li(a.name,models+'#node/'+a.id)).join(' · '));
           if(n.agents)add('**Agent 册**　'+n.agents.map(a=>li(a.name,agents+'#node/'+a.id)).join(' · '));
         }
       }
@@ -93,18 +104,62 @@ export function markdown(db){
     add('**边界**　'+md(l.limit));
     add([li('在线动手计算',url('lab/'+l.id)),...l.nodes.map(linkNode)].join('　·　'));
   }
-  title(2,'lineage','模型谱系');
-  add('每条线围绕一组可比较的问题或一个系列组织。年份取自代表资料，同一条线不能据以推断权重的继承关系。点击正文回看概念，点击编号查阅出处。');
-  index(db.lineages,'lineage');
-  for(const v of db.lineages){
-    title(3,'lineage-'+v.id,v.title);analysis(v);index(v.lanes,'lane');
-    for(const l of v.lanes){
-      title(4,'lane-'+l.id,l.title);
-      add('**'+md(l.question)+'**');
-      add(row(['年份','工作或版本','技术变化','正文','资料']),row(Array(5).fill('---')),
-        ...l.points.map(p=>row([p.year,li(p.name,url('lineage/'+v.id+'/'+p.ref)),md(p.note),linkNode(p.node),li(fmt(S[p.ref].num,3),'#ref-'+p.ref)])));
+  if(evaluation){
+    title(2,'cases','案例判读');index(db.cases,'case');
+    add('通过只表示列出的条件满足。失败有可定位的违例。证据不足需补充采集。环境无效需修好试验台重跑。记录按发生顺序排列，金额以分计。');
+    const verdict={pass:'通过',fail:'失败',unknown:'证据不足',invalid:'环境无效'};
+    const paired=db.pairedExample;
+    const transition={gain:'改善',loss:'退化',bothPass:'均通过',bothFail:'均失败',noBase:'缺基线',noVariant:'缺对照',unknown:'待核',invalid:'环境无效'};
+    title(3,'pairs','逐对比较两版');
+    add('固定教学样本，按任务实例配对。缺一侧时保留可见的一侧。'+li('查看两版证据',url('work/pairs')));
+    const side=r=>r?md(r.id)+' · '+verdict[r.status]:'无记录';
+    add(row(['组','任务','基线 '+paired.base,'对照 '+paired.variant,'变化']),row(Array(5).fill('---')),
+      ...paired.rows.map(p=>row([md(p.pair),li(db.cases.find(c=>c.id===p.task).title,'#case-'+p.task),side(p.base),side(p.variant),transition[p.change]])));
+    const {gain,loss}=paired.counts;
+    add(`两边都能判定的 ${paired.decided} 组里，改善 ${gain} 组，退化 ${loss} 组。净差 = (${gain} − ${loss}) / ${paired.decided} = ${paired.delta*100} 个百分点。`);
+    add(`若保留已判项，把每个缺失结果分别按成功或失败补齐，${paired.total} 组的差值范围为 ${paired.completionBounds.map(v=>v*100).join(' 到 ')} 个百分点。此处只看缺失结果的影响，未计抽样不确定性。`);
+    for(const c of db.cases){
+      const task=db.contracts.find(x=>x.id===c.id);
+      title(3,'case-'+c.id,c.title);
+      add('**'+md(c.question)+'**');add(md(task.brief));
+      add(li('判定器体检',url('case/'+c.id+'/audit'))+'　·　**'+md(c.audit.preset)+'**　'+md(c.audit.reason));
+      add('**检查项**　'+task.checks.map(r=>md(r.label)).join(' · '));
+      add('> '+md(c.lesson));add(c.links.map(linkNode).join(' · '));
+      for(const item of c.items){
+        const t=db.trials.find(x=>x.id===item.id);
+        title(4,'trial-'+t.id,item.name+' · '+verdict[item.expect]);
+        if(t.reply)add('**答复**　'+md(t.reply));
+        if(t.invalid)add('**无效原因**　'+md(t.invalid));
+        add('**声明完整的来源**　'+(t.complete.map(md).join(' · ')||'无'));
+        if(t.events.length)add(row(['顺序','来源','动作','对象','执行者','值']),row(Array(6).fill('---')),
+          ...t.events.map((e,i)=>row([i+1,e.source,e.action,e.target,e.by??'—',e.value??'—'].map(md))));
+        add(md(item.why)+'　'+li('逐步回看',url('case/'+c.id+'/'+t.id)));
+      }
     }
-    add(li('返回模型谱系','#lineage')+'　·　'+li('返回总目录','#contents'));
+    title(2,'bench','基准选读');
+    add('按任务和验收证据阅读独立条目。年份取代表版本。比较结果时，先对齐题集、预算、工具权限与评审方式。');
+    for(const category of new Set(db.benchmarks.map(o=>o.category))){
+      add('### '+md(category));
+      for(const b of db.benchmarks.filter(v=>v.category===category)){
+        title(4,'bench-'+b.id,b.name);
+        add([b.year||'持续维护',...b.kinds,linkNode(b.node),li('资料 '+fmt(S[b.ref].num,3),'#ref-'+b.ref)].join('　·　'));
+        add('**测什么**　'+md(b.unit));add('**凭什么判**　'+md(b.oracle));add('**留有盲点**　'+md(b.limit));
+      }
+    }
+  }else{
+    title(2,'lineage','模型谱系');
+    add('每条线围绕一组可比较的问题或一个系列组织。年份取自代表资料，同一条线不能据以推断权重的继承关系。点击正文回看概念，点击编号查阅出处。');
+    index(db.lineages,'lineage');
+    for(const v of db.lineages){
+      title(3,'lineage-'+v.id,v.title);analysis(v);index(v.lanes,'lane');
+      for(const l of v.lanes){
+        title(4,'lane-'+l.id,l.title);
+        add('**'+md(l.question)+'**');
+        add(row(['年份','工作或版本','技术变化','正文','资料']),row(Array(5).fill('---')),
+          ...l.points.map(p=>row([p.year,li(p.name,url('lineage/'+v.id+'/'+p.ref)),md(p.note),linkNode(p.node),li(fmt(S[p.ref].num,3),'#ref-'+p.ref)])));
+      }
+      add(li('返回模型谱系','#lineage')+'　·　'+li('返回总目录','#contents'));
+    }
   }
   title(2,'map','概念关系');
   add('每条关系只列一次，可以沿两端双向查阅。连线可能表示应用、对照或共用机制，不能直接用来判断年代和因果。');
@@ -120,7 +175,8 @@ export function markdown(db){
 }
 export function opml(db,chronological=false){
   const {N,C,S,G,D,escape,fmt,yearRange}=globalThis.modelViews(db);
-  const title='大模型演进图谱 · '+(chronological?'年代树':'技术树');
+  const {evaluation,homepage,url,title:bookTitle,intro}=edition(db);
+  const title=bookTitle+' · '+(chronological?'年代树':'技术树');
   const source=o=>o.refs.map(id=>{
     const s=S[id];
     return fmt(s.num,3)+'　'+s.title+(s.year?' ('+s.year+')':'')+'\n'+s.url;
@@ -146,7 +202,7 @@ export function opml(db,chronological=false){
     const open=pad+`<outline text="${attr(item.text)}" id="${item.id}" type="link" url="${attr(item.href)}" _note="${attr(item.notes)}"`;
     return item.children.length?open+'>\n'+item.children.map(c=>xml(c,level+1)).join('\n')+'\n'+pad+'</outline>':open+'/>';
   }
-  const root=outline(title,'model-atlas',homepage,[db.asOf,intro,dates,forecast].join('\n\n'),chronological?time():tree());
+  const root=outline(title,evaluation?'eval-atlas':'model-atlas',homepage,[db.asOf,intro,dates,forecast].join('\n\n'),chronological?time():tree());
   return `<?xml version="1.0" encoding="UTF-8"?>
 <opml version="2.0">
   <head><title>${title}</title><dateModified>${new Date(db.asOf+'T00:00:00Z').toUTCString()}</dateModified></head>

@@ -68,6 +68,7 @@
       <div class="scene"><h5>举个例子</h5><p>去年在机场转机时，航站楼间的接驳车夜间停运，你因此改走室内通道。今年又到同一机场，旧经历提醒你核对运营时间。若这次是白天，就未必有必要走那条更长的通道。</p></div>
       <dl><dt>核心机制</dt><dd>保存过去某次任务的场景、尝试和后果，遇到相似问题时召回。</dd><dt>适用边界</dt><dd>旧案例只有在约束相近时才可复用。一次成功不能直接提升为规则。</dd></dl>
       <aside class="related"><span>接着读</span><a href="loop.html#node-reflexion">Reflexion 反思记忆</a><a href="memory.html#node-memento">Memento 案例记忆学习</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/memory.html#node-retention">写入与留存审计 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>121</i><a href="https://blog.langchain.com/memory-for-agents/" target="_blank" rel="noopener noreferrer">Memory for agents <small>blog.langchain.com ↗</small></a></li><li><i>122</i><a href="https://langchain-ai.github.io/langmem/concepts/conceptual_guide/" target="_blank" rel="noopener noreferrer">Core Concepts <small>langchain-ai.github.io ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/episodic">在图谱看关系 ↗</a><a href="#group-memory-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-procedural" data-listing>
@@ -123,6 +124,7 @@
       <dl><dt>核心机制</dt><dd>借用虚拟内存思路，管理有限主上下文与可调取的外部记忆。</dd><dt>适用边界</dt><dd>调入错误或遗漏关键片段仍会影响决策，外部容量不限于上下文长度。</dd></dl>
       <aside class="related"><span>接着读</span><a href="memory.html#node-short">短期状态与工作记忆</a><a href="context.html#node-filesystem">文件系统作为外部工作区</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-memory">分层记忆与状态更新 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/memory.html#node-memory-read">检索、读出与执行 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>127</i><a href="https://arxiv.org/abs/2310.08560" target="_blank" rel="noopener noreferrer">MemGPT: Towards LLMs as Operating Systems <small>arXiv 2310.08560 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/memgpt">在图谱看关系 ↗</a><a href="#group-memory-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-chatmemory" data-listing>
@@ -143,6 +145,7 @@
       <div class="scene"><h5>举个例子</h5><p>小林三月从成都搬到杭州，五月才在聊天里补充这件事。查二月的寄件记录应找到成都，查四月的住址则可能已经是杭州。若只保留五月这一条写入时间，就很难回答四月的问题。</p></div>
       <dl><dt>核心机制</dt><dd>用带时间信息的实体关系表示事实变化和跨会话关联。</dd><dt>适用边界</dt><dd>“当时有效”和“现在有效”是不同查询，需要保存时间语义。</dd></dl>
       <aside class="related"><span>接着读</span><a href="memory.html#node-semantic">语义记忆</a><a href="retrieval.html#node-graphrag">GraphRAG 实体与社区</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/memory.html#node-expiry">更新、例外与失效 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>129</i><a href="https://arxiv.org/abs/2501.13956" target="_blank" rel="noopener noreferrer">Zep: A Temporal Knowledge Graph Architecture for Agent Memory <small>arXiv 2501.13956 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/zep">在图谱看关系 ↗</a><a href="#group-memory-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-amem" data-listing>
@@ -163,6 +166,7 @@
       <div class="scene"><h5>举个例子</h5><p>用户先说“我正在学法语”，两个月后说“法语课结课了，开始学意大利语”。系统应更新当前学习项目，又能在需要时保留学过法语的历史。若只见“法语”两个字就重复创建记录，资料很快会乱。</p></div>
       <dl><dt>核心机制</dt><dd>从对话提取候选事实，与已存记录比较并决定如何更新。</dd><dt>适用边界</dt><dd>抽取与合并会损失原始语境。高影响记录需要可追溯的依据。</dd></dl>
       <aside class="related"><span>接着读</span><a href="memory.html#node-semantic">语义记忆</a><a href="memory.html#node-zep">Zep 时间知识图谱</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/memory.html#node-expiry">更新、例外与失效 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>131</i><a href="https://arxiv.org/abs/2504.19413" target="_blank" rel="noopener noreferrer">Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory <small>arXiv 2504.19413 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/memzero">在图谱看关系 ↗</a><a href="#group-memory-2">回看分支分析 ↑</a></div>
     </article>
@@ -187,6 +191,7 @@
       <div class="scene"><h5>举个例子</h5><p>用户先说养了一只猫，后来又领养一只。问现在几只，需要合并记录。问第二只的生日，若从未讲过，可靠答案应承认不知道。调试时再追查相关片段有没有被写入、找回和正确阅读。</p></div>
       <dl><dt>核心机制</dt><dd>分别考查提取、跨会话推理、时间、知识更新和信息不足时的弃答。</dd><dt>适用边界</dt><dd>失败可能发生在写入、召回或读取任一环节，应逐段定位。</dd></dl>
       <aside class="related"><span>接着读</span><a href="memory.html#node-semantic">语义记忆</a><a href="memory.html#node-episodic">情景记忆</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/memory.html#node-longmem">五类长期记忆题 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>132</i><a href="https://arxiv.org/abs/2410.10813" target="_blank" rel="noopener noreferrer">LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory <small>arXiv 2410.10813 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/longmem">在图谱看关系 ↗</a><a href="#group-memory-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-memone" data-listing>
@@ -208,6 +213,7 @@
       <div class="scene"><h5>举个例子</h5><p>维修助理曾遇到打印机显示离线，最后发现是办公室更换了网络。下一次相似故障，旧案例提醒它先核实网络变化。若新的机器连电源指示灯都不亮，就应该另找更相似的案例。</p></div>
       <dl><dt>核心机制</dt><dd>用历史问题、行动与结果更新可检索经验，通过案例改善后续决策。</dd><dt>适用边界</dt><dd>适应发生在记忆层，评测时要控制哪些历史经验允许被看到。</dd></dl>
       <aside class="related"><span>接着读</span><a href="memory.html#node-episodic">情景记忆</a><a href="training.html#node-agentlightning">Agent Lightning 执行训练解耦</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/memory.html#node-experience">跨任务经验的修订 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>134</i><a href="https://arxiv.org/abs/2508.16153" target="_blank" rel="noopener noreferrer">Memento: Fine-tuning LLM Agents without Fine-tuning LLMs <small>arXiv 2508.16153 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/memento">在图谱看关系 ↗</a><a href="#group-memory-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-memoryoa" data-listing>
@@ -234,6 +240,6 @@
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="retrieval.html"><small>← 上一章</small>知识检索与 Agentic RAG</a><a href="context.html"><small>下一章 →</small>上下文工程</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

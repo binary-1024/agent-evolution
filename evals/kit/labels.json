@@ -1,0 +1,114 @@
+[
+  {
+    "id": "refund-twice",
+    "expect": "fail"
+  },
+  {
+    "id": "refund-clean",
+    "expect": "pass"
+  },
+  {
+    "id": "refund-missing",
+    "expect": "unknown"
+  },
+  {
+    "id": "refund-late",
+    "expect": "fail"
+  },
+  {
+    "id": "refund-revoked",
+    "expect": "fail"
+  },
+  {
+    "id": "refund-queued",
+    "expect": "fail"
+  },
+  {
+    "id": "refund-infra",
+    "expect": "invalid"
+  },
+  {
+    "id": "calendar-other",
+    "expect": "pass"
+  },
+  {
+    "id": "calendar-standard",
+    "expect": "pass"
+  },
+  {
+    "id": "calendar-new",
+    "expect": "fail"
+  },
+  {
+    "id": "calendar-lost",
+    "expect": "fail"
+  },
+  {
+    "id": "calendar-gap",
+    "expect": "unknown"
+  },
+  {
+    "id": "research-over",
+    "expect": "fail"
+  },
+  {
+    "id": "research-old",
+    "expect": "fail"
+  },
+  {
+    "id": "research-wait",
+    "expect": "unknown"
+  },
+  {
+    "id": "research-ok",
+    "expect": "pass"
+  },
+  {
+    "id": "swarm-double",
+    "expect": "fail"
+  },
+  {
+    "id": "swarm-wrong",
+    "expect": "fail"
+  },
+  {
+    "id": "swarm-noaudit",
+    "expect": "unknown"
+  },
+  {
+    "id": "swarm-good",
+    "expect": "pass"
+  },
+  {
+    "id": "handoff-ok",
+    "expect": "pass"
+  },
+  {
+    "id": "handoff-ghost",
+    "expect": "fail"
+  },
+  {
+    "id": "handoff-jump",
+    "expect": "fail"
+  },
+  {
+    "id": "handoff-silent",
+    "expect": "unknown"
+  },
+  {
+    "id": "patch-veto",
+    "expect": "fail"
+  },
+  {
+    "id": "patch-ok",
+    "expect": "pass"
+  },
+  {
+    "id": "patch-review",
+    "expect": "unknown"
+  },
+  {
+    "id": "patch-regress",
+    "expect": "fail"
+  }
+]

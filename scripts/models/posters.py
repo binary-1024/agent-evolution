@@ -3,7 +3,7 @@ from functools import lru_cache
 from math import ceil
 from PIL import Image, ImageDraw, ImageFont, PngImagePlugin
 from fontTools.ttLib import TTFont
-from fonts import MODELS, DATA, TMP, URL, prepare
+from fonts import EVALUATION, MODELS, DATA, TMP, URL, prepare
 
 W, M, GAP = 4100, 145, 66
 LEFT, RIGHT = M, W-M
@@ -12,6 +12,8 @@ BLUE, INK, RUST, MUTED, RULE = '#1e4666', '#1e3344', '#a24b33', '#576b79', '#b7c
 DS = {d['id']:d for d in DATA['domains']}
 NS = {n['id']:n for n in DATA['nodes']}
 BANNER, FOOT = 935, 190
+NAME, TITLE = ('Eval Atlas', 'Agent 评测与验证图谱') if EVALUATION else ('Model Atlas','大模型演进图谱')
+YEARS = '1927 – 2026' if EVALUATION else '1763 – 2026'
 
 
 @lru_cache(None)
@@ -35,7 +37,7 @@ class Poster:
         self.pen = ImageDraw.Draw(self.img)
         self.title = title
         self.smallest = 100
-        self.text(M, 123,'Model Atlas     /     大模型演进图谱',46, BLUE,'Heading')
+        self.text(M, 123,NAME+'     /     '+TITLE,46, BLUE,'Heading')
         self.text(RIGHT, 123,label,36, MUTED,'Medium',right=True)
         self.line(M,168,RIGHT,168,RULE,3)
         self.text(M,360,title,120,BLUE,'Heading')
@@ -46,10 +48,11 @@ class Poster:
             self.text(x,676,str(n),69,BLUE,'Heading')
             self.text(x,757,text,33,MUTED,'Body')
         with Image.open(TMP/'fan.png') as sub:
-            frame=sub.convert('RGBA').resize((1750,round(1750*sub.height/sub.width)),Image.Resampling.LANCZOS)
-            self.img.paste(frame,(RIGHT-1790,179),frame)
+            span=min(1750,round(690*sub.width/sub.height)) if EVALUATION else 1750
+            frame=sub.convert('RGBA').resize((span,round(span*sub.height/sub.width)),Image.Resampling.LANCZOS)
+            self.img.paste(frame,(RIGHT-1790+(1750-span)//2,179),frame)
         self.line(M, height-FOOT+20,RIGHT,height-FOOT+20,RULE,3)
-        self.text(M, height-80,'Model Atlas    /    '+URL,37,BLUE,'Heading')
+        self.text(M, height-80,NAME+'    /    '+URL,37,BLUE,'Heading')
         self.text(RIGHT, height-80,'编号与在线手册一致　 ·　 选材截至 '+DATA['asOf'].replace('-','.'),33,MUTED,'Body',right=True)
 
     def text(self, x, y, value, size, color, role='Body', maxwidth=None, right=False):
@@ -96,7 +99,7 @@ class Poster:
     def export(self, filename):
         assert self.seen==set(NS)
         metadata=PngImagePlugin.PngInfo()
-        metadata.add_itxt('Title','大模型演进图谱 · '+self.title)
+        metadata.add_itxt('Title',TITLE+' · '+self.title)
         metadata.add_itxt('Description',f"{len(self.seen)} 个概念　·　{DATA['asOf']}　·　{URL}")
         print(filename,self.img.size,'minimum font',self.smallest,'px',len(self.seen),'unique entries')
         self.img.save(MODELS/'downloads'/filename,pnginfo=metadata,dpi=(180,180),compress_level=7)
@@ -119,7 +122,7 @@ def tree():
     def band(cs):
         return 224+max(depth(c) for c in cs)
     height=BANNER+sum(band(cs) for _,cs,_ in groups())+FOOT
-    p=Poster('技术全景树','01    /    SUBJECTS       1763 – 2026','由卷入章，从专题读到概念。右侧年份为代表文献或发布记录。',height)
+    p=Poster('评测与验证全景树' if EVALUATION else '技术全景树','01    /    SUBJECTS       '+YEARS,'由卷入章，从专题读到概念。右侧年份为代表文献或发布记录。',height)
     top=BANNER
     for d,cs,suffix in groups():
         ink=d['color']
@@ -161,12 +164,13 @@ def tree():
 
 
 def timeline():
+    pitch=92 if EVALUATION else 56
     def bins(e):
         return sorted((n for n in NS.values() if n['era']==e['id']), key=lambda n: (n['year'] or 0,n['num']))
     def band(e):
-        return 94+max(252,ceil(len(bins(e))/4)*56)
+        return 94+max(252,ceil(len(bins(e))/4)*pitch)
     height=BANNER+160+sum(band(e) for e in DATA['eras'])+FOOT
-    p=Poster('年代演进树','02    /    CHRONOLOGY       1763 – 2026','按代表资料年份逐列向下读。跨期概念单列，编号与技术树相同。',height)
+    p=Poster('年代演进树','02    /    CHRONOLOGY       '+YEARS,'按代表资料年份逐列向下读。跨期概念单列，编号与技术树相同。',height)
     top=BANNER
     p.line(M,top,RIGHT,top,RULE,3)
     for i,d in enumerate(DS.values()):
@@ -194,7 +198,7 @@ def timeline():
         for j,n in enumerate(ns):
             col,row=divmod(j,ceil(len(ns)/4))
             x=start+col*width
-            y=top+80+56*row
+            y=top+80+pitch*row
             p.entry(n,x,y,width-58,True)
         top+=band(e)
     p.export('timeline.png')

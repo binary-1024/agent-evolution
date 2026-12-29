@@ -112,6 +112,7 @@
       <div class="scene"><h5>举个例子</h5><p>你问“今晚六点还有桌吗？”助手可以先说“我查一下”，同时查询餐厅。工具返回六点半有空位，它应当再问能否接受。若在结果回来前就顺口说“已经给你订好了”，流畅反而造成误导。</p></div>
       <dl><dt>核心机制</dt><dd>在流式语音会话中接入工具，让模型在交谈中查询信息和返回结果。</dd><dt>适用边界</dt><dd>语音回复开始、工具成功、用户确认是不同事件。外部动作仍要看回执。</dd></dl>
       <aside class="related"><span>接着读</span><a href="interface.html#node-events">WebSocket 多轮工具链</a><a href="interface.html#node-live">实时输入与打断处理</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/service.html#node-tau-voice">全双工语音交互 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>262</i><a href="https://openai.com/index/introducing-gpt-realtime/" target="_blank" rel="noopener noreferrer">Introducing gpt-realtime and Realtime API updates for production voice agents <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/voice">在图谱看关系 ↗</a><a href="#group-interface-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-events" data-listing>
@@ -122,6 +123,7 @@
       <div class="scene"><h5>举个例子</h5><p>查行程时要连续获取列车、换乘和酒店信息。保持通话线路可以少拨几次号码。若线路突然断开，刚才那次订房是否生效仍要凭订单号查清。连接恢复解决了通信问题，不能替代业务状态恢复。</p></div>
       <dl><dt>核心机制</dt><dd>在持久连接上传递多次模型请求和工具结果，减少重复传输的开销。</dd><dt>适用边界</dt><dd>连接复用、对话持久化与业务幂等各自处理不同的失败。</dd></dl>
       <aside class="related"><span>接着读</span><a href="coding.html#node-happ">Codex App Server</a><a href="runtime.html#node-checkpoint">Checkpoint 状态检查点</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-span">跨度与关联标识 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>263</i><a href="https://openai.com/index/speeding-up-agentic-workflows-with-websockets/" target="_blank" rel="noopener noreferrer">Speeding up agentic workflows with WebSockets in the Responses API <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/events">在图谱看关系 ↗</a><a href="#group-interface-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-live" data-listing>
@@ -132,6 +134,7 @@
       <div class="scene"><h5>举个例子</h5><p>助手开始朗读长路线，用户插话“我骑车，不开车”。系统应停下旧播报并改查骑行路线。如果它已经把驾车路线发到另一台设备，单单静音还无法修正那份已发送的路线，需要另查发送状态。</p></div>
       <dl><dt>核心机制</dt><dd>并行处理音频流、模型输出与用户打断，让会话对正在发生的输入作出响应。</dd><dt>适用边界</dt><dd>打断语音播放不一定撤销已经送出的外部请求，二者要单独处理。</dd></dl>
       <aside class="related"><span>接着读</span><a href="interface.html#node-voice">实时语音与工具调用</a><a href="runtime.html#node-cancel">任务状态与取消</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/service.html#node-tau-voice">全双工语音交互 ↗</a><a href="../evals/read/service.html#node-barge-in">插话、截断与纠正窗口 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>264</i><a href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/" target="_blank" rel="noopener noreferrer">How we built a realtime system for responsive voice AI in six months <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/live">在图谱看关系 ↗</a><a href="#group-interface-2">回看分支分析 ↑</a></div>
     </article>
@@ -156,6 +159,7 @@
       <div class="scene"><h5>举个例子</h5><p>你允许助手在含运费不超过二百元时购买指定型号的滤芯。商家推荐了相近型号，又额外收取配送费。系统应把最终内容逐项对回授权条件，超出范围就暂停，不能把最初的购买意愿无限扩大。</p></div>
       <dl><dt>核心机制</dt><dd>通过可验证的授权记录表达用户的购买意图与确认范围。</dd><dt>适用边界</dt><dd>需要能核对授权主体、约束和最终交易内容。仅有对话记录无法覆盖这些要求。</dd></dl>
       <aside class="related"><span>接着读</span><a href="interface.html#node-commerce">ACP 智能体商务协议</a><a href="govern.html#node-hitl">人在回路 HITL</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/state.html#node-receipt">受理与生效 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>265</i><a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol" target="_blank" rel="noopener noreferrer">Announcing Agent Payments Protocol (AP2) | Google Cloud Blog <small>cloud.google.com ↗</small></a></li><li><i>266</i><a href="https://ap2-protocol.org/" target="_blank" rel="noopener noreferrer">AP2 - Agent Payments Protocol Documentation <small>ap2-protocol.org ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/ap2">在图谱看关系 ↗</a><a href="#group-interface-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-commerce" data-listing>
@@ -182,6 +186,6 @@
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="protocol.html"><small>← 上一章</small>工具与智能体互操作</a><a href="build.html"><small>下一章 →</small>能力扩展与应用</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

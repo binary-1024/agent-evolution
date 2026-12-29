@@ -2,10 +2,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('./', import.meta.url));
-const read = file => readFileSync(root + file, 'utf8');
 const list = phrase => phrase.trim().split(/\s+/).filter(Boolean);
-function rows(file) {
+function splitRows(read,file) {
   return read(file).trim().split(/\r?\n/).filter(row => row && !row.startsWith('//')).map(line => {
     const row=line.split('|').map(x=>x.trim());
     assert(row.every(Boolean),'Blank field: '+file+' · '+row[0]);
@@ -26,7 +24,12 @@ function analysis(fields) {
   assert.equal(fields.length,7,question);
   return {question,core,example,now,view,forecast,refs:list(refs)};
 }
-export function compile() {
+// Both companion volumes use the same checked editorial format. Keep the
+// default edition unchanged so existing JSON and print artifacts stay stable.
+export function compile({directory=new URL('./',import.meta.url), evaluation=false}={}) {
+  const root=fileURLToPath(directory);
+  const read=file=>readFileSync(new URL(file,directory),'utf8');
+  const rows=file=>splitRows(read,file);
   const sources=JSON.parse(read('sources.json'));
   const db={asOf:'2026-12-29',domains:[],chapters:[],nodes:[],eras:[],lineages:[],comparisons:[],tours:[],links:[],sources:[]};
   db.domains=rows('domains.txt').map(([id,title,short,en,color,start,end,...a],i)=>({
@@ -68,6 +71,18 @@ export function compile() {
     });
     unique(nodes[id].agents);
   }
+  if(evaluation){
+    const models=unique(compile().nodes);
+    for(const [id,keys,...extra] of rows('models.txt')){
+      assert(!extra.length && nodes[id] && !nodes[id].models,'Invalid model reference: '+id);
+      nodes[id].models=list(keys).map(key=>{
+        assert(Object.hasOwn(models,key),'Unknown Model ID: '+key);
+        return {id:key,name:models[key].name};
+      });
+      unique(nodes[id].models);
+    }
+    db.edition='evals';
+  }
   for(const n of db.nodes) {
     const matches=db.eras.filter(e=>Number(n.year)>=e.from&&Number(n.year)<=e.to);
     assert.equal(matches.length,1,n.id+' era');
@@ -93,7 +108,7 @@ export function compile() {
     }
   }
   // A milestone is a dated reading of a cited work, not a new concept or a claim of direct descent.
-  for(const [head,...fields] of rows('lineages.txt')){
+  for(const [head,...fields] of (evaluation?[]:rows('lineages.txt'))){
     if(head.startsWith('@')){
       const [title,...a]=fields;
       db.lineages.push({id:head.slice(1),title,...analysis(a),lanes:[]});

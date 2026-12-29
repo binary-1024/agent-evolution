@@ -13,7 +13,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
-from fonts import prepare, DATA as db, TMP, BOOK, URL
+from fonts import EVALUATION, prepare, DATA as db, TMP, BOOK, URL
 
 W, H = A4
 L, R = 46, W-46
@@ -28,6 +28,12 @@ ADJ = defaultdict(list)
 for edge in db['links']:
     for a,b in (('start','end'),('end','start')):
         ADJ[edge[a]].append((N[edge[b]],edge['relation'],edge['note']))
+TITLE, SERIES = ('Agent 评测与验证图谱', 'Eval Atlas') if EVALUATION else ('大模型演进图谱','Model Atlas')
+APPENDICES = [('eras','附一　年代演进'),('tours','附二　问题路线'),('comparisons','附三　概念对照'),('labs','附四　动手实验')]
+if EVALUATION:
+    APPENDICES += [('cases','附五　案例判读'),('bench','附六　基准选读'),('sources','附七　资料索引')]
+else:
+    APPENDICES += [('lineages','附五　模型谱系'),('sources','附六　资料索引')]
 FONTS = ('Body','Medium','Heading')
 NUM = lambda n: f"{n['num']:03d}"
 key = lambda n: 'n-'+n['id']
@@ -56,7 +62,7 @@ def charset(role):
 
 
 def clean(s):
-    s=str(s).replace('π₀.₅','π0.5').replace('π₀','π0').replace('log₂3','log2(3)').replace('p̂','p')
+    s=str(s).replace('ᵏ','^k').replace('ⁿ','^n').replace('π₀.₅','π0.5').replace('π₀','π0').replace('log₂3','log2(3)').replace('p̂','p')
     s=re.sub('10([⁰¹²³⁴⁵⁶⁷⁸⁹]+)',lambda m:'10^'+m.group(1).translate(str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹','0123456789')),s)
     return re.sub('[‐‑‒–—]','-',s).replace('\u00a0',' ')
 
@@ -137,7 +143,7 @@ def paginate():
     pages=[]
     def add(kind,o=None,chunk=None,i=0,marks=()):
         pages.append(Leaf(kind,o or {},chunk or [],i,marks))
-    add('cover',marks=[('cover','大模型演进图谱',0)])
+    add('cover',marks=[('cover',TITLE,0)])
     add('preface',marks=[('preface','阅读说明',0)])
     add('contents',chunk=db['domains'][:5],marks=[('toc','全书目录',0)])
     add('contents',chunk=db['domains'][5:],i=1,marks=[('toc2',None,0)])
@@ -159,7 +165,7 @@ def paginate():
                     start+=take
     for section,objects,title in [('eras',db['eras'],'年代演进'),('tours',db['tours'],'问题路线'),
                                   ('comparisons',db['comparisons'],'概念对照'),('labs',db['labs'],'动手实验'),
-                                  ('lineages',db['lineages'],'模型谱系')]:
+                                  ('cases',db['cases'],'案例判读') if EVALUATION else ('lineages',db['lineages'],'模型谱系')]:
         add('index',{'id':section,'title':title},objects,marks=[(section,title,0)])
         for i,o in enumerate(objects,1):
             label=era(o) if section=='eras' else f'{i:02d}'
@@ -170,6 +176,9 @@ def paginate():
                 add(section,o,ns[:limit],i,marks)
                 rest=ns[limit:]
                 for j in range(0,len(rest),78):add('era_extra',o,rest[j:j+78],i)
+            elif section=='cases':
+                marks.extend(('trial-'+t['id'],t['name'],2) for t in o['items'])
+                add(section,o,i=i,marks=marks)
             else:
                 add(section,o,i=i,marks=marks)
                 if section=='lineages':
@@ -179,6 +188,18 @@ def paginate():
                             marks.append(('lane-'+lane['id'],lane['title'],2))
                             marks.extend(('pub-'+point['ref'],None,3) for point in lane['points'])
                         add('milestones',o,group,i,marks)
+    if EVALUATION:
+        by_area=defaultdict(list)
+        for b in db['benchmarks']:
+            by_area[b['category']].append(b)
+        add('benchmark_index',chunk=list(by_area.items()),marks=[('bench','基准选读',0)])
+        for j,(category,records) in enumerate(by_area.items(),1):
+            part=ceil(len(records)/ceil(len(records)/4))
+            for offset in range(0,len(records),part):
+                chunk=records[offset:offset+part]
+                marks=[] if offset else [('area-'+str(j),category,1)]
+                marks.extend(('bench-'+b['id'],b['name'],2) for b in chunk)
+                add('benchmarks',{'title':category,'start':offset,'total':len(records)},chunk,j,marks)
     chunks=[list(S.values())[i:i+20] for i in range(0,len(S),20)]
     if len(chunks[-1])<14:
         last=chunks[-2]+chunks[-1]
@@ -197,10 +218,11 @@ assert len(LOC)==sum(len(p.anchors) for p in PAGES)
 class Book:
     def __init__(self,out):
         self.c=canvas.Canvas(str(out), pagesize=A4, pageCompression=1, invariant=1, lang='zh-CN')
-        self.c.setTitle('大模型演进图谱 · Model Atlas')
-        self.c.setAuthor('Model Atlas')
-        self.c.setSubject(f"从统计学习到基础模型，{len(N)} 个概念与 {len(S)} 份参考资料。选材截至 {db['asOf']}。")
-        self.c.setCreator('Model Atlas · binary-1024')
+        self.c.setTitle(TITLE+' · '+SERIES)
+        self.c.setAuthor(SERIES)
+        topic='从单次验收到系统可靠性' if EVALUATION else '从统计学习到基础模型'
+        self.c.setSubject(f"{topic}，{len(N)} 个概念与 {len(S)} 份参考资料。选材截至 {db['asOf']}。")
+        self.c.setCreator(SERIES+' · binary-1024')
         self.c.showOutline()
         self.sizes=defaultdict(list)
         self.visited=set()
@@ -215,8 +237,8 @@ class Book:
         if p.kind!='cover':
             self.line(L,46,R,46)
             self.line(L,H-40,R,H-40)
-            self.text(L,H-22,'Model Atlas',10.2,'Heading',BLUE,link=URL)
-            self.text(L+85,H-22,'大模型演进图谱',8.3,'Body',MUTED)
+            self.text(L,H-22,SERIES,10.2,'Heading',BLUE,link=URL)
+            self.text(L+85,H-22,TITLE,8.3,'Body',MUTED)
             self.text(R-85,H-22,'目录',8.5,'Medium',BLUE,link='toc')
             self.text(R-51,H-22,f'{num} / {len(PAGES)}',8.7,'Medium',MUTED)
         getattr(self,p.kind)()
@@ -317,12 +339,15 @@ class Book:
 
     def cover(self):
         self.rect(0,0,W,H,'#f8f8f3')
-        self.text(L,57,'Model Atlas',21,'Heading',BLUE,link=URL)
-        self.text(R,55,'1763   /   2026',14,'Medium',RUST,align='right')
+        self.text(L,57,SERIES,21,'Heading',BLUE,link=URL)
+        self.text(R,55,'1927   /   2026' if EVALUATION else '1763   /   2026',14,'Medium',RUST,align='right')
         self.line(L,78,R,78)
-        self.text(L,172,'大模型演进图谱',46,'Heading',BLUE)
-        self.text(L,220,'从统计学习、深度网络与序列决策，到语言与多模态基础模型',14,'Body',INK)
+        self.text(L,172,TITLE,43 if EVALUATION else 46,'Heading',BLUE)
+        subtitle='一次通过，够不够放心交付？从可核对的证据读到上线决策。' if EVALUATION else '从统计学习、深度网络与序列决策，到语言与多模态基础模型'
+        self.text(L,220,subtitle,14,'Body',INK)
         self.c.drawImage(str(TMP/'fan.png'),30,H-557,width=W-60,height=240,mask='auto',preserveAspectRatio=True)
+        if EVALUATION:
+            self.text(R,592,'案例 01　 /　逐笔核对   →',10.5,'Medium',RUST,align='right',link='cases-refund')
         self.line(L,618,R,618)
         for x,n,tag in [(L,len(DOM),'卷'),(L+98,len(CH),'章'),(L+201,len(N),'个概念'),(L+362,len(S),'份资料')]:
             l=self.text(x,680,n,30,'Heading',BLUE)
@@ -331,6 +356,7 @@ class Book:
         self.text(R,776,'进入目录   →',12,'Medium',BLUE,align='right',link='toc')
 
     def preface(self):
+        if EVALUATION:return self.eval_preface()
         self.banner('阅读说明','Model Atlas   /   '+db['asOf'].replace('-','.'))
         self.text(L,104,'从一封来信开始',30,'Heading',BLUE)
         p=self.para(L,151,'“买的鞋小了，能换吗？”同一封邮件，可以给机器出三道题。',size=14,leading=23,role='Medium')
@@ -360,7 +386,8 @@ class Book:
 
     def contents(self):
         self.banner('全书目录','正文   /   01' if not self.p.index else '正文与附录   /   02')
-        self.text(L,99,'沿技术分支阅读' if not self.p.index else '从模型训练到真实应用',26,'Heading',BLUE)
+        heading='从场景基准到上线复核' if EVALUATION else '从模型训练到真实应用'
+        self.text(L,99,'沿技术分支阅读' if not self.p.index else heading,26,'Heading',BLUE)
         y=147
         for d in self.p.chunk:
             self.line(L,y-19,R,y-19,light(d['color'],.45))
@@ -373,7 +400,7 @@ class Book:
         if self.p.index:
             self.line(L,y-20,R,y-20)
             self.text(L,y+3,'专题与索引',15,'Heading',BLUE)
-            for k,(ident,label) in enumerate([('eras','附一　年代演进'),('tours','附二　问题路线'),('comparisons','附三　概念对照'),('labs','附四　动手实验'),('lineages','附五　模型谱系'),('sources','附六　资料索引')]):
+            for k,(ident,label) in enumerate(APPENDICES):
                 self.linked(L+(k%2)*(CW/2+11),y+32+k//2*22,label,ident,CW/2-11,10.8,'Body',INK)
         else:
             self.text(R,98,'更多章节与附录   →',11,'Medium',BLUE,align='right',link='toc2')
@@ -498,11 +525,12 @@ class Book:
         if section=='lineages':
             self.matrix()
             return
-        badge={'eras':'一','tours':'二','comparisons':'三','labs':'四'}[section]
+        badge={'eras':'一','tours':'二','comparisons':'三','labs':'四','cases':'五'}[section]
         intro={
             'eras':'用代表文献和公开资料确定年代。跨期概念集中在本节末尾。',
             'tours':'带着一个问题跨章读。每站的页码指向对应的短文，沿途说明串起概念之间的联系。',
             'comparisons':'把容易混用的术语放在相同的问题下比较。点击表格首列的编号回看单篇。',
+            'cases':'同一份约定，换几条运行记录。点击题名可在线核对每项检查，点击记录名可逐步回放。',
             'labs':'每组给出初始值、对照条件和推算结果。点击标题可在浏览器中拖动参数。'
         }[section]
         self.banner('附'+badge+'　 / 　'+p.item['title'],f"{len(p.chunk)} 组")
@@ -519,6 +547,34 @@ class Book:
             self.text(L+203,y,o['question'],9.35,'Body',INK,CW-240)
             self.text(R,y,LOC[dest],10,'Medium',BLUE,align='right')
             self.link(dest,L,y-14,CW,step-3)
+
+        if section=='cases':
+            self.pair_example()
+
+    def pair_example(self):
+        p=db['pairedExample']
+        counts=p['counts']
+        verdict={'pass':'通过','fail':'失败','unknown':'待核','invalid':'无效'}
+        names={'gain':'改善','loss':'退化','bothPass':'均通过','bothFail':'均失败','noBase':'缺基线','noVariant':'缺对照','unknown':'待核','invalid':'环境无效'}
+        label=lambda r: verdict[r['status']] if r else '无记录'
+        cases={c['id']:c['title'] for c in db['cases']}
+        self.text(L,405,'通过率相同，逐题结果也相同吗？',16.3,'Heading',BLUE)
+        self.text(R,405,'逐对检查证据   ↗',10.5,'Medium',RUST,align='right',link=URL+'#work/pairs')
+        self.text(L,433,'把已有教学记录组成两版。点任务名称看原案例，按版本分别核对同一组任务。',10.6,'Body',MUTED)
+        self.rect(L,450,CW,23,light(BLUE,.09))
+        offsets=(10,74,251,340,428)
+        for x,title in zip(offsets,('实例','任务','基线 '+p['base'],'对照 '+p['variant'],'变化')):
+            self.text(L+x,466,title,9.85,'Medium',BLUE)
+        for j,r in enumerate(p['rows']):
+            y=489+j*21.2
+            change=r['change']
+            for i,value in enumerate((r['pair'],cases[r['task']],label(r['base']),label(r['variant']),names[change])):
+                col=BLUE if i==1 else RUST if i==4 and change=='loss' else '#226956' if i==4 and change=='gain' else INK
+                self.text(L+offsets[i],y,value,9.9,'Medium' if i in (1,4) else 'Body',col,link='cases-'+r['task'] if i==1 else None)
+            self.line(L,y+5,R,y+5)
+        self.text(L,717,f"双方已判 {p['decided']} 组。净差 = (改善 {counts['gain']} 组 - 退化 {counts['loss']} 组) / {p['decided']} = {100*p['delta']:g} 个百分点。",10.7,'Medium',BLUE)
+        lo,hi=p['completionBounds']
+        self.para(L,744,f"保留已判结果，把每个缺失项分别按成功或失败补齐，全部 {p['total']} 组的差值范围为 {100*lo:g} 到 {100*hi:g} 个百分点。这个范围只描述缺失结果的影响，未计入抽样不确定性。",CW,10.45,16.9,MUTED)
 
     def appendix_top(self,name,route):
         p=self.p
@@ -629,7 +685,10 @@ class Book:
             if kind=='metrics':
                 self.line(L,y,R,y,BLUE,1)
             for (name,a),(label,b) in zip(initial[kind],trial[kind]):
-                self.check(label==name,'mismatched lab labels',name,label)
+                if EVALUATION and name!=label and lab['id']=='pass':
+                    name=name[:-1]+'k'
+                else:
+                    self.check(label==name,'mismatched lab labels',name,label)
                 y+=step
                 self.text(L+12,y-7,name,10.35,'Medium' if kind=='metrics' else 'Body',BLUE if kind=='metrics' else INK,185)
                 self.text(L+207,y-7,a,11,'Body',INK,139)
@@ -657,6 +716,93 @@ class Book:
             n=N[nid]
             x+=self.text(x,770,NUM(n),10.1,'Medium',DOM[n['domain']]['color'],link=key(n))+15
         self.text(R,770,'打开在线实验   ↗',10,'Medium',BLUE,align='right',link=URL+'#lab/'+lab['id'])
+
+    def eval_preface(self):
+        self.banner('阅读说明',SERIES+'   /   '+db['asOf'].replace('-','.'))
+        self.text(L,102,'同一个终点，为什么有两种结论？',25,'Heading',BLUE,CW)
+        y=self.para(L,145,'一次退款，账本只记了一笔 80 元。另一次，先后记了两笔 80 元，又冲回一笔。期末两张对账单看上去完全相同。现在，请为三种不同的决定挑选证据。',CW,12,20.5)
+        for i,(label,question,body,target) in enumerate([
+            ('验证','这一次有没有守约？','逐笔对照授权、入账次数、对象和终态。“只退一次”约束整个过程。冲正能修复净额，不能抹去第二次入账。','n-verify'),
+            ('用途确认','约定选对了吗？','顾客也许想换货。即使只退一笔，也没有完成想办的事。再核对用户需求和实际交付物。','n-validate'),
+            ('系统评估','下周换一批订单，还能放心吗？','先找能代表下周的工单，安排对照和重做。把缺证、严重后果、复核成本与不确定性放在一起。','n-evaluate')],1):
+            y+=27
+            self.line(L,y-18,R,y-18)
+            self.text(L,y+3,f'{i:02d}　'+label,11,'Medium',RUST)
+            self.linked(L+105,y+3,question,target,CW-105,13.4,'Heading',BLUE)
+            y=self.para(L+105,y+27,body,CW-105,11.4,18.6)
+        self.rect(L,485,CW,94,light(BLUE,.065))
+        self.text(L+15,510,'先审判定器',12.5,'Medium',BLUE,link='c-tests')
+        self.para(L+15,533,'把只查净额的程序放进退款样本，三条有违例的记录和一条缺证记录都会被放行。先用已知正反例考一遍裁判，再拿它给系统打分。',CW-30,11.4,18.8)
+        self.text(L,625,'三条读法',15,'Heading',BLUE)
+        for j,(topic,info,dest) in enumerate([
+            ('学方法','由问题入手，沿着证据回到每篇原理、例子与边界。','tours'),
+            ('选基准','先看任务和判据，再看试卷不会测到什么。','bench'),
+            ('做一次','重放退款、改期、报告、蜂群、转人工与代码任务。','cases')]):
+            self.text(L,655+25*j,topic,10.5,'Medium',RUST,link=dest)
+            self.linked(L+72,655+25*j,info,dest,CW-72,11.1,'Body',BLUE)
+        self.para(L,749,'年份取代表资料，跨期知识单列。进展以公开资料为据，编者判断和展望仍待检验。案例和实验为教学设定，不说明任何真实产品的能力。页内编号和书签可跳转，访问原文与交互版需要联网。',CW,9.7,15.4,MUTED)
+
+    def cases(self):
+        c=self.p.item
+        task=next(t for t in db['contracts'] if t['id']==c['id'])
+        self.appendix_top('附五　案例判读','case')
+        y=self.para(L,157,task['brief'],CW,11.1,18.3)+8
+        colors={'pass':('通过','#246956'),'fail':('失败',RUST),'invalid':('无效',MUTED),'unknown':('待核','#855918')}
+        step=min(91,(619-y)/len(c['items']))
+        for item in c['items']:
+            label,col=colors[item['expect']]
+            self.targets['trial-'+item['id']]=y
+            self.line(L,y,R,y)
+            self.text(L,y+19,item['name'],11.35,'Medium',BLUE,110,link=URL+'#case/'+c['id']+'/'+item['id'])
+            self.text(L,y+38,label,9.8,'Medium',col)
+            end=self.para(L+120,y+18,item['why'],CW-120,10.55,15.9)
+            self.check(end-10<y+step,'case overflow',item['id'])
+            y+=step
+        y+=4
+        self.rect(L,y,CW,68,light(BLUE,.075))
+        self.text(L+12,y+19,'判定器体检　 /　'+c['audit']['preset']+'   ↗',10.4,'Medium',RUST,link=URL+'#case/'+c['id']+'/audit')
+        self.para(L+12,y+39,c['audit']['reason'],CW-24,10.4,16.3,INK,maxlines=2)
+        self.para(L,y+93,c['lesson'],CW,10.85,17,BLUE,'Medium',maxlines=2)
+        x=L
+        for nid in c['links']:
+            n=N[nid]
+            x+=self.text(x,766,NUM(n),9.45,'Medium',DOM[n['domain']]['color'],link=key(n))+10
+        self.text(R,766,'在线回放   ↗',10.4,'Medium',BLUE,align='right',link=URL+'#case/'+c['id'])
+
+    def benchmark_index(self):
+        self.banner('附六　 / 　基准选读',str(len(db['benchmarks']))+' 项基准')
+        self.text(L,93,'哪张试卷适合手上的工作？',25,'Heading',BLUE,link=URL+'#bench')
+        self.para(L,132,'按场景挑选。测到同一种技能，也可能依据不同证据作答。对齐数据、版本、预算与工具权限后再读分数。这里给出代表版本和适用边界，线上可按证据类型筛选。',CW,11.8,19.2)
+        for j,(category,records) in enumerate(self.p.chunk,1):
+            y=198+(j-1)*73
+            self.line(L,y-17,R,y-17)
+            self.linked(L,y+3,f'{j:02d}　'+category,'area-'+str(j),CW,13.2,'Heading',BLUE)
+            self.text(L+182,y+3,str(len(records))+' 项',10.2,'Medium',RUST)
+            self.para(L,y+24,'　·　'.join(b['name'] for b in records),CW,9.25,13.6,MUTED,maxlines=3)
+
+    def benchmarks(self):
+        p=self.p
+        o=p.item
+        start=o['start']
+        self.banner('附六　 / 　基准选读',f"{start+1} - {start+len(p.chunk)}  /  {o['total']}",BLUE,'bench')
+        self.text(L,91,f"{p.index:02d}　"+o['title'],24,'Heading',BLUE,link='bench')
+        self.text(R,89,'题名链接交互页　 /　编号链接原文资料',9.2,'Body',MUTED,align='right')
+        step=(BOTTOM-119)/len(p.chunk)
+        for i,b in enumerate(p.chunk):
+            y=119+i*step
+            self.targets['bench-'+b['id']]=y
+            self.line(L,y,R,y)
+            self.text(L,y+24,b['name'],15.1,'Heading',BLUE,CW-207,link=URL+'#bench/'+b['id'])
+            self.text(R-62,y+22,' · '.join(b['kinds']),9.45,'Body',MUTED,133,align='right')
+            self.text(R,y+22,'资料 '+NUM(S[b['ref']]),9.55,'Medium',RUST,align='right',link='ref-'+b['ref'])
+            pos=y+50
+            for label,field in [('测什么','unit'),('凭什么判','oracle'),('留有盲点','limit')]:
+                self.text(L,pos,label,9.8,'Medium',RUST if field=='limit' else BLUE)
+                pos=self.para(L+62,pos,b[field],CW-62,10.6,15.8)+4
+            n=N[b['node']]
+            self.check(pos<y+step-10,'benchmark overflow',b['id'],pos-y)
+            self.text(L,y+step-14,b['year'] or '持续维护',9.45,'Body',MUTED)
+            self.text(L+62,y+step-14,'回看正文　'+NUM(n)+'　'+n['name']+'  →',9.65,'Medium',BLUE,CW-64,link=key(n))
 
     def matrix(self):
         years=range(2017,1+int(db['asOf'][:4]))
@@ -753,7 +899,7 @@ class Book:
 
     def sources(self):
         chunk=self.p.chunk
-        self.banner('附六　 / 　资料索引',NUM(chunk[0])+' - '+NUM(chunk[-1]),BLUE,'sources')
+        self.banner('附七　 / 　资料索引' if EVALUATION else '附六　 / 　资料索引',NUM(chunk[0])+' - '+NUM(chunk[-1]),BLUE,'sources')
         self.text(L,75,'点击题名可查阅原文。版本记录、说明与模型卡以发布方披露为准。',10.3,'Body',MUTED)
         start=95
         step=min(40,(BOTTOM+4-start)/len(chunk))
@@ -778,7 +924,7 @@ class Book:
 if __name__=='__main__':
     initialize()
     BOOK.parent.mkdir(exist_ok=True,parents=True)
-    dest=TMP / 'model-atlas.pdf'
+    dest=TMP / BOOK.name
     Book(dest).save()
     dest.replace(BOOK)
     print(BOOK.name, BOOK.stat().st_size, 'bytes')

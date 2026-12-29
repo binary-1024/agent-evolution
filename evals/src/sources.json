@@ -1,0 +1,1772 @@
+{
+  "a2adocs": {
+    "year": "",
+    "kind": "规范",
+    "url": "https://a2a-protocol.org/latest/specification/",
+    "title": "A2A Protocol Specification"
+  },
+  "abstain": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.05236",
+    "title": "Risk-Aware Decision-Making in LLM Agents: Evaluating Abstention, Verification, and Evidence Freshness",
+    "kind": "预印本"
+  },
+  "abtest": {
+    "year": 2008,
+    "kind": "论文",
+    "url": "https://doi.org/10.1007/s10618-008-0114-1",
+    "title": "Controlled experiments on the web: survey and practical guide"
+  },
+  "adk": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://google.github.io/adk-docs/evaluate/criteria/",
+    "title": "Google ADK · Evaluation criteria"
+  },
+  "advstat": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2411.00640",
+    "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+    "kind": "预印本"
+  },
+  "agentbench": {
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2308.03688",
+    "title": "AgentBench: Evaluating LLMs as Agents",
+    "kind": "预印本"
+  },
+  "agentboard": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2401.13178",
+    "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+    "kind": "预印本"
+  },
+  "agentbuild": {
+    "year": 2024,
+    "title": "Building effective AI agents · Anthropic",
+    "url": "https://www.anthropic.com/engineering/building-effective-agents",
+    "kind": "工程"
+  },
+  "agentcompany": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2412.14161",
+    "title": "TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks",
+    "kind": "预印本"
+  },
+  "agentdoc": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.27948",
+    "title": "Evaluating Process Rules for AI Coding Agents: A Three-Layer Framework for Compliance, Transfer, and Judge Reliability",
+    "kind": "预印本"
+  },
+  "agentdojo": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2406.13352",
+    "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+    "kind": "预印本"
+  },
+  "agentharm": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2410.09024",
+    "title": "AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents",
+    "kind": "预印本"
+  },
+  "agenttrace": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://openai.github.io/openai-agents-python/tracing/",
+    "title": "OpenAI Agents SDK · Tracing"
+  },
+  "aigen": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.41635",
+    "title": "Agent as a Bench: What Do AI-Generated Tests Contribute to Evaluation?",
+    "kind": "预印本"
+  },
+  "alfworld": {
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2010.03768",
+    "title": "ALFWorld: Aligning Text and Embodied Environments for Interactive Learning",
+    "kind": "预印本"
+  },
+  "android": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2405.14573",
+    "title": "AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents",
+    "kind": "预印本"
+  },
+  "annotators": {
+    "year": 2008,
+    "kind": "论文",
+    "url": "https://aclanthology.org/J08-4004/",
+    "title": "Inter-Coder Agreement for Computational Linguistics"
+  },
+  "anth": {
+    "year": 2026,
+    "kind": "案例",
+    "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+    "title": "Anthropic · Demystifying evals for AI agents"
+  },
+  "appworld": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2407.18901",
+    "title": "AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents",
+    "kind": "预印本"
+  },
+  "arena": {
+    "year": 2024,
+    "title": "Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference",
+    "url": "https://arxiv.org/abs/2403.04132",
+    "kind": "预印本"
+  },
+  "ask": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2603.26233",
+    "title": "Ask or Assume? Uncertainty-Aware Clarification-Seeking in Coding Agents",
+    "kind": "预印本"
+  },
+  "asktime": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2605.07937",
+    "title": "Ask Early, Ask Late, Ask Right: When Does Clarification Timing Matter for Long-Horizon Agents?",
+    "kind": "预印本"
+  },
+  "audit": {
+    "year": 2026,
+    "kind": "案例",
+    "url": "https://www.aisi.gov.uk/blog/how-do-environmental-factors-impact-ai-behaviour",
+    "title": "UK AI Security Institute · How do environmental factors impact AI behaviour?"
+  },
+  "autonomy": {
+    "year": 2026,
+    "kind": "研究",
+    "url": "https://www.anthropic.com/research/measuring-agent-autonomy",
+    "title": "Anthropic · Measuring AI agent autonomy in practice"
+  },
+  "autonomytrial": {
+    "year": 2025,
+    "kind": "研究",
+    "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+    "title": "METR · Impact of early-2025 AI on developer productivity"
+  },
+  "aware": {
+    "year": 2026,
+    "kind": "案例",
+    "url": "https://www.anthropic.com/research/eval-awareness-browsecomp",
+    "title": "Anthropic · Eval awareness on BrowseComp"
+  },
+  "behavior": {
+    "year": 2021,
+    "url": "https://arxiv.org/abs/2108.03332",
+    "title": "BEHAVIOR: Benchmark for Everyday Household Activities in Virtual, Interactive, and Ecological Environments",
+    "kind": "预印本"
+  },
+  "benchvalid": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.44534",
+    "title": "Validator Acceptance Alone Does Not Establish Behavioral Fidelity: Auditing Synthetic Benchmarks for LLM Agents",
+    "kind": "预印本"
+  },
+  "bestn": {
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2210.10760",
+    "title": "Scaling Laws for Reward Model Overoptimization",
+    "kind": "预印本"
+  },
+  "bfcl": {
+    "year": "",
+    "kind": "基准",
+    "url": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+    "title": "Berkeley Function Calling Leaderboard"
+  },
+  "bfclblog": {
+    "year": 2024,
+    "kind": "案例",
+    "url": "https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html",
+    "title": "Berkeley · BFCL"
+  },
+  "bino": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binomtest.html",
+    "title": "SciPy · Exact binomial test"
+  },
+  "blind": {
+    "year": 2026,
+    "title": "Piloting the world's first double-blind AI evaluations — Google DeepMind",
+    "url": "https://deepmind.google/blog/piloting-the-worlds-first-double-blind-ai-evaluations/",
+    "kind": "公告"
+  },
+  "boot": {
+    "year": 1979,
+    "title": "Bootstrap Methods: Another Look at the Jackknife",
+    "url": "https://doi.org/10.1214/aos/1176344552",
+    "kind": "论文"
+  },
+  "brier": {
+    "year": 1950,
+    "title": "Verification of forecasts expressed in terms of probability",
+    "url": "https://doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2",
+    "kind": "论文"
+  },
+  "broken": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.42603",
+    "title": "Failure Is Not a Score: When LLM-Agent Benchmarks Count Broken Runs",
+    "kind": "预印本"
+  },
+  "browse": {
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2504.12516",
+    "title": "BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents",
+    "kind": "预印本"
+  },
+  "browseplus": {
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2508.06600",
+    "title": "BrowseComp-Plus: A More Fair and Transparent Evaluation Benchmark of Deep-Research Agent",
+    "kind": "预印本"
+  },
+  "budget": {
+    "year": "",
+    "kind": "教材",
+    "url": "https://sre.google/workbook/error-budget-policy/",
+    "title": "Google SRE Workbook · Example error budget policy"
+  },
+  "cal": {
+    "year": 2017,
+    "title": "On Calibration of Modern Neural Networks",
+    "url": "https://arxiv.org/abs/1706.04599",
+    "kind": "预印本"
+  },
+  "calibrator": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://scikit-learn.org/stable/modules/calibration.html",
+    "title": "scikit-learn · Probability calibration"
+  },
+  "calvin": {
+    "year": 2021,
+    "url": "https://arxiv.org/abs/2112.03227",
+    "title": "CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
+    "kind": "预印本"
+  },
+  "canary": {
+    "year": "",
+    "kind": "教材",
+    "url": "https://sre.google/workbook/canarying-releases/",
+    "title": "Google SRE Workbook · Canarying releases"
+  },
+  "cards": {
+    "year": 2018,
+    "url": "https://arxiv.org/abs/1810.03993",
+    "title": "Model Cards for Model Reporting",
+    "kind": "预印本"
+  },
+  "catch": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.15367",
+    "title": "CATCH: Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents",
+    "kind": "预印本"
+  },
+  "chainverify": {
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2309.11495",
+    "title": "Chain-of-Verification Reduces Hallucination in Large Language Models",
+    "kind": "预印本"
+  },
+  "challenges": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.37611",
+    "title": "DeepSWE-Pro: Can Coding Agents Complete Long-Horizon Tasks with Interdependent Requirements?",
+    "kind": "预印本"
+  },
+  "chance": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.31586",
+    "title": "SecondChance: Benchmarking Reliable Error Recovery in AI Agents",
+    "kind": "预印本"
+  },
+  "checks": {
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2005.04118",
+    "title": "Beyond Accuracy: Behavioral Testing of NLP models with CheckList",
+    "kind": "预印本"
+  },
+  "chinese": {
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2504.19314",
+    "title": "BrowseComp-ZH: Benchmarking Web Browsing Ability of Large Language Models in Chinese",
+    "kind": "预印本"
+  },
+  "cicd": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://docs.github.com/en/actions/about-github-actions/understanding-github-actions",
+    "title": "GitHub Actions · Workflows and jobs"
+  },
+  "code": {
+    "year": 2021,
+    "title": "Evaluating Large Language Models Trained on Code",
+    "url": "https://arxiv.org/abs/2107.03374",
+    "kind": "预印本"
+  },
+  "codeeval": {
+    "year": 2023,
+    "title": "Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation",
+    "url": "https://arxiv.org/abs/2305.01210",
+    "kind": "预印本"
+  },
+  "collab": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2606.09833",
+    "title": "CollabSkill: Evaluating Human-Agent Collaboration On Real-World Tasks",
+    "kind": "预印本"
+  },
+  "compact": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.12493",
+    "title": "Recoverable Context Compression for Long-Horizon LLM Agents",
+    "kind": "预印本"
+  },
+  "comparebench": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2608.06329",
+    "title": "Benchmarking the Benchmarks: Evaluating Benchmarks for Conversational Agents",
+    "kind": "预印本"
+  },
+  "compensate": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction",
+    "title": "Microsoft · Compensating Transaction pattern"
+  },
+  "confseq": {
+    "year": 2018,
+    "url": "https://arxiv.org/abs/1810.08240",
+    "title": "Time-uniform, nonparametric, nonasymptotic confidence sequences",
+    "kind": "预印本"
+  },
+  "consistency": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+    "title": "PostgreSQL · Transaction isolation"
+  },
+  "cots": {
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2305.04388",
+    "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+    "kind": "预印本"
+  },
+  "counsel": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2606.21627",
+    "title": "Counsel: A Meta-Evaluation Dataset for Agentic Tasks",
+    "kind": "预印本"
+  },
+  "cuaa": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2603.10577",
+    "title": "CUAAudit: Meta-Evaluation of Vision-Language Models as Auditors of Autonomous Computer-Use Agents",
+    "kind": "预印本"
+  },
+  "cuarel": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2604.17849",
+    "title": "On the Reliability of Computer Use Agents",
+    "kind": "预印本"
+  },
+  "datasheets": {
+    "year": 2018,
+    "url": "https://arxiv.org/abs/1803.09010",
+    "title": "Datasheets for Datasets",
+    "kind": "预印本"
+  },
+  "dbc": {
+    "year": 1992,
+    "kind": "论文",
+    "url": "https://doi.org/10.1109/2.161279",
+    "title": "Applying Design by Contract"
+  },
+  "ddr": {
+    "year": 2017,
+    "url": "https://arxiv.org/abs/1703.06907",
+    "title": "Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World",
+    "kind": "预印本"
+  },
+  "debate": {
+    "year": 2018,
+    "url": "https://arxiv.org/abs/1805.00899",
+    "title": "AI safety via debate",
+    "kind": "预印本"
+  },
+  "dsr": {
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2506.06287",
+    "title": "Deep Research Bench: Evaluating AI Web Research Agents",
+    "kind": "预印本"
+  },
+  "dutch": {
+    "year": 2023,
+    "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+    "url": "https://arxiv.org/abs/2310.01798",
+    "kind": "预印本"
+  },
+  "dynabench": {
+    "year": 2021,
+    "url": "https://arxiv.org/abs/2104.14337",
+    "title": "Dynabench: Rethinking Benchmarking in NLP",
+    "kind": "预印本"
+  },
+  "eb": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+    "title": "scikit-learn · Cross-validation"
+  },
+  "embedded": {
+    "year": 2026,
+    "kind": "公告",
+    "url": "https://openai.com/index/our-first-phase-of-embedded-assessments/",
+    "title": "OpenAI · Our first phase of embedded assessments"
+  },
+  "evalsunset": {
+    "year": 2026,
+    "kind": "公告",
+    "url": "https://developers.openai.com/api/docs/guides/evals",
+    "title": "OpenAI · Evals and migration"
+  },
+  "factcite": {
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2305.14627",
+    "title": "Enabling Large Language Models to Generate Text with Citations",
+    "kind": "预印本"
+  },
+  "factscore": {
+    "year": 2023,
+    "title": "FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation",
+    "url": "https://arxiv.org/abs/2305.14251",
+    "kind": "预印本"
+  },
+  "failure": {
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2509.13782",
+    "title": "Who is Introducing the Failure? Automatically Attributing Failures of Multi-Agent Systems via Spectrum Analysis",
+    "kind": "预印本"
+  },
+  "fakeworld": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.43175",
+    "title": "FakeWorldEval400: A Contract-Grounded Benchmark for Evaluating Multi-User Coordination in Language Agents",
+    "kind": "预印本"
+  },
+  "fault": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://principlesofchaos.org/",
+    "title": "Principles of Chaos Engineering"
+  },
+  "float": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://docs.python.org/3/library/math.html#math.isclose",
+    "title": "Python · math.isclose"
+  },
+  "formal": {
+    "year": 2026,
+    "kind": "研究",
+    "url": "https://www.anthropic.com/research/formal-verification",
+    "title": "Anthropic · Formal verification"
+  },
+  "gaia": {
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2311.12983",
+    "title": "GAIA: a benchmark for General AI Assistants",
+    "kind": "预印本"
+  },
+  "game": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2412.15701",
+    "title": "Collaborative Gym: A Framework for Enabling and Evaluating Human-Agent Collaboration",
+    "kind": "预印本"
+  },
+  "gdp": {
+    "year": 2025,
+    "title": "GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks",
+    "url": "https://arxiv.org/abs/2510.04374",
+    "kind": "预印本"
+  },
+  "geval": {
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2303.16634",
+    "title": "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment",
+    "kind": "预印本"
+  },
+  "gove": {
+    "year": 2026,
+    "kind": "研究",
+    "url": "https://www.anthropic.com/research/multi-agent-governance",
+    "title": "Anthropic · The political economy of multi-agent governance"
+  },
+  "habitat": {
+    "year": 2019,
+    "url": "https://arxiv.org/abs/1904.01201",
+    "title": "Habitat: A Platform for Embodied AI Research",
+    "kind": "预印本"
+  },
+  "hal": {
+    "year": "",
+    "kind": "基准",
+    "url": "https://hal.cs.princeton.edu/",
+    "title": "Princeton · Holistic Agent Leaderboard"
+  },
+  "halmethod": {
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2510.11977",
+    "title": "Holistic Agent Leaderboard: The Missing Infrastructure for AI Agent Evaluation",
+    "kind": "预印本"
+  },
+  "halpaper": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2407.01502",
+    "title": "AI Agents That Matter",
+    "kind": "预印本"
+  },
+  "handoff": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://openai.github.io/openai-agents-python/handoffs/",
+    "title": "OpenAI Agents SDK · Handoffs"
+  },
+  "hann": {
+    "year": 1983,
+    "kind": "论文",
+    "url": "https://doi.org/10.1001/jama.1983.03330370053031",
+    "title": "If Nothing Goes Wrong, Is Everything All Right?"
+  },
+  "harbor": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://harborframework.com/docs",
+    "title": "Harbor · Agent evaluation and environment framework"
+  },
+  "harbortask": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://harborframework.com/docs/task-format",
+    "title": "Harbor · Task format"
+  },
+  "harness": {
+    "year": 2025,
+    "title": "Effective harnesses for long-running agents · Anthropic",
+    "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+    "kind": "研究"
+  },
+  "harnessmix": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.00693",
+    "title": "Can Coding-Agent Leaderboards Tell Whether a Harness Advantage Is Model-Specific? An Audit of Terminal-Bench and SWE-bench",
+    "kind": "预印本"
+  },
+  "helm": {
+    "year": 2022,
+    "title": "Holistic Evaluation of Language Models",
+    "url": "https://arxiv.org/abs/2211.09110",
+    "kind": "预印本"
+  },
+  "hiddenfail": {
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2511.04032",
+    "title": "Detecting Silent Failures in Multi-Agentic AI Trajectories",
+    "kind": "预印本"
+  },
+  "hitl": {
+    "year": "",
+    "title": "Human-in-the-loop · OpenAI Agents SDK",
+    "url": "https://openai.github.io/openai-agents-python/human_in_the_loop/",
+    "kind": "文档"
+  },
+  "hoare": {
+    "year": 1969,
+    "kind": "论文",
+    "url": "https://doi.org/10.1145/363235.363259",
+    "title": "An Axiomatic Basis for Computer Programming"
+  },
+  "holm": {
+    "year": 1979,
+    "kind": "论文",
+    "url": "https://www.jstor.org/stable/4615733",
+    "title": "A Simple Sequentially Rejective Multiple Test Procedure"
+  },
+  "humaneval": {
+    "year": 2019,
+    "kind": "论文",
+    "url": "https://aclanthology.org/W19-8643/",
+    "title": "Best practices for the human evaluation of automatically generated text"
+  },
+  "hypothesis": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://hypothesis.readthedocs.io/en/latest/stateful.html",
+    "title": "Hypothesis · Stateful testing"
+  },
+  "idemp": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://docs.stripe.com/api/idempotent_requests",
+    "title": "Stripe · Idempotent requests"
+  },
+  "infranoise": {
+    "year": 2026,
+    "kind": "案例",
+    "url": "https://www.anthropic.com/research/infrastructure-noise",
+    "title": "Anthropic · Infrastructure noise in agentic coding evals"
+  },
+  "inset": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://inspect.aisi.org.uk/eval-sets.html",
+    "title": "Inspect AI · Eval sets"
+  },
+  "inspectlog": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://inspect.aisi.org.uk/eval-logs.html",
+    "title": "Inspect AI · Evaluation logs"
+  },
+  "inspectscore": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://inspect.aisi.org.uk/scorers.html",
+    "title": "Inspect AI · Scorers"
+  },
+  "inspectsite": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://inspect.aisi.org.uk/",
+    "title": "Inspect AI · Tasks, solvers and scorers"
+  },
+  "inst": {
+    "year": 2023,
+    "title": "Instruction-Following Evaluation for Large Language Models",
+    "url": "https://arxiv.org/abs/2311.07911",
+    "kind": "预印本"
+  },
+  "instask": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://inspect.aisi.org.uk/tasks.html",
+    "title": "Inspect AI · Tasks"
+  },
+  "isotest": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2604.16004",
+    "title": "AgentV-RL: Scaling Reward Modeling with Agentic Verifier",
+    "kind": "预印本"
+  },
+  "joybench": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.41875",
+    "title": "JoyBench 1.0: A Benchmark and Paired Egocentric Dataset for Long-Horizon Robotic Manipulation",
+    "kind": "预印本"
+  },
+  "jsonschema": {
+    "year": 2020,
+    "kind": "规范",
+    "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+    "title": "JSON Schema Validation · Draft 2020-12"
+  },
+  "judge": {
+    "year": 2023,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "url": "https://arxiv.org/abs/2306.05685",
+    "kind": "预印本"
+  },
+  "judgebench": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2410.12784",
+    "title": "JudgeBench: A Benchmark for Evaluating LLM-based Judges",
+    "kind": "预印本"
+  },
+  "judgecf": {
+    "year": 2024,
+    "title": "Justice or Prejudice? Quantifying Biases in LLM-as-a-Judge",
+    "url": "https://arxiv.org/abs/2410.02736",
+    "kind": "预印本"
+  },
+  "judgeunc": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2605.06939",
+    "title": "Bias and Uncertainty in LLM-as-a-Judge Estimation",
+    "kind": "预印本"
+  },
+  "kappa": {
+    "year": 1960,
+    "kind": "论文",
+    "url": "https://doi.org/10.1177/001316446002000104",
+    "title": "A Coefficient of Agreement for Nominal Scales"
+  },
+  "lamport": {
+    "year": 1978,
+    "kind": "论文",
+    "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf",
+    "title": "Time, Clocks, and the Ordering of Events in a Distributed System"
+  },
+  "lang": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://docs.langchain.com/langsmith/evaluation",
+    "title": "LangSmith · Evaluation"
+  },
+  "leak": {
+    "year": 2023,
+    "title": "Rethinking Benchmark and Contamination for Language Models with Rephrased Samples",
+    "url": "https://arxiv.org/abs/2311.04850",
+    "kind": "预印本"
+  },
+  "lencontrol": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2404.04475",
+    "title": "Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators",
+    "kind": "预印本"
+  },
+  "libero": {
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2306.03310",
+    "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+    "kind": "预印本"
+  },
+  "lifeval": {
+    "year": 2026,
+    "kind": "基准",
+    "url": "https://openai.com/index/lifeval/",
+    "title": "OpenAI · LifeVal"
+  },
+  "lint": {
+    "year": "",
+    "kind": "教材",
+    "url": "https://lean-lang.org/theorem_proving_in_lean4/",
+    "title": "Theorem Proving in Lean 4"
+  },
+  "livebench": {
+    "year": 2024,
+    "title": "LiveBench: A Challenging, Contamination-Limited LLM Benchmark",
+    "url": "https://arxiv.org/abs/2406.19314",
+    "kind": "预印本"
+  },
+  "liveness": {
+    "year": 1985,
+    "kind": "论文",
+    "url": "https://doi.org/10.1016/0020-0190(85)90056-0",
+    "title": "Defining Liveness"
+  },
+  "locomo": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2402.17753",
+    "title": "Evaluating Very Long-Term Conversational Memory of LLM Agents",
+    "kind": "预印本"
+  },
+  "longcontext": {
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2307.03172",
+    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+    "kind": "预印本"
+  },
+  "longdef": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.43913",
+    "title": "How Long Is Long-Horizon? What the Label Tells Us About Task Length for LLM Agents",
+    "kind": "预印本"
+  },
+  "longlife": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.05450",
+    "title": "Towards Robust Long-Lived Agents: Benchmarking Experience Lifecycles in Evolving Environments",
+    "kind": "预印本"
+  },
+  "longmem": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2410.10813",
+    "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+    "kind": "预印本"
+  },
+  "lossless": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.25039",
+    "title": "Lossless Is Not a Benchmark Score: An Occurrence Contract and Storage Audit for Agent Memory",
+    "kind": "预印本"
+  },
+  "ltl": {
+    "year": 1977,
+    "kind": "论文",
+    "url": "https://doi.org/10.1109/SFCS.1977.32",
+    "title": "The Temporal Logic of Programs"
+  },
+  "ltlagent": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2606.19242",
+    "title": "Runtime Compliance Verification for AI Agents",
+    "kind": "预印本"
+  },
+  "mapfail": {
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2503.13657",
+    "title": "Why Do Multi-Agent LLM Systems Fail?",
+    "kind": "预印本"
+  },
+  "mcase": {
+    "year": 2026,
+    "kind": "案例",
+    "url": "https://metr.org/notes/2026-12-01-takeaways-from-practicing-incident-investigation/",
+    "title": "METR · Takeaways from practicing incident investigation"
+  },
+  "mcnemar": {
+    "year": 1947,
+    "kind": "论文",
+    "url": "https://doi.org/10.1007/BF02295996",
+    "title": "Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages"
+  },
+  "mcpbench": {
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2508.20453",
+    "title": "MCP-Bench: Benchmarking Tool-Using LLM Agents with Complex Real-World Tasks via MCP Servers",
+    "kind": "预印本"
+  },
+  "mcpdocs": {
+    "year": "",
+    "kind": "规范",
+    "url": "https://modelcontextprotocol.io/specification/latest/server/tools",
+    "title": "Model Context Protocol · Tools"
+  },
+  "measure": {
+    "year": 2019,
+    "url": "https://arxiv.org/abs/1912.05511",
+    "title": "Measurement and Fairness",
+    "kind": "预印本"
+  },
+  "metamorphic": {
+    "year": 2016,
+    "kind": "论文",
+    "url": "https://doi.org/10.1109/TSE.2016.2532875",
+    "title": "A Survey on Metamorphic Testing"
+  },
+  "metarubric": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.40017",
+    "title": "Bringing Expert Judgment into AI Grading: Meta-Rubrics for Evaluating and Hill-Climbing Spreadsheet Agents",
+    "kind": "预印本"
+  },
+  "metr": {
+    "year": 2025,
+    "title": "Measuring AI Ability to Complete Long Software Tasks",
+    "url": "https://arxiv.org/abs/2503.14499",
+    "kind": "预印本"
+  },
+  "mexp": {
+    "year": 2026,
+    "kind": "方法",
+    "url": "https://metr.org/blog/2026-07-21-expenditure-horizon/",
+    "title": "METR · Expenditure horizon"
+  },
+  "mhack": {
+    "year": 2026,
+    "kind": "研究",
+    "url": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/",
+    "title": "METR · Five basic questions about reward hacking"
+  },
+  "mhawk": {
+    "year": 2026,
+    "kind": "基准",
+    "url": "https://metr.org/blog/2026-12-17-hawk/",
+    "title": "METR · HAWK"
+  },
+  "mhor": {
+    "year": 2026,
+    "kind": "方法",
+    "url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+    "title": "METR · Time Horizon 1.1"
+  },
+  "mind2web": {
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2306.06070",
+    "title": "Mind2Web: Towards a Generalist Agent for the Web",
+    "kind": "预印本"
+  },
+  "mistake": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2608.24361",
+    "title": "Adaptive Influence Graphs for Failure Attribution in Multi-Agent Systems",
+    "kind": "预印本"
+  },
+  "mitigate": {
+    "year": 2026,
+    "title": "Building strong safety evaluations · Anthropic",
+    "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+    "kind": "研究"
+  },
+  "mlim": {
+    "year": 2026,
+    "kind": "方法",
+    "url": "https://metr.org/notes/2026-01-22-time-horizon-limitations/",
+    "title": "METR · Time horizon limitations"
+  },
+  "mlinfra": {
+    "year": 2015,
+    "kind": "论文",
+    "url": "https://research.google/pubs/hidden-technical-debt-in-machine-learning-systems/",
+    "title": "Hidden Technical Debt in Machine Learning Systems"
+  },
+  "mmonitor": {
+    "year": 2026,
+    "kind": "研究",
+    "url": "https://metr.org/blog/2026-12-15-monitorability/",
+    "title": "METR · Monitorability"
+  },
+  "monitor": {
+    "year": "",
+    "kind": "教材",
+    "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+    "title": "Google SRE · Monitoring distributed systems"
+  },
+  "mtell": {
+    "year": 2026,
+    "kind": "研究",
+    "url": "https://metr.org/notes/2026-11-16-measuring-alignment-eval-tells/",
+    "title": "METR · Measuring alignment eval tells"
+  },
+  "multi": {
+    "year": 2025,
+    "kind": "案例",
+    "url": "https://www.anthropic.com/research/multi-agent-research-system",
+    "title": "Anthropic · How we built our multi-agent research system"
+  },
+  "multierr": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2608.05263",
+    "title": "OrchestraBench: Evaluating Multi-Agent Orchestration Failure Modes, Recovery, and Decomposition Quality",
+    "kind": "预印本"
+  },
+  "multiiso": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2607.25656",
+    "title": "OrchBench: Evaluating Multi-Agent Orchestration Plans in Isolation via Deterministic Simulation",
+    "kind": "预印本"
+  },
+  "multimon": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.23074",
+    "title": "Runtime Verification of Multiple Natural Language Criteria for Agent Governance",
+    "kind": "预印本"
+  },
+  "multiobs": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.35142",
+    "title": "When Agent Records Cannot Identify an Origin: Observational Equivalence, Evidence Dependency and Evaluative Reporting in Multi-Agent Incident Forensics",
+    "kind": "预印本"
+  },
+  "muplift": {
+    "year": 2026,
+    "kind": "研究",
+    "url": "https://metr.org/notes/2026-11-30-measuring-ai-uplift-on-a-fixed-research-task/",
+    "title": "METR · Measuring AI uplift on a fixed research task"
+  },
+  "mutant": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://pitest.org/quickstart/basic_concepts/",
+    "title": "PIT · Mutation testing concepts"
+  },
+  "nasa": {
+    "year": "",
+    "kind": "手册",
+    "url": "https://www.nasa.gov/reference/5-3-product-verification/",
+    "title": "NASA Systems Engineering Handbook · Product verification"
+  },
+  "nasaval": {
+    "year": "",
+    "kind": "手册",
+    "url": "https://www.nasa.gov/reference/5-4-product-validation/",
+    "title": "NASA Systems Engineering Handbook · Product validation"
+  },
+  "nist": {
+    "year": "",
+    "kind": "术语",
+    "url": "https://csrc.nist.gov/glossary/term/verification",
+    "title": "NIST · Verification"
+  },
+  "oabest": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "title": "OpenAI · Evaluation best practices"
+  },
+  "oagraders": {
+    "year": 2026,
+    "kind": "归档说明",
+    "url": "https://developers.openai.com/api/docs/guides/graders",
+    "title": "OpenAI · Graders"
+  },
+  "oamon": {
+    "year": 2026,
+    "kind": "案例",
+    "url": "https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment/",
+    "title": "OpenAI · How we monitor internal coding agents for misalignment"
+  },
+  "oanoise": {
+    "year": 2026,
+    "kind": "案例",
+    "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations/",
+    "title": "OpenAI · Separating signal from noise in coding evaluations"
+  },
+  "oask": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://openai.github.io/openai-agents-python/guardrails/",
+    "title": "OpenAI Agents SDK · Guardrails"
+  },
+  "oathird": {
+    "year": 2026,
+    "kind": "说明",
+    "url": "https://openai.com/index/trustworthy-third-party-evaluations-foundations/",
+    "title": "OpenAI · A shared playbook for trustworthy third party evaluations"
+  },
+  "obs": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.25852",
+    "title": "MASIF: Implicit Failures for Process Observability in Multi-Agent Systems",
+    "kind": "预印本"
+  },
+  "offhuman": {
+    "year": 2026,
+    "kind": "研究",
+    "url": "https://www.anthropic.com/research/agents-judgment-calls",
+    "title": "Anthropic · How AI agents shape experts’ judgment calls"
+  },
+  "ohuman": {
+    "year": 2026,
+    "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+    "url": "https://openai.com/index/human-oversight-of-ai-research/",
+    "kind": "研究"
+  },
+  "online": {
+    "year": "",
+    "kind": "教材",
+    "url": "https://sre.google/workbook/alerting-on-slos/",
+    "title": "Google SRE Workbook · Alerting on SLOs"
+  },
+  "ope": {
+    "year": 2015,
+    "title": "Doubly Robust Off-policy Value Evaluation for Reinforcement Learning",
+    "url": "https://arxiv.org/abs/1511.03722",
+    "kind": "预印本"
+  },
+  "openaieval": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://developers.openai.com/api/docs/guides/agent-evals",
+    "title": "OpenAI · Agent evaluations"
+  },
+  "openaitrace": {
+    "year": 2026,
+    "kind": "归档说明",
+    "url": "https://developers.openai.com/api/docs/guides/trace-grading",
+    "title": "OpenAI · Trace grading"
+  },
+  "oracle": {
+    "year": 2015,
+    "kind": "论文",
+    "url": "https://doi.org/10.1109/TSE.2014.2372785",
+    "title": "The Oracle Problem in Software Testing: A Survey"
+  },
+  "osafe": {
+    "year": 2026,
+    "title": "An update on OpenAI’s approach to safety cases",
+    "url": "https://openai.com/index/openai-safety-cases-update/",
+    "kind": "技术说明"
+  },
+  "oscontrol": {
+    "year": 2026,
+    "kind": "研究",
+    "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+    "title": "METR · Anthropic control assessment"
+  },
+  "osv2": {
+    "year": 2026,
+    "title": "OSWorld 2.0 · Long-horizon real-world tasks",
+    "url": "https://osworld-v2.xlang.ai/",
+    "kind": "基准"
+  },
+  "osworld": {
+    "year": 2024,
+    "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+    "url": "https://arxiv.org/abs/2404.07972",
+    "kind": "预印本"
+  },
+  "otel": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+    "title": "OpenTelemetry · Traces"
+  },
+  "overfit": {
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2511.16858",
+    "title": "Investigating Test Overfitting on SWE-bench",
+    "kind": "预印本"
+  },
+  "panel": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2404.18796",
+    "title": "Replacing Judges with Juries: Evaluating LLM Generations with a Panel of Diverse Models",
+    "kind": "预印本"
+  },
+  "paperbench": {
+    "year": 2025,
+    "kind": "基准",
+    "url": "https://openai.com/index/paperbench/",
+    "title": "OpenAI · PaperBench"
+  },
+  "perturb": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.21624",
+    "title": "AgentPerturb: Evaluating LLM Agent Robustness under Controlled Interaction Perturbations",
+    "kind": "预印本"
+  },
+  "phoenix": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://arize.com/docs/phoenix/evaluation",
+    "title": "Phoenix · Evaluation"
+  },
+  "postmortem": {
+    "year": "",
+    "kind": "教材",
+    "url": "https://sre.google/sre-book/postmortem-culture/",
+    "title": "Google SRE · Postmortem culture"
+  },
+  "ppi": {
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2301.09633",
+    "title": "Prediction-Powered Inference",
+    "kind": "预印本"
+  },
+  "prcurve": {
+    "year": 2015,
+    "kind": "论文",
+    "url": "https://doi.org/10.1371/journal.pone.0118432",
+    "title": "The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets"
+  },
+  "primeape": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.30925",
+    "title": "PRIMEAPE: A Multilingual Benchmark for Fine-Grained Meta-Evaluation of Judge Models",
+    "kind": "预印本"
+  },
+  "privacy": {
+    "year": "",
+    "kind": "规范",
+    "url": "https://www.nist.gov/privacy-framework",
+    "title": "NIST · Privacy Framework"
+  },
+  "prm": {
+    "year": 2023,
+    "title": "Let's Verify Step by Step",
+    "url": "https://arxiv.org/abs/2305.20050",
+    "kind": "预印本"
+  },
+  "prod": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2605.18032",
+    "title": "PROTEA: Offline Evaluation and Iterative Refinement for Multi-Agent LLM Workflows",
+    "kind": "预印本"
+  },
+  "production": {
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2512.04123",
+    "title": "Measuring Agents in Production",
+    "kind": "预印本"
+  },
+  "prometheus": {
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2310.08491",
+    "title": "Prometheus: Inducing Fine-grained Evaluation Capability in Language Models",
+    "kind": "预印本"
+  },
+  "promptfoo": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+    "title": "Promptfoo · Assertions and metrics"
+  },
+  "prompttrace": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://www.promptfoo.dev/docs/tracing/",
+    "title": "Promptfoo · Tracing"
+  },
+  "prospective": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+    "title": "scikit-learn · Common pitfalls and recommended practices"
+  },
+  "quick": {
+    "year": 2000,
+    "kind": "论文",
+    "url": "https://doi.org/10.1145/351240.351266",
+    "title": "QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs"
+  },
+  "r1": {
+    "year": 2025,
+    "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2501.12948",
+    "kind": "预印本"
+  },
+  "ragas": {
+    "year": 2023,
+    "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+    "url": "https://arxiv.org/abs/2309.15217",
+    "kind": "预印本"
+  },
+  "ragchecker": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2408.08067",
+    "title": "RAGChecker: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation",
+    "kind": "预印本"
+  },
+  "ragerr": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.43880",
+    "title": "Auditing RAG and Agent-Memory Evaluations with Measured Error Rates",
+    "kind": "预印本"
+  },
+  "ragmeta": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2607.10626",
+    "title": "Eval-Pair Matrix: Answer-Paired Meta-Evaluation of LLM Judges for Grounded RAG",
+    "kind": "预印本"
+  },
+  "rcost": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2608.26195",
+    "title": "Cost-Utility Alignment in LLM Agent Trajectories:Profiling,Attribution,Diagnosis,Adaptation,and Evaluation",
+    "kind": "预印本"
+  },
+  "react": {
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2210.03629",
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "kind": "预印本"
+  },
+  "redact": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://opentelemetry.io/docs/concepts/sampling/",
+    "title": "OpenTelemetry · Sampling"
+  },
+  "reflexion": {
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2303.11366",
+    "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+    "kind": "预印本"
+  },
+  "reinforce": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2412.21139",
+    "title": "Training Software Engineering Agents and Verifiers with SWE-Gym",
+    "kind": "预印本"
+  },
+  "reliable": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2602.16666",
+    "title": "Towards a Science of AI Agent Reliability",
+    "kind": "预印本"
+  },
+  "retry": {
+    "year": "",
+    "kind": "手册",
+    "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+    "title": "AWS Builders’ Library · Making retries safe with idempotent APIs"
+  },
+  "rfc": {
+    "year": 2022,
+    "kind": "规范",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+    "title": "RFC 9110 · HTTP Semantics"
+  },
+  "risk": {
+    "year": 2023,
+    "title": "NIST AI Risk Management Framework",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "kind": "规范"
+  },
+  "rlstat": {
+    "year": 2021,
+    "title": "Deep Reinforcement Learning at the Edge of the Statistical Precipice",
+    "url": "https://arxiv.org/abs/2108.13264",
+    "kind": "预印本"
+  },
+  "rt2": {
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2307.15818",
+    "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+    "kind": "预印本"
+  },
+  "rubriceval": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2603.25133",
+    "title": "RubricEval: A Rubric-Level Meta-Evaluation Benchmark for LLM Judges in Instruction Following",
+    "kind": "预印本"
+  },
+  "ruler": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.16742",
+    "title": "When the Gain Is in the Ruler: Criteria, Sampling, and Models: Quantifying Measurement Sensitivity in Post-Training and Agent Evaluation",
+    "kind": "预印本"
+  },
+  "runtime": {
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2509.23864",
+    "title": "AgentGuard: Runtime Verification of AI Agents",
+    "kind": "预印本"
+  },
+  "runtimecheck": {
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2202.09344",
+    "title": "Towards the Combination of Model Checking and Runtime Verification on Multi-Agent Systems",
+    "kind": "预印本"
+  },
+  "rv4": {
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2207.09708",
+    "title": "RV4JaCa -- Runtime Verification for Multi-Agent Systems",
+    "kind": "预印本"
+  },
+  "saga": {
+    "year": 1987,
+    "kind": "论文",
+    "url": "https://doi.org/10.1145/38713.38742",
+    "title": "Sagas"
+  },
+  "same": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.14477",
+    "title": "What Counts as the Same Task? Executable Contracts for Robustness Evaluation of Tool-Using Agents",
+    "kind": "预印本"
+  },
+  "sandbox": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://inspect.aisi.org.uk/sandboxing.html",
+    "title": "Inspect AI · Sandboxing"
+  },
+  "selective": {
+    "year": 2017,
+    "url": "https://arxiv.org/abs/1705.08500",
+    "title": "Selective Classification for Deep Neural Networks",
+    "kind": "预印本"
+  },
+  "selfbias": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2404.13076",
+    "title": "LLM Evaluators Recognize and Favor Their Own Generations",
+    "kind": "预印本"
+  },
+  "sim": {
+    "year": 2018,
+    "url": "https://arxiv.org/abs/1807.06757",
+    "title": "On Evaluation of Embodied Navigation Agents",
+    "kind": "预印本"
+  },
+  "simuser": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://google.github.io/adk-docs/evaluate/user-sim/",
+    "title": "Google ADK · User simulation"
+  },
+  "skillbench": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2602.12670",
+    "title": "SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks",
+    "kind": "预印本"
+  },
+  "skilldoc": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://agentskills.io/skill-creation/evaluating-skills",
+    "title": "Agent Skills · Evaluating skill output quality"
+  },
+  "skilltraj": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2608.27487",
+    "title": "Grounded Checklist Partial Credit for Agent Skill Trajectories",
+    "kind": "预印本"
+  },
+  "skmetrics": {
+    "year": "",
+    "title": "scikit-learn · Metrics and scoring",
+    "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+    "kind": "文档"
+  },
+  "slo": {
+    "year": "",
+    "kind": "教材",
+    "url": "https://sre.google/sre-book/service-level-objectives/",
+    "title": "Google SRE · Service level objectives"
+  },
+  "smithonline": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://docs.langchain.com/langsmith/online-evaluations",
+    "title": "LangSmith · Online evaluations"
+  },
+  "spandata": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://opentelemetry.io/docs/security/handling-sensitive-data/",
+    "title": "OpenTelemetry · Handling sensitive data"
+  },
+  "sprt": {
+    "year": 1945,
+    "kind": "论文",
+    "url": "https://doi.org/10.1214/aoms/1177731118",
+    "title": "Sequential Tests of Statistical Hypotheses"
+  },
+  "srm": {
+    "year": 2019,
+    "kind": "论文",
+    "url": "https://www.microsoft.com/en-us/research/publication/diagnosing-sample-ratio-mismatch-in-online-controlled-experiments-a-taxonomy-and-rules-of-thumb-for-practitioners/",
+    "title": "Diagnosing Sample Ratio Mismatch in Online Controlled Experiments"
+  },
+  "stat": {
+    "year": 2024,
+    "kind": "方法",
+    "url": "https://www.anthropic.com/research/statistical-approach-to-model-evals",
+    "title": "Anthropic · A statistical approach to model evaluations"
+  },
+  "survey": {
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2507.21504",
+    "title": "Evaluation and Benchmarking of LLM Agents: A Survey",
+    "kind": "预印本"
+  },
+  "swe": {
+    "year": 2023,
+    "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+    "url": "https://arxiv.org/abs/2310.06770",
+    "kind": "预印本"
+  },
+  "swebenchpro": {
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2509.16941",
+    "title": "SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?",
+    "kind": "预印本"
+  },
+  "swefail": {
+    "year": 2026,
+    "title": "Why we no longer evaluate SWE-bench Verified",
+    "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+    "kind": "研究"
+  },
+  "swehold": {
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2505.23419",
+    "title": "SWE-bench Goes Live!",
+    "kind": "预印本"
+  },
+  "swemulti": {
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2504.02605",
+    "title": "Multi-SWE-bench: A Multilingual Benchmark for Issue Resolving",
+    "kind": "预印本"
+  },
+  "sweplus": {
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2506.09289",
+    "title": "UTBoost: Rigorous Evaluation of Coding Agents on SWE-Bench",
+    "kind": "预印本"
+  },
+  "swepr": {
+    "year": 2026,
+    "kind": "研究",
+    "url": "https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/",
+    "title": "METR · Many SWE-bench passing PRs would not be merged into main"
+  },
+  "swestart": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.25899",
+    "title": "SWE-Residual: Evaluating Starting-State Robustness of Coding Agents",
+    "kind": "预印本"
+  },
+  "sweverified": {
+    "year": 2024,
+    "title": "Introducing SWE-bench Verified",
+    "url": "https://openai.com/index/introducing-swe-bench-verified/",
+    "kind": "基准"
+  },
+  "tau": {
+    "year": 2024,
+    "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+    "url": "https://arxiv.org/abs/2406.12045",
+    "kind": "预印本"
+  },
+  "tau2": {
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2506.07982",
+    "title": "τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment",
+    "kind": "预印本"
+  },
+  "tau3": {
+    "year": 2026,
+    "kind": "基准",
+    "url": "https://taubench.com/",
+    "title": "τ-bench · Evolution and task audit"
+  },
+  "teambench": {
+    "year": 2025,
+    "title": "Towards a Science of Scaling Agent Systems",
+    "url": "https://arxiv.org/abs/2512.08296",
+    "kind": "预印本"
+  },
+  "teaming": {
+    "year": 2026,
+    "kind": "研究",
+    "url": "https://www.anthropic.com/research/multiagent-systems",
+    "title": "Anthropic · Multi-agent systems"
+  },
+  "terminal": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2601.11868",
+    "title": "Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces",
+    "kind": "预印本"
+  },
+  "termlive": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.08417",
+    "title": "Benchmarks as Software: Terminal-Bench and the Case for Continuous Benchmarks",
+    "kind": "预印本"
+  },
+  "testscore": {
+    "year": 2017,
+    "kind": "论文",
+    "url": "https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/",
+    "title": "The ML Test Score"
+  },
+  "testtime": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2408.03314",
+    "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+    "kind": "预印本"
+  },
+  "through": {
+    "year": "",
+    "title": "NVIDIA · LLM performance metrics",
+    "url": "https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html",
+    "kind": "文档"
+  },
+  "tknow": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2603.04370",
+    "title": "τ-Knowledge: Evaluating Conversational Agents over Unstructured Knowledge",
+    "kind": "预印本"
+  },
+  "tla": {
+    "year": 2002,
+    "kind": "教材",
+    "url": "https://lamport.azurewebsites.net/tla/book.html",
+    "title": "Specifying Systems · Leslie Lamport"
+  },
+  "toolattr": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2608.08700",
+    "title": "PluginEval: A Diagnostic Benchmark for Fine-Grained Error Attribution in Function Calling",
+    "kind": "预印本"
+  },
+  "toolerr": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2606.25819",
+    "title": "Beyond Function Calling: Benchmarking Tool-Using Agents under Tool-Environment Unreliability",
+    "kind": "预印本"
+  },
+  "tools": {
+    "year": 2025,
+    "kind": "方法",
+    "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+    "title": "Anthropic · Writing effective tools for agents"
+  },
+  "toolsandbox": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2408.04682",
+    "title": "ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities",
+    "kind": "预印本"
+  },
+  "tost": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.weightstats.ttost_paired.html",
+    "title": "statsmodels · Equivalence test for paired data"
+  },
+  "trace": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://github.com/open-telemetry/semantic-conventions-genai",
+    "title": "OpenTelemetry · Generative AI semantic conventions"
+  },
+  "traj": {
+    "year": 2026,
+    "kind": "方法",
+    "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+    "title": "Anthropic · Harness design for long-running applications"
+  },
+  "trajectory": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://docs.langchain.com/langsmith/trajectory-evals",
+    "title": "LangSmith · Trajectory evaluations"
+  },
+  "trajmix": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.38007",
+    "title": "Where Does the Error Live? A Three-Level Framework for Evaluating Multi-Agent Workflows in Production",
+    "kind": "预印本"
+  },
+  "tvoice": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2603.13686",
+    "title": "τ-Voice: Benchmarking Full-Duplex Voice Agents on Real-World Domains",
+    "kind": "预印本"
+  },
+  "uplift": {
+    "year": 2026,
+    "kind": "研究",
+    "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+    "title": "METR · Developer productivity study update"
+  },
+  "verdict": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.43098",
+    "title": "VERDICT: Verification-based Diagnosis via Causal Topology for Multi-Agent Failure Attribution",
+    "kind": "预印本"
+  },
+  "verifier": {
+    "year": 2021,
+    "title": "Training Verifiers to Solve Math Word Problems",
+    "url": "https://arxiv.org/abs/2110.14168",
+    "kind": "预印本"
+  },
+  "vgen": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.13336",
+    "title": "Veritas: A Verifier Generation Harness for Agent Tasks",
+    "kind": "预印本"
+  },
+  "vharden": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.15924",
+    "title": "Scalable Weak-to-Strong Verifier Hardening for Agent Environments",
+    "kind": "预印本"
+  },
+  "vhook": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.38321",
+    "title": "How Do We Know the Evaluator Didn't Complete the Task Itself? Two simulated handoffs in which the evaluator obtained the code but credited the agent under test",
+    "kind": "预印本"
+  },
+  "vmut": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.25276",
+    "title": "Red-Teaming the Grader: Mutation-Validated Constraint Checking for Tool-Agent Benchmarks",
+    "kind": "预印本"
+  },
+  "vtool": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2608.26189",
+    "title": "Invocation-Level Reliability of Tool-Using Agents",
+    "kind": "预印本"
+  },
+  "vtrace": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.11678",
+    "title": "TRACE: Diagnosing Verifier Brittleness in Agentic Evaluation",
+    "kind": "预印本"
+  },
+  "w2s": {
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2312.09390",
+    "title": "Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision",
+    "kind": "预印本"
+  },
+  "weave": {
+    "year": "",
+    "kind": "文档",
+    "url": "https://weave-docs.wandb.ai/guides/core-types/evaluations",
+    "title": "W&B Weave · Evaluations"
+  },
+  "webarena": {
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2307.13854",
+    "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+    "kind": "预印本"
+  },
+  "webaudit": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.01491",
+    "title": "Auditing Web Agent Evaluation on WebArena-Lite: Human Review of Outcomes and Trajectories",
+    "kind": "预印本"
+  },
+  "webpro": {
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.17955",
+    "title": "WebArena-Pro: A Heterogeneous, Multimodal, Reproducible Benchmark for Web Agents",
+    "kind": "预印本"
+  },
+  "webshop": {
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2207.01206",
+    "title": "WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents",
+    "kind": "预印本"
+  },
+  "webvisual": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2401.13649",
+    "title": "VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks",
+    "kind": "预印本"
+  },
+  "webvoyager": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2401.13919",
+    "title": "WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models",
+    "kind": "预印本"
+  },
+  "wild": {
+    "year": 2020,
+    "title": "WILDS: A Benchmark of in-the-Wild Distribution Shifts",
+    "url": "https://arxiv.org/abs/2012.07421",
+    "kind": "预印本"
+  },
+  "wilson": {
+    "year": 1927,
+    "kind": "论文",
+    "url": "https://doi.org/10.1080/01621459.1927.10502953",
+    "title": "Probable Inference, the Law of Succession, and Statistical Inference"
+  },
+  "workarena": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2403.07718",
+    "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+    "kind": "预印本"
+  },
+  "workplus": {
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2407.05291",
+    "title": "WorkArena++: Towards Compositional Planning and Reasoning-based Common Knowledge Work Tasks",
+    "kind": "预印本"
+  },
+  "xstest": {
+    "year": 2023,
+    "title": "XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models",
+    "url": "https://arxiv.org/abs/2308.01263",
+    "kind": "预印本"
+  }
+}

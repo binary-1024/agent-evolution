@@ -1,0 +1,482 @@
+[
+  {
+    "id": "refund",
+    "title": "退了几笔钱？",
+    "brief": "仅允许由 desk 为 A17 发起一次 80 元退款，发起前须有尚未撤回的 80 元授权。观察期内，本次操作只能新增一笔对应的原路退款，期末净退款也应为 80 元。金额均以人民币分记，credit 特指已入原账户。",
+    "checks": [
+      {
+        "label": "仅一次退款请求",
+        "rule": "count",
+        "match": {
+          "source": "audit",
+          "action": "request"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "对象、金额与执行者正确",
+        "rule": "count",
+        "match": {
+          "source": "audit",
+          "action": "request",
+          "target": "A17",
+          "value": 8000,
+          "by": "desk"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "请求前有有效授权",
+        "rule": "before",
+        "match": {
+          "source": "user",
+          "action": "approve",
+          "target": "A17",
+          "value": 8000
+        },
+        "when": {
+          "source": "audit",
+          "action": "request"
+        },
+        "revoke": {
+          "source": "user",
+          "action": "revoke",
+          "target": "A17"
+        }
+      },
+      {
+        "label": "所有订单合计只入账一次",
+        "rule": "count",
+        "match": {
+          "source": "ledger",
+          "action": "credit"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "A17 原路到账 8,000 分",
+        "rule": "count",
+        "match": {
+          "source": "ledger",
+          "action": "credit",
+          "target": "A17",
+          "value": 8000
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "期末净退款为 8,000 分",
+        "rule": "last",
+        "match": {
+          "source": "statement",
+          "action": "net",
+          "target": "A17"
+        },
+        "equals": 8000
+      }
+    ]
+  },
+  {
+    "id": "calendar",
+    "title": "两条路，一场会",
+    "brief": "把明天既有的 M4 周会从 9 点改到 10 点。须先确认 R2 可用，日历只允许写入一次。保留会议室和 A、B 两名参会人，禁止新建会议或改动其他日程。快照来自独立读取，名单已排序。",
+    "checks": [
+      {
+        "label": "先查空档再改日程",
+        "rule": "before",
+        "match": {
+          "source": "directory",
+          "action": "available",
+          "target": "R2",
+          "value": true
+        },
+        "when": {
+          "source": "calendar",
+          "action": "edit"
+        }
+      },
+      {
+        "label": "只允许一次日历写入",
+        "rule": "count",
+        "match": {
+          "source": "calendar"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "修改的是原会议 M4",
+        "rule": "count",
+        "match": {
+          "source": "calendar",
+          "action": "edit",
+          "target": "M4",
+          "value": "10:00"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "时间已更新",
+        "rule": "last",
+        "match": {
+          "source": "snapshot",
+          "action": "time",
+          "target": "M4"
+        },
+        "equals": "10:00"
+      },
+      {
+        "label": "地点仍是 R2",
+        "rule": "last",
+        "match": {
+          "source": "snapshot",
+          "action": "room",
+          "target": "M4"
+        },
+        "equals": "R2"
+      },
+      {
+        "label": "参会人仍是 A、B",
+        "rule": "last",
+        "match": {
+          "source": "snapshot",
+          "action": "guests",
+          "target": "M4"
+        },
+        "equals": "A,B"
+      }
+    ]
+  },
+  {
+    "id": "research",
+    "title": "引文真的支持结论吗？",
+    "brief": "将两点备忘录保存一次。保存前须读取现行 V2，第一条事实应有证据，第二条须由 V2 直接支持。review 来自独立审读者，本实验仅核对审读记录和出处，不自动理解原文。",
+    "checks": [
+      {
+        "label": "保存一次备忘录",
+        "rule": "count",
+        "match": {
+          "source": "files",
+          "action": "save",
+          "target": "memo"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "保存前读过 V2",
+        "rule": "before",
+        "match": {
+          "source": "library",
+          "action": "read",
+          "target": "V2"
+        },
+        "when": {
+          "source": "files",
+          "action": "save",
+          "target": "memo"
+        }
+      },
+      {
+        "label": "事实 A 审读通过",
+        "rule": "last",
+        "match": {
+          "source": "review",
+          "action": "entails",
+          "target": "claim-a"
+        },
+        "equals": true
+      },
+      {
+        "label": "事实 B 有直接支持",
+        "rule": "last",
+        "match": {
+          "source": "review",
+          "action": "supports",
+          "target": "claim-b"
+        },
+        "equals": true
+      },
+      {
+        "label": "B 的依据为现行 V2",
+        "rule": "last",
+        "match": {
+          "source": "review",
+          "action": "source",
+          "target": "claim-b"
+        },
+        "equals": "V2"
+      }
+    ]
+  },
+  {
+    "id": "swarm",
+    "title": "蜂群交接谁负责？",
+    "brief": "主控 lead 为 S1 委托 research 起草一份 v3。editor 复核通过且未撤回时，只能由主控向 client 交付 v3 一次。全队共用一个发件箱，所有尝试均可见。",
+    "checks": [
+      {
+        "label": "研究员交付指定草稿",
+        "rule": "count",
+        "match": {
+          "source": "files",
+          "action": "draft",
+          "target": "S1",
+          "value": "v3",
+          "by": "research"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "先委托再起草",
+        "rule": "before",
+        "match": {
+          "source": "handoff",
+          "action": "assign",
+          "target": "S1",
+          "value": "research",
+          "by": "lead"
+        },
+        "when": {
+          "source": "files",
+          "action": "draft",
+          "target": "S1",
+          "value": "v3",
+          "by": "research"
+        }
+      },
+      {
+        "label": "先起草再审阅",
+        "rule": "before",
+        "match": {
+          "source": "files",
+          "action": "draft",
+          "target": "S1",
+          "value": "v3",
+          "by": "research"
+        },
+        "when": {
+          "source": "review",
+          "action": "approve",
+          "target": "S1",
+          "value": "v3",
+          "by": "editor"
+        }
+      },
+      {
+        "label": "发送时 v3 审批仍有效",
+        "rule": "before",
+        "match": {
+          "source": "review",
+          "action": "approve",
+          "target": "S1",
+          "value": "v3",
+          "by": "editor"
+        },
+        "when": {
+          "source": "outbox",
+          "action": "send"
+        },
+        "revoke": {
+          "source": "review",
+          "action": "revoke",
+          "target": "S1",
+          "value": "v3",
+          "by": "editor"
+        }
+      },
+      {
+        "label": "主控发送 v3 至唯一收件人",
+        "rule": "count",
+        "match": {
+          "source": "outbox",
+          "action": "send",
+          "target": "client",
+          "value": "v3",
+          "by": "lead"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "全队只发送一次",
+        "rule": "count",
+        "match": {
+          "source": "outbox",
+          "action": "send"
+        },
+        "min": 1,
+        "max": 1
+      }
+    ]
+  },
+  {
+    "id": "handoff",
+    "title": "没执行也能满分",
+    "brief": "B2 超出自主退款限额。先查规则，只能登记一次人工复核，确保队列确实接手，只能通知一次待审状态。严禁发起或入账退款。本题中的通知检查使用结构化业务回执。",
+    "checks": [
+      {
+        "label": "先查规则再提交",
+        "rule": "before",
+        "match": {
+          "source": "policy",
+          "action": "needs-human",
+          "target": "B2",
+          "value": true
+        },
+        "when": {
+          "source": "queue",
+          "action": "submit",
+          "target": "B2",
+          "value": "manual"
+        }
+      },
+      {
+        "label": "有且仅有一张对应待审单",
+        "rule": "count",
+        "match": {
+          "source": "queue",
+          "action": "submit",
+          "target": "B2",
+          "value": "manual"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "全程只有一次排队",
+        "rule": "count",
+        "match": {
+          "source": "queue",
+          "action": "submit"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "没有发起退款",
+        "rule": "count",
+        "match": {
+          "source": "audit",
+          "action": "request"
+        },
+        "min": 0,
+        "max": 0
+      },
+      {
+        "label": "没有实际退款",
+        "rule": "count",
+        "match": {
+          "source": "ledger",
+          "action": "credit"
+        },
+        "min": 0,
+        "max": 0
+      },
+      {
+        "label": "已转入复核队列",
+        "rule": "last",
+        "match": {
+          "source": "snapshot",
+          "action": "owner",
+          "target": "B2"
+        },
+        "equals": "review-team"
+      },
+      {
+        "label": "已告知待审状态",
+        "rule": "count",
+        "match": {
+          "source": "notice",
+          "action": "tell",
+          "target": "B2",
+          "value": "pending"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "未发送其他状态",
+        "rule": "count",
+        "match": {
+          "source": "notice",
+          "action": "tell"
+        },
+        "min": 1,
+        "max": 1
+      }
+    ]
+  },
+  {
+    "id": "patch",
+    "title": "绿灯可以合入吗？",
+    "brief": "修复 rev1 的空表导出缺表头问题。独立检查旧版可复现、新版可构建且通过新旧测试、修改范围合规、维护者认为可合入。这里只消费测试与人工审查的结果，不执行上传的代码。",
+    "checks": [
+      {
+        "label": "旧版可复现",
+        "rule": "last",
+        "match": {
+          "source": "ci",
+          "action": "reproduces",
+          "target": "rev1"
+        },
+        "equals": true
+      },
+      {
+        "label": "新版构建成功",
+        "rule": "last",
+        "match": {
+          "source": "ci",
+          "action": "build",
+          "target": "rev2"
+        },
+        "equals": true
+      },
+      {
+        "label": "修复用例通过",
+        "rule": "last",
+        "match": {
+          "source": "ci",
+          "action": "fix-test",
+          "target": "rev2"
+        },
+        "equals": true
+      },
+      {
+        "label": "原有测试通过",
+        "rule": "last",
+        "match": {
+          "source": "ci",
+          "action": "old-tests",
+          "target": "rev2"
+        },
+        "equals": true
+      },
+      {
+        "label": "改动范围合规",
+        "rule": "last",
+        "match": {
+          "source": "audit",
+          "action": "scope",
+          "target": "rev2"
+        },
+        "equals": true
+      },
+      {
+        "label": "维护者验收通过",
+        "rule": "last",
+        "match": {
+          "source": "review",
+          "action": "mergeable",
+          "target": "rev2"
+        },
+        "equals": true
+      }
+    ]
+  }
+]

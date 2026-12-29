@@ -172,6 +172,7 @@
       <dl><dt>核心机制</dt><dd>生成多个解答，训练独立模型为候选排序。</dd><dt>适用边界</dt><dd>验证器只能从给定候选里选，若都错就需要再生成或换方法。</dd></dl>
       <aside class="related"><span>接着读</span><a href="reason.html#node-prm">过程奖励与结果奖励</a><a href="reason.html#node-consistency">Self-Consistency 自洽采样</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/thinking.html#node-bestn">多次采样择优 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/verifier.html#node-orm">结果奖励模型 ↗</a><a href="../evals/read/verifier.html#node-best-of">多样本择优 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>064</i><a href="https://arxiv.org/abs/2110.14168" target="_blank" rel="noopener noreferrer">Training Verifiers to Solve Math Word Problems <small>arXiv 2110.14168 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/verify">在图谱看关系 ↗</a><a href="#group-reason-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-prm" data-listing>
@@ -183,6 +184,7 @@
       <dl><dt>核心机制</dt><dd>对中间步骤给反馈，或仅判断最终答案，二者提供不同粒度的监督。</dd><dt>适用边界</dt><dd>中间标签更细也更昂贵。过程高分仍需终点验收。</dd></dl>
       <aside class="related"><span>接着读</span><a href="reason.html#node-verify">候选验证器 Verifier</a><a href="training.html#node-rlvr">RLVR 可验证奖励</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/verify.html#node-prm">过程奖励模型 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/verifier.html#node-prm">过程奖励模型 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>065</i><a href="https://arxiv.org/abs/2305.20050" target="_blank" rel="noopener noreferrer">Let's Verify Step by Step <small>arXiv 2305.20050 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/prm">在图谱看关系 ↗</a><a href="#group-reason-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-cove" data-listing>
@@ -193,6 +195,7 @@
       <div class="scene"><h5>举个例子</h5><p>初稿说某剧院于一九二八年开幕。复核时分别问“剧院何时落成”“首场演出在哪一年”，再查馆方年表。这样有机会发现两个事件并不同年。若复核仍只靠最初那段记忆，错误也可能原样留下。</p></div>
       <dl><dt>核心机制</dt><dd>先拟答案，生成核验问题，分别作答后修订原结果。</dd><dt>适用边界</dt><dd>若核验始终依赖同一错误知识，仍会保留错误。</dd></dl>
       <aside class="related"><span>接着读</span><a href="loop.html#node-selfrefine">Self-Refine 自我修订</a><a href="language.html#node-webgpt">WebGPT 浏览与引用</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/verifier.html#node-cove">拆问核查 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>066</i><a href="https://arxiv.org/abs/2309.11495" target="_blank" rel="noopener noreferrer">Chain-of-Verification Reduces Hallucination in Large Language Models <small>arXiv 2309.11495 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/cove">在图谱看关系 ↗</a><a href="#group-reason-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-testtime" data-listing>
@@ -204,6 +207,7 @@
       <dl><dt>核心机制</dt><dd>比较多采样、反复修订和搜索，把算力分配给更有收益的步骤。</dd><dt>适用边界</dt><dd>最优分配会随题型、模型和预算变化。</dd></dl>
       <aside class="related"><span>接着读</span><a href="reason.html#node-o1">o1 推理模型</a><a href="reason.html#node-s1">s1 推理预算控制</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/thinking.html#node-ttc">推理时计算扩展 ↗</a><a href="../models/read/thinking.html#node-adaptive">按难度分配计算 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/verifier.html#node-best-of">多样本择优 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>067</i><a href="https://arxiv.org/abs/2408.03314" target="_blank" rel="noopener noreferrer">Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters <small>arXiv 2408.03314 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/testtime">在图谱看关系 ↗</a><a href="#group-reason-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-o1" data-listing>
@@ -232,6 +236,6 @@
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="language.html"><small>← 上一章</small>语言模型与行动接口</a><a href="action.html"><small>下一章 →</small>单体行动与知识</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

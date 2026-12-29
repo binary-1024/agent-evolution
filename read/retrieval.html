@@ -49,6 +49,7 @@
       <dl><dt>核心机制</dt><dd>把问题和候选段落一起输入模型，重新估计相关性并排序。</dd><dt>适用边界</dt><dd>联合计算较贵，常用于候选集。候选集缺失的证据无法靠排序补回。</dd></dl>
       <aside class="related"><span>接着读</span><a href="retrieval.html#node-dpr">DPR 稠密检索</a><a href="retrieval.html#node-contextual">上下文化检索</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/knowledge.html#node-rerank">交叉编码重排 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/research.html#node-retrieval">证据召回与上下文精度 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>104</i><a href="https://arxiv.org/abs/1901.04085" target="_blank" rel="noopener noreferrer">Passage Re-ranking with BERT <small>arXiv 1901.04085 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/rerank">在图谱看关系 ↗</a><a href="#group-retrieval-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-colbert" data-listing>
@@ -117,6 +118,7 @@
       <dl><dt>核心机制</dt><dd>把参数化生成模型与外部文档检索结合，让生成依赖取回的材料。</dd><dt>适用边界</dt><dd>固定检索一次也可做 RAG。是否继续检索要看控制逻辑。</dd></dl>
       <aside class="related"><span>接着读</span><a href="retrieval.html#node-selfrag">Self-RAG 检索与自评</a><a href="retrieval.html#node-agenticrag">Agentic RAG 检索智能体</a><a href="memory.html#node-memgpt">MemGPT 分层记忆</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/knowledge.html#node-rag">检索增强生成 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/research.html#node-retrieval-lift">无检索对照与增量 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>110</i><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks <small>arXiv 2005.11401 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/rag">在图谱看关系 ↗</a><a href="#group-retrieval-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-hyde" data-listing>
@@ -194,6 +196,7 @@
       <dl><dt>核心机制</dt><dd>分别评估上下文相关性、答案相关性及回答对材料的忠实程度。</dd><dt>适用边界</dt><dd>评测器自身也有误差。命中正确文档与忠实使用文档需要分别验证。</dd></dl>
       <aside class="related"><span>接着读</span><a href="eval.html#node-judge">LLM-as-a-Judge 模型裁判</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/knowledge.html#node-ragas">检索增强分段评测 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/research.html#node-retrieval">证据召回与上下文精度 ↗</a><a href="../evals/read/research.html#node-grounding">忠实度与事实正确性 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>115</i><a href="https://arxiv.org/abs/2309.15217" target="_blank" rel="noopener noreferrer">Ragas: Automated Evaluation of Retrieval Augmented Generation <small>arXiv 2309.15217 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/ragas">在图谱看关系 ↗</a><a href="#group-retrieval-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-selfrag" data-listing>
@@ -205,6 +208,7 @@
       <dl><dt>核心机制</dt><dd>训练模型按需发起检索，评价材料相关性和回答是否得到支持。</dd><dt>适用边界</dt><dd>模型自评可能失准，需用外部标注或可核对引用复验。</dd></dl>
       <aside class="related"><span>接着读</span><a href="retrieval.html#node-rag">RAG 检索增强生成</a><a href="retrieval.html#node-crag">CRAG 纠正式检索</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/knowledge.html#node-selfrag">按需检索与自我批评 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/research.html#node-grounding">忠实度与事实正确性 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>116</i><a href="https://arxiv.org/abs/2310.11511" target="_blank" rel="noopener noreferrer">Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection <small>arXiv 2310.11511 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/selfrag">在图谱看关系 ↗</a><a href="#group-retrieval-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-crag" data-listing>
@@ -233,6 +237,6 @@
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="tools.html"><small>← 上一章</small>工具学习与函数调用</a><a href="memory.html"><small>下一章 →</small>短期状态与长期记忆</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

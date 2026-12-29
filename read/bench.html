@@ -48,6 +48,7 @@
       <div class="scene"><h5>举个例子</h5><p>“找到干净盘子，放到桌上”在文字环境里可以直接引用盘子。到了模拟厨房，视线可能被柜门挡住。先开柜门、走近并辨认目标，成了计划之外的一段实际劳动。</p></div>
       <dl><dt>核心机制</dt><dd>让文字任务和模拟操作共享高层目标，考查指令到连续动作的迁移。</dd><dt>适用边界</dt><dd>文本策略转到视觉执行还需感知和动作映射。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-saycan">SayCan 语言与可行性</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/physical.html#node-alfworld">文字计划与具身执行 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>395</i><a href="https://arxiv.org/abs/2010.03768" target="_blank" rel="noopener noreferrer">ALFWorld: Aligning Text and Embodied Environments for Interactive Learning <small>arXiv 2010.03768 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/alfworld">在图谱看关系 ↗</a><a href="#group-bench-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-webshop" data-listing>
@@ -58,6 +59,7 @@
       <div class="scene"><h5>举个例子</h5><p>要买一件百元以内的蓝色中号雨衣，搜索页显示最低价 89 元。选中蓝色中号后却变成 119 元。若只读标题和起价，就会错过最能改变决定的一步。</p></div>
       <dl><dt>核心机制</dt><dd>在交互式购物环境里根据自然语言条件查找商品并完成选择。</dd><dt>适用边界</dt><dd>要核对多个属性和最后操作，不能只看是否打开了相关页面。</dd></dl>
       <aside class="related"><span>接着读</span><a href="bench.html#node-webarena">WebArena 网页任务</a><a href="interface.html#node-ucp">UCP 通用商务协议</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/web.html#node-webshop">商品约束匹配 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>396</i><a href="https://arxiv.org/abs/2207.01206" target="_blank" rel="noopener noreferrer">WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents <small>arXiv 2207.01206 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/webshop">在图谱看关系 ↗</a><a href="#group-bench-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-webarena" data-listing>
@@ -68,6 +70,7 @@
       <div class="scene"><h5>举个例子</h5><p>要求把一条工单移动到“已解决”。第一次测试完成后，第二次必须恢复原状态。否则后来参加的助手什么也没做，检查程序就会发现工单已经合格。</p></div>
       <dl><dt>核心机制</dt><dd>用可运行网站和功能性检查考查跨页面行动。</dd><dt>适用边界</dt><dd>需固定网站状态、账号和环境版本，否则复跑的难度可能变化。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-mind2web">Mind2Web 网页操作示范</a><a href="bench.html#node-osworld">OSWorld 电脑任务</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/web.html#node-webarena">可重置的真实网站 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>397</i><a href="https://arxiv.org/abs/2307.13854" target="_blank" rel="noopener noreferrer">WebArena: A Realistic Web Environment for Building Autonomous Agents <small>arXiv 2307.13854 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/webarena">在图谱看关系 ↗</a><a href="#group-bench-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-osworld" data-listing>
@@ -79,6 +82,7 @@
       <dl><dt>核心机制</dt><dd>在真实操作系统与应用中完成开放任务，用可执行检查验证结果。</dd><dt>适用边界</dt><dd>屏幕分辨率、镜像、时间和允许动作都会影响可比性。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-computer">Claude Computer Use</a><a href="embodied.html#node-cua">CUA 与 Operator</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/bench.html#node-osworld">真实界面与长任务 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/web.html#node-osworld">桌面应用与文件交付 ↗</a><a href="../evals/read/web.html#node-osworld-two">长工作流中的部分与全成 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>398</i><a href="https://arxiv.org/abs/2404.07972" target="_blank" rel="noopener noreferrer">OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments <small>arXiv 2404.07972 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/osworld">在图谱看关系 ↗</a><a href="#group-bench-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-android" data-listing>
@@ -89,6 +93,7 @@
       <div class="scene"><h5>举个例子</h5><p>要求把周四的牙医预约推迟一小时，日历里另有周五的同名事件。只看屏幕上出现了新时间不够，还要查周四那一条已改、周五那一条保持原样。</p></div>
       <dl><dt>核心机制</dt><dd>在可初始化的安卓环境里生成任务，并依据应用状态评估操作。</dd><dt>适用边界</dt><dd>真实设备、模拟器与应用版本各不相同，成绩只覆盖给定环境。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-autoglm">Open-AutoGLM 手机操作</a><a href="embodied.html#node-uitars">UI-TARS 原生 GUI 智能体</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/web.html#node-android">参数化移动端任务 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>399</i><a href="https://arxiv.org/abs/2405.14573" target="_blank" rel="noopener noreferrer">AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents <small>arXiv 2405.14573 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/android">在图谱看关系 ↗</a><a href="#group-bench-1">回看分支分析 ↑</a></div>
     </article>
@@ -114,6 +119,7 @@
       <dl><dt>核心机制</dt><dd>让模拟用户和智能体多轮交互，按业务策略及最终数据状态评估。</dd><dt>适用边界</dt><dd>单次成功难以表示重复可靠性，需观测多次运行的一致程度。</dd></dl>
       <aside class="related"><span>接着读</span><a href="bench.html#node-tau2">τ²-bench 双方控制</a><a href="eval.html#node-passk">pass@k 与 pass^k</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/bench.html#node-passall">重复可靠性 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/state.html#node-delta">初末状态差 ↗</a><a href="../evals/read/service.html#node-tau">工具、代理与用户 ↗</a><a href="../evals/read/service.html#node-policy">政策合规与任务完成 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>400</i><a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener noreferrer">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains <small>arXiv 2406.12045 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/tau">在图谱看关系 ↗</a><a href="#group-bench-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-bfcl" data-listing>
@@ -124,6 +130,7 @@
       <div class="scene"><h5>举个例子</h5><p>工具箱只有天气查询和单位换算。问“周五上海多少度”需要结合日期和地点选天气函数，问“这首诗写得怎样”则该放下工具。硬选一个同样会扣分。</p></div>
       <dl><dt>核心机制</dt><dd>评估函数选择、参数结构、相关性等多类调用行为。</dd><dt>适用边界</dt><dd>不同榜单版本覆盖范围不同。指定版本后再比较多轮与单轮结果。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-strict">Structured Outputs 结构化输出</a><a href="tools.html#node-toolbench">ToolLLM 与 ToolBench</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/tools.html#node-bfcl">函数调用的结构与执行 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>401</i><a href="https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html" target="_blank" rel="noopener noreferrer">Berkeley Function Calling Leaderboard <small>gorilla.cs.berkeley.edu ↗</small></a></li><li><i>402</i><a href="https://gorilla.cs.berkeley.edu/leaderboard.html" target="_blank" rel="noopener noreferrer">Berkeley Function Calling Leaderboard <small>gorilla.cs.berkeley.edu ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/bfcl">在图谱看关系 ↗</a><a href="#group-bench-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-toolsandbox" data-listing>
@@ -134,6 +141,7 @@
       <div class="scene"><h5>举个例子</h5><p>要给通讯录里的小林发明天的集合地点，联系人中恰有两位同名。先确认收件人再发送，和先发给两个人再解释，最后都可能得到“已收到”，过程的影响完全不同。</p></div>
       <dl><dt>核心机制</dt><dd>以持续状态和中间里程碑检查多轮工具交互中的依赖与副作用。</dd><dt>适用边界</dt><dd>同样的最终回复可能来自不同执行轨迹，需检查实际动作。</dd></dl>
       <aside class="related"><span>接着读</span><a href="bench.html#node-tau">τ-bench 用户、工具与规则</a><a href="eval.html#node-trace">Trace 与 Span 执行追踪</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/tools.html#node-tool-state">有状态工具与里程碑 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>403</i><a href="https://arxiv.org/abs/2408.04682" target="_blank" rel="noopener noreferrer">ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities <small>arXiv 2408.04682 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/toolsandbox">在图谱看关系 ↗</a><a href="#group-bench-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-tau2" data-listing>
@@ -144,6 +152,7 @@
       <div class="scene"><h5>举个例子</h5><p>排查耳机无声，客服可以查连接记录，用户才能拨动耳机上的开关。用户说“好了”可能只表示找到了开关。先确认指示灯变化，才能知道是否该进入下一步。</p></div>
       <dl><dt>核心机制</dt><dd>用户与智能体都能改变环境，要求双方沟通并配合完成目标。</dd><dt>适用边界</dt><dd>失败可能来自业务判断、交流或行动配合，归因需要保留双方事件。</dd></dl>
       <aside class="related"><span>接着读</span><a href="bench.html#node-tau">τ-bench 用户、工具与规则</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/environment.html#node-dual">双向控制 ↗</a><a href="../evals/read/service.html#node-tau-two">双控客服场景 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>404</i><a href="https://arxiv.org/abs/2506.07982" target="_blank" rel="noopener noreferrer">τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment <small>arXiv 2506.07982 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/tau2">在图谱看关系 ↗</a><a href="#group-bench-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-mcpbench" data-listing>
@@ -154,6 +163,7 @@
       <div class="scene"><h5>举个例子</h5><p>为团队找下周空档，先从成员目录拿到账号，再查日历，最后选择符合时区的会议室。若把显示姓名直接当成日历账号，三个工具都能连上，整件事仍会卡住。</p></div>
       <dl><dt>核心机制</dt><dd>接入实际 MCP 服务端，在复杂任务中评估工具使用和执行表现。</dd><dt>适用边界</dt><dd>服务端集合、工具版本和初始数据影响横向比较。</dd></dl>
       <aside class="related"><span>接着读</span><a href="protocol.html#node-mcp">MCP 模型上下文协议</a><a href="bench.html#node-bfcl">BFCL 函数调用榜</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/tools.html#node-mcp-eval">跨服务工具编排 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>405</i><a href="https://arxiv.org/abs/2508.20453" target="_blank" rel="noopener noreferrer">MCP-Bench: Benchmarking Tool-Using LLM Agents with Complex Real-World Tasks via MCP Servers <small>arXiv 2508.20453 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/mcpbench">在图谱看关系 ↗</a><a href="#group-bench-2">回看分支分析 ↑</a></div>
     </article>
@@ -178,6 +188,7 @@
       <div class="scene"><h5>举个例子</h5><p>一位选手在文字游戏中很会规划，换成数据库任务却常选错字段。另一位恰好相反。两人的综合分可能一样，给图书馆挑资料助手时就得打开分项看。</p></div>
       <dl><dt>核心机制</dt><dd>用多个交互环境比较大模型作为行动者的任务完成表现。</dd><dt>适用边界</dt><dd>汇总指标可能掩盖某些环境的严重失败，需保留分项结果。</dd></dl>
       <aside class="related"><span>接着读</span><a href="bench.html#node-gaia">GAIA 通用助手</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/office.html#node-agentbench">跨环境能力画像 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>406</i><a href="https://arxiv.org/abs/2308.03688" target="_blank" rel="noopener noreferrer">AgentBench: Evaluating LLMs as Agents <small>arXiv 2308.03688 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/agentbench">在图谱看关系 ↗</a><a href="#group-bench-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-gaia" data-listing>
@@ -188,6 +199,7 @@
       <div class="scene"><h5>举个例子</h5><p>找出某年大奖得主，再从会议手册附件查他演讲的开始时间，最后换算到北京时间。答案只要四个数字，前面却要经历人物消歧、表格定位和时区判断。</p></div>
       <dl><dt>核心机制</dt><dd>围绕真实问题结合搜索、文件处理、推理和工具使用。</dd><dt>适用边界</dt><dd>最终答案判定有助于自动评分，仍需补充轨迹与成本信息。</dd></dl>
       <aside class="related"><span>接着读</span><a href="applications.html#node-deepres">Deep Research 深度研究</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/office.html#node-gaia">多工具综合问答 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>407</i><a href="https://arxiv.org/abs/2311.12983" target="_blank" rel="noopener noreferrer">GAIA: a benchmark for General AI Assistants <small>arXiv 2311.12983 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/gaia">在图谱看关系 ↗</a><a href="#group-bench-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-company" data-listing>
@@ -198,6 +210,7 @@
       <div class="scene"><h5>举个例子</h5><p>准备一份采购清单，价格在表格里，预算上限写在聊天记录中，最终要提交到指定项目。只发回一个正确总价，下一位采购员仍然拿不到所需的清单。</p></div>
       <dl><dt>核心机制</dt><dd>在包含协作、文档与专业软件的环境中考查跨系统工作任务。</dd><dt>适用边界</dt><dd>环境模拟限定了组织规则和权限，不能把任务分数直接换成岗位替代率。</dd></dl>
       <aside class="related"><span>接着读</span><a href="applications.html#node-gate">网关与会话路由</a><a href="eval.html#node-eval">任务、试次与评分器</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/office.html#node-company">公司环境中的数字同事 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>408</i><a href="https://arxiv.org/abs/2412.14161" target="_blank" rel="noopener noreferrer">TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks <small>arXiv 2412.14161 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/company">在图谱看关系 ↗</a><a href="#group-bench-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-paperbench" data-listing>
@@ -208,6 +221,7 @@
       <div class="scene"><h5>举个例子</h5><p>一篇论文主张某种排序方法更快。助手写好算法和实验说明，却只跑了一种输入规模。原图里的多组规模和对照方法都没测，就还无法重现那条性能曲线。</p></div>
       <dl><dt>核心机制</dt><dd>将研究论文复现拆成细粒度要求，检查实现、运行和结果。</dd><dt>适用边界</dt><dd>写出似真的实验说明与实际成功复现需要分开评分。</dd></dl>
       <aside class="related"><span>接着读</span><a href="applications.html#node-coscientist">Google AI Co-Scientist</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/office.html#node-paperbench">论文复现的分层验收 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>409</i><a href="https://openai.com/index/paperbench/" target="_blank" rel="noopener noreferrer">PaperBench: Evaluating AI's Ability to Replicate AI Research <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/paperbench">在图谱看关系 ↗</a><a href="#group-bench-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-dsr" data-listing>
@@ -218,6 +232,7 @@
       <div class="scene"><h5>举个例子</h5><p>比较几地的住房补贴，报告列了十份政府文件。逐条回查，发现其中两份已经过期，另一份只适用于毕业生。篇幅与引用数量都很可观，可用结论却需要收窄。</p></div>
       <dl><dt>核心机制</dt><dd>让不同研究系统处理多步资料搜集和综合问题，对报告质量作比较。</dd><dt>适用边界</dt><dd>检索来源、报告质量与引用支持应分开看，且要记录采集时间。</dd></dl>
       <aside class="related"><span>接着读</span><a href="applications.html#node-deepres">Deep Research 深度研究</a><a href="retrieval.html#node-ragas">RAGAS 分解检索误差</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/research.html#node-deep-research">研究任务与历史网页回放 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>410</i><a href="https://arxiv.org/abs/2506.06287" target="_blank" rel="noopener noreferrer">Deep Research Bench: Evaluating AI Web Research Agents <small>arXiv 2506.06287 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/dsr">在图谱看关系 ↗</a><a href="#group-bench-3">回看分支分析 ↑</a></div>
     </article>
@@ -243,6 +258,7 @@
       <dl><dt>核心机制</dt><dd>依据仓库问题生成补丁，再运行测试验证目标行为和相关回归。</dd><dt>适用边界</dt><dd>可用环境、测试覆盖、提交范围和评测脚手架都会改变结果。</dd></dl>
       <aside class="related"><span>接着读</span><a href="bench.html#node-verified">SWE-bench Verified</a><a href="bench.html#node-swepro">SWE-Bench Pro 长程软件任务</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/bench.html#node-swe">仓库级软件工程基准 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/code.html#node-swe">真实仓库问题修复 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>411</i><a href="https://arxiv.org/abs/2310.06770" target="_blank" rel="noopener noreferrer">SWE-bench: Can Language Models Resolve Real-World GitHub Issues? <small>arXiv 2310.06770 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/swebench">在图谱看关系 ↗</a><a href="#group-bench-4">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-verified" data-listing>
@@ -254,6 +270,7 @@
       <dl><dt>核心机制</dt><dd>经人工筛查构造可评估性更强的任务子集。</dd><dt>适用边界</dt><dd>对历史成绩有意义。2026 年 OpenAI 另行披露测试缺陷与污染影响。</dd></dl>
       <aside class="related"><span>接着读</span><a href="eval.html#node-contamination">基准污染与测试缺陷</a><a href="bench.html#node-swebench">SWE-bench 真实仓库修复</a></aside>
       <aside class="related"><span>大模型册</span><a href="../models/read/bench.html#node-swe">仓库级软件工程基准 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/code.html#node-verified">人工复筛与再审计 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>412</i><a href="https://openai.com/index/introducing-swe-bench-verified/" target="_blank" rel="noopener noreferrer">Introducing SWE-bench Verified <small>openai.com ↗</small></a></li><li><i>413</i><a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/" target="_blank" rel="noopener noreferrer">Why we no longer evaluate SWE-bench Verified <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/verified">在图谱看关系 ↗</a><a href="#group-bench-4">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-swepro" data-listing>
@@ -264,12 +281,13 @@
       <div class="scene"><h5>举个例子</h5><p>给日程系统增加重复事件，既要存储规则，也要处理跨月日期、单次取消和旧数据导入。任何一段缺失都可能让用户看到多余提醒。完成第一处修改只是开始。</p></div>
       <dl><dt>核心机制</dt><dd>用挑战性软件变更考查跨文件、跨步骤解决问题的能力。</dd><dt>适用边界</dt><dd>与其他 SWE 子集的样本来源、难度和环境不同，分数不可直接换算。</dd></dl>
       <aside class="related"><span>接着读</span><a href="bench.html#node-swebench">SWE-bench 真实仓库修复</a><a href="eval.html#node-horizon">METR 任务时间跨度</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/code.html#node-swe-pro">更复杂的企业仓库任务 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>414</i><a href="https://arxiv.org/abs/2509.16941" target="_blank" rel="noopener noreferrer">SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks? <small>arXiv 2509.16941 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/swepro">在图谱看关系 ↗</a><a href="#group-bench-4">回看分支分析 ↑</a></div>
     </article>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="harness.html"><small>← 上一章</small>Harness 与长程任务工程</a><a href="eval.html"><small>下一章 →</small>评测、追踪与可靠性</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

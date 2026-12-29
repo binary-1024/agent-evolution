@@ -25,6 +25,8 @@ export function render(db,format='atlas',chapter=null,version='1'){
   const here=paper?'read/'+(chapter?.id||'index')+'.html':'';
   const style=offline?offlineStyle():`<link rel="stylesheet" href="${prefix}assets/style.css?v=${version}">`;
   const jsfiles=paper?['menu','book']:['menu','views','graph','lineage','lab','site'];
+  const companions=offline?'<script>'+read('../assets/eval-links.js')+'</script>':paper?'':`<script defer src="../assets/eval-links.js?v=${version}"></script>`;
+  const base=offline?new URL('../',url).href:prefix+'../';
   const script=offline?`<script id="offline-db" type="application/json">${JSON.stringify(db).replaceAll('<','\\u003c')}</script>`+jsfiles.map(f=>'<script>'+read('assets/'+f+'.js')+'</script>').join(''):
     jsfiles.map(f=>`<script defer src="${prefix}assets/${f}.js?v=${version}"></script>`).join('');
   const home=paper?'../index.html':offline?'#tree':'./';
@@ -58,7 +60,7 @@ ${offline?`<a class="primary" href="${url}">在线版 ${icon('jump',15)}</a>`:pa
 </div></div></header>
 <main class="wrap">
 ${paper?'':`<section id="intro"><div class="intro-copy">
-<div class="eyebrow"><span>1763</span><i></i><span>2026</span><a class="companion" href="${offline?'https://binary-1024.github.io/agent-evolution/':'../'}">Agent 演进树 ↗</a></div>
+<div class="eyebrow editions"><span>1763</span><i></i><span>2026</span><a class="companion" href="${base}">Agent 演进树 ↗</a><a class="companion" href="${base}evals/">评测与验证 ↗</a></div>
 <h1>大模型演进图谱</h1>
 <p>机器怎样从样本中学到规律，<br>又如何学会生成、推理与行动？</p>
 <nav class="stats" aria-label="图谱统计">${count(domains.length,'条主线','tree')+count(chapters.length,'章','tree')+count(nodes.length,'个概念','tree/all')+count(sources.length,'份资料','sources')}</nav>
@@ -66,11 +68,11 @@ ${paper?'':`<section id="intro"><div class="intro-copy">
 <div id="content" tabindex="-1">${paper?(chapter?paperChapter(chapter):indexPaper()):`<section class="loading"><h2>从统计学习到大模型</h2><p>${desc}</p><p><a class="inline" href="${book()}">直接阅读研读手册 ${icon('arrow')}</a></p></section>`}</div>
 </main>
 <footer class="wrap"><div><a href="${home}">Model Atlas</a>　选材截至 ${db.asOf.replaceAll('-','.')}</div>
-<nav><a href="${go('about')}">编选说明</a><a href="${offline?'https://binary-1024.github.io/agent-evolution/':prefix+'../'}">Agent 演进树 ↗</a><a href="https://github.com/binary-1024/agent-evolution/tree/main/models" target="_blank" rel="noopener">GitHub ↗</a><button data-action="top">回到顶部 ↑</button></nav></footer>
+<nav><a href="${go('about')}">编选说明</a><a href="${base}">Agent 演进树 ↗</a><a href="${base}evals/">评测与验证 ↗</a><a href="https://github.com/binary-1024/agent-evolution/tree/main/models" target="_blank" rel="noopener">GitHub ↗</a><button data-action="top">回到顶部 ↑</button></nav></footer>
 ${paper?'':`<dialog class="drawer" id="drawer" aria-labelledby="essay-title"><div class="drawer-head"></div><div class="drawer-body" tabindex="-1" autofocus></div><div class="notice" role="status" aria-live="polite"></div></dialog>${search}
 <dialog id="downloads" aria-label="下载图谱"></dialog>`}
 <div class="notice" role="status" aria-live="polite"></div>
-${script}
+${companions}${script}
 </body></html>
 `;
 }

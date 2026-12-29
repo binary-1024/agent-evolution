@@ -5,7 +5,7 @@ from collections import Counter
 
 import fitz
 from PIL import Image
-from fonts import MODELS
+from fonts import EVALUATION, MODELS
 from book import BOOK, PAGES, LOC, N, S, URL, clean, key, db, W, H
 
 
@@ -56,6 +56,21 @@ def inspect():
                     includes(p['name'],p['note'],p['year'])
                     assert LOC['pub-'+p['ref']]==i
                     total['milestones']+=1
+        if spec.kind=='index' and spec.item['id']=='cases':
+            includes(*(r['pair'] for r in db['pairedExample']['rows']))
+            assert any(link.get('uri')==URL+'#work/pairs' for link in page.get_links())
+        if spec.kind=='cases':
+            c=spec.item
+            includes(c['question'],c['lesson'],c['audit']['preset'],c['audit']['reason'])
+            for item in c['items']:
+                includes(item['name'],item['why'])
+                assert LOC['trial-'+item['id']]==i
+                total['fixtures']+=1
+        if spec.kind=='benchmarks':
+            for entry in spec.chunk:
+                includes(*(entry[k] for k in ('name','unit','oracle','limit')))
+                assert LOC['bench-'+entry['id']]==i
+                total['benchmarks']+=1
         if spec.kind=='sources':
             for s in spec.chunk: includes(s['title'])
         for a in page.get_links():
@@ -72,6 +87,12 @@ def inspect():
                 assert 0<=to<len(PAGES),(i,a)
                 total['internal']+=1
     assert total['concepts']==len(N)
+    if EVALUATION:
+        assert total['fixtures']==len(db['trials']) and total['benchmarks']==len(db['benchmarks'])
+        for c in db['cases']:
+            assert URL+'#case/'+c['id']+'/audit' in used
+            assert all(URL+'#case/'+c['id']+'/'+v['id'] in used for v in c['items'])
+        assert all(URL+'#bench/'+b['id'] in used for b in db['benchmarks'])
     assert total['milestones']==len(points)
     assert not ({URL+'#lineage/'+a['id']+'/'+p['ref'] for a in db['lineages'] for l in a['lanes'] for p in l['points']}-used)
     assert not ({URL+'#node/'+k for k in N}-used)

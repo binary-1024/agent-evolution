@@ -80,6 +80,7 @@
       <div class="scene"><h5>举个例子</h5><p>目标是把箱子推到墙边。纸面上只写一个“推”字，机器人却要先绕到正确的一侧，对准箱子，再检查箱子究竟移动了多少。轮子一打滑，原来正确的下一步就可能失去前提。</p></div>
       <dl><dt>核心机制</dt><dd>把环境感知、路线规划和物体操作组合到移动机器人。</dd><dt>适用边界</dt><dd>SRI 项目持续到 1972 年。物理行动让计划假设接受执行检验。</dd></dl>
       <aside class="related"><span>接着读</span><a href="control.html#node-strips">STRIPS 动作模型</a><a href="embodied.html#node-saycan">SayCan 语言与可行性</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/physical.html#node-navigation">导航成功与停止半径 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>015</i><a href="https://www.sri.com/hoi/shakey-the-robot/" target="_blank" rel="noopener noreferrer">Shakey the Robot - SRI <small>sri.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/shakey">在图谱看关系 ↗</a><a href="#group-control-1">回看分支分析 ↑</a></div>
     </article>
@@ -124,6 +125,7 @@
       <div class="scene"><h5>举个例子</h5><p>上次把红箱子从甲室推到乙室，下次换成蓝箱子。颜色通常无关，箱子能否推动、门是否够宽却很关键。发现门被挡住时，先处理通道，随后仍能沿用原来对准和推动的步骤。</p></div>
       <dl><dt>核心机制</dt><dd>从已有机器人计划提取可复用步骤，执行中检查条件。</dd><dt>适用边界</dt><dd>环境偏离假设时，先判断哪些步骤仍然可用。</dd></dl>
       <aside class="related"><span>接着读</span><a href="control.html#node-htn">HTN 层次任务网络</a><a href="skill.html#node-skill">Agent Skills 技能包</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/contract.html#node-equivalence">等价解集合 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>018</i><a href="https://doi.org/10.1016/0004-3702(72)90051-3" target="_blank" rel="noopener noreferrer">Learning and executing generalized robot plans <small>doi 10.1016/0004-3702(72)90051-3 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/plans">在图谱看关系 ↗</a><a href="#group-control-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-htn" data-listing>
@@ -134,6 +136,7 @@
       <div class="scene"><h5>举个例子</h5><p>准备一场讲座，线下方案要订场地和试音，线上方案要建会议室和测试共享。确定线上之后，原来订礼堂的分支就不再展开。发送邀请必须等地址确定，制作讲义却可以同时进行。</p></div>
       <dl><dt>核心机制</dt><dd>将复合任务按领域方法递归拆解为可执行的基本动作。</dd><dt>适用边界</dt><dd>分解规则由领域知识给出，不能直接等同于语言模型生成的待办列表。</dd></dl>
       <aside class="related"><span>接着读</span><a href="reason.html#node-plan">Plan-and-Solve 先规划再解题</a><a href="workflow.html#node-orchestrate">动态编排与执行者</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/planning.html#node-dependency">任务依赖图与关键路径 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>019</i><a href="https://cdn.aaai.org/AAAI/1994/AAAI94-173.pdf" target="_blank" rel="noopener noreferrer">HTN Planning: Complexity and Expressivity (AAAI 1994) <small>cdn.aaai.org ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/htn">在图谱看关系 ↗</a><a href="#group-control-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-pddl" data-listing>
@@ -188,6 +191,7 @@
       <div class="scene"><h5>举个例子</h5><p>天气提醒器会对暴雨作出反应，却未必主动帮你改行程。旅行助手能主动提议换车次，却可能必须由你确认购票。再加上与酒店协商入住时间，才看得到另一种社会协作能力。</p></div>
       <dl><dt>核心机制</dt><dd>用能否自主控制、回应环境、主动追求目标、与他者交互描述智能体。</dd><dt>适用边界</dt><dd>这组性质有助于比较系统的不同维度，无法合成统一智能等级。</dd></dl>
       <aside class="related"><span>接着读</span><a href="control.html#node-bdi">BDI 信念、愿望、意图</a><a href="loop.html#node-loop">Agent Loop 运行循环</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/boundary.html#node-agent-unit">智能体这一层 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>023</i><a href="https://doi.org/10.1017/S0269888900008122" target="_blank" rel="noopener noreferrer">Intelligent agents: theory and practice <small>doi 10.1017/S0269888900008122 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/agency">在图谱看关系 ↗</a><a href="#group-control-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-bdi" data-listing>
@@ -204,6 +208,6 @@
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="agent.html"><small>← 上一章</small>智能体的基本构型</a><a href="learning.html"><small>下一章 →</small>强化学习与世界模型</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>
