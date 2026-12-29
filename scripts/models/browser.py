@@ -155,6 +155,8 @@ def check_handbook(page,base,all_pages):
     assert page.locator('.rail-toggle').get_attribute('aria-expanded')=='false'
     page.wait_for_function("()=>location.hash==='#node-grpo' && document.getElementById('node-grpo').getBoundingClientRect().top<185")
     print('Handbook · navigation and chapter rendering',flush=True)
+
+
 def navigate(page,base):
     page.goto(base)
     expect(page,'.tree-row')
@@ -181,6 +183,7 @@ def navigate(page,base):
     find.fill('Transformer')
     find.press('Enter')
     page.wait_for_url('**#node/transformer')
+    expect(page,'#drawer-transformer')
     assert page.locator('#drawer .source').first.get_attribute('href').startswith('https://')
     page.locator('#drawer .crossrefs [href="#map/transformer"]').click()
     expect(page,'[data-endpoints="transformer/"]')
@@ -188,14 +191,20 @@ def navigate(page,base):
     find.fill('GRPO')
     find.press('Enter')
     page.wait_for_url('**#map/transformer/grpo')
-    expect(page,'.reverse')
-    first=page.locator('[data-step]').all_text_contents()
+    # The single-node view has a non-clickable arrow while hashchange is pending.
+    # Wait for the two-endpoint route, then compare the ordered targets, not labels.
+    expect(page,'[data-endpoints="transformer/grpo"] a.reverse[href="#map/grpo/transformer"]')
+    def steps():
+        return page.locator('[data-step]').evaluate_all('items => items.map(a=>a.hash)')
+    first=steps()
+    assert first[0]=='#node/transformer' and first[-1]=='#node/grpo',first
     assert len(first)>2
     page.locator('[data-step="1"]').hover()
     assert page.locator('[data-point="1"].lit').count()==1
     page.locator('.reverse').click()
     expect(page,'[data-endpoints="grpo/transformer"]')
-    assert [s[2:].strip() for s in first]==[s[2:].strip() for s in page.locator('[data-step]').all_text_contents()[::-1]]
+    backwards=steps()
+    assert first==backwards[::-1],(first,backwards)
     page.go_back()
     expect(page,'[data-endpoints="transformer/grpo"]')
     page.go_forward()
@@ -206,6 +215,7 @@ def navigate(page,base):
     expect(page,'a.stop[href="#node/swarm"]')
     page.locator('a.stop[href="#node/swarm"]').click()
     expect(page,'#drawer[open]')
+    expect(page,'#drawer-swarm')
     assert page.locator('#drawer .drawer-head span').first.text_content().endswith('/ 10')
     assert page.locator('#drawer .crossrefs a[href$="/#node/swarm"]').count()==1
     page.locator('#drawer [data-action="close"]').click()
