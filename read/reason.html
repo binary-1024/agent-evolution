@@ -48,6 +48,7 @@
       <div class="scene"><h5>举个例子</h5><p>题目说四盒铅笔，每盒十二支，分出去七支。示范先写共有四十八支，再减到四十一支。接到同类题时，模型有了一个组织数量关系的样本。若“每盒”被看成“合计”，后面的算式再整齐也会错。</p></div>
       <dl><dt>核心机制</dt><dd>在示例中呈现中间推导，帮助模型解决多步问题。</dd><dt>适用边界</dt><dd>推导文本与工具日志承担不同作用，前者不能证明操作已经发生。</dd></dl>
       <aside class="related"><span>接着读</span><a href="loop.html#node-react">ReAct 推理与行动交替</a><a href="reason.html#node-tot">ToT 思维树</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/thinking.html#node-cot">思维链提示 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>055</i><a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models <small>arXiv 2201.11903 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/cot">在图谱看关系 ↗</a><a href="#group-reason-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-zero" data-listing>
@@ -68,6 +69,7 @@
       <div class="scene"><h5>举个例子</h5><p>求一座花园一年需要多少水。先求一块花圃每天需要的水，再算全部花圃一周的用量，最后结合不同季节的天数调整。若第一问把平方米误写成平方英尺，最好在扩到全园之前就查出来。</p></div>
       <dl><dt>核心机制</dt><dd>把复杂问题拆成较易子问题，后一步利用前一步的答案。</dd><dt>适用边界</dt><dd>若前面答案错误，后续步骤会继承偏差。</dd></dl>
       <aside class="related"><span>接着读</span><a href="reason.html#node-plan">Plan-and-Solve 先规划再解题</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/thinking.html#node-least">由简到繁的分解 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>057</i><a href="https://arxiv.org/abs/2205.10625" target="_blank" rel="noopener noreferrer">Least-to-Most Prompting Enables Complex Reasoning in Large Language Models <small>arXiv 2205.10625 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/least">在图谱看关系 ↗</a><a href="#group-reason-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-plan" data-listing>
@@ -102,6 +104,7 @@
       <div class="scene"><h5>举个例子</h5><p>三人分别通过列表、公式和画图算座位数，两人得出四十八，一人得出四十六。多数结果值得优先复查。但如果三人都没读到“最后一排封闭”，他们即使一致也无法说明座位真能售出。</p></div>
       <dl><dt>核心机制</dt><dd>独立采样多条推理路径，再按最终答案聚合。</dd><dt>适用边界</dt><dd>多个相同模型可能共享系统偏差，多数一致无法替代证据。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collab.html#node-debate">Multi-Agent Debate 多方辩论</a><a href="collective.html#node-quorum">蜜蜂选址与法定数</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/thinking.html#node-selfconsistency">自洽性投票 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>059</i><a href="https://arxiv.org/abs/2203.11171" target="_blank" rel="noopener noreferrer">Self-Consistency Improves Chain of Thought Reasoning in Language Models <small>arXiv 2203.11171 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/consistency">在图谱看关系 ↗</a><a href="#group-reason-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-tot" data-listing>
@@ -112,6 +115,7 @@
       <div class="scene"><h5>举个例子</h5><p>玩填字游戏，一个五字答案看似贴切，填到第三个交叉词时才发现冲突。保留另一个候选，就能只换这条横词继续试。若最初的评分器过于偏爱熟词，正确的冷门词也可能早早被删掉。</p></div>
       <dl><dt>核心机制</dt><dd>在若干中间候选之间评估、展开或回退。</dd><dt>适用边界</dt><dd>分支越宽调用越多。候选评价器偏差会提前剪掉正确路径。</dd></dl>
       <aside class="related"><span>接着读</span><a href="control.html#node-astar">A* 启发式搜索</a><a href="reason.html#node-lats">LATS 语言智能体树搜索</a><a href="reason.html#node-got">GoT 思维图</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/thinking.html#node-tot">思维树搜索 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>060</i><a href="https://arxiv.org/abs/2305.10601" target="_blank" rel="noopener noreferrer">Tree of Thoughts: Deliberate Problem Solving with Large Language Models <small>arXiv 2305.10601 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/tot">在图谱看关系 ↗</a><a href="#group-reason-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-rap" data-listing>
@@ -142,6 +146,7 @@
       <div class="scene"><h5>举个例子</h5><p>在可重置的练习商店中，先尝试按颜色筛选，页面却显示这个分类没有库存。回退后换一种品牌搜索，可能找到替代品。真实商店里，一次付款不会因搜索树回退而消失，试验步骤得选在可恢复范围内。</p></div>
       <dl><dt>核心机制</dt><dd>将行动、环境反馈、反思和树搜索组合成可探索的轨迹。</dd><dt>适用边界</dt><dd>外部系统若无法回滚，尝试多条真实分支可能重复产生副作用。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-mcts">UCT 与蒙特卡洛树搜索</a><a href="loop.html#node-react">ReAct 推理与行动交替</a><a href="runtime.html#node-replay">持久执行 Durable Execution</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/planning.html#node-mcts">蒙特卡洛树搜索 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>063</i><a href="https://arxiv.org/abs/2310.04406" target="_blank" rel="noopener noreferrer">Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models <small>arXiv 2310.04406 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/lats">在图谱看关系 ↗</a><a href="#group-reason-2">回看分支分析 ↑</a></div>
     </article>
@@ -166,6 +171,7 @@
       <div class="scene"><h5>举个例子</h5><p>让几个人分别写出会议分组方案，再请一人逐项核对人数、回避关系和房间容量。核对通常比从空白开始排组容易。若每一份都安排了休假的同事，裁判还需要“全部退回”的选项。</p></div>
       <dl><dt>核心机制</dt><dd>生成多个解答，训练独立模型为候选排序。</dd><dt>适用边界</dt><dd>验证器只能从给定候选里选，若都错就需要再生成或换方法。</dd></dl>
       <aside class="related"><span>接着读</span><a href="reason.html#node-prm">过程奖励与结果奖励</a><a href="reason.html#node-consistency">Self-Consistency 自洽采样</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/thinking.html#node-bestn">多次采样择优 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>064</i><a href="https://arxiv.org/abs/2110.14168" target="_blank" rel="noopener noreferrer">Training Verifiers to Solve Math Word Problems <small>arXiv 2110.14168 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/verify">在图谱看关系 ↗</a><a href="#group-reason-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-prm" data-listing>
@@ -176,6 +182,7 @@
       <div class="scene"><h5>举个例子</h5><p>学生算出总面积碰巧正确，但把两块地的长宽都写反了。只看最终数字可能给满分，逐步批注可以发现错误。反过来，若评分表只认可老师熟悉的顺序，也可能误罚一种更简洁的解法。</p></div>
       <dl><dt>核心机制</dt><dd>对中间步骤给反馈，或仅判断最终答案，二者提供不同粒度的监督。</dd><dt>适用边界</dt><dd>中间标签更细也更昂贵。过程高分仍需终点验收。</dd></dl>
       <aside class="related"><span>接着读</span><a href="reason.html#node-verify">候选验证器 Verifier</a><a href="training.html#node-rlvr">RLVR 可验证奖励</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/verify.html#node-prm">过程奖励模型 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>065</i><a href="https://arxiv.org/abs/2305.20050" target="_blank" rel="noopener noreferrer">Let's Verify Step by Step <small>arXiv 2305.20050 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/prm">在图谱看关系 ↗</a><a href="#group-reason-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-cove" data-listing>
@@ -196,6 +203,7 @@
       <div class="scene"><h5>举个例子</h5><p>一位老师只有十分钟批卷。把所有加减题都重算三遍，可能还不如先扫一遍，再对单位混用和异常结果深入检查。衡量策略时要把筛选疑难题本身所花的时间也计进去。</p></div>
       <dl><dt>核心机制</dt><dd>比较多采样、反复修订和搜索，把算力分配给更有收益的步骤。</dd><dt>适用边界</dt><dd>最优分配会随题型、模型和预算变化。</dd></dl>
       <aside class="related"><span>接着读</span><a href="reason.html#node-o1">o1 推理模型</a><a href="reason.html#node-s1">s1 推理预算控制</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/thinking.html#node-ttc">推理时计算扩展 ↗</a><a href="../models/read/thinking.html#node-adaptive">按难度分配计算 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>067</i><a href="https://arxiv.org/abs/2408.03314" target="_blank" rel="noopener noreferrer">Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters <small>arXiv 2408.03314 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/testtime">在图谱看关系 ↗</a><a href="#group-reason-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-o1" data-listing>
@@ -206,6 +214,7 @@
       <div class="scene"><h5>举个例子</h5><p>一个排班难题同时限制工时、技能和休假。模型可以在输出前花更多计算寻找满足条件的组合。最终仍能用一张简单的约束表检查有没有冲突。排班通过检查之后，还需要有权限的系统真正发布它。</p></div>
       <dl><dt>核心机制</dt><dd>通过强化学习改进推理，并在回答前投入更多计算。</dd><dt>适用边界</dt><dd>更长推理与外部任务执行是两条轴，完成任务仍需检查结果。</dd></dl>
       <aside class="related"><span>接着读</span><a href="training.html#node-r1">DeepSeek-R1 与 R1-Zero</a><a href="reason.html#node-testtime">按难度分配推理计算</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/hosted.html#node-oseries">推理计算与工具结合 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>068</i><a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener noreferrer">Learning to reason with LLMs <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/o1">在图谱看关系 ↗</a><a href="#group-reason-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-s1" data-listing>
@@ -216,12 +225,13 @@
       <div class="scene"><h5>举个例子</h5><p>同一组几何题，分别给短、中、长三档时间。中档可能让模型发现少算了一条边，长档却也可能把原本正确的判断改错。把每档的正确率、耗时和额外消耗放在一起，才能找出有用的区间。</p></div>
       <dl><dt>核心机制</dt><dd>研究用提前截断或延长生成来控制思考预算。</dd><dt>适用边界</dt><dd>延长预算可能提升部分任务表现，也会增加延迟。</dd></dl>
       <aside class="related"><span>接着读</span><a href="reason.html#node-testtime">按难度分配推理计算</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/thinking.html#node-s1">预算强制与思考长度 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>069</i><a href="https://arxiv.org/abs/2501.19393" target="_blank" rel="noopener noreferrer">s1: Simple test-time scaling <small>arXiv 2501.19393 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/s1">在图谱看关系 ↗</a><a href="#group-reason-3">回看分支分析 ↑</a></div>
     </article>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="language.html"><small>← 上一章</small>语言模型与行动接口</a><a href="action.html"><small>下一章 →</small>单体行动与知识</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

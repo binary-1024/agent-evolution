@@ -122,6 +122,7 @@
       <div class="scene"><h5>举个例子</h5><p>律师助理的桌上只放今天的争议条款，旧合同按客户收进档案柜。当事人提起两年前的例外约定时，助理再取出当年的附件。柜子再大，若索引只写着“杂件”，查找仍可能失败。</p></div>
       <dl><dt>核心机制</dt><dd>借用虚拟内存思路，管理有限主上下文与可调取的外部记忆。</dd><dt>适用边界</dt><dd>调入错误或遗漏关键片段仍会影响决策，外部容量不限于上下文长度。</dd></dl>
       <aside class="related"><span>接着读</span><a href="memory.html#node-short">短期状态与工作记忆</a><a href="context.html#node-filesystem">文件系统作为外部工作区</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-memory">分层记忆与状态更新 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>127</i><a href="https://arxiv.org/abs/2310.08560" target="_blank" rel="noopener noreferrer">MemGPT: Towards LLMs as Operating Systems <small>arXiv 2310.08560 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/memgpt">在图谱看关系 ↗</a><a href="#group-memory-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-chatmemory" data-listing>
@@ -196,6 +197,7 @@
       <div class="scene"><h5>举个例子</h5><p>做一场跨城行程比较，已淘汰的车次可以移出工作台，留下候选、价差和不能晚到的约束。若删掉了“最后一班车不能改签”，直到用户改时间才会暴露损失。压缩的价值要靠后续题目检验。</p></div>
       <dl><dt>核心机制</dt><dd>训练模型将新观测和旧状态整合为紧凑内部状态，用于长程推理。</dd><dt>适用边界</dt><dd>压缩目标要覆盖未来仍需的信息，过早丢弃的线索难以恢复。</dd></dl>
       <aside class="related"><span>接着读</span><a href="context.html#node-compact">Compaction 上下文压缩</a><a href="memory.html#node-short">短期状态与工作记忆</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-memory">分层记忆与状态更新 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>133</i><a href="https://arxiv.org/abs/2506.15841" target="_blank" rel="noopener noreferrer">MEM1: Learning to Synergize Memory and Reasoning for Efficient Long-Horizon Agents <small>arXiv 2506.15841 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/memone">在图谱看关系 ↗</a><a href="#group-memory-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-memento" data-listing>
@@ -232,6 +234,6 @@
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="retrieval.html"><small>← 上一章</small>知识检索与 Agentic RAG</a><a href="context.html"><small>下一章 →</small>上下文工程</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

@@ -48,6 +48,7 @@
       <div class="scene"><h5>举个例子</h5><p>读到“一箱二十四瓶，七箱共有……”时，调用乘法工具能帮助预测后面的数字。读到“七箱货已经送达”时，做乘法帮助不大。通过这种差异，模型得到了一种成本相对低的筛选信号。</p></div>
       <dl><dt>核心机制</dt><dd>构造候选 API 调用，筛选能改善文本预测的样本再训练模型。</dd><dt>适用边界</dt><dd>训练出的能力依赖可用接口和过滤目标，实际操作仍由外部执行。</dd></dl>
       <aside class="related"><span>接着读</span><a href="training.html#node-toolrl">ToolRL 工具奖励设计</a><a href="tools.html#node-gorilla">Gorilla 检索 API 文档</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-toolformer">自监督工具学习 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>087</i><a href="https://arxiv.org/abs/2302.04761" target="_blank" rel="noopener noreferrer">Toolformer: Language Models Can Teach Themselves to Use Tools <small>arXiv 2302.04761 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/toolformer">在图谱看关系 ↗</a><a href="#group-tools-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-plugin" data-listing>
@@ -112,6 +113,7 @@
       <div class="scene"><h5>举个例子</h5><p>用户问“周六还有两张连座吗？”模型选择查座函数，填入场次和人数。票务系统返回第七排的两个座位。到这一步只查到了库存，若用户要预订，还要确认场次并执行另一个有写入效果的动作。</p></div>
       <dl><dt>核心机制</dt><dd>模型给出函数名和参数，应用执行并把观测交还模型。</dd><dt>适用边界</dt><dd>合法的函数名不代表有权执行，发出调用也不代表操作成功。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-strict">Structured Outputs 结构化输出</a><a href="loop.html#node-loop">Agent Loop 运行循环</a><a href="protocol.html#node-mcp">MCP 模型上下文协议</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-function">函数调用与参数生成 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>092</i><a href="https://openai.com/index/function-calling-and-other-api-updates/" target="_blank" rel="noopener noreferrer">Function calling and other API updates <small>openai.com ↗</small></a></li><li><i>093</i><a href="https://developers.openai.com/api/docs/guides/function-calling" target="_blank" rel="noopener noreferrer">Function calling | OpenAI API <small>developers.openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/function">在图谱看关系 ↗</a><a href="#group-tools-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-strict" data-listing>
@@ -122,6 +124,7 @@
       <div class="scene"><h5>举个例子</h5><p>一张采购单规定币种只能是人民币或美元，数量必须填整数。系统可以阻止“若干”进入数量栏。但把十件填成一百件依然可能完全合规，因此还得拿原始需求与预算上限核对。</p></div>
       <dl><dt>核心机制</dt><dd>用受支持的 JSON Schema 约束输出结构或严格工具参数。</dd><dt>适用边界</dt><dd>字段符合结构仍可能引用错误对象，业务规则和拒绝分支需要另行检查。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-function">Function Calling 函数调用</a><a href="govern.html#node-guards">输入与输出护栏</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/decode.html#node-structured">结构化输出与模式校验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>094</i><a href="https://openai.com/index/introducing-structured-outputs-in-the-api/" target="_blank" rel="noopener noreferrer">Introducing Structured Outputs in the API <small>openai.com ↗</small></a></li><li><i>095</i><a href="https://json-schema.org/overview/what-is-jsonschema" target="_blank" rel="noopener noreferrer">JSON Schema - What is JSON Schema? <small>json-schema.org ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/strict">在图谱看关系 ↗</a><a href="#group-tools-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-design" data-listing>
@@ -212,6 +215,6 @@
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="loop.html"><small>← 上一章</small>单智能体行动循环</a><a href="retrieval.html"><small>下一章 →</small>知识检索与 Agentic RAG</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

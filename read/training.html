@@ -48,6 +48,7 @@
       <div class="scene"><h5>举个例子</h5><p>两份退款说明都算对金额，一份清楚写出到账时间与例外，另一份只说“请耐心等待”。标注者选择前一份，许多这样的比较能塑造回答习惯。若标注者没查到账时间是否真实，模型也可能学会自信地报错日期。</p></div>
       <dl><dt>核心机制</dt><dd>用偏好样本对直接更新模型，省去单独训练显式奖励模型的步骤。</dd><dt>适用边界</dt><dd>偏好与实际任务成功率可能有差异，要对执行结果做独立评测。</dd></dl>
       <aside class="related"><span>接着读</span><a href="language.html#node-instruct">InstructGPT 与 RLHF</a><a href="language.html#node-preferences">人类偏好学习</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/preference.html#node-dpo">直接偏好优化 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>271</i><a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener noreferrer">Direct Preference Optimization: Your Language Model is Secretly a Reward Model <small>arXiv 2305.18290 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/dpo">在图谱看关系 ↗</a><a href="#group-training-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-dspy" data-listing>
@@ -92,6 +93,7 @@
       <div class="scene"><h5>举个例子</h5><p>四份解答分别得到零、一、一、零分，正确样本提供了清楚对照。换成四份都答错的难题，分数里看不出哪份最接近成功。增加有区分力的练习，可能比盲目加大每组人数更有用。</p></div>
       <dl><dt>核心机制</dt><dd>对同一问题采样多个结果，根据组内相对奖励估计优势。</dd><dt>适用边界</dt><dd>组内样本奖励过于相近时，区分好坏的信号有限。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-ppo">PPO 近端策略优化</a><a href="training.html#node-r1">DeepSeek-R1 与 R1-Zero</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/verify.html#node-grpo">组相对策略优化 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>274</i><a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener noreferrer">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models <small>arXiv 2402.03300 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/grpo">在图谱看关系 ↗</a><a href="#group-training-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-rlvr" data-listing>
@@ -102,6 +104,7 @@
       <div class="scene"><h5>举个例子</h5><p>要求生成一个日期转换函数。检查普通日期、闰年二月和无效月份，就能给大量候选打分。若测试从没覆盖跨时区输入，一段在本地样本上全对的代码仍可能让远方用户的日期差一天。</p></div>
       <dl><dt>核心机制</dt><dd>用可执行判题、规则或测试提供训练反馈，Tülu 3 是代表实例。</dd><dt>适用边界</dt><dd>验证器只覆盖其可检查的性质，需关注奖励被钻空子和未测约束。</dd></dl>
       <aside class="related"><span>接着读</span><a href="reason.html#node-prm">过程奖励与结果奖励</a><a href="training.html#node-r1">DeepSeek-R1 与 R1-Zero</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/verify.html#node-rlvr">可验证奖励强化学习 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>275</i><a href="https://arxiv.org/abs/2411.15124" target="_blank" rel="noopener noreferrer">Tulu 3: Pushing Frontiers in Open Language Model Post-Training <small>arXiv 2411.15124 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/rlvr">在图谱看关系 ↗</a><a href="#group-training-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-r1" data-listing>
@@ -112,6 +115,7 @@
       <div class="scene"><h5>举个例子</h5><p>教学生解逻辑题，可以只给对错反馈，让他逐渐发现复查矛盾有用。也可以先给少量清晰的解题示范，再大量练习。两种训练都可能提高成绩，但表达是否清楚、换题后是否仍有效，需要另外观察。</p></div>
       <dl><dt>核心机制</dt><dd>研究强化学习如何形成复杂推理行为，并结合冷启动数据等方法完善模型。</dd><dt>适用边界</dt><dd>推理策略改善不能代替外部接口、长期任务状态和权限控制。</dd></dl>
       <aside class="related"><span>接着读</span><a href="training.html#node-grpo">GRPO 组相对策略优化</a><a href="training.html#node-rlvr">RLVR 可验证奖励</a><a href="reason.html#node-o1">o1 推理模型</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/verify.html#node-r1">从 R1-Zero 到 R1 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>276</i><a href="https://arxiv.org/abs/2501.12948" target="_blank" rel="noopener noreferrer">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning <small>arXiv 2501.12948 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/r1">在图谱看关系 ↗</a><a href="#group-training-2">回看分支分析 ↑</a></div>
     </article>
@@ -136,6 +140,7 @@
       <div class="scene"><h5>举个例子</h5><p>问一位作家的出生地现在属于哪个行政区。第一次查询找到旧地名，第二次应查区划变化。若只反复搜索作家姓名，拿到再多传记也难补上第二段证据。最终答案有机会帮助策略区分这两种路径。</p></div>
       <dl><dt>核心机制</dt><dd>让策略在推理中发出检索，接回材料，再依据最终任务反馈优化。</dd><dt>适用边界</dt><dd>检索器版本和语料会改变训练环境，比较时须记录。</dd></dl>
       <aside class="related"><span>接着读</span><a href="retrieval.html#node-agenticrag">Agentic RAG 检索智能体</a><a href="training.html#node-deepresearcher">DeepResearcher 真实网页训练</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-searchr1">检索交互强化学习 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>277</i><a href="https://arxiv.org/abs/2503.09516" target="_blank" rel="noopener noreferrer">Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning <small>arXiv 2503.09516 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/searchr1">在图谱看关系 ↗</a><a href="#group-training-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-deepresearcher" data-listing>
@@ -156,6 +161,7 @@
       <div class="scene"><h5>举个例子</h5><p>查上海明天的天气，模型选对天气接口，城市正确，却把日期填成今天。只给整题零分很难说明错在哪里。单独评价日期字段能提供方向，但若所有字段都合规却查成另一个同名地点，还需终态核验。</p></div>
       <dl><dt>核心机制</dt><dd>比较如何为工具选择、多个参数和调用组合提供细粒度奖励。</dd><dt>适用边界</dt><dd>调用形态正确仍可能没有达成用户意图，需同时评估终态。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-function">Function Calling 函数调用</a><a href="tools.html#node-toolformer">Toolformer 自监督用工具</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-toolrl">工具选择与分项奖励 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>279</i><a href="https://arxiv.org/abs/2504.13958" target="_blank" rel="noopener noreferrer">ToolRL: Reward is All Tool Learning Needs <small>arXiv 2504.13958 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/toolrl">在图谱看关系 ↗</a><a href="#group-training-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-synthtools" data-listing>
@@ -166,6 +172,7 @@
       <div class="scene"><h5>举个例子</h5><p>给虚拟图书馆设计搜索、预约和取消三个接口，生成读者改期、图书被借走和同名书混淆等练习。模型能学会先查状态再预约。正式接入真实图书馆后，身份过期和服务延迟仍可能打乱这套经验。</p></div>
       <dl><dt>核心机制</dt><dd>构造工具、场景与多步交互，筛选训练轨迹来扩大可学的工具使用范围。</dd><dt>适用边界</dt><dd>合成环境覆盖广，但真实服务中的权限、异常和延迟仍要单测。</dd></dl>
       <aside class="related"><span>接着读</span><a href="training.html#node-toolrl">ToolRL 工具奖励设计</a><a href="collective.html#node-parl">Kimi K2.5 · PARL</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/china.html#node-kimi">从优化器到并行任务 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>280</i><a href="https://www.kimi.com/en/blog/kimi-k2" target="_blank" rel="noopener noreferrer">Kimi K2: Open Agentic Intelligence <small>kimi.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/synthtools">在图谱看关系 ↗</a><a href="#group-training-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-agentlightning" data-listing>
@@ -236,6 +243,6 @@
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="build.html"><small>← 上一章</small>能力扩展与应用</a><a href="skill.html"><small>下一章 →</small>项目指令、技能与扩展</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

@@ -1,0 +1,106 @@
+turing|turing
+split|regression
+mdp|mdp
+pomdp|pomdp
+options|options
+td0|td
+qlearn|q
+dqn|dqn
+ppo|ppo
+dt|dt
+ctde|maddpg
+qmix|qmix
+dyna|dyna
+mcts|mcts lats
+uct|mcts
+alphago|alphago
+alphazero|alphazero
+muzero|muzero
+world|world
+dreamer|dreamer
+eliza|eliza
+shrdlu|shrdlu
+transformer|transformer
+gpt1|gpt
+bert|bert
+gpt3|fewshot
+icl|fewshot
+prompt|prompt
+contamination|contamination
+moe|moe
+lost|lost
+base|instruct
+sft|instruct
+rm|preferences
+rlhf|instruct preferences
+dpo|dpo
+cai|cai
+cot|cot
+least|least
+pal|pal
+selfconsistency|consistency
+bestn|verify
+tot|tot
+refine|selfrefine
+ttc|testtime
+s1|s1
+adaptive|testtime
+rlvr|rlvr
+prm|prm
+grpo|grpo
+r1|r1
+lora|lora
+clip|clip
+llava|llava
+rt1|rt1
+rt2|rt2
+openx|rtx
+openvla|openvla
+pizero|pi0
+embodiedplan|gemrobot
+codex|code21
+evolve|evolve
+structured|strict
+kv|kv
+paged|kv
+prefixcache|promptcache
+dpr|dpr
+colbert|colbert
+chunk|chunk
+hyde|hyde
+rerank|rerank
+rag|rag
+selfrag|selfrag agenticrag
+crag|crag
+graphrag|graphrag
+ragas|ragas
+function|function
+toolformer|toolformer
+mcp|mcp mcp26
+a2a|a2a a2av1
+webgpt|webgpt
+react|react
+searchr1|searchr1
+toolrl|toolrl
+computer|computer
+context|context
+memory|memgpt memone
+skill|skill progressive
+harness|harness replay idempotent
+swarm|boids swarm handoff
+parl|parl critical
+passk|passk
+passall|passk tau
+swe|swebench verified
+osworld|osworld
+horizon|horizon
+judge|judge
+oversight|hitl
+kimi|synthtools
+kimi3|kimi32
+chatgpt|chatgpt
+oseries|o1
+routing|router
+specialist|mrkl
+trajectory|tracegrade
+reviewtime|hitl

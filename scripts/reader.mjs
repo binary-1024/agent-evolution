@@ -2,6 +2,7 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { catalogue, seq, dateRange, familyPath, aliases } from '../assets/model.js';
+import { modelLinks } from '../assets/model-links.js';
 import { canopy } from '../assets/canopy.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -55,6 +56,7 @@ function output(file,body){
 function edition(offline) {
   const brand=offline?embeddedMark:'../assets/emblem.svg';
   const atlas=offline?url:'../';
+  const models=atlas+'models/read/';
   const dir=offline?'#contents':'index.html';
   const path=(id,fragment='')=>{
     if(!docs.has(id)) throw Error('Unknown chapter '+id);
@@ -104,7 +106,8 @@ function edition(offline) {
       <p>${esc(a.idea)}</p>
       <div class="scene"><h5>举个例子</h5><p>${esc(a.example)}</p></div>
       <dl><dt>核心机制</dt><dd>${esc(n.how)}</dd><dt>适用边界</dt><dd>${esc(n.limit)}</dd></dl>
-      ${n.related.length?`<aside class="related"><span>接着读</span>${each(n.related,nodeLink)}</aside>`:''}
+      ${n.related.length?`<aside class="related"><span>接着读</span>${each(n.related,nodeLink)}</aside>`:''}${modelLinks[k]?`
+      <aside class="related"><span>大模型册</span>${each(modelLinks[k],m=>`<a href="${models}${m.chapter}.html#node-${m.id}">${esc(m.name)} ↗</a>`)}</aside>`:''}
       ${cite(n.refs)}
       <div class="cross"><a href="${atlas}#node/${k}">在图谱看关系 ↗</a><a href="#${groupTag(s.id,i)}">回看分支分析 ↑</a></div>
     </article>`;
@@ -180,7 +183,7 @@ function edition(offline) {
     const art=canopy(db,false).replace('role="group"','role="img"');
     return `<div class="opening"><div><div class="mark">1943 <i></i> 2026</div><h1>AI Agent <em>研读手册</em></h1>
     <p>${all.length} 篇概念短文，沿着 5 条主干、25 个分支理解智能体的原理、边界和新进展。</p>
-    <div class="open-actions"><a class="read-on" href="#chapter-prelude">读卷首分析 ↓</a><a class="read-on" href="${path('compare-swarm')}">看蜂群对照表 →</a></div></div>${art}</div>
+    <div class="open-actions"><a class="read-on" href="#chapter-prelude">读卷首分析 ↓</a><a class="read-on" href="${path('compare-swarm')}">看蜂群对照表 →</a><a class="read-on" href="${models}index.html">大模型手册 ↗</a></div></div>${art}</div>
     <div class="directory" id="contents">
       <nav class="sidemenu" aria-label="手册分卷"><b>研读目录</b>
       ${each(db.domains,d=>`<a data-tone="${d.id}" href="#catalog-${d.id}">${esc(d.name)}</a>`)}
@@ -218,7 +221,7 @@ ${offline?'<style>'+offlineCSS+'</style>':'<link rel="stylesheet" href="../asset
 <header class="masthead"><nav class="wrap"><a href="${atlas}" class="logo">${emblem}<span>Agent Atlas</span></a>
 <a href="${dir}">研读目录</a><a href="${atlas}">演进树</a>${offline?'':`<a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a>`}</nav></header>
 <main class="wrap" id="main">${main}</main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="${dir}">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="${models}index.html">大模型册 ↗</a><a href="${dir}">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 ${offline?'<script>'+js+'</script>':''}
 </body></html>
 `;

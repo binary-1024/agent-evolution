@@ -82,6 +82,7 @@
       <div class="scene"><h5>举个例子</h5><p>队伍遇到一根路灯杆，前面几人先向两侧让开，后面的人只管跟紧邻居。过了灯杆，两股队伍又慢慢合拢。试着删掉避让规则，队形还能聚拢，成员却可能挤在一起。</p></div>
       <dl><dt>核心机制</dt><dd>依据邻居进行分离、对齐和聚合，产生整体一致的移动。</dd><dt>适用边界</dt><dd>群体轨迹来自局部交互，模型研究的是运动协调。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collective.html#node-stigmergy">环境介导协作 Stigmergy</a><a href="collective.html#node-quorum">蜜蜂选址与法定数</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-swarm">蜂群、交接与并行编排 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>203</i><a href="https://doi.org/10.1145/37401.37406" target="_blank" rel="noopener noreferrer">Flocks, herds and schools: A distributed behavioral model <small>doi 10.1145/37401.37406 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/boids">在图谱看关系 ↗</a><a href="#group-collective-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-pso" data-listing>
@@ -156,6 +157,7 @@
       <div class="scene"><h5>举个例子</h5><p>两架模拟无人机搬同一根横杆。左边突然升高，可能是动作失误，也可能是为了配合右边躲开台阶。训练时看到两边动作的教练更容易给出有用反馈。真正执行时，两侧仍要靠本地传感器保持平衡。</p></div>
       <dl><dt>核心机制</dt><dd>训练时让评论器利用联合信息，执行时各自基于局部观察行动。</dd><dt>适用边界</dt><dd>其他成员的策略也在变化，单个成员看到的环境可能不平稳。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collective.html#node-qmix">QMIX 价值分解</a><a href="collective.html#node-parl">Kimi K2.5 · PARL</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/experience.html#node-ctde">集中训练、分散执行 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>210</i><a href="https://arxiv.org/abs/1706.02275" target="_blank" rel="noopener noreferrer">Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments <small>arXiv 1706.02275 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/maddpg">在图谱看关系 ↗</a><a href="#group-collective-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-qmix" data-listing>
@@ -166,6 +168,7 @@
       <div class="scene"><h5>举个例子</h5><p>两名分拣员各管一条线，多捡对一件总有帮助，这种配合很适合单调混合。若两人必须一人踩踏板、一人搬箱子，同一个动作的好坏完全取决于搭档选什么，某些联合得分表就很难被完整表达。</p></div>
       <dl><dt>核心机制</dt><dd>以单调混合网络组合个体动作价值，训练协作团队。</dd><dt>适用边界</dt><dd>单调约束有利于独立选动作，同时限制可表示的联合价值。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collective.html#node-maddpg">MADDPG 集中训练分散执行</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/experience.html#node-qmix">单调价值分解 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>211</i><a href="https://arxiv.org/abs/1803.11485" target="_blank" rel="noopener noreferrer">QMIX: Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning <small>arXiv 1803.11485 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/qmix">在图谱看关系 ↗</a><a href="#group-collective-3">回看分支分析 ↑</a></div>
     </article>
@@ -190,6 +193,7 @@
       <div class="scene"><h5>举个例子</h5><p>顾客说“包裹到了，尺寸不对”。接待员确认订单，交给退换货专员。专员发现需要补差价，再把对话交给结算角色。查一次执行记录就能看出，三个角色先后接棒，同一时刻完全可以只有一个角色在工作。</p></div>
       <dl><dt>核心机制</dt><dd>当前智能体通过工具返回下一角色，框架继续执行对话。</dd><dt>适用边界</dt><dd>可串行交接，默认没有全体并发要求。官方后续推荐 Agents SDK。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collab.html#node-handoff">Handoff 控制权交接</a><a href="collab.html#node-sdk">OpenAI Agents SDK</a><a href="collective.html#node-parl">Kimi K2.5 · PARL</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-swarm">蜂群、交接与并行编排 ↗</a></aside>
       <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>212</i><a href="https://github.com/openai/swarm/tree/9db581cecaacea0d46a933d6453c312b034dbf47" target="_blank" rel="noopener noreferrer">OpenAI Swarm - October 2024 snapshot (9db581c) <small>GitHub / openai ↗</small></a></li><li><i>182</i><a href="https://github.com/openai/swarm" target="_blank" rel="noopener noreferrer">OpenAI Swarm - README, migration to Agents SDK <small>GitHub / openai ↗</small></a></li><li><i>213</i><a href="https://github.com/openai/swarm/commits/main/" target="_blank" rel="noopener noreferrer">OpenAI Swarm - public commit history <small>GitHub / openai ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/swarm">在图谱看关系 ↗</a><a href="#group-collective-4">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-parl" data-listing>
@@ -200,6 +204,7 @@
       <div class="scene"><h5>举个例子</h5><p>做一份五国列车票价比较，调度者先统一日期和票种，再让五个助手各查一国，最后统一换算。若五个人各用不同出发日，虽然很快交卷，结果却不可比。训练需要同时奖励合格交付和有价值的并行。</p></div>
       <dl><dt>核心机制</dt><dd>训练调度智能体拆解并行子任务，论文方案中的执行子智能体参数冻结。</dd><dt>适用边界</dt><dd>并发由调度者组织。奖励设计还需处理策略退化为全串行的问题。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collective.html#node-critical">Critical Steps 关键步骤</a><a href="collective.html#node-kimi26">Kimi K2.6 异构并行</a><a href="collab.html#node-manager">主管委派 Agents as Tools</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-parl">并行智能体强化学习 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>214</i><a href="https://www.kimi.com/blog/kimi-k2-5.html" target="_blank" rel="noopener noreferrer">Kimi K2.5 Tech Blog: Visual Agentic Intelligence <small>kimi.com ↗</small></a></li><li><i>215</i><a href="https://arxiv.org/abs/2602.02276" target="_blank" rel="noopener noreferrer">Kimi K2.5: Visual Agentic Intelligence <small>arXiv 2602.02276 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/parl">在图谱看关系 ↗</a><a href="#group-collective-4">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-critical" data-listing>
@@ -210,6 +215,7 @@
       <div class="scene"><h5>举个例子</h5><p>两轮任务，先用一步派工，两条支线分别走两步和七步。收齐后再用两步协调，新支线分别走四步和六步。关键步骤合计为 1＋7＋2＋6，共十六步。累计工作量则是二十二步。</p></div>
       <dl><dt>核心机制</dt><dd>每轮合计协调开销和最慢分支的步数，再对多轮求和。</dd><dt>适用边界</dt><dd>这是延迟的代理指标。总调用量、端到端耗时和费用仍要分开看。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collective.html#node-parl">Kimi K2.5 · PARL</a><a href="collective.html#node-kimi32">K3.1 Pro 与 K3.2 Flash 分工</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-parl">并行智能体强化学习 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>214</i><a href="https://www.kimi.com/blog/kimi-k2-5.html" target="_blank" rel="noopener noreferrer">Kimi K2.5 Tech Blog: Visual Agentic Intelligence <small>kimi.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/critical">在图谱看关系 ↗</a><a href="#group-collective-4">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-kimi26" data-listing>
@@ -230,6 +236,7 @@
       <div class="scene"><h5>举个例子</h5><p>升级一套接口时，让 Pro 先界定兼容范围，再由几路 Flash 分别查调用位置、补测试和核对示例。若各路都能给出文件位置和复现结果，汇总就很便宜。若连兼容定义都没定，快模型只会更快地产生冲突。</p></div>
       <dl><dt>核心机制</dt><dd>官方给出强模型负责拆解，快速模型并行探索代码、测试等组合。</dd><dt>适用边界</dt><dd>这是模型分工示例。调度者要判断哪些任务可独立完成以及怎样验收。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collective.html#node-parl">Kimi K2.5 · PARL</a><a href="collab.html#node-cteam">Claude Code Agent Teams</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/china.html#node-kimi3">长窗规格与任务成本 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>217</i><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash" target="_blank" rel="noopener noreferrer">Kimi K3.2 Flash Tech Blog: Cost-Efficient and Fast AI <small>kimi.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/kimi32">在图谱看关系 ↗</a><a href="#group-collective-4">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-autoswarm" data-listing>
@@ -256,6 +263,6 @@
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="collab.html"><small>← 上一章</small>多智能体组织与协作</a><a href="protocol.html"><small>下一章 →</small>工具与智能体互操作</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

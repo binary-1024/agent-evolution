@@ -48,6 +48,7 @@
       <div class="scene"><h5>举个例子</h5><p>给咖啡店补货，状态里要有现存牛奶和在途订单。若只记库存，两家同样剩两瓶的店，一家马上到货，另一家三天后才到，今天该订多少就不同。把在途信息补回去，状态才更有用。</p></div>
       <dl><dt>核心机制</dt><dd>定义状态、动作、转移和奖励，优化长期累积回报。</dd><dt>适用边界</dt><dd>状态表示要足以预测下一步，现实观测往往只覆盖一部分。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-pomdp">POMDP 部分可观测决策</a><a href="learning.html#node-td">TD 时序差分</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/decision.html#node-mdp">马尔可夫决策过程 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>025</i><a href="https://doi.org/10.1512/iumj.1957.6.56038" target="_blank" rel="noopener noreferrer">A Markovian Decision Process <small>doi 10.1512/iumj.1957.6.56038 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/mdp">在图谱看关系 ↗</a><a href="#group-learning-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-td" data-listing>
@@ -58,6 +59,7 @@
       <div class="scene"><h5>举个例子</h5><p>你估计从家到车站还要二十分钟。走了五分钟到路口，发现从这里到车站还需十八分钟。新线索暗示全程约二十三分钟，可以把原来的二十分钟略往上调，无需等到真的进站。</p></div>
       <dl><dt>核心机制</dt><dd>用即时奖励和下一状态的价值估计修正当前估计。</dd><dt>适用边界</dt><dd>可在任务结束前学习，但自举会传播已有估计偏差。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-q">Q-learning</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/td.html#node-td0">时序差分学习 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>026</i><a href="https://doi.org/10.1007/BF00115009" target="_blank" rel="noopener noreferrer">Learning to predict by the methods of temporal differences <small>doi 10.1007/BF00115009 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/td">在图谱看关系 ↗</a><a href="#group-learning-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-dyna" data-listing>
@@ -68,6 +70,7 @@
       <div class="scene"><h5>举个例子</h5><p>配送员亲自走到小桥，发现桥已封闭。他既记住这次折返的代价，也在地图上标记封桥，再重新估算附近几条路线。若地图没记录临时便道，脑中演练再多遍也可能漏掉最好的绕行方案。</p></div>
       <dl><dt>核心机制</dt><dd>从真实经验更新策略相关估计，再从学到的模型生成模拟经验。</dd><dt>适用边界</dt><dd>模拟能复用经验，也会放大模型错误。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-world">World Models 世界模型</a><a href="learning.html#node-muzero">MuZero 学习式规划</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/planning.html#node-dyna">Dyna 学习与规划 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>027</i><a href="https://doi.org/10.1145/122344.122377" target="_blank" rel="noopener noreferrer">Dyna, an integrated architecture for learning, planning, and reacting <small>doi 10.1145/122344.122377 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/dyna">在图谱看关系 ↗</a><a href="#group-learning-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-q" data-listing>
@@ -78,6 +81,7 @@
       <div class="scene"><h5>举个例子</h5><p>小车从岔口向右走，发现下一格离出口只差一步。即使这次拐弯没有直接奖励，“在岔口右转”的估值也会上升。多走几轮，出口附近的好消息便逐渐传到更早的路口。</p></div>
       <dl><dt>核心机制</dt><dd>用样本更新状态与动作的价值，逐渐改进动作选择。</dd><dt>适用边界</dt><dd>此处采用期刊论文年份。大状态空间还需要函数近似。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-dqn">DQN 深度动作价值</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/td.html#node-qlearn">Q 学习 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>028</i><a href="https://doi.org/10.1007/BF00992698" target="_blank" rel="noopener noreferrer">Q-learning <small>doi 10.1007/BF00992698 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/q">在图谱看关系 ↗</a><a href="#group-learning-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-pomdp" data-listing>
@@ -88,6 +92,7 @@
       <div class="scene"><h5>举个例子</h5><p>你在酒店走廊醒目的两扇相同电梯门前，不能确定是三楼还是四楼。先往旁边走几步看房号，看似绕远，却能避免把行李送错楼层。观察动作的收益来自它改变了后续选择。</p></div>
       <dl><dt>核心机制</dt><dd>根据动作和新观测更新对隐状态的概率判断。</dd><dt>适用边界</dt><dd>适合解释为什么只看当前一张截图容易丢失任务状态。</dd></dl>
       <aside class="related"><span>接着读</span><a href="memory.html#node-memgpt">MemGPT 分层记忆</a><a href="embodied.html#node-cua">CUA 与 Operator</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/decision.html#node-pomdp">部分可观测决策 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>029</i><a href="https://doi.org/10.1016/S0004-3702(98)00023-X" target="_blank" rel="noopener noreferrer">Planning and acting in partially observable stochastic domains <small>doi 10.1016/S0004-3702(98)00023-X ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/pomdp">在图谱看关系 ↗</a><a href="#group-learning-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-options" data-listing>
@@ -98,6 +103,7 @@
       <div class="scene"><h5>举个例子</h5><p>“乘电梯到五楼”对高层是一个选择。内部要呼梯、等门、进轿厢、选楼层，再确认到达。电梯满员时可以继续等，设备停运则提前退出。上层不必每秒重新决定整个行程。</p></div>
       <dl><dt>核心机制</dt><dd>将带启动条件、内部策略和终止条件的一串动作视作一个选项。</dd><dt>适用边界</dt><dd>可以分层决策。选项的学习与文件化技能包属于不同机制。</dd></dl>
       <aside class="related"><span>接着读</span><a href="skill.html#node-skill">Agent Skills 技能包</a><a href="embodied.html#node-rt1">RT-1 机器人策略</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/decision.html#node-options">时间抽象与选项 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>030</i><a href="https://doi.org/10.1016/S0004-3702(99)00052-1" target="_blank" rel="noopener noreferrer">Between MDPs and semi-MDPs: A framework for temporal abstraction in reinforcement learning <small>doi 10.1016/S0004-3702(99)00052-1 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/options">在图谱看关系 ↗</a><a href="#group-learning-1">回看分支分析 ↑</a></div>
     </article>
@@ -122,6 +128,7 @@
       <div class="scene"><h5>举个例子</h5><p>三种开局中，甲试了百次，胜率尚可，乙只试一次恰好输了，丙还没试。若永远追着当前最高分跑，便可能错过乙和丙。探索项让稀少样本得到机会，随着尝试增多，其影响逐渐变弱。</p></div>
       <dl><dt>核心机制</dt><dd>把探索奖励放入树节点选择，用模拟结果更新各分支估计。</dd><dt>适用边界</dt><dd>依赖可模拟的环境或可靠的评价函数。试错代价决定搜索预算。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-alphago">AlphaGo 策略与价值网络</a><a href="reason.html#node-lats">LATS 语言智能体树搜索</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/planning.html#node-mcts">蒙特卡洛树搜索 ↗</a><a href="../models/read/planning.html#node-uct">UCT 与策略先验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>031</i><a href="https://doi.org/10.1007/11871842_29" target="_blank" rel="noopener noreferrer">Bandit Based Monte-Carlo Planning <small>doi 10.1007/11871842_29 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/mcts">在图谱看关系 ↗</a><a href="#group-learning-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-dqn" data-listing>
@@ -132,6 +139,7 @@
       <div class="scene"><h5>举个例子</h5><p>玩打砖块时，同一张画面难以告诉你球往上还是往下。连续几帧结合起来，模型才有机会分辨运动方向。偶然打出一条穿透砖墙的路线后，经验回放让这段过程有机会再被学到。</p></div>
       <dl><dt>核心机制</dt><dd>以神经网络从画面估计动作价值，用经验回放重用交互样本。</dd><dt>适用边界</dt><dd>这里取 Atari 预印本年份。奖励与任务分布仍由环境提供。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-q">Q-learning</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/td.html#node-dqn">深度 Q 网络 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>032</i><a href="https://arxiv.org/abs/1312.5602" target="_blank" rel="noopener noreferrer">Playing Atari with Deep Reinforcement Learning <small>arXiv 1312.5602 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/dqn">在图谱看关系 ↗</a><a href="#group-learning-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-alphago" data-listing>
@@ -142,6 +150,7 @@
       <div class="scene"><h5>举个例子</h5><p>棋盘上有很多合法落点，直觉把注意力引向角上的两处争夺。搜索继续查看对手怎样应对，发现看似吃亏的一手能换来全局优势。价值判断帮助系统在不下完整盘棋时比较这些后续局面。</p></div>
       <dl><dt>核心机制</dt><dd>结合策略网络、价值估计和树搜索来选棋。</dd><dt>适用边界</dt><dd>围棋有明确规则和终局，开放网页任务难以得到同样可靠的模拟器。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-alphazero">AlphaZero 自我博弈</a><a href="learning.html#node-mcts">UCT 与蒙特卡洛树搜索</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/planning.html#node-alphago">AlphaGo ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>033</i><a href="https://doi.org/10.1038/nature16961" target="_blank" rel="noopener noreferrer">Mastering the game of Go with deep neural networks and tree search <small>doi 10.1038/nature16961 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/alphago">在图谱看关系 ↗</a><a href="#group-learning-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-ppo" data-listing>
@@ -152,6 +161,7 @@
       <div class="scene"><h5>举个例子</h5><p>一名投手偶然尝试新姿势并投中。教练可以增加这种姿势的练习比重，但若立刻丢掉原来的全部动作，一次好运就可能毁掉稳定性。裁剪减弱这种冲动，仍需要足够多的样本验证效果。</p></div>
       <dl><dt>核心机制</dt><dd>用受限制的策略更新目标训练行动分布。</dd><dt>适用边界</dt><dd>常见裁剪形式减少一次更新过大的风险，不能保证奖励设计正确。</dd></dl>
       <aside class="related"><span>接着读</span><a href="language.html#node-instruct">InstructGPT 与 RLHF</a><a href="training.html#node-grpo">GRPO 组相对策略优化</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/policy.html#node-ppo">近端策略优化 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>034</i><a href="https://arxiv.org/abs/1707.06347" target="_blank" rel="noopener noreferrer">Proximal Policy Optimization Algorithms <small>arXiv 1707.06347 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/ppo">在图谱看关系 ↗</a><a href="#group-learning-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-alphazero" data-listing>
@@ -162,6 +172,7 @@
       <div class="scene"><h5>举个例子</h5><p>初学者左右手互弈，每走一步都先试算若干变化，局后依据胜负回看关键位置。规则始终在旁边裁判。若把棋盘换成“哪篇文章更动人”，胜负标准消失，照搬自我对弈就少了一环。</p></div>
       <dl><dt>核心机制</dt><dd>用规则、自我对弈和树搜索产生训练信号。</dd><dt>适用边界</dt><dd>适用于有规则和可判定结果的场景，自我对话本身不提供胜负标准。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-muzero">MuZero 学习式规划</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/planning.html#node-alphazero">AlphaGo Zero 与 AlphaZero ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>035</i><a href="https://arxiv.org/abs/1712.01815" target="_blank" rel="noopener noreferrer">Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm <small>arXiv 1712.01815 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/alphazero">在图谱看关系 ↗</a><a href="#group-learning-2">回看分支分析 ↑</a></div>
     </article>
@@ -186,6 +197,7 @@
       <div class="scene"><h5>举个例子</h5><p>在赛车游戏里，路缘、速度和车身朝向会影响下一个弯。看台上每位观众的衣服颜色通常可以忽略。若训练时从没见过积雪，模型可能仍按干地预测刹车距离，这时就要相信新的路面反馈。</p></div>
       <dl><dt>核心机制</dt><dd>学习压缩的环境表示和随动作变化的动态，用它辅助控制。</dd><dt>适用边界</dt><dd>长期滚动预测可能偏离真实环境，需用新观测校正。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-dreamer">Dreamer 潜空间想象</a><a href="reason.html#node-rap">RAP 以世界模型作规划</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/planning.html#node-world">世界模型 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>036</i><a href="https://arxiv.org/abs/1803.10122" target="_blank" rel="noopener noreferrer">World Models <small>arXiv 1803.10122 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/world">在图谱看关系 ↗</a><a href="#group-learning-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-dreamer" data-listing>
@@ -196,6 +208,7 @@
       <div class="scene"><h5>举个例子</h5><p>模拟机械臂学搬杯子。真实试几次后，它在内部模型里比较从侧面靠近和从上方靠近的后果，再挑较好的办法实测。若内部模型低估杯子打滑的概率，想象中的漂亮动作仍要靠实测纠正。</p></div>
       <dl><dt>核心机制</dt><dd>在学到的潜在动态里生成未来轨迹，训练行为策略。</dd><dt>适用边界</dt><dd>这里的“想象”用于控制，与对话记忆的离线整理有不同目标。</dd></dl>
       <aside class="related"><span>接着读</span><a href="memory.html#node-memoryoa">ChatGPT Dreaming 后台综合</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/planning.html#node-dreamer">Dreamer 与潜空间想象 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>037</i><a href="https://arxiv.org/abs/1912.01603" target="_blank" rel="noopener noreferrer">Dream to Control: Learning Behaviors by Latent Imagination <small>arXiv 1912.01603 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/dreamer">在图谱看关系 ↗</a><a href="#group-learning-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-muzero" data-listing>
@@ -206,6 +219,7 @@
       <div class="scene"><h5>举个例子</h5><p>下棋时，一个教练可以说明交换棋子后局势是否有利、还有哪些反击机会，不必给每个假想局面画一张逼真的棋盘照片。若某条罕见变化的价值被高估，搜索就可能被一路引向错误分支。</p></div>
       <dl><dt>核心机制</dt><dd>为搜索学习奖励、价值与策略等决策所需预测。</dd><dt>适用边界</dt><dd>模型可服务于行动选择，无需逐像素还原未来画面。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-mcts">UCT 与蒙特卡洛树搜索</a><a href="reason.html#node-rap">RAP 以世界模型作规划</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/planning.html#node-muzero">MuZero ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>038</i><a href="https://arxiv.org/abs/1911.08265" target="_blank" rel="noopener noreferrer">Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model <small>arXiv 1911.08265 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/muzero">在图谱看关系 ↗</a><a href="#group-learning-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-dt" data-listing>
@@ -216,12 +230,13 @@
       <div class="scene"><h5>举个例子</h5><p>看一批跑步训练日志，给出“希望全程用时五十分钟”和前两公里配速，模型便可参考相似记录建议下一段节奏。若日志里最快的人也要一小时，填入三十分钟并不能凭空教会它冠军的跑法。</p></div>
       <dl><dt>核心机制</dt><dd>将目标回报、状态和动作串成序列，在历史轨迹上预测下一步。</dd><dt>适用边界</dt><dd>受离线数据覆盖限制。指定高回报不保证出现相应的能力。</dd></dl>
       <aside class="related"><span>接着读</span><a href="language.html#node-transformer">Transformer 自注意力</a><a href="embodied.html#node-rt1">RT-1 机器人策略</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/experience.html#node-dt">决策 Transformer ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>039</i><a href="https://arxiv.org/abs/2106.01345" target="_blank" rel="noopener noreferrer">Decision Transformer: Reinforcement Learning via Sequence Modeling <small>arXiv 2106.01345 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/dt">在图谱看关系 ↗</a><a href="#group-learning-3">回看分支分析 ↑</a></div>
     </article>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="control.html"><small>← 上一章</small>经典智能体与规划</a><a href="language.html"><small>下一章 →</small>语言模型与行动接口</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

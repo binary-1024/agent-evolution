@@ -1,0 +1,13 @@
+{
+  "models/data/atlas.json": "b222205ebf28dae033c6676950a5b524eaa7685b5a6f2377b00c8215c601b97e",
+  "models/assets/plate.js": "4b48d1237bac867779b200bd36b7deb8cd6690d4601d8e423630c8dc1139ca79",
+  "models/assets/title.woff2": "9e9fe540519b9601f96e4e1cb4bf93390ddd96cc90d0071d860984558da2b38c",
+  "scripts/models/art.py": "d6390cf59ebbb91e59577b3bf6028ce3a0e62a18407a5d91e74cfe79065a9c68",
+  "scripts/models/fonts.py": "e8e074999a77f111ecaeaedb91f8ad42ab11207f5e8ee4b16687654bdd2051b6",
+  "scripts/models/posters.py": "ad8088c6427e40008c80bc3ff0bff6d4ded941a3649838bb33838b49c33ce10c",
+  "scripts/models/book.py": "0f3cd379a94371bc3681c265686dab094578dd049e3f6c9bb26d78569b33ebe3",
+  "output/pdf/model-atlas.pdf": "d834df77e7f01e75c17284a49421547ea325580f75c1b9a49856c7f057dc0b7b",
+  "models/assets/cover.png": "e8981e5d547a293957bc1204feea1fe1f6a8992e7a1ec5954cff32feda2c071b",
+  "models/downloads/tree.png": "9d62297c4a441e8ab3b4fd5f246c0ded9e64e8ba9d8e16af49c8568512b013f1",
+  "models/downloads/timeline.png": "2a6f87dcb74747535bd6912915ffec9a9579286de5b33891267a182140bdbcf2"
+}

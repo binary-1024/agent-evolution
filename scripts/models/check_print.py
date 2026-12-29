@@ -1,0 +1,92 @@
+"""Read the actual published book with a second engine after typesetting."""
+import re
+import unicodedata
+from collections import Counter
+
+import fitz
+from PIL import Image
+from fonts import MODELS
+from book import BOOK, PAGES, LOC, N, S, URL, clean, key, db, W, H
+
+
+def normalized(s):
+    return re.sub(r'\s+', '', unicodedata.normalize('NFKC', clean(s)))
+
+
+def inspect():
+    document=fitz.open(BOOK)
+    assert len(document)==len(PAGES)
+    assert document.get_toc()==[[level+1,clean(name),i] for i,p in enumerate(PAGES,1) for _,name,level in p.anchors if name]
+    assert document.metadata['creationDate'].startswith('D:'+db['asOf'].replace('-',''))
+    used=set()
+    points=[p for a in db['lineages'] for l in a['lanes'] for p in l['points']]
+    total=Counter()
+    for i,(page,spec) in enumerate(zip(document,PAGES),1):
+        text=page.get_text()
+        assert len(text)>75 and '\ufffd' not in text, i
+        extract=normalized(text)
+        if i>1: assert normalized(f'{i} / {len(PAGES)}') in extract, i
+        assert abs(page.rect.width-W)<1 and abs(page.rect.height-H)<1
+        thumb=page.get_pixmap(matrix=fitz.Matrix(.35,.35),colorspace=fitz.csGRAY)
+        assert sum(v<218 for v in thumb.samples)>300,i
+        for word in page.get_text('words'):
+            assert 18<=word[0]<word[2]<W-18 and 12<=word[1]<=word[3]<H-8,(i,word)
+        def includes(*values):
+            for v in values:
+                assert normalized(v) in extract,(i,v)
+        if spec.kind in ['volume','chapter','eras','tours','comparisons','lineages'] or (spec.kind=='essays' and not spec.index):
+            includes(*(spec.item[f] for f in ['title','core','example','now','view','forecast','question']))
+        if spec.kind=='essays':
+            for n in spec.chunk:
+                includes(*(n[f] for f in ['name','alias','question','core','example','limit']))
+                assert LOC[key(n)]==i
+                total['concepts']+=1
+        if spec.kind=='labs':
+            lab=spec.item
+            includes(lab['notes'],lab['limit'],lab['observation'],*lab['initial']['formula'],*lab['trial']['formula'])
+        if spec.kind=='index' and spec.item['id']=='lineages':
+            for a in spec.chunk:
+                includes(a['title'],*(l['title'] for l in a['lanes']))
+            assert len(page.get_links())>=sum(1+sum(2+len(set(p['year'] for p in l['points'])) for l in a['lanes']) for a in spec.chunk)
+        if spec.kind=='milestones':
+            for lane in spec.chunk:
+                includes(lane['title'],lane['question'])
+                assert LOC['lane-'+lane['id']]==i
+                for p in lane['points']:
+                    includes(p['name'],p['note'],p['year'])
+                    assert LOC['pub-'+p['ref']]==i
+                    total['milestones']+=1
+        if spec.kind=='sources':
+            for s in spec.chunk: includes(s['title'])
+        for a in page.get_links():
+            assert page.rect.contains(a['from']) and not a['from'].is_empty, (i,a)
+            if a['kind']==fitz.LINK_URI:
+                assert a['uri'].startswith(('https://','http://')), (i,a)
+                used.add(a['uri'])
+                total['external']+=1
+            else:
+                if a.get('view')=='Fit': to=int(a['page'])-1
+                else:
+                    assert a['kind']==fitz.LINK_GOTO and 0<=a['to'].y<=H,(i,a)
+                    to=a['page']
+                assert 0<=to<len(PAGES),(i,a)
+                total['internal']+=1
+    assert total['concepts']==len(N)
+    assert total['milestones']==len(points)
+    assert not ({URL+'#lineage/'+a['id']+'/'+p['ref'] for a in db['lineages'] for l in a['lanes'] for p in l['points']}-used)
+    assert not ({URL+'#node/'+k for k in N}-used)
+    assert not ({s['url'] for s in S.values()}-used)
+    assert not ({URL+'#lab/'+o['id'] for o in db['labs']}-used)
+    print(f"Print · {len(document)} pages · {len(document.get_toc())} bookmarks · {len(S)} source URLs ·", dict(total))
+    for file in ('downloads/tree.png','downloads/timeline.png','assets/cover.png'):
+        with Image.open(MODELS/file) as pic:
+            if 'cover' in file: assert pic.size==(1200,630)
+            else:
+                assert pic.width>=4000 and pic.height>=10000
+                assert str(len(N)) in pic.info['Description'] and db['asOf'] in pic.info['Description']
+            pic.verify()
+            print('PNG ·',file,pic.size)
+
+
+if __name__=='__main__':
+    inspect()

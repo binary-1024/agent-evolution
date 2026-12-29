@@ -48,6 +48,7 @@
       <div class="scene"><h5>举个例子</h5><p>一座图书馆提供目录检索和馆藏详情。写作助手、读书应用都可以接入这台服务，各自决定怎样展示和使用结果。即使连接方式统一，借阅权限、读者身份以及资料是否适合引用，仍要分别判断。</p></div>
       <dl><dt>核心机制</dt><dd>用统一的客户端与服务端协议把模型应用连接到数据源和工具。</dd><dt>适用边界</dt><dd>协议让接口可互认，工具调用的权限、数据可信度与运行策略仍由系统管理。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-function">Function Calling 函数调用</a><a href="protocol.html#node-a2a">A2A 智能体互操作</a><a href="protocol.html#node-mcp26">MCP 2026-07-28 版本</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-mcp">模型上下文协议 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>220</i><a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener noreferrer">Introducing the Model Context Protocol <small>anthropic.com ↗</small></a></li><li><i>221</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/architecture" target="_blank" rel="noopener noreferrer">Architecture - Model Context Protocol <small>modelcontextprotocol.io ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/mcp">在图谱看关系 ↗</a><a href="#group-protocol-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-mcpcap" data-listing>
@@ -142,6 +143,7 @@
       <div class="scene"><h5>举个例子</h5><p>应用先创建一个报告草稿，服务返回草稿编号。稍后从另一条连接继续编辑，应用带上同一编号并接受权限检查。服务可以找到正确草稿。真正延续下去的是草稿状态，换网络并不要求从零起草。</p></div>
       <dl><dt>核心机制</dt><dd>引入 server/discover，移除协议层会话，在单次请求上声明版本和能力。</dd><dt>适用边界</dt><dd>去掉协议层会话并未取消业务状态。任务状态和授权仍由应用管理。</dd></dl>
       <aside class="related"><span>接着读</span><a href="protocol.html#node-mcp">MCP 模型上下文协议</a><a href="protocol.html#node-mrtr">MRTR 多轮请求</a><a href="protocol.html#node-mcptask">MCP Tasks 扩展</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-mcp">模型上下文协议 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>240</i><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" target="_blank" rel="noopener noreferrer">The 2026-07-28 Model Context Protocol Specification <small>blog.modelcontextprotocol.io ↗</small></a></li><li><i>237</i><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noopener noreferrer">MCP 2026-07-28 - Key changes <small>modelcontextprotocol.io ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/mcp26">在图谱看关系 ↗</a><a href="#group-protocol-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-mrtr" data-listing>
@@ -196,6 +198,7 @@
       <div class="scene"><h5>举个例子</h5><p>会议助手请翻译助手在周五前交一版双语议程。翻译方可能先自动翻译再请人校对，会议助手只需处理补充术语、等待进度和接收成品。交付时仍要依据会议自己的要求核对姓名和时间。</p></div>
       <dl><dt>核心机制</dt><dd>让独立服务发现能力、发起工作并交换结果，保留各自内部实现。</dd><dt>适用边界</dt><dd>A2A 能承载跨系统协作。具体使用主管、接力或其他拓扑由应用决定。</dd></dl>
       <aside class="related"><span>接着读</span><a href="protocol.html#node-mcp">MCP 模型上下文协议</a><a href="protocol.html#node-a2acard">Agent Card 能力声明</a><a href="protocol.html#node-a2atask">Message、Task 与 Artifact</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-a2a">跨智能体任务委托 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>244</i><a href="https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/" target="_blank" rel="noopener noreferrer">Announcing the Agent2Agent Protocol (A2A) <small>developers.googleblog.com ↗</small></a></li><li><i>245</i><a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener noreferrer">Agent2Agent (A2A) Protocol Specification v1.0 <small>a2a-protocol.org ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/a2a">在图谱看关系 ↗</a><a href="#group-protocol-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-a2acard" data-listing>
@@ -236,6 +239,7 @@
       <div class="scene"><h5>举个例子</h5><p>一家供应商通过一种绑定提供任务查询，另一家只启用不同的绑定。两边都认识“任务已完成”这个概念，却未必能直接互发请求。先核对版本、绑定与必需扩展，再测试一次完整往返，才能确认兼容。</p></div>
       <dl><dt>核心机制</dt><dd>稳定核心语义并支持多协议绑定与版本协商。</dd><dt>适用边界</dt><dd>跨实现互通要对齐双方支持的绑定、扩展和版本，不能只比较协议名称。</dd></dl>
       <aside class="related"><span>接着读</span><a href="protocol.html#node-a2a">A2A 智能体互操作</a></aside>
+      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-a2a">跨智能体任务委托 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>250</i><a href="https://a2a-protocol.org/latest/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/" target="_blank" rel="noopener noreferrer">A2A Protocol Ships v1.0 <small>a2a-protocol.org ↗</small></a></li><li><i>245</i><a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener noreferrer">Agent2Agent (A2A) Protocol Specification v1.0 <small>a2a-protocol.org ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/a2av1">在图谱看关系 ↗</a><a href="#group-protocol-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-a2afnd" data-listing>
@@ -252,6 +256,6 @@
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="collective.html"><small>← 上一章</small>分布式智能与蜂群</a><a href="interface.html"><small>下一章 →</small>交互界面与行业协议</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

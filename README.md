@@ -6,7 +6,17 @@
 
 从反馈控制到多智能体协作，每一代解决了什么，又留下了哪些难题？
 
-## 研读手册
+## 配套分册 · 大模型演进图谱
+
+[**进入大模型图谱**](https://binary-1024.github.io/agent-evolution/models/)　·　[模型谱系](https://binary-1024.github.io/agent-evolution/models/#lineage)　·　[分册目录与构建说明](models/)　·　[545 页图册](https://binary-1024.github.io/agent-evolution/output/pdf/model-atlas.pdf)　·　[完整离线包](https://binary-1024.github.io/agent-evolution/models/downloads/model-atlas.zip)
+
+模型怎样从样本里学到规律，又怎样参与一次真实的行动？沿 9 条主线、48 章和 673 篇概念短文，从机器学习与深度网络读到序列决策、语言模型、后训练、多模态和评测。两个分册通过 120 处对应关系互相连接。
+
+- [第一次读大模型](https://binary-1024.github.io/agent-evolution/models/#tour/start)　跟着一封退换货来信，看分类、表示、生成和反馈怎样分工。
+- [从游戏到推理训练](https://binary-1024.github.io/agent-evolution/models/#tour/from-game-to-rlvr)　沿累计回报、优势、PPO 和 GRPO 读到可验证奖励。
+- [从一个模型到蜂群](https://binary-1024.github.io/agent-evolution/models/#tour/swarm-guide)　从模型输出读到工具、协议、交接、并行与执行轨迹。另有[专家、路由与蜂群对照表](https://binary-1024.github.io/agent-evolution/models/#compare/expert-or-swarm)。
+
+## Agent 研读手册
 
 [**从目录进入**](https://binary-1024.github.io/agent-evolution/read/)　·　[卷首分析](https://binary-1024.github.io/agent-evolution/read/#chapter-prelude)　·　[2026 下半年](https://binary-1024.github.io/agent-evolution/read/era-managed.html)　·　[离线全书](output/agent-atlas-reader.html)
 
@@ -60,6 +70,6 @@
 - [data/atlas.json](data/atlas.json) 包含节点、来源、年代与分支分类、技术联系和对照专题。节点的 `id` 用于分享网址，应保持稳定。
 - [assets/model.js](assets/model.js) 负责索引、检索和路由。[assets/canopy.js](assets/canopy.js) 根据节点归属绘制首页技术树。网页交互与样式分别位于 [atlas.js](assets/atlas.js) 和 [atlas.css](assets/atlas.css)。
 - [data/essays/](data/essays/) 保存各章正文。技术分支文件用 `entries` 按节点 ID 收录短文，`groups` 依照原树顺序保存小节，`links` 引用图谱中的节点。手册补充来源见 [reading-sources.json](data/reading-sources.json)。
-- 修改正文后，在 Node.js 18+ 与 Python 3.8+ 环境中运行 `npm run build`，生成 [read/](read/)、离线手册与资料包。无须安装第三方包。原图、PDF、OPML 和原离线交互树是独立快照，构建手册不会改写它们。
-- 运行 `npm test`，检查两棵分类树、节点覆盖、分析字段、对照表、引用索引、站内跳转、生成文件和资料包。校验链接的结构和对应关系，外站可用性以访问时为准。
+- 修改正文后，在 Node.js 18+ 与 Python 3.8+ 环境中运行 `npm run build`，生成两册网页、阅读手册与资料包。默认构建无须安装第三方包。Agent 册原图、PDF、OPML 和原离线交互树保持独立快照。修改大模型册正文时需要更新对应印刷文件，详见[分册构建说明](models/README.md#重新制作印刷版)。
+- 运行 `npm test`，检查两册分类、实验算例、节点覆盖、分析字段、对照表、引用索引、站内跳转、生成文件和资料包。校验链接的结构和对应关系，外站可用性以访问时为准。
 - GitHub Pages 从 `main` 分支根目录发布。字体随站点托管，使用 [Newsreader](assets/fonts/newsreader-OFL.txt) 和 [Noto Serif SC](assets/fonts/notoserifsc-OFL.txt) 的子集，两者均采用 SIL Open Font License 1.1。

@@ -1,0 +1,784 @@
+"""Typeset an A4 reference book with per-entry bookmarks and bidirectional indexes."""
+from collections import defaultdict
+from dataclasses import dataclass, field
+from functools import lru_cache
+from math import ceil
+from itertools import combinations
+import os
+from datetime import datetime, timezone
+import re
+from fontTools.ttLib import TTFont as Font
+from reportlab.pdfgen import canvas
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.lib.colors import HexColor
+from reportlab.lib.pagesizes import A4
+from fonts import prepare, DATA as db, TMP, BOOK, URL
+
+W, H = A4
+L, R = 46, W-46
+CW = R-L
+BOTTOM = H-55
+INK, BLUE, RUST, MUTED, RULE = '#203449','#1c4a71','#a04a31','#506677','#c9d4d8'
+DOM = {d['id']:d for d in db['domains']}
+CH = {c['id']:c for c in db['chapters']}
+N = {n['id']:n for n in db['nodes']}
+S = {s['id']:s for s in db['sources']}
+ADJ = defaultdict(list)
+for edge in db['links']:
+    for a,b in (('start','end'),('end','start')):
+        ADJ[edge[a]].append((N[edge[b]],edge['relation'],edge['note']))
+FONTS = ('Body','Medium','Heading')
+NUM = lambda n: f"{n['num']:03d}"
+key = lambda n: 'n-'+n['id']
+
+
+def initialize():
+    prepare()
+    # Give deterministic PDF metadata the edition date.
+    issued=datetime.fromisoformat(db['asOf']).replace(tzinfo=timezone.utc)
+    os.environ['SOURCE_DATE_EPOCH']=str(int(issued.timestamp()))
+    for role in FONTS:
+        pdfmetrics.registerFont(TTFont(role, str(TMP / (role+'.ttf'))))
+
+
+def light(c, strength=.08):
+    return '#' + ''.join(f"{round(255+(int(c[i:i+2],16)-255)*strength):02x}" for i in (1,3,5))
+
+
+def era(e):
+    return '跨期' if e['from']==0 else str(e['from']) if e['from']==e['to'] else f"{e['from']}-{e['to']}"
+
+
+@lru_cache(None)
+def charset(role):
+    return Font(TMP / (role+'.ttf')).getBestCmap()
+
+
+def clean(s):
+    s=str(s).replace('π₀.₅','π0.5').replace('π₀','π0').replace('log₂3','log2(3)').replace('p̂','p')
+    s=re.sub('10([⁰¹²³⁴⁵⁶⁷⁸⁹]+)',lambda m:'10^'+m.group(1).translate(str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹','0123456789')),s)
+    return re.sub('[‐‑‒–—]','-',s).replace('\u00a0',' ')
+
+
+@lru_cache(110000)
+def width(t,size,role):
+    return pdfmetrics.stringWidth(t,role,size)
+
+
+def split(s,w,size,role='Body'):
+    """Keep Latin words and numbers together, and avoid hanging CJK punctuation."""
+    parts=re.findall(r"[A-Za-z0-9]+(?:[.,'_/@:-][a-zA-Z0-9]+)*%?|.",clean(s))
+    opened='〈《（([“「‘'
+    closed='，。！？；：、,.!?%）”’》〉」)]'
+    lines=[]
+    line=''
+    for piece in parts:
+        if not line and piece.isspace(): continue
+        if line and width(line+piece,size,role)>w:
+            carry=''
+            if line[-1] in opened or piece[0] in closed:
+                m=re.search(r"([A-Za-z0-9]+|.)$",line.rstrip())
+                if m and m.start()>0:
+                    carry=m[0]
+                    line=line.rstrip()[:m.start()]
+            lines.append(line.rstrip())
+            line=carry
+        if width(piece,size,role)>w:
+            for char in piece:
+                if width(line+char,size,role)>w:
+                    lines.append(line)
+                    line=''
+                line+=char
+        elif line or not piece.isspace():
+            line+=piece
+    if line.strip():lines.append(line.rstrip())
+    if len(lines)>1 and width(lines[-1],size,role)<w*.24:
+        # Prefer a clause boundary near the last third of the penultimate line.
+        a,b=lines[-2:]
+        options=[]
+        for i in range(1,len(a)-1):
+            if a[i] in closed or a[i-1] in opened or a[i].isspace():continue
+            if re.match('[a-zA-Z0-9]',a[i]) and re.match('[a-zA-Z0-9]',a[i-1]):continue
+            pre=a[:i].rstrip()
+            post=a[i:]+(' ' if a+' '+b in clean(s) else '')+b
+            if width(pre,size,role)<.55*w:continue
+            used=width(post,size,role)
+            if used<.25*w or used>w:continue
+            cost=abs(used-w*.36)-(.19*w if pre[-1] in '。！？、，' else 0)
+            options.append((cost,pre,post))
+        if options:lines[-2:]=min(options)[1:]
+    return lines
+
+
+@dataclass
+class Leaf:
+    kind: str
+    item: dict = field(default_factory=dict)
+    chunk: list = field(default_factory=list)
+    index: int = 0
+    anchors: list = field(default_factory=list)
+
+
+def spreads(lanes):
+    """Keep a whole series together. Prefer the most balanced valid partition."""
+    for n in range(len(lanes)):
+        opts=[]
+        for cuts in combinations(range(1,len(lanes)),n):
+            groups=[lanes[a:b] for a,b in zip((0,)+cuts,cuts+(len(lanes),))]
+            heights=[sum(36+29.5*len(l['points']) for l in group) for group in groups]
+            if max(heights)<=685:
+                opts.append((max(heights)-min(heights),groups))
+        if opts:return min(opts,key=lambda a:a[0])[1]
+    raise ValueError('Split a long series before typesetting')
+
+
+def paginate():
+    pages=[]
+    def add(kind,o=None,chunk=None,i=0,marks=()):
+        pages.append(Leaf(kind,o or {},chunk or [],i,marks))
+    add('cover',marks=[('cover','大模型演进图谱',0)])
+    add('preface',marks=[('preface','阅读说明',0)])
+    add('contents',chunk=db['domains'][:5],marks=[('toc','全书目录',0)])
+    add('contents',chunk=db['domains'][5:],i=1,marks=[('toc2',None,0)])
+    for d in db['domains']:
+        cs=[c for c in CH.values() if c['domain']==d['id']]
+        add('volume',d,cs,marks=[('v-'+d['id'],f"{d['num']:02d}　{d['title']}",0)])
+        for c in cs:
+            add('chapter',c,c['groups'],marks=[('c-'+c['id'],f"{c['num']:02d}　{c['title']}",1)])
+            for j,g in enumerate(c['groups'],1):
+                ns=[N[i] for i in g['nodes']]
+                count=len(ns)
+                sizes={3:[1,2],4:[2,2],5:[2,3],6:[2,2,2]}[count]
+                start=0
+                for i,take in enumerate(sizes):
+                    section=ns[start:start+take]
+                    marks=[] if i else [('g-'+g['id'],f'{j}　'+g['title'],2)]
+                    marks.extend((key(n),NUM(n)+'　'+n['name'],3) for n in section)
+                    add('essays',g,section,i,marks)
+                    start+=take
+    for section,objects,title in [('eras',db['eras'],'年代演进'),('tours',db['tours'],'问题路线'),
+                                  ('comparisons',db['comparisons'],'概念对照'),('labs',db['labs'],'动手实验'),
+                                  ('lineages',db['lineages'],'模型谱系')]:
+        add('index',{'id':section,'title':title},objects,marks=[(section,title,0)])
+        for i,o in enumerate(objects,1):
+            label=era(o) if section=='eras' else f'{i:02d}'
+            marks=[(section+'-'+o['id'],label+'　'+o['title'],1)]
+            if section=='eras':
+                ns=sorted((n for n in N.values() if n['era']==o['id']),key=lambda n:(n['year'] or 0,n['num']))
+                limit=36 if len(ns)<=36 else min(36,ceil(len(ns)/2))
+                add(section,o,ns[:limit],i,marks)
+                rest=ns[limit:]
+                for j in range(0,len(rest),78):add('era_extra',o,rest[j:j+78],i)
+            else:
+                add(section,o,i=i,marks=marks)
+                if section=='lineages':
+                    for group in spreads(o['lanes']):
+                        marks=[]
+                        for lane in group:
+                            marks.append(('lane-'+lane['id'],lane['title'],2))
+                            marks.extend(('pub-'+point['ref'],None,3) for point in lane['points'])
+                        add('milestones',o,group,i,marks)
+    chunks=[list(S.values())[i:i+20] for i in range(0,len(S),20)]
+    if len(chunks[-1])<14:
+        last=chunks[-2]+chunks[-1]
+        chunks[-2:]=[last[:ceil(len(last)/2)],last[ceil(len(last)/2):]]
+    for i,chunk in enumerate(chunks):
+        marks=[('sources','资料索引',0)] if not i else []
+        marks.append(('refs-'+str(i),NUM(chunk[0])+' - '+NUM(chunk[-1]),1))
+        marks.extend(('ref-'+s['id'],None,2) for s in chunk)
+        add('sources',chunk=chunk,i=i,marks=marks)
+    return pages
+
+
+PAGES=paginate()
+LOC={dest:i for i,p in enumerate(PAGES,1) for dest,_,_ in p.anchors}
+assert len(LOC)==sum(len(p.anchors) for p in PAGES)
+class Book:
+    def __init__(self,out):
+        self.c=canvas.Canvas(str(out), pagesize=A4, pageCompression=1, invariant=1, lang='zh-CN')
+        self.c.setTitle('大模型演进图谱 · Model Atlas')
+        self.c.setAuthor('Model Atlas')
+        self.c.setSubject(f"从统计学习到基础模型，{len(N)} 个概念与 {len(S)} 份参考资料。选材截至 {db['asOf']}。")
+        self.c.setCreator('Model Atlas · binary-1024')
+        self.c.showOutline()
+        self.sizes=defaultdict(list)
+        self.visited=set()
+        self.links=0
+
+    def page(self,num,p):
+        self.num=num
+        self.p=p
+        self.color=BLUE
+        self.boxes=[]
+        self.targets={}
+        if p.kind!='cover':
+            self.line(L,46,R,46)
+            self.line(L,H-40,R,H-40)
+            self.text(L,H-22,'Model Atlas',10.2,'Heading',BLUE,link=URL)
+            self.text(L+85,H-22,'大模型演进图谱',8.3,'Body',MUTED)
+            self.text(R-85,H-22,'目录',8.5,'Medium',BLUE,link='toc')
+            self.text(R-51,H-22,f'{num} / {len(PAGES)}',8.7,'Medium',MUTED)
+        getattr(self,p.kind)()
+        for target,name,level in p.anchors:
+            self.visited.add(target)
+            if target in self.targets:
+                self.c.bookmarkHorizontalAbsolute(target,H-self.targets[target]+24)
+            else:
+                self.c.bookmarkPage(target,fit='Fit')
+            if name:
+                self.c.addOutlineEntry(clean(name),target,level=level,closed=level in (0,1,2))
+        self.c.showPage()
+
+    def check(self,cond,*msg):
+        if not cond:
+            raise ValueError('Page %d (%s) '%(self.num,self.p.kind)+str(msg))
+
+    def link(self,target,x,y,w,h):
+        rect=(x,H-y-h,x+w,H-y)
+        if target.startswith('https://') or target.startswith('http://'):
+            self.c.linkURL(target,rect,relative=0,thickness=0)
+        else:
+            self.check(target in LOC,'unknown destination',target)
+            self.c.linkRect('',target,rect,relative=0,thickness=0)
+        self.links+=1
+
+    def text(self,x,y,t,size=11,role='Body',color=INK,w=None,align='left',link=None,limit=7.3):
+        t=clean(t)
+        missing={m for m in t if ord(m) not in charset(role)}
+        self.check(not missing,'missing glyphs',missing,t)
+        if w and width(t,size,role)>w:
+            size=round(size*w/width(t,size,role)-.01,2)
+        self.check(size>=limit,'type too small',size,t,w)
+        length=width(t,size,role)
+        self.sizes[role].append(size)
+        if align=='right': x-=length
+        if align=='center': x-=length*.5
+        self.check(x>20 and x+length<W-20 and y>14 and y<H-12,'text out of page',x,y,length,t)
+        if self.p.kind!='cover' and y>46 and y<H-40:
+            self.check(y<=BOTTOM+3,'footer collision',y,t)
+        box=(x,y-size*.83,x+length,y+size*.1)
+        for (l,top,r,bottom),other in self.boxes:
+            if box[1]<bottom-.6 and box[3]>top+.6 and box[0]<r-.5 and box[2]>l+.5:
+                self.check(False,'overlapping text',box,t,(l,top,r,bottom),other)
+        self.boxes.append((box,t))
+        self.c.setFillColor(HexColor(color))
+        self.c.setFont(role,size)
+        self.c.drawString(x,H-y,t)
+        if link:self.link(link,x-1,y-size*1.03,length+2,size*1.4)
+        return length
+
+    def para(self,x,y,text,w=CW,size=11,leading=18.8,color=INK,role='Body',link=None,maxlines=None):
+        lines=split(text,w,size,role)
+        self.check(not maxlines or len(lines)<=maxlines,'paragraph too long',text,lines)
+        for i,line in enumerate(lines):
+            self.text(x,y+i*leading,line,size,role,color,w,link=link)
+        return y+len(lines)*leading
+
+    def line(self,x,y,rx,ry,color=RULE,weight=.6):
+        self.c.setStrokeColor(HexColor(color))
+        self.c.setLineWidth(weight)
+        self.c.line(x,H-y,rx,H-ry)
+
+    def dot(self,x,y,r,color):
+        self.c.setFillColor(HexColor(color))
+        self.c.circle(x,H-y,r,stroke=0,fill=1)
+
+    def rect(self,x,y,w,h,color):
+        self.c.setFillColor(HexColor(color))
+        self.c.rect(x,H-y-h,w,h,stroke=0,fill=1)
+
+    def banner(self,title,subtitle='',color=BLUE,dest='toc'):
+        self.color=color
+        self.rect(L,26,10,10,color)
+        self.text(L+19,35,title,9.6,'Medium',color,CW*.54,link=dest)
+        self.text(R,35,subtitle,9.3,'Body',MUTED,CW*.4,'right')
+
+    def refs(self,o,y,edge=R):
+        for k in o['refs'][::-1]:
+            self.text(edge,y,NUM(S[k]),9,'Medium',self.color,align='right',link='ref-'+k)
+            edge-=24
+        self.text(edge,y,'资料',8.5,'Body',MUTED,align='right')
+
+    def linked(self,x,y,title,anchor,w=CW,size=12,role='Medium',color=None):
+        ink=color or self.color
+        self.text(x,y,title,size,role,ink,w-42)
+        self.text(x+w,y,str(LOC[anchor]),size-1,'Medium',ink,align='right')
+        self.link(anchor,x,y-size,w,size+5)
+
+    def analysis(self,o,y,size=10.65,lead=16.2,pad=5,labels=True):
+        for title,name in [('原理','core'),('举例','example'),('进展','now'),('编者判断','view'),('展望 2027-28','forecast')]:
+            self.text(L,y,title,9.2,'Medium',self.color,62)
+            y=self.para(L+71,y,o[name],CW-71,size,lead)+pad
+        if labels:
+            self.refs(o,y+2)
+            y+=15
+        return y
+
+    def cover(self):
+        self.rect(0,0,W,H,'#f8f8f3')
+        self.text(L,57,'Model Atlas',21,'Heading',BLUE,link=URL)
+        self.text(R,55,'1763   /   2026',14,'Medium',RUST,align='right')
+        self.line(L,78,R,78)
+        self.text(L,172,'大模型演进图谱',46,'Heading',BLUE)
+        self.text(L,220,'从统计学习、深度网络与序列决策，到语言与多模态基础模型',14,'Body',INK)
+        self.c.drawImage(str(TMP/'fan.png'),30,H-557,width=W-60,height=240,mask='auto',preserveAspectRatio=True)
+        self.line(L,618,R,618)
+        for x,n,tag in [(L,len(DOM),'卷'),(L+98,len(CH),'章'),(L+201,len(N),'个概念'),(L+362,len(S),'份资料')]:
+            l=self.text(x,680,n,30,'Heading',BLUE)
+            self.text(x+l+9,680,tag,12,'Body',MUTED)
+        self.text(L,776,'图谱与研读手册　　'+db['asOf'].replace('-','.'),11,'Body',MUTED)
+        self.text(R,776,'进入目录   →',12,'Medium',BLUE,align='right',link='toc')
+
+    def preface(self):
+        self.banner('阅读说明','Model Atlas   /   '+db['asOf'].replace('-','.'))
+        self.text(L,104,'从一封来信开始',30,'Heading',BLUE)
+        p=self.para(L,151,'“买的鞋小了，能换吗？”同一封邮件，可以给机器出三道题。',size=14,leading=23,role='Medium')
+        samples=[
+            ('分到哪里','拿过去的工单作样本，标签是最后的处理部门。机器从例子中学习怎样把新邮件分给退换货组。这说明反馈从哪里来。','supervised'),
+            ('怎样读懂','来信里没写“退货”。多层网络可以逐步把字词组合成与尺寸、意图有关的表示，帮助分类，也能用来写回复。这说明特征怎样形成。','deep'),
+            ('下一步做什么','先查库存，还是先问订单号？如果前一步会改变之后的选择，目标又是整次服务的结果，就可以用序列决策描述。强化学习研究怎样根据行动后果改进策略。','rl')]
+        for i,(t,n,k) in enumerate(samples,1):
+            y=206+(i-1)*91
+            self.line(L,y-18,R,y-18)
+            self.text(L,y+9,f'0{i}',15,'Heading',RUST)
+            self.text(L+35,y+9,t,13,'Heading',BLUE,link=key(N[k]))
+            self.para(L+132,y+8,n,CW-132,11.2,18.6)
+        self.rect(L,473,CW,89,light(BLUE,.07))
+        self.para(L+16,502,'把这三道题放回同一套系统，就能看见几条技术线如何相交。大模型能生成回复，但承诺换货之前，仍要向订单、库存与政策求证。',CW-32,12.5,21,BLUE,'Medium')
+        self.text(L,608,'怎样使用本书',18,'Heading',BLUE)
+        for i,(label,tip,dest) in enumerate([
+                ('查问题','目录通往九卷正文。书签可直接打开专题和单篇。点击概念名可回到在线图谱。','toc'),
+                ('读年份','代表文献或发布年份提供查阅线索，有的思想出现得更早。通用概念归入跨期。','eras'),
+                ('核证据','点击资料编号查原文。厂商陈述以所披露的版本与配置为限，预印本可能更新。','sources'),
+                ('做判断','例子用于教学。进展依据公开材料，编者判断说明取舍，展望提出可检验的预测。','comparisons'),
+                ('比模型','附五用时间点标出系列与技术的变化。按系列名查详表，按年份圆点查具体版本。','lineages'),
+                ('再动手','可按题目进入互动实验。书内跳转不需联网，查原文与在线操作需要网络。','labs')]):
+            y=642+i*26.5
+            self.text(L,y,label,10,'Medium',RUST,link=dest)
+            self.text(L+66,y,tip,10.7,'Body',INK,CW-66)
+
+    def contents(self):
+        self.banner('全书目录','正文   /   01' if not self.p.index else '正文与附录   /   02')
+        self.text(L,99,'沿技术分支阅读' if not self.p.index else '从模型训练到真实应用',26,'Heading',BLUE)
+        y=147
+        for d in self.p.chunk:
+            self.line(L,y-19,R,y-19,light(d['color'],.45))
+            self.linked(L,y+6,f"{d['num']:02d}　{d['title']}",'v-'+d['id'],CW,15,'Heading',d['color'])
+            cs=[c for c in CH.values() if c['domain']==d['id']]
+            for k,c in enumerate(cs):
+                x=L+(k%2)*(CW/2+11)
+                self.linked(x,y+38+int(k/2)*23,f"{c['num']:02d}　{c['title']}",'c-'+c['id'],CW/2-11,10.5,'Body',INK)
+            y+=66+ceil(len(cs)/2)*23
+        if self.p.index:
+            self.line(L,y-20,R,y-20)
+            self.text(L,y+3,'专题与索引',15,'Heading',BLUE)
+            for k,(ident,label) in enumerate([('eras','附一　年代演进'),('tours','附二　问题路线'),('comparisons','附三　概念对照'),('labs','附四　动手实验'),('lineages','附五　模型谱系'),('sources','附六　资料索引')]):
+                self.linked(L+(k%2)*(CW/2+11),y+32+k//2*22,label,ident,CW/2-11,10.8,'Body',INK)
+        else:
+            self.text(R,98,'更多章节与附录   →',11,'Medium',BLUE,align='right',link='toc2')
+
+    def volume(self):
+        d=self.p.item
+        self.banner('第 %02d 卷'%d['num'],d['en'],d['color'])
+        self.text(L,108,d['title'],31,'Heading',self.color,CW,link=URL+'#tree/'+d['id'])
+        self.text(L,152,d['question'],15,'Medium',INK,CW)
+        end=self.analysis(d,194,11.8,19.8,8)
+        y=max(end+11,483 if len(self.p.chunk)>6 else 503)
+        gap=min(55,(BOTTOM-y-6)/len(self.p.chunk))
+        self.line(L,y-10,R,y-10)
+        self.text(L,y+12,'本卷各章',10,'Medium',MUTED)
+        self.text(R,y+12,'页码',9.2,'Body',MUTED,align='right')
+        for i,c in enumerate(self.p.chunk):
+            yy=y+gap*(i+1)
+            self.linked(L,yy,f"{c['num']:02d}　{c['title']}",'c-'+c['id'],CW,12.6,'Heading')
+            used=width(f"{c['num']:02d}　{c['title']}",12.6,'Heading')
+            shift=min(232,max(187,used+17))
+            self.text(L+shift,yy,c['question'],10.4,'Body',MUTED,CW-shift-31)
+
+    def chapter(self):
+        c=self.p.item
+        d=DOM[c['domain']]
+        self.banner('卷 %02d　 / 　'%d['num'] +d['title'],'CHAPTER    /    %02d'%c['num'],d['color'],'v-'+d['id'])
+        self.text(L,102,c['title'],28,'Heading',self.color,CW,link=URL+'#tree/'+c['id'])
+        self.text(L,146,c['question'],15,'Medium',INK,CW)
+        end=self.analysis(c,187,11.6,19.2,6)
+        y=max(457,end+14)
+        gap=min(87,(BOTTOM-y+2)/len(c['groups']))
+        self.check(gap>47,'chapter spacing',gap,c['title'])
+        for i,g in enumerate(c['groups'],1):
+            self.line(L,y,R,y)
+            self.linked(L,y+22,f"{c['num']:02d}.{i:02d}　{g['title']}",'g-'+g['id'],CW,13.25,'Heading')
+            self.text(L+53,y+43,g['question'],10.8,'Body',INK,CW-68)
+            if gap>72:
+                names=' · '.join(N[k]['name'] for k in g['nodes'])
+                if width(clean(names),8.8,'Body')>CW-60 and gap<85:
+                    names=f"{len(g['nodes'])} 篇短文    /    {NUM(N[g['nodes'][0]])} - {NUM(N[g['nodes'][-1]])}"
+                self.para(L+53,y+60,names,CW-60,8.8,12,MUTED,maxlines=2)
+            y+=gap
+# --------------------------------------------------------------
+
+    def block(self,n,y,size,gap,draw):
+        leading=size*1.57
+        if draw:
+            self.targets[key(n)]=y+7
+            self.line(L,y,R,y,light(self.color,.39),.65)
+            self.text(L,y+28,NUM(n),12,'Medium',self.color,link=URL+'#node/'+n['id'])
+            self.text(L+38,y+28,n['name'],17.8,'Heading',INK,CW-91-24*len(n['refs']),link=URL+'#node/'+n['id'])
+            self.refs(n,y+26)
+            self.text(L+38,y+46,n['alias'],9,'Body',MUTED,CW-39)
+            self.text(L,y+46,n['year'] or '跨期',8.8,'Body',MUTED,link='eras-'+n['era'])
+            self.text(L+38,y+70,n['question'],12.15,'Medium',self.color,CW-40)
+        y+=92
+        for name,label in [('core','原理'),('example','举例'),('limit','边界')]:
+            color=INK if name!='limit' else MUTED
+            if draw:
+                self.text(L,y,label,9.4,'Medium',RUST if name=='limit' else self.color)
+                y=self.para(L+38,y,n[name],CW-38,size,leading,color)
+            else:
+                y+=len(split(n[name],CW-38,size))*leading
+            y+=gap
+        return y+5
+
+    def essays(self):
+        p=self.p
+        o,ns=p.item,p.chunk
+        c=CH[ns[0]['chapter']]
+        d=DOM[c['domain']]
+        self.banner(f"{c['num']:02d}　{c['title']}",'专题 '+o['id'].split('-')[-1]+'   /   '+o['title'],d['color'],'c-'+c['id'])
+        top=71
+        if p.index==0:
+            self.text(L,84,o['title'],21,'Heading',self.color,CW-197,link=URL+'read/'+c['id']+'.html#part-'+o['id'])
+            self.refs(o,82)
+            self.text(L,111,o['question'],12.3,'Medium',INK,CW)
+            top=self.analysis(o,135,10.35,15.85,4,False)+8
+        # Pick the most spacious setting in which all complete essays fit.
+        count=len(ns)
+        budget=BOTTOM+12-top
+        for size,gap in [(11.9,6),(11.55,5.6),(11.3,5),(11.05,4.7),(10.8,4),(10.55,3.8),(10.25,3.3),(10,3),(9.9,2.5)]:
+            used=sum(self.block(n,0,size,gap,False) for n in ns)
+            if used<=budget: break
+        self.check(used<=budget,'essay overflow',o['id'],size,used,budget)
+        extra=min(18,(budget-used)/(count+1))
+        y=top
+        for n in ns:
+            y=self.block(n,y,size,gap,True)+extra
+        if BOTTOM-y>66:
+            self.nearby(ns,y+2)
+
+    def nearby(self,ns,y):
+        """Fill shorter spreads with genuine cross-links out of this subject."""
+        related=[]
+        seen=set(n['id'] for n in ns)
+        for n in ns:
+            for target,relation,note in sorted(ADJ[n['id']],key=lambda e:e[0]['chapter']==n['chapter']):
+                if target['id'] in seen:continue
+                related.append((n,target,relation,note))
+                seen.add(target['id'])
+        if not related:return
+        chosen=[]
+        pos=y
+        for n,t,rel,desc in related:
+            height=44+len(split(desc,CW-29,10.2))*15.8
+            if pos+height>BOTTOM:continue
+            chosen.append((n,t,rel,desc,pos))
+            pos+=height
+            if len(chosen)>=3:break
+        if chosen:
+            self.rect(L,y,CW,pos-y-5,light(self.color,.055))
+            for n,t,rel,desc,offset in chosen:
+                self.text(L+14,offset+20,NUM(n)+'　'+n['name']+'　 /　'+rel,10,'Medium',MUTED,CW*.5)
+                link=key(t)
+                self.text(R-14,offset+20,t['name']+'　·　'+str(LOC[link])+' 页   →',10.7,'Medium',self.color,CW*.46-18,'right',link)
+                self.para(L+14,offset+40,desc,CW-29,10.2,15.8)
+
+    def index(self):
+        p=self.p
+        section=p.item['id']
+        if section=='lineages':
+            self.matrix()
+            return
+        badge={'eras':'一','tours':'二','comparisons':'三','labs':'四'}[section]
+        intro={
+            'eras':'用代表文献和公开资料确定年代。跨期概念集中在本节末尾。',
+            'tours':'带着一个问题跨章读。每站的页码指向对应的短文，沿途说明串起概念之间的联系。',
+            'comparisons':'把容易混用的术语放在相同的问题下比较。点击表格首列的编号回看单篇。',
+            'labs':'每组给出初始值、对照条件和推算结果。点击标题可在浏览器中拖动参数。'
+        }[section]
+        self.banner('附'+badge+'　 / 　'+p.item['title'],f"{len(p.chunk)} 组")
+        self.text(L,93,p.item['title'],28,'Heading',BLUE)
+        self.text(L,124,intro,11.3,'Body',MUTED,CW)
+        step=min(36,619/len(p.chunk))
+        for i,o in enumerate(p.chunk):
+            y=162+i*step
+            self.line(L,y-15,R,y-15)
+            dest=section+'-'+o['id']
+            self.text(L,y,era(o) if section=='eras' else f'{i+1:02d}',9.6,'Medium',RUST)
+            start=L+(74 if section=='eras' else 35)
+            self.text(start,y,o['title'],11.3,'Medium',BLUE,L+195-start)
+            self.text(L+203,y,o['question'],9.35,'Body',INK,CW-240)
+            self.text(R,y,LOC[dest],10,'Medium',BLUE,align='right')
+            self.link(dest,L,y-14,CW,step-3)
+
+    def appendix_top(self,name,route):
+        p=self.p
+        o=p.item
+        self.banner(name+'　 / 　'+f'{p.index:02d}',o['title'],BLUE,p.kind)
+        self.text(L,92,o['title'],24,'Heading',BLUE,CW-38,link=URL+'#'+route+'/'+o['id'])
+        self.text(R,89,'↗',15,'Medium',RUST,align='right',link=URL+'#'+route+'/'+o['id'])
+        self.text(L,125,o['question'],13,'Medium',INK,CW)
+
+    def era_nodes(self,y):
+        ns=self.p.chunk
+        # Two wide columns for small ranges, three for dense ranges.
+        cols=3 if len(ns)>(50 if self.p.kind=='era_extra' else 26) else 2
+        count=ceil(len(ns)/cols)
+        cell=(CW+12)/cols
+        dy=min(34,(BOTTOM-y)/count)
+        self.check(dy>=18,'era spacing',dy)
+        self.line(L,y-11,R,y-11)
+        for j,n in enumerate(ns):
+            k,r=divmod(j,count)
+            x=L+cell*k
+            top=y+dy*(r+.5)
+            color=DOM[n['domain']]['color']
+            self.dot(x+2.7,top-3,2.6,color)
+            start=11
+            if self.p.item['from']!=self.p.item['to']:
+                self.text(x+11,top,str(n['year'] or '跨期'),8.4,'Body',MUTED)
+                start=35
+            self.text(x+start,top,n['name'],10.2,'Medium',color,cell-start-35)
+            self.text(x+cell-13,top,LOC[key(n)],8.6,'Medium',MUTED,align='right')
+            self.link(key(n),x,top-11,cell-12,14)
+        if BOTTOM-y-dy*count>110:
+            self.nearby(ns,y+dy*count+11)
+
+    def eras(self):
+        o=self.p.item
+        self.appendix_top('附一　'+era(o),'time')
+        y=self.analysis(o,158,11.15,18.2,6.4)
+        self.text(L,y+13,('年份　 / 　' if o['from']!=o['to'] else '')+'概念　 / 　正文页码',9.3,'Medium',MUTED)
+        self.era_nodes(y+37)
+
+    def era_extra(self):
+        o=self.p.item
+        self.banner('附一　 / 　'+era(o)+'　'+o['title'],('年份   /   ' if o['from']!=o['to'] else '')+'概念   /   正文页码',BLUE,'eras-'+o['id'])
+        self.text(L,99,o['title']+'　·　续',23,'Heading',BLUE)
+        self.era_nodes(145)
+# --------------------------------------------------------------
+
+    def tours(self):
+        o=self.p.item
+        self.appendix_top('附二　问题路线','tour')
+        y=self.analysis(o,152,10.55,15.9,3.7)
+        steps=o['steps']
+        start=y+9
+        step=min(43.5,(BOTTOM-start+4)/len(steps))
+        self.check(step>=30,'journey spacing',step,o['title'])
+        for i,s in enumerate(steps):
+            n=N[s['node']]
+            color=DOM[n['domain']]['color']
+            y=start+step*i
+            self.line(L,y,R,y)
+            self.text(L,y+14,f'{i+1:02d}',9,'Medium',color)
+            self.text(L+23,y+14,n['name'],10.45,'Medium',color,134)
+            self.text(L+23,y+26.5,s['relation'],8.55,'Body',MUTED,132)
+            self.text(R,y+17,LOC[key(n)],9.7,'Medium',color,align='right')
+            self.para(L+167,y+13.4,s['note'],CW-198,9.85,13.45,INK,maxlines=2)
+            self.link(key(n),L,y+1,CW,step-2)
+
+    def comparisons(self):
+        o=self.p.item
+        self.appendix_top('附三　概念对照','compare')
+        y=self.analysis(o,154,10.7,16.5,4)+9
+        offsets=[0,103,231,364,CW]
+        self.rect(L,y,CW,28,light(BLUE,.1))
+        for i,label in enumerate(o['columns']):
+            self.text(L+offsets[i]+6,y+18,label,10.25,'Medium',BLUE,offsets[i+1]-offsets[i]-11)
+        y+=28
+        for size in (10.35,10.1,9.85,9.6,9.35):
+            lead=size*1.54
+            heights=[max([42]+[len(split(value,offsets[j+1]-offsets[j]-11,size))*lead+11 for j,value in enumerate(row['values'],1)]) for row in o['rows']]
+            if y+sum(heights)<=BOTTOM+5:break
+        self.check(y+sum(heights)<=BOTTOM+5,'table too tall',y,heights)
+        extra=max(0,min(9,(BOTTOM-y-sum(heights))/len(heights)))
+        for row,height in zip(o['rows'],heights):
+            self.text(L+6,y+17,row['title'],10.4,'Medium',BLUE,89)
+            for k,nid in enumerate(row['nodes']):
+                n=N[nid]
+                self.text(L+6+k*26,y+33,NUM(n),8.8,'Medium',RUST,link=key(n))
+            for j,value in enumerate(row['values'],1):
+                self.para(L+offsets[j]+6,y+17,value,offsets[j+1]-offsets[j]-11,size,lead)
+            y+=height+extra
+            self.line(L,y,R,y)
+        if y+26<BOTTOM:
+            self.text(L,y+23,'首列下方的编号可直接跳到相应概念。',9.4,'Body',MUTED)
+
+    def labs(self):
+        lab=self.p.item
+        self.appendix_top('附四　动手实验','lab')
+        y=self.para(L,161,lab['notes'],CW,11.25,18.8)
+        y=max(y+12,232)
+        initial,trial=lab['initial'],lab['trial']
+        self.rect(L,y,CW,30,light(BLUE,.09))
+        for x,t in [(L+12,'设置与结果'),(L+207,'初始条件'),(L+357,'一组对照')]:
+            self.text(x,y+20,t,10.5,'Medium',BLUE)
+        y+=30
+        for kind in ['inputs','metrics']:
+            step=25 if kind=='inputs' else 29
+            if kind=='metrics':
+                self.line(L,y,R,y,BLUE,1)
+            for (name,a),(label,b) in zip(initial[kind],trial[kind]):
+                self.check(label==name,'mismatched lab labels',name,label)
+                y+=step
+                self.text(L+12,y-7,name,10.35,'Medium' if kind=='metrics' else 'Body',BLUE if kind=='metrics' else INK,185)
+                self.text(L+207,y-7,a,11,'Body',INK,139)
+                self.text(L+357,y-7,b,11,'Medium' if a!=b else 'Body',RUST if a!=b else MUTED,135)
+                self.line(L,y,R,y,light(BLUE,.17))
+        y+=25
+        for name,case in [('初始推算',initial),('对照推算',trial)]:
+            if case is trial and initial['formula']==trial['formula']:continue
+            self.text(L,y,name,9.5,'Medium',BLUE)
+            for line in case['formula']:
+                self.text(L+65,y,line,10.45,'Body',INK,CW-65)
+                y+=16
+            y+=6
+        y+=9
+        end=self.para(L+66,y,lab['observation'],CW-66,11.1,18.25)
+        self.text(L,y,'对照解读',10,'Medium',RUST)
+        y=end+10
+        self.text(L,y,'边界',10,'Medium',MUTED)
+        end=self.para(L+66,y,lab['limit'],CW-66,10.7,17.2,MUTED)
+        self.check(end<=BOTTOM-30,'lab overflow',lab['title'],end)
+        self.line(L,745,R,745)
+        self.text(L,770,'回看概念',9.8,'Medium',BLUE)
+        x=L+66
+        for nid in lab['nodes']:
+            n=N[nid]
+            x+=self.text(x,770,NUM(n),10.1,'Medium',DOM[n['domain']]['color'],link=key(n))+15
+        self.text(R,770,'打开在线实验   ↗',10,'Medium',BLUE,align='right',link=URL+'#lab/'+lab['id'])
+
+    def matrix(self):
+        years=range(2017,1+int(db['asOf'][:4]))
+        self.banner('附五　 / 　模型谱系','代表资料   /   2017 - '+db['asOf'][:4])
+        self.text(L,85,'模型谱系',26,'Heading',BLUE,link=URL+'#lineage')
+        self.text(R,83,'查看在线谱系   ↗',10,'Medium',RUST,align='right',link=URL+'#lineage')
+        self.text(L,108,'点击组名读分析，点击行名查技术变化。圆点按资料年份定位，数字表示同年有多份。',10.45,'Body',MUTED,CW)
+        self.text(L,131,'技术或系列',9.5,'Medium',MUTED)
+        def axis(year):
+            return L+141+(year-2017)*(CW-180)/(len(years)-1)
+        for year in years:
+            self.text(axis(year),131,year,9.3,'Medium',MUTED,align='center')
+        self.text(R,131,'页码',9,'Medium',MUTED,align='right')
+        top=139
+        for i,area in enumerate(self.p.chunk):
+            color=db['domains'][[3,0,4,5,7,8,1,6][i]]['color']
+            dest='lineages-'+area['id']
+            self.rect(L,top,CW,17,light(color,.085))
+            self.text(L+6,top+12,f"{i+1:02d}　"+area['title'],10.15,'Medium',color)
+            self.text(R-4,top+12,LOC[dest],9.4,'Medium',color,align='right')
+            self.link(dest,L,top,CW,17)
+            top+=18
+            for lane in area['lanes']:
+                dest='lane-'+lane['id']
+                self.text(L+9,top+10.1,lane['title'],9.15,'Body',INK,115)
+                self.text(R-4,top+10.1,LOC[dest],8.7,'Medium',color,align='right')
+                self.link(dest,L+5,top,119,13)
+                self.link(dest,R-28,top,28,13)
+                self.line(axis(2017)-12,top+6.8,axis(years[-1])+12,top+6.8,light(BLUE,.185),.35)
+                for year in years:
+                    x=axis(year)
+                    pts=[p for p in lane['points'] if p['year']==year]
+                    if pts:
+                        self.dot(x,top+6.8,2.5 if len(pts)==1 else 5.45,color)
+                        if len(pts)>1:
+                            self.text(x,top+9.65,len(pts),7.5,'Medium','#ffffff',align='center')
+                        self.link('pub-'+pts[0]['ref'],x-13,top,26,13)
+                top+=12.95
+            top+=2
+        self.text(L,785,'同一行可以包含不同团队的研究。空白表示未选入资料，先后顺序不能证明权重的继承关系。',9.45,'Body',MUTED,CW)
+
+    def lineages(self):
+        o=self.p.item
+        self.appendix_top('附五　模型谱系','lineage')
+        end=self.analysis(o,164,11.65,19.5,7.5)
+        top=max(452,end+21)
+        lanes=o['lanes']
+        step=min(78,(BOTTOM-top)/len(lanes))
+        self.check(step>=44,'lineage spacing',step)
+        for i,lane in enumerate(lanes):
+            y=top+step*i
+            points=lane['points']
+            label=f"{points[0]['year']} - {points[-1]['year']}" if points[0]['year']!=points[-1]['year'] else f"{points[0]['year']}"
+            self.line(L,y,R,y)
+            self.linked(L,y+20,lane['title'],'lane-'+lane['id'],CW,13.25,'Heading')
+            self.text(L+192,y+19,label+'　 / 　'+str(len(points))+' 份资料',9.7,'Medium',MUTED)
+            self.text(L,y+39,lane['question'],10.9,'Body',INK,CW-25)
+            if step>=65:
+                self.text(L,y+56,points[0]['name']+'　→　'+points[-1]['name'],9.5,'Body',MUTED,CW-24)
+
+    def milestones(self):
+        area=self.p.item
+        dest='lineages-'+area['id']
+        self.banner(f"附五　 / 　{self.p.index:02d}　"+area['title'],'工作与版本   /   点击名称打开在线记录',BLUE,dest)
+        self.text(L,75,'年份',9.25,'Medium',MUTED)
+        self.text(L+32,75,'工作或版本',9.25,'Medium',MUTED)
+        self.text(L+147,75,'技术变化',9.25,'Medium',MUTED)
+        self.text(R-36,75,'正文页码',9.25,'Medium',MUTED,align='right')
+        self.text(R,75,'资料',9.25,'Medium',MUTED,align='right')
+        lanes=self.p.chunk
+        total=sum(len(lane['points']) for lane in lanes)
+        y=85
+        bar=36
+        step=min(53,(BOTTOM-y-len(lanes)*bar)/total)
+        self.check(step>=29.5,'row height',step)
+        for lane in lanes:
+            self.targets['lane-'+lane['id']]=y
+            self.rect(L,y,CW,28,light(BLUE,.075))
+            self.text(L+6,y+18.4,lane['title'],12,'Heading',BLUE,129,link=dest)
+            self.text(L+147,y+17.8,lane['question'],10.15,'Body',INK,CW-153)
+            y+=bar-4
+            for p in lane['points']:
+                self.targets['pub-'+p['ref']]=y
+                dest_node=key(N[p['node']])
+                self.text(L,y+12.5,p['year'],9.05,'Body',MUTED)
+                self.text(L+32,y+12.5,p['name'],10.15,'Medium',BLUE,109,link=URL+'#lineage/'+area['id']+'/'+p['ref'])
+                self.para(L+147,y+12.5,p['note'],CW-147-72,10.05 if step<34 else 10.55,
+                          min(16.9,step*.435),maxlines=2)
+                self.text(R-36,y+12.5,LOC[dest_node],10.1,'Medium',BLUE,align='right',link=dest_node)
+                self.text(R,y+12.5,NUM(S[p['ref']]),9.65,'Medium',RUST,align='right',link='ref-'+p['ref'])
+                y+=step
+                self.line(L,y-1,R,y-1,light(BLUE,.18))
+            y+=4
+
+    def sources(self):
+        chunk=self.p.chunk
+        self.banner('附六　 / 　资料索引',NUM(chunk[0])+' - '+NUM(chunk[-1]),BLUE,'sources')
+        self.text(L,75,'点击题名可查阅原文。版本记录、说明与模型卡以发布方披露为准。',10.3,'Body',MUTED)
+        start=95
+        step=min(40,(BOTTOM+4-start)/len(chunk))
+        for i,s in enumerate(chunk):
+            y=start+step*i
+            self.targets['ref-'+s['id']]=y
+            self.line(L,y,R,y)
+            self.text(L,y+15,NUM(s),10.45,'Medium',RUST,link=URL+'#sources/'+s['id'])
+            label=str(s['year'] or '')+'  '+s['kind']
+            self.text(L,y+28,label.strip(),8.15,'Body',MUTED,68)
+            self.para(L+79,y+14.3,s['title'],CW-79,9.85,13.3,BLUE,maxlines=2)
+            self.link(s['url'],L+77,y+2,CW-77,step-3)
+
+    def save(self):
+        for i,p in enumerate(PAGES,1):self.page(i,p)
+        self.check(self.visited==set(LOC),'missing destinations')
+        self.c.save()
+        print(len(PAGES),'pages',self.links,'links',len(LOC),'destinations')
+        print('Min. type sizes', {role: min(values) for role,values in self.sizes.items()})
+
+
+if __name__=='__main__':
+    initialize()
+    BOOK.parent.mkdir(exist_ok=True,parents=True)
+    dest=TMP / 'model-atlas.pdf'
+    Book(dest).save()
+    dest.replace(BOOK)
+    print(BOOK.name, BOOK.stat().st_size, 'bytes')

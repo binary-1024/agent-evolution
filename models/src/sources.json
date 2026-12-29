@@ -1,0 +1,5114 @@
+{
+  "a2a": {
+    "year": 2025,
+    "title": "Announcing the Agent2Agent Protocol (A2A) - Google Developers Blog",
+    "url": "https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/",
+    "kind": "官方说明"
+  },
+  "a3c": {
+    "year": 2016,
+    "title": "Asynchronous Methods for Deep Reinforcement Learning",
+    "url": "https://arxiv.org/abs/1602.01783",
+    "kind": "预印本"
+  },
+  "a56": {
+    "year": 2026,
+    "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 · Anthropic",
+    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "kind": "公告"
+  },
+  "ac": {
+    "year": 1999,
+    "title": "Actor-Critic Algorithms",
+    "url": "https://proceedings.neurips.cc/paper/1999/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html",
+    "kind": "论文"
+  },
+  "accum": {
+    "year": "",
+    "title": "Accelerate · Gradient accumulation",
+    "url": "https://huggingface.co/docs/accelerate/usage_guides/gradient_accumulation",
+    "kind": "文档"
+  },
+  "active": {
+    "year": 2009,
+    "title": "Active Learning Literature Survey",
+    "url": "https://burrsettles.com/pub/settles.activelearning.pdf",
+    "kind": "综述"
+  },
+  "ada": {
+    "year": 1997,
+    "title": "A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting",
+    "url": "https://doi.org/10.1006/jcss.1997.1504",
+    "kind": "论文"
+  },
+  "adagrad": {
+    "year": 2011,
+    "title": "Adaptive Subgradient Methods for Online Learning and Stochastic Optimization",
+    "url": "https://jmlr.org/papers/v12/duchi11a.html",
+    "kind": "论文"
+  },
+  "adam": {
+    "year": 2014,
+    "title": "Adam: A Method for Stochastic Optimization",
+    "url": "https://arxiv.org/abs/1412.6980",
+    "kind": "预印本"
+  },
+  "adamw": {
+    "year": 2017,
+    "title": "Decoupled Weight Decay Regularization",
+    "url": "https://arxiv.org/abs/1711.05101",
+    "kind": "预印本"
+  },
+  "adapters": {
+    "year": 2019,
+    "title": "Parameter-Efficient Transfer Learning for NLP",
+    "url": "https://arxiv.org/abs/1902.00751",
+    "kind": "预印本"
+  },
+  "ae": {
+    "year": 2006,
+    "title": "Reducing the Dimensionality of Data with Neural Networks",
+    "url": "https://doi.org/10.1126/science.1127647",
+    "kind": "论文"
+  },
+  "agentbuild": {
+    "year": 2024,
+    "title": "Building effective AI agents · Anthropic",
+    "url": "https://www.anthropic.com/engineering/building-effective-agents",
+    "kind": "工程"
+  },
+  "agentic": {
+    "year": 2025,
+    "title": "A Survey of Context Engineering for Large Language Models",
+    "url": "https://arxiv.org/abs/2507.13334",
+    "kind": "预印本"
+  },
+  "agentvideo": {
+    "year": 2026,
+    "title": "Introducing Agentic Video in Gemini",
+    "url": "https://deepmind.google/blog/introducing-agentic-video-in-gemini/",
+    "kind": "官方说明"
+  },
+  "aiassist": {
+    "year": 2024,
+    "title": "Self-Rewarding Language Models",
+    "url": "https://arxiv.org/abs/2401.10020",
+    "kind": "预印本"
+  },
+  "aihist": {
+    "year": 1950,
+    "title": "Computing Machinery and Intelligence",
+    "url": "https://doi.org/10.1093/mind/LIX.236.433",
+    "kind": "论文"
+  },
+  "aisource": {
+    "year": "",
+    "title": "Artificial Intelligence · A Modern Approach",
+    "url": "https://aima.cs.berkeley.edu/",
+    "kind": "教材"
+  },
+  "alex": {
+    "year": 2012,
+    "title": "ImageNet Classification with Deep Convolutional Neural Networks",
+    "url": "https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks",
+    "kind": "论文"
+  },
+  "alibi": {
+    "year": 2021,
+    "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+    "url": "https://arxiv.org/abs/2108.12409",
+    "kind": "预印本"
+  },
+  "align": {
+    "year": 2021,
+    "title": "Scaling Up Visual and Vision-Language Representation Learning With Noisy Text Supervision",
+    "url": "https://arxiv.org/abs/2102.05918",
+    "kind": "预印本"
+  },
+  "alpaca": {
+    "year": 2023,
+    "title": "Stanford Alpaca · An Instruction-following LLaMA Model",
+    "url": "https://crfm.stanford.edu/2023/03/13/alpaca.html",
+    "kind": "技术说明"
+  },
+  "alphacode": {
+    "year": 2022,
+    "title": "Competition-level code generation with AlphaCode",
+    "url": "https://doi.org/10.1126/science.abq1158",
+    "kind": "论文"
+  },
+  "alphago": {
+    "year": 2016,
+    "title": "Mastering the game of Go with deep neural networks and tree search",
+    "url": "https://doi.org/10.1038/nature16961",
+    "kind": "论文"
+  },
+  "alphagozero": {
+    "year": 2017,
+    "title": "Mastering the game of Go without human knowledge",
+    "url": "https://doi.org/10.1038/nature24270",
+    "kind": "论文"
+  },
+  "alphaproof": {
+    "year": 2024,
+    "title": "AI achieves silver-medal standard solving International Mathematical Olympiad problems — Google DeepMind",
+    "url": "https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/",
+    "kind": "官方说明"
+  },
+  "alphastar": {
+    "year": 2019,
+    "title": "Grandmaster level in StarCraft II using multi-agent reinforcement learning",
+    "url": "https://doi.org/10.1038/s41586-019-1724-z",
+    "kind": "论文"
+  },
+  "alphazero": {
+    "year": 2017,
+    "title": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm",
+    "url": "https://arxiv.org/abs/1712.01815",
+    "kind": "预印本"
+  },
+  "amp": {
+    "year": "",
+    "title": "PyTorch · Automatic Mixed Precision",
+    "url": "https://docs.pytorch.org/docs/stable/amp.html",
+    "kind": "文档"
+  },
+  "anth": {
+    "year": 2026,
+    "title": "Sharing our current approach to aligning Claude · Anthropic",
+    "url": "https://www.anthropic.com/research/aligning-claude",
+    "kind": "技术说明"
+  },
+  "arc": {
+    "year": 2019,
+    "title": "On the Measure of Intelligence",
+    "url": "https://arxiv.org/abs/1911.01547",
+    "kind": "预印本"
+  },
+  "arcnew": {
+    "year": 2025,
+    "title": "ARC-AGI-2: A New Challenge for Frontier AI Reasoning Systems",
+    "url": "https://arxiv.org/abs/2505.11831",
+    "kind": "预印本"
+  },
+  "arena": {
+    "year": 2024,
+    "title": "Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference",
+    "url": "https://arxiv.org/abs/2403.04132",
+    "kind": "预印本"
+  },
+  "assistantaxis": {
+    "year": 2026,
+    "title": "The assistant axis · Anthropic",
+    "url": "https://www.anthropic.com/research/assistant-axis",
+    "kind": "研究"
+  },
+  "astro": {
+    "year": 2026,
+    "title": "Using Claude to find a new dwarf planet candidate in public telescope data · Anthropic",
+    "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+    "kind": "研究"
+  },
+  "atari26": {
+    "year": 2026,
+    "title": "Exploring new frontiers of AI and games research — Google DeepMind",
+    "url": "https://deepmind.google/blog/from-atari-to-eve-online-building-on-15-years-of-ai-research-in-games/",
+    "kind": "研究"
+  },
+  "attnexp": {
+    "year": 2019,
+    "title": "Attention is not Explanation",
+    "url": "https://arxiv.org/abs/1902.10186",
+    "kind": "预印本"
+  },
+  "audiolm": {
+    "year": 2022,
+    "title": "AudioLM: a Language Modeling Approach to Audio Generation",
+    "url": "https://arxiv.org/abs/2209.03143",
+    "kind": "预印本"
+  },
+  "aupr": {
+    "year": 2015,
+    "title": "The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets",
+    "url": "https://doi.org/10.1371/journal.pone.0118432",
+    "kind": "论文"
+  },
+  "aurora": {
+    "year": 2025,
+    "title": "A foundation model for the Earth system",
+    "url": "https://doi.org/10.1038/s41586-025-09005-y",
+    "kind": "论文"
+  },
+  "autograd": {
+    "year": "",
+    "title": "PyTorch · Autograd mechanics",
+    "url": "https://docs.pytorch.org/docs/stable/notes/autograd.html",
+    "kind": "文档"
+  },
+  "avlm": {
+    "year": 2022,
+    "title": "Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction",
+    "url": "https://arxiv.org/abs/2201.02184",
+    "kind": "预印本"
+  },
+  "awq": {
+    "year": 2023,
+    "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+    "url": "https://arxiv.org/abs/2306.00978",
+    "kind": "预印本"
+  },
+  "axe": {
+    "year": 2026,
+    "title": "AlphaEvolve: Gemini-powered coding agent scaling impact across fields — Google DeepMind",
+    "url": "https://deepmind.google/blog/alphaevolve-impact/",
+    "kind": "官方说明"
+  },
+  "bag": {
+    "year": 1996,
+    "title": "Bagging predictors",
+    "url": "https://doi.org/10.1007/BF00058655",
+    "kind": "论文"
+  },
+  "bahdanau": {
+    "year": 2014,
+    "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+    "url": "https://arxiv.org/abs/1409.0473",
+    "kind": "预印本"
+  },
+  "baichuan": {
+    "year": 2023,
+    "title": "Baichuan 2: Open Large-scale Language Models",
+    "url": "https://arxiv.org/abs/2309.10305",
+    "kind": "预印本"
+  },
+  "bandit": {
+    "year": 2020,
+    "title": "Lattimore & Szepesvári · Bandit Algorithms",
+    "url": "https://tor-lattimore.com/downloads/book/book.pdf",
+    "kind": "教材"
+  },
+  "bart": {
+    "year": 2019,
+    "title": "BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension",
+    "url": "https://arxiv.org/abs/1910.13461",
+    "kind": "预印本"
+  },
+  "batch": {
+    "year": 2018,
+    "title": "An Empirical Model of Large-Batch Training",
+    "url": "https://arxiv.org/abs/1812.06162",
+    "kind": "预印本"
+  },
+  "bayes": {
+    "year": 1763,
+    "title": "An Essay towards Solving a Problem in the Doctrine of Chances",
+    "url": "https://doi.org/10.1098/rstl.1763.0053",
+    "kind": "论文"
+  },
+  "bayesopt": {
+    "year": 2012,
+    "title": "Practical Bayesian Optimization of Machine Learning Algorithms",
+    "url": "https://arxiv.org/abs/1206.2944",
+    "kind": "预印本"
+  },
+  "bbq": {
+    "year": 2021,
+    "title": "BBQ: A Hand-Built Bias Benchmark for Question Answering",
+    "url": "https://arxiv.org/abs/2110.08193",
+    "kind": "预印本"
+  },
+  "beam": {
+    "year": 2016,
+    "title": "Google's Neural Machine Translation System: Bridging the Gap between Human and Machine Translation",
+    "url": "https://arxiv.org/abs/1609.08144",
+    "kind": "预印本"
+  },
+  "bert": {
+    "year": 2018,
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "url": "https://arxiv.org/abs/1810.04805",
+    "kind": "预印本"
+  },
+  "bertcn": {
+    "year": 2019,
+    "title": "Pre-Training with Whole Word Masking for Chinese BERT",
+    "url": "https://arxiv.org/abs/1906.08101",
+    "kind": "预印本"
+  },
+  "bfcl": {
+    "year": "",
+    "title": "Berkeley Function Calling Leaderboard",
+    "url": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+    "kind": "基准"
+  },
+  "bfloat": {
+    "year": "",
+    "title": "Cloud TPU · The bfloat16 floating-point format",
+    "url": "https://cloud.google.com/tpu/docs/bfloat16",
+    "kind": "文档"
+  },
+  "bias": {
+    "year": 1992,
+    "title": "Neural Networks and the Bias/Variance Dilemma",
+    "url": "https://doi.org/10.1162/neco.1992.4.1.1",
+    "kind": "论文"
+  },
+  "bigbird": {
+    "year": 2020,
+    "title": "Big Bird: Transformers for Longer Sequences",
+    "url": "https://arxiv.org/abs/2007.14062",
+    "kind": "预印本"
+  },
+  "bitnet": {
+    "year": 2024,
+    "title": "The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits",
+    "url": "https://arxiv.org/abs/2402.17764",
+    "kind": "预印本"
+  },
+  "bleu": {
+    "year": 2002,
+    "title": "Bleu: a Method for Automatic Evaluation of Machine Translation",
+    "url": "https://aclanthology.org/P02-1040/",
+    "kind": "论文"
+  },
+  "blind": {
+    "year": 2026,
+    "title": "Piloting the world's first double-blind AI evaluations — Google DeepMind",
+    "url": "https://deepmind.google/blog/piloting-the-worlds-first-double-blind-ai-evaluations/",
+    "kind": "公告"
+  },
+  "blip": {
+    "year": 2022,
+    "title": "BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation",
+    "url": "https://arxiv.org/abs/2201.12086",
+    "kind": "预印本"
+  },
+  "blip2": {
+    "year": 2023,
+    "title": "BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models",
+    "url": "https://arxiv.org/abs/2301.12597",
+    "kind": "预印本"
+  },
+  "bloom": {
+    "year": 2022,
+    "title": "BLOOM: A 176B-Parameter Open-Access Multilingual Language Model",
+    "url": "https://arxiv.org/abs/2211.05100",
+    "kind": "预印本"
+  },
+  "blt": {
+    "year": 2024,
+    "title": "Byte Latent Transformer: Patches Scale Better Than Tokens",
+    "url": "https://arxiv.org/abs/2412.09871",
+    "kind": "预印本"
+  },
+  "bm25": {
+    "year": 2009,
+    "title": "The Probabilistic Relevance Framework: BM25 and Beyond",
+    "url": "https://doi.org/10.1561/1500000019",
+    "kind": "论文"
+  },
+  "bn": {
+    "year": 2015,
+    "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+    "url": "https://arxiv.org/abs/1502.03167",
+    "kind": "预印本"
+  },
+  "bnn": {
+    "year": 2003,
+    "title": "A Neural Probabilistic Language Model",
+    "url": "https://www.jmlr.org/papers/v3/bengio03a.html",
+    "kind": "论文"
+  },
+  "bnt": {
+    "year": 1986,
+    "title": "Fusion, propagation, and structuring in belief networks",
+    "url": "https://doi.org/10.1016/0004-3702(86)90072-X",
+    "kind": "论文"
+  },
+  "boids": {
+    "year": 1987,
+    "title": "Flocks, herds and schools: A distributed behavioral model",
+    "url": "https://doi.org/10.1145/37401.37406",
+    "kind": "论文"
+  },
+  "boltz": {
+    "year": 1985,
+    "title": "A learning algorithm for boltzmann machines",
+    "url": "https://doi.org/10.1016/S0364-0213(85)80012-4",
+    "kind": "论文"
+  },
+  "boost": {
+    "year": 2001,
+    "title": "Greedy function approximation: A gradient boosting machine.",
+    "url": "https://doi.org/10.1214/aos/1013203451",
+    "kind": "论文"
+  },
+  "boot": {
+    "year": 1979,
+    "title": "Bootstrap Methods: Another Look at the Jackknife",
+    "url": "https://doi.org/10.1214/aos/1176344552",
+    "kind": "论文"
+  },
+  "bp": {
+    "year": 1986,
+    "title": "Learning representations by back-propagating errors",
+    "url": "https://doi.org/10.1038/323533a0",
+    "kind": "论文"
+  },
+  "bpe": {
+    "year": 2016,
+    "title": "Neural Machine Translation of Rare Words with Subword Units",
+    "url": "https://aclanthology.org/P16-1162/",
+    "kind": "论文"
+  },
+  "brad": {
+    "year": 1952,
+    "title": "Rank analysis of incomplete block designs: THE METHOD OF PAIRED COMPARISONS",
+    "url": "https://doi.org/10.1093/biomet/39.3-4.324",
+    "kind": "论文"
+  },
+  "brier": {
+    "year": 1950,
+    "title": "Verification of forecasts expressed in terms of probability",
+    "url": "https://doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2",
+    "kind": "论文"
+  },
+  "byte": {
+    "year": 2021,
+    "title": "ByT5: Towards a token-free future with pre-trained byte-to-byte models",
+    "url": "https://arxiv.org/abs/2105.13626",
+    "kind": "预印本"
+  },
+  "c2pa2": {
+    "year": "",
+    "title": "C2PA · Content Credentials",
+    "url": "https://spec.c2pa.org/",
+    "kind": "规范"
+  },
+  "c2patext": {
+    "year": "",
+    "title": "Coalition for Content Provenance and Authenticity",
+    "url": "https://c2pa.org/",
+    "kind": "规范"
+  },
+  "c4": {
+    "year": 2021,
+    "title": "Documenting Large Webtext Corpora: A Case Study on the Colossal Clean Crawled Corpus",
+    "url": "https://arxiv.org/abs/2104.08758",
+    "kind": "预印本"
+  },
+  "cache": {
+    "year": "",
+    "title": "Transformers · Caching",
+    "url": "https://huggingface.co/docs/transformers/en/cache_explanation",
+    "kind": "文档"
+  },
+  "cai": {
+    "year": 2022,
+    "title": "Constitutional AI: Harmlessness from AI Feedback",
+    "url": "https://arxiv.org/abs/2212.08073",
+    "kind": "预印本"
+  },
+  "cal": {
+    "year": 2017,
+    "title": "On Calibration of Modern Neural Networks",
+    "url": "https://arxiv.org/abs/1706.04599",
+    "kind": "预印本"
+  },
+  "cards": {
+    "year": 2018,
+    "title": "Model Cards for Model Reporting",
+    "url": "https://arxiv.org/abs/1810.03993",
+    "kind": "预印本"
+  },
+  "cartpole": {
+    "year": "",
+    "title": "Gymnasium · CartPole",
+    "url": "https://gymnasium.farama.org/environments/classic_control/cart_pole/",
+    "kind": "文档"
+  },
+  "cat": {
+    "year": 2017,
+    "title": "CatBoost: unbiased boosting with categorical features",
+    "url": "https://arxiv.org/abs/1706.09516",
+    "kind": "预印本"
+  },
+  "causal": {
+    "year": 2020,
+    "title": "Causal Inference: What If",
+    "url": "https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/",
+    "kind": "教材"
+  },
+  "cc": {
+    "year": "",
+    "title": "Common Crawl · Overview",
+    "url": "https://commoncrawl.org/overview",
+    "kind": "数据集"
+  },
+  "cepo": {
+    "year": 2024,
+    "title": "Training Language Models to Self-Correct via Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2409.12917",
+    "kind": "预印本"
+  },
+  "ceval": {
+    "year": 2023,
+    "title": "C-Eval: A Multi-Level Multi-Discipline Chinese Evaluation Suite for Foundation Models",
+    "url": "https://arxiv.org/abs/2305.08322",
+    "kind": "预印本"
+  },
+  "cfg": {
+    "year": 2022,
+    "title": "Classifier-Free Diffusion Guidance",
+    "url": "https://arxiv.org/abs/2207.12598",
+    "kind": "预印本"
+  },
+  "chatdoc": {
+    "year": "",
+    "title": "Transformers · Chat templates",
+    "url": "https://huggingface.co/docs/transformers/en/chat_templating",
+    "kind": "文档"
+  },
+  "chatglm": {
+    "year": 2024,
+    "title": "ChatGLM: A Family of Large Language Models from GLM-130B to GLM-4 All Tools",
+    "url": "https://arxiv.org/abs/2406.12793",
+    "kind": "预印本"
+  },
+  "chattools": {
+    "year": "",
+    "title": "Transformers · Tool use in chat templates",
+    "url": "https://huggingface.co/docs/transformers/en/chat_extras",
+    "kind": "文档"
+  },
+  "checkpoint": {
+    "year": 2016,
+    "title": "Training Deep Nets with Sublinear Memory Cost",
+    "url": "https://arxiv.org/abs/1604.06174",
+    "kind": "预印本"
+  },
+  "chin": {
+    "year": 2022,
+    "title": "Training Compute-Optimal Large Language Models",
+    "url": "https://arxiv.org/abs/2203.15556",
+    "kind": "预印本"
+  },
+  "chunk": {
+    "year": 2023,
+    "title": "SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills",
+    "url": "https://arxiv.org/abs/2308.16369",
+    "kind": "预印本"
+  },
+  "circuit": {
+    "year": 2025,
+    "title": "Circuit Tracing: Revealing Computational Graphs in Language Models",
+    "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+    "kind": "研究"
+  },
+  "classweight": {
+    "year": "",
+    "title": "scikit-learn · Class weighting",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.utils.class_weight.compute_class_weight.html",
+    "kind": "文档"
+  },
+  "claude3": {
+    "year": 2024,
+    "title": "Introducing the next generation of Claude · Anthropic",
+    "url": "https://www.anthropic.com/news/claude-3-family",
+    "kind": "公告"
+  },
+  "claudeold": {
+    "year": 2023,
+    "title": "Introducing Claude · Anthropic",
+    "url": "https://www.anthropic.com/news/introducing-claude",
+    "kind": "官方说明"
+  },
+  "clip": {
+    "year": 2021,
+    "title": "Learning Transferable Visual Models From Natural Language Supervision",
+    "url": "https://arxiv.org/abs/2103.00020",
+    "kind": "预印本"
+  },
+  "cmmlu": {
+    "year": 2023,
+    "title": "CMMLU: Measuring massive multitask language understanding in Chinese",
+    "url": "https://arxiv.org/abs/2306.09212",
+    "kind": "预印本"
+  },
+  "cnn": {
+    "year": 1980,
+    "title": "Neocognitron: A self-organizing neural network model for a mechanism of pattern recognition unaffected by shift in position",
+    "url": "https://doi.org/10.1007/BF00344251",
+    "kind": "论文"
+  },
+  "cnn1": {
+    "year": 2014,
+    "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+    "url": "https://arxiv.org/abs/1409.1556",
+    "kind": "预印本"
+  },
+  "coco": {
+    "year": 2024,
+    "title": "Training Large Language Models to Reason in a Continuous Latent Space",
+    "url": "https://arxiv.org/abs/2412.06769",
+    "kind": "预印本"
+  },
+  "code": {
+    "year": 2021,
+    "title": "Evaluating Large Language Models Trained on Code",
+    "url": "https://arxiv.org/abs/2107.03374",
+    "kind": "预印本"
+  },
+  "codebert": {
+    "year": 2020,
+    "title": "CodeBERT: A Pre-Trained Model for Programming and Natural Languages",
+    "url": "https://arxiv.org/abs/2002.08155",
+    "kind": "预印本"
+  },
+  "codeeval": {
+    "year": 2023,
+    "title": "Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation",
+    "url": "https://arxiv.org/abs/2305.01210",
+    "kind": "预印本"
+  },
+  "codellama": {
+    "year": 2023,
+    "title": "Code Llama: Open Foundation Models for Code",
+    "url": "https://arxiv.org/abs/2308.12950",
+    "kind": "预印本"
+  },
+  "codeopt": {
+    "year": "",
+    "title": "PyTorch · Optimization algorithms and schedulers",
+    "url": "https://docs.pytorch.org/docs/stable/optim.html",
+    "kind": "文档"
+  },
+  "cog": {
+    "year": 2024,
+    "title": "CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer",
+    "url": "https://arxiv.org/abs/2408.06072",
+    "kind": "预印本"
+  },
+  "cohere2026": {
+    "year": 2026,
+    "title": "Introducing Command A+ · Cohere",
+    "url": "https://cohere.com/blog/command-a-plus",
+    "kind": "官方说明"
+  },
+  "coherecommand": {
+    "year": 2025,
+    "title": "Introducing Command A: Max performance, minimal compute · Cohere Blog",
+    "url": "https://cohere.com/blog/command-a",
+    "kind": "官方说明"
+  },
+  "colbert": {
+    "year": 2020,
+    "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+    "url": "https://arxiv.org/abs/2004.12832",
+    "kind": "预印本"
+  },
+  "collapse": {
+    "year": 2024,
+    "title": "AI models collapse when trained on recursively generated data",
+    "url": "https://doi.org/10.1038/s41586-024-07566-y",
+    "kind": "论文"
+  },
+  "colpali": {
+    "year": 2024,
+    "title": "ColPali: Efficient Document Retrieval with Vision Language Models",
+    "url": "https://arxiv.org/abs/2407.01449",
+    "kind": "预印本"
+  },
+  "compdoc": {
+    "year": 2024,
+    "title": "Computer use, Claude 3.5 Sonnet, and Claude 3.5 Haiku · Anthropic",
+    "url": "https://www.anthropic.com/news/3-5-models-and-computer-use",
+    "kind": "官方说明"
+  },
+  "computeopt": {
+    "year": 2024,
+    "title": "Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws",
+    "url": "https://arxiv.org/abs/2401.00448",
+    "kind": "预印本"
+  },
+  "confidence": {
+    "year": 2022,
+    "title": "Language Models (Mostly) Know What They Know",
+    "url": "https://arxiv.org/abs/2207.05221",
+    "kind": "预印本"
+  },
+  "conformal": {
+    "year": 2021,
+    "title": "A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification",
+    "url": "https://arxiv.org/abs/2107.07511",
+    "kind": "预印本"
+  },
+  "consistency": {
+    "year": 2023,
+    "title": "Consistency Models",
+    "url": "https://arxiv.org/abs/2303.01469",
+    "kind": "预印本"
+  },
+  "contextual": {
+    "year": 2024,
+    "title": "Contextual retrieval in AI systems · Anthropic",
+    "url": "https://www.anthropic.com/news/contextual-retrieval",
+    "kind": "研究"
+  },
+  "contrast": {
+    "year": 2022,
+    "title": "A Contrastive Framework for Neural Text Generation",
+    "url": "https://arxiv.org/abs/2202.06417",
+    "kind": "预印本"
+  },
+  "controlnet": {
+    "year": 2023,
+    "title": "Adding Conditional Control to Text-to-Image Diffusion Models",
+    "url": "https://arxiv.org/abs/2302.05543",
+    "kind": "预印本"
+  },
+  "cosine": {
+    "year": 2016,
+    "title": "SGDR: Stochastic Gradient Descent with Warm Restarts",
+    "url": "https://arxiv.org/abs/1608.03983",
+    "kind": "预印本"
+  },
+  "cot": {
+    "year": 2022,
+    "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "url": "https://arxiv.org/abs/2201.11903",
+    "kind": "预印本"
+  },
+  "cpo": {
+    "year": 2017,
+    "title": "Constrained Policy Optimization",
+    "url": "https://arxiv.org/abs/1705.10528",
+    "kind": "预印本"
+  },
+  "cql": {
+    "year": 2020,
+    "title": "Conservative Q-Learning for Offline Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2006.04779",
+    "kind": "预印本"
+  },
+  "crag": {
+    "year": 2024,
+    "title": "Corrective Retrieval Augmented Generation",
+    "url": "https://arxiv.org/abs/2401.15884",
+    "kind": "预印本"
+  },
+  "crf": {
+    "year": 2001,
+    "title": "Conditional Random Fields",
+    "url": "https://repository.upenn.edu/handle/20.500.14332/6188",
+    "kind": "论文"
+  },
+  "crftutorial": {
+    "year": 2010,
+    "title": "An Introduction to Conditional Random Fields",
+    "url": "https://arxiv.org/abs/1011.4088",
+    "kind": "预印本"
+  },
+  "crossloss": {
+    "year": "",
+    "title": "PyTorch · CrossEntropyLoss",
+    "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html",
+    "kind": "文档"
+  },
+  "ctc": {
+    "year": 2006,
+    "title": "Connectionist temporal classification: labelling unsegmented sequence data with recurrent neural networks",
+    "url": "https://doi.org/10.1145/1143844.1143891",
+    "kind": "论文"
+  },
+  "curiosity": {
+    "year": 2017,
+    "title": "Curiosity-driven Exploration by Self-supervised Prediction",
+    "url": "https://arxiv.org/abs/1705.05363",
+    "kind": "预印本"
+  },
+  "curric": {
+    "year": 2009,
+    "title": "Curriculum learning",
+    "url": "https://doi.org/10.1145/1553374.1553380",
+    "kind": "论文"
+  },
+  "cv": {
+    "year": 1974,
+    "title": "Cross-Validatory Choice and Assessment of Statistical Predictions",
+    "url": "https://doi.org/10.1111/j.2517-6161.1974.tb00994.x",
+    "kind": "论文"
+  },
+  "dagger": {
+    "year": 2010,
+    "title": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",
+    "url": "https://arxiv.org/abs/1011.0686",
+    "kind": "预印本"
+  },
+  "dalle": {
+    "year": 2021,
+    "title": "Zero-Shot Text-to-Image Generation",
+    "url": "https://arxiv.org/abs/2102.12092",
+    "kind": "预印本"
+  },
+  "dapo": {
+    "year": 2025,
+    "title": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
+    "url": "https://arxiv.org/abs/2503.14476",
+    "kind": "预印本"
+  },
+  "dapt": {
+    "year": 2020,
+    "title": "Don't Stop Pretraining: Adapt Language Models to Domains and Tasks",
+    "url": "https://arxiv.org/abs/2004.10964",
+    "kind": "预印本"
+  },
+  "dare": {
+    "year": 2023,
+    "title": "Language Models are Super Mario: Absorbing Abilities from Homologous Models as a Free Lunch",
+    "url": "https://arxiv.org/abs/2311.03099",
+    "kind": "预印本"
+  },
+  "dartmouth": {
+    "year": 1955,
+    "title": "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence",
+    "url": "https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html",
+    "kind": "研究"
+  },
+  "data": {
+    "year": 2023,
+    "title": "Scaling Data-Constrained Language Models",
+    "url": "https://arxiv.org/abs/2305.16264",
+    "kind": "预印本"
+  },
+  "datacomp": {
+    "year": 2024,
+    "title": "DataComp-LM: In search of the next generation of training sets for language models",
+    "url": "https://arxiv.org/abs/2406.11794",
+    "kind": "预印本"
+  },
+  "datawall": {
+    "year": 2022,
+    "title": "Will we run out of data? Limits of LLM scaling based on human-generated data",
+    "url": "https://arxiv.org/abs/2211.04325",
+    "kind": "预印本"
+  },
+  "dbn": {
+    "year": 2006,
+    "title": "A Fast Learning Algorithm for Deep Belief Nets",
+    "url": "https://doi.org/10.1162/neco.2006.18.7.1527",
+    "kind": "论文"
+  },
+  "dbscan": {
+    "year": 1996,
+    "title": "A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise",
+    "url": "https://cdn.aaai.org/KDD/1996/KDD96-037.pdf",
+    "kind": "论文"
+  },
+  "ddiloco": {
+    "year": 2026,
+    "title": "Decoupled DiLoCo: Resilient, Distributed AI Training at Scale — Google DeepMind",
+    "url": "https://deepmind.google/blog/decoupled-diloco/",
+    "kind": "公告"
+  },
+  "ddim": {
+    "year": 2020,
+    "title": "Denoising Diffusion Implicit Models",
+    "url": "https://arxiv.org/abs/2010.02502",
+    "kind": "预印本"
+  },
+  "ddp": {
+    "year": "",
+    "title": "PyTorch · Distributed Data Parallel",
+    "url": "https://docs.pytorch.org/docs/stable/notes/ddp.html",
+    "kind": "文档"
+  },
+  "ddpg": {
+    "year": 2015,
+    "title": "Continuous control with deep reinforcement learning",
+    "url": "https://arxiv.org/abs/1509.02971",
+    "kind": "预印本"
+  },
+  "ddpm": {
+    "year": 2020,
+    "title": "Denoising Diffusion Probabilistic Models",
+    "url": "https://arxiv.org/abs/2006.11239",
+    "kind": "预印本"
+  },
+  "ddqn": {
+    "year": 2015,
+    "title": "Deep Reinforcement Learning with Double Q-learning",
+    "url": "https://arxiv.org/abs/1509.06461",
+    "kind": "预印本"
+  },
+  "dedup": {
+    "year": 2021,
+    "title": "Deduplicating Training Data Makes Language Models Better",
+    "url": "https://arxiv.org/abs/2107.06499",
+    "kind": "预印本"
+  },
+  "deepdoc": {
+    "year": "",
+    "title": "Claude models · Overview",
+    "url": "https://docs.anthropic.com/en/docs/about-claude/models/overview",
+    "kind": "文档"
+  },
+  "deepspeed": {
+    "year": "",
+    "title": "DeepSpeed · ZeRO",
+    "url": "https://www.deepspeed.ai/tutorials/zero/",
+    "kind": "文档"
+  },
+  "default": {
+    "year": 2024,
+    "title": "The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions",
+    "url": "https://arxiv.org/abs/2404.13208",
+    "kind": "预印本"
+  },
+  "delta": {
+    "year": 2024,
+    "title": "Gated Delta Networks: Improving Mamba2 with Delta Rule",
+    "url": "https://arxiv.org/abs/2412.06464",
+    "kind": "预印本"
+  },
+  "dextrous": {
+    "year": 2023,
+    "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+    "url": "https://arxiv.org/abs/2304.13705",
+    "kind": "预印本"
+  },
+  "diffearly": {
+    "year": 2015,
+    "title": "Deep Unsupervised Learning using Nonequilibrium Thermodynamics",
+    "url": "https://arxiv.org/abs/1503.03585",
+    "kind": "预印本"
+  },
+  "diffgem": {
+    "year": 2026,
+    "title": "Introducing DiffusionGemma",
+    "url": "https://deepmind.google/blog/diffusiongemma-4x-faster-text-generation/",
+    "kind": "公告"
+  },
+  "diffmodel": {
+    "year": 2026,
+    "title": "A \"diff\" tool for AI models · Anthropic",
+    "url": "https://www.anthropic.com/research/diff-tool",
+    "kind": "研究"
+  },
+  "diffpriv": {
+    "year": 2006,
+    "title": "Calibrating Noise to Sensitivity in Private Data Analysis",
+    "url": "https://doi.org/10.1007/11681878_14",
+    "kind": "论文"
+  },
+  "diloco": {
+    "year": 2023,
+    "title": "DiLoCo: Distributed Low-Communication Training of Language Models",
+    "url": "https://arxiv.org/abs/2311.08105",
+    "kind": "预印本"
+  },
+  "dino": {
+    "year": 2021,
+    "title": "Emerging Properties in Self-Supervised Vision Transformers",
+    "url": "https://arxiv.org/abs/2104.14294",
+    "kind": "预印本"
+  },
+  "dino3": {
+    "year": 2025,
+    "title": "DINOv3",
+    "url": "https://arxiv.org/abs/2508.10104",
+    "kind": "预印本"
+  },
+  "distdqn": {
+    "year": 2017,
+    "title": "A Distributional Perspective on Reinforcement Learning",
+    "url": "https://arxiv.org/abs/1707.06887",
+    "kind": "预印本"
+  },
+  "distill": {
+    "year": 2015,
+    "title": "Distilling the Knowledge in a Neural Network",
+    "url": "https://arxiv.org/abs/1503.02531",
+    "kind": "预印本"
+  },
+  "dit": {
+    "year": 2022,
+    "title": "Scalable Diffusion Models with Transformers",
+    "url": "https://arxiv.org/abs/2212.09748",
+    "kind": "预印本"
+  },
+  "dl2": {
+    "year": "",
+    "title": "Dive into Deep Learning",
+    "url": "https://d2l.ai/",
+    "kind": "教材"
+  },
+  "dlbook": {
+    "year": 2016,
+    "title": "Deep Learning · Goodfellow, Bengio & Courville",
+    "url": "https://www.deeplearningbook.org/",
+    "kind": "教材"
+  },
+  "dmoe": {
+    "year": 2024,
+    "title": "DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models",
+    "url": "https://arxiv.org/abs/2401.06066",
+    "kind": "预印本"
+  },
+  "docdp": {
+    "year": "",
+    "title": "Opacus · Introduction to advanced features",
+    "url": "https://opacus.ai/tutorials/intro_to_advanced_features",
+    "kind": "文档"
+  },
+  "docvqa": {
+    "year": 2020,
+    "title": "DocVQA: A Dataset for VQA on Document Images",
+    "url": "https://arxiv.org/abs/2007.00398",
+    "kind": "预印本"
+  },
+  "dolma": {
+    "year": 2024,
+    "title": "Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research",
+    "url": "https://arxiv.org/abs/2402.00159",
+    "kind": "预印本"
+  },
+  "domain": {
+    "year": 2023,
+    "title": "DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining",
+    "url": "https://arxiv.org/abs/2305.10429",
+    "kind": "预印本"
+  },
+  "donut": {
+    "year": 2021,
+    "title": "OCR-free Document Understanding Transformer",
+    "url": "https://arxiv.org/abs/2111.15664",
+    "kind": "预印本"
+  },
+  "dora": {
+    "year": 2024,
+    "title": "DoRA: Weight-Decomposed Low-Rank Adaptation",
+    "url": "https://arxiv.org/abs/2402.09353",
+    "kind": "预印本"
+  },
+  "dorahelper": {
+    "year": "",
+    "title": "PEFT · LoRA and DoRA",
+    "url": "https://huggingface.co/docs/peft/en/developer_guides/lora",
+    "kind": "文档"
+  },
+  "dp": {
+    "year": 2023,
+    "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+    "url": "https://arxiv.org/abs/2303.04137",
+    "kind": "预印本"
+  },
+  "dpo": {
+    "year": 2023,
+    "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+    "url": "https://arxiv.org/abs/2305.18290",
+    "kind": "预印本"
+  },
+  "dpodoc": {
+    "year": "",
+    "title": "TRL · DPO trainer",
+    "url": "https://huggingface.co/docs/trl/en/dpo_trainer",
+    "kind": "文档"
+  },
+  "dpr": {
+    "year": 2020,
+    "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+    "url": "https://arxiv.org/abs/2004.04906",
+    "kind": "预印本"
+  },
+  "dprivacy": {
+    "year": 2014,
+    "title": "The Algorithmic Foundations of Differential Privacy",
+    "url": "https://doi.org/10.1561/0400000042",
+    "kind": "论文"
+  },
+  "dqn": {
+    "year": 2013,
+    "title": "Playing Atari with Deep Reinforcement Learning",
+    "url": "https://arxiv.org/abs/1312.5602",
+    "kind": "预印本"
+  },
+  "dqn2": {
+    "year": 2015,
+    "title": "Human-level control through deep reinforcement learning",
+    "url": "https://doi.org/10.1038/nature14236",
+    "kind": "论文"
+  },
+  "dream3": {
+    "year": 2023,
+    "title": "Mastering Diverse Domains through World Models",
+    "url": "https://arxiv.org/abs/2301.04104",
+    "kind": "预印本"
+  },
+  "dreambooth": {
+    "year": 2022,
+    "title": "DreamBooth: Fine Tuning Text-to-Image Diffusion Models for Subject-Driven Generation",
+    "url": "https://arxiv.org/abs/2208.12242",
+    "kind": "预印本"
+  },
+  "dreamer": {
+    "year": 2019,
+    "title": "Dream to Control: Learning Behaviors by Latent Imagination",
+    "url": "https://arxiv.org/abs/1912.01603",
+    "kind": "预印本"
+  },
+  "drgrpo": {
+    "year": 2025,
+    "title": "Understanding R1-Zero-Like Training: A Critical Perspective",
+    "url": "https://arxiv.org/abs/2503.20783",
+    "kind": "预印本"
+  },
+  "dropout": {
+    "year": 2014,
+    "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+    "url": "https://jmlr.org/papers/v15/srivastava14a.html",
+    "kind": "论文"
+  },
+  "ds1": {
+    "year": 2024,
+    "title": "DeepSeek LLM: Scaling Open-Source Language Models with Longtermism",
+    "url": "https://arxiv.org/abs/2401.02954",
+    "kind": "预印本"
+  },
+  "ds4": {
+    "year": 2026,
+    "title": "deepseek-ai/DeepSeek-V4-Pro · Model card",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+    "kind": "模型卡"
+  },
+  "ds41": {
+    "year": 2026,
+    "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214 · Model card",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "kind": "模型卡"
+  },
+  "ds41news": {
+    "year": 2026,
+    "title": "DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort · DeepSeek API Docs",
+    "url": "https://api-docs.deepseek.com/news/news261214/",
+    "kind": "公告"
+  },
+  "ds4news": {
+    "year": 2026,
+    "title": "DeepSeek V4 Preview Release · DeepSeek API Docs",
+    "url": "https://api-docs.deepseek.com/news/news260424/",
+    "kind": "公告"
+  },
+  "dsa": {
+    "year": 2025,
+    "title": "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention",
+    "url": "https://arxiv.org/abs/2502.11089",
+    "kind": "预印本"
+  },
+  "dsch": {
+    "year": 2026,
+    "title": "DeepSeek · API Change Log",
+    "url": "https://api-docs.deepseek.com/updates/",
+    "kind": "版本记录"
+  },
+  "dscoder": {
+    "year": 2024,
+    "title": "DeepSeek-Coder: When the Large Language Model Meets Programming -- The Rise of Code Intelligence",
+    "url": "https://arxiv.org/abs/2401.14196",
+    "kind": "预印本"
+  },
+  "dspark": {
+    "year": 2026,
+    "title": "deepseek-ai/DeepSeek-V4-Flash-DSpark · Model card",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-DSpark",
+    "kind": "模型卡"
+  },
+  "dspec": {
+    "year": 2026,
+    "title": "DeepSpec · DeepSeek speculative decoding",
+    "url": "https://github.com/deepseek-ai/DeepSpec",
+    "kind": "仓库"
+  },
+  "dsv2": {
+    "year": 2024,
+    "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
+    "url": "https://arxiv.org/abs/2405.04434",
+    "kind": "预印本"
+  },
+  "dsv3": {
+    "year": 2024,
+    "title": "DeepSeek-V3 Technical Report",
+    "url": "https://arxiv.org/abs/2412.19437",
+    "kind": "预印本"
+  },
+  "dsv32": {
+    "year": 2025,
+    "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models",
+    "url": "https://arxiv.org/abs/2512.02556",
+    "kind": "预印本"
+  },
+  "dt": {
+    "year": 2021,
+    "title": "Decision Transformer: Reinforcement Learning via Sequence Modeling",
+    "url": "https://arxiv.org/abs/2106.01345",
+    "kind": "预印本"
+  },
+  "duel": {
+    "year": 2015,
+    "title": "Dueling Network Architectures for Deep Reinforcement Learning",
+    "url": "https://arxiv.org/abs/1511.06581",
+    "kind": "预印本"
+  },
+  "dutch": {
+    "year": 2023,
+    "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+    "url": "https://arxiv.org/abs/2310.01798",
+    "kind": "预印本"
+  },
+  "dyna": {
+    "year": 1991,
+    "title": "Dyna, an integrated architecture for learning, planning, and reacting",
+    "url": "https://doi.org/10.1145/122344.122377",
+    "kind": "论文"
+  },
+  "eagle": {
+    "year": 2024,
+    "title": "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty",
+    "url": "https://arxiv.org/abs/2401.15077",
+    "kind": "预印本"
+  },
+  "eagle3": {
+    "year": 2025,
+    "title": "EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test",
+    "url": "https://arxiv.org/abs/2503.01840",
+    "kind": "预印本"
+  },
+  "early": {
+    "year": 2016,
+    "title": "Deep Learning · Regularization for Deep Learning",
+    "url": "https://www.deeplearningbook.org/contents/regularization.html",
+    "kind": "教材"
+  },
+  "efficientnet": {
+    "year": 2019,
+    "title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
+    "url": "https://arxiv.org/abs/1905.11946",
+    "kind": "预印本"
+  },
+  "ela": {
+    "year": 2024,
+    "title": "Language models scale reliably with over-training and on downstream tasks",
+    "url": "https://arxiv.org/abs/2403.08540",
+    "kind": "预印本"
+  },
+  "electra": {
+    "year": 2020,
+    "title": "ELECTRA: Pre-training Text Encoders as Discriminators Rather Than Generators",
+    "url": "https://arxiv.org/abs/2003.10555",
+    "kind": "预印本"
+  },
+  "eliza": {
+    "year": 1966,
+    "title": "ELIZA—A Computer Program For the Study of Natural Language Communication Between Man and Machine",
+    "url": "https://doi.org/10.1145/365153.365168",
+    "kind": "论文"
+  },
+  "elmo": {
+    "year": 2018,
+    "title": "Deep contextualized word representations",
+    "url": "https://arxiv.org/abs/1802.05365",
+    "kind": "预印本"
+  },
+  "em": {
+    "year": 1977,
+    "title": "Maximum Likelihood from Incomplete Data Via the EM Algorithm",
+    "url": "https://doi.org/10.1111/j.2517-6161.1977.tb01600.x",
+    "kind": "论文"
+  },
+  "embed2": {
+    "year": 2026,
+    "title": "EmbeddingGemma 2 is a best-in-class open model for natively multimodal embeddings",
+    "url": "https://deepmind.google/blog/embeddinggemma-2-an-open-lightweight-multimodal-embedding-model/",
+    "kind": "公告"
+  },
+  "emergent": {
+    "year": 2023,
+    "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+    "url": "https://arxiv.org/abs/2304.15004",
+    "kind": "预印本"
+  },
+  "emissions": {
+    "year": 2019,
+    "title": "Energy and Policy Considerations for Deep Learning in NLP",
+    "url": "https://arxiv.org/abs/1906.02243",
+    "kind": "预印本"
+  },
+  "encodec": {
+    "year": 2022,
+    "title": "High Fidelity Neural Audio Compression",
+    "url": "https://arxiv.org/abs/2210.13438",
+    "kind": "预印本"
+  },
+  "energy": {
+    "year": 2023,
+    "title": "Power Hungry Processing: Watts Driving the Cost of AI Deployment?",
+    "url": "https://arxiv.org/abs/2311.16863",
+    "kind": "预印本"
+  },
+  "engram": {
+    "year": 2026,
+    "title": "Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models",
+    "url": "https://arxiv.org/abs/2601.07372",
+    "kind": "预印本"
+  },
+  "entropy": {
+    "year": 2025,
+    "title": "The Entropy Mechanism of Reinforcement Learning for Reasoning Language Models",
+    "url": "https://arxiv.org/abs/2505.22617",
+    "kind": "预印本"
+  },
+  "erniebaidu": {
+    "year": 2019,
+    "title": "ERNIE: Enhanced Representation through Knowledge Integration",
+    "url": "https://arxiv.org/abs/1904.09223",
+    "kind": "预印本"
+  },
+  "erniebe": {
+    "year": 2025,
+    "title": "baidu/ERNIE-4.5-21B-A3B-PT · Model card",
+    "url": "https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-PT",
+    "kind": "模型卡"
+  },
+  "erniemm": {
+    "year": 2025,
+    "title": "baidu/ERNIE-4.5-VL-28B-A3B-PT · Model card",
+    "url": "https://huggingface.co/baidu/ERNIE-4.5-VL-28B-A3B-PT",
+    "kind": "模型卡"
+  },
+  "et": {
+    "year": 2025,
+    "title": "Logic-RL: Unleashing LLM Reasoning with Rule-Based Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2502.14768",
+    "kind": "预印本"
+  },
+  "evolve": {
+    "year": 2025,
+    "title": "AlphaEvolve: A Gemini-powered coding agent for designing advanced algorithms — Google DeepMind",
+    "url": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
+    "kind": "研究"
+  },
+  "ewc": {
+    "year": 2016,
+    "title": "Overcoming catastrophic forgetting in neural networks",
+    "url": "https://arxiv.org/abs/1612.00796",
+    "kind": "预印本"
+  },
+  "fable": {
+    "year": 2026,
+    "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2 · Anthropic",
+    "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "kind": "公告"
+  },
+  "factscore": {
+    "year": 2023,
+    "title": "FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation",
+    "url": "https://arxiv.org/abs/2305.14251",
+    "kind": "预印本"
+  },
+  "faiss": {
+    "year": 2024,
+    "title": "The Faiss library",
+    "url": "https://arxiv.org/abs/2401.08281",
+    "kind": "预印本"
+  },
+  "faith": {
+    "year": 2023,
+    "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+    "url": "https://arxiv.org/abs/2305.04388",
+    "kind": "预印本"
+  },
+  "faith2": {
+    "year": 2025,
+    "title": "Reasoning models don't always say what they think · Anthropic",
+    "url": "https://www.anthropic.com/research/reasoning-models-dont-say-think",
+    "kind": "研究"
+  },
+  "falcon": {
+    "year": 2023,
+    "title": "The Falcon Series of Open Language Models",
+    "url": "https://arxiv.org/abs/2311.16867",
+    "kind": "预印本"
+  },
+  "fastchip": {
+    "year": 2026,
+    "title": "From better models to faster inference with Etched",
+    "url": "https://openai.com/index/faster-inference-with-etched/",
+    "kind": "官方说明"
+  },
+  "fasttext": {
+    "year": 2016,
+    "title": "Enriching Word Vectors with Subword Information",
+    "url": "https://arxiv.org/abs/1607.04606",
+    "kind": "预印本"
+  },
+  "fed": {
+    "year": 2016,
+    "title": "Communication-Efficient Learning of Deep Networks from Decentralized Data",
+    "url": "https://arxiv.org/abs/1602.05629",
+    "kind": "预印本"
+  },
+  "fim": {
+    "year": 2022,
+    "title": "Efficient Training of Language Models to Fill in the Middle",
+    "url": "https://arxiv.org/abs/2207.14255",
+    "kind": "预印本"
+  },
+  "fineweb": {
+    "year": 2024,
+    "title": "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale",
+    "url": "https://arxiv.org/abs/2406.17557",
+    "kind": "预印本"
+  },
+  "fisher": {
+    "year": 1922,
+    "title": "On the mathematical foundations of theoretical statistics",
+    "url": "https://doi.org/10.1098/rsta.1922.0009",
+    "kind": "论文"
+  },
+  "fit": {
+    "year": "",
+    "title": "Diffusers · Inpainting",
+    "url": "https://huggingface.co/docs/diffusers/en/using-diffusers/inpaint",
+    "kind": "文档"
+  },
+  "fixmatch": {
+    "year": 2020,
+    "title": "FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence",
+    "url": "https://arxiv.org/abs/2001.07685",
+    "kind": "预印本"
+  },
+  "flamingo": {
+    "year": 2022,
+    "title": "Flamingo: a Visual Language Model for Few-Shot Learning",
+    "url": "https://arxiv.org/abs/2204.14198",
+    "kind": "预印本"
+  },
+  "flan": {
+    "year": 2021,
+    "title": "Finetuned Language Models Are Zero-Shot Learners",
+    "url": "https://arxiv.org/abs/2109.01652",
+    "kind": "预印本"
+  },
+  "flan2": {
+    "year": 2022,
+    "title": "Scaling Instruction-Finetuned Language Models",
+    "url": "https://arxiv.org/abs/2210.11416",
+    "kind": "预印本"
+  },
+  "flash": {
+    "year": 2022,
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "url": "https://arxiv.org/abs/2205.14135",
+    "kind": "预印本"
+  },
+  "flash2": {
+    "year": 2023,
+    "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
+    "url": "https://arxiv.org/abs/2307.08691",
+    "kind": "预印本"
+  },
+  "flash3": {
+    "year": 2024,
+    "title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision",
+    "url": "https://arxiv.org/abs/2407.08608",
+    "kind": "预印本"
+  },
+  "flash4": {
+    "year": 2026,
+    "title": "FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling",
+    "url": "https://arxiv.org/abs/2603.05451",
+    "kind": "预印本"
+  },
+  "flashdec": {
+    "year": 2023,
+    "title": "Flash-Decoding for long-context inference",
+    "url": "https://pytorch.org/blog/flash-decoding/",
+    "kind": "技术说明"
+  },
+  "flda": {
+    "year": 1936,
+    "title": "The use of multiple measurements in taxonomic problems",
+    "url": "https://doi.org/10.1111/j.1469-1809.1936.tb02137.x",
+    "kind": "论文"
+  },
+  "flimg": {
+    "year": "",
+    "title": "Diffusers · Image-to-image",
+    "url": "https://huggingface.co/docs/diffusers/en/using-diffusers/img2img",
+    "kind": "文档"
+  },
+  "flow": {
+    "year": 2015,
+    "title": "Variational Inference with Normalizing Flows",
+    "url": "https://arxiv.org/abs/1505.05770",
+    "kind": "预印本"
+  },
+  "fm": {
+    "year": 2022,
+    "title": "Flow Matching for Generative Modeling",
+    "url": "https://arxiv.org/abs/2210.02747",
+    "kind": "预印本"
+  },
+  "fno": {
+    "year": 2020,
+    "title": "Fourier Neural Operator for Parametric Partial Differential Equations",
+    "url": "https://arxiv.org/abs/2010.08895",
+    "kind": "预印本"
+  },
+  "focal": {
+    "year": 2017,
+    "title": "Focal Loss for Dense Object Detection",
+    "url": "https://arxiv.org/abs/1708.02002",
+    "kind": "预印本"
+  },
+  "forest": {
+    "year": 2001,
+    "title": "Random Forests",
+    "url": "https://doi.org/10.1023/A:1010933404324",
+    "kind": "论文"
+  },
+  "forget": {
+    "year": 2019,
+    "title": "Machine Unlearning",
+    "url": "https://arxiv.org/abs/1912.03817",
+    "kind": "预印本"
+  },
+  "foundation": {
+    "year": 2021,
+    "title": "On the Opportunities and Risks of Foundation Models",
+    "url": "https://arxiv.org/abs/2108.07258",
+    "kind": "预印本"
+  },
+  "fp8": {
+    "year": 2022,
+    "title": "FP8 Formats for Deep Learning",
+    "url": "https://arxiv.org/abs/2209.05433",
+    "kind": "预印本"
+  },
+  "frugal": {
+    "year": 2023,
+    "title": "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance",
+    "url": "https://arxiv.org/abs/2305.05176",
+    "kind": "预印本"
+  },
+  "fsdp": {
+    "year": 2023,
+    "title": "PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel",
+    "url": "https://arxiv.org/abs/2304.11277",
+    "kind": "预印本"
+  },
+  "function": {
+    "year": 2023,
+    "title": "Function calling and other API updates",
+    "url": "https://openai.com/index/function-calling-and-other-api-updates/",
+    "kind": "公告"
+  },
+  "funsearch": {
+    "year": 2024,
+    "title": "Mathematical discoveries from program search with large language models",
+    "url": "https://doi.org/10.1038/s41586-023-06924-6",
+    "kind": "论文"
+  },
+  "fuzzy": {
+    "year": 1965,
+    "title": "Fuzzy sets",
+    "url": "https://doi.org/10.1016/S0019-9958(65)90241-X",
+    "kind": "论文"
+  },
+  "fw2": {
+    "year": 2025,
+    "title": "FineWeb2: One Pipeline to Scale Them All -- Adapting Pre-Training Data Processing to Every Language",
+    "url": "https://arxiv.org/abs/2506.20920",
+    "kind": "预印本"
+  },
+  "g54": {
+    "year": 2026,
+    "title": "zai-org/GLM-5.4 · Model card",
+    "url": "https://huggingface.co/zai-org/GLM-5.4",
+    "kind": "模型卡"
+  },
+  "gae": {
+    "year": 2015,
+    "title": "High-Dimensional Continuous Control Using Generalized Advantage Estimation",
+    "url": "https://arxiv.org/abs/1506.02438",
+    "kind": "预印本"
+  },
+  "gail": {
+    "year": 2016,
+    "title": "Generative Adversarial Imitation Learning",
+    "url": "https://arxiv.org/abs/1606.03476",
+    "kind": "预印本"
+  },
+  "gan": {
+    "year": 2014,
+    "title": "Generative Adversarial Networks",
+    "url": "https://arxiv.org/abs/1406.2661",
+    "kind": "预印本"
+  },
+  "gat": {
+    "year": 2017,
+    "title": "Graph Attention Networks",
+    "url": "https://arxiv.org/abs/1710.10903",
+    "kind": "预印本"
+  },
+  "gcast": {
+    "year": 2023,
+    "title": "Learning skillful medium-range global weather forecasting",
+    "url": "https://doi.org/10.1126/science.adi2336",
+    "kind": "论文"
+  },
+  "gconfig": {
+    "year": "",
+    "title": "Transformers · Text generation configuration",
+    "url": "https://huggingface.co/docs/transformers/en/main_classes/text_generation",
+    "kind": "文档"
+  },
+  "gdp": {
+    "year": 2025,
+    "title": "GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks",
+    "url": "https://arxiv.org/abs/2510.04374",
+    "kind": "预印本"
+  },
+  "gdpnews": {
+    "year": 2025,
+    "title": "Measuring the performance of our models on real-world tasks",
+    "url": "https://openai.com/index/gdpval/",
+    "kind": "基准"
+  },
+  "gelu": {
+    "year": 2016,
+    "title": "Gaussian Error Linear Units (GELUs)",
+    "url": "https://arxiv.org/abs/1606.08415",
+    "kind": "预印本"
+  },
+  "gem15": {
+    "year": 2024,
+    "title": "Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context",
+    "url": "https://arxiv.org/abs/2403.05530",
+    "kind": "预印本"
+  },
+  "gem4": {
+    "year": 2026,
+    "title": "Gemini 4 Argon is now available for everyone",
+    "url": "https://deepmind.google/blog/introducing-gemini-4-argon/",
+    "kind": "公告"
+  },
+  "gemdec": {
+    "year": 2026,
+    "title": "Gemini Decision 2: A frontier decision model",
+    "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+    "kind": "公告"
+  },
+  "gemduo": {
+    "year": 2026,
+    "title": "Gemini Live 1 and Gemini Live Duplex 1",
+    "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+    "kind": "公告"
+  },
+  "gemgo": {
+    "year": 2026,
+    "title": "Gemini Robotics 2.5: Accelerating Physical Intelligence — Google DeepMind",
+    "url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
+    "kind": "公告"
+  },
+  "gemhel": {
+    "year": 2026,
+    "title": "Gemini Helium: fast AI for high-volume workloads",
+    "url": "https://deepmind.google/blog/introducing-gemini-helium/",
+    "kind": "公告"
+  },
+  "gemini": {
+    "year": 2023,
+    "title": "Gemini: A Family of Highly Capable Multimodal Models",
+    "url": "https://arxiv.org/abs/2312.11805",
+    "kind": "预印本"
+  },
+  "gemini25": {
+    "year": 2025,
+    "title": "Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities",
+    "url": "https://arxiv.org/abs/2507.06261",
+    "kind": "预印本"
+  },
+  "gemini2blog": {
+    "year": 2024,
+    "title": "Google introduces Gemini 2.0: A new AI model for the agentic era",
+    "url": "https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/",
+    "kind": "官方说明"
+  },
+  "gemini3blog": {
+    "year": 2025,
+    "title": "Gemini 3: Introducing the latest Gemini AI model from Google",
+    "url": "https://blog.google/products/gemini/gemini-3/",
+    "kind": "官方说明"
+  },
+  "gemma": {
+    "year": 2024,
+    "title": "Gemma: Open Models Based on Gemini Research and Technology",
+    "url": "https://arxiv.org/abs/2403.08295",
+    "kind": "预印本"
+  },
+  "gemma2": {
+    "year": 2024,
+    "title": "Gemma 2: Improving Open Language Models at a Practical Size",
+    "url": "https://arxiv.org/abs/2408.00118",
+    "kind": "预印本"
+  },
+  "gemma3": {
+    "year": 2025,
+    "title": "Gemma 3 Technical Report",
+    "url": "https://arxiv.org/abs/2503.19786",
+    "kind": "预印本"
+  },
+  "gemma4": {
+    "year": 2026,
+    "title": "Gemma 4: Our most capable open models to date",
+    "url": "https://deepmind.google/blog/gemma-4-byte-for-byte-the-most-capable-open-models/",
+    "kind": "公告"
+  },
+  "gemneon": {
+    "year": 2026,
+    "title": "Introducing Gemini 4 Neon",
+    "url": "https://deepmind.google/blog/introducing-gemini-4-neon/",
+    "kind": "公告"
+  },
+  "gemomni": {
+    "year": 2026,
+    "title": "Gemini Omni 1.2 Flash: 15-second video and lower pricing",
+    "url": "https://deepmind.google/blog/gemini-omni-12-flash-fast-and-cost-effective-with-longer-clips/",
+    "kind": "公告"
+  },
+  "gemqat": {
+    "year": 2026,
+    "title": "google/gemma-4-12B-it-qat-q4_0-unquantized · Model card",
+    "url": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-unquantized",
+    "kind": "模型卡"
+  },
+  "gencast": {
+    "year": 2025,
+    "title": "Probabilistic weather forecasting with machine learning",
+    "url": "https://doi.org/10.1038/s41586-024-08252-9",
+    "kind": "论文"
+  },
+  "generation": {
+    "year": "",
+    "title": "Transformers · Generation strategies",
+    "url": "https://huggingface.co/docs/transformers/en/generation_strategies",
+    "kind": "文档"
+  },
+  "genie": {
+    "year": 2024,
+    "title": "Genie: Generative Interactive Environments",
+    "url": "https://arxiv.org/abs/2402.15391",
+    "kind": "预印本"
+  },
+  "genie3": {
+    "year": 2025,
+    "title": "Genie 3: A new frontier for world models — Google DeepMind",
+    "url": "https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/",
+    "kind": "研究"
+  },
+  "genie4": {
+    "year": 2026,
+    "title": "Genie 4: A new generation of world simulation — Google DeepMind",
+    "url": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/",
+    "kind": "官方说明"
+  },
+  "geom": {
+    "year": 2024,
+    "title": "Solving olympiad geometry without human demonstrations",
+    "url": "https://doi.org/10.1038/s41586-023-06747-5",
+    "kind": "论文"
+  },
+  "gguf": {
+    "year": "",
+    "title": "GGUF specification",
+    "url": "https://github.com/ggml-org/ggml/blob/master/docs/gguf.md",
+    "kind": "规范"
+  },
+  "gl12": {
+    "year": 2026,
+    "title": "google/gemma-4-12B-it · Model card",
+    "url": "https://huggingface.co/google/gemma-4-12B-it",
+    "kind": "模型卡"
+  },
+  "gla": {
+    "year": 2023,
+    "title": "Gated Linear Attention Transformers with Hardware-Efficient Training",
+    "url": "https://arxiv.org/abs/2312.06635",
+    "kind": "预印本"
+  },
+  "glm0": {
+    "year": 2021,
+    "title": "GLM: General Language Model Pretraining with Autoregressive Blank Infilling",
+    "url": "https://arxiv.org/abs/2103.10360",
+    "kind": "预印本"
+  },
+  "glm5": {
+    "year": 2026,
+    "title": "GLM-5: from Vibe Coding to Agentic Engineering",
+    "url": "https://arxiv.org/abs/2602.15763",
+    "kind": "预印本"
+  },
+  "glmpaper": {
+    "year": 2025,
+    "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+    "url": "https://arxiv.org/abs/2508.06471",
+    "kind": "预印本"
+  },
+  "globws": {
+    "year": 2026,
+    "title": "A global workspace in language models · Anthropic",
+    "url": "https://www.anthropic.com/research/global-workspace",
+    "kind": "研究"
+  },
+  "glove": {
+    "year": 2014,
+    "title": "GloVe: Global Vectors for Word Representation",
+    "url": "https://aclanthology.org/D14-1162/",
+    "kind": "论文"
+  },
+  "glu": {
+    "year": 2020,
+    "title": "GLU Variants Improve Transformer",
+    "url": "https://arxiv.org/abs/2002.05202",
+    "kind": "预印本"
+  },
+  "glue": {
+    "year": 2018,
+    "title": "GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding",
+    "url": "https://arxiv.org/abs/1804.07461",
+    "kind": "预印本"
+  },
+  "glue2": {
+    "year": 2019,
+    "title": "When Does Label Smoothing Help?",
+    "url": "https://arxiv.org/abs/1906.02629",
+    "kind": "预印本"
+  },
+  "gnn": {
+    "year": 2016,
+    "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+    "url": "https://arxiv.org/abs/1609.02907",
+    "kind": "预印本"
+  },
+  "gnnexp": {
+    "year": 2017,
+    "title": "Inductive Representation Learning on Large Graphs",
+    "url": "https://arxiv.org/abs/1706.02216",
+    "kind": "预印本"
+  },
+  "gnns": {
+    "year": 2009,
+    "title": "The Graph Neural Network Model",
+    "url": "https://doi.org/10.1109/TNN.2008.2005605",
+    "kind": "论文"
+  },
+  "gpqa": {
+    "year": 2023,
+    "title": "GPQA: A Graduate-Level Google-Proof Q&A Benchmark",
+    "url": "https://arxiv.org/abs/2311.12022",
+    "kind": "预印本"
+  },
+  "gproc": {
+    "year": 2006,
+    "title": "Gaussian Processes for Machine Learning",
+    "url": "https://gaussianprocess.org/gpml/chapters/",
+    "kind": "教材"
+  },
+  "gpt2": {
+    "year": 2019,
+    "title": "Better language models and their implications",
+    "url": "https://openai.com/index/better-language-models/",
+    "kind": "公告"
+  },
+  "gpt3": {
+    "year": 2020,
+    "title": "Language Models are Few-Shot Learners",
+    "url": "https://arxiv.org/abs/2005.14165",
+    "kind": "预印本"
+  },
+  "gpt4": {
+    "year": 2023,
+    "title": "GPT-4 Technical Report",
+    "url": "https://arxiv.org/abs/2303.08774",
+    "kind": "预印本"
+  },
+  "gpt4o": {
+    "year": 2024,
+    "title": "Hello GPT-4o",
+    "url": "https://openai.com/index/hello-gpt-4o/",
+    "kind": "公告"
+  },
+  "gpt5": {
+    "year": 2025,
+    "title": "Introducing GPT-5",
+    "url": "https://openai.com/index/introducing-gpt-5/",
+    "kind": "公告"
+  },
+  "gptapi": {
+    "year": "",
+    "title": "OpenAI API models",
+    "url": "https://platform.openai.com/docs/models",
+    "kind": "文档"
+  },
+  "gptimage": {
+    "year": 2025,
+    "title": "Introducing 4o Image Generation",
+    "url": "https://openai.com/index/introducing-4o-image-generation/",
+    "kind": "官方说明"
+  },
+  "gptjactual": {
+    "year": 2021,
+    "title": "EleutherAI · GPT-J-6B",
+    "url": "https://huggingface.co/EleutherAI/gpt-j-6b",
+    "kind": "模型卡"
+  },
+  "gptn": {
+    "year": 2022,
+    "title": "GPT-NeoX-20B: An Open-Source Autoregressive Language Model",
+    "url": "https://arxiv.org/abs/2204.06745",
+    "kind": "预印本"
+  },
+  "gptpdf": {
+    "year": 2018,
+    "title": "Improving Language Understanding by Generative Pre-Training",
+    "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+    "kind": "技术报告"
+  },
+  "gptq": {
+    "year": 2022,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "url": "https://arxiv.org/abs/2210.17323",
+    "kind": "预印本"
+  },
+  "gpu": {
+    "year": "",
+    "title": "CUDA C++ Programming Guide",
+    "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html",
+    "kind": "文档"
+  },
+  "gqa": {
+    "year": 2023,
+    "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+    "url": "https://arxiv.org/abs/2305.13245",
+    "kind": "预印本"
+  },
+  "gr00t": {
+    "year": 2025,
+    "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+    "url": "https://arxiv.org/abs/2503.14734",
+    "kind": "预印本"
+  },
+  "gradient": {
+    "year": 2012,
+    "title": "On the difficulty of training Recurrent Neural Networks",
+    "url": "https://arxiv.org/abs/1211.5063",
+    "kind": "预印本"
+  },
+  "graphrag": {
+    "year": 2024,
+    "title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+    "url": "https://arxiv.org/abs/2404.16130",
+    "kind": "预印本"
+  },
+  "grdoc": {
+    "year": "",
+    "title": "TRL · GRPO trainer",
+    "url": "https://huggingface.co/docs/trl/en/grpo_trainer",
+    "kind": "文档"
+  },
+  "greenai": {
+    "year": 2019,
+    "title": "Green AI",
+    "url": "https://arxiv.org/abs/1907.10597",
+    "kind": "预印本"
+  },
+  "grob": {
+    "year": 2025,
+    "title": "Gemini Robotics: Bringing AI into the Physical World",
+    "url": "https://arxiv.org/abs/2503.20020",
+    "kind": "预印本"
+  },
+  "grok": {
+    "year": 2022,
+    "title": "Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets",
+    "url": "https://arxiv.org/abs/2201.02177",
+    "kind": "预印本"
+  },
+  "grokmodel": {
+    "year": 2024,
+    "title": "Open Release of Grok-1 · SpaceX Super Intelligence",
+    "url": "https://x.ai/news/grok-os",
+    "kind": "官方说明"
+  },
+  "groupprivacy": {
+    "year": 2025,
+    "title": "Guidelines for Evaluating Differential Privacy Guarantees · NIST",
+    "url": "https://www.nist.gov/publications/guidelines-evaluating-differential-privacy-guarantees",
+    "kind": "规范"
+  },
+  "grpo": {
+    "year": 2024,
+    "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+    "url": "https://arxiv.org/abs/2402.03300",
+    "kind": "预印本"
+  },
+  "gru": {
+    "year": 2014,
+    "title": "Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation",
+    "url": "https://arxiv.org/abs/1406.1078",
+    "kind": "预印本"
+  },
+  "gshard": {
+    "year": 2020,
+    "title": "GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding",
+    "url": "https://arxiv.org/abs/2006.16668",
+    "kind": "预印本"
+  },
+  "gspo": {
+    "year": 2025,
+    "title": "Group Sequence Policy Optimization",
+    "url": "https://arxiv.org/abs/2507.18071",
+    "kind": "预印本"
+  },
+  "gtrans": {
+    "year": 2026,
+    "title": "Gemini 3.5 Live Translate is here",
+    "url": "https://deepmind.google/blog/fluid-natural-voice-translation-with-gemini-35-live-translate/",
+    "kind": "官方说明"
+  },
+  "guse": {
+    "year": 2026,
+    "title": "Introducing computer use in Gemini 3.5 Flash",
+    "url": "https://deepmind.google/blog/introducing-computer-use-in-gemini-3-5-flash/",
+    "kind": "官方说明"
+  },
+  "halluc": {
+    "year": 2025,
+    "title": "Why Language Models Hallucinate",
+    "url": "https://arxiv.org/abs/2509.04664",
+    "kind": "预印本"
+  },
+  "harness": {
+    "year": 2025,
+    "title": "Effective harnesses for long-running agents · Anthropic",
+    "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+    "kind": "研究"
+  },
+  "hebb": {
+    "year": 1949,
+    "title": "The Organization of Behavior · Hebb (1949, reprint)",
+    "url": "https://doi.org/10.4324/9781410612403",
+    "kind": "著作"
+  },
+  "helm": {
+    "year": 2022,
+    "title": "Holistic Evaluation of Language Models",
+    "url": "https://arxiv.org/abs/2211.09110",
+    "kind": "预印本"
+  },
+  "helpful": {
+    "year": 2022,
+    "title": "Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback",
+    "url": "https://arxiv.org/abs/2204.05862",
+    "kind": "预印本"
+  },
+  "hindsight": {
+    "year": 2017,
+    "title": "Hindsight Experience Replay",
+    "url": "https://arxiv.org/abs/1707.01495",
+    "kind": "预印本"
+  },
+  "hitl": {
+    "year": "",
+    "title": "Human-in-the-loop · OpenAI Agents SDK",
+    "url": "https://openai.github.io/openai-agents-python/human_in_the_loop/",
+    "kind": "文档"
+  },
+  "hle": {
+    "year": 2025,
+    "title": "Humanity's Last Exam",
+    "url": "https://arxiv.org/abs/2501.14249",
+    "kind": "预印本"
+  },
+  "hmm": {
+    "year": 1989,
+    "title": "A tutorial on hidden Markov models and selected applications in speech recognition",
+    "url": "https://doi.org/10.1109/5.18626",
+    "kind": "论文"
+  },
+  "hnsw": {
+    "year": 2016,
+    "title": "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs",
+    "url": "https://arxiv.org/abs/1603.09320",
+    "kind": "预印本"
+  },
+  "hopfield": {
+    "year": 1982,
+    "title": "Neural networks and physical systems with emergent collective computational abilities.",
+    "url": "https://doi.org/10.1073/pnas.79.8.2554",
+    "kind": "论文"
+  },
+  "huber": {
+    "year": 1964,
+    "title": "Robust Estimation of a Location Parameter",
+    "url": "https://doi.org/10.1214/aoms/1177703732",
+    "kind": "论文"
+  },
+  "hubert": {
+    "year": 2021,
+    "title": "HuBERT: Self-Supervised Speech Representation Learning by Masked Prediction of Hidden Units",
+    "url": "https://arxiv.org/abs/2106.07447",
+    "kind": "预印本"
+  },
+  "hunyuan": {
+    "year": 2025,
+    "title": "tencent/Hunyuan-A13B-Instruct · Model card",
+    "url": "https://huggingface.co/tencent/Hunyuan-A13B-Instruct",
+    "kind": "模型卡"
+  },
+  "hybrid": {
+    "year": 2024,
+    "title": "Jamba: A Hybrid Transformer-Mamba Language Model",
+    "url": "https://arxiv.org/abs/2403.19887",
+    "kind": "预印本"
+  },
+  "hyde": {
+    "year": 2022,
+    "title": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+    "url": "https://arxiv.org/abs/2212.10496",
+    "kind": "预印本"
+  },
+  "hythink": {
+    "year": 2026,
+    "title": "tencent/Hy3-preview · Model card",
+    "url": "https://huggingface.co/tencent/Hy3-preview",
+    "kind": "模型卡"
+  },
+  "ica": {
+    "year": "",
+    "title": "scikit-learn · Manifold learning",
+    "url": "https://scikit-learn.org/stable/modules/manifold.html",
+    "kind": "文档"
+  },
+  "icl": {
+    "year": 2022,
+    "title": "What learning algorithm is in-context learning? Investigations with linear models",
+    "url": "https://arxiv.org/abs/2211.15661",
+    "kind": "预印本"
+  },
+  "idt": {
+    "year": 1986,
+    "title": "Induction of decision trees",
+    "url": "https://doi.org/10.1007/BF00116251",
+    "kind": "论文"
+  },
+  "ig": {
+    "year": 2017,
+    "title": "Axiomatic Attribution for Deep Networks",
+    "url": "https://arxiv.org/abs/1703.01365",
+    "kind": "预印本"
+  },
+  "imagenet": {
+    "year": 2009,
+    "title": "ImageNet: A large-scale hierarchical image database",
+    "url": "https://doi.org/10.1109/CVPR.2009.5206848",
+    "kind": "论文"
+  },
+  "images26": {
+    "year": 2026,
+    "title": "Introducing Images 2.6",
+    "url": "https://openai.com/index/introducing-images-2-6/",
+    "kind": "官方说明"
+  },
+  "incontext": {
+    "year": 2022,
+    "title": "Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?",
+    "url": "https://arxiv.org/abs/2202.12837",
+    "kind": "预印本"
+  },
+  "induct": {
+    "year": 2022,
+    "title": "In-context Learning and Induction Heads",
+    "url": "https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html",
+    "kind": "研究"
+  },
+  "init": {
+    "year": 2015,
+    "title": "Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification",
+    "url": "https://arxiv.org/abs/1502.01852",
+    "kind": "预印本"
+  },
+  "inject": {
+    "year": 2025,
+    "title": "Understanding prompt injections: a frontier security challenge",
+    "url": "https://openai.com/index/prompt-injections/",
+    "kind": "技术说明"
+  },
+  "inst": {
+    "year": 2023,
+    "title": "Instruction-Following Evaluation for Large Language Models",
+    "url": "https://arxiv.org/abs/2311.07911",
+    "kind": "预印本"
+  },
+  "instruct": {
+    "year": 2022,
+    "title": "Training language models to follow instructions with human feedback",
+    "url": "https://arxiv.org/abs/2203.02155",
+    "kind": "预印本"
+  },
+  "int8": {
+    "year": 2022,
+    "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+    "url": "https://arxiv.org/abs/2208.07339",
+    "kind": "预印本"
+  },
+  "inter": {
+    "year": "",
+    "title": "NIST · Confidence intervals for proportions",
+    "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+    "kind": "教材"
+  },
+  "internlm": {
+    "year": 2024,
+    "title": "InternLM2 Technical Report",
+    "url": "https://arxiv.org/abs/2403.17297",
+    "kind": "预印本"
+  },
+  "inverse": {
+    "year": 2000,
+    "title": "Algorithms for Inverse Reinforcement Learning",
+    "url": "https://ai.stanford.edu/~ang/papers/icml00-irl.pdf",
+    "kind": "论文"
+  },
+  "ipo": {
+    "year": 2023,
+    "title": "A General Theoretical Paradigm to Understand Learning from Human Preferences",
+    "url": "https://arxiv.org/abs/2310.12036",
+    "kind": "预印本"
+  },
+  "iql": {
+    "year": 2021,
+    "title": "Offline Reinforcement Learning with Implicit Q-Learning",
+    "url": "https://arxiv.org/abs/2110.06169",
+    "kind": "预印本"
+  },
+  "ir": {
+    "year": 2008,
+    "title": "Introduction to Information Retrieval",
+    "url": "https://doi.org/10.1017/CBO9780511809071",
+    "kind": "教材"
+  },
+  "irlent": {
+    "year": 2008,
+    "title": "Maximum Entropy Inverse Reinforcement Learning",
+    "url": "https://www.cs.cmu.edu/~bziebart/publications/maxentirl-bziebart.pdf",
+    "kind": "论文"
+  },
+  "it": {
+    "year": 2003,
+    "title": "Information Theory, Inference, and Learning Algorithms",
+    "url": "https://www.inference.org.uk/mackay/itila/",
+    "kind": "教材"
+  },
+  "janus": {
+    "year": 2025,
+    "title": "Janus-Pro: Unified Multimodal Understanding and Generation with Data and Model Scaling",
+    "url": "https://arxiv.org/abs/2501.17811",
+    "kind": "预印本"
+  },
+  "jelinek": {
+    "year": 1996,
+    "title": "An Empirical Study of Smoothing Techniques for Language Modeling",
+    "url": "https://aclanthology.org/P96-1041/",
+    "kind": "论文"
+  },
+  "jepa": {
+    "year": 2023,
+    "title": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture",
+    "url": "https://arxiv.org/abs/2301.08243",
+    "kind": "预印本"
+  },
+  "judge": {
+    "year": 2023,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "url": "https://arxiv.org/abs/2306.05685",
+    "kind": "预印本"
+  },
+  "judge2": {
+    "year": 2024,
+    "title": "Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators",
+    "url": "https://arxiv.org/abs/2404.04475",
+    "kind": "预印本"
+  },
+  "judgecf": {
+    "year": 2024,
+    "title": "Justice or Prejudice? Quantifying Biases in LLM-as-a-Judge",
+    "url": "https://arxiv.org/abs/2410.02736",
+    "kind": "预印本"
+  },
+  "k2": {
+    "year": 2025,
+    "title": "Kimi K2: Open Agentic Intelligence",
+    "url": "https://arxiv.org/abs/2507.20534",
+    "kind": "预印本"
+  },
+  "k25": {
+    "year": 2026,
+    "title": "Kimi K2.5: Visual Agentic Intelligence",
+    "url": "https://arxiv.org/abs/2602.02276",
+    "kind": "预印本"
+  },
+  "k31": {
+    "year": 2026,
+    "title": "moonshotai/Kimi-K3.1-Pro · Model card",
+    "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+    "kind": "模型卡"
+  },
+  "k32": {
+    "year": 2026,
+    "title": "Kimi K3.2 Flash · Cost-Efficient and Fast AI",
+    "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+    "kind": "技术报告"
+  },
+  "kivi": {
+    "year": 2024,
+    "title": "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache",
+    "url": "https://arxiv.org/abs/2402.02750",
+    "kind": "预印本"
+  },
+  "kl": {
+    "year": 1951,
+    "title": "On Information and Sufficiency",
+    "url": "https://doi.org/10.1214/aoms/1177729694",
+    "kind": "论文"
+  },
+  "kliner": {
+    "year": 2025,
+    "title": "Kimi Linear: An Expressive, Efficient Attention Architecture",
+    "url": "https://arxiv.org/abs/2510.26692",
+    "kind": "预印本"
+  },
+  "km25": {
+    "year": 2026,
+    "title": "Kimi K2.5 Tech Blog: Visual Agentic Intelligence",
+    "url": "https://www.kimi.com/blog/kimi-k2-5.html",
+    "kind": "官方说明"
+  },
+  "kmeans": {
+    "year": 1982,
+    "title": "Least squares quantization in PCM",
+    "url": "https://doi.org/10.1109/TIT.1982.1056489",
+    "kind": "论文"
+  },
+  "knn": {
+    "year": 1967,
+    "title": "Nearest neighbor pattern classification",
+    "url": "https://doi.org/10.1109/TIT.1967.1053964",
+    "kind": "论文"
+  },
+  "kto": {
+    "year": 2024,
+    "title": "KTO: Model Alignment as Prospect Theoretic Optimization",
+    "url": "https://arxiv.org/abs/2402.01306",
+    "kind": "预印本"
+  },
+  "kvquant": {
+    "year": 2024,
+    "title": "KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization",
+    "url": "https://arxiv.org/abs/2401.18079",
+    "kind": "预印本"
+  },
+  "lamda": {
+    "year": 2022,
+    "title": "LaMDA: Language Models for Dialog Applications",
+    "url": "https://arxiv.org/abs/2201.08239",
+    "kind": "预印本"
+  },
+  "language": {
+    "year": 1951,
+    "title": "Prediction and Entropy of Printed English",
+    "url": "https://doi.org/10.1002/j.1538-7305.1951.tb01366.x",
+    "kind": "论文"
+  },
+  "lasso": {
+    "year": 1996,
+    "title": "Regression Shrinkage and Selection Via the Lasso",
+    "url": "https://doi.org/10.1111/j.2517-6161.1996.tb02080.x",
+    "kind": "论文"
+  },
+  "lcb": {
+    "year": 2024,
+    "title": "LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code",
+    "url": "https://arxiv.org/abs/2403.07974",
+    "kind": "预印本"
+  },
+  "lcm": {
+    "year": 2023,
+    "title": "Latent Consistency Models: Synthesizing High-Resolution Images with Few-Step Inference",
+    "url": "https://arxiv.org/abs/2310.04378",
+    "kind": "预印本"
+  },
+  "lda": {
+    "year": 2003,
+    "title": "Latent Dirichlet Allocation",
+    "url": "https://www.jmlr.org/papers/v3/blei03a.html",
+    "kind": "论文"
+  },
+  "leak": {
+    "year": 2023,
+    "title": "Rethinking Benchmark and Contamination for Language Models with Rephrased Samples",
+    "url": "https://arxiv.org/abs/2311.04850",
+    "kind": "预印本"
+  },
+  "lean": {
+    "year": "",
+    "title": "Theorem Proving in Lean 4",
+    "url": "https://lean-lang.org/theorem_proving_in_lean4/",
+    "kind": "教材"
+  },
+  "least": {
+    "year": 2022,
+    "title": "Least-to-Most Prompting Enables Complex Reasoning in Large Language Models",
+    "url": "https://arxiv.org/abs/2205.10625",
+    "kind": "预印本"
+  },
+  "lenet": {
+    "year": 1998,
+    "title": "Gradient-based learning applied to document recognition",
+    "url": "https://doi.org/10.1109/5.726791",
+    "kind": "论文"
+  },
+  "lens": {
+    "year": 2023,
+    "title": "Eliciting Latent Predictions from Transformers with the Tuned Lens",
+    "url": "https://arxiv.org/abs/2303.08112",
+    "kind": "预印本"
+  },
+  "lgb": {
+    "year": 2017,
+    "title": "LightGBM: A Highly Efficient Gradient Boosting Decision Tree",
+    "url": "https://papers.nips.cc/paper/6907-lightgbm-a-highly-efficient-gradient-boosting-decision-tree",
+    "kind": "论文"
+  },
+  "licences": {
+    "year": "",
+    "title": "Hugging Face · Repository licenses",
+    "url": "https://huggingface.co/docs/hub/repositories-licenses",
+    "kind": "文档"
+  },
+  "lima": {
+    "year": 2023,
+    "title": "LIMA: Less Is More for Alignment",
+    "url": "https://arxiv.org/abs/2305.11206",
+    "kind": "预印本"
+  },
+  "lime": {
+    "year": 2016,
+    "title": "\"Why Should I Trust You?\": Explaining the Predictions of Any Classifier",
+    "url": "https://arxiv.org/abs/1602.04938",
+    "kind": "预印本"
+  },
+  "linear": {
+    "year": 2020,
+    "title": "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention",
+    "url": "https://arxiv.org/abs/2006.16236",
+    "kind": "预印本"
+  },
+  "linearcls": {
+    "year": "",
+    "title": "scikit-learn · Generalized Linear Models",
+    "url": "https://scikit-learn.org/stable/modules/linear_model.html",
+    "kind": "文档"
+  },
+  "livebench": {
+    "year": 2024,
+    "title": "LiveBench: A Challenging, Contamination-Limited LLM Benchmark",
+    "url": "https://arxiv.org/abs/2406.19314",
+    "kind": "预印本"
+  },
+  "llada": {
+    "year": 2025,
+    "title": "Large Language Diffusion Models",
+    "url": "https://arxiv.org/abs/2502.09992",
+    "kind": "预印本"
+  },
+  "llama": {
+    "year": 2023,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "url": "https://arxiv.org/abs/2302.13971",
+    "kind": "预印本"
+  },
+  "llama-cpp": {
+    "year": "",
+    "title": "llama.cpp · Local LLM inference in C/C++",
+    "url": "https://github.com/ggml-org/llama.cpp",
+    "kind": "仓库"
+  },
+  "llama2": {
+    "year": 2023,
+    "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+    "url": "https://arxiv.org/abs/2307.09288",
+    "kind": "预印本"
+  },
+  "llama3": {
+    "year": 2024,
+    "title": "The Llama 3 Herd of Models",
+    "url": "https://arxiv.org/abs/2407.21783",
+    "kind": "预印本"
+  },
+  "llama4": {
+    "year": 2025,
+    "title": "The Llama 4 herd: The beginning of a new era of natively multimodal AI innovation",
+    "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+    "kind": "公告"
+  },
+  "llamachat": {
+    "year": 2024,
+    "title": "Llama 3 · Model card and prompt format",
+    "url": "https://www.llama.com/docs/model-cards-and-prompt-formats/meta-llama-3/",
+    "kind": "模型卡"
+  },
+  "llava": {
+    "year": 2023,
+    "title": "Visual Instruction Tuning",
+    "url": "https://arxiv.org/abs/2304.08485",
+    "kind": "预印本"
+  },
+  "llavanext": {
+    "year": 2023,
+    "title": "Improved Baselines with Visual Instruction Tuning",
+    "url": "https://arxiv.org/abs/2310.03744",
+    "kind": "预印本"
+  },
+  "ln": {
+    "year": 2016,
+    "title": "Layer Normalization",
+    "url": "https://arxiv.org/abs/1607.06450",
+    "kind": "预印本"
+  },
+  "load": {
+    "year": 2024,
+    "title": "Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts",
+    "url": "https://arxiv.org/abs/2408.15664",
+    "kind": "预印本"
+  },
+  "logit": {
+    "year": 2020,
+    "title": "Interpreting GPT · The Logit Lens",
+    "url": "https://www.alignmentforum.org/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens",
+    "kind": "技术札记"
+  },
+  "longbench": {
+    "year": 2023,
+    "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+    "url": "https://arxiv.org/abs/2308.14508",
+    "kind": "预印本"
+  },
+  "longform": {
+    "year": 2020,
+    "title": "Longformer: The Long-Document Transformer",
+    "url": "https://arxiv.org/abs/2004.05150",
+    "kind": "预印本"
+  },
+  "longrope": {
+    "year": 2024,
+    "title": "LongRoPE: Extending LLM Context Window Beyond 2 Million Tokens",
+    "url": "https://arxiv.org/abs/2402.13753",
+    "kind": "预印本"
+  },
+  "lora": {
+    "year": 2021,
+    "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "url": "https://arxiv.org/abs/2106.09685",
+    "kind": "预印本"
+  },
+  "lost": {
+    "year": 2023,
+    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+    "url": "https://arxiv.org/abs/2307.03172",
+    "kind": "预印本"
+  },
+  "lottery": {
+    "year": 2018,
+    "title": "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks",
+    "url": "https://arxiv.org/abs/1803.03635",
+    "kind": "预印本"
+  },
+  "lsa": {
+    "year": 1990,
+    "title": "Indexing by latent semantic analysis",
+    "url": "https://doi.org/10.1002/(SICI)1097-4571(199009)41:6%3C391::AID-ASI1%3E3.0.CO;2-9",
+    "kind": "论文"
+  },
+  "lstm": {
+    "year": 1997,
+    "title": "Long Short-Term Memory",
+    "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+    "kind": "论文"
+  },
+  "mae": {
+    "year": 2021,
+    "title": "Masked Autoencoders Are Scalable Vision Learners",
+    "url": "https://arxiv.org/abs/2111.06377",
+    "kind": "预印本"
+  },
+  "mamba": {
+    "year": 2023,
+    "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+    "url": "https://arxiv.org/abs/2312.00752",
+    "kind": "预印本"
+  },
+  "mamba2": {
+    "year": 2024,
+    "title": "Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality",
+    "url": "https://arxiv.org/abs/2405.21060",
+    "kind": "预印本"
+  },
+  "maml": {
+    "year": 2017,
+    "title": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks",
+    "url": "https://arxiv.org/abs/1703.03400",
+    "kind": "预印本"
+  },
+  "marl": {
+    "year": 2017,
+    "title": "Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments",
+    "url": "https://arxiv.org/abs/1706.02275",
+    "kind": "预印本"
+  },
+  "maskedsd": {
+    "year": 2024,
+    "title": "Simple and Effective Masked Diffusion Language Models",
+    "url": "https://arxiv.org/abs/2406.07524",
+    "kind": "预印本"
+  },
+  "mathshep": {
+    "year": 2023,
+    "title": "Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations",
+    "url": "https://arxiv.org/abs/2312.08935",
+    "kind": "预印本"
+  },
+  "matrix": {
+    "year": 2020,
+    "title": "Mathematics for Machine Learning",
+    "url": "https://mml-book.github.io/",
+    "kind": "教材"
+  },
+  "mcp": {
+    "year": 2024,
+    "title": "Introducing the Model Context Protocol · Anthropic",
+    "url": "https://www.anthropic.com/news/model-context-protocol",
+    "kind": "公告"
+  },
+  "mcpdocs": {
+    "year": "",
+    "title": "Model Context Protocol · Architecture",
+    "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+    "kind": "规范"
+  },
+  "mcts": {
+    "year": 2006,
+    "title": "Bandit Based Monte-Carlo Planning",
+    "url": "https://doi.org/10.1007/11871842_29",
+    "kind": "论文"
+  },
+  "mdp": {
+    "year": 1957,
+    "title": "A Markovian Decision Process",
+    "url": "https://doi.org/10.1512/iumj.1957.6.56038",
+    "kind": "论文"
+  },
+  "medusa": {
+    "year": 2024,
+    "title": "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
+    "url": "https://arxiv.org/abs/2401.10774",
+    "kind": "预印本"
+  },
+  "mega": {
+    "year": 2019,
+    "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism",
+    "url": "https://arxiv.org/abs/1909.08053",
+    "kind": "预印本"
+  },
+  "megascale": {
+    "year": 2024,
+    "title": "MegaScale: Scaling Large Language Model Training to More Than 10,000 GPUs",
+    "url": "https://arxiv.org/abs/2402.15627",
+    "kind": "预印本"
+  },
+  "memgpt": {
+    "year": 2023,
+    "title": "MemGPT: Towards LLMs as Operating Systems",
+    "url": "https://arxiv.org/abs/2310.08560",
+    "kind": "预印本"
+  },
+  "memorize": {
+    "year": 2022,
+    "title": "Quantifying Memorization Across Neural Language Models",
+    "url": "https://arxiv.org/abs/2202.07646",
+    "kind": "预印本"
+  },
+  "memory": {
+    "year": 2025,
+    "title": "MEM1: Learning to Synergize Memory and Reasoning for Efficient Long-Horizon Agents",
+    "url": "https://arxiv.org/abs/2506.15841",
+    "kind": "预印本"
+  },
+  "merge": {
+    "year": 2022,
+    "title": "Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time",
+    "url": "https://arxiv.org/abs/2203.05482",
+    "kind": "预印本"
+  },
+  "merge2": {
+    "year": 2022,
+    "title": "Editing Models with Task Arithmetic",
+    "url": "https://arxiv.org/abs/2212.04089",
+    "kind": "预印本"
+  },
+  "metr": {
+    "year": 2025,
+    "title": "Measuring AI Ability to Complete Long Software Tasks",
+    "url": "https://arxiv.org/abs/2503.14499",
+    "kind": "预印本"
+  },
+  "metricf": {
+    "year": "",
+    "title": "scikit-learn · Precision, recall and F-score",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html",
+    "kind": "文档"
+  },
+  "mhc": {
+    "year": 2025,
+    "title": "mHC: Manifold-Constrained Hyper-Connections",
+    "url": "https://arxiv.org/abs/2512.24880",
+    "kind": "预印本"
+  },
+  "minimax1": {
+    "year": 2025,
+    "title": "MiniMax-01: Scaling Foundation Models with Lightning Attention",
+    "url": "https://arxiv.org/abs/2501.08313",
+    "kind": "预印本"
+  },
+  "minimax2": {
+    "year": 2025,
+    "title": "MiniMaxAI/MiniMax-M2 · Model card",
+    "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2",
+    "kind": "模型卡"
+  },
+  "minimax3": {
+    "year": 2026,
+    "title": "MiniMaxAI/MiniMax-M3 · Model card",
+    "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+    "kind": "模型卡"
+  },
+  "minp": {
+    "year": 2024,
+    "title": "Turning Up the Heat: Min-p Sampling for Creative and Coherent LLM Outputs",
+    "url": "https://arxiv.org/abs/2407.01082",
+    "kind": "预印本"
+  },
+  "mistral": {
+    "year": 2023,
+    "title": "Mistral 7B",
+    "url": "https://arxiv.org/abs/2310.06825",
+    "kind": "预印本"
+  },
+  "mistral3": {
+    "year": 2025,
+    "title": "mistralai/Mistral-Large-3-675B-Instruct-2512 · Model card",
+    "url": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512",
+    "kind": "模型卡"
+  },
+  "mistral4": {
+    "year": 2026,
+    "title": "mistralai/Mistral-Large-4-1T-A52B · Model card",
+    "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
+    "kind": "模型卡"
+  },
+  "mitigate": {
+    "year": 2026,
+    "title": "Building strong safety evaluations · Anthropic",
+    "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+    "kind": "研究"
+  },
+  "mixed": {
+    "year": 2017,
+    "title": "Mixed Precision Training",
+    "url": "https://arxiv.org/abs/1710.03740",
+    "kind": "预印本"
+  },
+  "mixquant": {
+    "year": "",
+    "title": "Transformers · bitsandbytes",
+    "url": "https://huggingface.co/docs/transformers/en/quantization/bitsandbytes",
+    "kind": "文档"
+  },
+  "mixtral": {
+    "year": 2024,
+    "title": "Mixtral of Experts",
+    "url": "https://arxiv.org/abs/2401.04088",
+    "kind": "预印本"
+  },
+  "mixup": {
+    "year": 2017,
+    "title": "mixup: Beyond Empirical Risk Minimization",
+    "url": "https://arxiv.org/abs/1710.09412",
+    "kind": "预印本"
+  },
+  "mlbook": {
+    "year": "",
+    "title": "An Introduction to Statistical Learning",
+    "url": "https://www.statlearning.com/",
+    "kind": "教材"
+  },
+  "mld": {
+    "year": 2022,
+    "title": "Probabilistic Machine Learning · An Introduction",
+    "url": "https://probml.github.io/pml-book/book1.html",
+    "kind": "教材"
+  },
+  "mlnotes": {
+    "year": 2026,
+    "title": "Stanford CS229 · Machine Learning",
+    "url": "https://cs229.stanford.edu/main_notes.pdf",
+    "kind": "教材"
+  },
+  "mlperf": {
+    "year": 2019,
+    "title": "MLPerf Inference Benchmark",
+    "url": "https://arxiv.org/abs/1911.02549",
+    "kind": "预印本"
+  },
+  "mmlu": {
+    "year": 2020,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "url": "https://arxiv.org/abs/2009.03300",
+    "kind": "预印本"
+  },
+  "mmu": {
+    "year": 2024,
+    "title": "Chronos: Learning the Language of Time Series",
+    "url": "https://arxiv.org/abs/2403.07815",
+    "kind": "预印本"
+  },
+  "mobilenet": {
+    "year": 2017,
+    "title": "MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications",
+    "url": "https://arxiv.org/abs/1704.04861",
+    "kind": "预印本"
+  },
+  "modelcardhf": {
+    "year": "",
+    "title": "Hugging Face · Model Cards",
+    "url": "https://huggingface.co/docs/hub/model-cards",
+    "kind": "文档"
+  },
+  "moe": {
+    "year": 2017,
+    "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+    "url": "https://arxiv.org/abs/1701.06538",
+    "kind": "预印本"
+  },
+  "moe0": {
+    "year": 1991,
+    "title": "Adaptive Mixtures of Local Experts",
+    "url": "https://doi.org/10.1162/neco.1991.3.1.79",
+    "kind": "论文"
+  },
+  "momentum": {
+    "year": 2013,
+    "title": "On the importance of initialization and momentum in deep learning",
+    "url": "https://proceedings.mlr.press/v28/sutskever13.html",
+    "kind": "论文"
+  },
+  "monosem": {
+    "year": 2024,
+    "title": "Mapping the mind of a large language model · Anthropic",
+    "url": "https://www.anthropic.com/research/mapping-mind-language-model",
+    "kind": "研究"
+  },
+  "moshi": {
+    "year": 2024,
+    "title": "Moshi: a speech-text foundation model for real-time dialogue",
+    "url": "https://arxiv.org/abs/2410.00037",
+    "kind": "预印本"
+  },
+  "mpipe": {
+    "year": 2021,
+    "title": "Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM",
+    "url": "https://arxiv.org/abs/2104.04473",
+    "kind": "预印本"
+  },
+  "mqa": {
+    "year": 2019,
+    "title": "Fast Transformer Decoding: One Write-Head is All You Need",
+    "url": "https://arxiv.org/abs/1911.02150",
+    "kind": "预印本"
+  },
+  "mt5": {
+    "year": 2020,
+    "title": "mT5: A massively multilingual pre-trained text-to-text transformer",
+    "url": "https://arxiv.org/abs/2010.11934",
+    "kind": "预印本"
+  },
+  "multi": {
+    "year": 2024,
+    "title": "Better & Faster Large Language Models via Multi-token Prediction",
+    "url": "https://arxiv.org/abs/2404.19737",
+    "kind": "预印本"
+  },
+  "muon": {
+    "year": 2024,
+    "title": "Muon: An optimizer for hidden layers in neural networks",
+    "url": "https://kellerjordan.github.io/posts/muon/",
+    "kind": "技术札记"
+  },
+  "muons": {
+    "year": 2025,
+    "title": "Muon is Scalable for LLM Training",
+    "url": "https://arxiv.org/abs/2502.16982",
+    "kind": "预印本"
+  },
+  "mup": {
+    "year": 2022,
+    "title": "Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer",
+    "url": "https://arxiv.org/abs/2203.03466",
+    "kind": "预印本"
+  },
+  "muzero": {
+    "year": 2019,
+    "title": "Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model",
+    "url": "https://arxiv.org/abs/1911.08265",
+    "kind": "预印本"
+  },
+  "nano3": {
+    "year": 2026,
+    "title": "Introducing Nano Banana 3",
+    "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+    "kind": "官方说明"
+  },
+  "nccl": {
+    "year": "",
+    "title": "NCCL · Collective Operations",
+    "url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html",
+    "kind": "文档"
+  },
+  "nemnano": {
+    "year": 2025,
+    "title": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16 · Model card",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+    "kind": "模型卡"
+  },
+  "nemotron3": {
+    "year": 2026,
+    "title": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16 · Model card",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+    "kind": "模型卡"
+  },
+  "nerf": {
+    "year": 2020,
+    "title": "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis",
+    "url": "https://arxiv.org/abs/2003.08934",
+    "kind": "预印本"
+  },
+  "neuralcodec": {
+    "year": 2021,
+    "title": "SoundStream: An End-to-End Neural Audio Codec",
+    "url": "https://arxiv.org/abs/2107.03312",
+    "kind": "预印本"
+  },
+  "newgym": {
+    "year": 2024,
+    "title": "Gymnasium: A Standard Interface for Reinforcement Learning Environments",
+    "url": "https://arxiv.org/abs/2407.17032",
+    "kind": "预印本"
+  },
+  "newqwen": {
+    "year": 2026,
+    "title": "Qwen/Qwen3.8-2.4T-A95B · Model card",
+    "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
+    "kind": "模型卡"
+  },
+  "nfc": {
+    "year": "",
+    "title": "Unicode Standard Annex #15 · Normalization Forms",
+    "url": "https://www.unicode.org/reports/tr15/",
+    "kind": "规范"
+  },
+  "nla": {
+    "year": 2026,
+    "title": "Natural Language Autoencoders · Anthropic",
+    "url": "https://www.anthropic.com/research/natural-language-autoencoders",
+    "kind": "研究"
+  },
+  "nllb": {
+    "year": 2022,
+    "title": "No Language Left Behind: Scaling Human-Centered Machine Translation",
+    "url": "https://arxiv.org/abs/2207.04672",
+    "kind": "预印本"
+  },
+  "nmf": {
+    "year": 1999,
+    "title": "Learning the parts of objects by non-negative matrix factorization",
+    "url": "https://doi.org/10.1038/44565",
+    "kind": "论文"
+  },
+  "nn": {
+    "year": 1943,
+    "title": "A logical calculus of the ideas immanent in nervous activity",
+    "url": "https://doi.org/10.1007/BF02478259",
+    "kind": "论文"
+  },
+  "nntext": {
+    "year": 2015,
+    "title": "Deep learning",
+    "url": "https://doi.org/10.1038/nature14539",
+    "kind": "论文"
+  },
+  "nyphys": {
+    "year": 1976,
+    "title": "Computer science as empirical inquiry: symbols and search",
+    "url": "https://doi.org/10.1145/360018.360022",
+    "kind": "论文"
+  },
+  "o1": {
+    "year": 2024,
+    "title": "Learning to reason with LLMs",
+    "url": "https://openai.com/index/learning-to-reason-with-llms/",
+    "kind": "技术说明"
+  },
+  "o3": {
+    "year": 2025,
+    "title": "Introducing OpenAI o3 and o4-mini",
+    "url": "https://openai.com/index/introducing-o3-and-o4-mini/",
+    "kind": "公告"
+  },
+  "o63": {
+    "year": 2026,
+    "title": "Introducing GPT‑6.3 Astra",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "kind": "公告"
+  },
+  "oalign": {
+    "year": 2026,
+    "title": "How we measure alignment",
+    "url": "https://openai.com/index/how-we-measure-alignment/",
+    "kind": "技术说明"
+  },
+  "oapi": {
+    "year": 2023,
+    "title": "New models and developer products announced at DevDay",
+    "url": "https://openai.com/index/new-models-and-developer-products-announced-at-devday/",
+    "kind": "官方说明"
+  },
+  "oasolluna": {
+    "year": 2026,
+    "title": "Introducing GPT-6 Sol and Luna",
+    "url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+    "kind": "官方说明"
+  },
+  "ocache": {
+    "year": "",
+    "title": "OpenAI · Prompt caching",
+    "url": "https://platform.openai.com/docs/guides/prompt-caching",
+    "kind": "文档"
+  },
+  "ocachesix": {
+    "year": 2026,
+    "title": "Better prompt caching for GPT-6",
+    "url": "https://openai.com/index/better-prompt-caching-for-gpt-6/",
+    "kind": "技术说明"
+  },
+  "ocr": {
+    "year": 2025,
+    "title": "DeepSeek-OCR: Contexts Optical Compression",
+    "url": "https://arxiv.org/abs/2510.18234",
+    "kind": "预印本"
+  },
+  "offline": {
+    "year": 2020,
+    "title": "Offline Reinforcement Learning: Tutorial, Review, and Perspectives on Open Problems",
+    "url": "https://arxiv.org/abs/2005.01643",
+    "kind": "预印本"
+  },
+  "ohuman": {
+    "year": 2026,
+    "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+    "url": "https://openai.com/index/human-oversight-of-ai-research/",
+    "kind": "研究"
+  },
+  "ois": {
+    "year": 2024,
+    "title": "Open Source AI Definition 1.0",
+    "url": "https://opensource.org/ai/open-source-ai-definition",
+    "kind": "规范"
+  },
+  "olive": {
+    "year": 2026,
+    "title": "Introducing GPT-Live-1.2 with full-duplex video",
+    "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+    "kind": "公告"
+  },
+  "olm": {
+    "year": 2024,
+    "title": "OLMo: Accelerating the Science of Language Models",
+    "url": "https://arxiv.org/abs/2402.00838",
+    "kind": "预印本"
+  },
+  "olmo2": {
+    "year": 2025,
+    "title": "2 OLMo 2 Furious",
+    "url": "https://arxiv.org/abs/2501.00656",
+    "kind": "预印本"
+  },
+  "olmo3": {
+    "year": 2025,
+    "title": "Olmo 3",
+    "url": "https://arxiv.org/abs/2512.13961",
+    "kind": "预印本"
+  },
+  "onpolicy": {
+    "year": 2023,
+    "title": "On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes",
+    "url": "https://arxiv.org/abs/2306.13649",
+    "kind": "预印本"
+  },
+  "oopen": {
+    "year": 2025,
+    "title": "Introducing gpt-oss",
+    "url": "https://openai.com/index/introducing-gpt-oss/",
+    "kind": "官方说明"
+  },
+  "ope": {
+    "year": 2015,
+    "title": "Doubly Robust Off-policy Value Evaluation for Reinforcement Learning",
+    "url": "https://arxiv.org/abs/1511.03722",
+    "kind": "预印本"
+  },
+  "openaifive": {
+    "year": 2019,
+    "title": "Dota 2 with Large Scale Deep Reinforcement Learning",
+    "url": "https://arxiv.org/abs/1912.06680",
+    "kind": "预印本"
+  },
+  "openchat": {
+    "year": 2022,
+    "title": "Introducing ChatGPT",
+    "url": "https://openai.com/index/chatgpt/",
+    "kind": "公告"
+  },
+  "opencirc": {
+    "year": 2025,
+    "title": "Open-sourcing circuit-tracing tools · Anthropic",
+    "url": "https://www.anthropic.com/research/open-source-circuit-tracing",
+    "kind": "研究"
+  },
+  "opt": {
+    "year": 1999,
+    "title": "Between MDPs and semi-MDPs: A framework for temporal abstraction in reinforcement learning",
+    "url": "https://doi.org/10.1016/S0004-3702(99)00052-1",
+    "kind": "论文"
+  },
+  "optmeta": {
+    "year": 2022,
+    "title": "OPT: Open Pre-trained Transformer Language Models",
+    "url": "https://arxiv.org/abs/2205.01068",
+    "kind": "预印本"
+  },
+  "opusr": {
+    "year": 2025,
+    "title": "Introducing Claude 4 · Anthropic",
+    "url": "https://www.anthropic.com/news/claude-4",
+    "kind": "官方说明"
+  },
+  "orc": {
+    "year": 2022,
+    "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models",
+    "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+    "kind": "论文"
+  },
+  "orca2": {
+    "year": 2023,
+    "title": "Orca 2: Teaching Small Language Models How to Reason",
+    "url": "https://arxiv.org/abs/2311.11045",
+    "kind": "预印本"
+  },
+  "orpo": {
+    "year": 2024,
+    "title": "ORPO: Monolithic Preference Optimization without Reference Model",
+    "url": "https://arxiv.org/abs/2403.07691",
+    "kind": "预印本"
+  },
+  "osafe": {
+    "year": 2026,
+    "title": "An update on OpenAI’s approach to safety cases",
+    "url": "https://openai.com/index/openai-safety-cases-update/",
+    "kind": "技术说明"
+  },
+  "oss": {
+    "year": 2025,
+    "title": "gpt-oss-120b & gpt-oss-20b Model Card",
+    "url": "https://arxiv.org/abs/2508.10925",
+    "kind": "预印本"
+  },
+  "osv2": {
+    "year": 2026,
+    "title": "OSWorld 2.0 · Long-horizon real-world tasks",
+    "url": "https://osworld-v2.xlang.ai/",
+    "kind": "基准"
+  },
+  "osworld": {
+    "year": 2024,
+    "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+    "url": "https://arxiv.org/abs/2404.07972",
+    "kind": "预印本"
+  },
+  "outlines": {
+    "year": 2023,
+    "title": "Efficient Guided Generation for Large Language Models",
+    "url": "https://arxiv.org/abs/2307.09702",
+    "kind": "预印本"
+  },
+  "overfit": {
+    "year": 2019,
+    "title": "Reconciling modern machine-learning practice and the classical bias–variance trade-off",
+    "url": "https://doi.org/10.1073/pnas.1903070116",
+    "kind": "论文"
+  },
+  "packing": {
+    "year": 2021,
+    "title": "Efficient Sequence Packing without Cross-contamination: Accelerating Large Language Models without Impacting Performance",
+    "url": "https://arxiv.org/abs/2107.02027",
+    "kind": "预印本"
+  },
+  "pal": {
+    "year": 2022,
+    "title": "PAL: Program-aided Language Models",
+    "url": "https://arxiv.org/abs/2211.10435",
+    "kind": "预印本"
+  },
+  "palm": {
+    "year": 2022,
+    "title": "PaLM: Scaling Language Modeling with Pathways",
+    "url": "https://arxiv.org/abs/2204.02311",
+    "kind": "预印本"
+  },
+  "palm2": {
+    "year": 2023,
+    "title": "PaLM 2 Technical Report",
+    "url": "https://arxiv.org/abs/2305.10403",
+    "kind": "预印本"
+  },
+  "pangu": {
+    "year": 2023,
+    "title": "Accurate medium-range global weather forecasting with 3D neural networks",
+    "url": "https://doi.org/10.1038/s41586-023-06185-3",
+    "kind": "论文"
+  },
+  "papereq": {
+    "year": 2023,
+    "title": "Language Models Represent Space and Time",
+    "url": "https://arxiv.org/abs/2310.02207",
+    "kind": "预印本"
+  },
+  "pass": {
+    "year": 2025,
+    "title": "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?",
+    "url": "https://arxiv.org/abs/2504.13837",
+    "kind": "预印本"
+  },
+  "patch": {
+    "year": 2023,
+    "title": "Towards Best Practices of Activation Patching in Language Models: Metrics and Methods",
+    "url": "https://arxiv.org/abs/2309.16042",
+    "kind": "预印本"
+  },
+  "pca": {
+    "year": 1901,
+    "title": "On lines and planes of closest fit to systems of points in space",
+    "url": "https://doi.org/10.1080/14786440109462720",
+    "kind": "论文"
+  },
+  "pcheck": {
+    "year": "",
+    "title": "PyTorch · Distributed Checkpoint",
+    "url": "https://docs.pytorch.org/docs/stable/distributed.checkpoint.html",
+    "kind": "文档"
+  },
+  "pd": {
+    "year": 2024,
+    "title": "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving",
+    "url": "https://arxiv.org/abs/2401.09670",
+    "kind": "预印本"
+  },
+  "peft": {
+    "year": "",
+    "title": "Hugging Face · PEFT",
+    "url": "https://huggingface.co/docs/peft/index",
+    "kind": "文档"
+  },
+  "perc": {
+    "year": 1958,
+    "title": "The perceptron: A probabilistic model for information storage and organization in the brain.",
+    "url": "https://doi.org/10.1037/h0042519",
+    "kind": "论文"
+  },
+  "persona": {
+    "year": 2025,
+    "title": "Persona vectors: Controlling character traits · Anthropic",
+    "url": "https://www.anthropic.com/research/persona-vectors",
+    "kind": "研究"
+  },
+  "phi": {
+    "year": 2023,
+    "title": "Textbooks Are All You Need",
+    "url": "https://arxiv.org/abs/2306.11644",
+    "kind": "预印本"
+  },
+  "phi3": {
+    "year": 2024,
+    "title": "Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone",
+    "url": "https://arxiv.org/abs/2404.14219",
+    "kind": "预印本"
+  },
+  "phi4": {
+    "year": 2024,
+    "title": "Phi-4 Technical Report",
+    "url": "https://arxiv.org/abs/2412.08905",
+    "kind": "预印本"
+  },
+  "pi": {
+    "year": 2023,
+    "title": "Extending Context Window of Large Language Models via Positional Interpolation",
+    "url": "https://arxiv.org/abs/2306.15595",
+    "kind": "预印本"
+  },
+  "pihalf": {
+    "year": 2025,
+    "title": "π0.5: a Vision-Language-Action Model with Open-World Generalization",
+    "url": "https://arxiv.org/abs/2504.16054",
+    "kind": "预印本"
+  },
+  "pile": {
+    "year": 2021,
+    "title": "The Pile: An 800GB Dataset of Diverse Text for Language Modeling",
+    "url": "https://arxiv.org/abs/2101.00027",
+    "kind": "预印本"
+  },
+  "pinn": {
+    "year": 2019,
+    "title": "Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations",
+    "url": "https://doi.org/10.1016/j.jcp.2018.10.045",
+    "kind": "论文"
+  },
+  "pipeline": {
+    "year": 2018,
+    "title": "GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism",
+    "url": "https://arxiv.org/abs/1811.06965",
+    "kind": "预印本"
+  },
+  "pizero": {
+    "year": 2024,
+    "title": "π0: A Vision-Language-Action Flow Model for General Robot Control",
+    "url": "https://arxiv.org/abs/2410.24164",
+    "kind": "预印本"
+  },
+  "pmiword": {
+    "year": 1990,
+    "title": "Word Association Norms, Mutual Information, and Lexicography",
+    "url": "https://aclanthology.org/J90-1003/",
+    "kind": "论文"
+  },
+  "policy": {
+    "year": 1992,
+    "title": "Simple statistical gradient-following algorithms for connectionist reinforcement learning",
+    "url": "https://doi.org/10.1007/BF00992696",
+    "kind": "论文"
+  },
+  "policydata": {
+    "year": 2025,
+    "title": "Crossing the Reward Bridge: Expanding RL with Verifiable Rewards Across Diverse Domains",
+    "url": "https://arxiv.org/abs/2503.23829",
+    "kind": "预印本"
+  },
+  "pomdp": {
+    "year": 1998,
+    "title": "Planning and acting in partially observable stochastic domains",
+    "url": "https://doi.org/10.1016/S0004-3702(98)00023-X",
+    "kind": "论文"
+  },
+  "pops": {
+    "year": 1959,
+    "title": "Some Studies in Machine Learning Using the Game of Checkers",
+    "url": "https://doi.org/10.1147/rd.33.0210",
+    "kind": "论文"
+  },
+  "pot": {
+    "year": 2022,
+    "title": "Program of Thoughts Prompting: Disentangling Computation from Reasoning for Numerical Reasoning Tasks",
+    "url": "https://arxiv.org/abs/2211.12588",
+    "kind": "预印本"
+  },
+  "poutput": {
+    "year": 2016,
+    "title": "Using the Output Embedding to Improve Language Models",
+    "url": "https://arxiv.org/abs/1608.05859",
+    "kind": "预印本"
+  },
+  "ppo": {
+    "year": 2017,
+    "title": "Proximal Policy Optimization Algorithms",
+    "url": "https://arxiv.org/abs/1707.06347",
+    "kind": "预印本"
+  },
+  "prefix": {
+    "year": 2021,
+    "title": "Prefix-Tuning: Optimizing Continuous Prompts for Generation",
+    "url": "https://arxiv.org/abs/2101.00190",
+    "kind": "预印本"
+  },
+  "preln": {
+    "year": 2020,
+    "title": "On Layer Normalization in the Transformer Architecture",
+    "url": "https://arxiv.org/abs/2002.04745",
+    "kind": "预印本"
+  },
+  "prio": {
+    "year": 2015,
+    "title": "Prioritized Experience Replay",
+    "url": "https://arxiv.org/abs/1511.05952",
+    "kind": "预印本"
+  },
+  "privacy": {
+    "year": 2016,
+    "title": "Deep Learning with Differential Privacy",
+    "url": "https://arxiv.org/abs/1607.00133",
+    "kind": "预印本"
+  },
+  "prm": {
+    "year": 2023,
+    "title": "Let's Verify Step by Step",
+    "url": "https://arxiv.org/abs/2305.20050",
+    "kind": "预印本"
+  },
+  "probes": {
+    "year": 2016,
+    "title": "Understanding intermediate layers using linear classifier probes",
+    "url": "https://arxiv.org/abs/1610.01644",
+    "kind": "预印本"
+  },
+  "prompt": {
+    "year": 2021,
+    "title": "The Power of Scale for Parameter-Efficient Prompt Tuning",
+    "url": "https://arxiv.org/abs/2104.08691",
+    "kind": "预印本"
+  },
+  "prompt2": {
+    "year": 2021,
+    "title": "Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing",
+    "url": "https://arxiv.org/abs/2107.13586",
+    "kind": "预印本"
+  },
+  "proto": {
+    "year": 2017,
+    "title": "Prototypical Networks for Few-shot Learning",
+    "url": "https://arxiv.org/abs/1703.05175",
+    "kind": "预印本"
+  },
+  "prover": {
+    "year": 2024,
+    "title": "DeepSeek-Prover: Advancing Theorem Proving in LLMs through Large-Scale Synthetic Data",
+    "url": "https://arxiv.org/abs/2405.14333",
+    "kind": "预印本"
+  },
+  "prover2": {
+    "year": 2025,
+    "title": "DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via Reinforcement Learning for Subgoal Decomposition",
+    "url": "https://arxiv.org/abs/2504.21801",
+    "kind": "预印本"
+  },
+  "pythia": {
+    "year": 2023,
+    "title": "Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling",
+    "url": "https://arxiv.org/abs/2304.01373",
+    "kind": "预印本"
+  },
+  "pytorchloss": {
+    "year": "",
+    "title": "PyTorch · Loss functions",
+    "url": "https://docs.pytorch.org/docs/stable/nn.html",
+    "kind": "文档"
+  },
+  "q": {
+    "year": 1992,
+    "title": "Q-learning",
+    "url": "https://doi.org/10.1007/BF00992698",
+    "kind": "论文"
+  },
+  "q35": {
+    "year": 2026,
+    "title": "Qwen/Qwen3.5-397B-A17B · Model card",
+    "url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+    "kind": "模型卡"
+  },
+  "q4": {
+    "year": 2026,
+    "title": "Qwen/Qwen4-35B-A3B · Model card",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "kind": "模型卡"
+  },
+  "qat": {
+    "year": 2017,
+    "title": "Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference",
+    "url": "https://arxiv.org/abs/1712.05877",
+    "kind": "预印本"
+  },
+  "qlora": {
+    "year": 2023,
+    "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+    "url": "https://arxiv.org/abs/2305.14314",
+    "kind": "预印本"
+  },
+  "qmix": {
+    "year": 2018,
+    "title": "QMIX: Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning",
+    "url": "https://arxiv.org/abs/1803.11485",
+    "kind": "预印本"
+  },
+  "qnext": {
+    "year": 2025,
+    "title": "Qwen/Qwen3-Next-80B-A3B-Instruct · Model card",
+    "url": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+    "kind": "模型卡"
+  },
+  "qomni": {
+    "year": 2025,
+    "title": "Qwen2.5-Omni Technical Report",
+    "url": "https://arxiv.org/abs/2503.20215",
+    "kind": "预印本"
+  },
+  "qomni3": {
+    "year": 2025,
+    "title": "Qwen3-Omni Technical Report",
+    "url": "https://arxiv.org/abs/2509.17765",
+    "kind": "预印本"
+  },
+  "quark": {
+    "year": 2024,
+    "title": "Quantization-Aware Training for Large Language Models with PyTorch - PyTorch",
+    "url": "https://pytorch.org/blog/quantization-aware-training/",
+    "kind": "工程"
+  },
+  "qvl": {
+    "year": 2023,
+    "title": "Qwen-VL: A Versatile Vision-Language Model for Understanding, Localization, Text Reading, and Beyond",
+    "url": "https://arxiv.org/abs/2308.12966",
+    "kind": "预印本"
+  },
+  "qvl2": {
+    "year": 2024,
+    "title": "Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution",
+    "url": "https://arxiv.org/abs/2409.12191",
+    "kind": "预印本"
+  },
+  "qvl25": {
+    "year": 2025,
+    "title": "Qwen2.5-VL Technical Report",
+    "url": "https://arxiv.org/abs/2502.13923",
+    "kind": "预印本"
+  },
+  "qvl3": {
+    "year": 2025,
+    "title": "Qwen3-VL Technical Report",
+    "url": "https://arxiv.org/abs/2511.21631",
+    "kind": "预印本"
+  },
+  "qwen1": {
+    "year": 2023,
+    "title": "Qwen Technical Report",
+    "url": "https://arxiv.org/abs/2309.16609",
+    "kind": "预印本"
+  },
+  "qwen2": {
+    "year": 2024,
+    "title": "Qwen2 Technical Report",
+    "url": "https://arxiv.org/abs/2407.10671",
+    "kind": "预印本"
+  },
+  "qwen25": {
+    "year": 2024,
+    "title": "Qwen2.5 Technical Report",
+    "url": "https://arxiv.org/abs/2412.15115",
+    "kind": "预印本"
+  },
+  "qwen3": {
+    "year": 2025,
+    "title": "Qwen3 Technical Report",
+    "url": "https://arxiv.org/abs/2505.09388",
+    "kind": "预印本"
+  },
+  "qwencode": {
+    "year": 2025,
+    "title": "Qwen/Qwen3-Coder-480B-A35B-Instruct · Model card",
+    "url": "https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct",
+    "kind": "模型卡"
+  },
+  "r1": {
+    "year": 2025,
+    "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2501.12948",
+    "kind": "预印本"
+  },
+  "r1nature": {
+    "year": 2025,
+    "title": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+    "url": "https://doi.org/10.1038/s41586-025-09422-z",
+    "kind": "论文"
+  },
+  "rag": {
+    "year": 2020,
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "url": "https://arxiv.org/abs/2005.11401",
+    "kind": "预印本"
+  },
+  "ragas": {
+    "year": 2023,
+    "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+    "url": "https://arxiv.org/abs/2309.15217",
+    "kind": "预印本"
+  },
+  "rainbow": {
+    "year": 2017,
+    "title": "Rainbow: Combining Improvements in Deep Reinforcement Learning",
+    "url": "https://arxiv.org/abs/1710.02298",
+    "kind": "预印本"
+  },
+  "randsearch": {
+    "year": 2012,
+    "title": "Random Search for Hyper-Parameter Optimization",
+    "url": "https://jmlr.org/papers/v13/bergstra12a.html",
+    "kind": "论文"
+  },
+  "rcnn": {
+    "year": 2013,
+    "title": "Rich feature hierarchies for accurate object detection and semantic segmentation",
+    "url": "https://arxiv.org/abs/1311.2524",
+    "kind": "预印本"
+  },
+  "react": {
+    "year": 2022,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "url": "https://arxiv.org/abs/2210.03629",
+    "kind": "预印本"
+  },
+  "reason": {
+    "year": 2024,
+    "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+    "url": "https://arxiv.org/abs/2408.03314",
+    "kind": "预印本"
+  },
+  "reason2": {
+    "year": 2025,
+    "title": "Demystifying Long Chain-of-Thought Reasoning in LLMs",
+    "url": "https://arxiv.org/abs/2502.03373",
+    "kind": "预印本"
+  },
+  "recur": {
+    "year": 2025,
+    "title": "Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach",
+    "url": "https://arxiv.org/abs/2502.05171",
+    "kind": "预印本"
+  },
+  "redp": {
+    "year": 2024,
+    "title": "RedPajama: an Open Dataset for Training Large Language Models",
+    "url": "https://arxiv.org/abs/2411.12372",
+    "kind": "预印本"
+  },
+  "relu": {
+    "year": 2010,
+    "title": "Understanding the difficulty of training deep feedforward neural networks",
+    "url": "https://proceedings.mlr.press/v9/glorot10a.html",
+    "kind": "论文"
+  },
+  "rerank": {
+    "year": 2019,
+    "title": "Passage Re-ranking with BERT",
+    "url": "https://arxiv.org/abs/1901.04085",
+    "kind": "预印本"
+  },
+  "res": {
+    "year": 2015,
+    "title": "Deep Residual Learning for Image Recognition",
+    "url": "https://arxiv.org/abs/1512.03385",
+    "kind": "预印本"
+  },
+  "retro": {
+    "year": 2021,
+    "title": "Improving language models by retrieving from trillions of tokens",
+    "url": "https://arxiv.org/abs/2112.04426",
+    "kind": "预印本"
+  },
+  "reward": {
+    "year": 2022,
+    "title": "Scaling Laws for Reward Model Overoptimization",
+    "url": "https://arxiv.org/abs/2210.10760",
+    "kind": "预印本"
+  },
+  "rewardgym": {
+    "year": 2016,
+    "title": "OpenAI Gym",
+    "url": "https://arxiv.org/abs/1606.01540",
+    "kind": "预印本"
+  },
+  "rf": {
+    "year": 2022,
+    "title": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow",
+    "url": "https://arxiv.org/abs/2209.03003",
+    "kind": "预印本"
+  },
+  "ridge": {
+    "year": 1970,
+    "title": "Ridge Regression: Biased Estimation for Nonorthogonal Problems",
+    "url": "https://doi.org/10.1080/00401706.1970.10488634",
+    "kind": "论文"
+  },
+  "ring": {
+    "year": 2023,
+    "title": "Ring Attention with Blockwise Transformers for Near-Infinite Context",
+    "url": "https://arxiv.org/abs/2310.01889",
+    "kind": "预印本"
+  },
+  "risk": {
+    "year": 2023,
+    "title": "NIST AI Risk Management Framework",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "kind": "规范"
+  },
+  "risky": {
+    "year": 2015,
+    "title": "Policy Gradient for Coherent Risk Measures",
+    "url": "https://arxiv.org/abs/1502.03919",
+    "kind": "预印本"
+  },
+  "rlaif": {
+    "year": 2023,
+    "title": "RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback",
+    "url": "https://arxiv.org/abs/2309.00267",
+    "kind": "预印本"
+  },
+  "rlbk": {
+    "year": 2018,
+    "title": "Sutton & Barto · Reinforcement Learning: An Introduction, 2nd edition",
+    "url": "https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf",
+    "kind": "教材"
+  },
+  "rleval": {
+    "year": "",
+    "title": "Gymnasium · Environment API",
+    "url": "https://gymnasium.farama.org/api/env/",
+    "kind": "文档"
+  },
+  "rlhf": {
+    "year": 2017,
+    "title": "Deep reinforcement learning from human preferences",
+    "url": "https://arxiv.org/abs/1706.03741",
+    "kind": "预印本"
+  },
+  "rlpolicy": {
+    "year": "",
+    "title": "Spinning Up · Soft Actor-Critic",
+    "url": "https://spinningup.openai.com/en/latest/algorithms/sac.html",
+    "kind": "教材"
+  },
+  "rlstat": {
+    "year": 2021,
+    "title": "Deep Reinforcement Learning at the Edge of the Statistical Precipice",
+    "url": "https://arxiv.org/abs/2108.13264",
+    "kind": "预印本"
+  },
+  "rlzero": {
+    "year": 2025,
+    "title": "SFT Memorizes, RL Generalizes: A Comparative Study of Foundation Model Post-training",
+    "url": "https://arxiv.org/abs/2501.17161",
+    "kind": "预印本"
+  },
+  "rmb": {
+    "year": 2024,
+    "title": "RewardBench: Evaluating Reward Models for Language Modeling",
+    "url": "https://arxiv.org/abs/2403.13787",
+    "kind": "预印本"
+  },
+  "rmdoc": {
+    "year": "",
+    "title": "TRL · Reward trainer",
+    "url": "https://huggingface.co/docs/trl/en/reward_trainer",
+    "kind": "文档"
+  },
+  "rme": {
+    "year": 2022,
+    "title": "Locating and Editing Factual Associations in GPT",
+    "url": "https://arxiv.org/abs/2202.05262",
+    "kind": "预印本"
+  },
+  "rms": {
+    "year": 2019,
+    "title": "Root Mean Square Layer Normalization",
+    "url": "https://arxiv.org/abs/1910.07467",
+    "kind": "预印本"
+  },
+  "rmsprop": {
+    "year": "",
+    "title": "PyTorch · RMSprop",
+    "url": "https://docs.pytorch.org/docs/stable/generated/torch.optim.RMSprop.html",
+    "kind": "文档"
+  },
+  "rnn": {
+    "year": 1990,
+    "title": "Finding Structure in Time",
+    "url": "https://doi.org/10.1207/s15516709cog1402_1",
+    "kind": "论文"
+  },
+  "rnn2": {
+    "year": 1990,
+    "title": "Backpropagation through time: what it does and how to do it",
+    "url": "https://doi.org/10.1109/5.58337",
+    "kind": "论文"
+  },
+  "rnn3": {
+    "year": 1997,
+    "title": "Bidirectional recurrent neural networks",
+    "url": "https://doi.org/10.1109/78.650093",
+    "kind": "论文"
+  },
+  "roberta": {
+    "year": 2019,
+    "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+    "url": "https://arxiv.org/abs/1907.11692",
+    "kind": "预印本"
+  },
+  "robotplan": {
+    "year": 2026,
+    "title": "Gemini Robotics ER 2",
+    "url": "https://deepmind.google/blog/gemini-robotics-er-2-powering-robotics-with-video-understanding-task-orchestration-and-multi-robot-collaboration/",
+    "kind": "官方说明"
+  },
+  "roc": {
+    "year": 2006,
+    "title": "An introduction to ROC analysis",
+    "url": "https://doi.org/10.1016/j.patrec.2005.10.010",
+    "kind": "论文"
+  },
+  "roof": {
+    "year": 2009,
+    "title": "Roofline: an insightful visual performance model for multicore architectures",
+    "url": "https://doi.org/10.1145/1498765.1498785",
+    "kind": "论文"
+  },
+  "rope": {
+    "year": 2021,
+    "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+    "url": "https://arxiv.org/abs/2104.09864",
+    "kind": "预印本"
+  },
+  "rouge": {
+    "year": 2004,
+    "title": "ROUGE: A Package for Automatic Evaluation of Summaries",
+    "url": "https://aclanthology.org/W04-1013/",
+    "kind": "论文"
+  },
+  "routellm": {
+    "year": 2024,
+    "title": "RouteLLM: Learning to Route LLMs with Preference Data",
+    "url": "https://arxiv.org/abs/2406.18665",
+    "kind": "预印本"
+  },
+  "rrf": {
+    "year": 2009,
+    "title": "Reciprocal rank fusion outperforms condorcet and individual rank learning methods",
+    "url": "https://doi.org/10.1145/1571941.1572114",
+    "kind": "论文"
+  },
+  "rsft": {
+    "year": 2023,
+    "title": "Reinforced Self-Training (ReST) for Language Modeling",
+    "url": "https://arxiv.org/abs/2308.08998",
+    "kind": "预印本"
+  },
+  "rt1": {
+    "year": 2022,
+    "title": "RT-1: Robotics Transformer for Real-World Control at Scale",
+    "url": "https://arxiv.org/abs/2212.06817",
+    "kind": "预印本"
+  },
+  "rt2": {
+    "year": 2023,
+    "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+    "url": "https://arxiv.org/abs/2307.15818",
+    "kind": "预印本"
+  },
+  "rtoken": {
+    "year": 2025,
+    "title": "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention",
+    "url": "https://arxiv.org/abs/2506.13585",
+    "kind": "预印本"
+  },
+  "rtx": {
+    "year": 2023,
+    "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
+    "url": "https://arxiv.org/abs/2310.08864",
+    "kind": "预印本"
+  },
+  "ruler": {
+    "year": 2024,
+    "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+    "url": "https://arxiv.org/abs/2404.06654",
+    "kind": "预印本"
+  },
+  "runtime": {
+    "year": "",
+    "title": "vLLM · Automatic prefix caching",
+    "url": "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/",
+    "kind": "文档"
+  },
+  "rwkv": {
+    "year": 2023,
+    "title": "RWKV: Reinventing RNNs for the Transformer Era",
+    "url": "https://arxiv.org/abs/2305.13048",
+    "kind": "预印本"
+  },
+  "rwkv7": {
+    "year": 2025,
+    "title": "RWKV-7 \"Goose\" with Expressive Dynamic State Evolution",
+    "url": "https://arxiv.org/abs/2503.14456",
+    "kind": "预印本"
+  },
+  "rzero": {
+    "year": 2025,
+    "title": "Absolute Zero: Reinforced Self-play Reasoning with Zero Data",
+    "url": "https://arxiv.org/abs/2505.03335",
+    "kind": "预印本"
+  },
+  "s1": {
+    "year": 2025,
+    "title": "s1: Simple test-time scaling",
+    "url": "https://arxiv.org/abs/2501.19393",
+    "kind": "预印本"
+  },
+  "s2s": {
+    "year": 2014,
+    "title": "Sequence to Sequence Learning with Neural Networks",
+    "url": "https://arxiv.org/abs/1409.3215",
+    "kind": "预印本"
+  },
+  "s4": {
+    "year": 2021,
+    "title": "Efficiently Modeling Long Sequences with Structured State Spaces",
+    "url": "https://arxiv.org/abs/2111.00396",
+    "kind": "预印本"
+  },
+  "sac": {
+    "year": 2018,
+    "title": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor",
+    "url": "https://arxiv.org/abs/1801.01290",
+    "kind": "预印本"
+  },
+  "sae": {
+    "year": 2023,
+    "title": "Sparse Autoencoders Find Highly Interpretable Features in Language Models",
+    "url": "https://arxiv.org/abs/2309.08600",
+    "kind": "预印本"
+  },
+  "saefeat": {
+    "year": 2024,
+    "title": "Scaling and evaluating sparse autoencoders",
+    "url": "https://arxiv.org/abs/2406.04093",
+    "kind": "预印本"
+  },
+  "sam": {
+    "year": 2023,
+    "title": "Segment Anything",
+    "url": "https://arxiv.org/abs/2304.02643",
+    "kind": "预印本"
+  },
+  "sam2": {
+    "year": 2024,
+    "title": "SAM 2: Segment Anything in Images and Videos",
+    "url": "https://arxiv.org/abs/2408.00714",
+    "kind": "预印本"
+  },
+  "sarathi": {
+    "year": 2024,
+    "title": "Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve",
+    "url": "https://arxiv.org/abs/2403.02310",
+    "kind": "预印本"
+  },
+  "sc": {
+    "year": 2022,
+    "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+    "url": "https://arxiv.org/abs/2203.11171",
+    "kind": "预印本"
+  },
+  "scale": {
+    "year": 2020,
+    "title": "Scaling Laws for Neural Language Models",
+    "url": "https://arxiv.org/abs/2001.08361",
+    "kind": "预印本"
+  },
+  "scanintro": {
+    "year": "",
+    "title": "Transformers · Causal language modeling",
+    "url": "https://huggingface.co/docs/transformers/tasks/language_modeling",
+    "kind": "文档"
+  },
+  "schema": {
+    "year": 2024,
+    "title": "Introducing Structured Outputs in the API",
+    "url": "https://openai.com/index/introducing-structured-outputs-in-the-api/",
+    "kind": "文档"
+  },
+  "score": {
+    "year": 2019,
+    "title": "Generative Modeling by Estimating Gradients of the Data Distribution",
+    "url": "https://arxiv.org/abs/1907.05600",
+    "kind": "预印本"
+  },
+  "scratch": {
+    "year": 2021,
+    "title": "Show Your Work: Scratchpads for Intermediate Computation with Language Models",
+    "url": "https://arxiv.org/abs/2112.00114",
+    "kind": "预印本"
+  },
+  "sd": {
+    "year": 2021,
+    "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+    "url": "https://arxiv.org/abs/2112.10752",
+    "kind": "预印本"
+  },
+  "sd3": {
+    "year": 2024,
+    "title": "Scaling Rectified Flow Transformers for High-Resolution Image Synthesis",
+    "url": "https://arxiv.org/abs/2403.03206",
+    "kind": "预印本"
+  },
+  "seamless": {
+    "year": 2023,
+    "title": "SeamlessM4T: Massively Multilingual & Multimodal Machine Translation",
+    "url": "https://arxiv.org/abs/2308.11596",
+    "kind": "预印本"
+  },
+  "searchr1": {
+    "year": 2025,
+    "title": "Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2503.09516",
+    "kind": "预印本"
+  },
+  "seed": {
+    "year": 2025,
+    "title": "Seedance 1.0: Exploring the Boundaries of Video Generation Models",
+    "url": "https://arxiv.org/abs/2506.09113",
+    "kind": "预印本"
+  },
+  "select": {
+    "year": 2017,
+    "title": "Selective Classification for Deep Neural Networks",
+    "url": "https://arxiv.org/abs/1705.08500",
+    "kind": "预印本"
+  },
+  "selfcheck": {
+    "year": 2023,
+    "title": "SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models",
+    "url": "https://arxiv.org/abs/2303.08896",
+    "kind": "预印本"
+  },
+  "selfinstruct": {
+    "year": 2022,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "url": "https://arxiv.org/abs/2212.10560",
+    "kind": "预印本"
+  },
+  "selfrag": {
+    "year": 2023,
+    "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "url": "https://arxiv.org/abs/2310.11511",
+    "kind": "预印本"
+  },
+  "selfrefine": {
+    "year": 2023,
+    "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+    "url": "https://arxiv.org/abs/2303.17651",
+    "kind": "预印本"
+  },
+  "sem": {
+    "year": 2024,
+    "title": "Detecting hallucinations in large language models using semantic entropy",
+    "url": "https://doi.org/10.1038/s41586-024-07421-0",
+    "kind": "论文"
+  },
+  "sent": {
+    "year": 2018,
+    "title": "SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing",
+    "url": "https://arxiv.org/abs/1808.06226",
+    "kind": "预印本"
+  },
+  "sentence": {
+    "year": 2019,
+    "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+    "url": "https://arxiv.org/abs/1908.10084",
+    "kind": "预印本"
+  },
+  "seqforce": {
+    "year": 2016,
+    "title": "Professor Forcing: A New Algorithm for Training Recurrent Networks",
+    "url": "https://arxiv.org/abs/1610.09038",
+    "kind": "预印本"
+  },
+  "seqkd": {
+    "year": 2016,
+    "title": "Sequence-Level Knowledge Distillation",
+    "url": "https://arxiv.org/abs/1606.07947",
+    "kind": "预印本"
+  },
+  "seqparallel": {
+    "year": 2022,
+    "title": "Reducing Activation Recomputation in Large Transformer Models",
+    "url": "https://arxiv.org/abs/2205.05198",
+    "kind": "预印本"
+  },
+  "sftdoc": {
+    "year": "",
+    "title": "TRL · Supervised fine-tuning trainer",
+    "url": "https://huggingface.co/docs/trl/en/sft_trainer",
+    "kind": "文档"
+  },
+  "sgd": {
+    "year": 1951,
+    "title": "A Stochastic Approximation Method",
+    "url": "https://doi.org/10.1214/aoms/1177729586",
+    "kind": "论文"
+  },
+  "sglang": {
+    "year": 2023,
+    "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+    "url": "https://arxiv.org/abs/2312.07104",
+    "kind": "预印本"
+  },
+  "sgns": {
+    "year": 2013,
+    "title": "Distributed Representations of Words and Phrases and their Compositionality",
+    "url": "https://arxiv.org/abs/1310.4546",
+    "kind": "预印本"
+  },
+  "sgnsfactor": {
+    "year": 2014,
+    "title": "Neural Word Embedding as Implicit Matrix Factorization",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html",
+    "kind": "论文"
+  },
+  "shannon": {
+    "year": 1948,
+    "title": "A Mathematical Theory of Communication",
+    "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+    "kind": "论文"
+  },
+  "shap": {
+    "year": 2017,
+    "title": "A Unified Approach to Interpreting Model Predictions",
+    "url": "https://arxiv.org/abs/1705.07874",
+    "kind": "预印本"
+  },
+  "sheets": {
+    "year": 2018,
+    "title": "Datasheets for Datasets",
+    "url": "https://arxiv.org/abs/1803.09010",
+    "kind": "预印本"
+  },
+  "shrdlu": {
+    "year": 1972,
+    "title": "Understanding natural language",
+    "url": "https://doi.org/10.1016/0010-0285(72)90002-3",
+    "kind": "论文"
+  },
+  "siglip": {
+    "year": 2023,
+    "title": "Sigmoid Loss for Language Image Pre-Training",
+    "url": "https://arxiv.org/abs/2303.15343",
+    "kind": "预印本"
+  },
+  "simclr": {
+    "year": 2020,
+    "title": "A Simple Framework for Contrastive Learning of Visual Representations",
+    "url": "https://arxiv.org/abs/2002.05709",
+    "kind": "预印本"
+  },
+  "simgap": {
+    "year": 2017,
+    "title": "Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World",
+    "url": "https://arxiv.org/abs/1703.06907",
+    "kind": "预印本"
+  },
+  "simpo": {
+    "year": 2024,
+    "title": "SimPO: Simple Preference Optimization with a Reference-Free Reward",
+    "url": "https://arxiv.org/abs/2405.14734",
+    "kind": "预印本"
+  },
+  "sk": {
+    "year": "",
+    "title": "scikit-learn · User guide",
+    "url": "https://scikit-learn.org/stable/user_guide.html",
+    "kind": "文档"
+  },
+  "skcluster": {
+    "year": "",
+    "title": "scikit-learn · Clustering",
+    "url": "https://scikit-learn.org/stable/modules/clustering.html",
+    "kind": "文档"
+  },
+  "skcv": {
+    "year": "",
+    "title": "scikit-learn · Cross-validation",
+    "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+    "kind": "文档"
+  },
+  "skgaussian": {
+    "year": "",
+    "title": "scikit-learn · Gaussian Processes",
+    "url": "https://scikit-learn.org/stable/modules/gaussian_process.html",
+    "kind": "文档"
+  },
+  "skgrid": {
+    "year": "",
+    "title": "scikit-learn · Tuning hyperparameters",
+    "url": "https://scikit-learn.org/stable/modules/grid_search.html",
+    "kind": "文档"
+  },
+  "skill": {
+    "year": 2025,
+    "title": "Equipping agents for the real world with Agent Skills",
+    "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+    "kind": "研究"
+  },
+  "skimpute": {
+    "year": "",
+    "title": "scikit-learn · Imputation of missing values",
+    "url": "https://scikit-learn.org/stable/modules/impute.html",
+    "kind": "文档"
+  },
+  "skisof": {
+    "year": 2008,
+    "title": "Isolation Forest",
+    "url": "https://doi.org/10.1109/ICDM.2008.17",
+    "kind": "论文"
+  },
+  "skkernel": {
+    "year": "",
+    "title": "scikit-learn · Support Vector Machines",
+    "url": "https://scikit-learn.org/stable/modules/svm.html",
+    "kind": "文档"
+  },
+  "skleak": {
+    "year": "",
+    "title": "scikit-learn · Common pitfalls and recommended practices",
+    "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+    "kind": "文档"
+  },
+  "sklof": {
+    "year": 2000,
+    "title": "LOF: identifying density-based local outliers",
+    "url": "https://doi.org/10.1145/342009.335388",
+    "kind": "论文"
+  },
+  "skmatrix": {
+    "year": "",
+    "title": "scikit-learn · Decomposition",
+    "url": "https://scikit-learn.org/stable/modules/decomposition.html",
+    "kind": "文档"
+  },
+  "skmetrics": {
+    "year": "",
+    "title": "scikit-learn · Metrics and scoring",
+    "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+    "kind": "文档"
+  },
+  "skmix": {
+    "year": "",
+    "title": "scikit-learn · Gaussian mixture models",
+    "url": "https://scikit-learn.org/stable/modules/mixture.html",
+    "kind": "文档"
+  },
+  "sknb": {
+    "year": "",
+    "title": "scikit-learn · Naive Bayes",
+    "url": "https://scikit-learn.org/stable/modules/naive_bayes.html",
+    "kind": "文档"
+  },
+  "skout": {
+    "year": "",
+    "title": "scikit-learn · Novelty and outlier detection",
+    "url": "https://scikit-learn.org/stable/modules/outlier_detection.html",
+    "kind": "文档"
+  },
+  "skpipe": {
+    "year": "",
+    "title": "scikit-learn · Pipelines and composite estimators",
+    "url": "https://scikit-learn.org/stable/modules/compose.html",
+    "kind": "文档"
+  },
+  "skpre": {
+    "year": "",
+    "title": "scikit-learn · Preprocessing data",
+    "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+    "kind": "文档"
+  },
+  "skselect": {
+    "year": "",
+    "title": "scikit-learn · Feature selection",
+    "url": "https://scikit-learn.org/stable/modules/feature_selection.html",
+    "kind": "文档"
+  },
+  "slp": {
+    "year": 2026,
+    "title": "Speech and Language Processing · 3rd edition draft",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/",
+    "kind": "教材"
+  },
+  "smol3": {
+    "year": 2025,
+    "title": "SmolLM3: smol, multilingual, long-context reasoner",
+    "url": "https://huggingface.co/blog/smollm3",
+    "kind": "官方说明"
+  },
+  "smollm": {
+    "year": 2025,
+    "title": "SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model",
+    "url": "https://arxiv.org/abs/2502.02737",
+    "kind": "预印本"
+  },
+  "smooth": {
+    "year": 2022,
+    "title": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models",
+    "url": "https://arxiv.org/abs/2211.10438",
+    "kind": "预印本"
+  },
+  "sol": {
+    "year": 2025,
+    "title": "Mastering diverse control tasks through world models",
+    "url": "https://doi.org/10.1038/s41586-025-08744-2",
+    "kind": "论文"
+  },
+  "sonnet": {
+    "year": 2025,
+    "title": "Claude 3.7 Sonnet and Claude Code · Anthropic",
+    "url": "https://www.anthropic.com/news/claude-3-7-sonnet",
+    "kind": "公告"
+  },
+  "sora": {
+    "year": 2024,
+    "title": "Video generation models as world simulators",
+    "url": "https://openai.com/index/video-generation-models-as-world-simulators/",
+    "kind": "技术报告"
+  },
+  "spec": {
+    "year": 2022,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "url": "https://arxiv.org/abs/2211.17192",
+    "kind": "预印本"
+  },
+  "specanth2": {
+    "year": 2026,
+    "title": "Updating Claude’s constitution · Anthropic",
+    "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+    "kind": "官方说明"
+  },
+  "spect": {
+    "year": 2017,
+    "title": "Tacotron: Towards End-to-End Speech Synthesis",
+    "url": "https://arxiv.org/abs/1703.10135",
+    "kind": "预印本"
+  },
+  "spgpt": {
+    "year": 2023,
+    "title": "SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot",
+    "url": "https://arxiv.org/abs/2301.00774",
+    "kind": "预印本"
+  },
+  "spin": {
+    "year": "",
+    "title": "Spinning Up · Key Concepts in RL",
+    "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+    "kind": "教材"
+  },
+  "spin2": {
+    "year": "",
+    "title": "Spinning Up · Kinds of RL Algorithms",
+    "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro2.html",
+    "kind": "教材"
+  },
+  "spin3": {
+    "year": "",
+    "title": "Spinning Up · Policy Optimization",
+    "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html",
+    "kind": "教材"
+  },
+  "spindoc": {
+    "year": "",
+    "title": "Spinning Up · Proximal Policy Optimization",
+    "url": "https://spinningup.openai.com/en/latest/algorithms/ppo.html",
+    "kind": "教材"
+  },
+  "splat": {
+    "year": 2023,
+    "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+    "url": "https://arxiv.org/abs/2308.04079",
+    "kind": "预印本"
+  },
+  "src2": {
+    "year": "",
+    "title": "Transformers · Quantization",
+    "url": "https://huggingface.co/docs/transformers/en/quantization/overview",
+    "kind": "文档"
+  },
+  "stableml": {
+    "year": "",
+    "title": "scikit-learn · Truncated SVD",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.TruncatedSVD.html",
+    "kind": "文档"
+  },
+  "star": {
+    "year": 2022,
+    "title": "STaR: Bootstrapping Reasoning With Reasoning",
+    "url": "https://arxiv.org/abs/2203.14465",
+    "kind": "预印本"
+  },
+  "starcoder": {
+    "year": 2023,
+    "title": "StarCoder: may the source be with you!",
+    "url": "https://arxiv.org/abs/2305.06161",
+    "kind": "预印本"
+  },
+  "steer": {
+    "year": 2023,
+    "title": "Steering Language Models With Activation Engineering",
+    "url": "https://arxiv.org/abs/2308.10248",
+    "kind": "预印本"
+  },
+  "step3": {
+    "year": 2025,
+    "title": "stepfun-ai/step3 · Model card",
+    "url": "https://huggingface.co/stepfun-ai/step3",
+    "kind": "模型卡"
+  },
+  "stepf": {
+    "year": 2026,
+    "title": "stepfun-ai/Step-3.7-Flash · Model card",
+    "url": "https://huggingface.co/stepfun-ai/Step-3.7-Flash",
+    "kind": "模型卡"
+  },
+  "steps": {
+    "year": 2026,
+    "title": "stepfun-ai/Step-3.5-Flash · Model card",
+    "url": "https://huggingface.co/stepfun-ai/Step-3.5-Flash",
+    "kind": "模型卡"
+  },
+  "stereo": {
+    "year": 2020,
+    "title": "StereoSet: Measuring stereotypical bias in pretrained language models",
+    "url": "https://arxiv.org/abs/2004.09456",
+    "kind": "预印本"
+  },
+  "stream": {
+    "year": 2023,
+    "title": "Efficient Streaming Language Models with Attention Sinks",
+    "url": "https://arxiv.org/abs/2309.17453",
+    "kind": "预印本"
+  },
+  "stylegan": {
+    "year": 2018,
+    "title": "A Style-Based Generator Architecture for Generative Adversarial Networks",
+    "url": "https://arxiv.org/abs/1812.04948",
+    "kind": "预印本"
+  },
+  "sum": {
+    "year": 2020,
+    "title": "Learning to summarize from human feedback",
+    "url": "https://arxiv.org/abs/2009.01325",
+    "kind": "预印本"
+  },
+  "superglue": {
+    "year": 2019,
+    "title": "SuperGLUE: A Stickier Benchmark for General-Purpose Language Understanding Systems",
+    "url": "https://arxiv.org/abs/1905.00537",
+    "kind": "预印本"
+  },
+  "superposition": {
+    "year": 2022,
+    "title": "Toy Models of Superposition",
+    "url": "https://arxiv.org/abs/2209.10652",
+    "kind": "预印本"
+  },
+  "svdvideo": {
+    "year": 2023,
+    "title": "Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets",
+    "url": "https://arxiv.org/abs/2311.15127",
+    "kind": "预印本"
+  },
+  "svm": {
+    "year": 1995,
+    "title": "Support-vector networks",
+    "url": "https://doi.org/10.1007/BF00994018",
+    "kind": "论文"
+  },
+  "swarm": {
+    "year": 2024,
+    "title": "OpenAI Swarm · October 2024 snapshot",
+    "url": "https://github.com/openai/swarm/tree/9db581cecaacea0d46a933d6453c312b034dbf47",
+    "kind": "项目"
+  },
+  "swe": {
+    "year": 2023,
+    "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+    "url": "https://arxiv.org/abs/2310.06770",
+    "kind": "预印本"
+  },
+  "swefail": {
+    "year": 2026,
+    "title": "Why we no longer evaluate SWE-bench Verified",
+    "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+    "kind": "研究"
+  },
+  "sweverified": {
+    "year": 2024,
+    "title": "Introducing SWE-bench Verified",
+    "url": "https://openai.com/index/introducing-swe-bench-verified/",
+    "kind": "基准"
+  },
+  "swin": {
+    "year": 2021,
+    "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+    "url": "https://arxiv.org/abs/2103.14030",
+    "kind": "预印本"
+  },
+  "switch": {
+    "year": 2021,
+    "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+    "url": "https://arxiv.org/abs/2101.03961",
+    "kind": "预印本"
+  },
+  "syco": {
+    "year": 2023,
+    "title": "Towards Understanding Sycophancy in Language Models",
+    "url": "https://arxiv.org/abs/2310.13548",
+    "kind": "预印本"
+  },
+  "syco2": {
+    "year": 2025,
+    "title": "Sycophancy in GPT-4o: What happened and what we’re doing about it",
+    "url": "https://openai.com/index/sycophancy-in-gpt-4o/",
+    "kind": "官方说明"
+  },
+  "synth": {
+    "year": 2023,
+    "title": "The Curse of Recursion: Training on Generated Data Makes Models Forget",
+    "url": "https://arxiv.org/abs/2305.17493",
+    "kind": "预印本"
+  },
+  "synthetic": {
+    "year": 2024,
+    "title": "Best Practices and Lessons Learned on Synthetic Data",
+    "url": "https://arxiv.org/abs/2404.07503",
+    "kind": "预印本"
+  },
+  "synthid": {
+    "year": 2024,
+    "title": "Scalable watermarking for identifying large language model outputs",
+    "url": "https://doi.org/10.1038/s41586-024-08025-4",
+    "kind": "论文"
+  },
+  "t5": {
+    "year": 2019,
+    "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+    "url": "https://arxiv.org/abs/1910.10683",
+    "kind": "预印本"
+  },
+  "tabpfn": {
+    "year": 2025,
+    "title": "Accurate predictions on small data with a tabular foundation model",
+    "url": "https://doi.org/10.1038/s41586-024-08328-6",
+    "kind": "论文"
+  },
+  "tau": {
+    "year": 2024,
+    "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+    "url": "https://arxiv.org/abs/2406.12045",
+    "kind": "预印本"
+  },
+  "tbptt": {
+    "year": 2000,
+    "title": "Learning to Forget: Continual Prediction with LSTM",
+    "url": "https://doi.org/10.1162/089976600300015015",
+    "kind": "论文"
+  },
+  "td": {
+    "year": 1988,
+    "title": "Learning to predict by the methods of temporal differences",
+    "url": "https://doi.org/10.1007/BF00115009",
+    "kind": "论文"
+  },
+  "td3": {
+    "year": 2018,
+    "title": "Addressing Function Approximation Error in Actor-Critic Methods",
+    "url": "https://arxiv.org/abs/1802.09477",
+    "kind": "预印本"
+  },
+  "teacher": {
+    "year": 2015,
+    "title": "Scheduled Sampling for Sequence Prediction with Recurrent Neural Networks",
+    "url": "https://arxiv.org/abs/1506.03099",
+    "kind": "预印本"
+  },
+  "teambench": {
+    "year": 2025,
+    "title": "Towards a Science of Scaling Agent Systems",
+    "url": "https://arxiv.org/abs/2512.08296",
+    "kind": "预印本"
+  },
+  "tempact": {
+    "year": "",
+    "title": "Temporal · Activity Definition",
+    "url": "https://docs.temporal.io/activity-definition",
+    "kind": "文档"
+  },
+  "text2": {
+    "year": "",
+    "title": "Hugging Face LLM Course · WordPiece tokenization",
+    "url": "https://huggingface.co/learn/llm-course/en/chapter6/6",
+    "kind": "教材"
+  },
+  "tfidf": {
+    "year": 1972,
+    "title": "A statistical interpretation of term specificity and its application in retrieval",
+    "url": "https://doi.org/10.1108/eb026526",
+    "kind": "论文"
+  },
+  "through": {
+    "year": "",
+    "title": "NVIDIA · LLM performance metrics",
+    "url": "https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html",
+    "kind": "文档"
+  },
+  "ties": {
+    "year": 2023,
+    "title": "TIES-Merging: Resolving Interference When Merging Models",
+    "url": "https://arxiv.org/abs/2306.01708",
+    "kind": "预印本"
+  },
+  "tiktoken": {
+    "year": "",
+    "title": "tiktoken · BPE tokeniser",
+    "url": "https://github.com/openai/tiktoken",
+    "kind": "仓库"
+  },
+  "timeexit": {
+    "year": "",
+    "title": "Gymnasium · Handling Time Limits",
+    "url": "https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/",
+    "kind": "文档"
+  },
+  "toolformer": {
+    "year": 2023,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "url": "https://arxiv.org/abs/2302.04761",
+    "kind": "预印本"
+  },
+  "toolrl": {
+    "year": 2025,
+    "title": "ToolRL: Reward is All Tool Learning Needs",
+    "url": "https://arxiv.org/abs/2504.13958",
+    "kind": "预印本"
+  },
+  "top": {
+    "year": 2019,
+    "title": "The Curious Case of Neural Text Degeneration",
+    "url": "https://arxiv.org/abs/1904.09751",
+    "kind": "预印本"
+  },
+  "tot": {
+    "year": 2023,
+    "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+    "url": "https://arxiv.org/abs/2305.10601",
+    "kind": "预印本"
+  },
+  "tpu": {
+    "year": 2017,
+    "title": "In-Datacenter Performance Analysis of a Tensor Processing Unit",
+    "url": "https://arxiv.org/abs/1704.04760",
+    "kind": "预印本"
+  },
+  "trace": {
+    "year": 2025,
+    "title": "Tracing the thoughts of a large language model · Anthropic",
+    "url": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+    "kind": "研究"
+  },
+  "trans": {
+    "year": 2012,
+    "title": "Sequence Transduction with Recurrent Neural Networks",
+    "url": "https://arxiv.org/abs/1211.3711",
+    "kind": "预印本"
+  },
+  "transformer": {
+    "year": 2017,
+    "title": "Attention Is All You Need",
+    "url": "https://arxiv.org/abs/1706.03762",
+    "kind": "预印本"
+  },
+  "trpo": {
+    "year": 2015,
+    "title": "Trust Region Policy Optimization",
+    "url": "https://arxiv.org/abs/1502.05477",
+    "kind": "预印本"
+  },
+  "truthful": {
+    "year": 2021,
+    "title": "TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+    "url": "https://arxiv.org/abs/2109.07958",
+    "kind": "预印本"
+  },
+  "ts": {
+    "year": 1933,
+    "title": "On the likelihood that one unknown probability exceeds another in view of the evidence of two samples",
+    "url": "https://doi.org/10.1093/biomet/25.3-4.285",
+    "kind": "论文"
+  },
+  "tsne": {
+    "year": 2008,
+    "title": "Visualizing Data using t-SNE",
+    "url": "https://www.jmlr.org/papers/v9/vandermaaten08a.html",
+    "kind": "论文"
+  },
+  "tulu": {
+    "year": 2024,
+    "title": "Tulu 3: Pushing Frontiers in Open Language Model Post-Training",
+    "url": "https://arxiv.org/abs/2411.15124",
+    "kind": "预印本"
+  },
+  "ucb": {
+    "year": 2002,
+    "title": "Finite-time Analysis of the Multiarmed Bandit Problem",
+    "url": "https://doi.org/10.1023/A:1013689704352",
+    "kind": "论文"
+  },
+  "ul2": {
+    "year": 2022,
+    "title": "UL2: Unifying Language Learning Paradigms",
+    "url": "https://arxiv.org/abs/2205.05131",
+    "kind": "预印本"
+  },
+  "ulm": {
+    "year": 2018,
+    "title": "Universal Language Model Fine-tuning for Text Classification",
+    "url": "https://arxiv.org/abs/1801.06146",
+    "kind": "预印本"
+  },
+  "ulys": {
+    "year": 2023,
+    "title": "DeepSpeed Ulysses: System Optimizations for Enabling Training of Extreme Long Sequence Transformer Models",
+    "url": "https://arxiv.org/abs/2309.14509",
+    "kind": "预印本"
+  },
+  "umap": {
+    "year": 2018,
+    "title": "UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction",
+    "url": "https://arxiv.org/abs/1802.03426",
+    "kind": "预印本"
+  },
+  "uncert": {
+    "year": 2023,
+    "title": "Semantic Uncertainty: Linguistic Invariances for Uncertainty Estimation in Natural Language Generation",
+    "url": "https://arxiv.org/abs/2302.09664",
+    "kind": "预印本"
+  },
+  "unet": {
+    "year": 2015,
+    "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+    "url": "https://arxiv.org/abs/1505.04597",
+    "kind": "预印本"
+  },
+  "unigram": {
+    "year": 2018,
+    "title": "Subword Regularization: Improving Neural Network Translation Models with Multiple Subword Candidates",
+    "url": "https://arxiv.org/abs/1804.10959",
+    "kind": "预印本"
+  },
+  "universal": {
+    "year": 2018,
+    "title": "Universal Transformers",
+    "url": "https://arxiv.org/abs/1807.03819",
+    "kind": "预印本"
+  },
+  "unlearn": {
+    "year": 2024,
+    "title": "TOFU: A Task of Fictitious Unlearning for LLMs",
+    "url": "https://arxiv.org/abs/2401.06121",
+    "kind": "预印本"
+  },
+  "unplug": {
+    "year": 2020,
+    "title": "RL Unplugged: A Suite of Benchmarks for Offline Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2006.13888",
+    "kind": "预印本"
+  },
+  "vae": {
+    "year": 2013,
+    "title": "Auto-Encoding Variational Bayes",
+    "url": "https://arxiv.org/abs/1312.6114",
+    "kind": "预印本"
+  },
+  "vc": {
+    "year": 1971,
+    "title": "On the Uniform Convergence of Relative Frequencies of Events to Their Probabilities",
+    "url": "https://doi.org/10.1137/1116025",
+    "kind": "论文"
+  },
+  "verifier": {
+    "year": 2021,
+    "title": "Training Verifiers to Solve Math Word Problems",
+    "url": "https://arxiv.org/abs/2110.14168",
+    "kind": "预印本"
+  },
+  "videodiff": {
+    "year": 2022,
+    "title": "Video Diffusion Models",
+    "url": "https://arxiv.org/abs/2204.03458",
+    "kind": "预印本"
+  },
+  "vit": {
+    "year": 2020,
+    "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+    "url": "https://arxiv.org/abs/2010.11929",
+    "kind": "预印本"
+  },
+  "viterbi": {
+    "year": 1967,
+    "title": "Error bounds for convolutional codes and an asymptotically optimum decoding algorithm",
+    "url": "https://doi.org/10.1109/TIT.1967.1054010",
+    "kind": "论文"
+  },
+  "vits": {
+    "year": 2021,
+    "title": "Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech",
+    "url": "https://arxiv.org/abs/2106.06103",
+    "kind": "预印本"
+  },
+  "vjepa": {
+    "year": 2025,
+    "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+    "url": "https://arxiv.org/abs/2506.09985",
+    "kind": "预印本"
+  },
+  "vla": {
+    "year": 2024,
+    "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+    "url": "https://arxiv.org/abs/2406.09246",
+    "kind": "预印本"
+  },
+  "vlbench": {
+    "year": 2024,
+    "title": "Video-MME: The First-Ever Comprehensive Evaluation Benchmark of Multi-modal LLMs in Video Analysis",
+    "url": "https://arxiv.org/abs/2405.21075",
+    "kind": "预印本"
+  },
+  "vllm": {
+    "year": 2023,
+    "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+    "url": "https://arxiv.org/abs/2309.06180",
+    "kind": "预印本"
+  },
+  "vq": {
+    "year": 2017,
+    "title": "Neural Discrete Representation Learning",
+    "url": "https://arxiv.org/abs/1711.00937",
+    "kind": "预印本"
+  },
+  "vqcodec": {
+    "year": 2023,
+    "title": "High-Fidelity Audio Compression with Improved RVQGAN",
+    "url": "https://arxiv.org/abs/2306.06546",
+    "kind": "预印本"
+  },
+  "w2v": {
+    "year": 2013,
+    "title": "Efficient Estimation of Word Representations in Vector Space",
+    "url": "https://arxiv.org/abs/1301.3781",
+    "kind": "预印本"
+  },
+  "w3": {
+    "year": 2026,
+    "title": "WeatherNext 3: Our most advanced global weather AI model",
+    "url": "https://deepmind.google/blog/introducing-weathernext-3-our-most-advanced-and-accurate-global-weather-ai-model/",
+    "kind": "公告"
+  },
+  "wan": {
+    "year": 2025,
+    "title": "Wan: Open and Advanced Large-Scale Video Generative Models",
+    "url": "https://arxiv.org/abs/2503.20314",
+    "kind": "预印本"
+  },
+  "wanda": {
+    "year": 2023,
+    "title": "A Simple and Effective Pruning Approach for Large Language Models",
+    "url": "https://arxiv.org/abs/2306.11695",
+    "kind": "预印本"
+  },
+  "warmup": {
+    "year": 2017,
+    "title": "Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour",
+    "url": "https://arxiv.org/abs/1706.02677",
+    "kind": "预印本"
+  },
+  "watermark": {
+    "year": 2023,
+    "title": "A Watermark for Large Language Models",
+    "url": "https://arxiv.org/abs/2301.10226",
+    "kind": "预印本"
+  },
+  "wav2vec": {
+    "year": 2020,
+    "title": "wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations",
+    "url": "https://arxiv.org/abs/2006.11477",
+    "kind": "预印本"
+  },
+  "wavenet": {
+    "year": 2016,
+    "title": "WaveNet: A Generative Model for Raw Audio",
+    "url": "https://arxiv.org/abs/1609.03499",
+    "kind": "预印本"
+  },
+  "webgpt": {
+    "year": 2021,
+    "title": "WebGPT: Browser-assisted question-answering with human feedback",
+    "url": "https://arxiv.org/abs/2112.09332",
+    "kind": "预印本"
+  },
+  "whisper": {
+    "year": 2022,
+    "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+    "url": "https://arxiv.org/abs/2212.04356",
+    "kind": "预印本"
+  },
+  "wild": {
+    "year": 2020,
+    "title": "WILDS: A Benchmark of in-the-Wild Distribution Shifts",
+    "url": "https://arxiv.org/abs/2012.07421",
+    "kind": "预印本"
+  },
+  "world": {
+    "year": 2018,
+    "title": "World Models",
+    "url": "https://arxiv.org/abs/1803.10122",
+    "kind": "预印本"
+  },
+  "wpe": {
+    "year": 2012,
+    "title": "Japanese and Korean Voice Search",
+    "url": "https://research.google/pubs/japanese-and-korean-voice-search/",
+    "kind": "论文"
+  },
+  "xblog": {
+    "year": 2025,
+    "title": "Grok 4 · SpaceX Super Intelligence",
+    "url": "https://x.ai/news/grok-4",
+    "kind": "官方说明"
+  },
+  "xcode": {
+    "year": 2025,
+    "title": "Insights on crosscoder model diffing · Anthropic",
+    "url": "https://www.anthropic.com/research/crosscoder-model-diffing",
+    "kind": "研究"
+  },
+  "xgb": {
+    "year": 2016,
+    "title": "XGBoost: A Scalable Tree Boosting System",
+    "url": "https://arxiv.org/abs/1603.02754",
+    "kind": "预印本"
+  },
+  "xgrammar": {
+    "year": 2024,
+    "title": "XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models",
+    "url": "https://arxiv.org/abs/2411.15100",
+    "kind": "预印本"
+  },
+  "xl": {
+    "year": 2019,
+    "title": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context",
+    "url": "https://arxiv.org/abs/1901.02860",
+    "kind": "预印本"
+  },
+  "xlmr": {
+    "year": 2019,
+    "title": "Unsupervised Cross-lingual Representation Learning at Scale",
+    "url": "https://arxiv.org/abs/1911.02116",
+    "kind": "预印本"
+  },
+  "xlnet": {
+    "year": 2019,
+    "title": "XLNet: Generalized Autoregressive Pretraining for Language Understanding",
+    "url": "https://arxiv.org/abs/1906.08237",
+    "kind": "预印本"
+  },
+  "xor": {
+    "year": 2016,
+    "title": "Deep Learning · Deep Feedforward Networks",
+    "url": "https://www.deeplearningbook.org/contents/mlp.html",
+    "kind": "教材"
+  },
+  "xstest": {
+    "year": 2023,
+    "title": "XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models",
+    "url": "https://arxiv.org/abs/2308.01263",
+    "kind": "预印本"
+  },
+  "yarn": {
+    "year": 2023,
+    "title": "YaRN: Efficient Context Window Extension of Large Language Models",
+    "url": "https://arxiv.org/abs/2309.00071",
+    "kind": "预印本"
+  },
+  "yi": {
+    "year": 2024,
+    "title": "Yi: Open Foundation Models by 01.AI",
+    "url": "https://arxiv.org/abs/2403.04652",
+    "kind": "预印本"
+  },
+  "yolo": {
+    "year": 2015,
+    "title": "You Only Look Once: Unified, Real-Time Object Detection",
+    "url": "https://arxiv.org/abs/1506.02640",
+    "kind": "预印本"
+  },
+  "zero": {
+    "year": 2019,
+    "title": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models",
+    "url": "https://arxiv.org/abs/1910.02054",
+    "kind": "预印本"
+  },
+  "zerochain": {
+    "year": 2022,
+    "title": "Large Language Models are Zero-Shot Reasoners",
+    "url": "https://arxiv.org/abs/2205.11916",
+    "kind": "预印本"
+  }
+}

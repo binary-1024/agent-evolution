@@ -1,0 +1,109 @@
+// Shared, deterministic HTML for the interactive atlas, the static handbook and the offline edition.
+globalThis.modelViews = (db,format='atlas') => {
+  const paper=format==='paper',offline=format==='offline';
+  const index=items=>Object.fromEntries(items.map(item=>[item.id,item]));
+  const {domains,chapters,nodes,eras,sources,comparisons,tours,links,lineages}=db;
+  const D=index(domains),C=index(chapters),G=index(chapters.flatMap(c=>c.groups)),N=index(nodes),E=index(eras),S=index(sources),X=index(comparisons),T=index(tours);
+  const all=[...chapters,...domains,...eras,...comparisons,...tours,...lineages];
+  const ax=item=>domains.includes(item)?'tree':chapters.includes(item)?'tree':eras.includes(item)?'time':tours.includes(item)?'tour':lineages.includes(item)?'lineage':'compare';
+  const escape=str=>String(str??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+  const fmt=(n,len=2)=>String(n).padStart(len,'0');
+  const icon=(name,size=18)=>{
+    const parts={search:'<circle cx="10.75" cy="10.75" r="6.75"/><path d="m16 16 5 5"/>',
+      download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+      left:'<path d="m14.5 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',back:'<path d="M21 12H3m7-7-7 7 7 7"/>',
+      cross:'<path d="m5 5 14 14M19 5 5 19"/>',copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/>',
+      arrow:'<path d="M3 12h18m-7-7 7 7-7 7"/>',book:'<path d="M12 6c-2.9-2-6-2.4-10-1v14c4-1.4 7.1-1 10 1 2.9-2 6-2.4 10-1V5c-4-1.4-7.1-1-10 1Zm0 0v14"/>',
+      down:'<path d="M12 3v18m-7-7 7 7 7-7"/>',up:'<path d="M12 21V3m-7 7 7-7 7 7"/>',jump:'<path d="M5 19 19 5M6 5h13v13"/>',lab:'<path d="M9 3h6M10 3v6l-6 9q-1 3 2 3h12q3 0 2-3l-6-9V3M7 14h10"/>',
+      tree:'<path d="M6 4v12q0 3 3 3h11M6 11h14"/><circle cx="6" cy="4" r="1"/>'};
+    return `<svg aria-hidden="true" class="icon" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${parts[name]}</svg>`;
+  };
+  const go=path=>(paper?'../index.html':'')+'#'+path;
+  const agentHome=offline?'https://binary-1024.github.io/agent-evolution/':paper?'../../':'../';
+  const book=(id='',anchor='')=>offline?('#read/'+(id||'index')+(anchor?'/'+anchor:'')):(paper?'':'read/')+(id||'index')+'.html'+(anchor?'#'+anchor:'');
+  const chapterOf=g=>chapters.find(c=>c.groups.includes(g));
+  const readNode=n=>book(n.chapter,'node-'+n.id);
+  const records=(type,id)=>nodes.filter(n=>n[type]===id);
+  const forGroup=id=>G[id].nodes.map(k=>N[k]);
+  const labelYear=n=>n.year||'跨期';
+  const yearRange=e=>e.from===0?'跨期':e.from===e.to?e.from:e.from+'–'+e.to;
+  const source=r=>`<a rel="noopener noreferrer" target="_blank" class="source" href="${escape(r.url)}"><small>${fmt(r.num,3)}</small><span>${escape(r.title)} <em>${r.year?r.year+' · ':''}${r.kind} · ${new URL(r.url).hostname.replace(/^www\./,'')}</em></span>${icon('jump',14)}</a>`;
+  const sourcesOf=(v,show=false)=>v.refs?.length?
+    `<details class="refs"${show?' open':''}><summary>参考资料 <small>${v.refs.length}</small></summary>${v.refs.map(k=>source(S[k])).join('')}</details>`:'';
+  const analysis=(v,open=false)=>{
+    if(!v.core) return '';
+    return `<div class="prose"><p>${escape(v.core)}</p><blockquote><b>举个例子</b>${escape(v.example)}</blockquote>
+      <dl class="notes"><dt>进展</dt><dd>${escape(v.now)}</dd>
+      <dt>编者判断</dt><dd>${escape(v.view)}</dd>
+      <dt>展望 <span>2027–28</span></dt><dd>${escape(v.forecast)}</dd></dl>${sourcesOf(v,open)}</div>`;
+  };
+  const saveLink=label=>`<button type="button" data-copy="${label}" title="复制链接" aria-label="复制链接">${icon('copy',16)}<span>复制链接</span></button>`;
+  const tag=(node,forceRead=false)=>`<a class="tag" href="${paper||forceRead?readNode(node):go('node/'+node.id)}" style="--tone:${D[node.domain].color}">${escape(node.name)}</a>`;
+  const tags=(ns,p=false)=>`<div class="tags">${ns.map(n=>tag(n,p)).join('')}</div>`;
+  const adjacency={};
+  for(const n of nodes) adjacency[n.id]=[];
+  const addEdge=(a,b,r,text)=>{
+    if(adjacency[a]?.some(e=>e.to===b))return;
+    adjacency[a]?.push({to:b,r,text});
+  };
+  for(const l of links)for(const [a,b] of [[l.start,l.end],[l.end,l.start]])addEdge(a,b,l.relation,l.note);
+  function nodeBody(n,standalone=false){
+    const c=C[n.chapter],g=G[n.group],d=D[n.domain],bridges=adjacency[n.id];
+    const x=comparisons.filter(t=>t.rows.some(r=>r.nodes.includes(n.id)));
+    const tracks=tours.filter(t=>t.steps.some(s=>s.node===n.id));
+    const labs=(db.labs||[]).filter(l=>l.nodes.includes(n.id));
+    const toOther=id=>standalone?readNode(N[id]):go('node/'+id);
+    const see=bridges.length?`<div class="bridges"><h5>概念之间</h5>${bridges.map(b=>`<a href="${toOther(b.to)}"><span><small>${b.r}</small>${escape(N[b.to].name)} ${icon('arrow',15)}</span><p>${escape(b.text)}</p></a>`).join('')}</div>`:'';
+    let menu=x.map(t=>[go('compare/'+t.id),'对照',t.title]).concat(tracks.map(t=>[go('tour/'+t.id),'路线',t.title]),labs.map(l=>[go('lab/'+l.id),'实验',l.title]));
+    for(const v of lineages)for(const row of v.lanes){
+      const point=row.points.find(p=>p.node===n.id);
+      if(point)menu.push([go('lineage/'+v.id+'/'+point.ref),'谱系',row.title]);
+    }
+    menu.unshift([go('map/'+n.id),'关联图','从这里找下一条路径']);
+    for(const a of n.agents||[])menu.push([agentHome+'#node/'+a.id,'Agent 册',a.name]);
+    return `<article style="--tone:${d.color}" class="essay" id="${standalone?'node-':'drawer-'}${n.id}">
+      <div class="kicker"><a href="${go('time/'+n.era)}">${n.year?'文献锚点 '+n.year:'跨期概念'}</a><i></i>№ ${fmt(n.num,3)}
+        ${standalone?saveLink('node-'+n.id):''}</div>
+      ${standalone?`<h4>${escape(n.name)}</h4>`:`<h2 id="essay-title">${escape(n.name)}</h2>`}
+      <div class="aliases">${escape(n.alias)}</div><p class="problem">${escape(n.question)}</p>
+      <div class="prose"><p>${escape(n.core)}</p><blockquote><b>举个例子</b>${escape(n.example)}</blockquote><p class="limit"><b>边界</b>${escape(n.limit)}</p>${sourcesOf(n,!standalone)}</div>
+      ${standalone&&see?`<details class="details-see"><summary>概念之间 · ${bridges.length}</summary>${see}</details>`:see}
+      ${menu.length?`<div class="crossrefs">${menu.map(([href,type,title])=>`<a href="${href}"><b>${type}</b>${escape(title)} ${icon('arrow',14)}</a>`).join('')}</div>`:''}${standalone?'':`
+      <div class="continuation"><a class="primary" href="${readNode(n)}">${icon('book',17)} 连读本章</a><a class="inline" href="${go('tree/'+c.id)}">${escape(c.title)} ${icon('arrow',15)}</a></div>
+      <div class="others"><h5>同组 · ${escape(g.title)}</h5>${tags(forGroup(g.id).filter(l=>l!==n))}</div>`}
+    </article>`;
+  }
+  const paperChapter=(c)=>{
+    const d=D[c.domain],prev=chapters[c.num-2],next=chapters[c.num];
+    return `<div class="reader-grid" style="--tone:${d.color}">
+      <aside><nav class="toc"><a class="back" href="${book()}">${icon('back',16)} 手册总目录</a>
+        <a class="toc-title" href="${book(c.id)}">${fmt(c.num)}　${c.title}</a>
+        ${c.groups.map((g,i)=>`<a class="toc-sub" href="${book(c.id,'part-'+g.id)}">${i+1}　${g.title}</a>${g.nodes.map(k=>`<a class="toc-node" href="${readNode(N[k])}">${N[k].name}</a>`).join('')}`).join('')}
+        <a class="back light" href="${go('tree/'+c.id)}">${icon('tree',16)} 在技术树中查看</a>
+      </nav></aside>
+      <section class="paper">
+        <div class="kicker">第 ${fmt(c.num)} 章　<i></i> <a href="${book('','domain-'+d.id)}">${d.title}</a>${saveLink('')}</div>
+        <h1>${escape(c.title)}</h1><p class="problem">${escape(c.question)}</p>
+        ${analysis(c)}
+        ${c.groups.map((g,i)=>`<section id="part-${g.id}" class="part">
+          <div class="kicker">${fmt(c.num)} / ${fmt(i+1)}　专题分析 ${saveLink('part-'+g.id)}</div>
+          <h2>${escape(g.title)}</h2><p class="problem">${escape(g.question)}</p>${analysis(g)}
+          ${tags(forGroup(g.id),true)}${forGroup(g.id).map(n=>nodeBody(n,true)).join('')}
+        </section>`).join('')}
+        <nav class="pager"><a href="${book(prev?.id)}">${icon('left')} ${prev?.title||'总目录'}</a><a href="${book(next?.id)}">${next?.title||'总目录'} ${icon('right')}</a></nav>
+      </section></div>`;
+  };
+  const indexPaper=()=>`<div class="reader-grid"><aside><nav class="toc">
+    <a href="${go('tree')}" class="back">${icon('back',16)} 回到图谱</a>
+    ${domains.map(d=>`<a class="toc-sub" style="--tone:${d.color}" href="${book('','domain-'+d.id)}">${fmt(d.num)}　${d.title}</a>`).join('')}
+    <a class="toc-sub" href="${go('sources')}">资料索引</a>
+    </nav></aside><section class="paper paper-index">
+    <div class="kicker">MODEL ATLAS　<i></i>　研读手册</div>
+    <h1>大模型演进图谱</h1><p class="lead">从一个可以手算的问题开始，沿 ${chapters.length} 章读懂 ${nodes.length} 个概念。每篇短文都保留例子、边界和查阅原文的入口。</p>
+    <div class="crossrefs"><a href="${agentHome}read/index.html"><b>配套分册</b>Agent 研读手册 ${icon('jump',14)}</a>${tours.slice(0,4).map(t=>`<a href="${go('tour/'+t.id)}"><b>路线</b>${escape(t.title)} ${icon('arrow',14)}</a>`).join('')}</div>
+    ${domains.map(d=>`<section class="part" id="domain-${d.id}" style="--tone:${d.color}"><div class="kicker">第 ${fmt(d.num)} 卷　<i></i> ${d.en} ${saveLink('domain-'+d.id)}</div><h2>${d.title}</h2><p class="problem">${d.question}</p>
+    ${analysis(d)}
+    <nav class="chapter-list">${chapters.filter(c=>c.domain===d.id).map(c=>`<a href="${book(c.id)}"><small>${fmt(c.num)}</small><div><strong>${c.title}</strong><p>${c.question}</p></div>${icon('arrow')}</a>`).join('')}</nav></section>`).join('')}</section></div>`;
+  const ui={D,C,G,N,E,S,X,T,escape,fmt,icon,go,book,readNode,records,forGroup,chapterOf,yearRange,labelYear,source,sourcesOf,analysis,tag,tags,nodeBody,paperChapter,indexPaper,adjacency,ax,all,saveLink};
+  return ui;
+};
