@@ -5,25 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f8f7f1">
-  <title>AI Agent 演进树 · Agent Atlas</title>
-  <meta name="description" content="1943 至 2026 年的中文智能体技术图谱。展开 13 个时期、25 条分支和 374 个节点，比较方法与局限，回到 432 份原始资料。附逐篇概念短文、分支分析与趋势展望。">
+  <title>AI Agent 演进图谱 · Agent Atlas</title>
+  <meta name="description" content="1943 至 2026 年的中文智能体技术图谱。展开 12 条主线、13 个时期和 426 个节点，比较方法与局限，回到 494 份原始资料。附逐篇概念短文、分支分析与趋势展望。">
   <link rel="canonical" href="https://binary-1024.github.io/agent-evolution/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="AI Agent 演进树 · Agent Atlas">
-  <meta property="og:description" content="从反馈控制到多智能体协作，沿着 374 个技术节点追溯智能体的演进。">
+  <meta property="og:title" content="AI Agent 演进图谱 · Agent Atlas">
+  <meta property="og:description" content="从反馈控制到多智能体协作，沿着 426 个技术节点追溯智能体的演进。">
   <meta property="og:url" content="https://binary-1024.github.io/agent-evolution/">
   <meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="AI Agent 演进树，1943 至 2026 年，五条主干与 374 个技术节点">
+  <meta property="og:image:alt" content="AI Agent 演进图谱，1943 至 2026 年，十二条主线与 426 个技术节点">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
   <link rel="preload" href="assets/fonts/reader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="data/atlas.json" as="fetch" crossorigin>
-  <link rel="stylesheet" href="assets/atlas.css?v=companions2">
-  <script type="module" src="assets/atlas.js?v=ai1"></script>
+  <link rel="preload" href="data/atlas.json?v=agent2" as="fetch" crossorigin>
+  <link rel="stylesheet" href="assets/atlas.css?v=agent2">
+  <link rel="stylesheet" href="assets/journeys.css?v=agent2">
+  <script type="module" src="assets/atlas.js?v=agent2"></script>
 </head>
 <body>
   <a href="#reading" class="skip">跳至图谱正文</a>
@@ -34,11 +35,14 @@
         <span>Agent Atlas</span>
       </a>
       <nav class="main-nav" aria-label="主要视图">
-        <a data-section="era" href="#era/origins" aria-current="page">年代演进</a>
-        <a data-section="topics" href="#topics/all">技术分支</a>
-        <a data-section="compare" href="#compare/swarm">概念对照</a>
-        <a data-section="sources" href="#sources/all">资料索引</a>
-        <a href="read/index.html" class="guide-nav">研读手册</a>
+        <a data-section="tree" href="#tree/all" aria-current="page">演进树</a>
+        <a data-section="time" href="#time/all">年表</a>
+        <a data-section="lineage" href="#lineage/swarm">谱系</a>
+        <a data-section="case" href="#case/swarm">案例</a>
+        <a data-section="lab" href="#lab/swarm">实验</a>
+        <a data-section="compare" href="#compare/swarm">对照</a>
+        <a data-section="sources" href="#sources/all">资料</a>
+        <a href="read/index.html" class="guide-nav">手册</a>
       </nav>
       <div class="mast-actions">
         <button class="search-open" aria-label="搜索图谱" aria-keyshortcuts="Control+K Meta+K /" data-action="search">
@@ -58,16 +62,16 @@
     <div class="intro" id="intro">
       <div class="intro-copy">
         <div class="range"><span>1943</span><i></i><span>2026</span><a class="companion" href="ai/">人工智能图谱 ↗</a><a class="companion" href="evals/">评测与验证 ↗</a></div>
-        <h1><span>AI <em>Agent</em></span> 演进树</h1>
-        <p>从反馈控制到多智能体协作，<br>每一代解决了什么，又留下了哪些难题？</p>
+        <h1><span>AI <em>Agent</em></span> 演进图谱</h1>
+        <p>机器怎样学会自己决定下一步？<br>沿十二条主线，从反馈控制读到群体协作。</p>
         <nav class="figures" aria-label="图谱概览">
-          <a href="#era/origins"><strong>13</strong>个时期</a>
-          <a href="#topics/all"><strong>25</strong>条分支</a>
-          <a href="#topics/nodes"><strong>374</strong>个节点</a>
-          <a href="#sources/all"><strong>432</strong>份资料</a>
+          <a href="#tree/all"><strong>12</strong>条主线</a>
+          <a href="#tree/nodes"><strong>426</strong>个概念</a>
+          <a href="#lineage/swarm"><strong>554</strong>条联系</a>
+          <a href="#sources/all"><strong>494</strong>份资料</a>
         </nav>
       </div>
-      <figure class="plate" aria-label="按五条技术主干浏览">
+      <figure class="plate" aria-label="选择编号，打开一条主线">
         <div id="tree-art"></div>
         <figcaption id="branch-note" aria-live="polite"></figcaption>
       </figure>
@@ -78,7 +82,7 @@
         <div class="before-js">
           <h2>智能体的技术脉络</h2>
           <p>从符号规划、强化学习到语言模型与多智能体系统。</p>
-          <div><a href="read/index.html">研读手册</a><a href="agent-evolution-timeline.png">年代演进长图</a><a href="agent-evolution.png">技术全景树</a><a href="output/pdf/agent-evolution.pdf">42 页图册</a></div>
+          <div><a href="read/index.html">研读手册</a><a href="agent-evolution-timeline.png">年代演进长图</a><a href="agent-evolution.png">技术全景树</a><a href="output/pdf/agent-evolution.pdf">PDF 图册</a></div>
         </div>
         <noscript>启用 JavaScript 即可使用交互树，也可以直接阅读以上资料。</noscript>
       </div>
@@ -108,7 +112,7 @@
   <dialog id="search" class="center search" aria-label="搜索图谱">
     <div class="find-head">
       <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg>
-      <input id="query" autofocus type="search" aria-label="关键词" autocomplete="off" spellcheck="false" placeholder="搜索技术、别名、年份或论文">
+      <input id="query" autofocus type="search" aria-label="关键词" autocomplete="off" spellcheck="false" placeholder="搜索概念、案例、主线或 #资料编号">
       <button class="text-button" type="button" data-action="close">取消</button>
     </div>
     <div id="find-info" role="status"></div>

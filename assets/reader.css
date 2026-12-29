@@ -226,3 +226,20 @@ footer span{margin-right:auto}
  .column p,.column .scene p{font-size:11pt;line-height:1.8}
  .wrap{max-width:42em;width:100%}
 }
+
+/* Thematic readings share the same chapter and entry anchors as the original index. */
+.field>h3{font:600 23px/1.55 var(--serif);color:var(--tone);margin:31px 0 13px}
+.field>h4{font-size:16px;margin:24px 0 10px}
+.turns>li{display:grid;grid-template-columns:68px 1fr;gap:16px;border-top:1px solid var(--rule);padding:13px 0}
+.turns time{font:13px/2 var(--mono);color:var(--red)}
+.turns p,.snapshots p,.decision-note p{font-size:15px;line-height:1.85}
+.turns a,.snapshots a{color:var(--tone);font-size:13px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule)}
+.snapshots li,.decision-note{border-top:1px solid var(--rule);padding:12px 0}
+.snapshots li small{display:block;color:var(--muted);line-height:1.8}
+.decision-note summary{color:var(--tone);font-size:15px;font-weight:540}
+.decision-note p{margin-top:7px}
+@media(max-width:600px){
+  .turns>li{grid-template-columns:56px 1fr;gap:10px}
+  .turns time{font-size:12px}
+  .field>h3{font-size:20px}
+}

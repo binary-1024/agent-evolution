@@ -4,14 +4,14 @@
 <link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/era-origins.html"><meta property="og:title" content="反馈控制与符号规划 · Agent Atlas 研读手册"><meta property="og:description" content="机器说“我明白了”，怎样让世界替它作证？ 早期研究留下三种不同的考题。一台机器能否朝目标纠偏？能否从一组起始条件推出可行步骤？能否在交谈中表现出理解？它们在相近年代都有进展，却需要完全不同的实验。把它们分开，能解释半个多世纪后流…">
 <meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/era-origins.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/emblem.svg">
-<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+<link rel="stylesheet" href="../assets/reader.css?v=agent2"><script defer src="../assets/reader.js"></script>
 </head><body class="web">
 <a class="skip" href="#main">跳到正文</a>
 <header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
 <a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
 <main class="wrap" id="main"><div class="spread" data-tone="base"><aside class="local" aria-label="章节索引">
-      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-era-origins">反馈控制与符号规划</a><a class="group-link" href="#group-era-origins-1">01　目标和反馈</a><a class="group-link" href="#group-era-origins-2">02　对话与环境理解</a><a class="group-link" href="#group-era-origins-3">03　机器人与符号规划</a></nav></details>
-      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-era-origins">反馈控制与符号规划</a><a class="group-link" href="#group-era-origins-1">01　目标和反馈</a><a class="group-link" href="#group-era-origins-2">02　对话与环境理解</a><a class="group-link" href="#group-era-origins-3">03　机器人与符号规划</a></nav></div>
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-era-origins">反馈控制与符号规划</a><a class="group-link" href="#group-era-origins-1">01　目标和反馈</a><a class="group-link" href="#group-era-origins-2">02　对话与环境理解</a><a class="group-link" href="#group-era-origins-3">03　机器人与符号规划</a><a class="group-link" href="#group-era-origins-4">04　理性、估计与权限</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-era-origins">反馈控制与符号规划</a><a class="group-link" href="#group-era-origins-1">01　目标和反馈</a><a class="group-link" href="#group-era-origins-2">02　对话与环境理解</a><a class="group-link" href="#group-era-origins-3">03　机器人与符号规划</a><a class="group-link" href="#group-era-origins-4">04　理性、估计与权限</a></nav></div>
     </aside>
       <div class="column"><header id="chapter-era-origins" class="chapter" data-listing>
         <div class="mark">年代 01 · 1943–1979<i aria-hidden="true"></i><a class="source-map" href="../#era/origins">查看原树 ↗</a></div>
@@ -69,9 +69,23 @@
       <details class="references"><summary>延伸资料<span>5</span></summary><ol><li><i>015</i><a href="https://www.sri.com/hoi/shakey-the-robot/" target="_blank" rel="noopener noreferrer">Shakey the Robot - SRI <small>sri.com ↗</small></a></li><li><i>016</i><a href="https://doi.org/10.1109/TSSC.1968.300136" target="_blank" rel="noopener noreferrer">A Formal Basis for the Heuristic Determination of Minimum Cost Paths <small>doi 10.1109/TSSC.1968.300136 ↗</small></a></li><li><i>017</i><a href="https://doi.org/10.1016/0004-3702(71)90010-5" target="_blank" rel="noopener noreferrer">Strips: A new approach to the application of theorem proving to problem solving <small>doi 10.1016/0004-3702(71)90010-5 ↗</small></a></li><li><i>018</i><a href="https://doi.org/10.1016/0004-3702(72)90051-3" target="_blank" rel="noopener noreferrer">Learning and executing generalized robot plans <small>doi 10.1016/0004-3702(72)90051-3 ↗</small></a></li><li><i>336</i><a href="https://arxiv.org/abs/2204.01691" target="_blank" rel="noopener noreferrer">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances <small>arXiv 2204.01691 ↗</small></a></li></ol></details>
     </div>
       <ul class="leaves"><li><a href="control.html#node-shakey"><span>Shakey 机器人</span><time>1966</time></a></li><li><a href="control.html#node-astar"><span>A* 启发式搜索</span><time>1968</time></a></li><li><a href="control.html#node-strips"><span>STRIPS 动作模型</span><time>1971</time></a></li><li><a href="control.html#node-plans"><span>泛化计划与执行监控</span><time>1972</time></a></li></ul>
+    </section><section id="group-era-origins-4" class="sub" data-listing>
+      <div class="mark"><a href="#group-era-origins-4" aria-label="本组链接 · 理性、估计与权限">04</a><i></i>3 个节点</div>
+      <h2>理性、估计与权限</h2>
+      <div class="analysis">
+      <h3 class="essay-title">机器得到目标以后，还要知道哪些限制？</h3>
+      <p>在早期决策、控制与计算机系统的不同文献里，可以看到三种限制。求解时间有限，传感器有噪声，程序能接触的资源也要限定。它们后来在同一个智能体里相遇。</p>
+      <div class="scene"><h4>举个例子</h4><p>助手来不及遍历全部航班，房态缓存也可能过期。它可以先列一份合适的行程，但账号只给了查询权限。</p></div>
+      <h4>近期进展</h4><p>今天的工具预算、观测置信度与执行权限仍然分别配置，不能用一个综合分数概括。</p>
+      <div class="further"><a href="agent.html#node-satisficing">有限理性与满意化</a><a href="learning.html#node-kalman">卡尔曼滤波</a><a href="govern.html#node-leastpriv">最小权限原则</a><a href="eval.html#node-budget">环境与资源预算对照</a><a href="govern.html#node-scopeperm">执行隔离与最小权限</a></div>
+      <h4>我的判断</h4><p>我会先问哪种不确定性能靠多算一步消除，哪种必须向外核对。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计任务说明将更常写明时间、观测有效期和允许操作，留意缺少其中一项时的失败变化。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>443</i><a href="https://doi.org/10.2307/1884852" target="_blank" rel="noopener noreferrer">A Behavioral Model of Rational Choice <small>doi.org · 1955 ↗</small></a></li><li><i>447</i><a href="https://doi.org/10.1115/1.3662552" target="_blank" rel="noopener noreferrer">A New Approach to Linear Filtering and Prediction Problems <small>doi.org · 1960 ↗</small></a></li><li><i>491</i><a href="https://doi.org/10.1109/proc.1975.9939" target="_blank" rel="noopener noreferrer">The protection of information in computer systems <small>doi.org · 1975 ↗</small></a></li><li><i>393</i><a href="https://www.anthropic.com/research/infrastructure-noise" target="_blank" rel="noopener noreferrer">Infrastructure noise in agentic coding evals <small>anthropic.com ↗</small></a></li><li><i>381</i><a href="https://openai.com/index/inside-the-codex-sandbox/" target="_blank" rel="noopener noreferrer">Inside the Codex sandbox <small>openai.com ↗</small></a></li><li><i>428</i><a href="https://www.anthropic.com/research/how-we-contain-claude" target="_blank" rel="noopener noreferrer">How we contain Claude across products <small>anthropic.com ↗</small></a></li></ol></details>
+    </div>
+      <ul class="leaves"><li><a href="agent.html#node-satisficing"><span>有限理性与满意化</span><time>1955</time></a></li><li><a href="learning.html#node-kalman"><span>卡尔曼滤波</span><time>1960</time></a></li><li><a href="govern.html#node-leastpriv"><span>最小权限原则</span><time>1975</time></a></li></ul>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="govern.html"><small>← 上一章</small>权限、安全与人类监督</a><a href="era-distributed.html"><small>下一章 →</small>自治、群体与策略学习</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.29</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

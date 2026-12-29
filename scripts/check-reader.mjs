@@ -89,12 +89,23 @@ for(const [id,groups] of expected){
   }
 }
 assert.equal(tables,10);
-assert.equal(sections.size,239);
+assert.equal(sections.size,260);
+for(const t of db.tracks){
+  const page=pagesByPath.get('read/index.html');
+  analysis('track-'+t.id,t,page);
+  for(const p of t.points)for(const v of [p.label,p.note])assert.ok(plain(page).includes(v)&&plain(html).includes(v),v);
+  const c=lib.cases[t.case];
+  for(const v of [c.brief,c.condition,c.prompt,...c.choices.flatMap(i=>[i.option,i.result,i.lesson]),...c.steps.flatMap(i=>[i.label,i.act,i.signal])]){
+    assert.ok(plain(page).includes(v)&&plain(html).includes(v),v);
+  }
+}
+assert.equal(sections.size,272);
 assert.deepEqual(sorted(entries),sorted(Object.keys(db.nodes)));
-assert.deepEqual(sorted(refs),sorted(Object.keys(db.sources)));
-const urls=new Set(lib.references.map(r=>r.url));
+assert.equal(refs.size,484);
+const urls=new Set([...refs].map(k=>db.sources[k].url));
 for(const [idx,s] of supplement.entries()){
-  assert.equal(s.num,lib.references.length+idx+1);
+  assert.equal(s.num,433+idx);
+  assert.deepEqual(db.sources[s.id],s);
   assert.equal(new URL(s.url).protocol,'https:');
   assert.ok(!urls.has(s.url)&&!refs.has(s.id),s.id);
   assert.ok(s.sections.length,s.id);
@@ -105,7 +116,8 @@ for(const [idx,s] of supplement.entries()){
   refs.add(s.id);
   urls.add(s.url);
 }
-assert.equal(refs.size,442);
+assert.equal(refs.size,494);
+assert.deepEqual(sorted(refs),sorted(Object.keys(db.sources)));
 assert.ok(html.includes('SIL OPEN FONT LICENSE')&&html.includes('data:font/woff2;base64,'));
 assert.doesNotMatch(html,/<script[^>]+src=|<link rel="stylesheet"|url\(fonts\/|<img[^>]* src="(?!data:)/);
 assert.equal((html.match(/<article class="note"/g)||[]).length,entries.size);
@@ -137,7 +149,11 @@ function checkLink(from,href){
     return;
   }
   assert.ok(existsSync(resolve(root,target)),from+' → '+href);
-  if(u.hash)assert.ok(anchors.get(target)?.has(u.hash.slice(1)),from+' → '+href);
+  if(u.hash&&['ai/','evals/'].includes(target)){
+    const book=JSON.parse(read((target==='ai/'?'models': 'evals')+'/data/atlas.json'));
+    const [type,id]=u.hash.slice(1).split('/');
+    assert.ok(({node:book.nodes,case:book.cases,cross:book.crossings})[type].some(x=>x.id===id),href);
+  }else if(u.hash)assert.ok(anchors.get(target)?.has(u.hash.slice(1)),from+' → '+href);
 }
 for(const [from,body] of pagesByPath){
   for(const m of body.matchAll(/<(?:a|img|link|script)\b[^>]*? (?:href|src)="([^"]+)"/g)){
@@ -147,7 +163,7 @@ for(const [from,body] of pagesByPath){
   }
 }
 // Exercise the atlas helper that supplies links for the summary, detailed and full-tree views.
-const targets=['#topics/all','#topics/nodes',...lib.families.map(familyPath),
+const targets=[...db.tracks.map(t=>'#tree/'+t.id),'#topics/all','#topics/nodes',...lib.families.map(familyPath),
   ...db.domains.map(d=>'#topics/'+d.id),...db.eras.map(e=>'#era/'+e.id),
   ...db.routes.map(r=>'#compare/'+r.id)];
 for(const route of targets){

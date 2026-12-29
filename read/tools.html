@@ -4,14 +4,14 @@
 <link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/tools.html"><meta property="og:title" content="工具学习与函数调用 · Agent Atlas 研读手册"><meta property="og:description" content="模型伸出的“手”，究竟由谁控制？ 会选工具只是开始。模型要从用户的话里找出意图，挑对动作，把对象和参数填写清楚。宿主应用再检查权限、运行操作，并把真实结果翻译成下一轮能用的证据。每一次交接都可能失真。写得漂亮的函数描述能…">
 <meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/tools.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/emblem.svg">
-<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+<link rel="stylesheet" href="../assets/reader.css?v=agent2"><script defer src="../assets/reader.js"></script>
 </head><body class="web">
 <a class="skip" href="#main">跳到正文</a>
 <header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
 <a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
 <main class="wrap" id="main"><div class="spread" data-tone="action"><aside class="local" aria-label="章节索引">
-      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-tools">工具学习与函数调用</a><a class="group-link" href="#group-tools-1">01　从想调用到会调用</a><a class="note-link" href="#node-toolformer">Toolformer 自监督用工具</a><a class="note-link" href="#node-plugin">ChatGPT Plugins 插件</a><a class="note-link" href="#node-hugging">HuggingGPT 模型工具化</a><a class="note-link" href="#node-gorilla">Gorilla 检索 API 文档</a><a class="note-link" href="#node-toolbench">ToolLLM 与 ToolBench</a><a class="group-link" href="#group-tools-2">02　动作契约</a><a class="note-link" href="#node-function">Function Calling 函数调用</a><a class="note-link" href="#node-strict">Structured Outputs 结构化输出</a><a class="note-link" href="#node-design">工具描述与返回设计</a><a class="note-link" href="#node-examples">工具调用示例</a><a class="group-link" href="#group-tools-3">03　规模、延迟与预算</a><a class="note-link" href="#node-llmcompiler">LLMCompiler 依赖图调度</a><a class="note-link" href="#node-mcpcode">MCP 与代码执行</a><a class="note-link" href="#node-toolsearch">Tool Search 按需发现</a><a class="note-link" href="#node-ptc">Programmatic Tool Calling</a><a class="note-link" href="#node-shell">Shell 与受控计算环境</a></nav></details>
-      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-tools">工具学习与函数调用</a><a class="group-link" href="#group-tools-1">01　从想调用到会调用</a><a class="note-link" href="#node-toolformer">Toolformer 自监督用工具</a><a class="note-link" href="#node-plugin">ChatGPT Plugins 插件</a><a class="note-link" href="#node-hugging">HuggingGPT 模型工具化</a><a class="note-link" href="#node-gorilla">Gorilla 检索 API 文档</a><a class="note-link" href="#node-toolbench">ToolLLM 与 ToolBench</a><a class="group-link" href="#group-tools-2">02　动作契约</a><a class="note-link" href="#node-function">Function Calling 函数调用</a><a class="note-link" href="#node-strict">Structured Outputs 结构化输出</a><a class="note-link" href="#node-design">工具描述与返回设计</a><a class="note-link" href="#node-examples">工具调用示例</a><a class="group-link" href="#group-tools-3">03　规模、延迟与预算</a><a class="note-link" href="#node-llmcompiler">LLMCompiler 依赖图调度</a><a class="note-link" href="#node-mcpcode">MCP 与代码执行</a><a class="note-link" href="#node-toolsearch">Tool Search 按需发现</a><a class="note-link" href="#node-ptc">Programmatic Tool Calling</a><a class="note-link" href="#node-shell">Shell 与受控计算环境</a></nav></div>
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-tools">工具学习与函数调用</a><a class="group-link" href="#group-tools-1">01　从想调用到会调用</a><a class="note-link" href="#node-toolformer">Toolformer 自监督用工具</a><a class="note-link" href="#node-plugin">ChatGPT Plugins 插件</a><a class="note-link" href="#node-hugging">HuggingGPT 模型工具化</a><a class="note-link" href="#node-gorilla">Gorilla 检索 API 文档</a><a class="note-link" href="#node-toolbench">ToolLLM 与 ToolBench</a><a class="group-link" href="#group-tools-2">02　动作契约</a><a class="note-link" href="#node-function">Function Calling 函数调用</a><a class="note-link" href="#node-strict">Structured Outputs 结构化输出</a><a class="note-link" href="#node-design">工具描述与返回设计</a><a class="note-link" href="#node-examples">工具调用示例</a><a class="group-link" href="#group-tools-3">03　规模、延迟与预算</a><a class="note-link" href="#node-llmcompiler">LLMCompiler 依赖图调度</a><a class="note-link" href="#node-mcpcode">MCP 与代码执行</a><a class="note-link" href="#node-toolsearch">Tool Search 按需发现</a><a class="note-link" href="#node-ptc">Programmatic Tool Calling</a><a class="note-link" href="#node-shell">Shell 与受控计算环境</a><a class="group-link" href="#group-tools-4">04　互联网代理与浏览器自动化</a><a class="note-link" href="#node-softbot">网络软件代理 Softbot</a><a class="note-link" href="#node-owls">OWL-S 服务描述</a><a class="note-link" href="#node-coscripter">CoScripter 共享操作脚本</a><a class="note-link" href="#node-webdriver">WebDriver 浏览器控制</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-tools">工具学习与函数调用</a><a class="group-link" href="#group-tools-1">01　从想调用到会调用</a><a class="note-link" href="#node-toolformer">Toolformer 自监督用工具</a><a class="note-link" href="#node-plugin">ChatGPT Plugins 插件</a><a class="note-link" href="#node-hugging">HuggingGPT 模型工具化</a><a class="note-link" href="#node-gorilla">Gorilla 检索 API 文档</a><a class="note-link" href="#node-toolbench">ToolLLM 与 ToolBench</a><a class="group-link" href="#group-tools-2">02　动作契约</a><a class="note-link" href="#node-function">Function Calling 函数调用</a><a class="note-link" href="#node-strict">Structured Outputs 结构化输出</a><a class="note-link" href="#node-design">工具描述与返回设计</a><a class="note-link" href="#node-examples">工具调用示例</a><a class="group-link" href="#group-tools-3">03　规模、延迟与预算</a><a class="note-link" href="#node-llmcompiler">LLMCompiler 依赖图调度</a><a class="note-link" href="#node-mcpcode">MCP 与代码执行</a><a class="note-link" href="#node-toolsearch">Tool Search 按需发现</a><a class="note-link" href="#node-ptc">Programmatic Tool Calling</a><a class="note-link" href="#node-shell">Shell 与受控计算环境</a><a class="group-link" href="#group-tools-4">04　互联网代理与浏览器自动化</a><a class="note-link" href="#node-softbot">网络软件代理 Softbot</a><a class="note-link" href="#node-owls">OWL-S 服务描述</a><a class="note-link" href="#node-coscripter">CoScripter 共享操作脚本</a><a class="note-link" href="#node-webdriver">WebDriver 浏览器控制</a></nav></div>
     </aside>
       <div class="column"><header id="chapter-tools" class="chapter" data-listing>
         <div class="mark">分支 07<i aria-hidden="true"></i><a href="action.html">单体行动与知识</a><a class="source-map" href="../#topics/action/tools">查看原树 ↗</a></div>
@@ -49,6 +49,8 @@
       <dl><dt>核心机制</dt><dd>构造候选 API 调用，筛选能改善文本预测的样本再训练模型。</dd><dt>适用边界</dt><dd>训练出的能力依赖可用接口和过滤目标，实际操作仍由外部执行。</dd></dl>
       <aside class="related"><span>接着读</span><a href="training.html#node-toolrl">ToolRL 工具奖励设计</a><a href="tools.html#node-gorilla">Gorilla 检索 API 文档</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/tools.html#node-toolformer">自监督工具学习 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/toolformer">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>087</i><a href="https://arxiv.org/abs/2302.04761" target="_blank" rel="noopener noreferrer">Toolformer: Language Models Can Teach Themselves to Use Tools <small>arXiv 2302.04761 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/toolformer">在图谱看关系 ↗</a><a href="#group-tools-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-plugin" data-listing>
@@ -59,6 +61,8 @@
       <div class="scene"><h5>举个例子</h5><p>用户问附近还有哪些餐厅能订四人桌。助手需要把位置、时间和人数传给订位服务，再解释返回的空位。若要真正保留座位，还要发起相应的预订操作，光看到可用时间段并没有占住桌子。</p></div>
       <dl><dt>核心机制</dt><dd>通过插件描述和 API 为早期对话助手接入外部服务。</dd><dt>适用边界</dt><dd>这是当年的产品形态，后来的工具调用、MCP 和交互应用有各自接口。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-function">Function Calling 函数调用</a><a href="protocol.html#node-mcp">MCP 模型上下文协议</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/plugin">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>088</i><a href="https://openai.com/index/chatgpt-plugins/" target="_blank" rel="noopener noreferrer">ChatGPT plugins <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/plugin">在图谱看关系 ↗</a><a href="#group-tools-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-hugging" data-listing>
@@ -69,6 +73,8 @@
       <div class="scene"><h5>举个例子</h5><p>用户上传一张街景图，希望听到外语讲解。先由图像描述模型生成说明，再交给翻译模型和语音合成模型。若第一步把雕像认错，后两步即使表达非常流畅，整段导览仍会讲错对象。</p></div>
       <dl><dt>核心机制</dt><dd>由语言模型分解任务，选择专用模型，执行并汇总跨模态结果。</dd><dt>适用边界</dt><dd>专长模型作为可调用能力存在时，无需独立维持目标。</dd></dl>
       <aside class="related"><span>接着读</span><a href="loop.html#node-mrkl">MRKL 专家模块路由</a><a href="collab.html#node-manager">主管委派 Agents as Tools</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/hugging">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>089</i><a href="https://arxiv.org/abs/2303.17580" target="_blank" rel="noopener noreferrer">HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face <small>arXiv 2303.17580 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/hugging">在图谱看关系 ↗</a><a href="#group-tools-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-gorilla" data-listing>
@@ -80,6 +86,8 @@
       <dl><dt>核心机制</dt><dd>先找接口文档再生成调用，以适应大量及持续变动的 API。</dd><dt>适用边界</dt><dd>接口说明可能滞后，实际版本和可用权限仍要核验。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-toolsearch">Tool Search 按需发现</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/tools.html#node-bfcl">函数调用的结构与执行 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/gorilla">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>090</i><a href="https://arxiv.org/abs/2305.15334" target="_blank" rel="noopener noreferrer">Gorilla: Large Language Model Connected with Massive APIs <small>arXiv 2305.15334 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/gorilla">在图谱看关系 ↗</a><a href="#group-tools-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-toolbench" data-listing>
@@ -90,6 +98,8 @@
       <div class="scene"><h5>举个例子</h5><p>给练习者一个目标“找出某城市周六的户外活动，并排除会遇到暴雨的时段”。它要找到活动与天气两个服务，再对齐地点和时间。复测时若天气服务已经停用，失败原因就应与选错工具分开记录。</p></div>
       <dl><dt>核心机制</dt><dd>收集真实 API，合成指令及工具解题路径，训练和评估选用工具的能力。</dd><dt>适用边界</dt><dd>训练数据覆盖、API 可用性和评判规则都会影响结果。</dd></dl>
       <aside class="related"><span>接着读</span><a href="bench.html#node-bfcl">BFCL 函数调用榜</a><a href="bench.html#node-mcpbench">MCP-Bench 跨工具任务</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/toolbench">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>091</i><a href="https://arxiv.org/abs/2307.16789" target="_blank" rel="noopener noreferrer">ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs <small>arXiv 2307.16789 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/toolbench">在图谱看关系 ↗</a><a href="#group-tools-1">回看分支分析 ↑</a></div>
     </article>
@@ -116,6 +126,8 @@
       <aside class="related"><span>接着读</span><a href="tools.html#node-strict">Structured Outputs 结构化输出</a><a href="loop.html#node-loop">Agent Loop 运行循环</a><a href="protocol.html#node-mcp">MCP 模型上下文协议</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/tools.html#node-function">函数调用与参数生成 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/oracle.html#node-schema">结构与类型检查 ↗</a><a href="../evals/read/tools.html#node-tool-need">调用必要性与相关性 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/function">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>092</i><a href="https://openai.com/index/function-calling-and-other-api-updates/" target="_blank" rel="noopener noreferrer">Function calling and other API updates <small>openai.com ↗</small></a></li><li><i>093</i><a href="https://developers.openai.com/api/docs/guides/function-calling" target="_blank" rel="noopener noreferrer">Function calling | OpenAI API <small>developers.openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/function">在图谱看关系 ↗</a><a href="#group-tools-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-strict" data-listing>
@@ -128,6 +140,8 @@
       <aside class="related"><span>接着读</span><a href="tools.html#node-function">Function Calling 函数调用</a><a href="govern.html#node-guards">输入与输出护栏</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/decode.html#node-structured">结构化输出与模式校验 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/oracle.html#node-schema">结构与类型检查 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/strict">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>094</i><a href="https://openai.com/index/introducing-structured-outputs-in-the-api/" target="_blank" rel="noopener noreferrer">Introducing Structured Outputs in the API <small>openai.com ↗</small></a></li><li><i>095</i><a href="https://json-schema.org/overview/what-is-jsonschema" target="_blank" rel="noopener noreferrer">JSON Schema - What is JSON Schema? <small>json-schema.org ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/strict">在图谱看关系 ↗</a><a href="#group-tools-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-design" data-listing>
@@ -138,6 +152,8 @@
       <div class="scene"><h5>举个例子</h5><p>通讯录里有两位王宁。一个工具只返回“查询失败”，另一个返回“找到两位匹配者”以及可区分的部门和编号。第二种响应让助手能请用户确认，同时避免把整本通讯录搬进上下文。</p></div>
       <dl><dt>核心机制</dt><dd>明确名称、参数语义、错误信息和返回范围，用真实任务测试选择行为。</dd><dt>适用边界</dt><dd>大而全的响应挤占上下文。对模型暴露有区分度、可执行的反馈。</dd></dl>
       <aside class="related"><span>接着读</span><a href="coding.html#node-aci">SWE-agent 与 ACI</a><a href="tools.html#node-toolsearch">Tool Search 按需发现</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/design">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>096</i><a href="https://www.anthropic.com/research/writing-tools-for-agents" target="_blank" rel="noopener noreferrer">Writing effective tools for AI agents <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/design">在图谱看关系 ↗</a><a href="#group-tools-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-examples" data-listing>
@@ -148,6 +164,8 @@
       <div class="scene"><h5>举个例子</h5><p>酒店接口接受入住日和离店日。给出“周五入住、周日离店，共两晚”的样例，模型更容易理解离店当天不计房晚。再补一个跨月案例，可以暴露把月份末尾当作固定三十天的错误。</p></div>
       <dl><dt>核心机制</dt><dd>把可运行示例与形式化参数描述一起提供，说明格式和字段之间的关系。</dd><dt>适用边界</dt><dd>示例帮助说明意图，不能替代运行时的范围、权限和幂等检查。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-strict">Structured Outputs 结构化输出</a><a href="tools.html#node-design">工具描述与返回设计</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/examples">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>097</i><a href="https://www.anthropic.com/research/advanced-tool-use" target="_blank" rel="noopener noreferrer">Introducing advanced tool use for Claude <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/examples">在图谱看关系 ↗</a><a href="#group-tools-2">回看分支分析 ↑</a></div>
     </article>
@@ -172,6 +190,8 @@
       <div class="scene"><h5>举个例子</h5><p>比较两地的周末活动。两个城市的天气和节目单可以分别查，户外推荐要等对应城市的两份结果。若两路都要修改同一张最终日程，就得再处理共享写入，光看输入参数看不出这层冲突。</p></div>
       <dl><dt>核心机制</dt><dd>把函数调用编译成有依赖关系的任务图，就绪的节点可并行执行。</dd><dt>适用边界</dt><dd>共享资源写入可能有隐藏依赖，不能只按参数依赖断定安全并行。</dd></dl>
       <aside class="related"><span>接着读</span><a href="loop.html#node-rewoo">ReWOO 计划与观察解耦</a><a href="workflow.html#node-parallel">并行拆分与投票</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/llmcompiler">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>098</i><a href="https://arxiv.org/abs/2312.04511" target="_blank" rel="noopener noreferrer">An LLM Compiler for Parallel Function Calling <small>arXiv 2312.04511 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/llmcompiler">在图谱看关系 ↗</a><a href="#group-tools-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-mcpcode" data-listing>
@@ -182,6 +202,8 @@
       <div class="scene"><h5>举个例子</h5><p>一份表格有五万行，任务是列出未对账的订单。程序可以分批读取、按编号匹配，只交回九个差异项和合计值。若需要调查某一项，再取对应原始行。这样也减少了无关客户信息进入对话的机会。</p></div>
       <dl><dt>核心机制</dt><dd>将工具作为代码接口使用，先在执行环境中筛选和转换大结果。</dd><dt>适用边界</dt><dd>减少进入模型的原始数据，同时需要管理运行环境和数据权限。</dd></dl>
       <aside class="related"><span>接着读</span><a href="protocol.html#node-mcp">MCP 模型上下文协议</a><a href="tools.html#node-ptc">Programmatic Tool Calling</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/mcpcode">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>099</i><a href="https://www.anthropic.com/research/code-execution-with-mcp" target="_blank" rel="noopener noreferrer">Code execution with MCP for efficient agents <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/mcpcode">在图谱看关系 ↗</a><a href="#group-tools-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-toolsearch" data-listing>
@@ -193,6 +215,8 @@
       <dl><dt>核心机制</dt><dd>把部分工具延迟加载，先检索候选，再将相关定义送入上下文。</dd><dt>适用边界</dt><dd>漏召回会让模型误以为能力不存在。要区分未发现和调用失败。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-gorilla">Gorilla 检索 API 文档</a><a href="context.html#node-select">即时装载 JIT Context</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/tools.html#node-routing">工具选择与候选召回 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/toolsearch">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>097</i><a href="https://www.anthropic.com/research/advanced-tool-use" target="_blank" rel="noopener noreferrer">Introducing advanced tool use for Claude <small>anthropic.com ↗</small></a></li><li><i>100</i><a href="https://developers.openai.com/api/docs/guides/tools-tool-search" target="_blank" rel="noopener noreferrer">Tool search | OpenAI API <small>developers.openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/toolsearch">在图谱看关系 ↗</a><a href="#group-tools-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-ptc" data-listing>
@@ -203,6 +227,8 @@
       <div class="scene"><h5>举个例子</h5><p>核对一百个门店的营业时间，程序逐店查询，挑出节假日规则与总部冲突的记录，再交给助手解释。如果程序还会自动写回门店设置，中途失败后必须区分已写入和未写入的部分。</p></div>
       <dl><dt>核心机制</dt><dd>模型写程序串联多个工具调用，在执行器里循环、分支和聚合。</dd><dt>适用边界</dt><dd>可减少逐次往返。失败重试要识别程序中已经完成的外部写入。</dd></dl>
       <aside class="related"><span>接着读</span><a href="loop.html#node-pal">PAL 程序辅助求解</a><a href="runtime.html#node-replay">持久执行 Durable Execution</a><a href="runtime.html#node-sandbox">沙箱文件与网络边界</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/ptc">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>097</i><a href="https://www.anthropic.com/research/advanced-tool-use" target="_blank" rel="noopener noreferrer">Introducing advanced tool use for Claude <small>anthropic.com ↗</small></a></li><li><i>101</i><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling" target="_blank" rel="noopener noreferrer">Programmatic tool calling <small>platform.claude.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/ptc">在图谱看关系 ↗</a><a href="#group-tools-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-shell" data-listing>
@@ -214,12 +240,76 @@
       <dl><dt>核心机制</dt><dd>给智能体可持续访问的文件和命令执行环境，以调用现有软件工具。</dd><dt>适用边界</dt><dd>可用命令、文件可见性和网络范围由宿主环境确定。</dd></dl>
       <aside class="related"><span>接着读</span><a href="runtime.html#node-sandbox">沙箱文件与网络边界</a><a href="context.html#node-filesystem">文件系统作为外部工作区</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/code.html#node-terminal">终端环境与验收维护 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/shell">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>102</i><a href="https://openai.com/index/equip-responses-api-computer-environment/" target="_blank" rel="noopener noreferrer">From model to agent: Equipping the Responses API with a computer environment <small>openai.com ↗</small></a></li><li><i>103</i><a href="https://developers.openai.com/api/docs/guides/tools-shell" target="_blank" rel="noopener noreferrer">Shell | OpenAI API <small>developers.openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/shell">在图谱看关系 ↗</a><a href="#group-tools-3">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-tools-4" class="sub" data-listing>
+      <div class="mark"><a href="#group-tools-4" aria-label="本组链接 · 互联网代理与浏览器自动化">04</a><i></i>4 个节点</div>
+      <h2>互联网代理与浏览器自动化</h2>
+      <div class="analysis">
+      <h3 class="essay-title">一句“替我办好”怎样变成能执行的操作？</h3>
+      <p>早期网络代理研究根据目标找命令，语义服务描述能力和效果，网页示教保留人的步骤，浏览器协议负责实际点击。把这些层次拆开，才看得出今天的模型增加了什么灵活性。</p>
+      <div class="scene"><h4>举个例子</h4><p>替同事登记培训，先要知道哪门课符合要求，再查“报名”是否立刻扣费，最后才是走页面。按钮移位只影响最后一步，收费政策变化则会改变整个计划。</p></div>
+      <h4>近期进展</h4><p>工具描述、浏览器内暴露的动作和屏幕操作可以共存。结构清楚的接口让前提更易检查，视觉路径可应付界面变化。</p>
+      <div class="further"><a href="tools.html#node-softbot">网络软件代理 Softbot</a><a href="tools.html#node-owls">OWL-S 服务描述</a><a href="tools.html#node-coscripter">CoScripter 共享操作脚本</a><a href="tools.html#node-webdriver">WebDriver 浏览器控制</a><a href="interface.html#node-webmcp">WebMCP 网页原生工具</a></div>
+      <h4>我的判断</h4><p>接口选型先看能否确认动作效果，再看操作成本。只能点、无法读回结果的接口会把责任推给恢复环节。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计更多服务同时提供机器动作和人可核对的回执。拿同一个订单横跨两种入口检查编号是否一致即可验证。</p>
+      <details class="references"><summary>延伸资料<span>6</span></summary><ol><li><i>459</i><a href="https://doi.org/10.1145/176789.176797" target="_blank" rel="noopener noreferrer">A softbot-based interface to the Internet <small>doi.org · 1994 ↗</small></a></li><li><i>460</i><a href="https://www.w3.org/submissions/OWL-S/" target="_blank" rel="noopener noreferrer">OWL-S: Semantic Markup for Web Services (W3C Member Submission) <small>w3.org · 2004 ↗</small></a></li><li><i>461</i><a href="https://doi.org/10.1145/1357054.1357323" target="_blank" rel="noopener noreferrer">CoScripter: Automating &amp; Sharing How-To Knowledge in the Enterprise <small>doi.org · 2008 ↗</small></a></li><li><i>462</i><a href="https://www.w3.org/TR/2018/REC-webdriver1-20180605/" target="_blank" rel="noopener noreferrer">WebDriver (W3C Recommendation, 18 June 2018) <small>w3.org · 2018 ↗</small></a></li><li><i>258</i><a href="https://developer.chrome.com/blog/webmcp-epp" target="_blank" rel="noopener noreferrer">WebMCP is available for early preview | Blog | Chrome for Developers <small>developer.chrome.com ↗</small></a></li><li><i>259</i><a href="https://webmachinelearning.github.io/webmcp/" target="_blank" rel="noopener noreferrer">WebMCP - Web Machine Learning Community Group draft <small>webmachinelearning.github.io ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-softbot" data-listing>
+      <div class="mark"><a href="#node-softbot" aria-label="本篇链接 · 网络软件代理 Softbot">07.4.01</a><i></i>1994 · 系统<button type="button" aria-label="复制网络软件代理 Softbot的链接" data-copy="#node-softbot">复制链接</button></div>
+      <h3><a href="#node-softbot">网络软件代理 Softbot</a></h3>
+      <h4 class="essay-title">最早的网络助手怎样替人找文件？</h4>
+      <p>软件机器人把网络看成可以感知和改变的环境。用户描述希望得到的结果，代理考虑命令的前提、能够获得的线索和动作后果，再选择一条可行的操作序列。工具的返回值可能正好补上下一步所缺的信息。</p>
+      <div class="scene"><h5>举个例子</h5><p>研究员记得作者姓氏和大致文件名，却忘了服务器地址。助手可以先查人员目录，再查公开文件列表，确认版本后才取回文档。目录里重名时，应先缩小范围。</p></div>
+      <dl><dt>核心机制</dt><dd>把文件查找、目录查询等操作表示为动作，由代理根据用户目标选取并组合命令。</dd><dt>适用边界</dt><dd>环境描述和动作模型需要维护，服务结果不完整时还得处理未知事实。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="control.html#node-strips">STRIPS 动作模型</a><a href="language.html#node-webgpt">WebGPT 浏览与引用</a><a href="loop.html#node-mrkl">MRKL 专家模块路由</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/softbot">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>459</i><a href="https://doi.org/10.1145/176789.176797" target="_blank" rel="noopener noreferrer">A softbot-based interface to the Internet <small>doi.org · 1994 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/softbot">在图谱看关系 ↗</a><a href="#group-tools-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-owls" data-listing>
+      <div class="mark"><a href="#node-owls" aria-label="本篇链接 · OWL-S 服务描述">07.4.02</a><i></i>2004 · 规范提案<button type="button" aria-label="复制OWL-S 服务描述的链接" data-copy="#node-owls">复制链接</button></div>
+      <h3><a href="#node-owls">OWL-S 服务描述</a></h3>
+      <h4 class="essay-title">同样提供订票，两个接口就能互换吗？</h4>
+      <p>OWL-S 尝试让机器读懂服务的能力说明。概况可用于发现服务，过程描述输入、输出、前提和效果，绑定部分再把抽象动作接到实际消息。这样就能在调用前比较两个看起来相似的服务。</p>
+      <div class="scene"><h5>举个例子</h5><p>甲平台的“订座”只留座十五分钟，乙平台则会立即收款。若助手只看到两个接口都接收车次和姓名，就可能把临时占位变成正式购买。</p></div>
+      <dl><dt>核心机制</dt><dd>用服务概况、过程模型和具体调用绑定，分别表达能做什么、如何进行以及怎样接入。</dd><dt>适用边界</dt><dd>这是提交给 W3C 的成员提案。名称统一后，领域本体、业务语义与授权仍需对齐。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="tools.html#node-design">工具描述与返回设计</a><a href="protocol.html#node-mcp">MCP 模型上下文协议</a><a href="protocol.html#node-a2acard">Agent Card 能力声明</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/owls">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>460</i><a href="https://www.w3.org/submissions/OWL-S/" target="_blank" rel="noopener noreferrer">OWL-S: Semantic Markup for Web Services (W3C Member Submission) <small>w3.org · 2004 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/owls">在图谱看关系 ↗</a><a href="#group-tools-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-coscripter" data-listing>
+      <div class="mark"><a href="#node-coscripter" aria-label="本篇链接 · CoScripter 共享操作脚本">07.4.03</a><i></i>2008 · 系统<button type="button" aria-label="复制CoScripter 共享操作脚本的链接" data-copy="#node-coscripter">复制链接</button></div>
+      <h3><a href="#node-coscripter">CoScripter 共享操作脚本</a></h3>
+      <h4 class="essay-title">同事教了一遍的网页操作，怎样传给新人？</h4>
+      <p>在 CoScripter 里，一个人可以边办理事务边留下近似自然语言的操作清单。下一位读者可以停在某一步检查页面，修改清单，或让系统替自己执行。可读性让经验有机会被同事纠正和复用。</p>
+      <div class="scene"><h5>举个例子</h5><p>老同事录下查找差旅表的动作。新人发现自己的菜单多一级，便在共享脚本里补上入口说明。到了填写收款账号那一步，各自从私有信息中取值。</p></div>
+      <dl><dt>核心机制</dt><dd>把人示范的网页操作记录为可读、可编辑、可再次执行的步骤，并允许共享脚本。</dd><dt>适用边界</dt><dd>页面变化、登录身份与各自的数据不同，回放前要替换私有值并核查提交步骤。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="embodied.html#node-rpa">RPA 规则化界面自动化</a><a href="skill.html#node-skill">Agent Skills 技能包</a><a href="embodied.html#node-playwright">Playwright MCP 结构化网页操作</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/coscripter">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>461</i><a href="https://doi.org/10.1145/1357054.1357323" target="_blank" rel="noopener noreferrer">CoScripter: Automating &amp; Sharing How-To Knowledge in the Enterprise <small>doi.org · 2008 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/coscripter">在图谱看关系 ↗</a><a href="#group-tools-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-webdriver" data-listing>
+      <div class="mark"><a href="#node-webdriver" aria-label="本篇链接 · WebDriver 浏览器控制">07.4.04</a><i></i>2018 · 标准<button type="button" aria-label="复制WebDriver 浏览器控制的链接" data-copy="#node-webdriver">复制链接</button></div>
+      <h3><a href="#node-webdriver">WebDriver 浏览器控制</a></h3>
+      <h4 class="essay-title">按钮还在原处，为什么上一次的引用失效了？</h4>
+      <p>WebDriver 给浏览器交互定义了一套标准命令。调用端先在当前窗口或框架找到元素，拿到代表它的引用，之后再对它执行动作。页面更新即使看上去没有变化，底下也可能已经换了一个对象。</p>
+      <div class="scene"><h5>举个例子</h5><p>选择周五后，订房网页重建了整张日期表。先前保存的“确认”引用已失效。助手要重新定位新表格，核对星期、房间和订单号，再决定是否点击。</p></div>
+      <dl><dt>核心机制</dt><dd>在远程会话中查找元素、执行交互、读取窗口和页面状态，统一浏览器自动化接口。</dd><dt>适用边界</dt><dd>页面重新渲染会使旧元素引用失效。点击命令成功也不能证明业务已受理。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="embodied.html#node-playwright">Playwright MCP 结构化网页操作</a><a href="interface.html#node-webmcp">WebMCP 网页原生工具</a><a href="embodied.html#node-computer">Claude Computer Use</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/webdriver">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>462</i><a href="https://www.w3.org/TR/2018/REC-webdriver1-20180605/" target="_blank" rel="noopener noreferrer">WebDriver (W3C Recommendation, 18 June 2018) <small>w3.org · 2018 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/webdriver">在图谱看关系 ↗</a><a href="#group-tools-4">回看分支分析 ↑</a></div>
     </article>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="loop.html"><small>← 上一章</small>单智能体行动循环</a><a href="retrieval.html"><small>下一章 →</small>知识检索与 Agentic RAG</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.29</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

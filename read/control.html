@@ -4,14 +4,14 @@
 <link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/control.html"><meta property="og:title" content="经典智能体与规划 · Agent Atlas 研读手册"><meta property="og:description" content="导航软件说“重新规划路线”的那一刻，究竟发生了什么？ 一个计划其实是一串假设。沿这条路走五分钟能到桥头，桥能通过，过桥就到目的地。反馈负责发现事实和假设之间的偏差，规划负责在可能的未来里选择路线。把这两种能力接起来，机器才能既看得远，也能在…">
 <meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/control.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/emblem.svg">
-<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+<link rel="stylesheet" href="../assets/reader.css?v=agent2"><script defer src="../assets/reader.js"></script>
 </head><body class="web">
 <a class="skip" href="#main">跳到正文</a>
 <header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
 <a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
 <main class="wrap" id="main"><div class="spread" data-tone="base"><aside class="local" aria-label="章节索引">
-      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-control">经典智能体与规划</a><a class="group-link" href="#group-control-1">01　闭环与交互</a><a class="note-link" href="#node-goal">目标与负反馈</a><a class="note-link" href="#node-turing">模仿游戏</a><a class="note-link" href="#node-eliza">ELIZA 模式对话</a><a class="note-link" href="#node-shakey">Shakey 机器人</a><a class="group-link" href="#group-control-2">02　符号搜索与状态转移</a><a class="note-link" href="#node-astar">A* 启发式搜索</a><a class="note-link" href="#node-strips">STRIPS 动作模型</a><a class="note-link" href="#node-plans">泛化计划与执行监控</a><a class="note-link" href="#node-htn">HTN 层次任务网络</a><a class="note-link" href="#node-pddl">PDDL 规划描述语言</a><a class="group-link" href="#group-control-3">03　智能体架构</a><a class="note-link" href="#node-subsumption">包容架构 Subsumption</a><a class="note-link" href="#node-soar">Soar 认知架构</a><a class="note-link" href="#node-agency">自主、反应、主动与社会性</a><a class="note-link" href="#node-bdi">BDI 信念、愿望、意图</a></nav></details>
-      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-control">经典智能体与规划</a><a class="group-link" href="#group-control-1">01　闭环与交互</a><a class="note-link" href="#node-goal">目标与负反馈</a><a class="note-link" href="#node-turing">模仿游戏</a><a class="note-link" href="#node-eliza">ELIZA 模式对话</a><a class="note-link" href="#node-shakey">Shakey 机器人</a><a class="group-link" href="#group-control-2">02　符号搜索与状态转移</a><a class="note-link" href="#node-astar">A* 启发式搜索</a><a class="note-link" href="#node-strips">STRIPS 动作模型</a><a class="note-link" href="#node-plans">泛化计划与执行监控</a><a class="note-link" href="#node-htn">HTN 层次任务网络</a><a class="note-link" href="#node-pddl">PDDL 规划描述语言</a><a class="group-link" href="#group-control-3">03　智能体架构</a><a class="note-link" href="#node-subsumption">包容架构 Subsumption</a><a class="note-link" href="#node-soar">Soar 认知架构</a><a class="note-link" href="#node-agency">自主、反应、主动与社会性</a><a class="note-link" href="#node-bdi">BDI 信念、愿望、意图</a></nav></div>
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-control">经典智能体与规划</a><a class="group-link" href="#group-control-1">01　闭环与交互</a><a class="note-link" href="#node-goal">目标与负反馈</a><a class="note-link" href="#node-turing">模仿游戏</a><a class="note-link" href="#node-eliza">ELIZA 模式对话</a><a class="note-link" href="#node-shakey">Shakey 机器人</a><a class="group-link" href="#group-control-2">02　符号搜索与状态转移</a><a class="note-link" href="#node-astar">A* 启发式搜索</a><a class="note-link" href="#node-strips">STRIPS 动作模型</a><a class="note-link" href="#node-plans">泛化计划与执行监控</a><a class="note-link" href="#node-htn">HTN 层次任务网络</a><a class="note-link" href="#node-pddl">PDDL 规划描述语言</a><a class="group-link" href="#group-control-3">03　智能体架构</a><a class="note-link" href="#node-subsumption">包容架构 Subsumption</a><a class="note-link" href="#node-soar">Soar 认知架构</a><a class="note-link" href="#node-agency">自主、反应、主动与社会性</a><a class="note-link" href="#node-bdi">BDI 信念、愿望、意图</a><a class="group-link" href="#group-control-4">04　搜索、修复与执行切换</a><a class="note-link" href="#node-graphplan">规划图 Graphplan</a><a class="note-link" href="#node-ffplan">FF 松弛规划启发式</a><a class="note-link" href="#node-dstar">D* Lite 增量重规划</a><a class="note-link" href="#node-btree">行为树 Behavior Trees</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-control">经典智能体与规划</a><a class="group-link" href="#group-control-1">01　闭环与交互</a><a class="note-link" href="#node-goal">目标与负反馈</a><a class="note-link" href="#node-turing">模仿游戏</a><a class="note-link" href="#node-eliza">ELIZA 模式对话</a><a class="note-link" href="#node-shakey">Shakey 机器人</a><a class="group-link" href="#group-control-2">02　符号搜索与状态转移</a><a class="note-link" href="#node-astar">A* 启发式搜索</a><a class="note-link" href="#node-strips">STRIPS 动作模型</a><a class="note-link" href="#node-plans">泛化计划与执行监控</a><a class="note-link" href="#node-htn">HTN 层次任务网络</a><a class="note-link" href="#node-pddl">PDDL 规划描述语言</a><a class="group-link" href="#group-control-3">03　智能体架构</a><a class="note-link" href="#node-subsumption">包容架构 Subsumption</a><a class="note-link" href="#node-soar">Soar 认知架构</a><a class="note-link" href="#node-agency">自主、反应、主动与社会性</a><a class="note-link" href="#node-bdi">BDI 信念、愿望、意图</a><a class="group-link" href="#group-control-4">04　搜索、修复与执行切换</a><a class="note-link" href="#node-graphplan">规划图 Graphplan</a><a class="note-link" href="#node-ffplan">FF 松弛规划启发式</a><a class="note-link" href="#node-dstar">D* Lite 增量重规划</a><a class="note-link" href="#node-btree">行为树 Behavior Trees</a></nav></div>
     </aside>
       <div class="column"><header id="chapter-control" class="chapter" data-listing>
         <div class="mark">分支 02<i aria-hidden="true"></i><a href="base.html">决策与模型基础</a><a class="source-map" href="../#topics/base/control">查看原树 ↗</a></div>
@@ -49,6 +49,8 @@
       <dl><dt>核心机制</dt><dd>比较观测与目标，用偏差修正下一次动作。</dd><dt>适用边界</dt><dd>恒温器有反馈，但单凭反馈无法说明它会拆解复杂任务。</dd></dl>
       <aside class="related"><span>接着读</span><a href="loop.html#node-loop">Agent Loop 运行循环</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/control.html#node-feedback">负反馈与控制论 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-agency">智能体理论</a>
+      <a href="../#lineage/goal">技术谱系 ↗</a><a href="../#case/intent">案例 ↗</a><a href="../#lab/intent">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>012</i><a href="https://doi.org/10.1086/286788" target="_blank" rel="noopener noreferrer">Behavior, Purpose and Teleology <small>doi 10.1086/286788 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/goal">在图谱看关系 ↗</a><a href="#group-control-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-turing" data-listing>
@@ -60,6 +62,8 @@
       <dl><dt>核心机制</dt><dd>通过对话表现讨论机器智能的可观察标准。</dd><dt>适用边界</dt><dd>流畅对话无法证明系统能执行外部任务。</dd></dl>
       <aside class="related"><span>接着读</span><a href="control.html#node-eliza">ELIZA 模式对话</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/learn.html#node-turing">模仿游戏与行为测试 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-agency">智能体理论</a>
+      <a href="../#lineage/turing">技术谱系 ↗</a><a href="../#case/intent">案例 ↗</a><a href="../#lab/intent">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>013</i><a href="https://doi.org/10.1093/mind/LIX.236.433" target="_blank" rel="noopener noreferrer">Computing Machinery and Intelligence (A. M. Turing) <small>doi 10.1093/mind/LIX.236.433 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/turing">在图谱看关系 ↗</a><a href="#group-control-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-eliza" data-listing>
@@ -71,6 +75,8 @@
       <dl><dt>核心机制</dt><dd>匹配关键词与改写规则，从输入构造回复。</dd><dt>适用边界</dt><dd>可以维持对话，持续目标与环境反馈需要另行实现。</dd></dl>
       <aside class="related"><span>接着读</span><a href="language.html#node-chatgpt">ChatGPT 多轮助手</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/words.html#node-eliza">规则对话与 ELIZA ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-agency">智能体理论</a>
+      <a href="../#lineage/eliza">技术谱系 ↗</a><a href="../#case/intent">案例 ↗</a><a href="../#lab/intent">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>014</i><a href="https://doi.org/10.1145/365153.365168" target="_blank" rel="noopener noreferrer">ELIZA - A Computer Program For the Study of Natural Language Communication Between Man and Machine <small>doi 10.1145/365153.365168 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/eliza">在图谱看关系 ↗</a><a href="#group-control-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-shakey" data-listing>
@@ -83,6 +89,8 @@
       <aside class="related"><span>接着读</span><a href="control.html#node-strips">STRIPS 动作模型</a><a href="embodied.html#node-saycan">SayCan 语言与可行性</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/searchplan.html#node-strips">动作的前提与效果 ↗</a><a href="../models/read/mapping.html#node-shakey">Shakey 的感知与行动回路 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/physical.html#node-navigation">导航成功与停止半径 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-agency">智能体理论</a>
+      <a href="../#lineage/shakey">技术谱系 ↗</a><a href="../#case/intent">案例 ↗</a><a href="../#lab/intent">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>015</i><a href="https://www.sri.com/hoi/shakey-the-robot/" target="_blank" rel="noopener noreferrer">Shakey the Robot - SRI <small>sri.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/shakey">在图谱看关系 ↗</a><a href="#group-control-1">回看分支分析 ↑</a></div>
     </article>
@@ -108,6 +116,8 @@
       <dl><dt>核心机制</dt><dd>综合已付代价和剩余代价估计，优先展开候选路径。</dd><dt>适用边界</dt><dd>需要可枚举的后继状态。启发函数的性质关系到最优性。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-mcts">UCT 与蒙特卡洛树搜索</a><a href="reason.html#node-tot">ToT 思维树</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/searchplan.html#node-astar">A* 启发式搜索 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/astar">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>016</i><a href="https://doi.org/10.1109/TSSC.1968.300136" target="_blank" rel="noopener noreferrer">A Formal Basis for the Heuristic Determination of Minimum Cost Paths <small>doi 10.1109/TSSC.1968.300136 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/astar">在图谱看关系 ↗</a><a href="#group-control-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-strips" data-listing>
@@ -119,6 +129,8 @@
       <dl><dt>核心机制</dt><dd>用逻辑条件判断动作是否可用，用增删事实表示结果。</dd><dt>适用边界</dt><dd>动作效果定义错误时，形式上成立的计划也可能执行失败。</dd></dl>
       <aside class="related"><span>接着读</span><a href="control.html#node-htn">HTN 层次任务网络</a><a href="control.html#node-pddl">PDDL 规划描述语言</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/searchplan.html#node-strips">动作的前提与效果 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/strips">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>017</i><a href="https://doi.org/10.1016/0004-3702(71)90010-5" target="_blank" rel="noopener noreferrer">Strips: A new approach to the application of theorem proving to problem solving <small>doi 10.1016/0004-3702(71)90010-5 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/strips">在图谱看关系 ↗</a><a href="#group-control-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-plans" data-listing>
@@ -130,6 +142,8 @@
       <dl><dt>核心机制</dt><dd>从已有机器人计划提取可复用步骤，执行中检查条件。</dd><dt>适用边界</dt><dd>环境偏离假设时，先判断哪些步骤仍然可用。</dd></dl>
       <aside class="related"><span>接着读</span><a href="control.html#node-htn">HTN 层次任务网络</a><a href="skill.html#node-skill">Agent Skills 技能包</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/contract.html#node-equivalence">等价解集合 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/plans">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>018</i><a href="https://doi.org/10.1016/0004-3702(72)90051-3" target="_blank" rel="noopener noreferrer">Learning and executing generalized robot plans <small>doi 10.1016/0004-3702(72)90051-3 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/plans">在图谱看关系 ↗</a><a href="#group-control-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-htn" data-listing>
@@ -141,6 +155,8 @@
       <dl><dt>核心机制</dt><dd>将复合任务按领域方法递归拆解为可执行的基本动作。</dd><dt>适用边界</dt><dd>分解规则由领域知识给出，不能直接等同于语言模型生成的待办列表。</dd></dl>
       <aside class="related"><span>接着读</span><a href="reason.html#node-plan">Plan-and-Solve 先规划再解题</a><a href="workflow.html#node-orchestrate">动态编排与执行者</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/planning.html#node-dependency">任务依赖图与关键路径 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/htn">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>019</i><a href="https://cdn.aaai.org/AAAI/1994/AAAI94-173.pdf" target="_blank" rel="noopener noreferrer">HTN Planning: Complexity and Expressivity (AAAI 1994) <small>cdn.aaai.org ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/htn">在图谱看关系 ↗</a><a href="#group-control-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-pddl" data-listing>
@@ -152,6 +168,8 @@
       <dl><dt>核心机制</dt><dd>分开描述领域中的动作规则与具体问题的初始状态、目标。</dd><dt>适用边界</dt><dd>可将同一个问题交给不同规划器。求解仍由算法完成。</dd></dl>
       <aside class="related"><span>接着读</span><a href="control.html#node-strips">STRIPS 动作模型</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/searchplan.html#node-pddl">规划领域描述语言 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/pddl">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>020</i><a href="https://www.cs.cmu.edu/~mmv/planning/readings/98aips-PDDL.pdf" target="_blank" rel="noopener noreferrer">PDDL - The Planning Domain Definition Language, v1.2 (AIPS 1998) <small>cs.cmu.edu ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/pddl">在图谱看关系 ↗</a><a href="#group-control-2">回看分支分析 ↑</a></div>
     </article>
@@ -177,6 +195,8 @@
       <dl><dt>核心机制</dt><dd>让多层行为并行运行，高层可抑制或替代低层信号。</dd><dt>适用边界</dt><dd>避障等快速反应可以独立于完整世界模型运行。</dd></dl>
       <aside class="related"><span>接着读</span><a href="control.html#node-shakey">Shakey 机器人</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/mapping.html#node-subsumption">包容架构与行为分层 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-agency">智能体理论</a>
+      <a href="../#lineage/subsumption">技术谱系 ↗</a><a href="../#case/intent">案例 ↗</a><a href="../#lab/intent">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>021</i><a href="https://doi.org/10.1109/JRA.1986.1087032" target="_blank" rel="noopener noreferrer">A robust layered control system for a mobile robot <small>doi 10.1109/JRA.1986.1087032 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/subsumption">在图谱看关系 ↗</a><a href="#group-control-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-soar" data-listing>
@@ -188,6 +208,8 @@
       <dl><dt>核心机制</dt><dd>在问题空间选择操作，遇到决策僵局可形成子目标。</dd><dt>适用边界</dt><dd>规则、搜索和经验学习各自承担不同职责。</dd></dl>
       <aside class="related"><span>接着读</span><a href="control.html#node-bdi">BDI 信念、愿望、意图</a><a href="control.html#node-htn">HTN 层次任务网络</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/people.html#node-soar">Soar 与子目标学习 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-agency">智能体理论</a>
+      <a href="../#lineage/soar">技术谱系 ↗</a><a href="../#case/intent">案例 ↗</a><a href="../#lab/intent">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>022</i><a href="https://doi.org/10.1016/0004-3702(87)90050-6" target="_blank" rel="noopener noreferrer">SOAR: An architecture for general intelligence <small>doi 10.1016/0004-3702(87)90050-6 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/soar">在图谱看关系 ↗</a><a href="#group-control-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-agency" data-listing>
@@ -199,6 +221,8 @@
       <dl><dt>核心机制</dt><dd>用能否自主控制、回应环境、主动追求目标、与他者交互描述智能体。</dd><dt>适用边界</dt><dd>这组性质有助于比较系统的不同维度，无法合成统一智能等级。</dd></dl>
       <aside class="related"><span>接着读</span><a href="control.html#node-bdi">BDI 信念、愿望、意图</a><a href="loop.html#node-loop">Agent Loop 运行循环</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/boundary.html#node-agent-unit">智能体这一层 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-agency">智能体理论</a>
+      <a href="../#lineage/agency">技术谱系 ↗</a><a href="../#case/intent">案例 ↗</a><a href="../#lab/intent">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>023</i><a href="https://doi.org/10.1017/S0269888900008122" target="_blank" rel="noopener noreferrer">Intelligent agents: theory and practice <small>doi 10.1017/S0269888900008122 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/agency">在图谱看关系 ↗</a><a href="#group-control-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-bdi" data-listing>
@@ -210,12 +234,76 @@
       <dl><dt>核心机制</dt><dd>区分对世界的判断、候选目标和已承诺执行的目标。</dd><dt>适用边界</dt><dd>可以解释何时坚持当前计划、何时因新证据重新考虑。</dd></dl>
       <aside class="related"><span>接着读</span><a href="reason.html#node-plan">Plan-and-Solve 先规划再解题</a><a href="collab.html#node-ledger">Magentic-One 双层账本</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/people.html#node-bdi">信念、愿望与意图 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-agency">智能体理论</a>
+      <a href="../#lineage/bdi">技术谱系 ↗</a><a href="../#case/intent">案例 ↗</a><a href="../#lab/intent">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>024</i><a href="https://cdn.aaai.org/ICMAS/1995/ICMAS95-042.pdf" target="_blank" rel="noopener noreferrer">BDI Agents: From Theory to Practice (ICMAS 1995) <small>cdn.aaai.org ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/bdi">在图谱看关系 ↗</a><a href="#group-control-3">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-control-4" class="sub" data-listing>
+      <div class="mark"><a href="#group-control-4" aria-label="本组链接 · 搜索、修复与执行切换">04</a><i></i>4 个节点</div>
+      <h2>搜索、修复与执行切换</h2>
+      <div class="analysis">
+      <h3 class="essay-title">计划失效的那一秒，该从哪里重来？</h3>
+      <p>规划图与松弛计划帮助在行动前减少搜索，增量搜索保留环境变化后仍可用的结果，行为树把执行中的优先级写成反复检查的条件。不同工作发生在不同时间尺度。</p>
+      <div class="scene"><h4>举个例子</h4><p>配送路线绕开了已知施工区。途中有人推着婴儿车过街，先停两秒比重新安排整天的路线更合理。若整条道路封闭，原计划就需要修订。</p></div>
+      <h4>近期进展</h4><p>语言智能体可以先提出计划，再交给外部工具检查资源、时序与冲突。会写出计划和能修补失效前提仍是两种能力。</p>
+      <div class="further"><a href="control.html#node-graphplan">规划图 Graphplan</a><a href="control.html#node-ffplan">FF 松弛规划启发式</a><a href="control.html#node-dstar">D* Lite 增量重规划</a><a href="control.html#node-btree">行为树 Behavior Trees</a><a href="loop.html#node-replan">Plan-and-Execute 动态重规划</a></div>
+      <h4>我的判断</h4><p>诊断时先定位变化发生在哪一层。距离过近先停，路不通再绕行，目的地取消才重写目标。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计长任务系统会按失效前提选择修复范围。观察局部变更引起的无关重做量，比只比较计划长度更有用。</p>
+      <details class="references"><summary>延伸资料<span>5</span></summary><ol><li><i>451</i><a href="https://doi.org/10.1016/s0004-3702(96)00047-1" target="_blank" rel="noopener noreferrer">Fast planning through planning graph analysis <small>doi.org · 1997 ↗</small></a></li><li><i>452</i><a href="https://www.jair.org/index.php/jair/article/view/10276" target="_blank" rel="noopener noreferrer">The FF Planning System: Fast Plan Generation Through Heuristic Search <small>jair.org · 2001 ↗</small></a></li><li><i>453</i><a href="https://idm-lab.org/bib/abstracts/papers/aaai02b.pdf" target="_blank" rel="noopener noreferrer">D* Lite <small>idm-lab.org · 2002 ↗</small></a></li><li><i>454</i><a href="https://doi.org/10.1109/iros.2014.6942752" target="_blank" rel="noopener noreferrer">How Behavior Trees modularize robustness and safety in hybrid systems <small>doi.org · 2014 ↗</small></a></li><li><i>078</i><a href="https://blog.langchain.com/planning-agents/" target="_blank" rel="noopener noreferrer">Plan-and-Execute Agents <small>blog.langchain.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-graphplan" data-listing>
+      <div class="mark"><a href="#node-graphplan" aria-label="本篇链接 · 规划图 Graphplan">02.4.01</a><i></i>1997 · 算法<button type="button" aria-label="复制规划图 Graphplan的链接" data-copy="#node-graphplan">复制链接</button></div>
+      <h3><a href="#node-graphplan">规划图 Graphplan</a></h3>
+      <h4 class="essay-title">两件事各自能做，为什么排不到一起？</h4>
+      <p>规划图先宽松地描出每一层可能成立的事实，再用互斥关系排除不能同时发生的组合。目标都出现以后，算法反向挑选支持它们的动作，继续追问这些动作的前提能否放在同一个计划里。</p>
+      <div class="scene"><h5>举个例子</h5><p>一家店只有一台烤箱。烤面包和烤鱼单独都可行，却要求同一时间用不同温度。先标出这个冲突，再把两道菜错开，就能判断能否按时开席。</p></div>
+      <dl><dt>核心机制</dt><dd>交替展开事实层和动作层，标记互斥，再从目标向前面的层寻找兼容的支持动作。</dd><dt>适用边界</dt><dd>目标同时出现且两两不互斥仍可能无解，需要回溯查验。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="control.html#node-strips">STRIPS 动作模型</a><a href="control.html#node-pddl">PDDL 规划描述语言</a><a href="control.html#node-ffplan">FF 松弛规划启发式</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/graphplan">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>451</i><a href="https://doi.org/10.1016/s0004-3702(96)00047-1" target="_blank" rel="noopener noreferrer">Fast planning through planning graph analysis <small>doi.org · 1997 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/graphplan">在图谱看关系 ↗</a><a href="#group-control-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-ffplan" data-listing>
+      <div class="mark"><a href="#node-ffplan" aria-label="本篇链接 · FF 松弛规划启发式">02.4.02</a><i></i>2001 · 算法<button type="button" aria-label="复制FF 松弛规划启发式的链接" data-copy="#node-ffplan">复制链接</button></div>
+      <h3><a href="#node-ffplan">FF 松弛规划启发式</a></h3>
+      <h4 class="essay-title">为什么先解一道故意简化的题？</h4>
+      <p>FF 在评估一个位置时先让已经成立的事实继续保留，令简化任务更容易求解。抽出的松弛计划有多长、开头需要哪些动作，都可用来安排探索次序。真正走一步时仍要遵守原来的状态变化。</p>
+      <div class="scene"><h5>举个例子</h5><p>路线草图先假设每座桥都能一直通行，迅速找到大致方向。真正安排行程才考虑吊桥每天升起两次，错过时段的路线必须重新估价。</p></div>
+      <dl><dt>核心机制</dt><dd>暂时忽略动作删去的事实，抽取简化计划估算距离，引导真实状态上的搜索。</dd><dt>适用边界</dt><dd>简化问题可以重复使用本应耗尽的资源，估计没有普遍的最优性保证。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="control.html#node-graphplan">规划图 Graphplan</a><a href="control.html#node-astar">A* 启发式搜索</a><a href="reason.html#node-rap">RAP 以世界模型作规划</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/ffplan">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>452</i><a href="https://www.jair.org/index.php/jair/article/view/10276" target="_blank" rel="noopener noreferrer">The FF Planning System: Fast Plan Generation Through Heuristic Search <small>jair.org · 2001 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/ffplan">在图谱看关系 ↗</a><a href="#group-control-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-dstar" data-listing>
+      <div class="mark"><a href="#node-dstar" aria-label="本篇链接 · D* Lite 增量重规划">02.4.03</a><i></i>2002 · 算法<button type="button" aria-label="复制D* Lite 增量重规划的链接" data-copy="#node-dstar">复制链接</button></div>
+      <h3><a href="#node-dstar">D* Lite 增量重规划</a></h3>
+      <h4 class="essay-title">道路封了一小段，要把整张地图重算吗？</h4>
+      <p>D* Lite 会留下上次搜索的中间结果。新探到的障碍让少数地点的代价与邻居推算不再吻合。算法按优先次序传播修正，直到足以确定从当前位置该往哪走。移动起点时也能接着用原来的工作。</p>
+      <div class="scene"><h5>举个例子</h5><p>快递车开到园区西门才发现施工。东门到仓库的通道没有变化，旧答案还能用。只需比较从现在的位置折返、绕到东门和走南门的代价。</p></div>
+      <dl><dt>核心机制</dt><dd>从目标方向维护到达代价与一步估计，边代价变化时只修复会影响当前路径的不一致。</dd><dt>适用边界</dt><dd>变更影响范围可能很大。障碍持续移动时，静态边代价模型需要补充时间信息。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="control.html#node-astar">A* 启发式搜索</a><a href="loop.html#node-replan">Plan-and-Execute 动态重规划</a><a href="learning.html#node-slam">同步定位与建图 SLAM</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/dstar">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>453</i><a href="https://idm-lab.org/bib/abstracts/papers/aaai02b.pdf" target="_blank" rel="noopener noreferrer">D* Lite <small>idm-lab.org · 2002 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/dstar">在图谱看关系 ↗</a><a href="#group-control-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-btree" data-listing>
+      <div class="mark"><a href="#node-btree" aria-label="本篇链接 · 行为树 Behavior Trees">02.4.04</a><i></i>2014 · 架构<button type="button" aria-label="复制行为树 Behavior Trees的链接" data-copy="#node-btree">复制链接</button></div>
+      <h3><a href="#node-btree">行为树 Behavior Trees</a></h3>
+      <h4 class="essay-title">扫地机碰到门槛，为什么会先停下来？</h4>
+      <p>行为树把可重复调用的条件和动作连成分支。顺序节点要求前一项成功才继续，回退节点在一条路失败后尝试替代项。反应式版本每次重新检查高优先级条件，因此环境变化能打断后续动作。</p>
+      <div class="scene"><h5>举个例子</h5><p>送餐车每次先看前方是否有人，再决定是否前进。要是有人伸手取餐，就停轮等候。如果底层电机收到指令后会一直转，切换树枝还得配一条明确的刹车命令。</p></div>
+      <dl><dt>核心机制</dt><dd>周期性从根发起检查，叶子返回运行中、成功或失败，复合节点按规则决定下一项。</dd><dt>适用边界</dt><dd>有记忆与反应式节点的重访行为不同。中止运行中的动作还需要专门的停止逻辑。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="control.html#node-subsumption">包容架构 Subsumption</a><a href="workflow.html#node-graph">LangGraph 有状态图</a><a href="runtime.html#node-interrupt">Interrupt 中断与恢复</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/btree">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>454</i><a href="https://doi.org/10.1109/iros.2014.6942752" target="_blank" rel="noopener noreferrer">How Behavior Trees modularize robustness and safety in hybrid systems <small>doi.org · 2014 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/btree">在图谱看关系 ↗</a><a href="#group-control-4">回看分支分析 ↑</a></div>
     </article>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="agent.html"><small>← 上一章</small>智能体的基本构型</a><a href="learning.html"><small>下一章 →</small>强化学习与世界模型</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.29</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

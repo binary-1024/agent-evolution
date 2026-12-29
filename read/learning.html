@@ -4,14 +4,14 @@
 <link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/learning.html"><meta property="og:title" content="强化学习与世界模型 · Agent Atlas 研读手册"><meta property="og:description" content="能在脑中预演的事，还要亲自试多少次？ 强化学习研究的是有后果的选择。一次行动会改变下一次能看到什么，也可能到很晚才显出好坏。有的算法积累“这种局面下这样做值多少”的经验，有的学习怎样预演后果，再让搜索或策略利用预演。两条线可…">
 <meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/learning.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/emblem.svg">
-<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+<link rel="stylesheet" href="../assets/reader.css?v=agent2"><script defer src="../assets/reader.js"></script>
 </head><body class="web">
 <a class="skip" href="#main">跳到正文</a>
 <header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
 <a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
 <main class="wrap" id="main"><div class="spread" data-tone="base"><aside class="local" aria-label="章节索引">
-      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-learning">强化学习与世界模型</a><a class="group-link" href="#group-learning-1">01　状态、不确定性与回报</a><a class="note-link" href="#node-mdp">MDP 马尔可夫决策过程</a><a class="note-link" href="#node-td">TD 时序差分</a><a class="note-link" href="#node-dyna">Dyna 学习与规划</a><a class="note-link" href="#node-q">Q-learning</a><a class="note-link" href="#node-pomdp">POMDP 部分可观测决策</a><a class="note-link" href="#node-options">Options 时间抽象</a><a class="group-link" href="#group-learning-2">02　搜索与策略学习</a><a class="note-link" href="#node-mcts">UCT 与蒙特卡洛树搜索</a><a class="note-link" href="#node-dqn">DQN 深度动作价值</a><a class="note-link" href="#node-alphago">AlphaGo 策略与价值网络</a><a class="note-link" href="#node-ppo">PPO 近端策略优化</a><a class="note-link" href="#node-alphazero">AlphaZero 自我博弈</a><a class="group-link" href="#group-learning-3">03　学习环境模型</a><a class="note-link" href="#node-world">World Models 世界模型</a><a class="note-link" href="#node-dreamer">Dreamer 潜空间想象</a><a class="note-link" href="#node-muzero">MuZero 学习式规划</a><a class="note-link" href="#node-dt">Decision Transformer</a></nav></details>
-      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-learning">强化学习与世界模型</a><a class="group-link" href="#group-learning-1">01　状态、不确定性与回报</a><a class="note-link" href="#node-mdp">MDP 马尔可夫决策过程</a><a class="note-link" href="#node-td">TD 时序差分</a><a class="note-link" href="#node-dyna">Dyna 学习与规划</a><a class="note-link" href="#node-q">Q-learning</a><a class="note-link" href="#node-pomdp">POMDP 部分可观测决策</a><a class="note-link" href="#node-options">Options 时间抽象</a><a class="group-link" href="#group-learning-2">02　搜索与策略学习</a><a class="note-link" href="#node-mcts">UCT 与蒙特卡洛树搜索</a><a class="note-link" href="#node-dqn">DQN 深度动作价值</a><a class="note-link" href="#node-alphago">AlphaGo 策略与价值网络</a><a class="note-link" href="#node-ppo">PPO 近端策略优化</a><a class="note-link" href="#node-alphazero">AlphaZero 自我博弈</a><a class="group-link" href="#group-learning-3">03　学习环境模型</a><a class="note-link" href="#node-world">World Models 世界模型</a><a class="note-link" href="#node-dreamer">Dreamer 潜空间想象</a><a class="note-link" href="#node-muzero">MuZero 学习式规划</a><a class="note-link" href="#node-dt">Decision Transformer</a></nav></div>
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-learning">强化学习与世界模型</a><a class="group-link" href="#group-learning-1">01　状态、不确定性与回报</a><a class="note-link" href="#node-mdp">MDP 马尔可夫决策过程</a><a class="note-link" href="#node-td">TD 时序差分</a><a class="note-link" href="#node-dyna">Dyna 学习与规划</a><a class="note-link" href="#node-q">Q-learning</a><a class="note-link" href="#node-pomdp">POMDP 部分可观测决策</a><a class="note-link" href="#node-options">Options 时间抽象</a><a class="group-link" href="#group-learning-2">02　搜索与策略学习</a><a class="note-link" href="#node-mcts">UCT 与蒙特卡洛树搜索</a><a class="note-link" href="#node-dqn">DQN 深度动作价值</a><a class="note-link" href="#node-alphago">AlphaGo 策略与价值网络</a><a class="note-link" href="#node-ppo">PPO 近端策略优化</a><a class="note-link" href="#node-alphazero">AlphaZero 自我博弈</a><a class="group-link" href="#group-learning-3">03　学习环境模型</a><a class="note-link" href="#node-world">World Models 世界模型</a><a class="note-link" href="#node-dreamer">Dreamer 潜空间想象</a><a class="note-link" href="#node-muzero">MuZero 学习式规划</a><a class="note-link" href="#node-dt">Decision Transformer</a><a class="group-link" href="#group-learning-4">04　看不全时怎样估计状态</a><a class="note-link" href="#node-kalman">卡尔曼滤波</a><a class="note-link" href="#node-active">主动感知</a><a class="note-link" href="#node-mcl">蒙特卡洛定位</a><a class="note-link" href="#node-slam">同步定位与建图 SLAM</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-learning">强化学习与世界模型</a><a class="group-link" href="#group-learning-1">01　状态、不确定性与回报</a><a class="note-link" href="#node-mdp">MDP 马尔可夫决策过程</a><a class="note-link" href="#node-td">TD 时序差分</a><a class="note-link" href="#node-dyna">Dyna 学习与规划</a><a class="note-link" href="#node-q">Q-learning</a><a class="note-link" href="#node-pomdp">POMDP 部分可观测决策</a><a class="note-link" href="#node-options">Options 时间抽象</a><a class="group-link" href="#group-learning-2">02　搜索与策略学习</a><a class="note-link" href="#node-mcts">UCT 与蒙特卡洛树搜索</a><a class="note-link" href="#node-dqn">DQN 深度动作价值</a><a class="note-link" href="#node-alphago">AlphaGo 策略与价值网络</a><a class="note-link" href="#node-ppo">PPO 近端策略优化</a><a class="note-link" href="#node-alphazero">AlphaZero 自我博弈</a><a class="group-link" href="#group-learning-3">03　学习环境模型</a><a class="note-link" href="#node-world">World Models 世界模型</a><a class="note-link" href="#node-dreamer">Dreamer 潜空间想象</a><a class="note-link" href="#node-muzero">MuZero 学习式规划</a><a class="note-link" href="#node-dt">Decision Transformer</a><a class="group-link" href="#group-learning-4">04　看不全时怎样估计状态</a><a class="note-link" href="#node-kalman">卡尔曼滤波</a><a class="note-link" href="#node-active">主动感知</a><a class="note-link" href="#node-mcl">蒙特卡洛定位</a><a class="note-link" href="#node-slam">同步定位与建图 SLAM</a></nav></div>
     </aside>
       <div class="column"><header id="chapter-learning" class="chapter" data-listing>
         <div class="mark">分支 03<i aria-hidden="true"></i><a href="base.html">决策与模型基础</a><a class="source-map" href="../#topics/base/learning">查看原树 ↗</a></div>
@@ -49,6 +49,8 @@
       <dl><dt>核心机制</dt><dd>定义状态、动作、转移和奖励，优化长期累积回报。</dd><dt>适用边界</dt><dd>状态表示要足以预测下一步，现实观测往往只覆盖一部分。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-pomdp">POMDP 部分可观测决策</a><a href="learning.html#node-td">TD 时序差分</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/decision.html#node-mdp">马尔可夫决策过程 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-sense">感知与环境</a>
+      <a href="../#lineage/mdp">技术谱系 ↗</a><a href="../#case/window">案例 ↗</a><a href="../#lab/window">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>025</i><a href="https://doi.org/10.1512/iumj.1957.6.56038" target="_blank" rel="noopener noreferrer">A Markovian Decision Process <small>doi 10.1512/iumj.1957.6.56038 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/mdp">在图谱看关系 ↗</a><a href="#group-learning-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-td" data-listing>
@@ -60,6 +62,8 @@
       <dl><dt>核心机制</dt><dd>用即时奖励和下一状态的价值估计修正当前估计。</dd><dt>适用边界</dt><dd>可在任务结束前学习，但自举会传播已有估计偏差。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-q">Q-learning</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/td.html#node-td0">时序差分学习 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-sense">感知与环境</a>
+      <a href="../#lineage/td">技术谱系 ↗</a><a href="../#case/window">案例 ↗</a><a href="../#lab/window">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>026</i><a href="https://doi.org/10.1007/BF00115009" target="_blank" rel="noopener noreferrer">Learning to predict by the methods of temporal differences <small>doi 10.1007/BF00115009 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/td">在图谱看关系 ↗</a><a href="#group-learning-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-dyna" data-listing>
@@ -71,6 +75,8 @@
       <dl><dt>核心机制</dt><dd>从真实经验更新策略相关估计，再从学到的模型生成模拟经验。</dd><dt>适用边界</dt><dd>模拟能复用经验，也会放大模型错误。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-world">World Models 世界模型</a><a href="learning.html#node-muzero">MuZero 学习式规划</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/planning.html#node-dyna">Dyna 学习与规划 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-sense">感知与环境</a>
+      <a href="../#lineage/dyna">技术谱系 ↗</a><a href="../#case/window">案例 ↗</a><a href="../#lab/window">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>027</i><a href="https://doi.org/10.1145/122344.122377" target="_blank" rel="noopener noreferrer">Dyna, an integrated architecture for learning, planning, and reacting <small>doi 10.1145/122344.122377 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/dyna">在图谱看关系 ↗</a><a href="#group-learning-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-q" data-listing>
@@ -82,6 +88,8 @@
       <dl><dt>核心机制</dt><dd>用样本更新状态与动作的价值，逐渐改进动作选择。</dd><dt>适用边界</dt><dd>此处采用期刊论文年份。大状态空间还需要函数近似。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-dqn">DQN 深度动作价值</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/td.html#node-qlearn">Q 学习 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-sense">感知与环境</a>
+      <a href="../#lineage/q">技术谱系 ↗</a><a href="../#case/window">案例 ↗</a><a href="../#lab/window">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>028</i><a href="https://doi.org/10.1007/BF00992698" target="_blank" rel="noopener noreferrer">Q-learning <small>doi 10.1007/BF00992698 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/q">在图谱看关系 ↗</a><a href="#group-learning-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-pomdp" data-listing>
@@ -94,6 +102,8 @@
       <aside class="related"><span>接着读</span><a href="memory.html#node-memgpt">MemGPT 分层记忆</a><a href="embodied.html#node-cua">CUA 与 Operator</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/decision.html#node-pomdp">部分可观测决策 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/environment.html#node-partial">部分可观测性 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-sense">感知与环境</a>
+      <a href="../#lineage/pomdp">技术谱系 ↗</a><a href="../#case/window">案例 ↗</a><a href="../#lab/window">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>029</i><a href="https://doi.org/10.1016/S0004-3702(98)00023-X" target="_blank" rel="noopener noreferrer">Planning and acting in partially observable stochastic domains <small>doi 10.1016/S0004-3702(98)00023-X ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/pomdp">在图谱看关系 ↗</a><a href="#group-learning-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-options" data-listing>
@@ -105,6 +115,8 @@
       <dl><dt>核心机制</dt><dd>将带启动条件、内部策略和终止条件的一串动作视作一个选项。</dd><dt>适用边界</dt><dd>可以分层决策。选项的学习与文件化技能包属于不同机制。</dd></dl>
       <aside class="related"><span>接着读</span><a href="skill.html#node-skill">Agent Skills 技能包</a><a href="embodied.html#node-rt1">RT-1 机器人策略</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/decision.html#node-options">时间抽象与选项 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-sense">感知与环境</a>
+      <a href="../#lineage/options">技术谱系 ↗</a><a href="../#case/window">案例 ↗</a><a href="../#lab/window">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>030</i><a href="https://doi.org/10.1016/S0004-3702(99)00052-1" target="_blank" rel="noopener noreferrer">Between MDPs and semi-MDPs: A framework for temporal abstraction in reinforcement learning <small>doi 10.1016/S0004-3702(99)00052-1 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/options">在图谱看关系 ↗</a><a href="#group-learning-1">回看分支分析 ↑</a></div>
     </article>
@@ -130,6 +142,8 @@
       <dl><dt>核心机制</dt><dd>把探索奖励放入树节点选择，用模拟结果更新各分支估计。</dd><dt>适用边界</dt><dd>依赖可模拟的环境或可靠的评价函数。试错代价决定搜索预算。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-alphago">AlphaGo 策略与价值网络</a><a href="reason.html#node-lats">LATS 语言智能体树搜索</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/planning.html#node-mcts">蒙特卡洛树搜索 ↗</a><a href="../models/read/planning.html#node-uct">UCT 与策略先验 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-learning">学习与自我改进</a>
+      <a href="../#lineage/mcts">技术谱系 ↗</a><a href="../#case/lesson">案例 ↗</a><a href="../#lab/lesson">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>031</i><a href="https://doi.org/10.1007/11871842_29" target="_blank" rel="noopener noreferrer">Bandit Based Monte-Carlo Planning <small>doi 10.1007/11871842_29 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/mcts">在图谱看关系 ↗</a><a href="#group-learning-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-dqn" data-listing>
@@ -141,6 +155,8 @@
       <dl><dt>核心机制</dt><dd>以神经网络从画面估计动作价值，用经验回放重用交互样本。</dd><dt>适用边界</dt><dd>这里取 Atari 预印本年份。奖励与任务分布仍由环境提供。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-q">Q-learning</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/td.html#node-dqn">深度 Q 网络 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-learning">学习与自我改进</a>
+      <a href="../#lineage/dqn">技术谱系 ↗</a><a href="../#case/lesson">案例 ↗</a><a href="../#lab/lesson">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>032</i><a href="https://arxiv.org/abs/1312.5602" target="_blank" rel="noopener noreferrer">Playing Atari with Deep Reinforcement Learning <small>arXiv 1312.5602 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/dqn">在图谱看关系 ↗</a><a href="#group-learning-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-alphago" data-listing>
@@ -152,6 +168,8 @@
       <dl><dt>核心机制</dt><dd>结合策略网络、价值估计和树搜索来选棋。</dd><dt>适用边界</dt><dd>围棋有明确规则和终局，开放网页任务难以得到同样可靠的模拟器。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-alphazero">AlphaZero 自我博弈</a><a href="learning.html#node-mcts">UCT 与蒙特卡洛树搜索</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/planning.html#node-alphago">AlphaGo ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-learning">学习与自我改进</a>
+      <a href="../#lineage/alphago">技术谱系 ↗</a><a href="../#case/lesson">案例 ↗</a><a href="../#lab/lesson">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>033</i><a href="https://doi.org/10.1038/nature16961" target="_blank" rel="noopener noreferrer">Mastering the game of Go with deep neural networks and tree search <small>doi 10.1038/nature16961 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/alphago">在图谱看关系 ↗</a><a href="#group-learning-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-ppo" data-listing>
@@ -163,6 +181,8 @@
       <dl><dt>核心机制</dt><dd>用受限制的策略更新目标训练行动分布。</dd><dt>适用边界</dt><dd>常见裁剪形式减少一次更新过大的风险，不能保证奖励设计正确。</dd></dl>
       <aside class="related"><span>接着读</span><a href="language.html#node-instruct">InstructGPT 与 RLHF</a><a href="training.html#node-grpo">GRPO 组相对策略优化</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/policy.html#node-ppo">近端策略优化 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-learning">学习与自我改进</a>
+      <a href="../#lineage/ppo">技术谱系 ↗</a><a href="../#case/lesson">案例 ↗</a><a href="../#lab/lesson">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>034</i><a href="https://arxiv.org/abs/1707.06347" target="_blank" rel="noopener noreferrer">Proximal Policy Optimization Algorithms <small>arXiv 1707.06347 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/ppo">在图谱看关系 ↗</a><a href="#group-learning-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-alphazero" data-listing>
@@ -174,6 +194,8 @@
       <dl><dt>核心机制</dt><dd>用规则、自我对弈和树搜索产生训练信号。</dd><dt>适用边界</dt><dd>适用于有规则和可判定结果的场景，自我对话本身不提供胜负标准。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-muzero">MuZero 学习式规划</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/planning.html#node-alphazero">AlphaGo Zero 与 AlphaZero ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-learning">学习与自我改进</a>
+      <a href="../#lineage/alphazero">技术谱系 ↗</a><a href="../#case/lesson">案例 ↗</a><a href="../#lab/lesson">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>035</i><a href="https://arxiv.org/abs/1712.01815" target="_blank" rel="noopener noreferrer">Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm <small>arXiv 1712.01815 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/alphazero">在图谱看关系 ↗</a><a href="#group-learning-2">回看分支分析 ↑</a></div>
     </article>
@@ -199,6 +221,8 @@
       <dl><dt>核心机制</dt><dd>学习压缩的环境表示和随动作变化的动态，用它辅助控制。</dd><dt>适用边界</dt><dd>长期滚动预测可能偏离真实环境，需用新观测校正。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-dreamer">Dreamer 潜空间想象</a><a href="reason.html#node-rap">RAP 以世界模型作规划</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/planning.html#node-world">世界模型 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-sense">感知与环境</a>
+      <a href="../#lineage/world">技术谱系 ↗</a><a href="../#case/window">案例 ↗</a><a href="../#lab/window">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>036</i><a href="https://arxiv.org/abs/1803.10122" target="_blank" rel="noopener noreferrer">World Models <small>arXiv 1803.10122 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/world">在图谱看关系 ↗</a><a href="#group-learning-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-dreamer" data-listing>
@@ -210,6 +234,8 @@
       <dl><dt>核心机制</dt><dd>在学到的潜在动态里生成未来轨迹，训练行为策略。</dd><dt>适用边界</dt><dd>这里的“想象”用于控制，与对话记忆的离线整理有不同目标。</dd></dl>
       <aside class="related"><span>接着读</span><a href="memory.html#node-memoryoa">ChatGPT Dreaming 后台综合</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/planning.html#node-dreamer">Dreamer 与潜空间想象 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-sense">感知与环境</a>
+      <a href="../#lineage/dreamer">技术谱系 ↗</a><a href="../#case/window">案例 ↗</a><a href="../#lab/window">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>037</i><a href="https://arxiv.org/abs/1912.01603" target="_blank" rel="noopener noreferrer">Dream to Control: Learning Behaviors by Latent Imagination <small>arXiv 1912.01603 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/dreamer">在图谱看关系 ↗</a><a href="#group-learning-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-muzero" data-listing>
@@ -221,6 +247,8 @@
       <dl><dt>核心机制</dt><dd>为搜索学习奖励、价值与策略等决策所需预测。</dd><dt>适用边界</dt><dd>模型可服务于行动选择，无需逐像素还原未来画面。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-mcts">UCT 与蒙特卡洛树搜索</a><a href="reason.html#node-rap">RAP 以世界模型作规划</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/planning.html#node-muzero">MuZero ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-sense">感知与环境</a>
+      <a href="../#lineage/muzero">技术谱系 ↗</a><a href="../#case/window">案例 ↗</a><a href="../#lab/window">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>038</i><a href="https://arxiv.org/abs/1911.08265" target="_blank" rel="noopener noreferrer">Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model <small>arXiv 1911.08265 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/muzero">在图谱看关系 ↗</a><a href="#group-learning-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-dt" data-listing>
@@ -232,12 +260,76 @@
       <dl><dt>核心机制</dt><dd>将目标回报、状态和动作串成序列，在历史轨迹上预测下一步。</dd><dt>适用边界</dt><dd>受离线数据覆盖限制。指定高回报不保证出现相应的能力。</dd></dl>
       <aside class="related"><span>接着读</span><a href="language.html#node-transformer">Transformer 自注意力</a><a href="embodied.html#node-rt1">RT-1 机器人策略</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/experience.html#node-dt">决策 Transformer ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-sense">感知与环境</a>
+      <a href="../#lineage/dt">技术谱系 ↗</a><a href="../#case/window">案例 ↗</a><a href="../#lab/window">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>039</i><a href="https://arxiv.org/abs/2106.01345" target="_blank" rel="noopener noreferrer">Decision Transformer: Reinforcement Learning via Sequence Modeling <small>arXiv 2106.01345 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/dt">在图谱看关系 ↗</a><a href="#group-learning-3">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-learning-4" class="sub" data-listing>
+      <div class="mark"><a href="#group-learning-4" aria-label="本组链接 · 看不全时怎样估计状态">04</a><i></i>4 个节点</div>
+      <h2>看不全时怎样估计状态</h2>
+      <div class="analysis">
+      <h3 class="essay-title">多装一只眼睛，还是让身体换个位置？</h3>
+      <p>单个最可能位置适合局部控制，多组相距甚远的猜测需要保留分歧。地图也不可信时，还得把自己的运动误差算进环境表示。主动感知进一步问下一次观察应该在哪里发生。</p>
+      <div class="scene"><h4>举个例子</h4><p>走进有两条相似楼梯的老楼，你可以沿原路继续数台阶，也可以退到平台看窗外的钟楼。一个可靠地标能消除整层楼的歧义。</p></div>
+      <h4>近期进展</h4><p>屏幕操作也会遇到局部观察。滚动页面、切换标签或刷新记录都是有代价的取证动作，和移动相机有相似的决策问题。</p>
+      <div class="further"><a href="learning.html#node-kalman">卡尔曼滤波</a><a href="learning.html#node-active">主动感知</a><a href="learning.html#node-mcl">蒙特卡洛定位</a><a href="learning.html#node-slam">同步定位与建图 SLAM</a><a href="learning.html#node-pomdp">POMDP 部分可观测决策</a><a href="embodied.html#node-cua">CUA 与 Operator</a></div>
+      <h4>我的判断</h4><p>我更看重系统能否选出区分两种猜测的动作。列出十个候选却只重复同一张截图，信息并未增加。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计任务基准会显式计入取证代价。遮住一条关键信息，比较补看次数与错误操作率即可检验。</p>
+      <details class="references"><summary>延伸资料<span>7</span></summary><ol><li><i>447</i><a href="https://doi.org/10.1115/1.3662552" target="_blank" rel="noopener noreferrer">A New Approach to Linear Filtering and Prediction Problems <small>doi.org · 1960 ↗</small></a></li><li><i>448</i><a href="https://doi.org/10.1109/5.5968" target="_blank" rel="noopener noreferrer">Active perception <small>doi.org · 1988 ↗</small></a></li><li><i>449</i><a href="https://doi.org/10.1016/s0004-3702(01)00069-8" target="_blank" rel="noopener noreferrer">Robust Monte Carlo localization for mobile robots <small>doi.org · 2001 ↗</small></a></li><li><i>450</i><a href="https://doi.org/10.1109/mra.2006.1638022" target="_blank" rel="noopener noreferrer">Simultaneous localization and mapping: part I <small>doi.org · 2006 ↗</small></a></li><li><i>029</i><a href="https://doi.org/10.1016/S0004-3702(98)00023-X" target="_blank" rel="noopener noreferrer">Planning and acting in partially observable stochastic domains <small>doi 10.1016/S0004-3702(98)00023-X ↗</small></a></li><li><i>329</i><a href="https://openai.com/index/computer-using-agent/" target="_blank" rel="noopener noreferrer">Computer-Using Agent <small>openai.com ↗</small></a></li><li><i>330</i><a href="https://openai.com/index/introducing-operator/" target="_blank" rel="noopener noreferrer">Introducing Operator <small>openai.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-kalman" data-listing>
+      <div class="mark"><a href="#node-kalman" aria-label="本篇链接 · 卡尔曼滤波">03.4.01</a><i></i>1960 · 方法<button type="button" aria-label="复制卡尔曼滤波的链接" data-copy="#node-kalman">复制链接</button></div>
+      <h3><a href="#node-kalman">卡尔曼滤波</a></h3>
+      <h4 class="essay-title">仪表指针跳了一格，要马上转弯吗？</h4>
+      <p>控制器往往看不到真正的状态。卡尔曼滤波一边保留对位置、速度等量的估计，一边估计误差可能有多大。新观测与预测的差叫作新息。模型算出的增益决定这次修正要走多远。</p>
+      <div class="scene"><h5>举个例子</h5><p>导航显示汽车突然跑到河里，轮速却稳定，隧道口的定位信号也很弱。系统可以先信几秒惯性推算，等定位恢复后再渐渐把轨迹拉回道路。</p></div>
+      <dl><dt>核心机制</dt><dd>先用动力学预测状态和不确定性，再按预测与测量的相对可信度校正。</dd><dt>适用边界</dt><dd>线性模型与合适噪声假设很重要，观测长期偏移会让估计自信地犯错。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="learning.html#node-pomdp">POMDP 部分可观测决策</a><a href="learning.html#node-mcl">蒙特卡洛定位</a><a href="control.html#node-goal">目标与负反馈</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-sense">感知与环境</a>
+      <a href="../#lineage/kalman">技术谱系 ↗</a><a href="../#case/window">案例 ↗</a><a href="../#lab/window">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>447</i><a href="https://doi.org/10.1115/1.3662552" target="_blank" rel="noopener noreferrer">A New Approach to Linear Filtering and Prediction Problems <small>doi.org · 1960 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/kalman">在图谱看关系 ↗</a><a href="#group-learning-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-active" data-listing>
+      <div class="mark"><a href="#node-active" aria-label="本篇链接 · 主动感知">03.4.02</a><i></i>1988 · 方法<button type="button" aria-label="复制主动感知的链接" data-copy="#node-active">复制链接</button></div>
+      <h3><a href="#node-active">主动感知</a></h3>
+      <h4 class="essay-title">往左迈一步，为什么比再猜十次更有用？</h4>
+      <p>同一张照片里被遮住的标签不会因为重复识别就露出来。主动感知把“怎样看”纳入决策。智能体先找出会影响下一步的疑点，再挑一个可行、代价合适的动作去区分候选解释。</p>
+      <div class="scene"><h5>举个例子</h5><p>搬运员面前有两只相同的纸箱，运单贴在背面。他绕到侧面看一眼就能找到收件人。若两箱都去同一车厢，这一次绕行就不值得做。</p></div>
+      <dl><dt>核心机制</dt><dd>围绕任务选择传感器、视角或采样时刻，让行动改变随后能获得的信息。</dd><dt>适用边界</dt><dd>探索也消耗时间和能量，还可能碰动目标，只有能改变决策的信息才值得取。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="learning.html#node-pomdp">POMDP 部分可观测决策</a><a href="learning.html#node-mcl">蒙特卡洛定位</a><a href="embodied.html#node-saycan">SayCan 语言与可行性</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-sense">感知与环境</a>
+      <a href="../#lineage/active">技术谱系 ↗</a><a href="../#case/window">案例 ↗</a><a href="../#lab/window">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>448</i><a href="https://doi.org/10.1109/5.5968" target="_blank" rel="noopener noreferrer">Active perception <small>doi.org · 1988 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/active">在图谱看关系 ↗</a><a href="#group-learning-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-mcl" data-listing>
+      <div class="mark"><a href="#node-mcl" aria-label="本篇链接 · 蒙特卡洛定位">03.4.03</a><i></i>2001 · 方法<button type="button" aria-label="复制蒙特卡洛定位的链接" data-copy="#node-mcl">复制链接</button></div>
+      <h3><a href="#node-mcl">蒙特卡洛定位</a></h3>
+      <h4 class="essay-title">两条走廊长得一样，机器人应该相信哪条？</h4>
+      <p>粒子像一队分布在地图各处的替身。真车前进，各替身按带噪声的运动模型跟着前进。谁所在位置预期看到的墙和门与实测更吻合，谁得到的权重就大。这样可以同时保留相隔很远的几种解释。</p>
+      <div class="scene"><h5>举个例子</h5><p>酒店两翼都铺蓝地毯，机器人暂时保留两片候选位置。转过弯看到只有东翼才有的落地窗，西翼那批候选就大多被淘汰，路线也随之确定。</p></div>
+      <dl><dt>核心机制</dt><dd>用有权重的候选位姿表示多种猜测，随运动传播，再用传感器读数更新和重采样。</dd><dt>适用边界</dt><dd>过早淘汰正确候选会造成定位丢失，重定位可能需要从全局重新引入粒子。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="learning.html#node-kalman">卡尔曼滤波</a><a href="learning.html#node-slam">同步定位与建图 SLAM</a><a href="learning.html#node-pomdp">POMDP 部分可观测决策</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-sense">感知与环境</a>
+      <a href="../#lineage/mcl">技术谱系 ↗</a><a href="../#case/window">案例 ↗</a><a href="../#lab/window">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>449</i><a href="https://doi.org/10.1016/s0004-3702(01)00069-8" target="_blank" rel="noopener noreferrer">Robust Monte Carlo localization for mobile robots <small>doi.org · 2001 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/mcl">在图谱看关系 ↗</a><a href="#group-learning-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-slam" data-listing>
+      <div class="mark"><a href="#node-slam" aria-label="本篇链接 · 同步定位与建图 SLAM">03.4.04</a><i></i>2006 · 问题<button type="button" aria-label="复制同步定位与建图 SLAM的链接" data-copy="#node-slam">复制链接</button></div>
+      <h3><a href="#node-slam">同步定位与建图 SLAM</a></h3>
+      <h4 class="essay-title">没有地图怎样定位，不知位置又怎样画图？</h4>
+      <p>定位需要地图，测得的墙角应当画在哪里又取决于自身位置。SLAM 把两个误差联系起来。一次次移动和观测不断增加约束，绕一圈认出起点时，就有机会修正沿途累积的偏差。</p>
+      <div class="scene"><h5>举个例子</h5><p>你在陌生展馆里数步子画平面图。走完一圈又看见入口那尊雕塑，纸上却差了半个展厅。核对雕塑身份后，可以回过头分摊转角与步长的误差。</p></div>
+      <dl><dt>核心机制</dt><dd>联合估计设备轨迹与环境结构，用多次观测到的地标约束两者。</dd><dt>适用边界</dt><dd>误把相似地点当成同一个会拉歪整幅地图。动态障碍物还需单独处理。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="learning.html#node-mcl">蒙特卡洛定位</a><a href="control.html#node-dstar">D* Lite 增量重规划</a><a href="embodied.html#node-ros">ROS 机器人中间件</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-sense">感知与环境</a>
+      <a href="../#lineage/slam">技术谱系 ↗</a><a href="../#case/window">案例 ↗</a><a href="../#lab/window">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>450</i><a href="https://doi.org/10.1109/mra.2006.1638022" target="_blank" rel="noopener noreferrer">Simultaneous localization and mapping: part I <small>doi.org · 2006 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/slam">在图谱看关系 ↗</a><a href="#group-learning-4">回看分支分析 ↑</a></div>
     </article>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="control.html"><small>← 上一章</small>经典智能体与规划</a><a href="language.html"><small>下一章 →</small>语言模型与行动接口</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.29</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

@@ -4,14 +4,14 @@
 <link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/interface.html"><meta property="og:title" content="交互界面与行业协议 · Agent Atlas 研读手册"><meta property="og:description" content="助手说“正在处理”时，世界真的变了吗？ 从语言到界面至少经过三层。模型表达想做的事，前端让人看见或调整它，外部系统决定动作有没有成功。编辑器、浏览器、实时语音与商务协议都要解决交接问题，只是传递的对象不同。有的是一份文件改动，…">
 <meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/interface.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/emblem.svg">
-<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+<link rel="stylesheet" href="../assets/reader.css?v=agent2"><script defer src="../assets/reader.js"></script>
 </head><body class="web">
 <a class="skip" href="#main">跳到正文</a>
 <header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
 <a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
 <main class="wrap" id="main"><div class="spread" data-tone="org"><aside class="local" aria-label="章节索引">
-      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-interface">交互界面与行业协议</a><a class="group-link" href="#group-interface-1">01　开发工具、人机界面与浏览器</a><a class="note-link" href="#node-acp">ACP 编辑器与编程智能体</a><a class="note-link" href="#node-appssdk">ChatGPT Apps SDK</a><a class="note-link" href="#node-a2ui">A2UI 声明式界面</a><a class="note-link" href="#node-webmcp">WebMCP 网页原生工具</a><a class="note-link" href="#node-agui">AG-UI 事件流</a><a class="group-link" href="#group-interface-2">02　实时交互</a><a class="note-link" href="#node-voice">实时语音与工具调用</a><a class="note-link" href="#node-events">WebSocket 多轮工具链</a><a class="note-link" href="#node-live">实时输入与打断处理</a><a class="group-link" href="#group-interface-3">03　交易分支</a><a class="note-link" href="#node-ap2">AP2 支付授权</a><a class="note-link" href="#node-commerce">ACP 智能体商务协议</a><a class="note-link" href="#node-ucp">UCP 通用商务协议</a></nav></details>
-      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-interface">交互界面与行业协议</a><a class="group-link" href="#group-interface-1">01　开发工具、人机界面与浏览器</a><a class="note-link" href="#node-acp">ACP 编辑器与编程智能体</a><a class="note-link" href="#node-appssdk">ChatGPT Apps SDK</a><a class="note-link" href="#node-a2ui">A2UI 声明式界面</a><a class="note-link" href="#node-webmcp">WebMCP 网页原生工具</a><a class="note-link" href="#node-agui">AG-UI 事件流</a><a class="group-link" href="#group-interface-2">02　实时交互</a><a class="note-link" href="#node-voice">实时语音与工具调用</a><a class="note-link" href="#node-events">WebSocket 多轮工具链</a><a class="note-link" href="#node-live">实时输入与打断处理</a><a class="group-link" href="#group-interface-3">03　交易分支</a><a class="note-link" href="#node-ap2">AP2 支付授权</a><a class="note-link" href="#node-commerce">ACP 智能体商务协议</a><a class="note-link" href="#node-ucp">UCP 通用商务协议</a></nav></div>
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-interface">交互界面与行业协议</a><a class="group-link" href="#group-interface-1">01　开发工具、人机界面与浏览器</a><a class="note-link" href="#node-acp">ACP 编辑器与编程智能体</a><a class="note-link" href="#node-appssdk">ChatGPT Apps SDK</a><a class="note-link" href="#node-a2ui">A2UI 声明式界面</a><a class="note-link" href="#node-webmcp">WebMCP 网页原生工具</a><a class="note-link" href="#node-agui">AG-UI 事件流</a><a class="group-link" href="#group-interface-2">02　实时交互</a><a class="note-link" href="#node-voice">实时语音与工具调用</a><a class="note-link" href="#node-events">WebSocket 多轮工具链</a><a class="note-link" href="#node-live">实时输入与打断处理</a><a class="group-link" href="#group-interface-3">03　交易分支</a><a class="note-link" href="#node-ap2">AP2 支付授权</a><a class="note-link" href="#node-commerce">ACP 智能体商务协议</a><a class="note-link" href="#node-ucp">UCP 通用商务协议</a><a class="group-link" href="#group-interface-4">04　人和系统轮流决定</a><a class="note-link" href="#node-ground">交谈中的共同理解</a><a class="note-link" href="#node-mixed">混合主动式交互</a><a class="note-link" href="#node-adjust">可调自主性</a><a class="note-link" href="#node-tamer">TAMER 人类即时反馈</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-interface">交互界面与行业协议</a><a class="group-link" href="#group-interface-1">01　开发工具、人机界面与浏览器</a><a class="note-link" href="#node-acp">ACP 编辑器与编程智能体</a><a class="note-link" href="#node-appssdk">ChatGPT Apps SDK</a><a class="note-link" href="#node-a2ui">A2UI 声明式界面</a><a class="note-link" href="#node-webmcp">WebMCP 网页原生工具</a><a class="note-link" href="#node-agui">AG-UI 事件流</a><a class="group-link" href="#group-interface-2">02　实时交互</a><a class="note-link" href="#node-voice">实时语音与工具调用</a><a class="note-link" href="#node-events">WebSocket 多轮工具链</a><a class="note-link" href="#node-live">实时输入与打断处理</a><a class="group-link" href="#group-interface-3">03　交易分支</a><a class="note-link" href="#node-ap2">AP2 支付授权</a><a class="note-link" href="#node-commerce">ACP 智能体商务协议</a><a class="note-link" href="#node-ucp">UCP 通用商务协议</a><a class="group-link" href="#group-interface-4">04　人和系统轮流决定</a><a class="note-link" href="#node-ground">交谈中的共同理解</a><a class="note-link" href="#node-mixed">混合主动式交互</a><a class="note-link" href="#node-adjust">可调自主性</a><a class="note-link" href="#node-tamer">TAMER 人类即时反馈</a></nav></div>
     </aside>
       <div class="column"><header id="chapter-interface" class="chapter" data-listing>
         <div class="mark">分支 15<i aria-hidden="true"></i><a href="org.html">组织与互操作</a><a class="source-map" href="../#topics/org/interface">查看原树 ↗</a></div>
@@ -48,6 +48,8 @@
       <div class="scene"><h5>举个例子</h5><p>同一款编辑器里切换两位代码助手。你希望都能看到拟修改的文件、批准请求和执行结果，而无须为每位助手重新设计按钮。协议提供共同的交互语言，实际能改动哪些文件仍依赖环境授权。</p></div>
       <dl><dt>核心机制</dt><dd>Agent Client Protocol 统一编辑器与独立编程智能体的会话和操作接口。</dd><dt>适用边界</dt><dd>这里的客户端通常是开发工具，与交易场景的同名缩写要看英文全称。</dd></dl>
       <aside class="related"><span>接着读</span><a href="interface.html#node-commerce">ACP 智能体商务协议</a><a href="coding.html#node-happ">Codex App Server</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-human">人机协作</a>
+      <a href="../#lineage/acp">技术谱系 ↗</a><a href="../#case/revision">案例 ↗</a><a href="../#lab/revision">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>252</i><a href="https://zed.dev/blog/bring-your-own-agent-to-zed" target="_blank" rel="noopener noreferrer">Bring Your Own Agent to Zed - Featuring Gemini CLI - Zed Blog <small>zed.dev ↗</small></a></li><li><i>253</i><a href="https://agentclientprotocol.com/overview/introduction" target="_blank" rel="noopener noreferrer">Introduction - Agent Client Protocol <small>agentclientprotocol.com ↗</small></a></li><li><i>254</i><a href="https://agentclientprotocol.com/protocol/overview" target="_blank" rel="noopener noreferrer">Overview - Agent Client Protocol <small>agentclientprotocol.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/acp">在图谱看关系 ↗</a><a href="#group-interface-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-appssdk" data-listing>
@@ -58,6 +60,8 @@
       <div class="scene"><h5>举个例子</h5><p>先用一句话找附近的博物馆，再在地图上点选两家比较步行距离。地图里高亮第二家，只表明当前界面选择发生了变化。要预约它的展览，还需调用相应服务并核对时段与返回结果。</p></div>
       <dl><dt>核心机制</dt><dd>把工具、数据与可交互组件组合进对话中的应用体验。</dd><dt>适用边界</dt><dd>应区分用户正在查看的界面状态和已经提交到业务端的结果。</dd></dl>
       <aside class="related"><span>接着读</span><a href="protocol.html#node-mcpapps">MCP Apps 交互视图</a><a href="tools.html#node-plugin">ChatGPT Plugins 插件</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-human">人机协作</a>
+      <a href="../#lineage/appssdk">技术谱系 ↗</a><a href="../#case/revision">案例 ↗</a><a href="../#lab/revision">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>255</i><a href="https://openai.com/index/introducing-apps-in-chatgpt/" target="_blank" rel="noopener noreferrer">Introducing apps in ChatGPT and the new Apps SDK <small>openai.com ↗</small></a></li><li><i>256</i><a href="https://developers.openai.com/apps-sdk/" target="_blank" rel="noopener noreferrer">Plugin development for ChatGPT and Codex | OpenAI Developers <small>developers.openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/appssdk">在图谱看关系 ↗</a><a href="#group-interface-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-a2ui" data-listing>
@@ -68,6 +72,8 @@
       <div class="scene"><h5>举个例子</h5><p>预约牙医时，助手给出日期选择、可选时段和确认按钮的描述。手机可以弹出原生日期控件，桌面可以摊开整个月历。用户确认后仍要检查预约是否成功，界面构建只完成了表达和收集选择。</p></div>
       <dl><dt>核心机制</dt><dd>智能体返回结构化界面描述，客户端从支持的组件集合渲染。</dd><dt>适用边界</dt><dd>前端保留组件和事件的控制权。声明可渲染并不意味着业务动作获准。</dd></dl>
       <aside class="related"><span>接着读</span><a href="interface.html#node-agui">AG-UI 事件流</a><a href="protocol.html#node-mcpapps">MCP Apps 交互视图</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-human">人机协作</a>
+      <a href="../#lineage/a2ui">技术谱系 ↗</a><a href="../#case/revision">案例 ↗</a><a href="../#lab/revision">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>257</i><a href="https://developers.googleblog.com/en/introducing-a2ui-an-open-project-for-agent-driven-interfaces/" target="_blank" rel="noopener noreferrer">Introducing A2UI: An open project for agent-driven interfaces <small>developers.googleblog.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/a2ui">在图谱看关系 ↗</a><a href="#group-interface-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-webmcp" data-listing>
@@ -78,6 +84,8 @@
       <div class="scene"><h5>举个例子</h5><p>博物馆网页可以声明“按日期查可预约场次”。助手传入日期后取得场次列表，即使页面主题和按钮位置更换，动作含义也可以保持一致。遇到没有实现这一接口的网站，仍需回到已有的网页交互方式。</p></div>
       <dl><dt>核心机制</dt><dd>让网站在浏览器中声明可用操作和参数，供支持的代理发现与使用。</dd><dt>适用边界</dt><dd>2026 年有早期预览与草案，浏览器和网站支持程度需实际核对。</dd></dl>
       <aside class="related"><span>接着读</span><a href="protocol.html#node-mcp">MCP 模型上下文协议</a><a href="embodied.html#node-playwright">Playwright MCP 结构化网页操作</a><a href="embodied.html#node-cua">CUA 与 Operator</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-human">人机协作</a>
+      <a href="../#lineage/webmcp">技术谱系 ↗</a><a href="../#case/revision">案例 ↗</a><a href="../#lab/revision">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>258</i><a href="https://developer.chrome.com/blog/webmcp-epp" target="_blank" rel="noopener noreferrer">WebMCP is available for early preview | Blog | Chrome for Developers <small>developer.chrome.com ↗</small></a></li><li><i>259</i><a href="https://webmachinelearning.github.io/webmcp/" target="_blank" rel="noopener noreferrer">WebMCP - Web Machine Learning Community Group draft <small>webmachinelearning.github.io ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/webmcp">在图谱看关系 ↗</a><a href="#group-interface-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-agui" data-listing>
@@ -88,6 +96,8 @@
       <div class="scene"><h5>举个例子</h5><p>旅行助手正在查三家酒店，前端收到两次工具返回后可以先显示两行结果。第三家超时，应标明仍未核实。若把第一段自然语言输出当成全部结束，用户就可能错过后面返回的更合适选项。</p></div>
       <dl><dt>核心机制</dt><dd>在智能体后端与用户界面之间传递文本、工具执行和状态变化等事件。</dd><dt>适用边界</dt><dd>事件协议处理同步与交互，具体展示哪些组件取决于界面实现。</dd></dl>
       <aside class="related"><span>接着读</span><a href="interface.html#node-a2ui">A2UI 声明式界面</a><a href="protocol.html#node-mcpapps">MCP Apps 交互视图</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-human">人机协作</a>
+      <a href="../#lineage/agui">技术谱系 ↗</a><a href="../#case/revision">案例 ↗</a><a href="../#lab/revision">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>260</i><a href="https://docs.ag-ui.com/introduction" target="_blank" rel="noopener noreferrer">AG-UI Overview - Agent User Interaction Protocol <small>docs.ag-ui.com ↗</small></a></li><li><i>261</i><a href="https://github.com/ag-ui-protocol/ag-ui" target="_blank" rel="noopener noreferrer">ag-ui-protocol/ag-ui - Project repository <small>GitHub / ag-ui-protocol ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/agui">在图谱看关系 ↗</a><a href="#group-interface-1">回看分支分析 ↑</a></div>
     </article>
@@ -113,6 +123,8 @@
       <dl><dt>核心机制</dt><dd>在流式语音会话中接入工具，让模型在交谈中查询信息和返回结果。</dd><dt>适用边界</dt><dd>语音回复开始、工具成功、用户确认是不同事件。外部动作仍要看回执。</dd></dl>
       <aside class="related"><span>接着读</span><a href="interface.html#node-events">WebSocket 多轮工具链</a><a href="interface.html#node-live">实时输入与打断处理</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/service.html#node-tau-voice">全双工语音交互 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-human">人机协作</a>
+      <a href="../#lineage/voice">技术谱系 ↗</a><a href="../#case/revision">案例 ↗</a><a href="../#lab/revision">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>262</i><a href="https://openai.com/index/introducing-gpt-realtime/" target="_blank" rel="noopener noreferrer">Introducing gpt-realtime and Realtime API updates for production voice agents <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/voice">在图谱看关系 ↗</a><a href="#group-interface-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-events" data-listing>
@@ -124,6 +136,8 @@
       <dl><dt>核心机制</dt><dd>在持久连接上传递多次模型请求和工具结果，减少重复传输的开销。</dd><dt>适用边界</dt><dd>连接复用、对话持久化与业务幂等各自处理不同的失败。</dd></dl>
       <aside class="related"><span>接着读</span><a href="coding.html#node-happ">Codex App Server</a><a href="runtime.html#node-checkpoint">Checkpoint 状态检查点</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-span">跨度与关联标识 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-human">人机协作</a>
+      <a href="../#lineage/events">技术谱系 ↗</a><a href="../#case/revision">案例 ↗</a><a href="../#lab/revision">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>263</i><a href="https://openai.com/index/speeding-up-agentic-workflows-with-websockets/" target="_blank" rel="noopener noreferrer">Speeding up agentic workflows with WebSockets in the Responses API <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/events">在图谱看关系 ↗</a><a href="#group-interface-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-live" data-listing>
@@ -135,6 +149,8 @@
       <dl><dt>核心机制</dt><dd>并行处理音频流、模型输出与用户打断，让会话对正在发生的输入作出响应。</dd><dt>适用边界</dt><dd>打断语音播放不一定撤销已经送出的外部请求，二者要单独处理。</dd></dl>
       <aside class="related"><span>接着读</span><a href="interface.html#node-voice">实时语音与工具调用</a><a href="runtime.html#node-cancel">任务状态与取消</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/service.html#node-tau-voice">全双工语音交互 ↗</a><a href="../evals/read/service.html#node-barge-in">插话、截断与纠正窗口 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-human">人机协作</a>
+      <a href="../#lineage/live">技术谱系 ↗</a><a href="../#case/revision">案例 ↗</a><a href="../#lab/revision">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>264</i><a href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/" target="_blank" rel="noopener noreferrer">How we built a realtime system for responsive voice AI in six months <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/live">在图谱看关系 ↗</a><a href="#group-interface-2">回看分支分析 ↑</a></div>
     </article>
@@ -160,6 +176,8 @@
       <dl><dt>核心机制</dt><dd>通过可验证的授权记录表达用户的购买意图与确认范围。</dd><dt>适用边界</dt><dd>需要能核对授权主体、约束和最终交易内容。仅有对话记录无法覆盖这些要求。</dd></dl>
       <aside class="related"><span>接着读</span><a href="interface.html#node-commerce">ACP 智能体商务协议</a><a href="govern.html#node-hitl">人在回路 HITL</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/state.html#node-receipt">受理与生效 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/ap2">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>265</i><a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol" target="_blank" rel="noopener noreferrer">Announcing Agent Payments Protocol (AP2) | Google Cloud Blog <small>cloud.google.com ↗</small></a></li><li><i>266</i><a href="https://ap2-protocol.org/" target="_blank" rel="noopener noreferrer">AP2 - Agent Payments Protocol Documentation <small>ap2-protocol.org ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/ap2">在图谱看关系 ↗</a><a href="#group-interface-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-commerce" data-listing>
@@ -170,6 +188,8 @@
       <div class="scene"><h5>举个例子</h5><p>助手替你选了一双鞋，商家根据地址重新计算运费。确认总额后，订单仍可能因库存变化而失败。此时界面应显示商家确认的状态。这里的 ACP 和编辑器与编程助手通信的同名缩写没有直接关系。</p></div>
       <dl><dt>核心机制</dt><dd>Agentic Commerce Protocol 让助手与商家交换结账状态和订单信息。</dd><dt>适用边界</dt><dd>此处 ACP 指商务协作。结账是否完成要看商家确认和支付状态。</dd></dl>
       <aside class="related"><span>接着读</span><a href="interface.html#node-acp">ACP 编辑器与编程智能体</a><a href="interface.html#node-ap2">AP2 支付授权</a><a href="interface.html#node-ucp">UCP 通用商务协议</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/commerce">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>267</i><a href="https://openai.com/index/buy-it-in-chatgpt/" target="_blank" rel="noopener noreferrer">Buy it in ChatGPT: Instant Checkout and the Agentic Commerce Protocol <small>openai.com ↗</small></a></li><li><i>268</i><a href="https://www.agenticcommerce.dev/" target="_blank" rel="noopener noreferrer">Agentic Commerce Protocol <small>agenticcommerce.dev ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/commerce">在图谱看关系 ↗</a><a href="#group-interface-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-ucp" data-listing>
@@ -180,12 +200,76 @@
       <div class="scene"><h5>举个例子</h5><p>甲店支持门店自提，乙店只能送货。用户急着今天取书，助手先核对双方支持的交付方式，再向甲店查库存和取货时间。发现“支持自提”仍不等于这家分店此刻有书，更不代表已获付款许可。</p></div>
       <dl><dt>核心机制</dt><dd>让智能体与商家发现彼此支持的商务能力，衔接购物和交易流程。</dd><dt>适用边界</dt><dd>业务能力约定不自动授予支付权限，执行还需遵循相应授权。</dd></dl>
       <aside class="related"><span>接着读</span><a href="interface.html#node-ap2">AP2 支付授权</a><a href="interface.html#node-commerce">ACP 智能体商务协议</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-tools">工具与行动</a>
+      <a href="../#lineage/ucp">技术谱系 ↗</a><a href="../#case/booking">案例 ↗</a><a href="../#lab/booking">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>269</i><a href="https://developers.googleblog.com/en/under-the-hood-universal-commerce-protocol-ucp/" target="_blank" rel="noopener noreferrer">Under the Hood: Universal Commerce Protocol (UCP) <small>developers.googleblog.com ↗</small></a></li><li><i>270</i><a href="https://blog.google/products/ads-commerce/agentic-commerce-ai-tools-protocol-retailers-platforms/" target="_blank" rel="noopener noreferrer">New tech and tools for retailers to succeed in an agentic shopping era <small>blog.google ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/ucp">在图谱看关系 ↗</a><a href="#group-interface-3">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-interface-4" class="sub" data-listing>
+      <div class="mark"><a href="#group-interface-4" aria-label="本组链接 · 人和系统轮流决定">04</a><i></i>4 个节点</div>
+      <h2>人和系统轮流决定</h2>
+      <div class="analysis">
+      <h3 class="essay-title">说“明白了”以后，还差哪一步授权？</h3>
+      <p>对话中的共同理解使双方知道在说哪件事，混合主动性决定何时提出建议，可调自主性安排谁来做最后决定。人给出的过程评价则可以用来改进行为。四种信号相似，却有不同的后果。</p>
+      <div class="scene"><h4>举个例子</h4><p>客户说“对，就是那张票”，确认的是对象。助手可以主动提示退票费用，若客户暂时离开，应遵守预先约定的等待和过期规则，不能把那声“对”当作扣费同意。</p></div>
+      <h4>近期进展</h4><p>实时语音能在说话途中被打断，工具协议可以索取补充信息。对话被打断以后，已经排队的业务操作是否一并暂停，仍取决于实现。</p>
+      <div class="further"><a href="interface.html#node-ground">交谈中的共同理解</a><a href="interface.html#node-mixed">混合主动式交互</a><a href="interface.html#node-adjust">可调自主性</a><a href="interface.html#node-tamer">TAMER 人类即时反馈</a><a href="protocol.html#node-elicitation">MCP 补充输入与结构化结果</a><a href="interface.html#node-voice">实时语音与工具调用</a></div>
+      <h4>我的判断</h4><p>我会查授权记录能否指向一个具体对象、动作和期限。模糊的确认很难在交接后被正确解释。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计界面会把“确认理解”和“同意执行”分成可分别撤销的动作。可查误授权下降时增加了多少轮沟通。</p>
+      <details class="references"><summary>延伸资料<span>7</span></summary><ol><li><i>483</i><a href="https://doi.org/10.1037/10096-006" target="_blank" rel="noopener noreferrer">Grounding in communication <small>doi.org · 1991 ↗</small></a></li><li><i>484</i><a href="https://doi.org/10.1145/302979.303030" target="_blank" rel="noopener noreferrer">Principles of mixed-initiative user interfaces <small>doi.org · 1999 ↗</small></a></li><li><i>485</i><a href="https://doi.org/10.1613/jair.1037" target="_blank" rel="noopener noreferrer">Towards Adjustable Autonomy for the Real World <small>doi.org · 2002 ↗</small></a></li><li><i>486</i><a href="https://doi.org/10.1145/1597735.1597738" target="_blank" rel="noopener noreferrer">Interactively Shaping Agents via Human Reinforcement: The TAMER Framework <small>doi.org · 2009 ↗</small></a></li><li><i>229</i><a href="https://modelcontextprotocol.io/specification/2025-06-18/changelog" target="_blank" rel="noopener noreferrer">MCP 2025-06-18 - Key changes <small>modelcontextprotocol.io ↗</small></a></li><li><i>230</i><a href="https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation" target="_blank" rel="noopener noreferrer">Elicitation - Model Context Protocol <small>modelcontextprotocol.io ↗</small></a></li><li><i>262</i><a href="https://openai.com/index/introducing-gpt-realtime/" target="_blank" rel="noopener noreferrer">Introducing gpt-realtime and Realtime API updates for production voice agents <small>openai.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-ground" data-listing>
+      <div class="mark"><a href="#node-ground" aria-label="本篇链接 · 交谈中的共同理解">15.4.01</a><i></i>1991 · 理论<button type="button" aria-label="复制交谈中的共同理解的链接" data-copy="#node-ground">复制链接</button></div>
+      <h3><a href="#node-ground">交谈中的共同理解</a></h3>
+      <h4 class="essay-title">用户回了一句“对”，到底确认了哪件事？</h4>
+      <p>人与人交谈时，会对已经说清的部分积累共同基础。说话者提出一种表达，听者用后续反应展示理解，遇到分歧再共同修补。需要把握到什么程度，与沟通媒介和出错的代价有关。</p>
+      <div class="scene"><h5>举个例子</h5><p>你说“把那个预约改到下午”，助手回答“是本周五三点的牙医吗”。你确认的是哪一笔预约，尚未同意新的时间和改签费用。后两项还需要单独确认。</p></div>
+      <dl><dt>核心机制</dt><dd>交谈双方通过呈现、回应和必要的修正，建立对当前目的而言足够的相互理解。</dd><dt>适用边界</dt><dd>点头、复述和沉默的含义依赖场景。高代价操作需要更明确的证据。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="protocol.html#node-elicitation">MCP 补充输入与结构化结果</a><a href="govern.html#node-hitl">人在回路 HITL</a><a href="interface.html#node-mixed">混合主动式交互</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-human">人机协作</a>
+      <a href="../#lineage/ground">技术谱系 ↗</a><a href="../#case/revision">案例 ↗</a><a href="../#lab/revision">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>483</i><a href="https://doi.org/10.1037/10096-006" target="_blank" rel="noopener noreferrer">Grounding in communication <small>doi.org · 1991 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/ground">在图谱看关系 ↗</a><a href="#group-interface-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-mixed" data-listing>
+      <div class="mark"><a href="#node-mixed" aria-label="本篇链接 · 混合主动式交互">15.4.02</a><i></i>1999 · 设计原则<button type="button" aria-label="复制混合主动式交互的链接" data-copy="#node-mixed">复制链接</button></div>
+      <h3><a href="#node-mixed">混合主动式交互</a></h3>
+      <h4 class="essay-title">助手应该什么时候主动插一句？</h4>
+      <p>混合主动式界面允许人和机器轮流带动任务。机器既能在合适的时候提出帮助，也能把尚不清楚的选择留给人。设计者需要估计猜错的损失、当下打扰的成本，以及等一等能否得到更好的信息。</p>
+      <div class="scene"><h5>举个例子</h5><p>你在写邮件时提到附件，助手可以在按下发送时提醒文件还没选。每输入一行就弹窗会打断思路，擅自挑一个同名文件放进去又可能泄露错误版本。</p></div>
+      <dl><dt>核心机制</dt><dd>结合用户目标的不确定性、帮助的潜在收益和打断代价，决定建议、等待、追问或行动。</dd><dt>适用边界</dt><dd>推测意图不等于获得授权，低概率但高损失的动作要另设明确边界。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="interface.html#node-ground">交谈中的共同理解</a><a href="interface.html#node-adjust">可调自主性</a><a href="applications.html#node-assist">持久个人助手</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-human">人机协作</a>
+      <a href="../#lineage/mixed">技术谱系 ↗</a><a href="../#case/revision">案例 ↗</a><a href="../#lab/revision">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>484</i><a href="https://doi.org/10.1145/302979.303030" target="_blank" rel="noopener noreferrer">Principles of mixed-initiative user interfaces <small>doi.org · 1999 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/mixed">在图谱看关系 ↗</a><a href="#group-interface-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-adjust" data-listing>
+      <div class="mark"><a href="#node-adjust" aria-label="本篇链接 · 可调自主性">15.4.03</a><i></i>2002 · 方法<button type="button" aria-label="复制可调自主性的链接" data-copy="#node-adjust">复制链接</button></div>
+      <h3><a href="#node-adjust">可调自主性</a></h3>
+      <h4 class="essay-title">问了负责人却得不到回复，其他人要等到何时？</h4>
+      <p>把决定交还给人也会产生等待成本。可调自主性研究让系统比较几种安排，例如先请求专家判断，短时无回复就联系替补，或者把可改的截止时间向后推。改变协作计划有时比冒险替人决定更合适。</p>
+      <div class="scene"><h5>举个例子</h5><p>临时加场需要场地方签字，经理正在飞行中。助手可以先保留一个小时的档期，再找被授权的副经理。若没有替补，就让占位自然过期并通知大家。</p></div>
+      <dl><dt>核心机制</dt><dd>把谁在何时决策、等多久和能否调整团队计划放入同一套策略。</dd><dt>适用边界</dt><dd>人可能一直没空回应。超时默认动作必须事先约定，不能从沉默推断同意。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="interface.html#node-mixed">混合主动式交互</a><a href="collab.html#node-handoff">Handoff 控制权交接</a><a href="runtime.html#node-interrupt">Interrupt 中断与恢复</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-human">人机协作</a>
+      <a href="../#lineage/adjust">技术谱系 ↗</a><a href="../#case/revision">案例 ↗</a><a href="../#lab/revision">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>485</i><a href="https://doi.org/10.1613/jair.1037" target="_blank" rel="noopener noreferrer">Towards Adjustable Autonomy for the Real World <small>doi.org · 2002 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/adjust">在图谱看关系 ↗</a><a href="#group-interface-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-tamer" data-listing>
+      <div class="mark"><a href="#node-tamer" aria-label="本篇链接 · TAMER 人类即时反馈">15.4.04</a><i></i>2009 · 方法<button type="button" aria-label="复制TAMER 人类即时反馈的链接" data-copy="#node-tamer">复制链接</button></div>
+      <h3><a href="#node-tamer">TAMER 人类即时反馈</a></h3>
+      <h4 class="essay-title">老师说“好”的时候，机器刚才哪一步做对了？</h4>
+      <p>TAMER 研究人如何在观察智能体行动时直接给它评价。学习器需要估计评价对应哪一小段行为，再学习在类似状态下人会如何评价候选动作。这个信号可以比等待整局结束更及时。</p>
+      <div class="scene"><h5>举个例子</h5><p>看机器人叠毛巾，老师在拐角对齐后按赞，信号到达时机器已经在放手了。如果把奖励全给放手，下一次它可能会更早松开，反倒把毛巾弄散。</p></div>
+      <dl><dt>核心机制</dt><dd>把人给出的赞许或纠正与近期状态和动作配对，学习预测反馈的模型，用来影响行动。</dd><dt>适用边界</dt><dd>人的反应有延迟，表扬也会随预期改变。预测即时评价不能替代长期任务目标。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="language.html#node-preferences">人类偏好学习</a><a href="training.html#node-dagger">DAgger 数据聚合</a><a href="harness.html#node-feedback">生产纠正转回归案例</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-human">人机协作</a>
+      <a href="../#lineage/tamer">技术谱系 ↗</a><a href="../#case/revision">案例 ↗</a><a href="../#lab/revision">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>486</i><a href="https://doi.org/10.1145/1597735.1597738" target="_blank" rel="noopener noreferrer">Interactively Shaping Agents via Human Reinforcement: The TAMER Framework <small>doi.org · 2009 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/tamer">在图谱看关系 ↗</a><a href="#group-interface-4">回看分支分析 ↑</a></div>
     </article>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="protocol.html"><small>← 上一章</small>工具与智能体互操作</a><a href="build.html"><small>下一章 →</small>能力扩展与应用</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.29</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

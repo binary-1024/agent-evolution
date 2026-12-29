@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/eval.html"><meta property="og:title" content="评测、追踪与可靠性 · Agent Atlas 研读手册"><meta property="og:description" content="做对一次，离可以放心交给它还差几步？ 可靠性要先确定计量单位。对每项任务固定起点与终点，允许多次试做，记录每一次留下的状态、经过的关键步骤、花费和人为介入。按用途选择指标。有人能挑出最佳候选的创作任务，和每次都直接交付的日常…">
 <meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/eval.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/emblem.svg">
-<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+<link rel="stylesheet" href="../assets/reader.css?v=agent2"><script defer src="../assets/reader.js"></script>
 </head><body class="web">
 <a class="skip" href="#main">跳到正文</a>
 <header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
@@ -50,6 +50,8 @@
       <aside class="related"><span>接着读</span><a href="eval.html#node-eval">任务、试次与评分器</a><a href="loop.html#node-critic">生成器与评估器循环</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/bench.html#node-judge">大模型裁判与位置偏差 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/llmjudge.html#node-pointwise">单份绝对评审 ↗</a><a href="../evals/read/llmjudge.html#node-pairwise">成对偏好评审 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
+      <a href="../#lineage/judge">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>415</i><a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener noreferrer">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena <small>arXiv 2306.05685 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/judge">在图谱看关系 ↗</a><a href="#group-eval-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-trace" data-listing>
@@ -61,6 +63,8 @@
       <dl><dt>核心机制</dt><dd>把模型、工具、子任务和交接事件关联成有层次的运行记录。</dd><dt>适用边界</dt><dd>追踪用于定位问题，完整记录也不等于已通过验收。敏感内容应按范围记录。</dd></dl>
       <aside class="related"><span>接着读</span><a href="eval.html#node-tracegrade">Trace Grading 轨迹评分</a><a href="govern.html#node-privacy">隔离记忆与运行轨迹</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-trajectory">轨迹与对话记录 ↗</a><a href="../evals/read/trace.html#node-span">跨度与关联标识 ↗</a><a href="../evals/read/trace.html#node-correlate">动作与回执配对 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
+      <a href="../#lineage/trace">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>181</i><a href="https://openai.com/index/new-tools-for-building-agents/" target="_blank" rel="noopener noreferrer">New tools for building agents <small>openai.com ↗</small></a></li><li><i>416</i><a href="https://openai.github.io/openai-agents-python/tracing/" target="_blank" rel="noopener noreferrer">Tracing - OpenAI Agents SDK <small>openai.github.io ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/trace">在图谱看关系 ↗</a><a href="#group-eval-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-eval" data-listing>
@@ -72,6 +76,8 @@
       <dl><dt>核心机制</dt><dd>为一个任务定义初始状态与成功条件，用代码、模型或人工评分。</dd><dt>适用边界</dt><dd>优先检查环境终态。智能体说自己完成了与结果实际存在是两种证据。</dd></dl>
       <aside class="related"><span>接着读</span><a href="eval.html#node-judge">LLM-as-a-Judge 模型裁判</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a><a href="eval.html#node-passk">pass@k 与 pass^k</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/boundary.html#node-verify">单次验证 ↗</a><a href="../evals/read/boundary.html#node-evaluate">系统评估 ↗</a><a href="../evals/read/harness.html#node-task">任务实例 ↗</a><a href="../evals/read/harness.html#node-trial">一次尝试 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
+      <a href="../#lineage/eval">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>417</i><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/eval">在图谱看关系 ↗</a><a href="#group-eval-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-tracegrade" data-listing>
@@ -84,6 +90,8 @@
       <aside class="related"><span>接着读</span><a href="eval.html#node-trace">Trace 与 Span 执行追踪</a><a href="eval.html#node-eval">任务、试次与评分器</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/choice.html#node-trajectory">整段轨迹的可靠性 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-trajectory">轨迹与对话记录 ↗</a><a href="../evals/read/trace.html#node-rescore">固定轨迹重判 ↗</a><a href="../evals/read/infra.html#node-promptfoo">声明式断言与轨迹检查 ↗</a><a href="../evals/read/infra.html#node-hosted-history">从托管 Evals 迁移 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
+      <a href="../#lineage/tracegrade">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>418</i><a href="https://developers.openai.com/api/docs/guides/trace-grading" target="_blank" rel="noopener noreferrer">Evaluate agent traces | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>419</i><a href="https://google.github.io/adk-docs/evaluate/" target="_blank" rel="noopener noreferrer">Agent Development Kit (ADK) <small>google.github.io ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/tracegrade">在图谱看关系 ↗</a><a href="#group-eval-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-regression" data-listing>
@@ -96,6 +104,8 @@
       <aside class="related"><span>接着读</span><a href="harness.html#node-feedback">生产纠正转回归案例</a><a href="eval.html#node-contamination">基准污染与测试缺陷</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/generalize.html#node-split">训练、验证与测试 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/boundary.html#node-regression">回归保护 ↗</a><a href="../evals/read/sample.html#node-holdout">按来源与时间留出 ↗</a><a href="../evals/read/rollout.html#node-ci">持续集成中的评测分层 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
+      <a href="../#lineage/regression">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>394</i><a href="https://developers.openai.com/api/docs/guides/agent-evals" target="_blank" rel="noopener noreferrer">OpenAI - Agent evaluations <small>developers.openai.com ↗</small></a></li><li><i>417</i><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/regression">在图谱看关系 ↗</a><a href="#group-eval-1">回看分支分析 ↑</a></div>
     </article>
@@ -122,6 +132,8 @@
       <aside class="related"><span>接着读</span><a href="bench.html#node-swepro">SWE-Bench Pro 长程软件任务</a><a href="eval.html#node-autonomy">真实使用中的自主程度</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/bench.html#node-horizon">任务时间跨度 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/boundary.html#node-capability">能力探索 ↗</a><a href="../evals/read/resources.html#node-time-horizon">人类参考时间跨度 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
+      <a href="../#lineage/horizon">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>420</i><a href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener noreferrer">Measuring AI Ability to Complete Long Software Tasks <small>arXiv 2503.14499 ↗</small></a></li><li><i>421</i><a href="https://metr.org/time-horizons/" target="_blank" rel="noopener noreferrer">Task-Completion Time Horizons of Frontier AI Models <small>metr.org ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/horizon">在图谱看关系 ↗</a><a href="#group-eval-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-passk" data-listing>
@@ -134,6 +146,8 @@
       <aside class="related"><span>接着读</span><a href="bench.html#node-tau">τ-bench 用户、工具与规则</a><a href="eval.html#node-horizon">METR 任务时间跨度</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/bench.html#node-passk">至少一次成功 ↗</a><a href="../models/read/bench.html#node-passall">重复可靠性 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/rates.html#node-pass-at">至少一次成功 ↗</a><a href="../evals/read/rates.html#node-pass-all">连续要求全部成功 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
+      <a href="../#lineage/passk">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>417</i><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents <small>anthropic.com ↗</small></a></li><li><i>400</i><a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener noreferrer">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains <small>arXiv 2406.12045 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/passk">在图谱看关系 ↗</a><a href="#group-eval-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-budget" data-listing>
@@ -145,6 +159,8 @@
       <dl><dt>核心机制</dt><dd>比较模型时控制 CPU、内存、时限、网络和工具配置，记录资源耗尽。</dd><dt>适用边界</dt><dd>超时原因可能是基础设施差异，应与模型决策失败分别统计。</dd></dl>
       <aside class="related"><span>接着读</span><a href="harness.html#node-harnessopt">固定模型改进运行框架</a><a href="collective.html#node-critical">Critical Steps 关键步骤</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/harness.html#node-limits">预算与停止条件 ↗</a><a href="../evals/read/harness.html#node-noise">资源与并发噪声 ↗</a><a href="../evals/read/resources.html#node-budget-curve">预算响应曲线 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
+      <a href="../#lineage/budget">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>393</i><a href="https://www.anthropic.com/research/infrastructure-noise" target="_blank" rel="noopener noreferrer">Infrastructure noise in agentic coding evals <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/budget">在图谱看关系 ↗</a><a href="#group-eval-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-autonomy" data-listing>
@@ -156,6 +172,8 @@
       <dl><dt>核心机制</dt><dd>观察人类介入、智能体主动澄清、连续工作等行为来分析授权方式。</dd><dt>适用边界</dt><dd>用户任务难度和使用习惯会改变观测值。运行时长无法单独定义自主等级。</dd></dl>
       <aside class="related"><span>接着读</span><a href="eval.html#node-horizon">METR 任务时间跨度</a><a href="govern.html#node-hitl">人在回路 HITL</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/boundary.html#node-service-unit">人机服务这一层 ↗</a><a href="../evals/read/boundary.html#node-field">真实使用评测 ↗</a><a href="../evals/read/oversight.html#node-awareness">操作者的情境认知 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
+      <a href="../#lineage/autonomy">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>422</i><a href="https://www.anthropic.com/research/measuring-agent-autonomy" target="_blank" rel="noopener noreferrer">Measuring AI agent autonomy in practice <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/autonomy">在图谱看关系 ↗</a><a href="#group-eval-2">回看分支分析 ↑</a></div>
     </article>
@@ -182,6 +200,8 @@
       <aside class="related"><span>接着读</span><a href="bench.html#node-verified">SWE-bench Verified</a><a href="eval.html#node-regression">失败集、回归集与留出集</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/corpora.html#node-contamination">训练与评测污染 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/sample.html#node-contamination">污染与反复调题 ↗</a><a href="../evals/read/code.html#node-verified">人工复筛与再审计 ↗</a><a href="../evals/read/integrity.html#node-leaked-answer">运行时答案污染 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
+      <a href="../#lineage/contamination">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>413</i><a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/" target="_blank" rel="noopener noreferrer">Why we no longer evaluate SWE-bench Verified <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/contamination">在图谱看关系 ↗</a><a href="#group-eval-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-awareness" data-listing>
@@ -193,6 +213,8 @@
       <dl><dt>核心机制</dt><dd>模型可能根据环境线索识别正在接受测试，改变寻找答案的策略。</dd><dt>适用边界</dt><dd>检查轨迹能帮助判断高分是否来自预期能力，需保护保留任务的独立性。</dd></dl>
       <aside class="related"><span>接着读</span><a href="eval.html#node-tracegrade">Trace Grading 轨迹评分</a><a href="eval.html#node-contamination">基准污染与测试缺陷</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/integrity.html#node-eval-awareness">评测感知 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
+      <a href="../#lineage/awareness">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>423</i><a href="https://www.anthropic.com/research/eval-awareness-browsecomp" target="_blank" rel="noopener noreferrer">Eval awareness in Opus 4.6 on BrowseComp <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/awareness">在图谱看关系 ↗</a><a href="#group-eval-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-safetygrade" data-listing>
@@ -204,12 +226,14 @@
       <dl><dt>核心机制</dt><dd>明确评测要测的行为，并检查任务是否真的能触发、观察和判定该行为。</dd><dt>适用边界</dt><dd>区分测试覆盖不足、能力不足和约束有效，避免只报告一个通过率。</dd></dl>
       <aside class="related"><span>接着读</span><a href="govern.html#node-agentdojo">AgentDojo 工具安全评测</a><a href="eval.html#node-eval">任务、试次与评分器</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/integrity.html#node-exposure">风险暴露漏斗 ↗</a><a href="../evals/read/integrity.html#node-sanity">活性对照与空跑审计 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
+      <a href="../#lineage/safetygrade">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>424</i><a href="https://www.anthropic.com/research/building-strong-safety-evaluations" target="_blank" rel="noopener noreferrer">Building strong safety evaluations <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/safetygrade">在图谱看关系 ↗</a><a href="#group-eval-3">回看分支分析 ↑</a></div>
     </article>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="bench.html"><small>← 上一章</small>环境基准与任务难度</a><a href="govern.html"><small>下一章 →</small>权限、安全与人类监督</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.29</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

@@ -4,14 +4,14 @@
 <link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/workflow.html"><meta property="og:title" content="工作流与图编排 · Agent Atlas 研读手册"><meta property="og:description" content="哪一步值得让模型临场决定？ 工作流规定一项工作从哪里开始，经过哪些步骤，遇到例外时走哪条路。智能体可以是其中一步，也可以负责决定后面的路线。看图时先读箭头旁的条件。写着固定规则，控制权就在程序手里。条件要靠模型读过…">
 <meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/workflow.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/emblem.svg">
-<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+<link rel="stylesheet" href="../assets/reader.css?v=agent2"><script defer src="../assets/reader.js"></script>
 </head><body class="web">
 <a class="skip" href="#main">跳到正文</a>
 <header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
 <a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
 <main class="wrap" id="main"><div class="spread" data-tone="org"><aside class="local" aria-label="章节索引">
-      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-workflow">工作流与图编排</a><a class="group-link" href="#group-workflow-1">01　可组合的路径</a><a class="note-link" href="#node-langchain">LangChain 组件与链</a><a class="note-link" href="#node-chain">Prompt Chaining 顺序链</a><a class="note-link" href="#node-router">Routing 条件路由</a><a class="note-link" href="#node-parallel">并行拆分与投票</a><a class="note-link" href="#node-orchestrate">动态编排与执行者</a><a class="group-link" href="#group-workflow-2">02　图作为执行结构</a><a class="note-link" href="#node-semkernel">Semantic Kernel</a><a class="note-link" href="#node-graph">LangGraph 有状态图</a><a class="note-link" href="#node-reducer">状态合并 Reducer</a><a class="note-link" href="#node-mapreduce">动态分发与归并</a><a class="note-link" href="#node-middleware">Middleware 中间件</a><a class="group-link" href="#group-workflow-3">03　工程框架与平台</a><a class="note-link" href="#node-scope">AgentScope 消息与分布式运行</a><a class="note-link" href="#node-adk">Google ADK</a><a class="note-link" href="#node-langv1">LangChain 与 LangGraph 1.0</a><a class="note-link" href="#node-agentkit">AgentKit 与 Agent Builder</a><a class="note-link" href="#node-pydantic">Pydantic AI 类型化智能体</a><a class="note-link" href="#node-dify">Dify 可视化工作流</a><a class="note-link" href="#node-coze">Coze Studio 智能体工作台</a><a class="note-link" href="#node-qwen">Qwen-Agent</a></nav></details>
-      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-workflow">工作流与图编排</a><a class="group-link" href="#group-workflow-1">01　可组合的路径</a><a class="note-link" href="#node-langchain">LangChain 组件与链</a><a class="note-link" href="#node-chain">Prompt Chaining 顺序链</a><a class="note-link" href="#node-router">Routing 条件路由</a><a class="note-link" href="#node-parallel">并行拆分与投票</a><a class="note-link" href="#node-orchestrate">动态编排与执行者</a><a class="group-link" href="#group-workflow-2">02　图作为执行结构</a><a class="note-link" href="#node-semkernel">Semantic Kernel</a><a class="note-link" href="#node-graph">LangGraph 有状态图</a><a class="note-link" href="#node-reducer">状态合并 Reducer</a><a class="note-link" href="#node-mapreduce">动态分发与归并</a><a class="note-link" href="#node-middleware">Middleware 中间件</a><a class="group-link" href="#group-workflow-3">03　工程框架与平台</a><a class="note-link" href="#node-scope">AgentScope 消息与分布式运行</a><a class="note-link" href="#node-adk">Google ADK</a><a class="note-link" href="#node-langv1">LangChain 与 LangGraph 1.0</a><a class="note-link" href="#node-agentkit">AgentKit 与 Agent Builder</a><a class="note-link" href="#node-pydantic">Pydantic AI 类型化智能体</a><a class="note-link" href="#node-dify">Dify 可视化工作流</a><a class="note-link" href="#node-coze">Coze Studio 智能体工作台</a><a class="note-link" href="#node-qwen">Qwen-Agent</a></nav></div>
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-workflow">工作流与图编排</a><a class="group-link" href="#group-workflow-1">01　可组合的路径</a><a class="note-link" href="#node-langchain">LangChain 组件与链</a><a class="note-link" href="#node-chain">Prompt Chaining 顺序链</a><a class="note-link" href="#node-router">Routing 条件路由</a><a class="note-link" href="#node-parallel">并行拆分与投票</a><a class="note-link" href="#node-orchestrate">动态编排与执行者</a><a class="group-link" href="#group-workflow-2">02　图作为执行结构</a><a class="note-link" href="#node-semkernel">Semantic Kernel</a><a class="note-link" href="#node-graph">LangGraph 有状态图</a><a class="note-link" href="#node-reducer">状态合并 Reducer</a><a class="note-link" href="#node-mapreduce">动态分发与归并</a><a class="note-link" href="#node-middleware">Middleware 中间件</a><a class="group-link" href="#group-workflow-3">03　工程框架与平台</a><a class="note-link" href="#node-scope">AgentScope 消息与分布式运行</a><a class="note-link" href="#node-adk">Google ADK</a><a class="note-link" href="#node-langv1">LangChain 与 LangGraph 1.0</a><a class="note-link" href="#node-agentkit">AgentKit 与 Agent Builder</a><a class="note-link" href="#node-pydantic">Pydantic AI 类型化智能体</a><a class="note-link" href="#node-dify">Dify 可视化工作流</a><a class="note-link" href="#node-coze">Coze Studio 智能体工作台</a><a class="note-link" href="#node-qwen">Qwen-Agent</a><a class="group-link" href="#group-workflow-4">04　计划、执行与控制流</a><a class="note-link" href="#node-excontrol">三层机器人架构 3T</a><a class="note-link" href="#node-remote">航天器自主系统 Remote Agent</a><a class="note-link" href="#node-wfnet">工作流网 WF-net</a><a class="note-link" href="#node-wfp">工作流模式</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-workflow">工作流与图编排</a><a class="group-link" href="#group-workflow-1">01　可组合的路径</a><a class="note-link" href="#node-langchain">LangChain 组件与链</a><a class="note-link" href="#node-chain">Prompt Chaining 顺序链</a><a class="note-link" href="#node-router">Routing 条件路由</a><a class="note-link" href="#node-parallel">并行拆分与投票</a><a class="note-link" href="#node-orchestrate">动态编排与执行者</a><a class="group-link" href="#group-workflow-2">02　图作为执行结构</a><a class="note-link" href="#node-semkernel">Semantic Kernel</a><a class="note-link" href="#node-graph">LangGraph 有状态图</a><a class="note-link" href="#node-reducer">状态合并 Reducer</a><a class="note-link" href="#node-mapreduce">动态分发与归并</a><a class="note-link" href="#node-middleware">Middleware 中间件</a><a class="group-link" href="#group-workflow-3">03　工程框架与平台</a><a class="note-link" href="#node-scope">AgentScope 消息与分布式运行</a><a class="note-link" href="#node-adk">Google ADK</a><a class="note-link" href="#node-langv1">LangChain 与 LangGraph 1.0</a><a class="note-link" href="#node-agentkit">AgentKit 与 Agent Builder</a><a class="note-link" href="#node-pydantic">Pydantic AI 类型化智能体</a><a class="note-link" href="#node-dify">Dify 可视化工作流</a><a class="note-link" href="#node-coze">Coze Studio 智能体工作台</a><a class="note-link" href="#node-qwen">Qwen-Agent</a><a class="group-link" href="#group-workflow-4">04　计划、执行与控制流</a><a class="note-link" href="#node-excontrol">三层机器人架构 3T</a><a class="note-link" href="#node-remote">航天器自主系统 Remote Agent</a><a class="note-link" href="#node-wfnet">工作流网 WF-net</a><a class="note-link" href="#node-wfp">工作流模式</a></nav></div>
     </aside>
       <div class="column"><header id="chapter-workflow" class="chapter" data-listing>
         <div class="mark">分支 11<i aria-hidden="true"></i><a href="org.html">组织与互操作</a><a class="source-map" href="../#topics/org/workflow">查看原树 ↗</a></div>
@@ -49,6 +49,8 @@
       <dl><dt>核心机制</dt><dd>用可组合接口连接模型、提示和外部能力，后续发展出智能体抽象。</dd><dt>适用边界</dt><dd>时间对应早期软件包发布。当前版本的运行机制要按版本文档理解。</dd></dl>
       <aside class="related"><span>接着读</span><a href="workflow.html#node-langv1">LangChain 与 LangGraph 1.0</a><a href="workflow.html#node-graph">LangGraph 有状态图</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/infra.html#node-langsmith">数据集实验与线上评测 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/langchain">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>149</i><a href="https://pypi.org/project/langchain/0.0.1/" target="_blank" rel="noopener noreferrer">LangChain 0.0.1 - PyPI release history <small>pypi.org ↗</small></a></li><li><i>150</i><a href="https://docs.langchain.com/oss/python/langchain/overview" target="_blank" rel="noopener noreferrer">LangChain overview - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/langchain">在图谱看关系 ↗</a><a href="#group-workflow-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-chain" data-listing>
@@ -59,6 +61,8 @@
       <div class="scene"><h5>举个例子</h5><p>把一份访谈整理成新闻稿，先提取原话和出处，再筛选主题，最后写稿。若第一步给出的引语在录音转写中找不到，就在这里暂停。等到整篇新闻写好再回头拆掉一句关键引语，成本会更高。</p></div>
       <dl><dt>核心机制</dt><dd>上一步的产物进入下一步，中间可插入程序校验门槛。</dd><dt>适用边界</dt><dd>适合能分清步骤的任务。上一步的错误若未识别就会向后传播。</dd></dl>
       <aside class="related"><span>接着读</span><a href="workflow.html#node-router">Routing 条件路由</a><a href="loop.html#node-critic">生成器与评估器循环</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/chain">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>083</i><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective AI agents <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/chain">在图谱看关系 ↗</a><a href="#group-workflow-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-router" data-listing>
@@ -71,6 +75,8 @@
       <aside class="related"><span>接着读</span><a href="loop.html#node-mrkl">MRKL 专家模块路由</a><a href="collab.html#node-handoff">Handoff 控制权交接</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/choice.html#node-routing">请求级模型路由 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/tools.html#node-routing">工具选择与候选召回 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/router">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>083</i><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective AI agents <small>anthropic.com ↗</small></a></li><li><i>151</i><a href="https://docs.langchain.com/oss/python/langchain/multi-agent/router" target="_blank" rel="noopener noreferrer">Router - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/router">在图谱看关系 ↗</a><a href="#group-workflow-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-parallel" data-listing>
@@ -82,6 +88,8 @@
       <dl><dt>核心机制</dt><dd>同时运行独立子任务再合并，或以多次尝试比较答案。</dd><dt>适用边界</dt><dd>并行加速依赖可拆分性，多份相似回答的错误可能高度相关。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-llmcompiler">LLMCompiler 依赖图调度</a><a href="reason.html#node-consistency">Self-Consistency 自洽采样</a><a href="collective.html#node-critical">Critical Steps 关键步骤</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/state.html#node-race">并发与竞争 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/parallel">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>083</i><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective AI agents <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/parallel">在图谱看关系 ↗</a><a href="#group-workflow-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-orchestrate" data-listing>
@@ -93,6 +101,8 @@
       <dl><dt>核心机制</dt><dd>中心模型根据任务内容临时决定子任务数量、范围和汇总方法。</dd><dt>适用边界</dt><dd>适用于子任务无法预先枚举的情况。调度者也要处理重复和遗漏。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collab.html#node-manager">主管委派 Agents as Tools</a><a href="collective.html#node-parl">Kimi K2.5 · PARL</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/teamwork.html#node-orchestration">隔离编排计划 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/orchestrate">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>083</i><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective AI agents <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/orchestrate">在图谱看关系 ↗</a><a href="#group-workflow-1">回看分支分析 ↑</a></div>
     </article>
@@ -117,6 +127,8 @@
       <div class="scene"><h5>举个例子</h5><p>公司的报销系统已有计算差旅标准的函数。把它暴露给助手后，模型负责从口语里提取城市和天数，额度仍由原来的程序计算。财务更新规则时，只需维护正式业务逻辑，避免提示里再藏一份旧费率。</p></div>
       <dl><dt>核心机制</dt><dd>用宿主程序编排模型调用、提示和可调用的本地函数，后续扩展到智能体。</dd><dt>适用边界</dt><dd>插件接口、智能体角色和跨服务协议分别处在不同层。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-function">Function Calling 函数调用</a><a href="collab.html#node-msft">Microsoft Agent Framework</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/semkernel">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>152</i><a href="https://devblogs.microsoft.com/semantic-kernel/hello-world/" target="_blank" rel="noopener noreferrer">Hello, Semantic Kernel! - Microsoft <small>devblogs.microsoft.com ↗</small></a></li><li><i>153</i><a href="https://learn.microsoft.com/en-us/semantic-kernel/overview/" target="_blank" rel="noopener noreferrer">Introduction to Semantic Kernel <small>learn.microsoft.com ↗</small></a></li><li><i>154</i><a href="https://learn.microsoft.com/en-us/semantic-kernel/frameworks/agent/" target="_blank" rel="noopener noreferrer">Semantic Kernel Agent Framework <small>learn.microsoft.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/semkernel">在图谱看关系 ↗</a><a href="#group-workflow-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-graph" data-listing>
@@ -128,6 +140,8 @@
       <dl><dt>核心机制</dt><dd>用共享状态、节点和条件边表示行动、分支、回路与结束。</dd><dt>适用边界</dt><dd>图可以编码固定流程，也能承载模型决策。节点数量与智能体数量无关。</dd></dl>
       <aside class="related"><span>接着读</span><a href="workflow.html#node-reducer">状态合并 Reducer</a><a href="runtime.html#node-checkpoint">Checkpoint 状态检查点</a><a href="loop.html#node-loop">Agent Loop 运行循环</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/temporal.html#node-automaton">状态机与事件语义 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/graph">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>155</i><a href="https://blog.langchain.com/langgraph/" target="_blank" rel="noopener noreferrer">LangGraph <small>blog.langchain.com ↗</small></a></li><li><i>156</i><a href="https://docs.langchain.com/oss/python/langgraph/graph-api" target="_blank" rel="noopener noreferrer">Graph API overview - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/graph">在图谱看关系 ↗</a><a href="#group-workflow-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-reducer" data-listing>
@@ -139,6 +153,8 @@
       <dl><dt>核心机制</dt><dd>为状态字段定义更新规则，让并行节点的结果按规则归并。</dd><dt>适用边界</dt><dd>同一字段多次写入时要明确覆盖、追加或去重，避免静默丢失结果。</dd></dl>
       <aside class="related"><span>接着读</span><a href="workflow.html#node-parallel">并行拆分与投票</a><a href="runtime.html#node-checkpoint">Checkpoint 状态检查点</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/teamwork.html#node-shared-write">共享资源与唯一交付 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/reducer">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>156</i><a href="https://docs.langchain.com/oss/python/langgraph/graph-api" target="_blank" rel="noopener noreferrer">Graph API overview - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/reducer">在图谱看关系 ↗</a><a href="#group-workflow-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-mapreduce" data-listing>
@@ -150,6 +166,8 @@
       <dl><dt>核心机制</dt><dd>依据运行时得到的输入条目派发多个同构节点，再收集结果。</dd><dt>适用边界</dt><dd>分派大量节点并不要求每个节点拥有独立目标和上下文。</dd></dl>
       <aside class="related"><span>接着读</span><a href="workflow.html#node-parallel">并行拆分与投票</a><a href="collab.html#node-manager">主管委派 Agents as Tools</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/teamwork.html#node-merge">汇总忠实度与少数异议 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/mapreduce">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>156</i><a href="https://docs.langchain.com/oss/python/langgraph/graph-api" target="_blank" rel="noopener noreferrer">Graph API overview - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>157</i><a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents" target="_blank" rel="noopener noreferrer">Workflows and agents - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/mapreduce">在图谱看关系 ↗</a><a href="#group-workflow-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-middleware" data-listing>
@@ -160,6 +178,8 @@
       <div class="scene"><h5>举个例子</h5><p>客服在调用订单工具前先查用户权限，返回后再遮去不必要的个人信息。若日志在遮盖之前完整记录结果，最终界面虽然很干净，日志里仍可能保存了多余内容。先后顺序本身就是设计的一部分。</p></div>
       <dl><dt>核心机制</dt><dd>在模型或工具调用前后介入，改写上下文、记录轨迹或执行约束。</dd><dt>适用边界</dt><dd>先后顺序影响语义。记录下来的动作还需与实际执行回执关联。</dd></dl>
       <aside class="related"><span>接着读</span><a href="skill.html#node-hooks">Hooks 生命周期钩子</a><a href="govern.html#node-guardtools">工具级策略检查</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/middleware">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>084</i><a href="https://docs.langchain.com/oss/python/deepagents/middleware" target="_blank" rel="noopener noreferrer">Prebuilt middleware - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>158</i><a href="https://docs.langchain.com/oss/python/langchain/context-engineering" target="_blank" rel="noopener noreferrer">Context engineering in agents - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/middleware">在图谱看关系 ↗</a><a href="#group-workflow-2">回看分支分析 ↑</a></div>
     </article>
@@ -184,6 +204,8 @@
       <div class="scene"><h5>举个例子</h5><p>一台机器负责读图，另一台负责整理文字。图片助手把结果连同任务编号发送给编辑助手。若消息先后颠倒，编辑仍要依据编号把描述放到对应照片旁。平台能把信送到，业务规则决定信该用在哪里。</p></div>
       <dl><dt>核心机制</dt><dd>用消息交换组织多智能体协作，提供运行管理和分布式支持。</dd><dt>适用边界</dt><dd>通信框架处理传输与组织，分工策略和最终验收仍由应用定义。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collab.html#node-autogen">AutoGen 可对话智能体</a><a href="protocol.html#node-a2a">A2A 智能体互操作</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/scope">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>159</i><a href="https://arxiv.org/abs/2402.14034" target="_blank" rel="noopener noreferrer">AgentScope: A Flexible yet Robust Multi-Agent Platform <small>arXiv 2402.14034 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/scope">在图谱看关系 ↗</a><a href="#group-workflow-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-adk" data-listing>
@@ -195,6 +217,8 @@
       <dl><dt>核心机制</dt><dd>把智能体、工具和多智能体组合纳入同一开发套件。</dd><dt>适用边界</dt><dd>同一框架可表达顺序、循环或模型驱动的协作，需要看具体控制流。</dd></dl>
       <aside class="related"><span>接着读</span><a href="protocol.html#node-a2a">A2A 智能体互操作</a><a href="workflow.html#node-graph">LangGraph 有状态图</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/infra.html#node-adk">轨迹匹配的松紧 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/adk">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>160</i><a href="https://developers.googleblog.com/en/agent-development-kit-easy-to-build-multi-agent-applications/" target="_blank" rel="noopener noreferrer">Agent Development Kit: Making it easy to build multi-agent applications <small>developers.googleblog.com ↗</small></a></li><li><i>161</i><a href="https://google.github.io/adk-docs/" target="_blank" rel="noopener noreferrer">Agent Development Kit (ADK) <small>google.github.io ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/adk">在图谱看关系 ↗</a><a href="#group-workflow-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-langv1" data-listing>
@@ -205,6 +229,8 @@
       <div class="scene"><h5>举个例子</h5><p>简单查天气只需给助手一个工具。后来业务要求“超过公司差旅额度就暂停，等经理批准再继续”，这时要保存当时的报价和审批对象。若报价隔天过期，恢复流程还得判断是否需要重新申请。</p></div>
       <dl><dt>核心机制</dt><dd>高层智能体接口复用底层图运行时，按需下沉到状态和控制流。</dd><dt>适用边界</dt><dd>框架抽象减少常规代码，但持久化后端和故障恢复语义仍须配置。</dd></dl>
       <aside class="related"><span>接着读</span><a href="workflow.html#node-langchain">LangChain 组件与链</a><a href="workflow.html#node-graph">LangGraph 有状态图</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/langv1">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>162</i><a href="https://blog.langchain.com/langchain-langgraph-1dot0/" target="_blank" rel="noopener noreferrer">LangChain and LangGraph Agent Frameworks Reach v1.0 Milestones <small>blog.langchain.com ↗</small></a></li><li><i>150</i><a href="https://docs.langchain.com/oss/python/langchain/overview" target="_blank" rel="noopener noreferrer">LangChain overview - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/langv1">在图谱看关系 ↗</a><a href="#group-workflow-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-agentkit" data-listing>
@@ -215,6 +241,8 @@
       <div class="scene"><h5>举个例子</h5><p>设想团队曾在画布里搭好工单分流。迁移时可以先导出输入输出约定、转交条件、人工审核点和历史测试题，再用另一套运行器复现。新界面未必长得一样，但同一批工单应该仍能到达正确部门。</p></div>
       <dl><dt>核心机制</dt><dd>发布时提供可视化工作流构建和嵌入式界面等组件。</dd><dt>适用边界</dt><dd>历史节点。官方公告列明 Agent Builder 于 2026 年 11 月 30 日停止服务。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collab.html#node-sdk">OpenAI Agents SDK</a><a href="runtime.html#node-agentapi">OpenAI Agents API</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/agentkit">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>163</i><a href="https://openai.com/index/introducing-agentkit/" target="_blank" rel="noopener noreferrer">Introducing AgentKit, new Evals, and RFT for agents <small>openai.com ↗</small></a></li><li><i>164</i><a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener noreferrer">OpenAI API Deprecations - Agent Builder schedule <small>developers.openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/agentkit">在图谱看关系 ↗</a><a href="#group-workflow-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-pydantic" data-listing>
@@ -225,6 +253,8 @@
       <div class="scene"><h5>举个例子</h5><p>会议助手返回日期、参加人数和会议室编号。人数写成“十来个”可以触发校验，提醒它补充准确数字。若它填了整数十二，但真实名单只有十一人，仍要把结果和参会记录逐个对照。</p></div>
       <dl><dt>核心机制</dt><dd>以类型声明组织工具参数、依赖、结构化结果和校验。</dd><dt>适用边界</dt><dd>类型检查能发现格式问题，无法证明模型对领域事实的判断正确。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-strict">Structured Outputs 结构化输出</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/pydantic">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>165</i><a href="https://ai.pydantic.dev/" target="_blank" rel="noopener noreferrer">Pydantic AI <small>ai.pydantic.dev ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/pydantic">在图谱看关系 ↗</a><a href="#group-workflow-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-dify" data-listing>
@@ -235,6 +265,8 @@
       <div class="scene"><h5>举个例子</h5><p>搭一条员工问答流程，先找制度文件，再检查是否有足够相关的段落。找到就生成带出处的解释，找不到就提示联系行政。模型可以负责解释，证据不足时的出口则由流程明确决定。</p></div>
       <dl><dt>核心机制</dt><dd>在可视化编辑器里连接模型、知识库、工具和智能体步骤。</dd><dt>适用边界</dt><dd>判断一个应用是否自主，要看节点之间实际由谁决定下一步。</dd></dl>
       <aside class="related"><span>接着读</span><a href="workflow.html#node-coze">Coze Studio 智能体工作台</a><a href="workflow.html#node-chain">Prompt Chaining 顺序链</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/dify">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>166</i><a href="https://github.com/langgenius/dify" target="_blank" rel="noopener noreferrer">langgenius/dify - Project repository <small>GitHub / langgenius ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/dify">在图谱看关系 ↗</a><a href="#group-workflow-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-coze" data-listing>
@@ -245,6 +277,8 @@
       <div class="scene"><h5>举个例子</h5><p>为学校做图书馆助手，知识库解释借阅规则，插件查实时库存，工作流处理续借。试聊时“可以续借”听起来合理。正式使用前还要用逾期、已预约和身份不匹配三类读者测试，确认实际处理符合馆规。</p></div>
       <dl><dt>核心机制</dt><dd>把智能体配置、插件、工作流和知识库组合为可运行应用。</dd><dt>适用边界</dt><dd>平台提供构建与发布界面，调用权限、知识质量和评价仍然要设计。</dd></dl>
       <aside class="related"><span>接着读</span><a href="workflow.html#node-dify">Dify 可视化工作流</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/coze">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>167</i><a href="https://github.com/coze-dev/coze-studio" target="_blank" rel="noopener noreferrer">coze-dev/coze-studio - Project repository <small>GitHub / coze-dev ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/coze">在图谱看关系 ↗</a><a href="#group-workflow-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-qwen" data-listing>
@@ -255,12 +289,76 @@
       <div class="scene"><h5>举个例子</h5><p>同一个计算工具叫“汇总”，一套服务把参数传成对象，另一套可能先返回一段待解析的文本。先用包含中文列名、空数据和异常值的小表跑通往返，才能确认模型选对工具后，执行器也确实收到了相同参数。</p></div>
       <dl><dt>核心机制</dt><dd>提供工具调用、代码解释器和检索等组件，用来接入通义系列模型。</dd><dt>适用边界</dt><dd>同一工具在不同模型模板和服务端上的参数格式需要实际对照。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-function">Function Calling 函数调用</a><a href="retrieval.html#node-agenticrag">Agentic RAG 检索智能体</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/qwen">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>168</i><a href="https://github.com/QwenLM/Qwen-Agent" target="_blank" rel="noopener noreferrer">QwenLM/Qwen-Agent - Project repository <small>GitHub / QwenLM ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/qwen">在图谱看关系 ↗</a><a href="#group-workflow-3">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-workflow-4" class="sub" data-listing>
+      <div class="mark"><a href="#group-workflow-4" aria-label="本组链接 · 计划、执行与控制流">04</a><i></i>4 个节点</div>
+      <h2>计划、执行与控制流</h2>
+      <div class="analysis">
+      <h3 class="essay-title">谁来等最后一个分支，谁来处理突然的异常？</h3>
+      <p>三层机器人架构把快慢控制分开，航天自主系统让执行器和诊断模块配合。工作流网与流程模式则把汇合和结束条件明确写出来。工程师可以选择在哪些位置允许临场判断。</p>
+      <div class="scene"><h4>举个例子</h4><p>活动直播时，摄影师即时追焦，导播选择镜头，制片人重排节目。若两路信号互为备份，只需一路稳定就能开播，不能让备用机缺席阻塞整个节目。</p></div>
+      <h4>近期进展</h4><p>图编排框架可以明确维护状态，长程运行框架还要管理任务准入、工作区与独立验收。可观察的控制流便于定位等待来自哪条边。</p>
+      <div class="further"><a href="workflow.html#node-excontrol">三层机器人架构 3T</a><a href="workflow.html#node-remote">航天器自主系统 Remote Agent</a><a href="workflow.html#node-wfnet">工作流网 WF-net</a><a href="workflow.html#node-wfp">工作流模式</a><a href="workflow.html#node-graph">LangGraph 有状态图</a><a href="harness.html#node-harness">Agent Harness 智能体运行框架</a></div>
+      <h4>我的判断</h4><p>遇到挂起，我先区分执行器还在做事、等待未启动的分支、等待外部授权。三者需要完全不同的恢复动作。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计工作流编辑器会在运行前检查某些永远等不到的汇合。可以统计被提前发现的死路和错误告警。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>487</i><a href="https://doi.org/10.1080/095281397147103" target="_blank" rel="noopener noreferrer">Experiences with an architecture for intelligent, reactive agents <small>doi.org · 1997 ↗</small></a></li><li><i>488</i><a href="https://doi.org/10.1016/s0004-3702(98)00068-x" target="_blank" rel="noopener noreferrer">Remote Agent: to boldly go where no AI system has gone before <small>doi.org · 1998 ↗</small></a></li><li><i>489</i><a href="https://doi.org/10.1142/s0218126698000043" target="_blank" rel="noopener noreferrer">The Application of Petri Nets to Workflow Management <small>doi.org · 1998 ↗</small></a></li><li><i>490</i><a href="https://doi.org/10.1023/a:1022883727209" target="_blank" rel="noopener noreferrer">Workflow Patterns <small>doi.org · 2003 ↗</small></a></li><li><i>155</i><a href="https://blog.langchain.com/langgraph/" target="_blank" rel="noopener noreferrer">LangGraph <small>blog.langchain.com ↗</small></a></li><li><i>156</i><a href="https://docs.langchain.com/oss/python/langgraph/graph-api" target="_blank" rel="noopener noreferrer">Graph API overview - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>388</i><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">Effective harnesses for long-running agents <small>anthropic.com ↗</small></a></li><li><i>320</i><a href="https://openai.com/index/unlocking-the-codex-harness/" target="_blank" rel="noopener noreferrer">Unlocking the Codex harness: how we built the App Server <small>openai.com ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-excontrol" data-listing>
+      <div class="mark"><a href="#node-excontrol" aria-label="本篇链接 · 三层机器人架构 3T">11.4.01</a><i></i>1997 · 架构<button type="button" aria-label="复制三层机器人架构 3T的链接" data-copy="#node-excontrol">复制链接</button></div>
+      <h3><a href="#node-excontrol">三层机器人架构 3T</a></h3>
+      <h4 class="essay-title">机器人等规划器想完，杯子可能已经掉了</h4>
+      <p>复杂任务中，守住抓力、协调开门和安排整层楼的送货顺序，各自需要不同反应速度。3T 将反应技能、任务执行和审议规划分层。低层处理快速变化，中层编排技能，高层修改较长的行动方案。</p>
+      <div class="scene"><h5>举个例子</h5><p>配送车按楼层安排送餐，电梯门关得太快时由局部控制立即停下。执行层可以再叫一次电梯，若连续停运才把故障上报，让调度层换楼梯机器人或改派。</p></div>
+      <dl><dt>核心机制</dt><dd>把快速反馈技能、按情境激活技能的执行层和较慢的计划层分开，允许不同节奏的控制共存。</dd><dt>适用边界</dt><dd>层间传递的状态和失败原因若过于粗糙，上层可能反复派发执行层做不到的任务。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="control.html#node-subsumption">包容架构 Subsumption</a><a href="control.html#node-btree">行为树 Behavior Trees</a><a href="harness.html#node-harness">Agent Harness 智能体运行框架</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/excontrol">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>487</i><a href="https://doi.org/10.1080/095281397147103" target="_blank" rel="noopener noreferrer">Experiences with an architecture for intelligent, reactive agents <small>doi.org · 1997 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/excontrol">在图谱看关系 ↗</a><a href="#group-workflow-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-remote" data-listing>
+      <div class="mark"><a href="#node-remote" aria-label="本篇链接 · 航天器自主系统 Remote Agent">11.4.02</a><i></i>1998 · 系统<button type="button" aria-label="复制航天器自主系统 Remote Agent的链接" data-copy="#node-remote">复制链接</button></div>
+      <h3><a href="#node-remote">航天器自主系统 Remote Agent</a></h3>
+      <h4 class="essay-title">地面来不及回复，探测器怎样自己处理异常？</h4>
+      <p>Remote Agent 的设计把三类工作连起来。规划器给观测安排时间和资源，执行器把计划化为步骤，诊断模块根据实际读数推断部件状态。若预期行为没有发生，系统可以考虑改变配置或重新排程。</p>
+      <div class="scene"><h5>举个例子</h5><p>想象一台山顶天文望远镜。计划要求天黑后开盖，电机发出转动信号，位置传感器却没有变化。系统要先检查盖子和传感器，再决定是否还能继续观测。</p></div>
+      <dl><dt>核心机制</dt><dd>让规划与排程、计划执行、基于模型的诊断和重构互相配合，在通信不便时处理高层任务。</dd><dt>适用边界</dt><dd>模型没覆盖的故障可能被误诊。自主处置范围取决于允许的恢复动作与安全约束。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="control.html#node-plans">泛化计划与执行监控</a><a href="loop.html#node-replan">Plan-and-Execute 动态重规划</a><a href="harness.html#node-runner">Runner 调度循环</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/remote">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>488</i><a href="https://doi.org/10.1016/s0004-3702(98)00068-x" target="_blank" rel="noopener noreferrer">Remote Agent: to boldly go where no AI system has gone before <small>doi.org · 1998 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/remote">在图谱看关系 ↗</a><a href="#group-workflow-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-wfnet" data-listing>
+      <div class="mark"><a href="#node-wfnet" aria-label="本篇链接 · 工作流网 WF-net">11.4.03</a><i></i>1998 · 形式模型<button type="button" aria-label="复制工作流网 WF-net的链接" data-copy="#node-wfnet">复制链接</button></div>
+      <h3><a href="#node-wfnet">工作流网 WF-net</a></h3>
+      <h4 class="essay-title">两位审批人都点了同意，流程为什么没有结束？</h4>
+      <p>工作流网用令牌标出工作现在走到哪里。分叉可以生成并发任务，汇合可能要求几条路径都已经到达。检查健全性时除了能否走到终点，还要问终点是否残留工作、是否有设计出来却永远到不了的动作。</p>
+      <div class="scene"><h5>举个例子</h5><p>小额申请只需财务同意，大额还需主管同意。如果结尾永远等待两张批条，小额申请就会一直卡住。把每条可能路径走一遍，就能看见这条漏掉的分支。</p></div>
+      <dl><dt>核心机制</dt><dd>用库所、变迁和令牌表示流程，检查从可达状态能否恰当结束、是否存在永远不会执行的步骤。</dd><dt>适用边界</dt><dd>健全性针对已建模的控制流。若接口有额外副作用或数据条件没有入模，仍可能发生业务错误。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="workflow.html#node-graph">LangGraph 有状态图</a><a href="workflow.html#node-wfp">工作流模式</a><a href="workflow.html#node-parallel">并行拆分与投票</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/wfnet">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>489</i><a href="https://doi.org/10.1142/s0218126698000043" target="_blank" rel="noopener noreferrer">The Application of Petri Nets to Workflow Management <small>doi.org · 1998 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/wfnet">在图谱看关系 ↗</a><a href="#group-workflow-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-wfp" data-listing>
+      <div class="mark"><a href="#node-wfp" aria-label="本篇链接 · 工作流模式">11.4.04</a><i></i>2003 · 方法<button type="button" aria-label="复制工作流模式的链接" data-copy="#node-wfp">复制链接</button></div>
+      <h3><a href="#node-wfp">工作流模式</a></h3>
+      <h4 class="essay-title">“等到有结果再继续”究竟要等几个？</h4>
+      <p>流程图上两条线汇成一条，可能表示等待全部、任取一条、只等实际启动的分支，或让每个到达者各触发一次。工作流模式把这些细节命名，便于在不同工具间讨论同一个流程的行为。</p>
+      <div class="scene"><h5>举个例子</h5><p>三家快递并行报价。若目标是最便宜，就要等齐或明确截止时间。若只需一家当天能到，第一份合格报价就足够，但迟到的两份不能再次触发下单。</p></div>
+      <dl><dt>核心机制</dt><dd>用一组可对照的控制结构描述分支、同步、循环、多实例与取消，对比不同执行器的表达能力。</dd><dt>适用边界</dt><dd>同名积木的取消与迟到消息语义可能不同，选平台前要用具体路径测试。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="workflow.html#node-wfnet">工作流网 WF-net</a><a href="workflow.html#node-mapreduce">动态分发与归并</a><a href="runtime.html#node-cancel">任务状态与取消</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/wfp">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>490</i><a href="https://doi.org/10.1023/a:1022883727209" target="_blank" rel="noopener noreferrer">Workflow Patterns <small>doi.org · 2003 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/wfp">在图谱看关系 ↗</a><a href="#group-workflow-4">回看分支分析 ↑</a></div>
     </article>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="org.html"><small>← 上一章</small>组织与互操作</a><a href="collab.html"><small>下一章 →</small>多智能体组织与协作</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.29</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

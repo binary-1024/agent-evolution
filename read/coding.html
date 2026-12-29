@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/coding.html"><meta property="og:title" content="编程智能体与代码仓库 · Agent Atlas 研读手册"><meta property="og:description" content="从“代码写好了”到“这张工单可以关了” 编程智能体做的是一串逐渐缩小不确定性的工作。先用仓库结构找落点，再从调用者和测试里确认旧行为，做一处可回退的小改动，最后在接近交付的环境里检查用户可见的结果。谁能看见哪些文件、能否复现问…">
 <meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/coding.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/emblem.svg">
-<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+<link rel="stylesheet" href="../assets/reader.css?v=agent2"><script defer src="../assets/reader.js"></script>
 </head><body class="web">
 <a class="skip" href="#main">跳到正文</a>
 <header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
@@ -48,6 +48,8 @@
       <div class="scene"><h5>举个例子</h5><p>一张图在深色模式下消失。浏览器里能复现，源码里能找到透明背景，修改后再切回两种主题看一遍。只读组件代码，很容易漏掉它和外层背景的关系。</p></div>
       <dl><dt>核心机制</dt><dd>在同一任务环境中连接编辑器、终端和浏览器，按反馈执行长程开发任务。</dd><dt>适用边界</dt><dd>厂商发布说明用于定位产品形态，任务完成水平仍需独立评测。</dd></dl>
       <aside class="related"><span>接着读</span><a href="coding.html#node-aci">SWE-agent 与 ACI</a><a href="coding.html#node-codex">Codex 云端编程任务</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/devin">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>306</i><a href="https://cognition.ai/blog/introducing-devin" target="_blank" rel="noopener noreferrer">Introducing Devin, the first AI software engineer <small>cognition.ai ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/devin">在图谱看关系 ↗</a><a href="#group-coding-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-aci" data-listing>
@@ -59,6 +61,8 @@
       <dl><dt>核心机制</dt><dd>专为智能体设计搜索、查看、编辑和执行反馈接口。</dd><dt>适用边界</dt><dd>同一模型换一套环境接口就可能表现不同，评测要记录两者。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-design">工具描述与返回设计</a><a href="bench.html#node-swebench">SWE-bench 真实仓库修复</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/code.html#node-terminal">终端环境与验收维护 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/aci">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>307</i><a href="https://arxiv.org/abs/2405.15793" target="_blank" rel="noopener noreferrer">SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering <small>arXiv 2405.15793 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/aci">在图谱看关系 ↗</a><a href="#group-coding-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-agentless" data-listing>
@@ -69,6 +73,8 @@
       <div class="scene"><h5>举个例子</h5><p>报表总计少一笔。第一轮把候选缩到三处求和函数，第二轮各试一个改法，最后跑一份带退款的样本。若出错的导入器根本没入选，后面选得再仔细也补不回来。</p></div>
       <dl><dt>核心机制</dt><dd>使用分阶段的定位、补丁生成和筛选等步骤解仓库任务。</dd><dt>适用边界</dt><dd>流程可使用语言模型。它为判断动态循环是否有额外收益提供对照。</dd></dl>
       <aside class="related"><span>接着读</span><a href="workflow.html#node-chain">Prompt Chaining 顺序链</a><a href="coding.html#node-aci">SWE-agent 与 ACI</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/agentless">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>308</i><a href="https://arxiv.org/abs/2407.01489" target="_blank" rel="noopener noreferrer">Agentless: Demystifying LLM-based Software Engineering Agents <small>arXiv 2407.01489 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/agentless">在图谱看关系 ↗</a><a href="#group-coding-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-openhands" data-listing>
@@ -80,6 +86,8 @@
       <dl><dt>核心机制</dt><dd>提供可操作代码、命令行与网页的运行环境，用动作和观察连接策略。</dd><dt>适用边界</dt><dd>环境依赖和可用工具决定哪些测试与变更能被实际验证。</dd></dl>
       <aside class="related"><span>接着读</span><a href="coding.html#node-aci">SWE-agent 与 ACI</a><a href="runtime.html#node-sandbox">沙箱文件与网络边界</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/code.html#node-swe">真实仓库问题修复 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/openhands">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>309</i><a href="https://arxiv.org/abs/2407.16741" target="_blank" rel="noopener noreferrer">OpenHands: An Open Platform for AI Software Developers as Generalist Agents <small>arXiv 2407.16741 ↗</small></a></li><li><i>310</i><a href="https://github.com/OpenHands/OpenHands" target="_blank" rel="noopener noreferrer">OpenHands/OpenHands - Project repository <small>GitHub / OpenHands ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/openhands">在图谱看关系 ↗</a><a href="#group-coding-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-repomap" data-listing>
@@ -90,6 +98,8 @@
       <div class="scene"><h5>举个例子</h5><p>修改“客户地址”时，地图显示订单、物流和发票都引用同一类型。先查这三处比逐个打开目录快得多。至于发票是否允许空地址，仍要读相应判断和测试。</p></div>
       <dl><dt>核心机制</dt><dd>提取关键符号与引用关系，把与当前修改相关的仓库结构放入上下文。</dd><dt>适用边界</dt><dd>压缩后的地图有助于选文件，精确行为仍需回到定义与调用现场。</dd></dl>
       <aside class="related"><span>接着读</span><a href="context.html#node-select">即时装载 JIT Context</a><a href="coding.html#node-aci">SWE-agent 与 ACI</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/repomap">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>311</i><a href="https://aider.chat/docs/repomap.html" target="_blank" rel="noopener noreferrer">Repository map <small>aider.chat ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/repomap">在图谱看关系 ↗</a><a href="#group-coding-1">回看分支分析 ↑</a></div>
     </article>
@@ -114,6 +124,8 @@
       <div class="scene"><h5>举个例子</h5><p>把头像组件的参数改名，最初只改到两处调用。编译器指出设置页仍用旧名，助手继续修改。设计师看见预览后提醒不要改变图片比例，又把改动限制得更准确。</p></div>
       <dl><dt>核心机制</dt><dd>在编辑器中按目标查找文件、提出修改并根据运行错误继续迭代。</dd><dt>适用边界</dt><dd>交互式编辑器会话与异步后台提交变更需要不同的状态管理。</dd></dl>
       <aside class="related"><span>接着读</span><a href="coding.html#node-codex">Codex 云端编程任务</a><a href="coding.html#node-cc">Claude Code 终端智能体</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/copilot">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>312</i><a href="https://github.blog/news-insights/product-news/github-copilot-the-agent-awakens/" target="_blank" rel="noopener noreferrer">GitHub Copilot: The agent awakens <small>github.blog ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/copilot">在图谱看关系 ↗</a><a href="#group-coding-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-cc" data-listing>
@@ -124,6 +136,8 @@
       <div class="scene"><h5>举个例子</h5><p>文档构建失败，日志提到找不到一张图。助手对照文件名发现大小写不一致，本机能打开的路径在构建机上却失效。改完引用再跑同一套构建，才能对上最初的问题。</p></div>
       <dl><dt>核心机制</dt><dd>从终端理解代码库、编辑文件、运行命令并用结果继续工作。</dd><dt>适用边界</dt><dd>权限、工作目录与项目约定要共同考虑，命令执行成功仍需任务级验收。</dd></dl>
       <aside class="related"><span>接着读</span><a href="skill.html#node-hooks">Hooks 生命周期钩子</a><a href="coding.html#node-ccresume">代码检查点与回退</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/cc">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>313</i><a href="https://www.anthropic.com/news/claude-3-7-sonnet" target="_blank" rel="noopener noreferrer">Claude 3.7 Sonnet and Claude Code <small>anthropic.com ↗</small></a></li><li><i>314</i><a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer">Overview - Claude Code Docs <small>code.claude.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/cc">在图谱看关系 ↗</a><a href="#group-coding-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-codex" data-listing>
@@ -134,6 +148,8 @@
       <div class="scene"><h5>举个例子</h5><p>出门前分派两件事，一份补导出测试，一份改日期格式。回来后两项各自都通过了。新格式却改变了新测试的预期，于是要把两个候选放到一起再跑一次。</p></div>
       <dl><dt>核心机制</dt><dd>在独立云环境里读取仓库、实施修改和测试，可同时处理不同任务。</dd><dt>适用边界</dt><dd>隔离环境减少互相干扰，但不同分支的变更仍可能在集成时冲突。</dd></dl>
       <aside class="related"><span>接着读</span><a href="language.html#node-code21">Codex 代码模型</a><a href="coding.html#node-worktree">Git Worktree 并行工作区</a><a href="coding.html#node-symph">Symphony 工单编排</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/codex">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>315</i><a href="https://openai.com/index/introducing-codex/" target="_blank" rel="noopener noreferrer">Introducing Codex <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/codex">在图谱看关系 ↗</a><a href="#group-coding-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-gcli" data-listing>
@@ -144,6 +160,8 @@
       <div class="scene"><h5>举个例子</h5><p>升级一个图表库，先查当前依赖版本，再对照迁移说明寻找改名的参数，最后运行本地示例。若外部说明写的是下一版，锁定文件里的版本号就成了纠偏依据。</p></div>
       <dl><dt>核心机制</dt><dd>通过开放终端智能体把文件、命令、搜索和外部工具接入编程任务。</dd><dt>适用边界</dt><dd>终端是接入位置，功能还取决于配置、模型和沙箱。</dd></dl>
       <aside class="related"><span>接着读</span><a href="interface.html#node-acp">ACP 编辑器与编程智能体</a><a href="coding.html#node-cc">Claude Code 终端智能体</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/gcli">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>316</i><a href="https://blog.google/technology/developers/introducing-gemini-cli-open-source-ai-agent/" target="_blank" rel="noopener noreferrer">Gemini CLI: your open-source AI agent <small>blog.google ↗</small></a></li><li><i>317</i><a href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">google-gemini/gemini-cli - Project repository <small>GitHub / google-gemini ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/gcli">在图谱看关系 ↗</a><a href="#group-coding-2">回看分支分析 ↑</a></div>
     </article>
@@ -168,6 +186,8 @@
       <div class="scene"><h5>举个例子</h5><p>“允许取消预约”听起来很清楚。写出开场前十分钟、已经开始、已退费三种场景，两位负责人马上发现对截止时间看法不同。先解决分歧，数据库字段才容易定。</p></div>
       <dl><dt>核心机制</dt><dd>按规格、计划、任务和实施的次序留下可审阅产物。</dd><dt>适用边界</dt><dd>规格遗漏的约束很容易在后续步骤中被系统性继承，需先校验需求。</dd></dl>
       <aside class="related"><span>接着读</span><a href="skill.html#node-agentsmd">AGENTS.md 项目约定</a><a href="harness.html#node-harness">Agent Harness 智能体运行框架</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/spec">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>318</i><a href="https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/" target="_blank" rel="noopener noreferrer">Spec-driven development with AI: Get started with a new open source toolkit <small>github.blog ↗</small></a></li><li><i>319</i><a href="https://github.com/github/spec-kit" target="_blank" rel="noopener noreferrer">github/spec-kit - Project repository <small>GitHub / github ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/spec">在图谱看关系 ↗</a><a href="#group-coding-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-happ" data-listing>
@@ -178,6 +198,8 @@
       <div class="scene"><h5>举个例子</h5><p>桌面端正在跑检查，网络短暂断开。重连时先恢复已有记录，再显示新结果。若只凭屏幕上最后一行推断状态，用户可能把同一次检查误看成两个任务。</p></div>
       <dl><dt>核心机制</dt><dd>用线程、轮次和细粒度事件连接智能体运行核心与多个类型的客户端。</dd><dt>适用边界</dt><dd>客户端重连时要从持久状态恢复，显示内容与底层执行必须相互对应。</dd></dl>
       <aside class="related"><span>接着读</span><a href="interface.html#node-events">WebSocket 多轮工具链</a><a href="runtime.html#node-agentapi">OpenAI Agents API</a><a href="interface.html#node-acp">ACP 编辑器与编程智能体</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/happ">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>320</i><a href="https://openai.com/index/unlocking-the-codex-harness/" target="_blank" rel="noopener noreferrer">Unlocking the Codex harness: how we built the App Server <small>openai.com ↗</small></a></li><li><i>321</i><a href="https://developers.openai.com/codex/app-server" target="_blank" rel="noopener noreferrer">Codex App Server | ChatGPT Learn <small>developers.openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/happ">在图谱看关系 ↗</a><a href="#group-coding-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-symph" data-listing>
@@ -188,6 +210,8 @@
       <div class="scene"><h5>举个例子</h5><p>三张工单中，一张等设计签字，一张可以修改文案，一张依赖新接口。先派第二张。处理中若产品经理撤回需求，调度器下次核对状态时就有机会停止无用工作。</p></div>
       <dl><dt>核心机制</dt><dd>从问题跟踪系统选取可处理工单，分配工作区并驱动编程会话。</dd><dt>适用边界</dt><dd>同一工单要有清晰的执行归属，协调重试、验收和工作区清理。</dd></dl>
       <aside class="related"><span>接着读</span><a href="coding.html#node-worktree">Git Worktree 并行工作区</a><a href="harness.html#node-harness">Agent Harness 智能体运行框架</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/symph">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>322</i><a href="https://openai.com/index/open-source-codex-orchestration-symphony/" target="_blank" rel="noopener noreferrer">An open-source spec for Codex orchestration: Symphony. <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/symph">在图谱看关系 ↗</a><a href="#group-coding-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-worktree" data-listing>
@@ -198,6 +222,8 @@
       <div class="scene"><h5>举个例子</h5><p>一边在旧版上重现错误，一边在新版上做修复，两个目录里的文件互不替换。若它们都想占用同一个本地端口，后启动的服务仍然起不来，还得另配端口。</p></div>
       <dl><dt>核心机制</dt><dd>为不同智能体或任务提供独立检出的文件树和变更集。</dd><dt>适用边界</dt><dd>隔离工作文件不会自动隔离端口、数据库、远程资源或最终合并冲突。</dd></dl>
       <aside class="related"><span>接着读</span><a href="coding.html#node-codex">Codex 云端编程任务</a><a href="collab.html#node-compiler">并行编译器项目</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/worktree">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>323</i><a href="https://developers.openai.com/codex/app/worktrees" target="_blank" rel="noopener noreferrer">Worktrees | ChatGPT Learn <small>developers.openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/worktree">在图谱看关系 ↗</a><a href="#group-coding-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-ccresume" data-listing>
@@ -209,6 +235,8 @@
       <dl><dt>核心机制</dt><dd>在会话中保存可回退的文件编辑与上下文状态。</dd><dt>适用边界</dt><dd>外部命令、服务修改和部分非工具写入不一定可撤销，需要查看追踪范围。</dd></dl>
       <aside class="related"><span>接着读</span><a href="runtime.html#node-checkpoint">Checkpoint 状态检查点</a><a href="runtime.html#node-compensate">Saga 补偿事务</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/code.html#node-starting-state">接手半成品 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/ccresume">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>324</i><a href="https://code.claude.com/docs/en/checkpointing" target="_blank" rel="noopener noreferrer">Checkpointing - Claude Code Docs <small>code.claude.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/ccresume">在图谱看关系 ↗</a><a href="#group-coding-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-ralph" data-listing>
@@ -219,12 +247,14 @@
       <div class="scene"><h5>举个例子</h5><p>整理百篇旧文章，每轮只处理一批，结束时记下已核对的文章编号。若第一轮误把“能打开”写成“已校对”，后面每位接手者都会跳过那一批，直到独立抽查发现。</p></div>
       <dl><dt>核心机制</dt><dd>外层脚本重复启动独立会话，以任务清单、进度文件和版本历史交接。</dd><dt>适用边界</dt><dd>停止条件应指向可检查结果。清空对话无法自动消除错误进度记录。</dd></dl>
       <aside class="related"><span>接着读</span><a href="harness.html#node-harness">Agent Harness 智能体运行框架</a><a href="loop.html#node-stoprule">停止条件与预算边界</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
+      <a href="../#lineage/ralph">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>325</i><a href="https://github.com/snarktank/ralph" target="_blank" rel="noopener noreferrer">snarktank/ralph - Project repository <small>GitHub / snarktank ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/ralph">在图谱看关系 ↗</a><a href="#group-coding-3">回看分支分析 ↑</a></div>
     </article>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="skill.html"><small>← 上一章</small>项目指令、技能与扩展</a><a href="embodied.html"><small>下一章 →</small>网页、桌面与具身智能</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.29</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/reason.html"><meta property="og:title" content="推理、分解与搜索 · Agent Atlas 研读手册"><meta property="og:description" content="多想一会儿，什么时候真的有用？ 推理系统有三种不同的花钱方式。把一个难题拆成相互依赖的小题，给同一题探索更多候选，或投入资源检验现有答案。三者针对的失败各不相同。漏条件适合分解，过早走进死胡同适合保留备选，貌似合理却犯…">
 <meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/reason.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/emblem.svg">
-<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+<link rel="stylesheet" href="../assets/reader.css?v=agent2"><script defer src="../assets/reader.js"></script>
 </head><body class="web">
 <a class="skip" href="#main">跳到正文</a>
 <header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
@@ -49,6 +49,8 @@
       <dl><dt>核心机制</dt><dd>在示例中呈现中间推导，帮助模型解决多步问题。</dd><dt>适用边界</dt><dd>推导文本与工具日志承担不同作用，前者不能证明操作已经发生。</dd></dl>
       <aside class="related"><span>接着读</span><a href="loop.html#node-react">ReAct 推理与行动交替</a><a href="reason.html#node-tot">ToT 思维树</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/thinking.html#node-cot">思维链提示 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/cot">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>055</i><a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models <small>arXiv 2201.11903 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/cot">在图谱看关系 ↗</a><a href="#group-reason-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-zero" data-listing>
@@ -59,6 +61,8 @@
       <div class="scene"><h5>举个例子</h5><p>给两组同样的优惠券计算题，一组直接求总价，另一组提醒分别核对满减、打折与运费。比较收银系统算出的最终金额，才知道提示是否有用。回答篇幅变长本身不能当作进步。</p></div>
       <dl><dt>核心机制</dt><dd>使用通用分步提示，在缺少人工示例时引导多步推理。</dd><dt>适用边界</dt><dd>对模型与任务敏感。需通过可核验的结果来比较提示效果。</dd></dl>
       <aside class="related"><span>接着读</span><a href="reason.html#node-cot">CoT 思维链提示</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/zero">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>056</i><a href="https://arxiv.org/abs/2205.11916" target="_blank" rel="noopener noreferrer">Large Language Models are Zero-Shot Reasoners <small>arXiv 2205.11916 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/zero">在图谱看关系 ↗</a><a href="#group-reason-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-least" data-listing>
@@ -70,6 +74,8 @@
       <dl><dt>核心机制</dt><dd>把复杂问题拆成较易子问题，后一步利用前一步的答案。</dd><dt>适用边界</dt><dd>若前面答案错误，后续步骤会继承偏差。</dd></dl>
       <aside class="related"><span>接着读</span><a href="reason.html#node-plan">Plan-and-Solve 先规划再解题</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/thinking.html#node-least">由简到繁的分解 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/least">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>057</i><a href="https://arxiv.org/abs/2205.10625" target="_blank" rel="noopener noreferrer">Least-to-Most Prompting Enables Complex Reasoning in Large Language Models <small>arXiv 2205.10625 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/least">在图谱看关系 ↗</a><a href="#group-reason-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-plan" data-listing>
@@ -80,6 +86,8 @@
       <div class="scene"><h5>举个例子</h5><p>给小型展览做预算，先列场租、设备、运输、税费，以及哪些费用按天计算，再逐项填数。到了设备公司才发现报价已经含税，就得修订原计划中重复加税的步骤。</p></div>
       <dl><dt>核心机制</dt><dd>首先列出求解计划，再按计划完成子问题。</dd><dt>适用边界</dt><dd>静态计划适合条件清楚的问题。工具结果改变条件时需要重规划。</dd></dl>
       <aside class="related"><span>接着读</span><a href="loop.html#node-replan">Plan-and-Execute 动态重规划</a><a href="control.html#node-htn">HTN 层次任务网络</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/plan">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>058</i><a href="https://arxiv.org/abs/2305.04091" target="_blank" rel="noopener noreferrer">Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models <small>arXiv 2305.04091 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/plan">在图谱看关系 ↗</a><a href="#group-reason-1">回看分支分析 ↑</a></div>
     </article>
@@ -105,6 +113,8 @@
       <dl><dt>核心机制</dt><dd>独立采样多条推理路径，再按最终答案聚合。</dd><dt>适用边界</dt><dd>多个相同模型可能共享系统偏差，多数一致无法替代证据。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collab.html#node-debate">Multi-Agent Debate 多方辩论</a><a href="collective.html#node-quorum">蜜蜂选址与法定数</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/thinking.html#node-selfconsistency">自洽性投票 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/consistency">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>059</i><a href="https://arxiv.org/abs/2203.11171" target="_blank" rel="noopener noreferrer">Self-Consistency Improves Chain of Thought Reasoning in Language Models <small>arXiv 2203.11171 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/consistency">在图谱看关系 ↗</a><a href="#group-reason-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-tot" data-listing>
@@ -116,6 +126,8 @@
       <dl><dt>核心机制</dt><dd>在若干中间候选之间评估、展开或回退。</dd><dt>适用边界</dt><dd>分支越宽调用越多。候选评价器偏差会提前剪掉正确路径。</dd></dl>
       <aside class="related"><span>接着读</span><a href="control.html#node-astar">A* 启发式搜索</a><a href="reason.html#node-lats">LATS 语言智能体树搜索</a><a href="reason.html#node-got">GoT 思维图</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/thinking.html#node-tot">思维树搜索 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/tot">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>060</i><a href="https://arxiv.org/abs/2305.10601" target="_blank" rel="noopener noreferrer">Tree of Thoughts: Deliberate Problem Solving with Large Language Models <small>arXiv 2305.10601 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/tot">在图谱看关系 ↗</a><a href="#group-reason-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-rap" data-listing>
@@ -126,6 +138,8 @@
       <div class="scene"><h5>举个例子</h5><p>桌上红块压着蓝块，目标是把蓝块放进盒子。先预演“直接拿蓝块”，就会碰到上面还有红块的限制。若模拟器误以为能隔空抽出蓝块，整棵树都会高估这条捷径，仍得回到规则检查。</p></div>
       <dl><dt>核心机制</dt><dd>让模型预测行动后的状态，通过树搜索比较未来路径。</dd><dt>适用边界</dt><dd>想象出来的后果可能不真实，应与可执行反馈对照。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-world">World Models 世界模型</a><a href="learning.html#node-mcts">UCT 与蒙特卡洛树搜索</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/rap">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>061</i><a href="https://arxiv.org/abs/2305.14992" target="_blank" rel="noopener noreferrer">Reasoning with Language Model is Planning with World Model <small>arXiv 2305.14992 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/rap">在图谱看关系 ↗</a><a href="#group-reason-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-got" data-listing>
@@ -136,6 +150,8 @@
       <div class="scene"><h5>举个例子</h5><p>整理一份展览手册，甲稿的年代准确，乙稿的人物介绍清楚。可以先抽出年份表和人物表，再按作品编号合并。若两个版本都把同一件作品编号写错，合并前仍要核对原始目录。</p></div>
       <dl><dt>核心机制</dt><dd>用图表示中间结果及依赖，使不同分支可合并或再加工。</dd><dt>适用边界</dt><dd>这里的图描述推理内容。执行图还涉及状态持久化和副作用。</dd></dl>
       <aside class="related"><span>接着读</span><a href="reason.html#node-tot">ToT 思维树</a><a href="workflow.html#node-graph">LangGraph 有状态图</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/got">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>062</i><a href="https://arxiv.org/abs/2308.09687" target="_blank" rel="noopener noreferrer">Graph of Thoughts: Solving Elaborate Problems with Large Language Models <small>arXiv 2308.09687 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/got">在图谱看关系 ↗</a><a href="#group-reason-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-lats" data-listing>
@@ -147,6 +163,8 @@
       <dl><dt>核心机制</dt><dd>将行动、环境反馈、反思和树搜索组合成可探索的轨迹。</dd><dt>适用边界</dt><dd>外部系统若无法回滚，尝试多条真实分支可能重复产生副作用。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-mcts">UCT 与蒙特卡洛树搜索</a><a href="loop.html#node-react">ReAct 推理与行动交替</a><a href="runtime.html#node-replay">持久执行 Durable Execution</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/planning.html#node-mcts">蒙特卡洛树搜索 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/lats">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>063</i><a href="https://arxiv.org/abs/2310.04406" target="_blank" rel="noopener noreferrer">Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models <small>arXiv 2310.04406 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/lats">在图谱看关系 ↗</a><a href="#group-reason-2">回看分支分析 ↑</a></div>
     </article>
@@ -173,6 +191,8 @@
       <aside class="related"><span>接着读</span><a href="reason.html#node-prm">过程奖励与结果奖励</a><a href="reason.html#node-consistency">Self-Consistency 自洽采样</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/thinking.html#node-bestn">多次采样择优 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/verifier.html#node-orm">结果奖励模型 ↗</a><a href="../evals/read/verifier.html#node-best-of">多样本择优 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/verify">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>064</i><a href="https://arxiv.org/abs/2110.14168" target="_blank" rel="noopener noreferrer">Training Verifiers to Solve Math Word Problems <small>arXiv 2110.14168 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/verify">在图谱看关系 ↗</a><a href="#group-reason-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-prm" data-listing>
@@ -185,6 +205,8 @@
       <aside class="related"><span>接着读</span><a href="reason.html#node-verify">候选验证器 Verifier</a><a href="training.html#node-rlvr">RLVR 可验证奖励</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/verify.html#node-prm">过程奖励模型 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/verifier.html#node-prm">过程奖励模型 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/prm">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>065</i><a href="https://arxiv.org/abs/2305.20050" target="_blank" rel="noopener noreferrer">Let's Verify Step by Step <small>arXiv 2305.20050 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/prm">在图谱看关系 ↗</a><a href="#group-reason-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-cove" data-listing>
@@ -196,6 +218,8 @@
       <dl><dt>核心机制</dt><dd>先拟答案，生成核验问题，分别作答后修订原结果。</dd><dt>适用边界</dt><dd>若核验始终依赖同一错误知识，仍会保留错误。</dd></dl>
       <aside class="related"><span>接着读</span><a href="loop.html#node-selfrefine">Self-Refine 自我修订</a><a href="language.html#node-webgpt">WebGPT 浏览与引用</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/verifier.html#node-cove">拆问核查 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/cove">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>066</i><a href="https://arxiv.org/abs/2309.11495" target="_blank" rel="noopener noreferrer">Chain-of-Verification Reduces Hallucination in Large Language Models <small>arXiv 2309.11495 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/cove">在图谱看关系 ↗</a><a href="#group-reason-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-testtime" data-listing>
@@ -208,6 +232,8 @@
       <aside class="related"><span>接着读</span><a href="reason.html#node-o1">o1 推理模型</a><a href="reason.html#node-s1">s1 推理预算控制</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/thinking.html#node-ttc">推理时计算扩展 ↗</a><a href="../models/read/thinking.html#node-adaptive">按难度分配计算 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/verifier.html#node-best-of">多样本择优 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/testtime">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>067</i><a href="https://arxiv.org/abs/2408.03314" target="_blank" rel="noopener noreferrer">Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters <small>arXiv 2408.03314 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/testtime">在图谱看关系 ↗</a><a href="#group-reason-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-o1" data-listing>
@@ -219,6 +245,8 @@
       <dl><dt>核心机制</dt><dd>通过强化学习改进推理，并在回答前投入更多计算。</dd><dt>适用边界</dt><dd>更长推理与外部任务执行是两条轴，完成任务仍需检查结果。</dd></dl>
       <aside class="related"><span>接着读</span><a href="training.html#node-r1">DeepSeek-R1 与 R1-Zero</a><a href="reason.html#node-testtime">按难度分配推理计算</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/hosted.html#node-oseries">推理计算与工具结合 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/o1">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>068</i><a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener noreferrer">Learning to reason with LLMs <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/o1">在图谱看关系 ↗</a><a href="#group-reason-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-s1" data-listing>
@@ -230,12 +258,14 @@
       <dl><dt>核心机制</dt><dd>研究用提前截断或延长生成来控制思考预算。</dd><dt>适用边界</dt><dd>延长预算可能提升部分任务表现，也会增加延迟。</dd></dl>
       <aside class="related"><span>接着读</span><a href="reason.html#node-testtime">按难度分配推理计算</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/thinking.html#node-s1">预算强制与思考长度 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-plan">推理与规划</a>
+      <a href="../#lineage/s1">技术谱系 ↗</a><a href="../#case/detour">案例 ↗</a><a href="../#lab/detour">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>069</i><a href="https://arxiv.org/abs/2501.19393" target="_blank" rel="noopener noreferrer">s1: Simple test-time scaling <small>arXiv 2501.19393 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/s1">在图谱看关系 ↗</a><a href="#group-reason-3">回看分支分析 ↑</a></div>
     </article>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="language.html"><small>← 上一章</small>语言模型与行动接口</a><a href="action.html"><small>下一章 →</small>单体行动与知识</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.29</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

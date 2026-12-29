@@ -4,14 +4,14 @@
 <link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/runtime.html"><meta property="og:title" content="状态、持久执行与托管 · Agent Atlas 研读手册"><meta property="og:description" content="断线以后，哪一份记录说了算？ 一个长任务同时生活在几处。对话记着用户要什么，运行器记着走到哪一步，工作区放着半成品，外部系统保存真正发生的交易。恢复时先确定每一种事实由谁负责，再把几处记录对齐。恢复了流畅的对话，只能…">
 <meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/runtime.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/emblem.svg">
-<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+<link rel="stylesheet" href="../assets/reader.css?v=agent2"><script defer src="../assets/reader.js"></script>
 </head><body class="web">
 <a class="skip" href="#main">跳到正文</a>
 <header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
 <a href="index.html">研读目录</a><a href="../">演进树</a><a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a></nav></header>
 <main class="wrap" id="main"><div class="spread" data-tone="ops"><aside class="local" aria-label="章节索引">
-      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-runtime">状态、持久执行与托管</a><a class="group-link" href="#group-runtime-1">01　状态的边界</a><a class="note-link" href="#node-session">Session 与 Thread</a><a class="note-link" href="#node-checkpoint">Checkpoint 状态检查点</a><a class="note-link" href="#node-interrupt">Interrupt 中断与恢复</a><a class="note-link" href="#node-timetravel">历史回放与状态分叉</a><a class="group-link" href="#group-runtime-2">02　副作用与故障恢复</a><a class="note-link" href="#node-compensate">Saga 补偿事务</a><a class="note-link" href="#node-replay">持久执行 Durable Execution</a><a class="note-link" href="#node-idempotent">幂等调用与去重</a><a class="note-link" href="#node-cancel">任务状态与取消</a><a class="group-link" href="#group-runtime-3">03　隔离执行与基础设施</a><a class="note-link" href="#node-aios">AIOS 智能体操作系统</a><a class="note-link" href="#node-sandbox">沙箱文件与网络边界</a><a class="note-link" href="#node-managed">Claude Managed Agents</a><a class="note-link" href="#node-agentapi">OpenAI Agents API</a><a class="note-link" href="#node-compute">控制器与计算沙箱</a><a class="note-link" href="#node-agentcore">Amazon Bedrock AgentCore</a><a class="note-link" href="#node-artifacts">Artifact 结果交付</a></nav></details>
-      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-runtime">状态、持久执行与托管</a><a class="group-link" href="#group-runtime-1">01　状态的边界</a><a class="note-link" href="#node-session">Session 与 Thread</a><a class="note-link" href="#node-checkpoint">Checkpoint 状态检查点</a><a class="note-link" href="#node-interrupt">Interrupt 中断与恢复</a><a class="note-link" href="#node-timetravel">历史回放与状态分叉</a><a class="group-link" href="#group-runtime-2">02　副作用与故障恢复</a><a class="note-link" href="#node-compensate">Saga 补偿事务</a><a class="note-link" href="#node-replay">持久执行 Durable Execution</a><a class="note-link" href="#node-idempotent">幂等调用与去重</a><a class="note-link" href="#node-cancel">任务状态与取消</a><a class="group-link" href="#group-runtime-3">03　隔离执行与基础设施</a><a class="note-link" href="#node-aios">AIOS 智能体操作系统</a><a class="note-link" href="#node-sandbox">沙箱文件与网络边界</a><a class="note-link" href="#node-managed">Claude Managed Agents</a><a class="note-link" href="#node-agentapi">OpenAI Agents API</a><a class="note-link" href="#node-compute">控制器与计算沙箱</a><a class="note-link" href="#node-agentcore">Amazon Bedrock AgentCore</a><a class="note-link" href="#node-artifacts">Artifact 结果交付</a></nav></div>
+      <details class="compact"><summary>本章目录</summary><nav><a href="#chapter-runtime">状态、持久执行与托管</a><a class="group-link" href="#group-runtime-1">01　状态的边界</a><a class="note-link" href="#node-session">Session 与 Thread</a><a class="note-link" href="#node-checkpoint">Checkpoint 状态检查点</a><a class="note-link" href="#node-interrupt">Interrupt 中断与恢复</a><a class="note-link" href="#node-timetravel">历史回放与状态分叉</a><a class="group-link" href="#group-runtime-2">02　副作用与故障恢复</a><a class="note-link" href="#node-compensate">Saga 补偿事务</a><a class="note-link" href="#node-replay">持久执行 Durable Execution</a><a class="note-link" href="#node-idempotent">幂等调用与去重</a><a class="note-link" href="#node-cancel">任务状态与取消</a><a class="group-link" href="#group-runtime-3">03　隔离执行与基础设施</a><a class="note-link" href="#node-aios">AIOS 智能体操作系统</a><a class="note-link" href="#node-sandbox">沙箱文件与网络边界</a><a class="note-link" href="#node-managed">Claude Managed Agents</a><a class="note-link" href="#node-agentapi">OpenAI Agents API</a><a class="note-link" href="#node-compute">控制器与计算沙箱</a><a class="note-link" href="#node-agentcore">Amazon Bedrock AgentCore</a><a class="note-link" href="#node-artifacts">Artifact 结果交付</a><a class="group-link" href="#group-runtime-4">04　网络不确定性与任务归属</a><a class="note-link" href="#node-rpc">远程过程调用 RPC</a><a class="note-link" href="#node-endtoend">端到端原则</a><a class="note-link" href="#node-snapshot">Chandy–Lamport 分布式快照</a><a class="note-link" href="#node-lease">租约 Lease</a></nav></details>
+      <div class="wide"><a class="back" href="index.html">←　研读目录</a><nav><a href="#chapter-runtime">状态、持久执行与托管</a><a class="group-link" href="#group-runtime-1">01　状态的边界</a><a class="note-link" href="#node-session">Session 与 Thread</a><a class="note-link" href="#node-checkpoint">Checkpoint 状态检查点</a><a class="note-link" href="#node-interrupt">Interrupt 中断与恢复</a><a class="note-link" href="#node-timetravel">历史回放与状态分叉</a><a class="group-link" href="#group-runtime-2">02　副作用与故障恢复</a><a class="note-link" href="#node-compensate">Saga 补偿事务</a><a class="note-link" href="#node-replay">持久执行 Durable Execution</a><a class="note-link" href="#node-idempotent">幂等调用与去重</a><a class="note-link" href="#node-cancel">任务状态与取消</a><a class="group-link" href="#group-runtime-3">03　隔离执行与基础设施</a><a class="note-link" href="#node-aios">AIOS 智能体操作系统</a><a class="note-link" href="#node-sandbox">沙箱文件与网络边界</a><a class="note-link" href="#node-managed">Claude Managed Agents</a><a class="note-link" href="#node-agentapi">OpenAI Agents API</a><a class="note-link" href="#node-compute">控制器与计算沙箱</a><a class="note-link" href="#node-agentcore">Amazon Bedrock AgentCore</a><a class="note-link" href="#node-artifacts">Artifact 结果交付</a><a class="group-link" href="#group-runtime-4">04　网络不确定性与任务归属</a><a class="note-link" href="#node-rpc">远程过程调用 RPC</a><a class="note-link" href="#node-endtoend">端到端原则</a><a class="note-link" href="#node-snapshot">Chandy–Lamport 分布式快照</a><a class="note-link" href="#node-lease">租约 Lease</a></nav></div>
     </aside>
       <div class="column"><header id="chapter-runtime" class="chapter" data-listing>
         <div class="mark">分支 21<i aria-hidden="true"></i><a href="ops.html">运行与治理</a><a class="source-map" href="../#topics/ops/runtime">查看原树 ↗</a></div>
@@ -48,6 +48,8 @@
       <div class="scene"><h5>举个例子</h5><p>电话客服换了班，你报出工单号，新同事就能查到上次的沟通。如果旧同事只把一项承诺记在自己手边的便签上，接班者即使查到了正确工单也无从得知。</p></div>
       <dl><dt>核心机制</dt><dd>按会话或线程标识组织多轮消息和任务状态，允许跨请求续接。</dd><dt>适用边界</dt><dd>相同标识不保证同一个后台进程一直存活。恢复依赖实际持久化内容。</dd></dl>
       <aside class="related"><span>接着读</span><a href="memory.html#node-short">短期状态与工作记忆</a><a href="runtime.html#node-managed">Claude Managed Agents</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
+      <a href="../#lineage/session">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>368</i><a href="https://openai.github.io/openai-agents-python/sessions/" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK - Sessions <small>openai.github.io ↗</small></a></li><li><i>369</i><a href="https://docs.langchain.com/oss/python/langgraph/persistence" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>321</i><a href="https://developers.openai.com/codex/app-server" target="_blank" rel="noopener noreferrer">Codex App Server | ChatGPT Learn <small>developers.openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/session">在图谱看关系 ↗</a><a href="#group-runtime-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-checkpoint" data-listing>
@@ -59,6 +61,8 @@
       <dl><dt>核心机制</dt><dd>在图运行的边界保存状态快照、待执行节点和元数据。</dd><dt>适用边界</dt><dd>流程快照不会自动包含外部系统状态，数据库和文件可能早已变化。</dd></dl>
       <aside class="related"><span>接着读</span><a href="runtime.html#node-replay">持久执行 Durable Execution</a><a href="coding.html#node-ccresume">代码检查点与回退</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/environment.html#node-snapshot">状态快照与重置 ↗</a><a href="../evals/read/trace.html#node-rerun">交互式重跑 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
+      <a href="../#lineage/checkpoint">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>369</i><a href="https://docs.langchain.com/oss/python/langgraph/persistence" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>370</i><a href="https://docs.langchain.com/oss/python/langgraph/durable-execution" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/checkpoint">在图谱看关系 ↗</a><a href="#group-runtime-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-interrupt" data-listing>
@@ -70,6 +74,8 @@
       <dl><dt>核心机制</dt><dd>将需要外部输入的工作暂停，保存状态，收到人或系统的结果再续行。</dd><dt>适用边界</dt><dd>有些运行器会从节点开头重新执行，暂停前的写入要可识别。</dd></dl>
       <aside class="related"><span>接着读</span><a href="govern.html#node-hitl">人在回路 HITL</a><a href="runtime.html#node-replay">持久执行 Durable Execution</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/oversight.html#node-intervention">介入有效性 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
+      <a href="../#lineage/interrupt">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>371</i><a href="https://docs.langchain.com/oss/python/langgraph/interrupts" target="_blank" rel="noopener noreferrer">Interrupts - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>372</i><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/" target="_blank" rel="noopener noreferrer">Human-in-the-loop - OpenAI Agents SDK <small>openai.github.io ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/interrupt">在图谱看关系 ↗</a><a href="#group-runtime-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-timetravel" data-listing>
@@ -81,6 +87,8 @@
       <dl><dt>核心机制</dt><dd>从旧检查点观察、重新执行后续步骤或派生修改过的新分支。</dd><dt>适用边界</dt><dd>分叉的是运行状态。已经发送的消息和真实订单不会随之倒退。</dd></dl>
       <aside class="related"><span>接着读</span><a href="runtime.html#node-checkpoint">Checkpoint 状态检查点</a><a href="runtime.html#node-compensate">Saga 补偿事务</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-replay">冻结观察回放 ↗</a><a href="../evals/read/trace.html#node-rerun">交互式重跑 ↗</a><a href="../evals/read/diagnostics.html#node-counterfactual">局部替换与反事实续跑 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
+      <a href="../#lineage/timetravel">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>373</i><a href="https://docs.langchain.com/oss/python/langgraph/use-time-travel" target="_blank" rel="noopener noreferrer">Use time-travel - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/timetravel">在图谱看关系 ↗</a><a href="#group-runtime-1">回看分支分析 ↑</a></div>
     </article>
@@ -106,6 +114,8 @@
       <dl><dt>核心机制</dt><dd>将长事务拆成局部事务，在失败时为已完成步骤执行相应补偿。</dd><dt>适用边界</dt><dd>这里借用分布式系统原理。有些动作无法完全逆转，需设计人工处理路径。</dd></dl>
       <aside class="related"><span>接着读</span><a href="runtime.html#node-replay">持久执行 Durable Execution</a><a href="govern.html#node-hitl">人在回路 HITL</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/state.html#node-compensation">补偿事务与残余影响 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
+      <a href="../#lineage/compensate">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>374</i><a href="https://doi.org/10.1145/38713.38742" target="_blank" rel="noopener noreferrer">Sagas <small>doi 10.1145/38713.38742 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/compensate">在图谱看关系 ↗</a><a href="#group-runtime-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-replay" data-listing>
@@ -118,6 +128,8 @@
       <aside class="related"><span>接着读</span><a href="runtime.html#node-checkpoint">Checkpoint 状态检查点</a><a href="runtime.html#node-idempotent">幂等调用与去重</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/tools.html#node-harness">执行框架与恢复 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-replay">冻结观察回放 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
+      <a href="../#lineage/replay">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>370</i><a href="https://docs.langchain.com/oss/python/langgraph/durable-execution" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>375</i><a href="https://docs.langchain.com/oss/python/langgraph/functional-api" target="_blank" rel="noopener noreferrer">Functional API overview - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>376</i><a href="https://docs.temporal.io/workflow-execution" target="_blank" rel="noopener noreferrer">Temporal Workflow Execution overview | Temporal Documentation <small>docs.temporal.io ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/replay">在图谱看关系 ↗</a><a href="#group-runtime-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-idempotent" data-listing>
@@ -130,6 +142,8 @@
       <aside class="related"><span>接着读</span><a href="runtime.html#node-replay">持久执行 Durable Execution</a><a href="runtime.html#node-compensate">Saga 补偿事务</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/tools.html#node-harness">执行框架与恢复 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-correlate">动作与回执配对 ↗</a><a href="../evals/read/state.html#node-idempotency">幂等与重复效果 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
+      <a href="../#lineage/idempotent">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>377</i><a href="https://docs.temporal.io/activity-definition" target="_blank" rel="noopener noreferrer">Activity Definition | Temporal Documentation <small>docs.temporal.io ↗</small></a></li><li><i>370</i><a href="https://docs.langchain.com/oss/python/langgraph/durable-execution" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/idempotent">在图谱看关系 ↗</a><a href="#group-runtime-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-cancel" data-listing>
@@ -141,6 +155,8 @@
       <dl><dt>核心机制</dt><dd>区分执行中、等待输入、成功、失败、取消等状态，保留可核对的结果。</dd><dt>适用边界</dt><dd>请求取消与对端确认取消分属两个时刻，已完成部分需单独处理。</dd></dl>
       <aside class="related"><span>接着读</span><a href="protocol.html#node-a2atask">Message、Task 与 Artifact</a><a href="loop.html#node-stoprule">停止条件与预算边界</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/safety.html#node-cancel">停止传播与在途操作 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
+      <a href="../#lineage/cancel">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>247</i><a href="https://a2a-protocol.org/latest/topics/life-of-a-task/" target="_blank" rel="noopener noreferrer">A2A - Life of a Task <small>a2a-protocol.org ↗</small></a></li><li><i>245</i><a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener noreferrer">Agent2Agent (A2A) Protocol Specification v1.0 <small>a2a-protocol.org ↗</small></a></li><li><i>241</i><a href="https://modelcontextprotocol.io/extensions/tasks/overview" target="_blank" rel="noopener noreferrer">MCP Tasks - Official extension <small>modelcontextprotocol.io ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/cancel">在图谱看关系 ↗</a><a href="#group-runtime-2">回看分支分析 ↑</a></div>
     </article>
@@ -165,6 +181,8 @@
       <div class="scene"><h5>举个例子</h5><p>图书馆只有一台扫描仪。一个人要扫五百页，另一人只需一张。管理员可以在长任务间隙安排短任务，并替双方记住进度。至于谁有权读取馆藏原件，仍需门禁和许可。</p></div>
       <dl><dt>核心机制</dt><dd>研究在共享内核中管理智能体的模型调度、上下文、存储和资源访问。</dd><dt>适用边界</dt><dd>这是对运行服务的架构抽象，底层资源隔离仍要依赖实际操作系统与部署。</dd></dl>
       <aside class="related"><span>接着读</span><a href="runtime.html#node-managed">Claude Managed Agents</a><a href="runtime.html#node-sandbox">沙箱文件与网络边界</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
+      <a href="../#lineage/aios">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>378</i><a href="https://arxiv.org/abs/2403.16971" target="_blank" rel="noopener noreferrer">AIOS: LLM Agent Operating System <small>arXiv 2403.16971 ↗</small></a></li><li><i>379</i><a href="https://github.com/agiresearch/AIOS" target="_blank" rel="noopener noreferrer">agiresearch/AIOS - Project repository <small>GitHub / agiresearch ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/aios">在图谱看关系 ↗</a><a href="#group-runtime-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-sandbox" data-listing>
@@ -176,6 +194,8 @@
       <dl><dt>核心机制</dt><dd>在操作系统或隔离环境层限制智能体能读写的目录与可访问网络。</dd><dt>适用边界</dt><dd>沙箱约束能力范围，已授权的业务操作仍需按具体意图核查。</dd></dl>
       <aside class="related"><span>接着读</span><a href="govern.html#node-scopeperm">执行隔离与最小权限</a><a href="govern.html#node-hitl">人在回路 HITL</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/environment.html#node-sandbox">隔离执行环境 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
+      <a href="../#lineage/sandbox">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>380</i><a href="https://www.anthropic.com/research/claude-code-sandboxing" target="_blank" rel="noopener noreferrer">Making Claude Code safer with sandboxing <small>anthropic.com ↗</small></a></li><li><i>381</i><a href="https://openai.com/index/inside-the-codex-sandbox/" target="_blank" rel="noopener noreferrer">Inside the Codex sandbox <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/sandbox">在图谱看关系 ↗</a><a href="#group-runtime-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-managed" data-listing>
@@ -187,6 +207,8 @@
       <dl><dt>核心机制</dt><dd>把会话事件、智能体循环与执行环境解耦，按需重新连接计算资源。</dd><dt>适用边界</dt><dd>持久会话内容、当前上下文和磁盘状态要分别管理。</dd></dl>
       <aside class="related"><span>接着读</span><a href="runtime.html#node-session">Session 与 Thread</a><a href="runtime.html#node-agentapi">OpenAI Agents API</a><a href="context.html#node-compact">Compaction 上下文压缩</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/environment.html#node-sandbox">隔离执行环境 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
+      <a href="../#lineage/managed">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>125</i><a href="https://www.anthropic.com/research/managed-agents" target="_blank" rel="noopener noreferrer">Scaling Managed Agents with stable interfaces <small>anthropic.com ↗</small></a></li><li><i>382</i><a href="https://platform.claude.com/docs/en/managed-agents/overview" target="_blank" rel="noopener noreferrer">Claude Managed Agents overview <small>platform.claude.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/managed">在图谱看关系 ↗</a><a href="#group-runtime-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-agentapi" data-listing>
@@ -197,6 +219,8 @@
       <div class="scene"><h5>举个例子</h5><p>做一款整理访谈的应用，用户上传录音后离开。平台保管会话状态并调度工作，应用还要负责哪些人能读录音、说话人标注错了怎样修订、最终摘要应交给谁。</p></div>
       <dl><dt>核心机制</dt><dd>通过托管的 Codex 运行环境处理会话、调度、上下文压缩和恢复。</dd><dt>适用边界</dt><dd>公测发布时的托管方式与应用自管 Agents SDK 不同，工具和执行环境仍需配置。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collab.html#node-sdk">OpenAI Agents SDK</a><a href="runtime.html#node-managed">Claude Managed Agents</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
+      <a href="../#lineage/agentapi">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>383</i><a href="https://openai.com/index/introducing-the-agents-api/" target="_blank" rel="noopener noreferrer">Introducing the Agents API <small>openai.com ↗</small></a></li><li><i>384</i><a href="https://developers.openai.com/api/docs/guides/agents-api/overview" target="_blank" rel="noopener noreferrer">OpenAI Agents API - Overview <small>developers.openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/agentapi">在图谱看关系 ↗</a><a href="#group-runtime-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-compute" data-listing>
@@ -207,6 +231,8 @@
       <div class="scene"><h5>举个例子</h5><p>一批照片需要先转格式再排版，临时机器做完转码就释放。控制器若只记着那台机器上的临时路径，下一步便取不到照片。先交回文件和清单，再释放资源才可靠。</p></div>
       <dl><dt>核心机制</dt><dd>运行器管理模型和工具调度，独立计算环境负责代码、文件与程序。</dd><dt>适用边界</dt><dd>沙箱被回收时需确认哪些文件已持久化，哪些只是临时工作产物。</dd></dl>
       <aside class="related"><span>接着读</span><a href="runtime.html#node-sandbox">沙箱文件与网络边界</a><a href="runtime.html#node-managed">Claude Managed Agents</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
+      <a href="../#lineage/compute">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>385</i><a href="https://developers.openai.com/api/docs/guides/agents/sandboxes" target="_blank" rel="noopener noreferrer">Sandbox Agents | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>386</i><a href="https://e2b.dev/docs" target="_blank" rel="noopener noreferrer">E2B Documentation - E2B Docs <small>e2b.dev ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/compute">在图谱看关系 ↗</a><a href="#group-runtime-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-agentcore" data-listing>
@@ -217,6 +243,8 @@
       <div class="scene"><h5>举个例子</h5><p>退货助手和库存助手可以共用登录与日志系统，前者需要订单读写权，后者只查库位。即使都在一套平台上运行，也应分别规定能访问哪些记录和怎样验收。</p></div>
       <dl><dt>核心机制</dt><dd>将运行、工具接入、身份、记忆和观测作为可选的托管基础设施。</dd><dt>适用边界</dt><dd>服务组合不能替代项目自己的业务验收、权限策略和故障语义。</dd></dl>
       <aside class="related"><span>接着读</span><a href="runtime.html#node-managed">Claude Managed Agents</a><a href="govern.html#node-identity">智能体身份与用户委托</a><a href="eval.html#node-eval">任务、试次与评分器</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
+      <a href="../#lineage/agentcore">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>387</i><a href="https://aws.amazon.com/bedrock/agentcore/" target="_blank" rel="noopener noreferrer">Amazon Bedrock AgentCore - AWS <small>aws.amazon.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/agentcore">在图谱看关系 ↗</a><a href="#group-runtime-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-artifacts" data-listing>
@@ -227,12 +255,76 @@
       <div class="scene"><h5>举个例子</h5><p>设计师说海报已完成，真正交接还要确认交的是印刷版、文件上传完整、印厂账号能够打开。若链接只在设计师自己的电脑上有效，任务仍停在“已生成”。</p></div>
       <dl><dt>核心机制</dt><dd>把报告、代码或文件等可复核产物和聊天消息分开，记录版本与来源。</dd><dt>适用边界</dt><dd>生成文件、成功上传和对端成功读取需要分别核对。</dd></dl>
       <aside class="related"><span>接着读</span><a href="protocol.html#node-a2atask">Message、Task 与 Artifact</a><a href="context.html#node-filesystem">文件系统作为外部工作区</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
+      <a href="../#lineage/artifacts">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>246</i><a href="https://a2a-protocol.org/latest/topics/key-concepts/" target="_blank" rel="noopener noreferrer">A2A - Core Concepts <small>a2a-protocol.org ↗</small></a></li><li><i>384</i><a href="https://developers.openai.com/api/docs/guides/agents-api/overview" target="_blank" rel="noopener noreferrer">OpenAI Agents API - Overview <small>developers.openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/artifacts">在图谱看关系 ↗</a><a href="#group-runtime-3">回看分支分析 ↑</a></div>
+    </article>
+    </section><section id="group-runtime-4" class="sub" data-listing>
+      <div class="mark"><a href="#group-runtime-4" aria-label="本组链接 · 网络不确定性与任务归属">04</a><i></i>4 个节点</div>
+      <h2>网络不确定性与任务归属</h2>
+      <div class="analysis">
+      <h3 class="essay-title">不知道上一封信寄没寄，能直接重发吗？</h3>
+      <p>调用者超时只说明没按时收到回音。最终交付要由了解业务的端点核对，保存团队进度时还要考虑在途消息。允许接手也要让旧执行者失去写入资格，避免双方同时生效。</p>
+      <div class="scene"><h4>举个例子</h4><p>书店已经扣款，网页却显示超时。新客服接手时先查原订单，暂缓补订。若旧客服也从断网状态恢复，两边还得以同一个订单编号和当前处理资格为准。</p></div>
+      <h4>近期进展</h4><p>持久执行框架可以重演流程，托管会话可以跨时间继续。真正的外部效果还需要服务方提供可复查的记录或去重支持。</p>
+      <div class="further"><a href="runtime.html#node-rpc">远程过程调用 RPC</a><a href="runtime.html#node-endtoend">端到端原则</a><a href="runtime.html#node-snapshot">Chandy–Lamport 分布式快照</a><a href="runtime.html#node-lease">租约 Lease</a><a href="runtime.html#node-replay">持久执行 Durable Execution</a><a href="runtime.html#node-idempotent">幂等调用与去重</a></div>
+      <h4>我的判断</h4><p>我更愿意在发送之后、写进度之前拔掉网络。这个窄窗口能暴露最危险的重复执行。</p>
+      <h4>接下来观察什么 <small>2027–2028 · 预测</small></h4><p>预计恢复接口会单列结果未知的操作，让接手者先对账。观察断网后重复扣款与长期悬而未决的比例。</p>
+      <details class="references"><summary>延伸资料<span>8</span></summary><ol><li><i>475</i><a href="https://doi.org/10.1145/2080.357392" target="_blank" rel="noopener noreferrer">Implementing remote procedure calls <small>doi.org · 1984 ↗</small></a></li><li><i>476</i><a href="https://doi.org/10.1145/357401.357402" target="_blank" rel="noopener noreferrer">End-to-end arguments in system design <small>doi.org · 1984 ↗</small></a></li><li><i>477</i><a href="https://doi.org/10.1145/214451.214456" target="_blank" rel="noopener noreferrer">Distributed Snapshots: Determining Global States of Distributed Systems <small>doi.org · 1985 ↗</small></a></li><li><i>478</i><a href="https://doi.org/10.1145/74850.74870" target="_blank" rel="noopener noreferrer">Leases: an efficient fault-tolerant mechanism for distributed file cache consistency <small>doi.org · 1989 ↗</small></a></li><li><i>370</i><a href="https://docs.langchain.com/oss/python/langgraph/durable-execution" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>375</i><a href="https://docs.langchain.com/oss/python/langgraph/functional-api" target="_blank" rel="noopener noreferrer">Functional API overview - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>376</i><a href="https://docs.temporal.io/workflow-execution" target="_blank" rel="noopener noreferrer">Temporal Workflow Execution overview | Temporal Documentation <small>docs.temporal.io ↗</small></a></li><li><i>377</i><a href="https://docs.temporal.io/activity-definition" target="_blank" rel="noopener noreferrer">Activity Definition | Temporal Documentation <small>docs.temporal.io ↗</small></a></li></ol></details>
+    </div>
+      <article class="note" id="node-rpc" data-listing>
+      <div class="mark"><a href="#node-rpc" aria-label="本篇链接 · 远程过程调用 RPC">21.4.01</a><i></i>1984 · 机制<button type="button" aria-label="复制远程过程调用 RPC的链接" data-copy="#node-rpc">复制链接</button></div>
+      <h3><a href="#node-rpc">远程过程调用 RPC</a></h3>
+      <h4 class="essay-title">为什么远程的“保存”比本地多了一种结局？</h4>
+      <p>远程过程调用让程序以熟悉的方式使用另一台机器上的服务。参数需要编码，服务器需要识别调用，结果还要通过网络送回。若最后一段路断了，调用者面前就会多出一个状态，结果未知。</p>
+      <div class="scene"><h5>举个例子</h5><p>你打电话让花店送花。店员已经登记，但说出订单号的瞬间断线。重新拨通后先报姓名和原请求查单，直接再订一次可能会收到两束花。</p></div>
+      <dl><dt>核心机制</dt><dd>调用端和服务端用代理代码封装参数、传输、请求标识及返回结果，让程序可以发起远程操作。</dd><dt>适用边界</dt><dd>网络错误可能让调用者无法判断操作是否已经生效，重发要遵守服务约定。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="tools.html#node-function">Function Calling 函数调用</a><a href="runtime.html#node-idempotent">幂等调用与去重</a><a href="runtime.html#node-replay">持久执行 Durable Execution</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
+      <a href="../#lineage/rpc">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>475</i><a href="https://doi.org/10.1145/2080.357392" target="_blank" rel="noopener noreferrer">Implementing remote procedure calls <small>doi.org · 1984 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/rpc">在图谱看关系 ↗</a><a href="#group-runtime-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-endtoend" data-listing>
+      <div class="mark"><a href="#node-endtoend" aria-label="本篇链接 · 端到端原则">21.4.02</a><i></i>1984 · 设计原则<button type="button" aria-label="复制端到端原则的链接" data-copy="#node-endtoend">复制链接</button></div>
+      <h3><a href="#node-endtoend">端到端原则</a></h3>
+      <h4 class="essay-title">每一段都送到了，怎么还会送错文件？</h4>
+      <p>端到端论证提醒设计者，有些目标只有靠近实际需求的一端才有足够信息检查。网络保证每段传输无误，仍不能排除最初选错文件或最终写盘失败。中间层的校验能减少返工，终点的核对依然重要。</p>
+      <div class="scene"><h5>举个例子</h5><p>助手把报名表传给学校，网页显示上传成功。教师端打开的却是上学期的表。需要核对教师看到的班级、版本和名单，才知道这件事是否完成。</p></div>
+      <dl><dt>核心机制</dt><dd>需要完整业务语义才能判断的性质由端点检查，中间层的保障可以用于提速或提前发现错误。</dd><dt>适用边界</dt><dd>端点本身也可能不可信。正确性要求应指明由哪个系统观察、拿什么证据判断。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="loop.html#node-outcomes">Outcomes 独立验收</a><a href="govern.html#node-audit">授权、执行与审计证据</a><a href="reason.html#node-verify">候选验证器 Verifier</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
+      <a href="../#lineage/endtoend">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>476</i><a href="https://doi.org/10.1145/357401.357402" target="_blank" rel="noopener noreferrer">End-to-end arguments in system design <small>doi.org · 1984 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/endtoend">在图谱看关系 ↗</a><a href="#group-runtime-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-snapshot" data-listing>
+      <div class="mark"><a href="#node-snapshot" aria-label="本篇链接 · Chandy–Lamport 分布式快照">21.4.03</a><i></i>1985 · 算法<button type="button" aria-label="复制Chandy–Lamport 分布式快照的链接" data-copy="#node-snapshot">复制链接</button></div>
+      <h3><a href="#node-snapshot">Chandy–Lamport 分布式快照</a></h3>
+      <h4 class="essay-title">钱已扣走还没到账，做快照时这笔钱在哪？</h4>
+      <p>多个进程没有共享的暂停键。经典分布式快照算法让参与者记录各自状态，并借助通道中的标记确定哪些消息属于路上的那一段。得到的一致视图不会凭空包含一次尚无对应发送的接收。</p>
+      <div class="scene"><h5>举个例子</h5><p>主控已经把校稿任务从待办中划去，编辑还没把它写进自己的清单。只保存两张表，这项工作就消失了。把两张表之间尚未签收的任务也记录下来，恢复时才能接上。</p></div>
+      <dl><dt>核心机制</dt><dd>各进程记录本地状态，按标记消息界定需保留的在途消息，共同形成一致切面。</dd><dt>适用边界</dt><dd>经典算法假设可靠的先进先出通道。外部服务没有参加协议时，它的副作用不会自动纳入快照。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="runtime.html#node-checkpoint">Checkpoint 状态检查点</a><a href="collab.html#node-cteam">Claude Code Agent Teams</a><a href="runtime.html#node-replay">持久执行 Durable Execution</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
+      <a href="../#lineage/snapshot">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>477</i><a href="https://doi.org/10.1145/214451.214456" target="_blank" rel="noopener noreferrer">Distributed Snapshots: Determining Global States of Distributed Systems <small>doi.org · 1985 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/snapshot">在图谱看关系 ↗</a><a href="#group-runtime-4">回看分支分析 ↑</a></div>
+    </article><article class="note" id="node-lease" data-listing>
+      <div class="mark"><a href="#node-lease" aria-label="本篇链接 · 租约 Lease">21.4.04</a><i></i>1989 · 机制<button type="button" aria-label="复制租约 Lease的链接" data-copy="#node-lease">复制链接</button></div>
+      <h3><a href="#node-lease">租约 Lease</a></h3>
+      <h4 class="essay-title">旧负责人离线了，新人何时可以接手？</h4>
+      <p>租约最初用于协调缓存与文件服务。有效期内，服务端承诺遵守约定，过期以后可以收回某些权利。借到任务分配时要区分两个事实，原持有人已经失去资格，与它已经停止工作。两者可能相隔很久。</p>
+      <div class="scene"><h5>举个例子</h5><p>校稿人失联，十分钟后稿件转交第二人。第一人的电脑醒来又提交旧稿。服务器若只看文件名就会覆盖新版，若同时检查当前交接编号就能拒绝迟到的修改。</p></div>
+      <dl><dt>核心机制</dt><dd>赋予有期限的使用权利，在明确的时间假设下续期或等待到期，限制失联方的影响。</dd><dt>适用边界</dt><dd>过期不会让旧进程停止。写入者排他场景仍需资源端校验有效代次，防止迟到写入。</dd></dl>
+      <aside class="related"><span>接着读</span><a href="runtime.html#node-cancel">任务状态与取消</a><a href="runtime.html#node-checkpoint">Checkpoint 状态检查点</a><a href="runtime.html#node-idempotent">幂等调用与去重</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
+      <a href="../#lineage/lease">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
+      <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>478</i><a href="https://doi.org/10.1145/74850.74870" target="_blank" rel="noopener noreferrer">Leases: an efficient fault-tolerant mechanism for distributed file cache consistency <small>doi.org · 1989 ↗</small></a></li></ol></details>
+      <div class="cross"><a href="../#node/lease">在图谱看关系 ↗</a><a href="#group-runtime-4">回看分支分析 ↑</a></div>
     </article>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="ops.html"><small>← 上一章</small>运行与治理</a><a href="harness.html"><small>下一章 →</small>Harness 与长程任务工程</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.29</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

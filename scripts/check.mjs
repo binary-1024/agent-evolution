@@ -16,13 +16,13 @@ function checkRoute(path) {
   if (view.tab !== 'node') present(lib.chapter(view).title, path);
   return view;
 }
-assert.equal(nodes.length, 374);
+assert.equal(nodes.length, 426);
 assert.equal(db.eras.length, 14);
 assert.equal(db.eras.find(e => e.id === 'shared').nodes.length, 61);
 assert.equal(db.domains.length, 5);
 assert.equal(lib.families.length, 25);
-assert.equal(lib.families.flatMap(f => f.groups).length, 80);
-assert.equal(Object.values(lib.P).flatMap(e => e.groups).length, 64);
+assert.equal(lib.families.flatMap(f => f.groups).length, 93);
+assert.equal(Object.values(lib.P).flatMap(e => e.groups).length, 72);
 equalIDs(db.eras.flatMap(e => e.nodes), nodes, 'All nodes, once per timeline');
 equalIDs(lib.families.flatMap(f => f.nodes), nodes, 'All nodes, once per tree');
 equalIDs(keys(lib.chapter(checkRoute('#topics/nodes')).groups), nodes, 'Full view');
@@ -69,7 +69,7 @@ for (const r of db.routes) {
   present(page.summary, r.title);
   for (const k of keys(page.groups)) assert.ok(lib.comparisons[k].includes(r));
 }
-assert.equal(db.bridges.length, 70);
+assert.equal(db.bridges.length, 554);
 for (const b of db.bridges) {
   present(b.relation, b.start);
   present(b.explain, b.end);
@@ -77,11 +77,11 @@ for (const b of db.bridges) {
     assert.ok(lib.pairings[a].some(x => x.to === z && x.relation === b.relation), a);
   }
 }
-assert.equal(lib.references.length, 432);
+assert.equal(lib.references.length, 494);
 for (const [index, r] of lib.references.entries()) {
   assert.equal(r.num, index + 1);
   assert.equal(new URL(r.url).protocol, 'https:');
-  assert.ok(r.uses.length && lib.domains[r.domain], r.title);
+  assert.ok((r.uses.length || r.sections?.length) && lib.domains[r.domain], r.title);
   equalIDs(lib.search('#' + r.num), r.uses, 'Matches for ' + r.num);
   assert.deepEqual(lib.filterReferences(String(r.num)), [r]);
 }
@@ -95,17 +95,17 @@ assert.equal(lib.filterReferences('＃２１２', 'org')[0].id, 'swift');
 assert.equal(lib.filterReferences('212', 'action').length, 0);
 for (const k of picks) assert.ok(lib.N[k], k);
 for (const bad of ['#node/__proto__', '#node/constructor', '#era/typo']) {
-  assert.equal(lib.parse(bad).path, hashes.era);
+  assert.equal(lib.parse(bad).path, hashes.tree);
 }
 const svg = canopy(db);
 equalIDs([...svg.matchAll(/data-point="([^"]+)"/g)].map(m => m[1]), nodes, 'Tree terminals');
 assert.ok(!/NaN|undefined/.test(svg));
-for (const d of db.domains) assert.ok(svg.includes('href="#topics/' + d.id + '"'));
+for (const d of db.tracks) assert.ok(svg.includes('href="#tree/' + d.id + '"'));
 const index = file('index.html').toString();
 for (const [, url] of index.matchAll(/(?:href|src)="([^"]+)"/g)) {
   if (url.startsWith('#') && url !== '#reading') checkRoute(url);
   else if (!url.startsWith('#') && url !== './' && !url.startsWith('https:')) {
-    assert.ok(file(url.endsWith('/') ? url+'index.html' : url).length, url);
+    assert.ok(file(url.endsWith('/') ? url+'index.html' : url.split('?')[0]).length, url);
   }
 }
 for (const [, path] of file('assets/atlas.css').toString().matchAll(/url\(([^)]+)\)/g)) {
@@ -118,5 +118,5 @@ assert.equal(file('output/pdf/agent-evolution.pdf').subarray(0, 4).toString(), '
 assert.equal(file('output/agent-evolution-bundle.zip').subarray(0, 2).toString(), 'PK');
 const cover = file('assets/cover.png');
 assert.deepEqual([cover.readUInt32BE(16), cover.readUInt32BE(20)], [1200, 630]);
-console.log('OK: 374 nodes · 13 periods + shared · 25 branches · 80 groups · 70 links · 10 comparisons · 432 references');
+console.log('OK: 426 nodes · 13 periods + shared · 25 branches · 93 groups · 554 links · 10 comparisons · 494 references');
 console.log('OK: routes, search, SVG terminals, cover and downloads');

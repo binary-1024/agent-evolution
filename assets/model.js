@@ -1,8 +1,9 @@
 export const hashes = {
+  tree:'#tree/all',time:'#time/all',lineage:'#lineage/swarm',case:'#case/swarm',lab:'#lab/swarm',
   era: '#era/origins', topics: '#topics/all', compare: '#compare/swarm', sources: '#sources/all'
 };
 export const eraNames={
-  origins:'反馈与规划',distributed:'自治与群体',policy:'搜索与控制',pretrain:'预训练与检索',
+  origins:'反馈与规划',distributed:'自治与群体',policy:'分散决策与学习',pretrain:'预训练与检索',
   reason:'行动循环',agents:'工具调用',society:'多角色协作',state:'状态与环境',
   connect:'调用与交接',services:'跨系统协作',context:'上下文与技能',scaling:'并行与长任务',
   managed:'托管与记忆',shared:'通用实践'
@@ -36,9 +37,21 @@ export const seq=(i,n=2)=>String(i).padStart(n,'0');
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const byId=rows=>Object.fromEntries(rows.map(r=>[r.id,r]));
 export const familyPath=f=>'#topics/'+f.domain+'/'+f.id;
+export const relations={
+  '接续':'同一研究系列、规范或项目有可核对的后续工作。箭头表示先后，未列出所有中间版本。',
+  '实现':'一种想法如何落在具体方法、系统或数据集上。',
+  '重现':'相近的问题在另一种技术条件下再次出现。',
+  '对照':'比较不同方案的选择、假设或容易混淆的名称。',
+  '互补':'两个机制可以分别处理同一任务中的不同环节。'
+};
+export function sectionURL(section){
+  const [id,n]=section.split('/');
+  return 'read/'+id+'.html#'+(n?'group-'+id+'-'+n:'chapter-'+id);
+}
 // The tree and the static reader share chapter and group identifiers.
 export function readerTarget(view,group,index){
   const {tab,id,family}=view;
+  if(tab==='tree'&&!group)return ['index',id==='all'||id==='nodes'?'#tracks':'#track-'+id];
   const chapter=tab==='era'||tab==='compare'?tab+'-'+id:
     tab==='topics'&&id!=='all'&&id!=='nodes'?family||id:'index';
   if(!group)return [chapter,''];
@@ -51,6 +64,16 @@ export function catalogue(db){
   const {nodes:N,families:F,periods:P,sources:S}=db;
   const domains=byId(db.domains),eras=byId(db.eras),routes=byId(db.routes);
   const families=db.domains.flatMap(d=>d.families.map(id=>F[id]));
+  const cases=byId(db.cases),trackOf={},trackForCase={};
+  const tracks=byId(db.tracks.map((t,i)=>{
+    const groups=t.groups.map(([id,j])=>({...F[id].groups[j],chapter:id,number:j+1,domain:F[id].domain}));
+    const track={...t,index:i,groups,nodes:allTerms(groups)};
+    for(const id of track.nodes)trackOf[id]=track;
+    trackForCase[t.case]=track;
+    return track;
+  }));
+  const landmarks=db.tracks.flatMap(t=>t.points.map(p=>({...p,track:t.id,date:N[p.node].date})))
+    .sort((a,b)=>a.date.localeCompare(b.date));
   const allNodes=Object.values(N);
   const pairings=Object.fromEntries(allNodes.map(n=>[n.id,[]]));
   const comparisons=Object.fromEntries(allNodes.map(n=>[n.id,[]]));
@@ -61,15 +84,40 @@ export function catalogue(db){
   }
   for(const r of db.routes)for(const k of new Set(allTerms(r.groups)))comparisons[k].push(r);
   for(const n of allNodes)for(const r of n.refs)uses[r].push(n.id);
-  const references=Object.values(S).map(s=>({...s,uses:uses[s.id],domain:F[N[uses[s.id][0]].family].domain})).sort((a,b)=>a.num-b.num);
+  const references=Object.values(S).map(s=>{
+    const cited=N[uses[s.id][0]];
+    const chapter=s.sections?.[0].split('/')[0];
+    const domain=cited?F[cited.family].domain:domains[chapter]?.id||F[chapter]?.domain||
+      (chapter?.startsWith('compare-')?F[N[routes[chapter.slice(8)].groups[0].nodes[0]].family].domain:P[chapter.slice(4)].groups[0].domain);
+    return {...s,uses:uses[s.id],domain};
+  }).sort((a,b)=>a.num-b.num);
+  // The graph is navigable in both directions. A reading path makes no causal claim.
+  function passage(start,end,type=''){
+    if(!own(N,start)||!own(N,end))return null;
+    const queue=[start],seen=new Map([[start,null]]);
+    for(let i=0;i<queue.length;i++){
+      const from=queue[i];
+      if(from===end){
+        const steps=[];
+        for(let key=end;key!==start;key=seen.get(key).from)steps.unshift(seen.get(key));
+        return steps;
+      }
+      for(const edge of pairings[from]){
+        if((type&&edge.type!==type)||seen.has(edge.to))continue;
+        seen.set(edge.to,{...edge,from});
+        queue.push(edge.to);
+      }
+    }
+    return null;
+  }
   const searchIndex=allNodes.map(n=>{
     const f=F[n.family], g=f.groups[n.group],refs=n.refs.map(id=>S[id]);
     return {id:n.id,name:simplify(n.name),alias:simplify(n.alias+' '+(aliases[n.id]||'')),kind:n.kind,date:simplify(n.date),
-      subject:simplify(f.title+g.title+domains[f.domain].name),summary:simplify(n.how+' '+n.limit),
+      subject:simplify(f.title+g.title+domains[f.domain].name+trackOf[n.id].name),summary:simplify(n.how+' '+n.limit),
       sources:simplify(refs.map(s=>s.title+' '+s.site).join(' ')),nums:refs.map(s=>s.num)};
   });
   function search(input){
-    const raw=input.trim(), term=simplify(raw),parts=raw.split(/[\s,，]+/u).map(simplify).filter(Boolean);
+    const raw=input.normalize('NFKC').trim(), term=simplify(raw),parts=raw.split(/[\s,，]+/u).map(simplify).filter(Boolean);
     if(!raw)return picks;
     if(!term||!parts.length)return [];
     const wantRef=raw.match(/^(?:#|来源\s*|资料\s*|\[)(\d{1,3})\]?$/u);
@@ -105,7 +153,27 @@ export function catalogue(db){
     });
   }
   function parse(hash){
-    const [tab,key,topic]=String(hash).replace(/^#/,'').split('/');
+    const [tab,key,topic,detail]=String(hash).replace(/^#/,'').split('/');
+    if(['family','route','map','era'].includes(tab)&&own(N,topic))return parse('#node/'+topic);
+    if(tab==='map')return parse('#topics/nodes');
+    if(tab==='family'&&own(F,key))return parse(familyPath(F[key]));
+    if(tab==='route'&&own(routes,key))return parse('#compare/'+key);
+    if(tab==='tree'||tab==='time'){
+      const id=own(tracks,key)||tab==='tree'&&key==='nodes'?key:'all';
+      const other=tab==='time'&&id!=='all'&&topic!==id&&own(tracks,topic)?topic:'';
+      const at=tab==='time'&&topic==='at'&&own(eras,detail)&&landmarks.some(p=>p.track===id&&N[p.node].era===detail)?detail:'';
+      return {tab,id,other,at,path:'#'+tab+'/'+id+(other?'/'+other:at?'/at/'+at:'')};
+    }
+    if(tab==='lineage'){
+      const id=own(N,key)?key:'swarm',other=own(N,topic)&&topic!==id?topic:'';
+      const type=Object.keys(relations)[Number(detail)-1]||'';
+      return {tab,id,other,type,path:'#lineage/'+id+(other||type?'/'+(other||'-'):'')+(type?'/'+(Object.keys(relations).indexOf(type)+1):'')};
+    }
+    if(tab==='case'||tab==='lab'){
+      const id=own(cases,key)?key:'swarm';
+      const selection=(tab==='case'?/^[abc]$/:/^\d{1,5}(?:-\d{1,5}){1,4}$/).test(topic)?topic:'';
+      return {tab,id,selection,path:'#'+tab+'/'+id+(selection?'/'+selection:'')};
+    }
     if(tab==='node'&&own(N,key))return {tab,id:key,path:'#node/'+key};
     if(tab==='topics'&&key==='nodes')return {tab,id:key,path:'#topics/nodes'};
     if(tab==='topics'&&own(domains,key)){
@@ -121,11 +189,21 @@ export function catalogue(db){
       const id=own(domains,key)?key:'all';
       return {tab,id,path:'#sources/'+id};
     }
-    const id=tab==='era'&&own(eras,key)?key:db.eras[0].id;
-    return {tab:'era',id,path:'#era/'+id};
+    if(tab==='era'&&own(eras,key))return {tab,id:key,path:'#era/'+key};
+    return {tab:'tree',id:'all',other:'',path:hashes.tree};
   }
   function chapter(view){
     const {tab,id,family}=view;
+    if(tab==='tree'){
+      const t=tracks[id];
+      return {title:t?.name||(id==='nodes'?'全部技术节点':'十二条主线'),groups:t?.groups||Object.values(tracks).flatMap(t=>t.groups),
+        sections:db.tracks.map(t=>({path:'#tree/'+t.id,label:t.name})),track:t,journey:true};
+    }
+    if(tab==='time'||tab==='lineage'||tab==='case'||tab==='lab'){
+      const title=tab==='time'?'演进年表'+(tracks[id]?' · '+tracks[id].name+(view.other?' × '+tracks[view.other].name:''):''):
+        tab==='lineage'?'技术谱系 · '+N[id].name:(tab==='lab'?'实验 · ':'案例 · ')+cases[id].title;
+      return {title,journey:true,groups:[],sections:[]};
+    }
     if(tab==='era'){
       const era=eras[id];
       return {title:era.title,question:era.question,summary:era.change,caveat:era.limit,caption:dateRange(era),groups:P[id].groups,
@@ -157,5 +235,6 @@ export function catalogue(db){
     }
     return {title:id==='all'?'资料索引':domains[id].name,question:'',caption:'参考资料',groups:[],sections:[]};
   }
-  return {N,F,S,P,eras,domains,routes,families,pairings,comparisons,references,search,filterReferences,parse,chapter};
+  return {N,F,S,P,eras,domains,routes,families,pairings,comparisons,references,search,filterReferences,parse,chapter,
+    tracks,trackOf,cases,trackForCase,landmarks,passage};
 }

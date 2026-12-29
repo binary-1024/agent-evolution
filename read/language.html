@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://binary-1024.github.io/agent-evolution/read/language.html"><meta property="og:title" content="语言模型与行动接口 · Agent Atlas 研读手册"><meta property="og:description" content="一句人话，怎样穿过模型抵达现实？ 语言模型学到的是文字、图像和任务之间的统计联系。指令训练让它更愿意按要求组织输出，工具接口再把一部分输出解释为行动请求。这条路径有好几道关口。听懂“帮我取消”是一关，认出该取消哪一项是一…">
 <meta property="og:image" content="https://binary-1024.github.io/agent-evolution/assets/cover.png"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/read/language.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/emblem.svg">
-<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/reader.js"></script>
+<link rel="stylesheet" href="../assets/reader.css?v=agent2"><script defer src="../assets/reader.js"></script>
 </head><body class="web">
 <a class="skip" href="#main">跳到正文</a>
 <header class="masthead"><nav class="wrap"><a href="../" class="logo"><img width="31" height="31" src="../assets/emblem.svg" alt=""><span>Agent Atlas</span></a>
@@ -49,6 +49,8 @@
       <dl><dt>核心机制</dt><dd>门控网络为输入选择部分专家子网络参与计算。</dd><dt>适用边界</dt><dd>专家位于同一模型的计算图内。多智能体则有独立的任务状态或行动循环。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collab.html#node-manager">主管委派 Agents as Tools</a><a href="collective.html#node-parl">Kimi K2.5 · PARL</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/experts.html#node-moe">混合专家 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-learning">学习与自我改进</a>
+      <a href="../#lineage/moe">技术谱系 ↗</a><a href="../#case/lesson">案例 ↗</a><a href="../#lab/lesson">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>040</i><a href="https://arxiv.org/abs/1701.06538" target="_blank" rel="noopener noreferrer">Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer <small>arXiv 1701.06538 ↗</small></a></li><li><i>041</i><a href="https://arxiv.org/abs/2101.03961" target="_blank" rel="noopener noreferrer">Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity <small>arXiv 2101.03961 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/moe">在图谱看关系 ↗</a><a href="#group-language-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-transformer" data-listing>
@@ -60,6 +62,8 @@
       <dl><dt>核心机制</dt><dd>用注意力建模序列中不同位置的关系，支持并行训练。</dd><dt>适用边界</dt><dd>这是大量语言模型的底层架构，应用仍需决定何时行动与停止。</dd></dl>
       <aside class="related"><span>接着读</span><a href="language.html#node-gpt">GPT 生成式预训练</a><a href="language.html#node-bert">BERT 双向表示</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/transformer.html#node-transformer">Transformer 架构 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-learning">学习与自我改进</a>
+      <a href="../#lineage/transformer">技术谱系 ↗</a><a href="../#case/lesson">案例 ↗</a><a href="../#lab/lesson">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>042</i><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Attention Is All You Need <small>arXiv 1706.03762 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/transformer">在图谱看关系 ↗</a><a href="#group-language-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-gpt" data-listing>
@@ -71,6 +75,8 @@
       <dl><dt>核心机制</dt><dd>以文本预测学习可迁移表示，再针对下游任务适配。</dd><dt>适用边界</dt><dd>角色、工具和长期任务状态都需要额外机制。</dd></dl>
       <aside class="related"><span>接着读</span><a href="language.html#node-fewshot">GPT-3 与上下文学习</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/pretrain.html#node-gpt1">生成式预训练 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-learning">学习与自我改进</a>
+      <a href="../#lineage/gpt">技术谱系 ↗</a><a href="../#case/lesson">案例 ↗</a><a href="../#lab/lesson">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>043</i><a href="https://openai.com/index/language-unsupervised/" target="_blank" rel="noopener noreferrer">Improving language understanding with unsupervised learning <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/gpt">在图谱看关系 ↗</a><a href="#group-language-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-bert" data-listing>
@@ -82,6 +88,8 @@
       <dl><dt>核心机制</dt><dd>让上下文两侧共同参与掩码词预测，为编码与匹配提供表示。</dd><dt>适用边界</dt><dd>可作检索器和重排器的基础，编码检索与生成行动承担不同职责。</dd></dl>
       <aside class="related"><span>接着读</span><a href="retrieval.html#node-dpr">DPR 稠密检索</a><a href="retrieval.html#node-colbert">ColBERT 后期交互</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/pretrain.html#node-bert">双向掩码预训练 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-learning">学习与自我改进</a>
+      <a href="../#lineage/bert">技术谱系 ↗</a><a href="../#case/lesson">案例 ↗</a><a href="../#lab/lesson">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>044</i><a href="https://arxiv.org/abs/1810.04805" target="_blank" rel="noopener noreferrer">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding <small>arXiv 1810.04805 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/bert">在图谱看关系 ↗</a><a href="#group-language-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-fewshot" data-listing>
@@ -93,6 +101,8 @@
       <dl><dt>核心机制</dt><dd>在输入中给出任务示例，让同一模型按示例完成新任务。</dd><dt>适用边界</dt><dd>示例只影响当次上下文，持久学习需要其他途径。</dd></dl>
       <aside class="related"><span>接着读</span><a href="reason.html#node-cot">CoT 思维链提示</a><a href="skill.html#node-skill">Agent Skills 技能包</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/pretrain.html#node-gpt3">GPT-3 与上下文示范 ↗</a><a href="../models/read/pretrain.html#node-icl">上下文学习的机制 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-learning">学习与自我改进</a>
+      <a href="../#lineage/fewshot">技术谱系 ↗</a><a href="../#case/lesson">案例 ↗</a><a href="../#lab/lesson">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>045</i><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener noreferrer">Language Models are Few-Shot Learners <small>arXiv 2005.14165 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/fewshot">在图谱看关系 ↗</a><a href="#group-language-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-lora" data-listing>
@@ -104,6 +114,8 @@
       <dl><dt>核心机制</dt><dd>冻结基础权重，在部分层加入少量可训练的低秩参数。</dd><dt>适用边界</dt><dd>适合稳定、可积累训练数据的能力。频繁改变的事实更适合外部存储。</dd></dl>
       <aside class="related"><span>接着读</span><a href="language.html#node-instruct">InstructGPT 与 RLHF</a><a href="retrieval.html#node-rag">RAG 检索增强生成</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/distill.html#node-lora">低秩适配 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-learning">学习与自我改进</a>
+      <a href="../#lineage/lora">技术谱系 ↗</a><a href="../#case/lesson">案例 ↗</a><a href="../#lab/lesson">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>046</i><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener noreferrer">LoRA: Low-Rank Adaptation of Large Language Models <small>arXiv 2106.09685 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/lora">在图谱看关系 ↗</a><a href="#group-language-1">回看分支分析 ↑</a></div>
     </article>
@@ -129,6 +141,8 @@
       <dl><dt>核心机制</dt><dd>利用配对图像与文本的对比学习，让视觉和语义能互相匹配。</dd><dt>适用边界</dt><dd>图文相似度没有直接给出屏幕坐标与操作后果。</dd></dl>
       <aside class="related"><span>接着读</span><a href="language.html#node-llava">LLaVA 视觉指令微调</a><a href="embodied.html#node-cua">CUA 与 Operator</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/vision.html#node-clip">对比式图文预训练 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-sense">感知与环境</a>
+      <a href="../#lineage/clip">技术谱系 ↗</a><a href="../#case/window">案例 ↗</a><a href="../#lab/window">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>047</i><a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener noreferrer">Learning Transferable Visual Models From Natural Language Supervision <small>arXiv 2103.00020 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/clip">在图谱看关系 ↗</a><a href="#group-language-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-code21" data-listing>
@@ -141,6 +155,8 @@
       <aside class="related"><span>接着读</span><a href="coding.html#node-codex">Codex 云端编程任务</a><a href="loop.html#node-pal">PAL 程序辅助求解</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/science.html#node-codex">从规格到程序 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/code.html#node-human-eval">函数级执行判分 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-sense">感知与环境</a>
+      <a href="../#lineage/code21">技术谱系 ↗</a><a href="../#case/window">案例 ↗</a><a href="../#lab/window">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>048</i><a href="https://openai.com/index/openai-codex/" target="_blank" rel="noopener noreferrer">OpenAI Codex <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/code21">在图谱看关系 ↗</a><a href="#group-language-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-webgpt" data-listing>
@@ -153,6 +169,8 @@
       <aside class="related"><span>接着读</span><a href="applications.html#node-deepres">Deep Research 深度研究</a><a href="bench.html#node-webarena">WebArena 网页任务</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/tools.html#node-webgpt">浏览器辅助问答 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/research.html#node-citation">引用正确与引用完备 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-sense">感知与环境</a>
+      <a href="../#lineage/webgpt">技术谱系 ↗</a><a href="../#case/window">案例 ↗</a><a href="../#lab/window">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>049</i><a href="https://arxiv.org/abs/2112.09332" target="_blank" rel="noopener noreferrer">WebGPT: Browser-assisted question-answering with human feedback <small>arXiv 2112.09332 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/webgpt">在图谱看关系 ↗</a><a href="#group-language-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-llava" data-listing>
@@ -164,6 +182,8 @@
       <dl><dt>核心机制</dt><dd>把视觉编码器连接到语言模型，用图文指令训练多模态对话。</dd><dt>适用边界</dt><dd>识别图标和把动作准确落到控件上依赖不同的评测。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-uitars">UI-TARS 原生 GUI 智能体</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/vision.html#node-llava">视觉指令微调 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-sense">感知与环境</a>
+      <a href="../#lineage/llava">技术谱系 ↗</a><a href="../#case/window">案例 ↗</a><a href="../#lab/window">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>050</i><a href="https://arxiv.org/abs/2304.08485" target="_blank" rel="noopener noreferrer">Visual Instruction Tuning <small>arXiv 2304.08485 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/llava">在图谱看关系 ↗</a><a href="#group-language-2">回看分支分析 ↑</a></div>
     </article>
@@ -190,6 +210,8 @@
       <aside class="related"><span>接着读</span><a href="language.html#node-instruct">InstructGPT 与 RLHF</a><a href="training.html#node-dpo">DPO 直接偏好优化</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/preference.html#node-rm">奖励模型 ↗</a><a href="../models/read/preference.html#node-rlhf">人类反馈强化学习 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/llmjudge.html#node-pairwise">成对偏好评审 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-learning">学习与自我改进</a>
+      <a href="../#lineage/preferences">技术谱系 ↗</a><a href="../#case/lesson">案例 ↗</a><a href="../#lab/lesson">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>051</i><a href="https://arxiv.org/abs/1706.03741" target="_blank" rel="noopener noreferrer">Deep reinforcement learning from human preferences <small>arXiv 1706.03741 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/preferences">在图谱看关系 ↗</a><a href="#group-language-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-instruct" data-listing>
@@ -201,6 +223,8 @@
       <dl><dt>核心机制</dt><dd>先做示范监督微调，再学人类偏好奖励，用策略优化改进行为。</dd><dt>适用边界</dt><dd>训练更贴合偏好，真实任务成功还需要运行证据。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-ppo">PPO 近端策略优化</a><a href="language.html#node-chatgpt">ChatGPT 多轮助手</a><a href="training.html#node-dpo">DPO 直接偏好优化</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/instruct.html#node-base">基座模型与对话模型 ↗</a><a href="../models/read/instruct.html#node-sft">有监督微调 ↗</a><a href="../models/read/preference.html#node-rlhf">人类反馈强化学习 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-learning">学习与自我改进</a>
+      <a href="../#lineage/instruct">技术谱系 ↗</a><a href="../#case/lesson">案例 ↗</a><a href="../#lab/lesson">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>052</i><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener noreferrer">Training language models to follow instructions with human feedback <small>arXiv 2203.02155 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/instruct">在图谱看关系 ↗</a><a href="#group-language-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-chatgpt" data-listing>
@@ -212,6 +236,8 @@
       <dl><dt>核心机制</dt><dd>把对话历史用于追问、纠错与澄清，降低语言交互门槛。</dd><dt>适用边界</dt><dd>早期对话与后来可操纵电脑的产品应按版本区分。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-plugin">ChatGPT Plugins 插件</a><a href="applications.html#node-chatagent">ChatGPT Agent 研究与行动</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/hosted.html#node-chatgpt">对话应用与基座 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-learning">学习与自我改进</a>
+      <a href="../#lineage/chatgpt">技术谱系 ↗</a><a href="../#case/lesson">案例 ↗</a><a href="../#lab/lesson">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>053</i><a href="https://openai.com/index/chatgpt/" target="_blank" rel="noopener noreferrer">Introducing ChatGPT <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/chatgpt">在图谱看关系 ↗</a><a href="#group-language-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-cai" data-listing>
@@ -223,12 +249,14 @@
       <dl><dt>核心机制</dt><dd>按书面原则让模型批评并修订输出，再以 AI 偏好信号进行训练。</dd><dt>适用边界</dt><dd>原则和偏好可以影响模型行为，工具授权还需运行时强制执行。</dd></dl>
       <aside class="related"><span>接着读</span><a href="govern.html#node-guards">输入与输出护栏</a><a href="runtime.html#node-sandbox">沙箱文件与网络边界</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/preference.html#node-cai">原则引导的对齐 ↗</a></aside>
+      <aside class="related"><span>所在主线</span><a href="index.html#track-learning">学习与自我改进</a>
+      <a href="../#lineage/cai">技术谱系 ↗</a><a href="../#case/lesson">案例 ↗</a><a href="../#lab/lesson">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>054</i><a href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener noreferrer">Constitutional AI: Harmlessness from AI Feedback <small>arXiv 2212.08073 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/cai">在图谱看关系 ↗</a><a href="#group-language-3">回看分支分析 ↑</a></div>
     </article>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="learning.html"><small>← 上一章</small>强化学习与世界模型</a><a href="reason.html"><small>下一章 →</small>推理、分解与搜索</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.29</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

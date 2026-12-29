@@ -1,8 +1,10 @@
-import {catalogue, dateRange, seq, eraNames, hashes, familyPath, simplify, readerTarget} from './model.js?v=reader1';
+import {catalogue, dateRange, seq, eraNames, hashes, familyPath, simplify, readerTarget, sectionURL} from './model.js?v=agent2';
 import {modelLinks} from './model-links.js?v=ai1';
 import './eval-links.js?v=companions2';
 const evalLinks=globalThis.evalLinks.agents;
-import {canopy} from './canopy.js';
+import {canopy} from './canopy.js?v=agent2';
+import {journeys} from './journeys.js?v=agent2';
+import {labs} from './experiments.js?v=agent2';
 
 const $=(selector,scope=document)=>scope.querySelector(selector);
 const $$=(selector,scope=document)=>Array.from(scope.querySelectorAll(selector));
@@ -33,23 +35,48 @@ const names={era:'年代索引',topics:'技术分支',compare:'对照专题',sou
 const mobile=window.matchMedia('(max-width:820px)');
 const reader=$('#reader'),find=$('#search'),shelf=$('#shelf'),input=$('#query');
 const article=$('#article'),menu=$('#index'),book=$('#reading'),status=$('#update');
-let db,lib,view,part,focusNode,activeKeys=[],showDetails=false,reverse=false,currentSourcePage=0,refQuery='';
-let lastView='',restoreTo=null,feedbackTimer;
+let db,lib,guide,view,part,focusNode,activeKeys=[],showDetails=false,reverse=false,currentSourcePage=0,refQuery='';
+let lastView='',restoreTo=null;
 const perPage=25;
-const keyTitle='AI Agent 演进树 · Agent Atlas';
+const keyTitle='AI Agent 演进图谱 · Agent Atlas';
+const offline=globalThis.agentArchive;
 function stamp(){
   if(!/Mac|iPhone|iPad/.test(navigator.platform))$('#keyhint').textContent='Ctrl K';
   $('#tree-art').innerHTML=canopy(db);
   const note=$('#branch-note');
   for(const link of $$('.canopy-group')){
-    const d=lib.domains[link.dataset.bough];
-    const reveal=()=>{
-      note.dataset.tone=d.id;
-      note.textContent=d.name+'  ↗';
+    const d=lib.tracks[link.dataset.bough];
+    const points=$$('[data-point]',link);
+    const original=link.getAttribute('aria-label');
+    let active=null;
+    const reveal=point=>{
+      active?.classList.remove('selected-leaf');
+      active=point;
+      const n=lib.N[point?.dataset.point];
+      const text=n?n.date+'　'+n.name:seq(d.index+1)+'　'+d.name+' · '+d.nodes.length+' 篇';
+      active?.classList.add('selected-leaf');
+      link.setAttribute('href',n?'#node/'+n.id:'#tree/'+d.id);
+      link.setAttribute('aria-label',n?'阅读'+text:original);
+      note.dataset.tone=d.tone;
+      note.textContent=text+' ↗';
     };
-    link.addEventListener('pointerenter',reveal);
-    link.addEventListener('focus',reveal);
-    for(const event of ['pointerleave','blur'])link.addEventListener(event,()=>{note.textContent=''});
+    link.addEventListener('pointerover',e=>{
+      // Touch readers can always enter the whole branch. A mouse can pick a single leaf.
+      reveal(e.pointerType==='mouse'&&!mobile.matches?e.target.closest('[data-point]'):null);
+    });
+    link.addEventListener('focus',()=>{
+      reveal(active);
+      if(!active&&link.matches(':focus-visible'))note.textContent+='　← → 浏览叶点';
+    });
+    link.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){reveal(null);return}
+      if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+      e.preventDefault();
+      const delta=e.key==='ArrowRight'?1:-1;
+      const start=active?points.indexOf(active):delta===1?-1:points.length;
+      reveal(points[start+delta]||null);
+    });
+    for(const event of ['pointerleave','blur'])link.addEventListener(event,()=>{reveal(null);note.textContent=''});
   }
   for(const b of $$('.ghost[data-action="close"]'))b.innerHTML=icon('x');
   $('#reader-prev').innerHTML=icon('left');
@@ -57,6 +84,7 @@ function stamp(){
   resetCopy();
 }
 function indexHTML(){
+  if(part.journey)return guide.menu(view);
   const {tab,id,path}=view;
   let body='',extra='',options=[];
   const option=(to,content)=>navLink(to,content,'class="nav-option"'+where(path,to));
@@ -64,13 +92,13 @@ function indexHTML(){
     const years=db.eras.filter(e=>e.id!=='shared');
     if(reverse)years.reverse();
     const byYear=e=>option('#era/'+e.id,'<time>'+esc(dateRange(e))+'</time><b>'+esc(eraNames[e.id])+'</b>');
-    body='<div class="era-list">'+map(years,byYear)+'</div><div class="shared-link">'+byYear(lib.eras.shared)+'</div>';
+    body=option(hashes.time,'<b>精选转折年表 ↗</b>')+'<div class="era-list">'+map(years,byYear)+'</div><div class="shared-link">'+byYear(lib.eras.shared)+'</div>';
     extra='<button type="button" class="text-button" data-action="sort" aria-label="切换年代排序" aria-pressed="'+reverse+'">'+icon('sort')+(reverse?'从晚到早':'从早到晚')+'</button>';
-    options=[...years,lib.eras.shared].map(e=>['#era/'+e.id,dateRange(e)+' · '+e.title]);
+    options=[[hashes.time,'精选转折年表'],...[...years,lib.eras.shared].map(e=>['#era/'+e.id,dateRange(e)+' · '+e.title])];
   }else if(tab==='topics'){
     const all=hashes.topics;
-    options.push([all,'全部技术分支'],['#topics/nodes','完整技术树']);
-    body=option(all,'<b>全部分支</b><small>'+lib.families.length+'</small>');
+    options.push([hashes.tree,'十二条主线'],[all,'全部技术分支'],['#topics/nodes','完整技术树']);
+    body=option(hashes.tree,'<b>十二条主线 ↗</b>')+option(all,'<b>全部分支</b><small>'+lib.families.length+'</small>');
     body+=option('#topics/nodes','<b>完整技术树</b><small>'+Object.keys(lib.N).length+'</small>');
     body+=map(db.domains,d=>{
       const root='#topics/'+d.id;
@@ -108,7 +136,7 @@ function sectionNumbers(){
   const at=order.indexOf(part.sections[n]);
   return {n,prev:order[at-1],next:order[at+1]};
 }
-function navControls(){
+function navControls(noArrows=false){
   const {prev,next}=sectionNumbers();
   const button=(dest,dir)=>{
     const label=dir==='left'?'上一节':'下一节';
@@ -119,7 +147,7 @@ function navControls(){
   return '<div class="pager"><div class="reading-mode" role="group" aria-label="阅读模式">'+
     '<button type="button" data-action="tree" aria-pressed="'+!asList+'">'+icon('tree')+'树形</button>'+
     '<button type="button" data-action="list" aria-pressed="'+asList+'">'+icon('list')+'详读</button></div>'+
-    (part.full?'':button(prev,'left')+button(next,'right'))+'</div>';
+    (part.full||noArrows?'':button(prev,'left')+button(next,'right'))+'</div>';
 }
 function treeRow(key){
   const topic=part.overview;
@@ -146,7 +174,11 @@ function groupHTML(g){
 }
 function woods(groups=part.groups){
   if(showDetails)return map(groups,groupHTML);
-  const sizes=groups.length===5?[3,2]:groups.length===4?[2,2]:[groups.length];
+  const sizes=[];
+  for(let left=groups.length;left>0;){
+    const size=left===4?2:Math.min(3,left);
+    sizes.push(size);left-=size;
+  }
   let start=0;
   return '<div class="woodland">'+map(sizes,n=>{
     const set=groups.slice(start,start+n);
@@ -166,6 +198,10 @@ function fullTree(){
   })+'</div>';
 }
 function chapterHTML(){
+  if(part.journey){
+    activeKeys=guide.keys(view);
+    return guide.render(view);
+  }
   if(view.tab==='sources')return sourcesHTML();
   const {n,prev,next}=sectionNumbers();
   const count=part.groups.reduce((v,g)=>v+g.nodes.length,0);
@@ -187,14 +223,19 @@ function chapterHTML(){
 function sourceEntry(r,linked=false){
   const label='<span class="ref-no">'+seq(r.num,3)+'</span><span class="ref-title">'+esc(r.title)+'<span class="site">'+esc(r.site)+'</span></span>'+icon('upRight');
   const title=safeExternal(r.url,label,'class="source-link"');
-  const tags=linked?'<div class="citation-tags">'+map(r.uses,k=>navLink('#node/'+k,esc(lib.N[k].name)))+'</div>':'';
+  const tags=linked?'<div class="citation-tags">'+map(r.uses,k=>navLink('#node/'+k,esc(lib.N[k].name)))+
+    (r.sections?'手册增补'+map(r.sections,section=>{
+      const [id,n]=section.split('/');
+      const name=lib.F[id]?.title||lib.domains[id]?.name||lib.eras[id.slice(4)]?.title||lib.routes[id.slice(8)]?.title;
+      return navLink(sectionURL(section),esc(name)+(n?' · 第 '+n+' 组':'')+' ↗');
+    }):'')+'</div>':'';
   return '<li class="reference" '+(linked?'data-tone="'+r.domain+'"':'')+'>'+title+tags+'</li>';
 }
 function sourcesHTML(){
   activeKeys=[];
   return '<div class="chapter-top"><div class="chapter-mark">REFERENCES</div><a class="button" href="output/pdf/agent-evolution.pdf" target="_blank" rel="noopener">'+icon('book')+'打开图册</a></div>'+
      '<h2>'+esc(part.title)+'</h2><p class="lede">论文、规范、项目仓库与官方发布。选择标题查看原文，选择下方的技术名称回到引用它的节点。</p>'+
-     guideLink('index','#supplement','查看手册增补的 10 份资料')+
+     guideLink('index','#supplement','其中 10 份为手册增补资料')+
      '<div class="source-controls"><input id="ref-query" type="search" placeholder="按标题、站点、编号或节点查找" aria-label="筛选资料" value="'+esc(refQuery)+'"><span id="ref-size" role="status"></span></div>'+
      '<div id="ref-results"></div>';
 }
@@ -210,29 +251,31 @@ function showSources(){
   $('#ref-results').innerHTML=rows.length?'<ol class="citations">'+map(rows.slice(from,from+perPage),r=>sourceEntry(r,true))+'</ol>'+nav:'<p class="empty-result">没有匹配的资料，可以换用术语缩写或资料编号。</p>';
 }
 
-function resetCopy(){
-  clearTimeout(feedbackTimer);
-  $('[data-action="share"]').innerHTML=icon('copy')+'复制链接';
+function resetCopy(b=$('#reader [data-action="share"]')){
+  clearTimeout(b.copyTimer);
+  b.innerHTML=icon('copy')+(b.dataset.label||'复制链接');
 }
-async function copyLink(){
-  const b=$('[data-action="share"]');
+async function copyLink(b){
+  const address=focusNode?'#node/'+focusNode:view.path;
+  const href=$('link[rel="canonical"]').href+address;
+  const field=b.closest('.share-row')?.querySelector('input')||$('#link-field input');
   try{
-    await navigator.clipboard.writeText(location.href);
+    await navigator.clipboard.writeText(href);
+    field.parentNode.hidden=true;
     b.innerHTML=icon('tick')+'已复制';
-    status.textContent='节点链接已复制';
+    status.textContent='已复制公开链接';
   }catch{
-    $('#link-field').hidden=false;
-    const field=$('#link-field input');
-    field.value=location.href;field.focus();field.select();
+    field.parentNode.hidden=false;
+    field.value=href;field.focus();field.select();
     b.textContent='链接已选中';
   }
-  clearTimeout(feedbackTimer);feedbackTimer=setTimeout(resetCopy,1900);
+  clearTimeout(b.copyTimer);b.copyTimer=setTimeout(()=>resetCopy(b),1900);
 }
 const drafts=new Map();
 async function fillEssay(n,slot){
   const key=n.family;
   if(!drafts.has(key)){
-    drafts.set(key,fetch(new URL('../data/essays/'+key+'.json',import.meta.url))
+    drafts.set(key,offline?Promise.resolve(offline.essays[key]):fetch('data/essays/'+key+'.json?v=agent2')
       .then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}));
   }
   try{
@@ -250,6 +293,7 @@ async function fillEssay(n,slot){
 }
 function readNode(id){
   const n=lib.N[id],f=lib.F[n.family],e=lib.eras[n.era],ties=lib.pairings[id];
+  const track=lib.trackOf[id];
   const d=lib.domains[f.domain],group=f.groups[n.group];
   const siblings=n.related.filter(k=>!ties.find(b=>b.to===k));
   if(!activeKeys.includes(id))activeKeys=f.nodes.slice();
@@ -258,7 +302,7 @@ function readNode(id){
   $('#reader-prev').disabled=idx===0;
   $('#reader-next').disabled=idx===activeKeys.length-1;
   const relate=b=>'<li>'+navLink('#node/'+b.to,
-    '<span class="relation-type">'+esc(b.relation)+'</span><strong>'+esc(lib.N[b.to].name)+'</strong>'+icon('arrow'))+
+    '<span class="relation-type">'+esc(b.type)+(b.type==='接续'?(b.start===id?' →':' ←'):'')+' · '+esc(b.relation)+'</span><strong>'+esc(lib.N[b.to].name)+'</strong>'+icon('arrow'))+
     '<p>'+esc(b.explain)+'</p></li>';
   const more=(url,type,title)=>navLink(url,'<span>'+type+'</span><b>'+esc(title)+'</b>'+icon('right'));
   const body=$('#entry-body');
@@ -267,6 +311,8 @@ function readNode(id){
     '<div class="reader-path">'+navLink('#topics/'+d.id,esc(d.name))+icon('right')+navLink(familyPath(f),esc(f.title))+'</div>'+
     '<h2 id="entry-title">'+esc(n.name)+'</h2>'+
     '<div class="detail-eyebrow"><span class="tag-dot"></span><time>'+esc(n.date)+'</time><i></i>'+esc(n.kind)+'<i></i>'+esc(group.title)+'</div>'+
+    '<nav class="cross-nav" aria-label="关联阅读">'+navLink('#tree/'+track.id,esc(track.name))+navLink('#lineage/'+id,'看谱系 ↗')+
+    navLink('#case/'+track.case,'主线案例')+navLink('#lab/'+track.case,'实验')+'</nav>'+
     '<section id="entry-prose" aria-busy="true"><p>正在载入短文…</p></section>'+
     '<dl class="entry-keys"><dt>核心机制</dt><dd>'+esc(n.how)+'</dd><dt>适用边界</dt><dd>'+esc(n.limit)+'</dd></dl>'+
     '<div class="continue-reading">'+guideLink(f.id,'#node-'+n.id,'整页阅读')+guideLink(f.id,'#group-'+f.id+'-'+(n.group+1),'本组分析与展望')+'</div>'+
@@ -316,19 +362,32 @@ function drawPage(next){
   const changed=view?.path!==next.path;
   view=next;
   part=lib.chapter(view);
+  if(view.tab==='lab')part.title='实验 · '+labs[view.id].title;
+  if(view.tab==='lineage'&&view.other)part.title+=' × '+lib.N[view.other].name;
   if(changed){currentSourcePage=0;refQuery=''}
   for(const tab of $$('.main-nav a')){
-    if(tab.dataset.section===view.tab)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');
+    if(tab.dataset.section===({topics:'tree',era:'time'}[view.tab]||view.tab))tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');
+  }
+  const track=lib.tracks[view.id]&&['time','tree'].includes(view.tab)?lib.tracks[view.id]:
+    ['lab','case'].includes(view.tab)?lib.trackForCase[view.id]:view.tab==='lineage'?lib.trackOf[view.id]:null;
+  for(const mode of ['case','lab','time','lineage']){
+    const tab=$('.main-nav [data-section="'+mode+'"]');
+    tab.href=!track?hashes[mode]:'#'+mode+'/'+(mode==='time'?track.id:mode==='lineage'?
+      (view.tab==='lineage'?view.id:track.id==='team'?'swarm':track.roots[0]):track.case);
   }
   updateMenu();
   article.innerHTML=chapterHTML();
   if(view.tab==='sources')showSources();
   article.setAttribute('aria-busy','false');
-  lastView=view.path===hashes.era?keyTitle:part.title+' · Agent Atlas';
+  lastView=view.path===hashes.tree?keyTitle:part.title+' · Agent Atlas';
   document.title=lastView;status.textContent=part.title;
 }
 function route(hash,{historyMove=false,initial=false,source=null}={}){
   const dest=lib.parse(hash);
+  if(source?.closest('.time-sheet')){
+    const matrix={href:source.hash,x:$('.turn-scroll').scrollLeft,y:source.getBoundingClientRect().top};
+    history.replaceState({...history.state,matrix},'');
+  }
   if(shelf.open)shelf.close();
   if(find.open)find.close();
   if(dest.tab==='node'){
@@ -350,10 +409,24 @@ function route(hash,{historyMove=false,initial=false,source=null}={}){
   focusNode=null;
   if(!historyMove&&!initial&&dest.path!==location.hash)history.pushState({panel:dest.path},'',dest.path);
   drawPage(dest);
+  const matrix=historyMove&&dest.path===hashes.time&&history.state?.matrix;
+  if(matrix){
+    const cell=$$('.time-sheet a').find(a=>a.hash===matrix.href);
+    if(cell){
+      $('.time-sheet').open=true;
+      $('.turn-scroll').scrollLeft=matrix.x;
+      const y=Math.max($('.mast').clientHeight+8,Math.min(innerHeight-48,matrix.y));
+      window.scrollBy({top:cell.getBoundingClientRect().top-y,behavior:'instant'});
+      cell.focus({preventScroll:true});cell.classList.add('revisited');
+      cell.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+      return;
+    }
+  }
   const top=!hash||hash==='#'||hash==='#home';
-  if(top)window.scrollTo(0,0);
+  if(dest.at)$('#period-'+dest.at)?.scrollIntoView({block:'start'});
+  else if(top)window.scrollTo(0,0);
   else if(hash!=='#reading'||initial)chapterJump();
-  if(!initial)(top?$('.brand'):book).focus({preventScroll:true});
+  if(!initial)(top?$('.brand'):dest.at?$('#period-'+dest.at):book).focus({preventScroll:true});
 }
 function setMode(value){
   if(showDetails===value)return;
@@ -381,33 +454,40 @@ function searchResults(){
   if(suggested){
     info.insertAdjacentHTML('beforeend',navLink('#compare/'+suggested.id,'对照阅读 · '+esc(suggested.title)+icon('arrow')));
   }
-  $('#hits').innerHTML=map(popularResults,k=>{
+  const more=guide.suggestions(q);
+  const additions=q?lib.filterReferences(q).filter(r=>r.sections):[];
+  const items=map(more,item=>navLink(item.url,'<span class="hit-text">'+marked(item.name,q)+'</span><time>'+item.kind+'</time>'+icon('right'),'class="hit journey-hit"'))+
+    map(additions,r=>navLink(sectionURL(r.sections[0]),'<span class="hit-text">'+esc(r.title)+'<small>手册增补 · 前往引用章节</small></span><time>#'+r.num+'</time>'+icon('upRight'),'class="hit journey-hit"'));
+  if(items)info.firstChild.textContent=popularResults.length+' 个节点 · '+(more.length+additions.length)+' 个相关入口';
+  const result=popularResults.map(k=>{
     const n=lib.N[k],f=lib.F[n.family];
     return navLink('#node/'+k,'<span class="tag-dot"></span><span class="hit-text">'+marked(n.name,q)+'<small>'+esc(f.title)+' · '+esc(f.groups[n.group].title)+'</small></span><time>'+esc(n.date)+'</time>'+icon('right'),'class="hit" data-tone="'+f.domain+'"');
   });
+  if(items)result.splice(1,0,items);
+  $('#hits').innerHTML=result.join('');
   $('#hits').scrollTop=0;
 }
 const downloads=[
-  ['output/agent-atlas-reader.html','研读手册','HTML','374 篇短文、分支分析与展望','离线全书'],
-  ['agent-evolution-timeline.png','年代演进长图','PNG','5,310 × 10,605','7.4 MB'],
-  ['agent-evolution.png','技术全景树','PNG','6,090 × 7,710','6.7 MB'],
-  ['output/pdf/agent-evolution.pdf','可跳转图册','PDF','42 页，含书签和资料索引','1.5 MB'],
-  ['agent-evolution.html','离线交互版','HTML','单个文件，浏览器直接打开','343 KB'],
-  ['agent-evolution-timeline.opml','年代思维导图','OPML','按 13 个时期和跨期概念整理','210 KB'],
-  ['agent-evolution.opml','技术思维导图','OPML','按 25 条技术分支整理','214 KB'],
-  ['agent-evolution.md','文字大纲','MD','节点说明、关系和引用','244 KB'],
-  ['data/atlas.json','结构化数据','JSON','节点、分类、联系和资料','410 KB']
+  ['agent-evolution.html','离线交互版','HTML','树、年表、谱系、案例和实验，含概念短文','单文件'],
+  ['output/agent-atlas-reader.html','研读手册','HTML','426 篇短文、272 篇分析与展望','离线全书'],
+  ['output/pdf/agent-evolution.pdf','可跳转图册','PDF','主线、概念、案例与参考索引','含书签'],
+  ['agent-evolution-timeline.png','年代演进长图','PNG','13 个时期与跨期实践','高清'],
+  ['agent-evolution.png','技术全景树','PNG','12 条主线、93 组、426 个节点','高清'],
+  ['agent-evolution-timeline.opml','年代思维导图','OPML','按时期整理全部节点','年表'],
+  ['agent-evolution.opml','技术思维导图','OPML','按十二条主线整理','主线'],
+  ['agent-evolution.md','文字大纲','MD','主线、节点说明、关系和引用','大纲'],
+  ['data/atlas.json','结构化数据','JSON','节点、分类、联系、转折点和案例','索引']
 ];
 function displayShelf(kind){
   const about=kind==='about';
   $('#shelf-title').textContent=about?'编选说明':'下载图谱';
   const smallLink=(file,label)=>'<a href="'+file+'" target="_blank" rel="noopener">'+label+icon('upRight')+'</a>';
   $('#shelf-body').innerHTML=about?
-    '<div class="explanation"><h3>这棵树怎样读</h3><p>年代演进展示同一时期出现或受到关注的不同方案。技术分支按用途归类，概念对照从共同问题出发，区分控制权、状态与反馈的差别。</p>'+
+    '<div class="explanation"><h3>这棵树怎样读</h3><p>十二条主线按行动中的问题组织。年表从中选出 100 个技术转折点，另附完整年代树。谱系按有解释的联系寻找阅读路径。案例和实验可以换条件重做，所有数字都是教学演算。</p>'+
     '<h3>研读手册</h3><p>从任意节点阅读概念短文与示例，或沿章节查阅分支进展。例子用于教学，个人判断与 2027–2028 年预测均有单独标注。</p><h3>时间与范围</h3><p>资料截至 2026 年 12 月 28 日。13 个时期按技术问题归纳，重点是大模型智能体，并回溯经典控制、规划和分布式智能。</p>'+
-    '<p>313 个日期对应所引论文、系统公告、公开版本或案例，可能晚于概念首次提出的时间。61 个持续维护的项目、通用构型和实践归入跨期类别。</p>'+
-    '<h3>树枝与联系</h3><p>五条主干分别表示决策基础、单体能力、组织协作、能力应用与运行治理。同一节点在每棵分类树中各出现一次。直接继承需要明确的来源支持，关联阅读也包括并行方法与反例。</p>'+
-    '<h3>原始资料</h3><p>图谱 001–432 号资料与 PDF 图册一致，研读手册另附 433–442 号增补资料。厂商资料用于说明已有实现，判断性能还要看任务条件、成本与评测设置。</p>'+
+    '<p>365 个节点的日期对应所引论文、系统公告、公开版本或案例，可能晚于概念首次提出的时间。61 个持续维护的项目、通用构型和实践归入跨期类别。</p>'+
+    '<h3>树枝与联系</h3><p>保留的五类索引分别表示决策基础、单体能力、组织协作、能力应用与运行治理。同一节点在每棵分类树中各出现一次。直接继承需要明确的来源支持，关联阅读也包括并行方法与反例。</p>'+
+    '<h3>原始资料</h3><p>001–432 沿用原编号，433–442 用于手册，443–494 是本次补充的文献。编号与图册一致。厂商资料用于说明已有实现，判断性能还要看任务条件、成本与评测设置。</p>'+
     '<div class="related">'+smallLink('https://github.com/binary-1024/agent-evolution','GitHub 仓库')+smallLink('https://github.com/binary-1024/agent-evolution/issues/new','提交勘误')+'</div></div>':
     '<a class="cta" download href="output/agent-evolution-bundle.zip"><span><b>下载图谱与研读手册</b><small>ZIP · 含原图、图册、离线交互版和研读全书</small></span>'+icon('download')+'</a>'+
     '<ul class="shelf-list">'+map(downloads,([file,label,type,desc,size])=>
@@ -427,7 +507,7 @@ function clickAction(action,button){
     case 'list':setMode(true);break;
     case 'tree':setMode(false);break;
     case 'close':closePanel(button.closest('dialog'));break;
-    case 'share':copyLink();break;
+    case 'share':copyLink(button);break;
     case 'about':case 'download':displayShelf(action);break;
     case 'next':case 'previous':{
       const id=activeKeys[activeKeys.indexOf(focusNode)+(action==='next'?1:-1)];
@@ -443,10 +523,19 @@ function clickAction(action,button){
   }
 }
 function wire(){
+  guide.wire(article,()=>view,route,path=>{
+    const share=$('.share-row',article);
+    if(share){
+      share.querySelector('label').hidden=true;
+      resetCopy(share.querySelector('button'));
+    }
+    view=lib.parse(path);
+    history.replaceState({panel:view.path},'',view.path);
+  },chapterJump);
   window.addEventListener('popstate',()=>route(location.hash,{historyMove:true}));
   article.addEventListener('toggle',e=>{
     if(e.target.matches('.full-tree details')){
-      $('.fold-tree').textContent=$('.full-tree details[open]')?'收起全部主干':'展开全部主干';
+      $('.fold-tree').textContent=($('.full-tree details[open]')?'收起':'展开')+'全部'+(view.tab==='tree'?'主线':'主干');
     }
   },true);
   document.addEventListener('click',e=>{
@@ -499,9 +588,14 @@ function wire(){
   if('scrollRestoration'in history)history.scrollRestoration='manual';
 }
 async function start(){
-  const response=await fetch(new URL('../data/atlas.json',import.meta.url));
-  if(!response.ok)throw new Error('Data request failed ('+response.status+')');
-  db=await response.json();lib=catalogue(db);
+  if(offline)db=offline.db;
+  else{
+    const response=await fetch('data/atlas.json?v=agent2');
+    if(!response.ok)throw new Error('Data request failed ('+response.status+')');
+    db=await response.json();
+  }
+  lib=catalogue(db);
+  guide=journeys(db,lib,{woods,navControls,icon,guideLink});
   stamp();wire();route(location.hash,{initial:true});
 }
 start().catch(error=>{

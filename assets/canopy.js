@@ -1,4 +1,4 @@
-// Five boughs, one fork per topic and subgroup, one terminal per indexed entry.
+// Twelve coloured limbs share a trunk. The five dark strokes are the scaffolding of the illustration.
 export const palette = {
   base: '#35675b',
   action: '#78834a',
@@ -6,17 +6,28 @@ export const palette = {
   build: '#36717a',
   ops: '#a47a32'
 };
-const shapes = [
-  {fork:[182,222],path:'M330 267 C295 238 256 250 223 234 S194 224 182 222',
-    tips: [[54,230],[91,167],[119,231],[146,144],[171,196]]},
-  {fork:[250,164],path:'M336 250 C314 207 283 220 266 187 Q259 171 250 164',
-    tips: [[157,105],[204,148],[216,73],[256,103],[274,163]]},
-  {fork:[343,135],path:'M340 218 C346 187 330 166 343 135',
-    tips: [[291,52],[318,105],[360,42],[402,72],[387,147]]},
-  {fork:[453,180],path:'M345 256 C364 212 397 231 426 200 Q445 178 453 180',
-    tips: [[441,124],[461,63],[492,122],[542,99],[540,163]]},
-  {fork:[522,226],path:'M349 268 C389 237 439 262 472 242 S507 231 522 226',
-    tips: [[484,221],[563,232],[608,158],[605,211],[659,243]]}
+const spines=[
+  'M330 267 C295 238 256 250 223 234 S194 224 182 222',
+  'M336 250 C314 207 283 220 266 187 Q259 171 250 164',
+  'M340 218 C346 187 330 166 343 135',
+  'M345 256 C364 212 397 231 426 200 Q445 178 453 180',
+  'M349 268 C389 237 439 262 472 242 S507 231 522 226'
+];
+// Inner fork, outer fork, number, then a fan of twigs. Split large clusters
+// into several fans to keep each terminal legible at the same scale.
+const shapes=[
+  [[182,222],[130,232],[30,275],[58,229],[107,251]],
+  [[182,222],[147,189],[28,151],[79,161],[132,150]],
+  [[250,164],[210,166],[100,91],[156,95],[190,141]],
+  [[250,164],[242,118],[188,31],[218,71],[253,104],[277,150]],
+  [[343,135],[319,122],[295,16],[286,56],[323,90]],
+  [[343,135],[358,98],[403,16],[351,46],[402,71]],
+  [[343,145],[380,151],[383,208],[375,123],[428,131],[418,174]],
+  [[453,180],[471,115],[509,32],[470,73],[497,117]],
+  [[453,180],[494,165],[561,172],[530,145]],
+  [[522,226],[494,222],[452,289],[465,218]],
+  [[522,226],[585,188],[645,87],[557,90],[607,137],[574,206],[640,194]],
+  [[522,226],[580,251],[683,282],[594,251],[657,244]]
 ];
 const num = n => Number(n.toFixed(1));
 const point = p => num(p[0])+' '+num(p[1]);
@@ -57,36 +68,37 @@ export function canopy(db,interactive=true){
   const shade='#2c5346',paper='#f8f7f1';
   const taken=[];
   const axis=[343,302];
-  let svg='<svg class="canopy" viewBox="0 0 714 326" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round" role="group" aria-label="智能体技术树，五条主干分别通向五类技术">'+guides();
-  let branches='';
+  let svg='<svg class="canopy" viewBox="0 0 714 326" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round" role="group" aria-label="智能体演进树，十二条主线，每个叶点对应一篇短文">'+guides();
+  let branches=spines.map(d=>path(d,shade,3.3)+path(d,paper,.5,.5)).join('');
   function branch(a,b,bend,w,color,strength){
     const az=angle(a,b),d=norm(a,b);
     const pt=polar(lerp(a,b,.33),az+Math.PI*.5,d*bend);
     const end=polar(lerp(a,b,.67),az+Math.PI*.5,d*bend*.45);
     return path('M'+point(a)+' C'+point(pt)+' '+point(end)+' '+point(b),color,w,strength);
   }
-  db.domains.forEach((domain,i)=>{
-    const shape=shapes[i],color=palette[domain.id];
+  db.tracks.forEach((track,i)=>{
+    const [origin,fork,label,...tips]=shapes[i],color=palette[track.tone];
     const tag=interactive?'a':'g';
-    const href=interactive?' href="#topics/'+domain.id+'" aria-label="'+safe(domain.name)+'，浏览这条主干"':'';
-    const count=domain.families.reduce((t,k)=>t+db.families[k].nodes.length,0);
-    branches+='<'+tag+href+' class="canopy-group" data-bough="'+domain.id+'"><title>'+safe(domain.name)+' · '+count+' 个节点</title>';
+    const href=interactive?' href="#tree/'+track.id+'" aria-label="'+safe(track.name)+'，打开主线"':'';
+    const groups=track.groups.map(([f,j])=>db.families[f].groups[j]);
+    const count=groups.reduce((t,g)=>t+g.nodes.length,0);
+    branches+='<'+tag+href+' class="canopy-group" data-bough="'+track.id+'"><title>'+safe(track.name)+' · '+count+' 个节点</title>';
     let wood='',small='',buds='';
     if(interactive){
-      for(const tip of shape.tips)wood+=dot(tip,39,'transparent');
-      wood+=path(shape.path,'transparent',17);
+      for(const tip of tips)wood+=dot(tip,34,'transparent');
+      wood+=branch(origin,fork,0,14,'transparent',1);
     }
-    wood+=path(shape.path,shade,3.3)+path(shape.path,paper,.5,.45);
-    domain.families.forEach((id,j)=>{
-      const f=db.families[id],tip=shape.tips[j];
+    wood+=branch(origin,fork,(rng()-.5)*.45,2.55,shade,.92);
+    tips.forEach((tip,j)=>{
+      const a=fork;
+      const parts=groups.slice(Math.floor(j*groups.length/tips.length),Math.floor((j+1)*groups.length/tips.length));
       const theta=angle(axis,tip);
-      const a=shape.fork;
       const corner=(rng()-.5)*.54;
       const stem=polar(tip,theta+Math.PI,8);
       wood+=branch(a,stem,corner,1.9,shade,.92);
       wood+=dot(stem,2,paper,shade,.9);
-      const total=f.groups.length;
-      f.groups.forEach((group,k)=>{
+      const total=parts.length;
+      parts.forEach((group,k)=>{
         const phi=theta+(k-(total-1)/2)*(total===4?.86:1.22)+(rng()-.5)*.44;
         const twig=polar(stem,phi,8+rng()*12);
         small+=branch(stem,twig,(rng()-.5)*.28,1.2,shade,.88);
@@ -97,7 +109,7 @@ export function canopy(db,interactive=true){
           const r=1.85+rng()*1.85;
           for(let v=0;v<12;v++){
             const best=polar(twig,alpha+(rng()-.5)*.64,10+rng()*21);
-            if(best[1]<8||best[0]<10||best[0]>704)continue;
+            if(best[1]<7||best[1]>284||shapes.some(p=>norm(p[2],best)<17)||best[0]<10||best[0]>704)continue;
             const space=taken.reduce((m,t)=>Math.min(m,norm(t.p,best)-t.r-r),20);
             const score=Math.min(5,space)-v*.17;
             if(score>merit){merit=score;final=best}
@@ -111,7 +123,11 @@ export function canopy(db,interactive=true){
         });
       });
     });
-    branches+=wood+small+dot(shape.fork,3.4,paper,shade,1.4)+buds+'</'+tag+'>';
+    const number=String(i+1).padStart(2,'0');
+    const key='<g class="art-key" transform="translate('+point(label)+')">'+dot([0,0],13,paper,color,.9)+
+      '<text y="5" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="'+color+'">'+number+'</text></g>';
+    branches+=wood+small+dot(fork,3.4,paper,shade,1.4)+buds+key+'</'+tag+'>';
+
   });
   return svg+branches+trunk()+'</svg>';
 }
