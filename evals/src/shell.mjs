@@ -1,15 +1,16 @@
 import {readFileSync} from 'node:fs';
 import '../../models/assets/views.js';
+import '../assets/designs.js';
 const root=new URL('../',import.meta.url);
 const read=path=>readFileSync(new URL(path,root),'utf8');
 export const url='https://binary-1024.github.io/agent-evolution/evals/';
 const title='Agent 评测与验证图谱';
 const desc='怎样证明一次任务做对了，又怎样判断一套智能体能否可靠交付？沿着任务契约、执行轨迹、裁判质量、场景基准与上线决策阅读、演算，亲手核对证据。';
-const nav=[['tree','评测树','树'],['case','案例判读','案例'],['work','工作台','验收'],['bench','基准选读','基准'],['time','年代'],['tour','路线'],['map','关联图','关联'],['compare','对照'],['lab','实验'],['sources','资料']];
+const nav=[['tree','评测树','树'],['design','评测设计','设计'],['case','案例判读','案例'],['work','工作台','验收'],['bench','基准选读','基准'],['time','演进年表','年表'],['tour','路线'],['map','关联图','关联'],['compare','对照'],['lab','实验'],['sources','资料']];
 const shared='../models/assets/';
-const styles=[shared+'style.css','assets/evals.css'];
+const styles=[shared+'style.css','assets/evals.css','assets/designs.css'];
 const common=[shared+'menu.js'];
-const scripts=[shared+'views.js',shared+'graph.js','kit/checks.js','assets/workbench.js','assets/labs.js','assets/extension.js',shared+'site.js'];
+const scripts=[shared+'views.js',shared+'graph.js','kit/checks.js','assets/workbench.js','assets/labs.js','assets/designs.js','assets/extension.js',shared+'site.js'];
 export const inputs=[...common,...scripts,shared+'book.js',...styles,'assets/mark.svg','assets/title.woff2','src/shell.mjs','../assets/fonts/reader.woff2','../assets/fonts/reader-it.woff2'];
 function offlineStyle(){
   const license=['newsreader','notoserifsc'].map(k=>read('../assets/fonts/'+k+'-OFL.txt').trim().replace(/[ \t]+$/gm,'')).join('\n\n');
@@ -45,13 +46,15 @@ function plate(db){
   </figure>`;
 }
 export function render(db,format='atlas',chapter=null,version='1'){
-  const {escape:h,book,go,indexPaper,paperChapter,icon}=globalThis.modelViews(db,format);
+  const ui=globalThis.modelViews(db,format);
+  const {escape:h,book,go,indexPaper,paperChapter,icon}=ui;
+  const guide=chapter?.id==='design';
   const paper=format==='paper', offline=format==='offline';
   const home=paper?'../index.html':offline?'#tree':'./';
   const prefix=paper?'../':'', base=offline?new URL('../',url).href:prefix+'../';
   const canonical=url+(paper?'read/'+(chapter?.id||'index')+'.html':'');
   const name=chapter?chapter.title:paper?title+' · 研读手册':title;
-  const summary=chapter?chapter.question+chapter.core:desc;
+  const summary=guide?chapter.question:chapter?chapter.question+chapter.core:desc;
   const js=common.concat(paper?[shared+'book.js']:scripts);
   const inject=offline?`<script id="offline-db" type="application/json">${JSON.stringify(db).replaceAll('<','\\u003c')}</script>`+js.map(f=>'<script>'+read(f)+'</script>').join('\n'):
       js.map(f=>`<script defer src="${prefix+f}?v=${version}"></script>`).join('\n');
@@ -84,10 +87,13 @@ ${offline?`<a class="primary" href="${url}">在线版 ${icon('jump',15)}</a>`:pa
 </div></header>
 <main class="wrap">${paper?'':`<section id="intro"><div class="intro-copy">
 <div class="eyebrow">VOL. 03<i></i><a class="companion" href="${base}">Agent 演进树 ↗</a><a class="companion" href="${base}ai/">人工智能图谱 ↗</a></div>
-<h1><i>Agent</i> 评测与验证</h1><p>怎样证明一次任务做对了？<br>从一次通过，到可以放心交付，还差什么？</p>
-<nav class="stats" aria-label="图谱统计">${link('#tree',db.domains.length,'条主线')+link('#tree/all',db.nodes.length,'个概念')+link('#case',db.trials.length,'条记录')+link('#sources',db.sources.length,'份资料')}</nav>
-</div>${plate(db)}</section>`}
-<div id="content" tabindex="-1">${paper?(chapter?paperChapter(chapter):indexPaper()):`<section class="loading"><h2>从一次验收到长期可靠</h2><p>${desc}</p><p><a href="${book()}" class="inline">直接阅读研读手册 ${icon('arrow')}</a></p></section>`}</div></main>
+<h1><i>Agent</i> 评测与验证</h1><p>净额都是 80 元，两次退款都办对了吗？<br>从一条流水，追到一次上线决定。</p>
+<nav class="stats" aria-label="图谱统计">${link('#tree/all',db.nodes.length,'个概念')+link('#design',db.designs.length,'份设计')+link('#bench',db.benchmarks.length,'项基准')+link('#sources',db.sources.length,'份资料')}</nav>
+</div>${plate(db)}
+<nav class="front-routes" aria-label="动手评测">
+${[['design','选一个场景','从十二份评测设计开始'],['design/voice','先判一通电话','打断后多久才停声？'],['time','追溯方法','对读两条评测史'],['work/plan','审查一次发布','总分提高了，能放行吗？']].map(([id,a,b],j)=>`<a href="#${id}"><small>${String(j+1).padStart(2,'0')}</small><div><strong>${a}</strong><span>${b}</span></div>${icon('arrow',16)}</a>`).join('')}
+</nav></section>`}
+<div id="content" tabindex="-1">${paper?(guide?globalThis.evalDesigns(db,ui,format).handbook():chapter?paperChapter(chapter):indexPaper()):`<section class="loading"><h2>从一次验收到长期可靠</h2><p>${desc}</p><p><a href="${book()}" class="inline">直接阅读研读手册 ${icon('arrow')}</a></p></section>`}</div></main>
 <footer class="wrap"><div><a href="${home}">Eval Atlas</a>　选材截至 ${db.asOf.replaceAll('-','.')}</div>
 <nav><a href="${go('about')}">编选说明</a><a href="${base}">Agent 册 ↗</a><a href="${base}ai/">人工智能册 ↗</a><a href="https://github.com/binary-1024/agent-evolution/tree/main/evals" target="_blank" rel="noopener">GitHub ↗</a><button data-action="top">回到顶部 ↑</button></nav></footer>
 ${paper?'':`<dialog class="drawer" id="drawer" aria-labelledby="essay-title"><div class="drawer-head"></div><div class="drawer-body" tabindex="-1" autofocus></div><div class="notice" role="status" aria-live="polite"></div></dialog>

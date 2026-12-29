@@ -1,16 +1,17 @@
 {
-  "evals/data/atlas.json": "bedf5856ba4764e9f12ce2284e057bf2419fd93e99b11b485f4470635d7a1847",
-  "evals/src/shell.mjs": "3601a6a2614174e0f6d63fa627105eca972d95d403553df9ff19c24fa8f336a1",
-  "evals/assets/evals.css": "0d184bd3734cd75f232eddd46677fbef19b64afe4d116fb85608f4866d2b601d",
+  "evals/data/atlas.json": "7d300356fb17caec270faf9e2347754ec2c5e8f5eb4fee8c732ef7313600e8b6",
+  "evals/src/shell.mjs": "40f64dca513b8216e10f8cf6f091b13cf360e4212413f5fb4386e10fcf01dace",
+  "evals/assets/evals.css": "668fa7d8e9a52bcd473872b608e23c86602b3fc3af7a911a3bb37828d770dc57",
+  "evals/assets/designs.css": "f339e6964f58ee57eb11f609bdf0b03a05c844066c713b724ec7428b85fa4add",
   "evals/assets/mark.svg": "d7910545a453ff0ec5b952b80a5deb1b075f248a6f2ab44285ee999ec64ca0f0",
   "models/assets/style.css": "9f6bd266305bec89a8d017553277b84080f3852479cf73c37b53912e13b87855",
-  "evals/assets/title.woff2": "a908a8c18d36425831bce62f22c0d0693424b034382bf3dd034fd1c36042e5fc",
+  "evals/assets/title.woff2": "cb7909bf208a9d7e8a3cd8affd18b6d6046000d8247380687239e62e80ddf2a2",
   "scripts/models/art.py": "3f204ba5f40621a2ba600bd92c21606dde0c17d27ac794671cf21c4dd9c7b104",
-  "scripts/models/fonts.py": "abc387d6f5e578a3d4377dee1e9a6d7af8c56400172804f55e531648a6ef9a34",
+  "scripts/models/fonts.py": "98636f81bc6d49d4af2351c066c0a40c348cadca34141f3d2509a15676fca85a",
   "scripts/models/posters.py": "f58bac98bf2127efdf65567caf94fdc56d332bf9e27ee2941c0a0a3584425164",
-  "scripts/models/book.py": "4f9500ca2762c1756eddcd8b560ddc88172b2c4105cd539c3839f61dc5b34252",
-  "output/pdf/eval-atlas.pdf": "2b90435a2f1931aa12c1569d41f838afb5fdb1d66be211ab38df871c59be67d0",
-  "evals/assets/cover.png": "9f5d10f59e5087bb0ca8d8f81c20de738baf34e12ca125d4dd6ff2b3d70195de",
-  "evals/downloads/tree.png": "79d01912f1c44360afb3d5b2c651482b1b7bc8ddb0c697d1ea5a64b75ada7664",
-  "evals/downloads/timeline.png": "d9d069ce1f05985d1122cda00b8557318a5e553cc79d493bfaf96b2e2bf2bc8c"
+  "scripts/models/book.py": "5a79b4eea2aedcdd8e19ce268ff8ca49328ffef5915361edfeb5d7274ba4da3c",
+  "output/pdf/eval-atlas.pdf": "932217b561aba925fa675b5dedea0b1be5b5baab29e92a7cf65ed7f28149b207",
+  "evals/assets/cover.png": "90f76889b268bc8e8e392f51f0521ba091387b066658a7e9c739e077f5bdf46e",
+  "evals/downloads/tree.png": "95bb27378d5d9b7f0810829b2a1db366820d70f22be1cf0a6fa501d06b17f4c5",
+  "evals/downloads/timeline.png": "a947e687ceaefe9e7592d386d2a360dacc2b81c94f9f1746eb851ebc2eaca9d5"
 }

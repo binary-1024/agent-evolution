@@ -274,15 +274,15 @@
 .pair-stats b{font:600 25px/1.4 var(--serif)}
 #pair-list{margin:9px 0 19px}
 .pair-entry{border-top:1px solid var(--hair)}
-.pair-entry summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,.55fr) 76px auto;gap:8px 16px;align-items:center;overflow-wrap:anywhere;color:var(--blue);font-size:14px;padding:12px 4px}
+.pair-entry>summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,.55fr) 76px auto;gap:8px 16px;align-items:center;overflow-wrap:anywhere;color:var(--blue);font-size:14px;padding:12px 4px}
 .pair-states{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}
-.pair-entry summary b{font-weight:500}
+.pair-entry>summary b{font-weight:500}
 .pair-key small{color:var(--muted);margin-left:12px}
 .pair-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;font-size:14px;padding:0 6px 12px}
 #paired .page-tools[hidden]{display:none}
 @media(max-width:710px){
  .pair-stats button{flex-direction:column-reverse;gap:2px;font-size:13px}
- .pair-entry summary{grid-template-columns:1fr auto auto;gap:7px 10px}
+ .pair-entry>summary{grid-template-columns:1fr auto auto;gap:7px 10px}
  .pair-key{grid-column:1/-1;display:block}
  .pair-evidence{display:block}
 }
@@ -292,3 +292,42 @@
 #input-panel .code-details{border-bottom:0;margin:11px 0 0}
 .work-start{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin:-7px 0 17px}
 .work-start .inline[hidden]{display:none}
+/* Predeclared suites and independent review. */
+#decision,#local-audit{margin:24px 0 35px;color:var(--ink);overflow-wrap:anywhere}
+#decision p,#local-audit p,#optional-inputs>p{font-size:14px;color:var(--muted);line-height:1.75;margin:10px 0 14px}
+#decision .decision-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--blue);border-top:1.5px solid currentColor;padding:14px 0 0;margin-top:20px;font-size:14px}
+.decision-head strong{font:600 25px/1.32 var(--serif)}
+[data-status="blocked"] .slice-decision,[data-verdict="blocked"] .decision-head strong{color:var(--rust)}
+[data-status="incomplete"] .slice-decision,[data-verdict="incomplete"] .decision-head strong{color:var(--amber)}
+[data-status="review"] .slice-decision,[data-verdict="review"] .decision-head strong{color:var(--green)}
+.stage-nav,.gate-roll{display:flex;flex-wrap:wrap;gap:9px 25px;font-size:14px;line-height:1.9}
+.stage-nav{color:var(--blue);border-bottom:1px solid var(--hair)}
+.stage-nav a{padding:3px 0;border-bottom:2px solid transparent}
+.stage-nav b{font:12px var(--mono);margin-right:6px}
+.stage-nav a[aria-current],.stage-nav a:hover{border-color:var(--blue);font-weight:600}
+.gate-roll{padding:12px 14px;background:var(--pale);font-size:13px;color:var(--muted)}
+.gate-roll b{font:600 18px var(--serif);color:var(--blue)}
+.slices button{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,.65fr) 104px;gap:10px;width:100%;align-items:center;border-bottom:1px solid var(--hair);text-align:left;padding:13px 6px;font-size:14px;line-height:1.6;color:var(--ink)}
+.slices button:hover{background-color:var(--pale)}
+.slices button strong,.slices button b{font-weight:600}
+.slices button strong{color:var(--blue);font-size:16px}
+.slices small{display:block;color:var(--muted);font-size:12.5px}
+.slice-decision{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.raw-event summary{display:flex;padding:5px 0;font-size:13px;border:0}
+.raw-event pre{max-height:270px;overflow:auto;background:var(--pale);padding:12px;font:12px/1.6 var(--mono)}
+.pair-evidence>div{min-width:0;overflow-wrap:anywhere}
+#local-audit table{border-collapse:collapse;width:100%;text-align:center;font-size:14px}
+#local-audit caption{font-size:13px;color:var(--muted);padding:8px 0;text-align:left}
+#local-audit :is(td,th){border:1px solid var(--rule);padding:9px 2px;font-weight:500}
+#local-audit .hit{color:var(--green);background:#e6efea}
+#local-audit .miss{color:var(--rust);background:#f5e6db}
+#local-audit li{margin-left:22px;font-size:14px}
+#optional-inputs .editor textarea{min-height:125px}
+@media(max-width:720px){
+ .slices button{grid-template-columns:1fr auto;gap:5px 9px}
+ .slices button span:first-child{grid-column:1/-1}
+ .slices small{font-size:12px}
+ .gate-roll,.stage-nav{column-gap:13px;row-gap:1px}
+ .stage-nav a{font-size:13px}
+ .stage-nav b{font-size:11px;margin-right:3px}
+}

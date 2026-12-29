@@ -149,6 +149,7 @@
       <div class="scene"><h5>举个例子</h5><p>你告诉助手“给我食谱时用克，不用杯”。以后问面包配方，系统可以按克列用量。某次替朋友换算成杯，只是这次的临时要求。若它把临时例外覆盖成永久偏好，下次就需要纠正。</p></div>
       <dl><dt>核心机制</dt><dd>允许后续对话利用先前记住的偏好，并提供查看与删除等控制。</dd><dt>适用边界</dt><dd>产品记忆与模型训练权重的更新机制不同。这里取初版公告时间。</dd></dl>
       <aside class="related"><span>接着读</span><a href="memory.html#node-memoryoa">ChatGPT Dreaming 后台综合</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/replication.html#node-access-life">逐时刻的记忆授权 ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-memory">记忆与知识</a>
       <a href="../#lineage/chatmemory">技术谱系 ↗</a><a href="../#case/address">案例 ↗</a><a href="../#lab/address">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>128</i><a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/" target="_blank" rel="noopener noreferrer">Memory and new controls for ChatGPT <small>openai.com ↗</small></a></li></ol></details>
@@ -213,7 +214,7 @@
       <div class="scene"><h5>举个例子</h5><p>用户先说养了一只猫，后来又领养一只。问现在几只，需要合并记录。问第二只的生日，若从未讲过，可靠答案应承认不知道。调试时再追查相关片段有没有被写入、找回和正确阅读。</p></div>
       <dl><dt>核心机制</dt><dd>分别考查提取、跨会话推理、时间、知识更新和信息不足时的弃答。</dd><dt>适用边界</dt><dd>失败可能发生在写入、召回或读取任一环节，应逐段定位。</dd></dl>
       <aside class="related"><span>接着读</span><a href="memory.html#node-semantic">语义记忆</a><a href="memory.html#node-episodic">情景记忆</a></aside>
-      <aside class="related"><span>评测册</span><a href="../evals/read/memory.html#node-longmem">五类长期记忆题 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/memory.html#node-longmem">五类长期记忆题 ↗</a><a href="../evals/read/replication.html#node-selective-forgetting">选择性遗忘的双向验收 ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-memory">记忆与知识</a>
       <a href="../#lineage/longmem">技术谱系 ↗</a><a href="../#case/address">案例 ↗</a><a href="../#lab/address">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>132</i><a href="https://arxiv.org/abs/2410.10813" target="_blank" rel="noopener noreferrer">LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory <small>arXiv 2410.10813 ↗</small></a></li></ol></details>

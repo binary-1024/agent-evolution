@@ -312,9 +312,57 @@
         reason.length?reason.join('。')+'。':'本例的两项检查都通过，只支持在已验证的范围内试点。',
         {lo,upper,outcome},bars(['核心通过',good/100],['核心待核',unknown/100],['核心失败',(100-good-unknown)/100]));
     });
+  add('item','一题能区分谁','同一道题移到高手组，能提供同样多的信息吗？','item-response item-info discrimination mini-suite',
+    '教学模型只设一条能力轴。横轴是能力位置，实线表示通过概率，虚线表示相对本题峰值的信息量。竖线标出当前系统。能力和题目难度共用 1 至 9 的示意刻度。',
+    '初始位置正好对准题目难度。把能力移到右端，通过几乎没有悬念，试题反而很难区分附近的两个系统。',
+    '假定二参数逻辑模型成立，未用真实系统拟合。相对信息按每题自身峰值缩放，比较不同区分参数时请读绝对值。信息量不代表业务风险。',
+    {ability:['系统能力',1,9,1,5],level:['试题难度',1,9,1,5],slope:['区分参数',.5,3,.1,1.5]},{ability:9},({ability,level,slope})=>{
+      const prob=x=>1/(1+Math.exp(slope*(level-x)));
+      const p=prob(ability),info=slope**2*p*(1-p),peak=slope**2/4;
+      const points=Array.from({length:9},(_,j)=>prob(j+1));
+      return score([['通过概率',pct(p)],['信息量',num(info,5)],['占本题峰值',pct(info/peak)]],
+        ['p = 1 ÷ (1 + exp(区分参数 × (难度 − 能力)))','单题信息量 = 区分参数² × p × (1 − p)'],
+        ability===level?'此处通过与失败机会相同，信息量达到本题峰值。':'移近题目难度，观察信息量是否增加。把区分参数调大，比较转折区域的宽窄。',
+        {p,info,peak},curves([points,points.map(v=>4*v*(1-v))],ability,9,'能力位置　/　实线为通过概率，虚线为相对信息量'));
+    });
+  add('silence','停了生成，听筒还在响','用户打断后，实际还听了多少毫秒？','playout response-window event-clock prefix',
+    '以用户打断为零点。服务端停止以后，听筒继续播放缓冲中的尾音。只拿到截止时刻以前的一段录音时，不允许借用后来才会看到的静音证据。',
+    '服务器在第 120 毫秒停止，尾音又播了 180 毫秒，刚好到线。多放一毫秒，判定就从满足变成超时。再把观察缩到 200 毫秒，试试能否仍然断言超时。',
+    '采用同一可信时钟，完整记录截至观察终点，截止点算在允许区间内。假定缓冲从停止生成后连续播放。实际通话还有检测误差和回声。',
+    {stop:['停止生成',0,500,1,120,' ms'],buffer:['继续播放',0,500,1,180,' ms'],deadline:['停声期限',1,1000,1,300,' ms'],end:['观察至',0,1000,1,700,' ms']},{buffer:181},({stop,buffer,deadline,end})=>{
+      const actual=stop+buffer,seen=actual<=end,result=seen&&actual<=deadline?'满足':end>=deadline?'超时':'待核';
+      const top=Math.max(1,deadline,end,actual);
+      return score([['设定停声',actual+' ms'],['已见静音',seen?'是':'否'],['判定',result]],
+        ['设定停声时刻 = 停止生成 + 继续播放','仅在停声时刻 ≤ 观察终点时可见静音'],
+        result==='待核'?'录音先结束，静音与期限都还没到。':result==='满足'?'观察到了限时内的静音，算上端点也合格。':'完整录音已覆盖截止点，届时尚未停声。',
+        {actual,seen,result},bars(['停止生成',stop/top,stop+' ms'],['实际停声',actual/top,actual+' ms'],['截止',deadline/top,deadline+' ms'],['观察至',end/top,end+' ms']));
+    });
+  add('audit-share','抽到的错占多少','高风险单全查，普通单只抽几件，能直接合在一起算吗？','inclusion effective-n audit-floor mar',
+    '一百张普通单中简单随机抽一部分，另十张高风险单全部审阅。以入样概率倒数加权，估计全体一百一十张的错误比例。改变抽样件数时也要核对填入的错误件数。',
+    '初始样本里二十张单有六张错。两张普通错单各代表十张，四张高风险错单各代表一张。对照把普通单全部查完，比例相同，权重集中带来的折损消失。',
+    '教学数据假设各层人数已知，抽中者全部获得准确标注。有效样本量仅描述权重集中，不提供抽样方差或置信区间。',
+    {sample:['普通单抽查数',1,100,1,10],mistakes:['抽中普通单的错误数',0,'sample',1,2],high:['高风险错单 / 10',0,10,1,4]},{sample:100,mistakes:20},({sample,mistakes,high})=>{
+      const w=100/sample,raw=(mistakes+high)/(sample+10),adjusted=(mistakes*w+high)/110,eff=110**2/(sample*w**2+10);
+      return score([['受检错误率',pct(raw)],['总体估计',pct(adjusted)],['有效样本量',num(eff)]],
+        ['普通单权重 = 100 ÷ 抽查数','总体估计 = (普通错单 × 权重 + 高风险错单) ÷ 110','有效样本量 = 权重和² ÷ 权重平方和'],
+        '每件被抽中的普通单代表约 '+num(w)+' 张，高风险单各代表一张。'+(sample===100?'本次已经查完所有单据。':'只有按已知概率入样，才有这样的解释。'),
+        {w,raw,adjusted,eff},bars(['受检单',raw],['总体估计',adjusted],['普通单',mistakes/sample],['高风险单',high/10]));
+    });
+  add('absent','同时消失的两份成绩','哪一组试验在新旧两张成绩单上都找不到？','manifest bounds critical tipping',
+    '先放入两版都完成且有明确判定的样本，再加上两版都没有回传的实例。每组已知改善记加一，退化记减一，未决组补齐后对净差的贡献介于负一与正一。',
+    '十组已判里五组改善、两组退化。若另有两组双边漏跑，最坏仍净多一组。双边漏跑增至四组，差值就可能反向。此处没有单边缺失，和完整发布演练的分母不同。',
+    '不使用统计推断，只列固定排程上的逻辑边界。每组可取的结果独立于其他约束。即使范围完全为正，也不能抵消一项必过题失败。',
+    {n:['已判配对',1,100,1,10],gain:['其中改善',0,'n',1,5],loss:['其中退化',0,s=>s.n-s.gain,1,2],missing:['双边漏跑',0,100,1,2]},{missing:4},({n,gain,loss,missing})=>{
+      const total=n+missing,net=gain-loss,lo=(net-missing)/total,hi=(net+missing)/total;
+      const diff=v=>(v>0?'+':'')+num(v*100);
+      return score([['已判差值',diff(net/n)],['最低',diff(lo)],['最高',diff(hi)]],
+        ['单位为百分点，方向为候选版减基线','两端 = (改善 − 退化 ± 双边漏跑) ÷ 全部计划数 × 100'],
+        '排程共 '+total+' 组。'+(lo>0?'即使补齐后全部退化，净差仍为正。':hi<0?'即使补齐后全部改善，净差仍为负。':lo===hi?'两版在这批任务上的通过率相同。':'现有证据不足以确定严格的领先或落后。'),
+        {total,net,lo,hi},bars(['改善',gain/total,gain+' 组'],['退化',loss/total,loss+' 组'],['相同',(n-gain-loss)/total,n-gain-loss+' 组'],['漏跑',missing/total,missing+' 组']));
+    });
   globalThis.modelLabs=labs;
   globalThis.evalAtlasLabs={resolve,specs};
-  globalThis.mountModelLab=(box,id)=>{
+  globalThis.mountModelLab=(box,id,onLink)=>{
     const spec=specs.get(id);
     if(!spec)return;
     const init=resolve(id);
@@ -326,6 +374,11 @@
       </div>`).join('')}</div></div><div class="lab-result" aria-live="polite" aria-atomic="true"></div>`;
     const fields=[...box.querySelectorAll('.lab-control')].map(el=>[...el.querySelectorAll('input')]);
     let state;
+    const start=init.fields.map(f=>f.value).join(',');
+    const raw=location.hash.split('/')[2]||'';
+    const values=raw.split(',');
+    const params=raw.length<=128&&values.length===init.fields.length&&values.every(s=>/^-?\d+(?:\.\d+)?$/.test(s))
+      ?Object.fromEntries(init.fields.map(({key},i)=>[key,+values[i]])):{};
     function render(params,editing){
       const data=resolve(id,params);state=data.state;
       for(const [i,c] of data.fields.entries()){
@@ -336,6 +389,12 @@
         }
         input.style.setProperty('--digits',Math.max(String(c.max).length,String(c.value).length,3));
         slider.setAttribute('aria-valuetext',num(c.value,5)+c.unit);
+      }
+      const keys=data.fields.map(f=>f.value).join(',');
+      const link='#lab/'+id+(keys===start?'':'/'+keys);
+      if(location.hash!==link&&location.hash.startsWith('#lab/')){
+        history.replaceState(null,'',link);
+        onLink?.(link);
       }
       const {metrics,formula,detail,chart}=data;
       box.querySelector('.lab-result').innerHTML=`<div class="lab-metrics">${metrics.map(([label,value])=>`<div><span>${label}</span><b>${value}</b></div>`).join('')}</div>${chart}<div class="lab-formula">${formula.join('<br>')}</div><p class="lab-detail">${detail}</p>`;
@@ -349,6 +408,6 @@
     });
     box.querySelector('[data-reset]').onclick=()=>render({});
     box.querySelector('[data-trial]').onclick=()=>render(spec.other);
-    render({});
+    render(params);
   };
 })();

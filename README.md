@@ -54,14 +54,17 @@
 
 ## 第三册 · Agent 评测与验证图谱
 
-[**进入评测图谱**](https://binary-1024.github.io/agent-evolution/evals/)　·　[研读手册](https://binary-1024.github.io/agent-evolution/evals/read/)　·　[375 页图册](https://binary-1024.github.io/agent-evolution/output/pdf/eval-atlas.pdf)　·　[离线包](https://binary-1024.github.io/agent-evolution/evals/downloads/eval-atlas.zip)　·　[本地评测工具](evals/kit/)
+[**进入评测图谱**](https://binary-1024.github.io/agent-evolution/evals/)　·　[场景手册](https://binary-1024.github.io/agent-evolution/evals/read/design.html)　·　[464 页图册](https://binary-1024.github.io/agent-evolution/output/pdf/eval-atlas.pdf)　·　[离线包](https://binary-1024.github.io/agent-evolution/evals/downloads/eval-atlas.zip)　·　[本地评测工具](evals/kit/)
 
-两笔 80 元退款，冲正其中一笔，和只退一笔的净额相同。用户遇到的过程却不同。第三册从一条流水开始，沿 9 卷、36 章、108 个专题和 327 篇概念短文，讲清怎样验证交付、评测裁判和判断系统是否可靠。
+打断语音助手后，用户说“周六”。助手改对了日期，却在打断后第 301 毫秒才停止出声。若约定是 300 毫秒，这次该怎么判？若录音提前结束了呢？
 
-- [给判定器出题](https://binary-1024.github.io/agent-evolution/evals/#case/refund/audit)　只查期末净额会放过哪些错误？改动验收规则，逐项对照原标注。
-- [蜂群交付](https://binary-1024.github.io/agent-evolution/evals/#case/swarm)　每个角色都交了作业，全队为什么仍会重复发送？
-- [选基准](https://binary-1024.github.io/agent-evolution/evals/#bench)　按场景与验收证据筛选 66 项基准，读清它能验证什么、还漏什么。
-- [做一次评测](https://binary-1024.github.io/agent-evolution/evals/#work)　在本地读取任务契约和事件记录，或[逐对比较新旧两版](https://binary-1024.github.io/agent-evolution/evals/#work/pairs)。自带 28 条教学样本，结果只用于理解判定逻辑。详见[第三册目录与构建说明](evals/)。
+从[十二个场景](https://binary-1024.github.io/agent-evolution/evals/#design)入手，沿着证据读 10 卷、41 章、123 个专题和 373 篇概念短文。每份设计附对照、选题依据、现场复核、七处文献转折和可重放的教学记录。
+
+- [先判一次](https://binary-1024.github.io/agent-evolution/evals/#design/voice)　看时间戳与预约读数。也可[独立判完十二题](https://binary-1024.github.io/agent-evolution/evals/#practice)，再看哪些错单被放过、哪些好结果被误拒。
+- [追溯方法](https://binary-1024.github.io/agent-evolution/evals/#time)　从 1927 年读到 2026 年。试着[对读递杯与语音](https://binary-1024.github.io/agent-evolution/evals/#parallel/cup/voice)，看同一个终点为何可能掩盖中途的错误。
+- [选择基准](https://binary-1024.github.io/agent-evolution/evals/#bench)　按场景和验收证据筛选 77 项基准。可以[并排读两份语音试卷](https://binary-1024.github.io/agent-evolution/evals/#bench/duplex/nextduplex)，再[算一算播放缓冲的影响](https://binary-1024.github.io/agent-evolution/evals/#lab/silence)。
+- [审查发布](https://binary-1024.github.io/agent-evolution/evals/#work/plan)　两版都能判的 10 组里，通过率从 40% 升到 70%。先查两次必过项退化，再找出哪两组在两版都没跑。三轮演练只用教学数据。
+- [验证判定器](https://binary-1024.github.io/agent-evolution/evals/#case/refund/audit)　只验期末净额会放过哪些错？可以[在本地导入独立标注](https://binary-1024.github.io/agent-evolution/evals/#work/audit)，逐项检查分歧。详见[第三册目录与构建说明](evals/)。
 
 ## 第一册研读手册
 

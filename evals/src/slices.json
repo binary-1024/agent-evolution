@@ -1,0 +1,6 @@
+[
+  {"id":"account","title":"款项与转交","minPassPct":100,"maxLosses":0},
+  {"id":"delivery","title":"协作与交付","minPassPct":75,"maxLosses":0},
+  {"id":"daily","title":"日常事务","minPassPct":75,"maxLosses":0},
+  {"id":"live","title":"时序与交互","minPassPct":100,"maxLosses":0}
+]

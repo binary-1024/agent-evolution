@@ -34,7 +34,7 @@ def inspect():
         def includes(*values):
             for v in values:
                 assert normalized(v) in extract,(i,v)
-        if spec.kind in ['volume','chapter','eras','tours','comparisons','lineages','fields','crossings'] or (spec.kind=='essays' and not spec.index):
+        if spec.kind in ['volume','chapter','eras','tours','comparisons','lineages','fields','crossings','design'] or (spec.kind=='essays' and not spec.index):
             includes(*(spec.item[f] for f in ['title','core','example','now','view','forecast','question']))
         if spec.kind=='field_matrix':
             includes(*(f['title'] for f in db['fields']))
@@ -71,7 +71,41 @@ def inspect():
                     includes(p['name'],p['note'],p['year'])
                     assert LOC['pub-'+p['ref']]==i
                     total['milestones']+=1
-        if spec.kind=='index' and spec.item['id']=='cases':
+        if spec.kind=='design_matrix':
+            includes(*(d['title'] for d in db['designs']))
+            periods=[e for e in db['eras'] if e['from']]
+            cells=sum(any(e['from']<=p['year']<=e['to'] for p in d['points']) for d in db['designs'] for e in periods)
+            assert len(page.get_links())>=len(db['designs'])+len(periods)+cells
+        if spec.kind=='design':
+            d=spec.item
+            includes(*(d[k] for k in ['control','strategy','follow']))
+            includes(next(t['brief'] for t in db['contracts'] if t['id']==d['id']))
+            total['designs']+=1
+        if spec.kind=='design_timeline':
+            d=spec.item
+            includes(d['agentTitle'],d['aiTitle'],d['agentNote'],d['aiNote'])
+            for m in d['points']:
+                includes(m['year'],m['label'],m['note'],N[m['node']]['name'],str(LOC[key(N[m['node']])]))
+                total['design_turns']+=1
+        if spec.kind=='practice':
+            for v in spec.chunk:
+                k=v['trial']
+                assert LOC['question-'+v['id']]==i
+                t=next(t for t in db['trials'] if t['id']==k)
+                c=next(c for c in db['contracts'] if c['id']==v['id'])
+                includes(v['title'],c['brief'],t['reply'],db['journals'][k]['coverage'])
+                for label,event in db['journals'][k]['rows']:
+                    includes(label,event)
+                total['practice']+=1
+        if spec.kind=='answer_key':
+            for v in db['practice']:
+                case=next(c for c in db['cases'] if c['id']==v['id'])
+                item=next(r for r in case['items'] if r['id']==v['trial'])
+                includes(v['title'],item['why'])
+        if spec.kind=='release':
+            includes('暂停发布','等待补证','可送审',*(p['pair'] for p in db['scenarios'][0]['plan']['slots']))
+            assert all(any(a.get('uri')==URL+'#work/'+s['id'] for a in page.get_links()) for s in db['scenarios'])
+        if spec.kind=='pair_example':
             includes(*(r['pair'] for r in db['pairedExample']['rows']))
             assert any(link.get('uri')==URL+'#work/pairs' for link in page.get_links())
         if spec.kind=='cases':
@@ -103,6 +137,14 @@ def inspect():
                 total['internal']+=1
     assert total['concepts']==len(N)
     if EVALUATION:
+        assert total['practice']==len(db['practice'])
+        assert URL+'#practice' in used
+        assert total['designs']==len(db['designs'])
+        assert total['design_turns']==sum(len(d['points']) for d in db['designs'])
+        for d in db['designs']:
+            assert all(URL+'#history/'+d['id']+'/'+p['ref'] in used for p in d['points'])
+            assert URL+'#design/'+d['id'] in used and URL+'#bench/'+'/'.join(d['bench']) in used
+            assert URL+'#parallel/'+d['id']+'/'+d['peer'] in used
         assert total['fixtures']==len(db['trials']) and total['benchmarks']==len(db['benchmarks'])
         for c in db['cases']:
             assert URL+'#case/'+c['id']+'/audit' in used

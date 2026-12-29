@@ -104,7 +104,7 @@ ${print?'':intro(`<a href="#cross">交汇案例 ${fmt(c.num)}</a>　/　${c.part
     }).join('')}</ol>
     ${rest(c,'怎样检验这次协作')}
     <nav class="crossrefs">${navRow(go('lab/'+lab.id),'动手实验',lab.title)}${navRow(orient(F.get(c.parts[0].field),F.get(c.parts[1].field)),'双线','并排读前两个领域')}
-    ${navRow(go('map/'+c.focus+'/'+c.parts.at(-1).node),'关联图','在技术树中找连接')}
+    ${navRow(go('map/'+c.focus+'/'+c.parts.at(-1).node),'关联图','在技术树中找连接')}${ui.evaluationDesigns('cross/'+c.id).map(row=>navRow(...row)).join('')}
     ${navRow(crossingLink(crossings[c.num%crossings.length],print),'下一篇',crossings[c.num%crossings.length].title)}</nav></article>`;
   }
   function cross(id){

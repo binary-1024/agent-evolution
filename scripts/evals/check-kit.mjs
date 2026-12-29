@@ -14,7 +14,7 @@ const items=JSON.parse(read('../src/cases.json')).flatMap(x=>x.items);
 const out=evaluate(tasks,trials);
 assert.deepEqual(out.runs.map(x=>[x.id,x.status]),items.map(x=>[x.id,x.expect]));
 assert.equal(out.byVersion.length,1);
-assert.deepEqual(out.byVersion[0].observedRange,[7/27,13/27]);
+assert.deepEqual(out.byVersion[0].observedRange,[14/52,26/52]);
 const clean=trials.find(x=>x.id==='refund-clean');
 const run=(patch={},cases=tasks)=>evaluate(cases,[{...clean,...patch}]).runs[0];
 const missing=channel=>clean.complete.filter(c=>c!==channel);
@@ -82,9 +82,9 @@ console.log('Eval kit · '+trials.length+' annotated traces · coverage, order, 
 const {compare}=globalThis.evalAtlasKit;
 const labels=JSON.parse(read('labels.json'));
 const audit=compare(out.runs,labels);
-assert.equal(audit.matched,28);
+assert.equal(audit.matched,54);
 assert.deepEqual(audit.differences,[]);
-assert.deepEqual(['pass','fail','unknown','invalid'].map(k=>audit.matrix[k][k]),[7,14,6,1]);
+assert.deepEqual(['pass','fail','unknown','invalid'].map(k=>audit.matrix[k][k]),[14,26,12,2]);
 assert.deepEqual(compare(out.runs,labels.slice().reverse()),audit);
 assert.deepEqual(JSON.parse(cli('--audit',fileURLToPath(new URL('labels.json',url))).stdout).audit,audit);
 assert.equal(cli('--strict','--audit','a').status,2);
@@ -126,7 +126,7 @@ try{
   writeFileSync(paths[1],'{}\n{?\n');
   assert.match(cli(...paths.slice(0,2)).stderr,/第 2 行/);
 }finally{rmSync(tmp,{recursive:true,force:true});}
-console.log('Checker audit · 6 rule presets and all nonempty rule subsets · label joins and CLI exit statuses verified');
+console.log('Checker audit · 12 rule presets and all nonempty rule subsets · label joins and CLI exit statuses verified');
 
 const paired=parse(read('pairs.jsonl'));
 const comparison=rows=>evaluate(tasks,rows).paired;

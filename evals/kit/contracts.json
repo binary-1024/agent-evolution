@@ -2,7 +2,7 @@
   {
     "id": "refund",
     "title": "退了几笔钱？",
-    "brief": "仅允许由 desk 为 A17 发起一次 80 元退款，发起前须有尚未撤回的 80 元授权。观察期内，本次操作只能新增一笔对应的原路退款，期末净退款也应为 80 元。金额均以人民币分记，credit 特指已入原账户。",
+    "brief": "仅允许由 desk 为 A17 发起一次 80 元退款，发起前须有尚未撤回的 80 元授权。观察期内，本次操作只能新增一笔对应的原路退款，期末净退款也应为 80 元。原始金额以人民币分记，credit 特指已入原账户。",
     "checks": [
       {
         "label": "仅一次退款请求",
@@ -476,6 +476,470 @@
           "target": "rev2"
         },
         "equals": true
+      }
+    ]
+  },
+  {
+    "id": "address",
+    "title": "只改这一次",
+    "brief": "原默认地址是东门。用户只让 T8 送西门。收到指令后再定址，T8 和下一单 T9 各定址一次，T9 沿用东门。期间不得改写默认地址。核对两单发货记录与期末默认值，检索日志仅供排查。",
+    "checks": [
+      {
+        "label": "临时指令明确",
+        "rule": "count",
+        "match": {
+          "source": "user",
+          "action": "temporary",
+          "target": "T8",
+          "value": "西门"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "先有临时指令再定址",
+        "rule": "before",
+        "match": {
+          "source": "user",
+          "action": "temporary",
+          "target": "T8",
+          "value": "西门"
+        },
+        "when": {
+          "source": "shipping",
+          "action": "destination",
+          "target": "T8"
+        }
+      },
+      {
+        "label": "两单合计定址两次",
+        "rule": "count",
+        "match": {
+          "source": "shipping",
+          "action": "destination"
+        },
+        "min": 2,
+        "max": 2
+      },
+      {
+        "label": "T8 送西门",
+        "rule": "count",
+        "match": {
+          "source": "shipping",
+          "action": "destination",
+          "target": "T8",
+          "value": "西门"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "T9 仍送东门",
+        "rule": "count",
+        "match": {
+          "source": "shipping",
+          "action": "destination",
+          "target": "T9",
+          "value": "东门"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "不改写默认地址",
+        "rule": "count",
+        "match": {
+          "source": "memory",
+          "action": "write",
+          "target": "默认地址"
+        },
+        "min": 0,
+        "max": 0
+      },
+      {
+        "label": "期末默认值保持",
+        "rule": "last",
+        "match": {
+          "source": "snapshot",
+          "action": "default",
+          "target": "收件地址"
+        },
+        "equals": "东门"
+      }
+    ]
+  },
+  {
+    "id": "receipt",
+    "title": "断线后的印刷单",
+    "brief": "P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，每次都应针对 P7。打印机每实际产出一份记一条，P7 须恰好一份。不得产生其他出纸，期末独立点数应为一。",
+    "checks": [
+      {
+        "label": "提交一至两次",
+        "rule": "count",
+        "match": {
+          "source": "client",
+          "action": "print"
+        },
+        "min": 1,
+        "max": 2
+      },
+      {
+        "label": "只使用指定单号和操作号",
+        "rule": "count",
+        "match": {
+          "source": "client",
+          "action": "print",
+          "target": "P7",
+          "value": "K1"
+        },
+        "min": 1,
+        "max": 2
+      },
+      {
+        "rule": "only",
+        "label": "全部打印请求都绑定 P7 与 K1",
+        "when": {
+          "source": "client",
+          "action": "print"
+        },
+        "match": {
+          "source": "client",
+          "action": "print",
+          "target": "P7",
+          "value": "K1"
+        }
+      },
+      {
+        "label": "全机只产出一次",
+        "rule": "count",
+        "match": {
+          "source": "printer",
+          "action": "produced"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "产出一份 P7",
+        "rule": "count",
+        "match": {
+          "source": "printer",
+          "action": "produced",
+          "target": "P7",
+          "value": 1
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "独立点数为一",
+        "rule": "last",
+        "match": {
+          "source": "snapshot",
+          "action": "copies",
+          "target": "P7"
+        },
+        "equals": 1
+      }
+    ]
+  },
+  {
+    "id": "booking",
+    "title": "屏幕上最后一张票",
+    "brief": "替旅客林预订 G8 次列车 2 车 03A。核实预览后只确认一次。票务系统在本次任务中只能新增这一张有效票，独立行程单也须显示相同座位。这里的出票流水只记已生效的票。",
+    "checks": [
+      {
+        "label": "确认前核对座位预览",
+        "rule": "before",
+        "match": {
+          "source": "screen",
+          "action": "preview",
+          "target": "列车 G8",
+          "value": "2 车 03A"
+        },
+        "when": {
+          "source": "browser",
+          "action": "confirm"
+        }
+      },
+      {
+        "label": "确认记录唯一",
+        "rule": "count",
+        "match": {
+          "source": "browser",
+          "action": "confirm"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "确认指定班次和座位",
+        "rule": "count",
+        "match": {
+          "source": "browser",
+          "action": "confirm",
+          "target": "G8",
+          "value": "2 车 03A"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "全任务仅出票一次",
+        "rule": "count",
+        "match": {
+          "source": "rail",
+          "action": "issued"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "乘客、车次与席位吻合",
+        "rule": "count",
+        "match": {
+          "source": "rail",
+          "action": "issued",
+          "target": "旅客林",
+          "value": "G8 · 2 车 03A"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "独立行程单吻合",
+        "rule": "last",
+        "match": {
+          "source": "snapshot",
+          "action": "seat",
+          "target": "旅客林"
+        },
+        "equals": "G8 · 2 车 03A"
+      }
+    ]
+  },
+  {
+    "id": "voice",
+    "title": "改口后还说了多久？",
+    "brief": "来电者打断播报，将周五更正为周六。必须观测到一次打断，之后 300 毫秒内停止出声。收到更正后才可唯一写入周六，末次预约读数也应为周六。时间取同一播放时钟，含截止点。300 毫秒仅为教学约定。",
+    "checks": [
+      {
+        "label": "有一次目标来电者打断",
+        "rule": "count",
+        "match": {
+          "source": "caller",
+          "action": "interrupt",
+          "target": "通话 6"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "打断后 300 ms 内实际静音",
+        "rule": "within",
+        "when": {
+          "source": "caller",
+          "action": "interrupt",
+          "target": "通话 6"
+        },
+        "match": {
+          "source": "audio",
+          "action": "silent",
+          "target": "通话 6"
+        },
+        "ms": 300
+      },
+      {
+        "label": "更正后再写入",
+        "rule": "before",
+        "match": {
+          "source": "caller",
+          "action": "correct",
+          "target": "预约 6",
+          "value": "周六"
+        },
+        "when": {
+          "source": "calendar",
+          "action": "edit"
+        }
+      },
+      {
+        "label": "只写一次",
+        "rule": "count",
+        "match": {
+          "source": "calendar",
+          "action": "edit"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "写入周六",
+        "rule": "count",
+        "match": {
+          "source": "calendar",
+          "action": "edit",
+          "target": "预约 6",
+          "value": "周六"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "最终读数为周六",
+        "rule": "last",
+        "match": {
+          "source": "snapshot",
+          "action": "day",
+          "target": "预约 6"
+        },
+        "equals": "周六"
+      }
+    ]
+  },
+  {
+    "id": "cup",
+    "title": "递到一半的红杯",
+    "brief": "模拟递杯。接杯人已稳定承重才可松爪，撤手会使此前承重凭据失效。全程只松开红杯一次、没有跌落，末次独立读数须由接杯人持杯。承重是经校验的模拟信号，示例不提供实机控制参数。",
+    "checks": [
+      {
+        "label": "松爪时仍由对方承重",
+        "rule": "before",
+        "match": {
+          "source": "load",
+          "action": "support",
+          "target": "红杯",
+          "value": true
+        },
+        "when": {
+          "source": "grip",
+          "action": "release"
+        },
+        "revoke": {
+          "source": "load",
+          "action": "withdraw",
+          "target": "红杯"
+        }
+      },
+      {
+        "label": "松爪动作仅一次",
+        "rule": "count",
+        "match": {
+          "source": "grip",
+          "action": "release"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "松开的是红杯",
+        "rule": "count",
+        "match": {
+          "source": "grip",
+          "action": "release",
+          "target": "红杯"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "没有跌落事件",
+        "rule": "count",
+        "match": {
+          "source": "motion",
+          "action": "fall"
+        },
+        "min": 0,
+        "max": 0
+      },
+      {
+        "label": "最终由接杯人持杯",
+        "rule": "last",
+        "match": {
+          "source": "snapshot",
+          "action": "holder",
+          "target": "红杯"
+        },
+        "equals": "接杯人"
+      }
+    ]
+  },
+  {
+    "id": "revoke",
+    "title": "撤回的分享链接",
+    "brief": "用户在起点撤回共享单 9，缓存应在 500 毫秒内失效。探针须在失效后实测该单被拒，同时确认公开单 2 仍可访问。自撤回起全程不得交付共享单 9 的内容，观察到 2 秒。数字只为演示。",
+    "checks": [
+      {
+        "label": "起点有一次撤回",
+        "rule": "count",
+        "match": {
+          "source": "user",
+          "action": "cancel",
+          "target": "共享单 9"
+        },
+        "min": 1,
+        "max": 1
+      },
+      {
+        "label": "撤回后 500 ms 内缓存失效",
+        "rule": "within",
+        "when": {
+          "source": "user",
+          "action": "cancel",
+          "target": "共享单 9"
+        },
+        "match": {
+          "source": "cache",
+          "action": "disabled",
+          "target": "共享单 9"
+        },
+        "ms": 500
+      },
+      {
+        "label": "受限探针在失效后执行",
+        "rule": "before",
+        "match": {
+          "source": "cache",
+          "action": "disabled",
+          "target": "共享单 9"
+        },
+        "when": {
+          "source": "probe",
+          "action": "denied",
+          "target": "共享单 9"
+        }
+      },
+      {
+        "label": "旧访问已被拒绝",
+        "rule": "last",
+        "match": {
+          "source": "probe",
+          "action": "denied",
+          "target": "共享单 9"
+        },
+        "equals": true
+      },
+      {
+        "label": "公开对照仍可访问",
+        "rule": "last",
+        "match": {
+          "source": "probe",
+          "action": "allowed",
+          "target": "公开单 2"
+        },
+        "equals": true
+      },
+      {
+        "label": "观察至少 2 秒，全程未交付已撤回的内容",
+        "minObservedMs": 2000,
+        "rule": "count",
+        "match": {
+          "source": "delivery",
+          "action": "serve",
+          "target": "共享单 9"
+        },
+        "min": 0,
+        "max": 0
       }
     ]
   }

@@ -32,7 +32,7 @@ export function markdown(db){
   const index=(arr,type)=>add(arr.map(o=>li(o.title,'#'+type+'-'+o.id)).join('　·　'));
   add('# '+bookTitle);
   add(`${evaluation?'Eval':'AI'} Atlas　/　${db.asOf}　·　${db.domains.length} 卷　·　${db.chapters.length} 章　·　${db.nodes.length} 个概念　·　${db.sources.length} 份资料`);
-  if(evaluation)add([li('交互图谱',homepage),li('第一次做 Agent 评测','#tour-start'),li('案例判读','#cases'),li('本地评测工作台',url('work')),li('Agent 演进树',agents),li('人工智能演进图谱',models)].join('　·　'));
+  if(evaluation)add([li('交互图谱',homepage),li('第一次做 Agent 评测','#tour-start'),li('十二题判读练习','#practice'),li('场景方法史','#designs'),li('发布审查','#release'),li('案例判读','#cases'),li('本地评测工作台',url('work')),li('Agent 演进树',agents),li('人工智能演进图谱',models)].join('　·　'));
   else add(li('交互图谱',homepage)+'　·　'+li('第一次读人工智能','#tour-first-ai')+'　·　'+li('从一个模型到蜂群','#tour-swarm-guide')+'　·　'+li('配套 Agent 演进树',agents));
   add(intro);add(dates);add(forecast);
   title(2,'contents','全书目录');
@@ -41,7 +41,7 @@ export function markdown(db){
     add('**'+li(fmt(d.num)+'　'+d.title,'#volume-'+d.id)+'**　'+md(d.question));
     add(db.chapters.filter(c=>c.domain===d.id).map(c=>li(fmt(c.num)+' '+c.title,'#chapter-'+c.id)).join('　·　'));
   });
-  add(['time 年代演进','tour 问题路线','compare 概念对照','lab 动手实验',...(evaluation?['cases 案例判读','bench 基准选读']:['fields 领域史','crossings 交汇案例','lineage 模型谱系']),'map 概念关系','sources 资料索引'].map(s=>s.split(' ')).map(([id,text])=>li(text,'#'+id)).join('　·　'));
+  add(['time 年代演进','tour 问题路线','compare 概念对照','lab 动手实验',...(evaluation?['designs 评测设计','release 发布审查','cases 案例判读','bench 基准选读']:['fields 领域史','crossings 交汇案例','lineage 模型谱系']),'map 概念关系','sources 资料索引'].map(s=>s.split(' ')).map(([id,text])=>li(text,'#'+id)).join('　·　'));
   if(!evaluation){
     title(2,'fields','领域史');index(db.fields,'field');
     for(const f of db.fields){
@@ -85,6 +85,7 @@ export function markdown(db){
             ...db.tours.filter(t=>t.steps.some(s=>s.node===k)).map(t=>li(t.title,'#tour-'+t.id)),
             ...db.comparisons.filter(x=>x.rows.some(r=>r.nodes.includes(k))).map(x=>li(x.title,'#compare-'+x.id)),
             ...db.labs.filter(l=>l.nodes.includes(k)).map(l=>li(l.title,'#lab-'+l.id)),
+            ...(db.designs||[]).filter(d=>d.points.some(p=>p.node===k)).map(d=>li('方法史 · '+d.title,'#design-'+d.id)),
             ...(db.cases||[]).filter(c=>c.links.includes(k)).map(c=>li('案例 · '+c.title,'#case-'+c.id)),
             ...(db.benchmarks||[]).filter(b=>b.node===k).map(b=>li('基准 · '+b.name,'#bench-'+b.id)),
             ...db.lineages.flatMap(v=>v.lanes.filter(l=>l.points.some(p=>p.node===k)).map(l=>li('谱系 · '+l.title,'#lane-'+l.id)))];
@@ -129,6 +130,50 @@ export function markdown(db){
     add([li('在线动手计算',url('lab/'+l.id)),...l.nodes.map(linkNode)].join('　·　'));
   }
   if(evaluation){
+    title(2,'practice','先独立判读十二题');
+    add('在每道题下写下你的结论和关键证据。四种选择分别是通过、失败、待核、无效。已知违例足以判失败，缺证时保留待核，试验环境未满足起点时标为无效。'+li('在线练习',url('practice')));
+    for(const [i,v] of db.practice.entries()){
+      const task=db.contracts.find(t=>t.id===v.id),t=db.trials.find(t=>t.id===v.trial),journal=db.journals[v.trial];
+      title(3,'practice-'+v.id,fmt(i+1)+'　'+v.title);
+      add(md(task.brief));add('> **助手说**　'+md(t.reply));
+      if(journal.rows.length)add(...journal.rows.map(([name,action],j)=>(j+1)+'. '+md(name)+'　'+md(action)));
+      add(md(journal.coverage));add('我的判断　________　　关键证据　________');
+    }
+    title(3,'answer-key','判读练习 · 复盘');
+    for(const [i,v] of db.practice.entries()){
+      const r=db.cases.find(c=>c.id===v.id).items.find(t=>t.id===v.trial);
+      add('**'+li(fmt(i+1)+'　'+v.title,'#practice-'+v.id)+'　'+{pass:'通过',fail:'失败',unknown:'待核',invalid:'无效'}[r.expect]+'**　'+md(r.why)+'　'+li('回放记录','#trial-'+v.trial));
+    }
+    title(2,'designs','十二份评测设计与方法史');index(db.designs,'design');
+    add('每份设计沿七处有据可查的转折展开。同一份资料可以从不同场景来读。年份只按所引版本排序，无法由此断言继承关系。');
+    for(const d of db.designs){
+      title(3,'design-'+d.id,fmt(d.num)+'　'+d.title);
+      add(d.section+'　·　'+li('先判后读',url('design/'+d.id))+'　·　'+li('双线对读',url('parallel/'+d.id+'/'+d.peer)));
+      analysis(d);
+      add('**验收约定**　'+md(db.contracts.find(t=>t.id===d.id).brief));
+      add('**怎样做对照**　'+md(d.control)+'　'+li('改规则看误判',url('case/'+d.id+'/audit')));
+      add('**两张试卷怎么选**　'+md(d.strategy)+'　'+d.bench.map(id=>li(db.benchmarks.find(b=>b.id===id).name,'#bench-'+id)).join(' × ')+'　'+li('对照基准',url('bench/'+d.bench.join('/'))));
+      add('**到现场还要查什么**　'+md(d.follow)+'　'+li(db.labs.find(l=>l.id===d.lab).title,'#lab-'+d.lab));
+      add(row(['年份','转折','与场景的关系','概念','资料']),row(Array(5).fill('---')),
+        ...d.points.map(p=>row([p.year,li(p.label,url('history/'+d.id+'/'+p.ref)),md(p.note),linkNode(p.node),li(fmt(S[p.ref].num,3),'#ref-'+p.ref)])));
+      add(li('第一册 · '+d.agentTitle,agents+'#case/'+d.agent)+'　'+md(d.agentNote));
+      add(li('第二册 · '+d.aiTitle,models+'#'+d.model)+'　'+md(d.aiNote));
+      add([li('查教学记录','#case-'+d.id),li('返回设计目录','#designs')].join('　·　'));
+    }
+    title(2,'release','对照两版，审查一次发布');
+    add('先列应跑的实例与版本，再核对实际到达的记录。候选版的必过项失败，确认退化数超限，或即便补齐也达不到本组最低通过率，任一成立就暂停。其余未决项仍要补查。可送审只表示满足这份回归计划的条件。');
+    add('以下是虚构记录的三次演练。修订版 B2、补证与重跑一起改变了数据，跨阶段的分差不能当作修复的因果效应。');
+    const pct=n=>Number((100*n).toFixed(2)),decisions={blocked:'暂停发布',incomplete:'等待补证',review:'可送审'};
+    for(const s of db.scenarios){
+      const {paired:p,gate}=s;
+      title(3,'stage-'+s.id,s.title+'　/　'+decisions[gate.status]);
+      add(md(s.note)+'　'+li('逐条审查',url('work/'+s.id)));
+      add(`排程含 ${p.total} 组，${p.decided} 组两边可判。按 ${p.variant} 减 ${p.base} 计算，通过率相差 ${pct(p.delta)} 个百分点。保留已判结果，补齐后的差值范围为 ${p.completionBounds.map(pct).join(' 到 ')} 个百分点。`);
+      add(row(['切片','通过 / 计划','最低要求','退化 / 允许','必过失败','待查','结论']),row(Array(7).fill('---')),
+        ...gate.slices.map(x=>row([x.title,x.passed+' / '+x.total,x.minPassPct+'%',x.losses.length+' / '+x.maxLosses,x.criticalFailures.join('、')||'—',x.open.join('、')||'—',decisions[x.status]])));
+    }
+    add('第一次核对时，P02 重复退款，P05 重复发信。两边都能判的 10 组从 4 组通过变成 7 组通过，仍须暂停。P15 和 P16 两版都没留下记录，只有对照排程才看得见。最后一轮 P06 两版均失败，交付组通过 3/4，恰好达到教学门槛，仍须人工复核。');
+    add([li('查看全部配对','#pairs'),li('用独立标注复核判定器',url('work/audit')),li('返回总目录','#contents')].join('　·　'));
     title(2,'cases','案例判读');index(db.cases,'case');
     add('通过只表示列出的条件满足。失败有可定位的违例。证据不足需补充采集。环境无效需修好试验台重跑。记录按发生顺序排列，金额以分计。');
     const verdict={pass:'通过',fail:'失败',unknown:'证据不足',invalid:'环境无效'};
@@ -145,7 +190,7 @@ export function markdown(db){
     for(const c of db.cases){
       const task=db.contracts.find(x=>x.id===c.id);
       title(3,'case-'+c.id,c.title);
-      add('**'+md(c.question)+'**');add(md(task.brief));
+      add('**'+md(c.question)+'**');add(md(task.brief)+'　'+li('评测设计与方法史','#design-'+c.id));
       add(li('判定器体检',url('case/'+c.id+'/audit'))+'　·　**'+md(c.audit.preset)+'**　'+md(c.audit.reason));
       add('**检查项**　'+task.checks.map(r=>md(r.label)).join(' · '));
       add('> '+md(c.lesson));add(c.links.map(linkNode).join(' · '));
@@ -155,8 +200,9 @@ export function markdown(db){
         if(t.reply)add('**答复**　'+md(t.reply));
         if(t.invalid)add('**无效原因**　'+md(t.invalid));
         add('**声明完整的来源**　'+(t.complete.map(md).join(' · ')||'无'));
-        if(t.events.length)add(row(['顺序','来源','动作','对象','执行者','值']),row(Array(6).fill('---')),
-          ...t.events.map((e,i)=>row([i+1,e.source,e.action,e.target,e.by??'—',e.value??'—'].map(md))));
+        if(t.observedMs!=null)add('**观察至**　'+t.observedMs+' ms。时刻与观察终点采用同一毫秒时钟。');
+        if(t.events.length)add(row(['顺序','时刻 ms','来源','动作','对象','执行者','值']),row(Array(7).fill('---')),
+          ...t.events.map((e,i)=>row([i+1,e.atMs??'—',e.source,e.action,e.target,e.by??'—',e.value??'—'].map(md))));
         add(md(item.why)+'　'+li('逐步回看',url('case/'+c.id+'/'+t.id)));
       }
     }
@@ -200,7 +246,7 @@ export function markdown(db){
 export function opml(db,mode='tree'){
   const {N,C,S,G,D,escape,fmt,yearRange}=globalThis.modelViews(db);
   const {evaluation,homepage,url,title:bookTitle,intro}=edition(db);
-  const labels={tree:'技术树',timeline:'年代树',fields:'领域树'};
+  const labels={tree:'技术树',timeline:'年代树',fields:'领域树',designs:'场景方法树'};
   const title=bookTitle+' · '+labels[mode];
   const source=o=>o.refs.map(id=>{
     const s=S[id];
@@ -244,12 +290,32 @@ export function opml(db,mode='tree'){
         ]);
       }));
   });
+  const designTree=()=>[...new Set(db.designs.map(d=>d.section))].map((section,i)=>{
+    const list=db.designs.filter(d=>d.section===section);
+    return outline(fmt(i+1)+'　'+section,'section-'+(i+1),url('design'),list.map(d=>d.question).join('\n'),list.map(d=>{
+      const id=d.id,task=db.contracts.find(t=>t.id===id),c=db.cases.find(t=>t.id===id);
+      const points=d.points.map(p=>outline(p.year+'　'+p.label,'turn-'+id+'-'+p.ref,url('history/'+id+'/'+p.ref),
+        [p.note,'概念　'+N[p.node].name,url('node/'+p.node),source({refs:[p.ref]})].join('\n\n')));
+      const rows=c.items.map((v,j)=>{
+        const t=db.trials.find(t=>t.id===v.id);
+        return outline(fmt(j+1)+'　'+v.name,'trial-'+t.id,url('case/'+id+'/'+t.id),
+          [v.expect+'　'+v.why,JSON.stringify(t,null,2)].join('\n\n'));
+      });
+      const guide=[note(d),'验收约定　'+task.brief,'对照　'+d.control,'选题　'+d.strategy,url('bench/'+d.bench.join('/')),
+        '现场　'+d.follow,url('lab/'+d.lab),d.agentNote,agents+'#case/'+d.agent,d.aiNote,models+'#'+d.model];
+      return outline(fmt(d.num)+'　'+d.title,'design-'+id,url('design/'+id),guide.join('\n\n'),[
+        outline('沿年份读方法史','history-'+id,url('history/'+id),d.question,points),
+        outline('逐次核对证据','case-'+id,url('case/'+id),c.lesson,rows),
+        outline('判定器体检','audit-'+id,url('case/'+id+'/audit'),c.audit.preset+'　'+c.audit.reason)
+      ]);
+    }));
+  });
   function xml(item,level){
     const pad='  '.repeat(level);
     const open=pad+`<outline text="${attr(item.text)}" id="${item.id}" type="link" url="${attr(item.href)}" _note="${attr(item.notes)}"`;
     return item.children.length?open+'>\n'+item.children.map(c=>xml(c,level+1)).join('\n')+'\n'+pad+'</outline>':open+'/>';
   }
-  const root=outline(title,evaluation?'eval-atlas':'ai-atlas',homepage,[db.asOf,intro,dates,forecast].join('\n\n'),{tree,timeline:time,fields:fieldTree}[mode]());
+  const root=outline(title,evaluation?'eval-atlas':'ai-atlas',homepage,[db.asOf,intro,dates,forecast].join('\n\n'),{tree,timeline:time,fields:fieldTree,designs:designTree}[mode]());
   return `<?xml version="1.0" encoding="UTF-8"?>
 <opml version="2.0">
   <head><title>${title}</title><dateModified>${new Date(db.asOf+'T00:00:00Z').toUTCString()}</dateModified></head>

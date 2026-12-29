@@ -50,6 +50,7 @@ def web():
         headings += ''.join(f['section'] + ''.join(p['label'] for p in f['points']) for f in DATA['fields'])
         headings += ''.join(p['role'] for c in DATA['crossings'] for p in c['parts'])
     if EVALUATION:
+        headings += ''.join(d['title'] + d['question'] + d['section'] + ''.join(p['label'] for p in d['points']) for d in DATA['designs'])
         headings += ''.join(i['title'] + i['question'] + ''.join(t['name'] for t in i['items']) for i in DATA['cases'])
         headings += ''.join(i['name'] + i['category'] for i in DATA['benchmarks'])
         headings += ''.join(p.read_text() for p in (ROOT/'models/assets').glob('*.js') if p.stem in ('graph','site','views','menu'))

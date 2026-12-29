@@ -84,5 +84,12 @@ assert.equal(calc('agreement',{both:1,left:0,right:0,none:0}).kappa,null);
 assert.deepEqual(calc('review'),{used:18,net:2});
 for(const [args,expected] of [[{},'可试点'],[{serious:1},'停止'],[{n:0},'补证'],[{n:298},'补证'],[{n:299},'可试点'],[{good:85},'暂缓'],[{unknown:2},'补证'],[{unknown:2,serious:2},'停止']])
   assert.equal(calc('gate',args).outcome,expected);
-assert.equal(specs.size,20);
+near(calc('item').p,.5);near(calc('item').info,9/16);
+near(calc('item',{ability:6,slope:1}).p,Math.E/(1+Math.E));
+for(const [args,result] of [[{},'满足'],[{buffer:181},'超时'],[{end:299},'待核'],[{buffer:181,end:300},'超时'],[{buffer:179,end:299},'满足']])
+  assert.equal(calc('silence',args).result,result);
+near(calc('audit-share').adjusted,24/110);near(calc('audit-share').raw,.3);near(calc('audit-share').eff,12100/1010);
+near(calc('audit-share',{sample:100}).eff,110);
+near(calc('absent').lo,1/12);near(calc('absent').hi,5/12);near(calc('absent',{missing:4}).lo,-1/14);
+assert.equal(specs.size,24);
 console.log(`Labs · ${specs.size} worksheets · ${count} input settings · verified arithmetic, bounds and empty denominators`);

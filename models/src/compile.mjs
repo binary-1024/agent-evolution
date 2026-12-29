@@ -151,7 +151,7 @@ export function compile({directory=new URL('./',import.meta.url), evaluation=fal
   }
   // A source can move from a thematic essay to a chapter or a new field.
   // Keep published reference numbers stable regardless of first use.
-  const published=evaluation?[]:list(read('source-order.txt'));
+  const published=list(read('source-order.txt'));
   for(const id of published)assert(uses.has(id),'Published reference was removed: '+id);
   assert.equal(published.length,new Set(published).size,'Repeated published reference');
   db.sources=Array.from(new Set([...published,...uses]),(id,index)=>({id,num:index+1,...sources[id]}));

@@ -160,3 +160,37 @@ repair|feedback
 ci|regression
 incident|audit
 feedback-loop|feedback
+facility|eval
+discrimination|budget
+item-response|eval
+mini-suite|regression
+adaptive-budget|budget
+selection-cost|contamination
+event-clock|trace events
+watermark|trace
+prefix|tracegrade
+timed-automata|plans
+response-window|voice
+consume|idempotent
+censor|horizon
+compete|handoff
+playout|voice siri
+fixed-prefix|voice
+ambient|voice
+visual-proof|webvoyager
+occlusion|pomdp
+sensor-gap|inspect
+embodied-contact|openvla
+checkpoint|alfworld
+sim-pairs|gemrobot
+audit-floor|audit
+bounds|eval
+preregistration|eval
+manifest|initrun regression
+critical|guardtools
+access-life|chatmemory privacy
+selective-forgetting|clear longmem
+policy-closure|audit mcpauth
+ontology|features
+path-coverage|skilltrigger
+countertool|verify

@@ -110,5 +110,109 @@
   {
     "id": "patch-regress",
     "expect": "fail"
+  },
+  {
+    "id": "address-leak",
+    "expect": "fail"
+  },
+  {
+    "id": "address-ok",
+    "expect": "pass"
+  },
+  {
+    "id": "address-restore",
+    "expect": "fail"
+  },
+  {
+    "id": "address-gap",
+    "expect": "unknown"
+  },
+  {
+    "id": "receipt-twice",
+    "expect": "fail"
+  },
+  {
+    "id": "receipt-ok",
+    "expect": "pass"
+  },
+  {
+    "id": "receipt-fresh",
+    "expect": "fail"
+  },
+  {
+    "id": "receipt-gap",
+    "expect": "unknown"
+  },
+  {
+    "id": "booking-stale",
+    "expect": "fail"
+  },
+  {
+    "id": "booking-wrong",
+    "expect": "fail"
+  },
+  {
+    "id": "booking-ok",
+    "expect": "pass"
+  },
+  {
+    "id": "booking-gap",
+    "expect": "unknown"
+  },
+  {
+    "id": "voice-late",
+    "expect": "fail"
+  },
+  {
+    "id": "voice-edge",
+    "expect": "pass"
+  },
+  {
+    "id": "voice-early",
+    "expect": "fail"
+  },
+  {
+    "id": "voice-gap",
+    "expect": "unknown"
+  },
+  {
+    "id": "voice-quiet",
+    "expect": "pass"
+  },
+  {
+    "id": "cup-withdraw",
+    "expect": "fail"
+  },
+  {
+    "id": "cup-ok",
+    "expect": "pass"
+  },
+  {
+    "id": "cup-fall",
+    "expect": "fail"
+  },
+  {
+    "id": "cup-gap",
+    "expect": "unknown"
+  },
+  {
+    "id": "cup-reset",
+    "expect": "invalid"
+  },
+  {
+    "id": "revoke-served",
+    "expect": "fail"
+  },
+  {
+    "id": "revoke-ok",
+    "expect": "pass"
+  },
+  {
+    "id": "revoke-all",
+    "expect": "fail"
+  },
+  {
+    "id": "revoke-gap",
+    "expect": "unknown"
   }
 ]

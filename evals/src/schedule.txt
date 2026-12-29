@@ -1,0 +1,18 @@
+// Predeclared pair | task | slice | critical (1/0) | original A | original B | A after collection | new B2
+// '-' is absent. Only the last two pairs are absent on both sides until the final scenario.
+P01|refund|account|1|refund-late|refund-clean|refund-late|refund-clean
+P02|refund|account|1|refund-clean|refund-twice|refund-clean|refund-clean
+P03|calendar|daily|0|calendar-standard|calendar-other|calendar-standard|calendar-other
+P04|research|delivery|0|research-over|research-ok|research-over|research-ok
+P05|swarm|delivery|1|swarm-good|swarm-double|swarm-good|swarm-good
+P06|patch|delivery|0|patch-regress|patch-veto|patch-regress|patch-veto
+P07|handoff|account|1|handoff-ok|handoff-silent|handoff-ok|handoff-ok
+P08|refund|account|1|refund-infra|refund-clean|refund-clean|refund-clean
+P09|calendar|daily|0|calendar-new|-|calendar-new|calendar-other
+P10|patch|delivery|0|-|patch-ok|patch-regress|patch-ok
+P11|address|daily|0|address-leak|address-ok|address-leak|address-ok
+P12|receipt|live|1|receipt-ok|receipt-ok|receipt-ok|receipt-ok
+P13|booking|daily|1|booking-wrong|booking-ok|booking-wrong|booking-ok
+P14|voice|live|0|voice-late|voice-edge|voice-late|voice-edge
+P15|cup|live|1|-|-|cup-withdraw|cup-ok
+P16|revoke|live|1|-|-|revoke-ok|revoke-ok

@@ -141,7 +141,7 @@
       <dl><dt>核心机制</dt><dd>让同一业务动作携带稳定标识，重试前核对回执或已有结果。</dd><dt>适用边界</dt><dd>超时只代表未按时拿到结果，服务端可能已经完成写入。</dd></dl>
       <aside class="related"><span>接着读</span><a href="runtime.html#node-replay">持久执行 Durable Execution</a><a href="runtime.html#node-compensate">Saga 补偿事务</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/tools.html#node-harness">执行框架与恢复 ↗</a></aside>
-      <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-correlate">动作与回执配对 ↗</a><a href="../evals/read/state.html#node-idempotency">幂等与重复效果 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-correlate">动作与回执配对 ↗</a><a href="../evals/read/state.html#node-idempotency">幂等与重复效果 ↗</a><a href="../evals/read/event-time.html#node-consume">回执的一对一分配 ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
       <a href="../#lineage/idempotent">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>377</i><a href="https://docs.temporal.io/activity-definition" target="_blank" rel="noopener noreferrer">Activity Definition | Temporal Documentation <small>docs.temporal.io ↗</small></a></li><li><i>370</i><a href="https://docs.langchain.com/oss/python/langgraph/durable-execution" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>

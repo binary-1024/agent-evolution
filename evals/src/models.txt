@@ -113,3 +113,44 @@ ope|ope importance
 ab|causal
 drift|shift service
 report|modelcard datasheet
+facility|samplingerror
+discrimination|features
+item-response|latent mle
+item-info|mle
+dif|chinesebench
+equating|shift
+mini-suite|cv
+adaptive-budget|conformal
+selection-cost|split
+event-clock|trace
+prefix|pomdp
+censor|samplingerror
+survival|conditional
+compete|distribution
+rmst|distribution
+playout|tts
+fixed-prefix|diarization
+ambient|spectro diarization
+visual-proof|ground computer
+occlusion|tracking
+sensor-gap|pomdp
+embodied-contact|impedance
+checkpoint|behaviorbench
+sim-pairs|robotcheck
+mcar|samplingerror
+mar|conditional
+mnar|causal
+inclusion|ope
+effective-n|samplingerror
+audit-floor|selective
+bounds|samplingerror
+composition|shift
+preregistration|blind
+manifest|harness
+critical|risk
+access-life|memory
+selective-forgetting|unlearning
+policy-closure|audit
+ontology|structured
+path-coverage|ablation
+countertool|counterfactual

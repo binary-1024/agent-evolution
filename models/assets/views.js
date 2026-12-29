@@ -20,6 +20,8 @@ globalThis.modelViews = (db,format='atlas') => {
   };
   const go=path=>(paper?(evaluation?'../index.html':'../../ai/'):'')+'#'+path;
   const agentHome=offline?'https://binary-1024.github.io/agent-evolution/':paper?'../../':'../';
+  const evaluationDesigns=k=>(globalThis.evalReadings||[]).filter(d=>d.model===k).map(d=>[
+    agentHome+'evals/'+(paper?'read/design.html#design-':'#design/')+d.id,'评测设计',d.title]);
   const book=(id='',anchor='')=>offline?('#read/'+(id||'index')+(anchor?'/'+anchor:'')):(paper?'':format==='ai'?'../models/read/':'read/')+(id||'index')+'.html'+(anchor?'#'+anchor:'');
   const chapterOf=g=>chapters.find(c=>c.groups.includes(g));
   const readNode=n=>book(n.chapter,'node-'+n.id);
@@ -71,8 +73,15 @@ globalThis.modelViews = (db,format='atlas') => {
       menu.push([go('case/refund/audit'),'动手','判定器体检']);
     if(evaluation&&['paired','flip','paired-drop','regression','mcnemar','denominator'].includes(n.id))
       menu.push([go('work/pairs'),'工作台','逐对检查版本变化']);
+    if(evaluation&&['manifest','preregistration','critical','bounds','tipping','release-gate','gating-slice'].includes(n.id))
+      menu.push([go('work/plan'),'工作台','按排程核对发布']);
+    for(const d of db.designs||[]){
+      const p=d.points.find(p=>p.node===n.id);
+      if(p)menu.push([standalone?book('design','design-'+d.id):go('history/'+d.id+'/'+p.ref),'方法史',d.title+' · '+p.label]);
+    }
     for(const a of db.cases||[])if(a.links.includes(n.id))menu.push([go('case/'+a.id),'案例',a.title]);
     for(const a of db.benchmarks||[])if(a.node===n.id)menu.push([go('bench/'+a.id),'基准',a.name]);
+    if(!evaluation)menu.push(...evaluationDesigns('node/'+n.id));
     if(!evaluation)for(const a of globalThis.evalLinks?.models?.[n.id]||[])menu.push([agentHome+'evals/'+(paper?'read/'+a.chapter+'.html#node-':'#node/')+a.id,'评测册',a.name]);
     return `<article style="--tone:${d.color}" class="essay" id="${standalone?'node-':'drawer-'}${n.id}">
       <div class="kicker"><a href="${go('time/'+n.era)}">${n.year?'文献锚点 '+n.year:'跨期概念'}</a><i></i>№ ${fmt(n.num,3)}
@@ -108,16 +117,16 @@ globalThis.modelViews = (db,format='atlas') => {
   };
   const indexPaper=()=>`<div class="reader-grid"><aside><nav class="toc">
     <a href="${go(evaluation?'tree':'field')}" class="back">${icon('back',16)} 回到图谱</a>
-${evaluation?'':`    <a class="toc-sub" href="${book('fields')}">领域史　/　${fields.length}</a><a class="toc-sub" href="${book('crossings')}">交汇案例　/　${crossings.length}</a>`}
+${evaluation?`    <a class="toc-sub" href="${book('design')}">评测设计　/　${db.designs.length}</a>`:`    <a class="toc-sub" href="${book('fields')}">领域史　/　${fields.length}</a><a class="toc-sub" href="${book('crossings')}">交汇案例　/　${crossings.length}</a>`}
     ${domains.map(d=>`<a class="toc-sub" style="--tone:${d.color}" href="${book('','domain-'+d.id)}">${fmt(d.num)}　${d.title}</a>`).join('')}
     <a class="toc-sub" href="${go('sources')}">资料索引</a>
     </nav></aside><section class="paper paper-index">
     <div class="kicker">${evaluation?'EVAL':'AI'} ATLAS　<i></i>　研读手册</div>
     <h1>${evaluation?'Agent 评测与验证图谱':'人工智能演进图谱'}</h1><p class="lead">${evaluation?'从一笔需要核对的退款开始':'从一次递杯开始'}，沿 ${chapters.length} 章读懂 ${nodes.length} 个概念。每篇短文都保留例子、边界和查阅原文的入口。</p>
-    <div class="crossrefs">${evaluation?`<a href="${go('case/refund')}"><b>从这里开始</b>亲手核对一笔退款 ${icon('arrow',14)}</a><a href="${agentHome}models/read/index.html"><b>配套分册</b>人工智能研读手册 ${icon('jump',14)}</a>`:`<a href="${book('fields')}"><b>领域史</b>${fields.length} 个领域与 ${fields.reduce((n,f)=>n+f.points.length,0)} 个转折 ${icon('arrow',14)}</a><a href="${book('crossings','cross-cup')}"><b>交汇案例</b>把红杯递给我 ${icon('arrow',14)}</a><a href="${agentHome}evals/read/index.html"><b>配套分册</b>Agent 评测与验证 ${icon('jump',14)}</a>`}<a href="${agentHome}read/index.html"><b>配套分册</b>Agent 研读手册 ${icon('jump',14)}</a>${tours.slice(0,4).map(t=>`<a href="${go('tour/'+t.id)}"><b>路线</b>${escape(t.title)} ${icon('arrow',14)}</a>`).join('')}</div>
+    <div class="crossrefs">${evaluation?`<a href="${book('design')}"><b>评测设计</b>十二个场景与文献转折 ${icon('arrow',14)}</a><a href="${go('work/plan')}"><b>发布审查</b>找出两边都漏掉的任务 ${icon('arrow',14)}</a><a href="${go('case/refund')}"><b>从这里开始</b>亲手核对一笔退款 ${icon('arrow',14)}</a><a href="${agentHome}models/read/index.html"><b>配套分册</b>人工智能研读手册 ${icon('jump',14)}</a>`:`<a href="${book('fields')}"><b>领域史</b>${fields.length} 个领域与 ${fields.reduce((n,f)=>n+f.points.length,0)} 个转折 ${icon('arrow',14)}</a><a href="${book('crossings','cross-cup')}"><b>交汇案例</b>把红杯递给我 ${icon('arrow',14)}</a><a href="${agentHome}evals/read/index.html"><b>配套分册</b>Agent 评测与验证 ${icon('jump',14)}</a>`}<a href="${agentHome}read/index.html"><b>配套分册</b>Agent 研读手册 ${icon('jump',14)}</a>${tours.slice(0,4).map(t=>`<a href="${go('tour/'+t.id)}"><b>路线</b>${escape(t.title)} ${icon('arrow',14)}</a>`).join('')}</div>
     ${domains.map(d=>`<section class="part" id="domain-${d.id}" style="--tone:${d.color}"><div class="kicker">第 ${fmt(d.num)} 卷　<i></i> ${d.en} ${saveLink('domain-'+d.id)}</div><h2>${d.title}</h2><p class="problem">${d.question}</p>
     ${analysis(d)}
     <nav class="chapter-list">${chapters.filter(c=>c.domain===d.id).map(c=>`<a href="${book(c.id)}"><small>${fmt(c.num)}</small><div><strong>${c.title}</strong><p>${c.question}</p></div>${icon('arrow')}</a>`).join('')}</nav></section>`).join('')}</section></div>`;
-  const ui={D,C,G,N,E,S,X,T,escape,fmt,icon,go,book,readNode,records,forGroup,chapterOf,yearRange,labelYear,source,sourcesOf,analysis,tag,tags,nodeBody,paperChapter,indexPaper,adjacency,ax,all,saveLink};
+  const ui={D,C,G,N,E,S,X,T,escape,fmt,icon,go,book,readNode,records,forGroup,chapterOf,yearRange,labelYear,source,sourcesOf,analysis,tag,tags,nodeBody,paperChapter,indexPaper,adjacency,ax,all,saveLink,evaluationDesigns};
   return ui;
 };

@@ -250,7 +250,7 @@
     if(tab==='lineage'&&anchor)$('.milestone[aria-current]')?.scrollIntoView({block:'center'});
     if(tab==='lab'){
       const box=$('.experiment');
-      if(box)globalThis.mountModelLab(box,box.dataset.lab);
+      if(box)globalThis.mountModelLab(box,box.dataset.lab,hash=>{underlying=hash;});
     }
     $('#filter')?.addEventListener('input',e=>$('#records').innerHTML=sourcePanel(e.target.value));
     const btn=$('[data-action="unfold"] span');

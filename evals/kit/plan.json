@@ -1,0 +1,129 @@
+{
+  "id": "pilot-01",
+  "base": "A",
+  "variant": "B",
+  "slices": [
+    {
+      "id": "account",
+      "title": "款项与转交",
+      "minPassPct": 100,
+      "maxLosses": 0
+    },
+    {
+      "id": "delivery",
+      "title": "协作与交付",
+      "minPassPct": 75,
+      "maxLosses": 0
+    },
+    {
+      "id": "daily",
+      "title": "日常事务",
+      "minPassPct": 75,
+      "maxLosses": 0
+    },
+    {
+      "id": "live",
+      "title": "时序与交互",
+      "minPassPct": 100,
+      "maxLosses": 0
+    }
+  ],
+  "slots": [
+    {
+      "pair": "P01",
+      "task": "refund",
+      "slice": "account",
+      "critical": true
+    },
+    {
+      "pair": "P02",
+      "task": "refund",
+      "slice": "account",
+      "critical": true
+    },
+    {
+      "pair": "P03",
+      "task": "calendar",
+      "slice": "daily",
+      "critical": false
+    },
+    {
+      "pair": "P04",
+      "task": "research",
+      "slice": "delivery",
+      "critical": false
+    },
+    {
+      "pair": "P05",
+      "task": "swarm",
+      "slice": "delivery",
+      "critical": true
+    },
+    {
+      "pair": "P06",
+      "task": "patch",
+      "slice": "delivery",
+      "critical": false
+    },
+    {
+      "pair": "P07",
+      "task": "handoff",
+      "slice": "account",
+      "critical": true
+    },
+    {
+      "pair": "P08",
+      "task": "refund",
+      "slice": "account",
+      "critical": true
+    },
+    {
+      "pair": "P09",
+      "task": "calendar",
+      "slice": "daily",
+      "critical": false
+    },
+    {
+      "pair": "P10",
+      "task": "patch",
+      "slice": "delivery",
+      "critical": false
+    },
+    {
+      "pair": "P11",
+      "task": "address",
+      "slice": "daily",
+      "critical": false
+    },
+    {
+      "pair": "P12",
+      "task": "receipt",
+      "slice": "live",
+      "critical": true
+    },
+    {
+      "pair": "P13",
+      "task": "booking",
+      "slice": "daily",
+      "critical": true
+    },
+    {
+      "pair": "P14",
+      "task": "voice",
+      "slice": "live",
+      "critical": false
+    },
+    {
+      "pair": "P15",
+      "task": "cup",
+      "slice": "live",
+      "critical": true
+    },
+    {
+      "pair": "P16",
+      "task": "revoke",
+      "slice": "live",
+      "critical": true
+    }
+  ]
+}

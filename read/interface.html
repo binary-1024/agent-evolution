@@ -122,7 +122,7 @@
       <div class="scene"><h5>举个例子</h5><p>你问“今晚六点还有桌吗？”助手可以先说“我查一下”，同时查询餐厅。工具返回六点半有空位，它应当再问能否接受。若在结果回来前就顺口说“已经给你订好了”，流畅反而造成误导。</p></div>
       <dl><dt>核心机制</dt><dd>在流式语音会话中接入工具，让模型在交谈中查询信息和返回结果。</dd><dt>适用边界</dt><dd>语音回复开始、工具成功、用户确认是不同事件。外部动作仍要看回执。</dd></dl>
       <aside class="related"><span>接着读</span><a href="interface.html#node-events">WebSocket 多轮工具链</a><a href="interface.html#node-live">实时输入与打断处理</a></aside>
-      <aside class="related"><span>评测册</span><a href="../evals/read/service.html#node-tau-voice">全双工语音交互 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/service.html#node-tau-voice">全双工语音交互 ↗</a><a href="../evals/read/event-time.html#node-response-window">响应窗口与截止点 ↗</a><a href="../evals/read/channels.html#node-playout">从打断到实播停止 ↗</a><a href="../evals/read/channels.html#node-fixed-prefix">固定前缀的双轨探针 ↗</a><a href="../evals/read/channels.html#node-ambient">把环境声当作行动条件 ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-human">人机协作</a>
       <a href="../#lineage/voice">技术谱系 ↗</a><a href="../#case/revision">案例 ↗</a><a href="../#lab/revision">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>262</i><a href="https://openai.com/index/introducing-gpt-realtime/" target="_blank" rel="noopener noreferrer">Introducing gpt-realtime and Realtime API updates for production voice agents <small>openai.com ↗</small></a></li></ol></details>
@@ -135,7 +135,7 @@
       <div class="scene"><h5>举个例子</h5><p>查行程时要连续获取列车、换乘和酒店信息。保持通话线路可以少拨几次号码。若线路突然断开，刚才那次订房是否生效仍要凭订单号查清。连接恢复解决了通信问题，不能替代业务状态恢复。</p></div>
       <dl><dt>核心机制</dt><dd>在持久连接上传递多次模型请求和工具结果，减少重复传输的开销。</dd><dt>适用边界</dt><dd>连接复用、对话持久化与业务幂等各自处理不同的失败。</dd></dl>
       <aside class="related"><span>接着读</span><a href="coding.html#node-happ">Codex App Server</a><a href="runtime.html#node-checkpoint">Checkpoint 状态检查点</a></aside>
-      <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-span">跨度与关联标识 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-span">跨度与关联标识 ↗</a><a href="../evals/read/event-time.html#node-event-clock">发生时间与采集时间 ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-human">人机协作</a>
       <a href="../#lineage/events">技术谱系 ↗</a><a href="../#case/revision">案例 ↗</a><a href="../#lab/revision">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>263</i><a href="https://openai.com/index/speeding-up-agentic-workflows-with-websockets/" target="_blank" rel="noopener noreferrer">Speeding up agentic workflows with WebSockets in the Responses API <small>openai.com ↗</small></a></li></ol></details>

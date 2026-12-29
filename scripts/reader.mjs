@@ -195,7 +195,8 @@ function edition(offline) {
       <div class="colophon"><b>演算条件</b><p>${esc(lab.rule)}</p></div>
       <div class="further"><a href="${atlas}#case/${c.id}">重做案例 ↗</a><a href="${atlas}#lab/${c.id}">动手实验 ↗</a></div>
       <h4>跨册延伸</h4><div class="further">
-        <a href="${atlas}ai/#${c.ai}">人工智能 · ${esc(x.ai)} ↗</a><a href="${atlas}evals/#${c.evaluation}">评测 · ${esc(x.evaluation)} ↗</a></div>
+        <a href="${atlas}ai/#${c.ai}">人工智能 · ${esc(x.ai)} ↗</a><a href="${atlas}evals/#${c.evaluation}">评测 · ${esc(x.evaluation)} ↗</a>
+        ${each(globalThis.evalReadings.filter(d=>d.agent===c.id),d=>`<a href="${atlas}evals/read/design.html#design-${d.id}">评测设计 · ${esc(d.title)} ↗</a>`)}</div>
       <h4>本线各组分析</h4><div class="further">${each(data.groups,g=>`<a href="${path(g.chapter,groupTag(g.chapter,g.number-1))}">${esc(g.title)}</a>`)}</div>
       <a class="read-on" href="#tracks">十二条主线 ↑</a>
     </section>`;

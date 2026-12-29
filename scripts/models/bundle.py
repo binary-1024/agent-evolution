@@ -28,7 +28,8 @@ FILES={
 }
 PACKS={}
 if EVALUATION:
-    kit={k:MODELS/'kit'/k for k in ('README.md','evaluate.mjs','checks.js','contracts.json','trials.jsonl','labels.json','pairs.jsonl')}
+    FILES['designs.opml']=DL/'designs.opml'
+    kit={k:MODELS/'kit'/k for k in ('README.md','evaluate.mjs','checks.js','contracts.json','trials.jsonl','labels.json','pairs.jsonl','plan.json','scheduled.jsonl','plan-b2.json','retest.jsonl','complete.jsonl')}
     FILES.update({'kit/'+k:v for k,v in kit.items()})
     PACKS[DL/'eval-kit.zip']={'Eval-Kit/'+k:v for k,v in kit.items()}
 else:
@@ -40,7 +41,7 @@ PACKS[KIT]={folder+k:v for k,v in FILES.items()}
 def manifest():
     # Only inputs used by the printed artifacts. Changes to website navigation
     # do not invalidate the book. Changes to content and the plate do.
-    artwork=['evals/src/shell.mjs','evals/assets/evals.css','evals/assets/mark.svg','models/assets/style.css'] if EVALUATION else ['models/src/frontispiece.mjs','models/assets/mark.svg','models/assets/style.css','models/assets/fields.css']
+    artwork=['evals/src/shell.mjs','evals/assets/evals.css','evals/assets/designs.css','evals/assets/mark.svg','models/assets/style.css'] if EVALUATION else ['models/src/frontispiece.mjs','models/assets/mark.svg','models/assets/style.css','models/assets/fields.css']
     paths=[f'{EDITION}/data/atlas.json',*artwork,f'{EDITION}/assets/title.woff2',
            *['scripts/models/'+n+'.py' for n in ('art','fonts','posters','book')],*PRINT]
     return {p:sha256((ROOT/p).read_bytes()).hexdigest() for p in paths}
@@ -71,8 +72,34 @@ def check_sources():
                 assert {k for k in keys}=={k for k,n in expected.items() if n['era']==e['id']}
                 years=[expected[k]['year'] or 0 for k in keys]
                 assert years==sorted(years)
-    if not EVALUATION:
+    if EVALUATION:
+        check_designs()
+    else:
         check_fields()
+
+
+def check_designs():
+    root=ElementTree.parse(DL/'designs.opml').find('body/outline')
+    ids=[o.attrib['id'] for o in root.iter('outline')]
+    assert len(ids)==len(set(ids))
+    refs={s['id']:s for s in DATA['sources']}
+    cases={c['id']:c for c in DATA['cases']}
+    items=[item for shelf in root for item in shelf]
+    assert len(items)==len(DATA['designs'])
+    for d,o in zip(DATA['designs'],items):
+        k=d['id']
+        assert o.attrib['id']=='design-'+k and o.attrib['url'].endswith('/evals/#design/'+k)
+        assert all(d[f] in o.attrib['_note'] for f in ('core','example','now','view','forecast','control','strategy','follow'))
+        history,rows,audit=o
+        assert len(history)==len(d['points']) and len(rows)==len(cases[k]['items'])
+        assert cases[k]['audit']['reason'] in audit.attrib['_note']
+        for t,p in zip(history,d['points']):
+            assert t.attrib['url'].endswith('#history/'+k+'/'+p['ref'])
+            assert t.attrib['text']==str(p['year'])+'　'+p['label']
+            assert p['note'] in t.attrib['_note'] and refs[p['ref']]['url'] in t.attrib['_note']
+        for t,r in zip(rows,cases[k]['items']):
+            assert r['why'] in t.attrib['_note'] and t.attrib['id']=='trial-'+r['id']
+            assert json.loads(t.attrib['_note'].split('\n\n',1)[1])==next(v for v in DATA['trials'] if v['id']==r['id'])
 
 
 def check_fields():
@@ -148,7 +175,7 @@ def main():
             finally:
                 tmp.unlink(missing_ok=True)
         print(f"{archive.name} · {len(entries)} files · {archive.stat().st_size:,} bytes · checked against source")
-    print(2 if EVALUATION else 3,"OPML trees and print hashes verified for",EDITION)
+    print(3,"OPML trees and print hashes verified for",EDITION)
 
 
 if __name__=='__main__':

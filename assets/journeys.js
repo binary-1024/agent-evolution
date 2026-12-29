@@ -203,6 +203,7 @@ export function journeys(db,lib,{woods,navControls,icon,guideLink}){
     const x=companions.entries[c.id];
     return `<div class="across"><h3>跨册延伸</h3><p>换一个问题看同一种机制。</p>
       <nav><a href="ai/#${c.ai}"><small>第二册　人工智能 · 原理</small><b>${esc(x.ai)} ↗</b></a>
+      ${map((globalThis.evalReadings||[]).filter(v=>v.agent===c.id),v=>`<a href="evals/#design/${v.id}"><small>第三册　动手验收</small><b>${esc(v.title)} ↗</b></a>`)}
       <a href="evals/#${c.evaluation}"><small>第三册　评测与验证 · 证据</small><b>${esc(x.evaluation)} ↗</b></a></nav></div>`;
   }
   function feedback(c,k){

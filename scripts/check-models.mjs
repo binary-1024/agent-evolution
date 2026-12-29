@@ -231,7 +231,8 @@ const hashKeys={
   map:new Set(ids(nodes)),lineage:new Set(ids(lineages)),read:new Set(['index','fields','crossings',...ids(chapters)]),
   field:new Set(ids(fields)),cross:new Set(ids(crossings)),parallel:new Set(ids(fields))
 };
-const evalIds=new Set(ids(JSON.parse(read('evals/data/atlas.json')).nodes));
+const evaluations=JSON.parse(read('evals/data/atlas.json'));
+const evalIds=new Set(ids(evaluations.nodes)),evalDesignIds=new Set(ids(evaluations.designs));
 for(const f of readdirSync(join(root,'evals/read')).filter(f=>f.endsWith('.html'))){
   const file='evals/read/'+f;
   anchors.set(file,new Set([...read(file).matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])));
@@ -266,7 +267,7 @@ function inspect(from,html,offline=false){
     if(!path || path==='index.html'){
       if(hash)assert(agents[hash.split('/')[1]],from+' → '+link);
     }else if(path==='evals/'||path==='evals/index.html'){
-      if(hash)assert(hash.startsWith('node/')&&evalIds.has(hash.slice(5)),from+' → '+link);
+      if(hash)assert(hash.startsWith('node/')&&evalIds.has(hash.slice(5))||hash.startsWith('design/')&&evalDesignIds.has(hash.slice(7)),from+' → '+link);
     }else if(['ai/','ai/index.html','models/','models/index.html'].includes(path)||offline&&link[0]==='#'){
       checkAnchor(hash,from);
     }else{

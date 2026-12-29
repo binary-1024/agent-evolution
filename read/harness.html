@@ -102,7 +102,7 @@
       <div class="scene"><h5>举个例子</h5><p>做在线相册，第一天建立空项目、准备样张、记录怎样运行预览，列出上传、删除和分享的验收条件。首页能打开只证明可以开工，三个功能仍然都在待办里。</p></div>
       <dl><dt>核心机制</dt><dd>初次运行建立环境启动方法、需求清单、进度记录与初始版本。</dd><dt>适用边界</dt><dd>初始化的完成标准是后续任务能够开始并验证，不能提前宣告全部功能完成。</dd></dl>
       <aside class="related"><span>接着读</span><a href="harness.html#node-features">功能清单与验收条件</a><a href="harness.html#node-progress">跨会话进度交接</a></aside>
-      <aside class="related"><span>评测册</span><a href="../evals/read/contract.html#node-pre">前置条件 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/contract.html#node-pre">前置条件 ↗</a><a href="../evals/read/replication.html#node-manifest">独立排程与双边漏跑 ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
       <a href="../#lineage/initrun">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>388</i><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">Effective harnesses for long-running agents <small>anthropic.com ↗</small></a></li></ol></details>
@@ -115,7 +115,7 @@
       <div class="scene"><h5>举个例子</h5><p>输入“桂花”时返回正确书目，输入不存在的书名时清空旧结果，清掉关键词后恢复全部书目。只展示第一张成功截图，完全看不出后两种场景还会保留旧列表。</p></div>
       <dl><dt>核心机制</dt><dd>把笼统目标拆成可以独立检查的行为及通过条件，逐项跟踪。</dd><dt>适用边界</dt><dd>测试未覆盖和验收通过要分开记录。不得仅凭模型主观判断勾选完成。</dd></dl>
       <aside class="related"><span>接着读</span><a href="coding.html#node-spec">Spec Kit 规格驱动开发</a><a href="eval.html#node-eval">任务、试次与评分器</a></aside>
-      <aside class="related"><span>评测册</span><a href="../evals/read/contract.html#node-post">后置条件 ↗</a><a href="../evals/read/rubric.html#node-criterion">原子评价项 ↗</a><a href="../evals/read/planning.html#node-progress">进度率与停滞点 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/contract.html#node-post">后置条件 ↗</a><a href="../evals/read/rubric.html#node-criterion">原子评价项 ↗</a><a href="../evals/read/planning.html#node-progress">进度率与停滞点 ↗</a><a href="../evals/read/replication.html#node-ontology">判定语言的表达边界 ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-runtime">运行与恢复</a>
       <a href="../#lineage/features">技术谱系 ↗</a><a href="../#case/receipt">案例 ↗</a><a href="../#lab/receipt">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>388</i><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">Effective harnesses for long-running agents <small>anthropic.com ↗</small></a></li></ol></details>
@@ -192,7 +192,7 @@
       <div class="scene"><h5>举个例子</h5><p>修好按钮后刷新网页，显示依旧异常。查看构建编号发现浏览器还连着昨天的预览服务。切到当前实例再试，才有资格判断这次修改是否生效。</p></div>
       <dl><dt>核心机制</dt><dd>让运行中的界面、日志、指标和追踪可用于定位错误与验证改动。</dd><dt>适用边界</dt><dd>能看见材料仍需确定版本与时间范围，避免拿旧进程证明新代码。</dd></dl>
       <aside class="related"><span>接着读</span><a href="eval.html#node-trace">Trace 与 Span 执行追踪</a><a href="coding.html#node-worktree">Git Worktree 并行工作区</a></aside>
-      <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-coverage">证据覆盖与采样 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-coverage">证据覆盖与采样 ↗</a><a href="../evals/read/channels.html#node-sensor-gap">采样空隙与不可见动作 ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-engineering">系统工程</a>
       <a href="../#lineage/inspect">技术谱系 ↗</a><a href="../#case/release">案例 ↗</a><a href="../#lab/release">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>389</i><a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">Harness engineering: leveraging Codex in an agent-first world <small>openai.com ↗</small></a></li></ol></details>

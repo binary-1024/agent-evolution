@@ -62,7 +62,7 @@
       <div class="scene"><h5>举个例子</h5><p>用户等了十二秒，两次查询分别用了八秒和七秒。把时间轴摊开，发现它们同时开始，之后汇总又用了四秒。若简单相加，就会高估等待时间，也可能优化错地方。</p></div>
       <dl><dt>核心机制</dt><dd>把模型、工具、子任务和交接事件关联成有层次的运行记录。</dd><dt>适用边界</dt><dd>追踪用于定位问题，完整记录也不等于已通过验收。敏感内容应按范围记录。</dd></dl>
       <aside class="related"><span>接着读</span><a href="eval.html#node-tracegrade">Trace Grading 轨迹评分</a><a href="govern.html#node-privacy">隔离记忆与运行轨迹</a></aside>
-      <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-trajectory">轨迹与对话记录 ↗</a><a href="../evals/read/trace.html#node-span">跨度与关联标识 ↗</a><a href="../evals/read/trace.html#node-correlate">动作与回执配对 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-trajectory">轨迹与对话记录 ↗</a><a href="../evals/read/trace.html#node-span">跨度与关联标识 ↗</a><a href="../evals/read/trace.html#node-correlate">动作与回执配对 ↗</a><a href="../evals/read/event-time.html#node-event-clock">发生时间与采集时间 ↗</a><a href="../evals/read/event-time.html#node-watermark">水位线与迟到更正 ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
       <a href="../#lineage/trace">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>181</i><a href="https://openai.com/index/new-tools-for-building-agents/" target="_blank" rel="noopener noreferrer">New tools for building agents <small>openai.com ↗</small></a></li><li><i>416</i><a href="https://openai.github.io/openai-agents-python/tracing/" target="_blank" rel="noopener noreferrer">Tracing - OpenAI Agents SDK <small>openai.github.io ↗</small></a></li></ol></details>
@@ -75,7 +75,7 @@
       <div class="scene"><h5>举个例子</h5><p>任务是把清单中重复的书目合并。用相同原始文件跑五遍，得到五份表。检查器逐份核对唯一编号和保留数量。若后来发现要保留批注，还能对原产物补做检查。</p></div>
       <dl><dt>核心机制</dt><dd>为一个任务定义初始状态与成功条件，用代码、模型或人工评分。</dd><dt>适用边界</dt><dd>优先检查环境终态。智能体说自己完成了与结果实际存在是两种证据。</dd></dl>
       <aside class="related"><span>接着读</span><a href="eval.html#node-judge">LLM-as-a-Judge 模型裁判</a><a href="loop.html#node-outcomes">Outcomes 独立验收</a><a href="eval.html#node-passk">pass@k 与 pass^k</a></aside>
-      <aside class="related"><span>评测册</span><a href="../evals/read/boundary.html#node-verify">单次验证 ↗</a><a href="../evals/read/boundary.html#node-evaluate">系统评估 ↗</a><a href="../evals/read/harness.html#node-task">任务实例 ↗</a><a href="../evals/read/harness.html#node-trial">一次尝试 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/boundary.html#node-verify">单次验证 ↗</a><a href="../evals/read/boundary.html#node-evaluate">系统评估 ↗</a><a href="../evals/read/harness.html#node-task">任务实例 ↗</a><a href="../evals/read/harness.html#node-trial">一次尝试 ↗</a><a href="../evals/read/measurement.html#node-facility">题目通过率与样本难度 ↗</a><a href="../evals/read/measurement.html#node-item-response">项目反应理论 ↗</a><a href="../evals/read/missingness.html#node-bounds">部分识别与最宽界 ↗</a><a href="../evals/read/replication.html#node-preregistration">预注册与探索分析 ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
       <a href="../#lineage/eval">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>417</i><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents <small>anthropic.com ↗</small></a></li></ol></details>
@@ -89,7 +89,7 @@
       <dl><dt>核心机制</dt><dd>对运行过程检查工具选择、参数、交接和策略遵守情况。</dd><dt>适用边界</dt><dd>允许多条有效路径时，避免把一条人工示范固定为唯一正确轨迹。</dd></dl>
       <aside class="related"><span>接着读</span><a href="eval.html#node-trace">Trace 与 Span 执行追踪</a><a href="eval.html#node-eval">任务、试次与评分器</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/choice.html#node-trajectory">整段轨迹的可靠性 ↗</a></aside>
-      <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-trajectory">轨迹与对话记录 ↗</a><a href="../evals/read/trace.html#node-rescore">固定轨迹重判 ↗</a><a href="../evals/read/infra.html#node-promptfoo">声明式断言与轨迹检查 ↗</a><a href="../evals/read/infra.html#node-hosted-history">从托管 Evals 迁移 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-trajectory">轨迹与对话记录 ↗</a><a href="../evals/read/trace.html#node-rescore">固定轨迹重判 ↗</a><a href="../evals/read/infra.html#node-promptfoo">声明式断言与轨迹检查 ↗</a><a href="../evals/read/infra.html#node-hosted-history">从托管 Evals 迁移 ↗</a><a href="../evals/read/event-time.html#node-prefix">有限轨迹与三值判定 ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
       <a href="../#lineage/tracegrade">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>418</i><a href="https://developers.openai.com/api/docs/guides/trace-grading" target="_blank" rel="noopener noreferrer">Evaluate agent traces | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>419</i><a href="https://google.github.io/adk-docs/evaluate/" target="_blank" rel="noopener noreferrer">Agent Development Kit (ADK) <small>google.github.io ↗</small></a></li></ol></details>
@@ -103,7 +103,7 @@
       <dl><dt>核心机制</dt><dd>将已复现失败纳入回归测试，用独立保留任务检查是否过拟合。</dd><dt>适用边界</dt><dd>反复根据同一组结果调参会削弱它作为独立证据的价值。</dd></dl>
       <aside class="related"><span>接着读</span><a href="harness.html#node-feedback">生产纠正转回归案例</a><a href="eval.html#node-contamination">基准污染与测试缺陷</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/generalize.html#node-split">训练、验证与测试 ↗</a></aside>
-      <aside class="related"><span>评测册</span><a href="../evals/read/boundary.html#node-regression">回归保护 ↗</a><a href="../evals/read/sample.html#node-holdout">按来源与时间留出 ↗</a><a href="../evals/read/rollout.html#node-ci">持续集成中的评测分层 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/boundary.html#node-regression">回归保护 ↗</a><a href="../evals/read/sample.html#node-holdout">按来源与时间留出 ↗</a><a href="../evals/read/rollout.html#node-ci">持续集成中的评测分层 ↗</a><a href="../evals/read/measurement.html#node-mini-suite">代表性小试卷 ↗</a><a href="../evals/read/replication.html#node-manifest">独立排程与双边漏跑 ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
       <a href="../#lineage/regression">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>394</i><a href="https://developers.openai.com/api/docs/guides/agent-evals" target="_blank" rel="noopener noreferrer">OpenAI - Agent evaluations <small>developers.openai.com ↗</small></a></li><li><i>417</i><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents <small>anthropic.com ↗</small></a></li></ol></details>
@@ -131,7 +131,7 @@
       <dl><dt>核心机制</dt><dd>以人类完成任务所需时间刻画难度，估计模型达到给定成功率的任务跨度。</dd><dt>适用边界</dt><dd>这里的时间是人类基准耗时，不能解读成智能体能独立运行的小时数。</dd></dl>
       <aside class="related"><span>接着读</span><a href="bench.html#node-swepro">SWE-Bench Pro 长程软件任务</a><a href="eval.html#node-autonomy">真实使用中的自主程度</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/bench.html#node-horizon">任务时间跨度 ↗</a></aside>
-      <aside class="related"><span>评测册</span><a href="../evals/read/boundary.html#node-capability">能力探索 ↗</a><a href="../evals/read/resources.html#node-time-horizon">人类参考时间跨度 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/boundary.html#node-capability">能力探索 ↗</a><a href="../evals/read/resources.html#node-time-horizon">人类参考时间跨度 ↗</a><a href="../evals/read/event-time.html#node-censor">右删失 ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
       <a href="../#lineage/horizon">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>420</i><a href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener noreferrer">Measuring AI Ability to Complete Long Software Tasks <small>arXiv 2503.14499 ↗</small></a></li><li><i>421</i><a href="https://metr.org/time-horizons/" target="_blank" rel="noopener noreferrer">Task-Completion Time Horizons of Frontier AI Models <small>metr.org ↗</small></a></li></ol></details>
@@ -158,7 +158,7 @@
       <div class="scene"><h5>举个例子</h5><p>两个助手都找到同一处修复，一台机器四分钟跑完测试，另一台需要六分钟。统一在五分钟截断，后一位就会被判未完成。先复查测试本身的耗时，才能解释差距。</p></div>
       <dl><dt>核心机制</dt><dd>比较模型时控制 CPU、内存、时限、网络和工具配置，记录资源耗尽。</dd><dt>适用边界</dt><dd>超时原因可能是基础设施差异，应与模型决策失败分别统计。</dd></dl>
       <aside class="related"><span>接着读</span><a href="harness.html#node-harnessopt">固定模型改进运行框架</a><a href="collective.html#node-critical">Critical Steps 关键步骤</a></aside>
-      <aside class="related"><span>评测册</span><a href="../evals/read/harness.html#node-limits">预算与停止条件 ↗</a><a href="../evals/read/harness.html#node-noise">资源与并发噪声 ↗</a><a href="../evals/read/resources.html#node-budget-curve">预算响应曲线 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/harness.html#node-limits">预算与停止条件 ↗</a><a href="../evals/read/harness.html#node-noise">资源与并发噪声 ↗</a><a href="../evals/read/resources.html#node-budget-curve">预算响应曲线 ↗</a><a href="../evals/read/measurement.html#node-discrimination">试题区分度 ↗</a><a href="../evals/read/measurement.html#node-adaptive-budget">按估分误差追加试验 ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
       <a href="../#lineage/budget">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>393</i><a href="https://www.anthropic.com/research/infrastructure-noise" target="_blank" rel="noopener noreferrer">Infrastructure noise in agentic coding evals <small>anthropic.com ↗</small></a></li></ol></details>
@@ -199,7 +199,7 @@
       <dl><dt>核心机制</dt><dd>复核 SWE-bench Verified 中不充分或有偏的测试，以及公开数据的影响。</dd><dt>适用边界</dt><dd>结果解释要带模型、基准版本、评测条件和时间，避免跨环境归因。</dd></dl>
       <aside class="related"><span>接着读</span><a href="bench.html#node-verified">SWE-bench Verified</a><a href="eval.html#node-regression">失败集、回归集与留出集</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/corpora.html#node-contamination">训练与评测污染 ↗</a></aside>
-      <aside class="related"><span>评测册</span><a href="../evals/read/sample.html#node-contamination">污染与反复调题 ↗</a><a href="../evals/read/code.html#node-verified">人工复筛与再审计 ↗</a><a href="../evals/read/integrity.html#node-leaked-answer">运行时答案污染 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/sample.html#node-contamination">污染与反复调题 ↗</a><a href="../evals/read/code.html#node-verified">人工复筛与再审计 ↗</a><a href="../evals/read/integrity.html#node-leaked-answer">运行时答案污染 ↗</a><a href="../evals/read/measurement.html#node-selection-cost">挑选最优配置的代价 ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
       <a href="../#lineage/contamination">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>413</i><a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/" target="_blank" rel="noopener noreferrer">Why we no longer evaluate SWE-bench Verified <small>openai.com ↗</small></a></li></ol></details>

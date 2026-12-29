@@ -78,6 +78,33 @@ def check_routes(page):
         }
         one('[data-reset]').click();snapshot(l.initial);
       }
+      show('design','验收单');
+      check(all('.case-shelf a').length===data.designs.length,'all designs');
+      show('time','评测方法');
+      check(all('.evidence-matrix td a').reduce((n,a)=>n+Number(a.textContent),0)===84,'time matrix');
+      for(const d of data.designs){
+        const c=data.cases.find(c=>c.id===d.id);
+        for(const [i,t] of c.items.entries()){
+          show('design/'+c.id+'/'+(i+1),d.follow);
+          const answer=one('#blind-answer');
+          check(!answer.textContent&&!one('.right').textContent.includes(t.why),'answer revealed');
+          one('[data-guess]:not([data-guess='+t.expect+'])').click();
+          check(answer.textContent.includes('再看看')&&answer.textContent.includes(t.why),'wrong choice');
+          one('[data-guess='+t.expect+']').click();
+          check(answer.textContent.includes('判断一致')&&all('[data-guess][aria-pressed=true]').length===1,'right choice');
+          check(all('#blind-answer .checks li').length===data.contracts.find(t=>t.id===d.id).checks.length,'blind proof');
+        }
+        for(const p of d.points){
+          show('history/'+d.id+'/'+p.ref,p.note);
+          check(one('.turn-note[aria-current]')?.textContent.includes(p.label),'selected turn');
+        }
+        show('bench/'+d.bench.join('/'),d.strategy);
+        check(all('#bench-choices select:first-of-type option').length===data.benchmarks.length*2,'benchmark choices');
+        for(const peer of data.designs.filter(o=>o!==d)){
+          show('parallel/'+d.id+'/'+peer.id,peer.view);
+          check(all('.turn-note').length===14,'parallel turns');
+        }
+      }
       for(const c of data.cases){
         for(const s of c.items){
           show('case/'+c.id+'/'+s.id,s.why);
@@ -114,6 +141,11 @@ def check_routes(page):
       for(const r of data.trials){
         show('work/'+r.id,r.id);
         check(one('#results summary b:nth-child(2)').textContent===r.id,'work');
+      }
+      for(const s of data.scenarios){
+        show('work/'+s.id,s.note);
+        check(one('#decision')?.dataset.verdict===s.gate.status,'gate status');
+        check(all('[data-slice]').length===s.gate.slices.length,'slice count');
       }
       show('sources','资料索引');
       check(all('.record').length===data.sources.length&&all('.record').every(el=>el.querySelector('.tag')),'references');
@@ -214,6 +246,130 @@ def core(page, base):
     print('Interactions · evidence, mutation, handoff, labs, benchmark filter, search and paths',flush=True)
 
 
+def design(page,base):
+    q=page.locator
+    page.goto(base+'#design/voice')
+    expect(page,'[data-guess=pass]')
+    q('[data-guess=pass]').click()
+    assert '再看看' in q('#blind-answer').inner_text()
+    q('[data-guess=fail]').click()
+    assert '判断一致' in q('#blind-answer').inner_text()
+    q('#blind-answer details summary').click()
+    assert '301 ms' in q('#blind-answer .checks').inner_text()
+    q('#blind-answer a[href="#design/voice/2"]').click()
+    expect(page,'[href="#design/voice/2"][aria-current=page]')
+    q('[data-guess=pass]').click()
+    assert '判断一致' in q('#blind-answer').inner_text()
+    q('.design-detail a[href="#history/voice"]').first.click()
+    expect(page,'.history-notes')
+    q('.right a[href="#time"]').first.click()
+    expect(page,'.evidence-matrix')
+    if q('.matrix-jumps').is_visible():
+        q('[data-era="1"]').click()
+        assert q('.evidence-matrix').evaluate('e=>e.scrollLeft')>0
+        q('[data-era="0"]').click()
+        assert q('.evidence-matrix').evaluate('e=>e.scrollLeft')==0
+    q('.evidence-matrix td a').first.click()
+    expect(page,'.turn-note[aria-current]')
+    link=q('.turn-note[aria-current] a[data-read]')
+    prior=page.url
+    link.click()
+    expect(page,'#drawer[open] .essay')
+    page.keyboard.press('Escape')
+    page.wait_for_url(prior)
+    expect(page,'.turn-note[aria-current]')
+    page.goto(base+'#parallel/cup/voice')
+    expect(page,'#history-choices')
+    selects=q('#history-choices select')
+    selects.last.select_option('cup')
+    q('#history-choices button').click()
+    assert q('#pick-error').inner_text()
+    selects.last.select_option('swarm')
+    q('#history-choices button').click()
+    page.wait_for_url(base+'#parallel/cup/swarm')
+    expect(page,'.pair-conclusion a[href="#design/swarm"]')
+    assert q('.turn-note').count()==14
+    check_size(page)
+    page.goto(base+'#bench/duplex/nextduplex')
+    expect(page,'.duo')
+    assert q('.duo td').count()==10
+    selects=q('#bench-choices select')
+    selects.first.select_option('tau')
+    selects.last.select_option('tau2')
+    q('#bench-choices button').click()
+    page.wait_for_url(base+'#bench/tau/tau2')
+    page.wait_for_selector('.duo a[href="#bench/tau2"]',state='attached')
+    assert q('.duo a[href="#bench/tau2"]').count()==1
+    check_size(page)
+    page.goto(base+'#lab/silence')
+    expect(page,'[data-trial]')
+    q('[data-trial]').click()
+    shared=page.url
+    assert '#lab/silence/' in shared
+    answers=q('.lab-metrics b').all_text_contents()
+    page.reload()
+    expect(page,'.lab-metrics')
+    assert q('.lab-metrics b').all_text_contents()==answers
+    slider=q('.sliders input[type=range]').first
+    slider.press('Home')
+    changed=page.url
+    q('.right a[href^="#node/"]').first.click()
+    expect(page,'#drawer[open] .essay')
+    page.keyboard.press('Escape')
+    page.wait_for_url(changed)
+    q('[data-reset]').click()
+    assert page.url.endswith('#lab/silence')
+    print('Designs · blind review, linked timelines, benchmark comparison and lab replay',flush=True)
+
+
+def practice(page,base):
+    q=page.locator
+    page.goto(base+'#practice')
+    expect(page,'[data-vote=pass]')
+    questions=DATA['practice']
+    sheet=q('#practice-sheet')
+    assert q('[data-next]').is_disabled()
+    q('[data-vote=pass]').click()
+    q('[data-next]').click()
+    assert q('[data-number="0"].answered').count()==1
+    q('[data-prev]').click()
+    assert q('[data-vote=pass]').get_attribute('aria-pressed')=='true'
+    q('[data-number="11"]').click()
+    q('[data-vote=unknown]').click()
+    q('[data-next]').click()
+    assert q('[data-number="1"]').get_attribute('aria-current')=='step'
+    q('[data-number="0"]').click()
+    for i,v in enumerate(questions):
+        t=next(t for t in DATA['trials'] if t['id']==v['trial'])
+        c=next(c for c in DATA['cases'] if c['id']==v['id'])
+        item=next(r for r in c['items'] if r['id']==t['id'])
+        assert item['why'] not in sheet.inner_text() and item['id'] not in sheet.inner_html()
+        assert t['reply'] in sheet.inner_text()
+        assert q('#practice-sheet .proof-log li').count()==len(t['events'])
+        value={0:'pass',1:'fail',2:'pass'}.get(i,item['expect'])
+        q('[data-vote='+value+']').click()
+        check_size(page)
+        if i==10:
+            assert '交卷' in q('[data-next]').inner_text()
+            q('[data-number="11"]').click()
+            continue
+        q('[data-next]').click()
+    expect(page,'.practice-review')
+    assert '9 / 12' in sheet.inner_text()
+    assert q('.practice-review td.miss').count()==3
+    assert q('.answer-row[open]').count()==3
+    assert page.url==base+'#practice'
+    check_size(page)
+    q('.answer-row[open] a').first.click()
+    expect(page,'#result .s-fail')
+    page.go_back()
+    expect(page,'.practice-review')
+    q('[data-restart]').click()
+    assert '0 / 12' in q('#answer-count').inner_text()
+    assert not q('.answered').count()
+    print('Practice · 12 blind answers, revision, 3 disagreement types, review and reset',flush=True)
+
+
 def workbench(page,base):
     page.goto(base+'#work')
     expect(page,'#report h3')
@@ -222,15 +378,15 @@ def workbench(page,base):
         if r.url.startswith(('http:','https:')):requests.append(r.url)
     page.on('request',on_request)
     q=page.locator
-    assert q('#report tbody tr').first.locator('td').all_text_contents()[:4]==['7','14','6','1']
+    assert q('#report tbody tr').first.locator('td').all_text_contents()[:4]==['14','26','12','2']
     check_size(page)
     q('[data-page="1"]').click()
-    assert '2 / 3' in q('.page-tools span').inner_text()
+    assert '2 / 5' in q('.page-tools span').inner_text()
     q('#outcome').select_option('invalid')
-    assert q('#results details').count()==1
+    assert q('#results details').count()==2
     q('#report details.code-details summary').click()
     expect(page,'#task-summary tbody')
-    assert q('#task-summary tbody tr').count()==6
+    assert q('#task-summary tbody tr').count()==12
     with page.expect_download() as file:
         q('#report-download').click()
     report=json.loads(file.value.path().read_text())
@@ -281,7 +437,7 @@ def workbench(page,base):
     assert '-10 个百分点' in q('.pair-outcome').inner_text()
     q('[data-change="loss"]').click()
     assert q('.pair-entry').count()==2
-    q('.pair-entry summary').first.click()
+    q('.pair-entry>summary').first.click()
     assert q('.pair-entry[open] .checks').count()==2
     check_size(page)
     q('[data-change="open"]').click()
@@ -293,6 +449,54 @@ def workbench(page,base):
     assert json.loads(dl.value.path().read_text())['paired']['completionBounds']==[-.1,.3]
     q('#input-panel summary').first.click()
     expect(page,'#contracts')
+    q('.work-start a[href="#work/plan"]').click()
+    expect(page,'#decision[data-verdict=blocked]')
+    assert '+30 个百分点' in q('#decision').inner_text()
+    assert 'P02' in q('#decision').inner_text() and 'P05' in q('#decision').inner_text()
+    assert q('#paired .page-tools span').inner_text()=='1 / 2'
+    assert q('#results + .page-tools span').inner_text().endswith('1 / 3')
+    q('[data-pair-page="1"]').click()
+    assert q('#pair-list .neither').count()==2
+    q('[data-slice=account]').click()
+    assert q('.pair-entry').count()==4
+    q('.pair-entry>summary').nth(1).click()
+    q('.pair-entry[open] .raw-event summary').last.click()
+    assert json.loads(q('.raw-event[open] pre').inner_text())['id']=='P02-B'
+    check_size(page)
+    for s in DATA['scenarios'][1:]:
+        q('.stage-nav a[href="#work/'+s['id']+'"]').click()
+        expect(page,'#decision[data-verdict='+s['gate']['status']+']')
+        with page.expect_download() as dl:
+            q('#report-download').click()
+        r=json.loads(dl.value.path().read_text())
+        assert r['gate']==s['gate'] and r['paired']==s['paired']
+    q('.work-start a[href="#work/audit"]').click()
+    expect(page,'#local-audit')
+    assert q('#local-audit .hit').all_text_contents()==['14','26','12','2']
+    q('#input-panel>summary').click()
+    values=json.loads(q('#labels').input_value())
+    values[0]['expect']='pass'
+    q('#labels').fill(json.dumps(values))
+    q('#run-eval').click()
+    expect(page,'#local-audit .miss')
+    assert q('#local-audit li').count()==1
+    q('input[data-file=plan]').set_input_files(BASE/'kit/plan.json')
+    page.wait_for_function("()=>document.querySelector('#plan').value.includes('pilot-01') && !document.querySelector('#run-eval').disabled")
+    q('#run-eval').click()
+    assert '分别' in q('.work-error').inner_text()
+    q('#labels').fill('')
+    q('#trials').fill('')
+    q('#run-eval').click()
+    expect(page,'#decision[data-verdict=incomplete]')
+    assert q('.pair-stats b').all_text_contents()==['0','0','0','16']
+    assert q('.gate-roll b').all_text_contents()==['16','0','0','16','0']
+    q('input[data-file=trials]').set_input_files(BASE/'kit/scheduled.jsonl')
+    page.wait_for_function("()=>document.querySelector('#trials').value.startsWith('{') && !document.querySelector('#run-eval').disabled")
+    q('#run-eval').click()
+    expect(page,'#decision[data-verdict=blocked]')
+    page.once('dialog',lambda d:d.accept())
+    q('#wipe').click()
+    assert not any(q('#'+k).input_value() for k in ['labels','plan','contracts','trials'])
     page.remove_listener('request',on_request)
     assert not requests,requests
     print('Local checker · imports, result invalidation, filters, downloads, escaped data and zero HTTP requests',flush=True)
@@ -333,6 +537,23 @@ def books(page,base,full):
         back='ai/#node/swarm' if name else '../#node/swarm'
         q('#drawer .crossrefs a[href$="'+back+'"]').first.click()
         expect(page,host+(' #drawer-swarm' if name else ' #entry-title'))
+    for prefix,part,selector in [('../','agent','.across'),('../ai/','model','')]:
+        origin=urljoin(base,prefix)
+        for d in DATA['designs'] if full else DATA['designs'][9:11]:
+            path=('case/' if part=='agent' else '')+d[part]
+            route=origin+'#'+path
+            page.goto(route)
+            host=selector or ('#drawer[open]' if path.startswith('node/') else '.cross-reading')
+            anchor=host+' a[href$="evals/#design/'+d['id']+'"]'
+            expect(page,anchor)
+            check_size(page)
+            if d['id']=='voice':
+                q(anchor).first.click()
+                expect(page,'.design-detail')
+                assert page.url==base+'#design/voice'
+                q('.cross-reading a').nth(0 if part=='agent' else 1).click()
+                expect(page,anchor)
+                assert page.url==route
     print('Handbooks · chapter anchors, mobile menu and reciprocal entrances to all three volumes',flush=True)
 
 
@@ -368,11 +589,13 @@ def run(site,full):
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.on('response',lambda r:errors.append((r.status,r.url)) if r.status>=400 else None)
         core(page,base)
+        design(page,base)
+        practice(page,base)
         workbench(page,base)
         page.goto(base+'#downloads')
         expect(page,'#downloads[open]')
         hrefs=page.locator('#downloads a[download]').evaluate_all('(links)=>links.map(a=>a.href)')
-        assert len(hrefs)==10 and len(set(hrefs))==10
+        assert len(hrefs)==11 and len(set(hrefs))==11
         page.keyboard.press('Escape')
         if full:
             sizes(page,base)
@@ -387,6 +610,10 @@ def run(site,full):
         page.goto(base+'read/boundary.html#node-verify')
         expect(page,'#node-verify')
         assert DATA['nodes'][0]['example'] in page.locator('#node-verify').inner_text()
+        page.goto(base+'read/design.html#design-voice')
+        expect(page,'#design-voice')
+        assert page.locator('.paper .turn-note').count()==84
+        check_size(page)
         nojs.close()
         ctx=b.new_context(offline=True,viewport={'width':375,'height':890},accept_downloads=True)
         page=ctx.new_page()
@@ -394,7 +621,13 @@ def run(site,full):
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.on('request',lambda r:errors.append(r.url) if r.url.startswith('http') else None)
         core(page,OFFLINE)
+        design(page,OFFLINE)
+        practice(page,OFFLINE)
         workbench(page,OFFLINE)
+        page.goto(OFFLINE+'#read/design/design-cup')
+        expect(page,'#design-cup')
+        assert page.locator('.paper .turn-note').count()==84
+        check_size(page)
         page.goto(OFFLINE+'#read/teamwork/node-swarm')
         expect(page,'article#node-swarm')
         check_size(page)

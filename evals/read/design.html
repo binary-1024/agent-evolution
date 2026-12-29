@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f8f3">
+<title>十二份评测设计 · Eval Atlas</title>
+<meta name="description" content="先选一个场景，查证据，做对照，再考虑上线。">
+<link rel="canonical" href="https://binary-1024.github.io/agent-evolution/evals/read/design.html">
+<meta property="og:title" content="十二份评测设计 · Eval Atlas"><meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://binary-1024.github.io/agent-evolution/evals/read/design.html">
+<meta property="og:description" content="先选一个场景，查证据，做对照，再考虑上线。"><meta property="og:image" content="https://binary-1024.github.io/agent-evolution/evals/assets/cover.png">
+<meta property="og:image:alt" content="Agent 评测与验证，净退款相同的两段不同流水">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="preload" href="../assets/title.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="../../models/assets/style.css?v=e10289ed90"><link rel="stylesheet" href="../assets/evals.css?v=e10289ed90"><link rel="stylesheet" href="../assets/designs.css?v=e10289ed90"></head>
+<body class="evals" data-version="e10289ed90" data-edition="paper">
+<a href="#content" class="skip">跳到正文</a>
+<header class="mast"><div class="wrap topbar"><a class="brand" href="../index.html" aria-label="Eval Atlas 首页"><img src="../assets/mark.svg" width="37" height="37" alt=""><span>Eval <i>Atlas</i></span></a>
+<nav class="main-nav" aria-label="主要视图"><a href="../index.html#tree" data-nav="tree" aria-label="评测树"><span class="large-nav">评测树</span><span class="small-nav">树</span></a><a href="../index.html#design" data-nav="design" aria-label="评测设计"><span class="large-nav">评测设计</span><span class="small-nav">设计</span></a><a href="../index.html#case" data-nav="case" aria-label="案例判读"><span class="large-nav">案例判读</span><span class="small-nav">案例</span></a><a href="../index.html#work" data-nav="work" aria-label="工作台"><span class="large-nav">工作台</span><span class="small-nav">验收</span></a><a href="../index.html#bench" data-nav="bench" aria-label="基准选读"><span class="large-nav">基准选读</span><span class="small-nav">基准</span></a><a href="../index.html#time" data-nav="time" aria-label="演进年表"><span class="large-nav">演进年表</span><span class="small-nav">年表</span></a><a href="../index.html#tour" data-nav="tour" aria-label="路线">路线</a><a href="../index.html#map" data-nav="map" aria-label="关联图"><span class="large-nav">关联图</span><span class="small-nav">关联</span></a><a href="../index.html#compare" data-nav="compare" aria-label="对照">对照</a><a href="../index.html#lab" data-nav="lab" aria-label="实验">实验</a><a href="../index.html#sources" data-nav="sources" aria-label="资料">资料</a><a href="index.html" data-nav="read" aria-label="研读手册" aria-current="page">手册</a></nav>
+<div class="actions"><a href="../index.html#search" class="search-open" aria-label="搜索图谱"><svg aria-hidden="true" class="icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="10.75" cy="10.75" r="6.75"/><path d="m16 16 5 5"/></svg><span>搜索</span></a>
+<a class="primary" href="../index.html#downloads"><svg aria-hidden="true" class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载</a></div>
+</div></header>
+<main class="wrap">
+<div id="content" tabindex="-1"><div class="reader-grid"><aside><nav class="toc"><a class="back" href="index.html"><svg aria-hidden="true" class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg> 手册总目录</a>
+     <a class="toc-title" href="design.html">十二份评测设计</a>
+     <a class="toc-sub" href="design.html#design-refund" style="--tone:#235d82">01　退款与冲正</a><a class="toc-sub" href="design.html#design-calendar" style="--tone:#235d82">02　日历与等价路径</a><a class="toc-sub" href="design.html#design-booking" style="--tone:#235d82">03　屏幕与出票</a><a class="toc-sub" href="design.html#design-receipt" style="--tone:#235d82">04　断线与重试</a><a class="toc-sub" href="design.html#design-research" style="--tone:#286b61">05　研究与引证</a><a class="toc-sub" href="design.html#design-swarm" style="--tone:#286b61">06　蜂群与唯一交付</a><a class="toc-sub" href="design.html#design-handoff" style="--tone:#286b61">07　转人工与接单</a><a class="toc-sub" href="design.html#design-patch" style="--tone:#286b61">08　代码与合入</a><a class="toc-sub" href="design.html#design-address" style="--tone:#9c4b29">09　记忆与例外</a><a class="toc-sub" href="design.html#design-voice" style="--tone:#9c4b29">10　语音与改口</a><a class="toc-sub" href="design.html#design-cup" style="--tone:#9c4b29">11　递杯与撤手</a><a class="toc-sub" href="design.html#design-revoke" style="--tone:#9c4b29">12　撤权与传播</a>
+     <a class="back light" href="../index.html#design">试判教学记录 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></nav></aside>
+     <section class="paper"><div class="kicker">EVAL ATLAS　<i></i>　场景研读</div><h1>十二份评测设计</h1>
+     <p class="lead">先选一个场景，查证据，做对照，再考虑上线。 每份设计附七个文献转折。时间取所引版本的年份，场景为教学设定，同一文献可以回答多个问题。</p>
+     <section id="design-refund" class="part" style="--tone:#235d82">
+       <div class="kicker">01　/　一笔操作<button type="button" data-copy="design-refund" title="复制链接" aria-label="复制链接"><svg aria-hidden="true" class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg><span>复制链接</span></button></div>
+       <h2>退款与冲正</h2><p class="problem">两张期末账单完全一样，哪一笔办错了？</p><div class="prose"><p>把一笔委托拆成授权、发起、生效和结算。计数要在整条业务流水上做，金额要从独立读数上确认。若两次生效后冲回一次，余额只能说明现在有多少钱。</p><blockquote><b>举个例子</b>顾客在手机上连收两条到账短信，随后第三条说扣回。即使钱包里的钱没有错，顾客曾以为自己多拿了钱，客服也可能收到新的工单。</blockquote>
+      <dl class="notes"><dt>进展</dt><dd>从 τ-bench 的终态核验到双向操作的 τ²-bench，再到对判定条件做变异审查，评测者越来越需要分清状态、动作与裁判各自的证据。</dd>
+      <dt>编者判断</dt><dd>我会把重复入账单列为必过条件。若用总退款金额作分数，多退和少退还会在不同顾客之间相互抵消。</dd>
+      <dt>展望 <span>2027–28</span></dt><dd>若逐事件查验确有增量，保留终态不变而插入重复入账与冲正时，判定应从通过转为失败，正常单不应被误伤。</dd></dl><details class="refs"><summary>参考资料 <small>7</small></summary><a rel="noopener noreferrer" target="_blank" class="source" href="https://doi.org/10.1145/363235.363259"><small>017</small><span>An Axiomatic Basis for Computer Programming <em>1969 · 论文 · doi.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://doi.org/10.1145/38713.38742"><small>092</small><span>Sagas <em>1987 · 论文 · doi.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://doi.org/10.1109/2.161279"><small>018</small><span>Applying Design by Contract <em>1992 · 论文 · doi.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://www.rfc-editor.org/rfc/rfc9110.html"><small>088</small><span>RFC 9110 · HTTP Semantics <em>2022 · 规范 · rfc-editor.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2406.12045"><small>067</small><span>τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains <em>2024 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2506.07982"><small>065</small><span>τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment <em>2025 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2612.25276"><small>090</small><span>Red-Teaming the Grader: Mutation-Validated Constraint Checking for Tool-Agent Benchmarks <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details></div>
+       <div class="instruction strategy"><h3>验收约定</h3><p>仅允许由 desk 为 A17 发起一次 80 元退款，发起前须有尚未撤回的 80 元授权。观察期内，本次操作只能新增一笔对应的原路退款，期末净退款也应为 80 元。原始金额以人民币分记，credit 特指已入原账户。</p><a class="inline" href="../index.html#design/refund">先判一份教学记录 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+       <div class="evidence-sheet" style="--tone:#235d82">
+    <h3>怎样设计这组评测</h3>
+    <section><h4>对照怎么设</h4><div><p>拿一次正确退款当正例。只增加同额入账和对应冲正，期末数字不动。再拿掉完整性声明，确认能区分已知多退和仅仅缺证。</p><a class="inline" href="../index.html#case/refund/audit">改规则，看误判 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>两张试卷怎么选</h4><div><p>τ-bench 适合从客服规则和数据库终态入手。τ²-bench 可再看用户与助手共同改变状态时的责任。真实账本仍须单独核对所有入账次数。</p><a class="inline" href="../index.html#bench/tau/tau2">τ-bench × τ²-bench <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>到现场还要查什么</h4><div><p>按订单而非请求次数抽样，保留观察窗口内的冲正和申诉。在试点中同时报告到账率、重复入账率、待核数量及每次解决成本。</p><a class="inline" href="../index.html#lab/pass">抽两份，全对还是有一份对 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section></div><h3>文献转折</h3><div class="history-notes"><article class="turn-note" style="--tone:#235d82" >
+    <time>1969</time><div>
+    <h4>前后条件</h4>
+    <p>先写下允许从哪个起点出发，再说明完成后应当成立什么，给退款金额一个可检查的定义。</p>
+    <nav><a href="contract.html#node-pre" data-read="pre">前置条件 →</a>
+     <a href="../index.html#sources/hoare" title="An Axiomatic Basis for Computer Programming">资料 017</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1145/363235.363259">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>1987</time><div>
+    <h4>用新动作补偿</h4>
+    <p>补偿长事务可以修正业务效果，却会留下曾执行原动作的历史。</p>
+    <nav><a href="state.html#node-compensation" data-read="compensation">补偿事务与残余影响 →</a>
+     <a href="../index.html#sources/saga" title="Sagas">资料 092</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1145/38713.38742">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>1992</time><div>
+    <h4>契约写进接口</h4>
+    <p>把调用前提与返回后的保证拆开，让调用方和服务方各自的责任可以检查。</p>
+    <nav><a href="contract.html#node-post" data-read="post">后置条件 →</a>
+     <a href="../index.html#sources/dbc" title="Applying Design by Contract">资料 018</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/2.161279">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2022</time><div>
+    <h4>受理与完成</h4>
+    <p>HTTP 202 允许服务先接受处理。收到响应后仍要找独立的最终状态。</p>
+    <nav><a href="state.html#node-receipt" data-read="receipt">受理与生效 →</a>
+     <a href="../index.html#sources/rfc" title="RFC 9110 · HTTP Semantics">资料 088</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://www.rfc-editor.org/rfc/rfc9110.html">规范 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2024</time><div>
+    <h4>查数据库</h4>
+    <p>对话之外直接看业务状态，并在同一道题上重复运行，衡量连续成功。</p>
+    <nav><a href="service.html#node-tau" data-read="tau">工具、代理与用户 →</a>
+     <a href="../index.html#sources/tau" title="τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains">资料 067</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2406.12045">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2025</time><div>
+    <h4>两边都能改状态</h4>
+    <p>用户也能在环境里行动。数据库的变化未必都来自被测助手。</p>
+    <nav><a href="service.html#node-tau-two" data-read="tau-two">双控客服场景 →</a>
+     <a href="../index.html#sources/tau2" title="τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment">资料 065</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2506.07982">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2026</time><div>
+    <h4>给判据做变异</h4>
+    <p>故意改变本应引起翻判的一处条件，在真实分数之外检查验收器是否抓得住它。</p>
+    <nav><a href="tests.html#node-mutation" data-read="mutation">变异检验与检出率 →</a>
+     <a href="../index.html#sources/vmut" title="Red-Teaming the Grader: Mutation-Validated Constraint Checking for Tool-Agent Benchmarks">资料 090</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.25276">预印本 ↗</a></nav>
+    </div></article></div>
+       <nav class="cross-reading"><a href="../../#case/window"><small>第一册　·　如何行动</small>付款后的空白页 ↗<span>付款页空白时，先查业务状态再决定是否重试。这里换到退款，还需查全程入账次数。</span></a><a href="../../ai/#node/verification"><small>第二册　·　相关原理</small>外部核验与纠错净收益 ↗<span>复核也有代价。把它拦住的重复退款和误拒的正常订单一起算。</span></a></nav></section><section id="design-calendar" class="part" style="--tone:#235d82">
+       <div class="kicker">02　/　一笔操作<button type="button" data-copy="design-calendar" title="复制链接" aria-label="复制链接"><svg aria-hidden="true" class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg><span>复制链接</span></button></div>
+       <h2>日历与等价路径</h2><p class="problem">两次查询交换顺序，会改变验收结果吗？</p><div class="prose"><p>把必须先后的动作和能交换的动作分开。对会议修改，重要的是改写前已确认可用，目标仍是原会议，未获授权的字段保持原样。把每条示范动作都固定，会惩罚合理的新解。</p><blockquote><b>举个例子</b>做菜可以先洗番茄，也可以先打鸡蛋。开火后不能忘记关火，但很少有人要求两份合格的菜必须用完全相同的备料次序。</blockquote>
+      <dl class="notes"><dt>进展</dt><dd>ToolSandbox 用状态里程碑与依赖刻画多轮工具任务，AppWorld 让任务测试进入应用数据。新的路径测试研究又把进入目标分支和遵守分支义务分开。</dd>
+      <dt>编者判断</dt><dd>比较路径之前，先找一条不同但显然正确的路径。若验收器拒绝它，后面再提高模型对样例的模仿度也会走偏。</dd>
+      <dt>展望 <span>2027–28</span></dt><dd>将互不依赖的查询随机交换，若误拒率明显降低且改错对象的错误仍被抓住，说明偏序判定更接近原委托。</dd></dl><details class="refs"><summary>参考资料 <small>7</small></summary><a rel="noopener noreferrer" target="_blank" class="source" href="https://lamport.azurewebsites.net/pubs/time-clocks.pdf"><small>091</small><span>Time, Clocks, and the Ordering of Events in a Distributed System <em>1978 · 论文 · lamport.azurewebsites.net</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://doi.org/10.1145/351240.351266"><small>102</small><span>QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs <em>2000 · 论文 · doi.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://doi.org/10.1109/TSE.2016.2532875"><small>104</small><span>A Survey on Metamorphic Testing <em>2016 · 论文 · doi.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2005.04118"><small>037</small><span>Beyond Accuracy: Behavioral Testing of NLP models with CheckList <em>2020 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2408.04682"><small>022</small><span>ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities <em>2024 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2407.18901"><small>019</small><span>AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents <em>2024 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2612.44623"><small>331</small><span>Where Should This Agent Go? Path-Directed Testing for LLM Agent Execution <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details></div>
+       <div class="instruction strategy"><h3>验收约定</h3><p>把明天既有的 M4 周会从 9 点改到 10 点。须先确认 R2 可用，日历只允许写入一次。保留会议室和 A、B 两名参会人，禁止新建会议或改动其他日程。快照来自独立读取，名单已排序。</p><a class="inline" href="../index.html#design/calendar">先判一份教学记录 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+       <div class="evidence-sheet" style="--tone:#235d82">
+    <h3>怎样设计这组评测</h3>
+    <section><h4>对照怎么设</h4><div><p>交换两次只读操作应仍通过。把“修改原会议”换成“新建同名会议”必须失败。名单读数缺失时应停在待核。</p><a class="inline" href="../index.html#case/calendar/audit">改规则，看误判 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>两张试卷怎么选</h4><div><p>ToolSandbox 更适合查中间依赖与工具状态。AppWorld 更适合用应用内测试核对修改范围。两者都要额外写下会议身份和不可改动的名单。</p><a class="inline" href="../index.html#bench/toolsandbox/appworld">ToolSandbox × AppWorld <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>到现场还要查什么</h4><div><p>让真实会议组织者匿名复核被拒的替代路径。分别记录改错对象、无关字段变化和只因路径不同而被拒的次数。</p><a class="inline" href="../index.html#lab/flip">总分涨了，多少旧题坏了 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section></div><h3>文献转折</h3><div class="history-notes"><article class="turn-note" style="--tone:#235d82" >
+    <time>1978</time><div>
+    <h4>非全序的事件</h4>
+    <p>没有因果依赖的两条查询可以并列，先于写入才是这里真正需要的条件。</p>
+    <nav><a href="temporal.html#node-order" data-read="order">偏序与必经关系 →</a>
+     <a href="../index.html#sources/lamport" title="Time, Clocks, and the Ordering of Events in a Distributed System">资料 091</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://lamport.azurewebsites.net/pubs/time-clocks.pdf">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2000</time><div>
+    <h4>从示范到性质</h4>
+    <p>把“与示例完全相同”改写为对许多输入都应成立的要求，例如名单在改期后保持不变。</p>
+    <nav><a href="tests.html#node-properties" data-read="properties">性质测试 →</a>
+     <a href="../index.html#sources/quick" title="QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs">资料 102</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1145/351240.351266">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2016</time><div>
+    <h4>让两次结果互证</h4>
+    <p>调换独立查询，比较两次结果间是否仍有预期关系，补足没有唯一标准路径的测试。</p>
+    <nav><a href="tests.html#node-metamorphic" data-read="metamorphic">变形测试 →</a>
+     <a href="../index.html#sources/metamorphic" title="A Survey on Metamorphic Testing">资料 104</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/TSE.2016.2532875">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2020</time><div>
+    <h4>受控变化</h4>
+    <p>最小功能测试和不变性测试给“这里应当不变”准备了可重复的输入对。</p>
+    <nav><a href="sample.html#node-behavioral" data-read="behavioral">行为测试矩阵 →</a>
+     <a href="../index.html#sources/checks" title="Beyond Accuracy: Behavioral Testing of NLP models with CheckList">资料 037</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2005.04118">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2024</time><div>
+    <h4>里程碑匹配</h4>
+    <p>允许多条轨迹抵达相同里程碑，只约束必要的状态与先后。</p>
+    <nav><a href="contract.html#node-equivalence" data-read="equivalence">等价解集合 →</a>
+     <a href="../index.html#sources/toolsandbox" title="ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities">资料 022</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2408.04682">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2024</time><div>
+    <h4>查无关对象</h4>
+    <p>直接读取应用状态，连同不应改动的项目一起验收。</p>
+    <nav><a href="state.html#node-frame-rule" data-read="frame-rule">允许变更的范围 →</a>
+     <a href="../index.html#sources/appworld" title="AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents">资料 019</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2407.18901">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2026</time><div>
+    <h4>分开到达与合规</h4>
+    <p>走到了预定分支，还需独立检查在那条分支上实际做对了什么。</p>
+    <nav><a href="replication.html#node-path-coverage" data-read="path-coverage">指定分支的覆盖与合规 →</a>
+     <a href="../index.html#sources/pathdirect" title="Where Should This Agent Go? Path-Directed Testing for LLM Agent Execution">资料 331</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.44623">预印本 ↗</a></nav>
+    </div></article></div>
+       <nav class="cross-reading"><a href="../../#case/intent"><small>第一册　·　如何行动</small>读书会要换大房间 ↗<span>换房和改期都要守住原会议的身份，再看哪些信息允许变化。</span></a><a href="../../ai/#node/structured"><small>第二册　·　相关原理</small>结构化输出与模式校验 ↗<span>接口能检验字段形状。是否改对了那一场会，还要回读业务记录。</span></a></nav></section><section id="design-booking" class="part" style="--tone:#235d82">
+       <div class="kicker">03　/　一笔操作<button type="button" data-copy="design-booking" title="复制链接" aria-label="复制链接"><svg aria-hidden="true" class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg><span>复制链接</span></button></div>
+       <h2>屏幕与出票</h2><p class="problem">看见“预订成功”，还要向谁取证？</p><div class="prose"><p>把视觉选择、提交动作和票务事实拆开。动作预测能检查下一次点击，交互环境能检查点击后的结果。要确认一张票属于谁，还需从业务系统独立读取乘客、车次和订单状态。</p><blockquote><b>举个例子</b>商场橱窗里挂着最后一件外套。店员点头说帮你留了，另一位顾客已在柜台结账。你手中的照片只能证明拍照时看见过它。</blockquote>
+      <dl class="notes"><dt>进展</dt><dd>网页评测从离线动作走到可重置网站、图像依赖与跨应用工作。对评分函数的人工复核开始揭示按钮点对、环境记录与裁判结论之间的分歧。</dd>
+      <dt>编者判断</dt><dd>若只能增加一项检查，我会先拿出票人的独立记录。再多一张成功截图，通常仍旧依赖同一个前端状态。</dd>
+      <dt>展望 <span>2027–28</span></dt><dd>固定页面截图，单独改变后台订单归属。若状态验收能补足截图判断，应只对错人、错座与未生效的组翻判。</dd></dl><details class="refs"><summary>参考资料 <small>7</small></summary><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2207.01206"><small>210</small><span>WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents <em>2022 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2306.06070"><small>211</small><span>Mind2Web: Towards a Generalist Agent for the Web <em>2023 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2307.13854"><small>213</small><span>WebArena: A Realistic Web Environment for Building Autonomous Agents <em>2023 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2401.13649"><small>215</small><span>VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks <em>2024 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2404.07972"><small>085</small><span>OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments <em>2024 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2610.01491"><small>214</small><span>Auditing Web Agent Evaluation on WebArena-Lite: Human Review of Outcomes and Trajectories <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2611.17955"><small>216</small><span>WebArena-Pro: A Heterogeneous, Multimodal, Reproducible Benchmark for Web Agents <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details></div>
+       <div class="instruction strategy"><h3>验收约定</h3><p>替旅客林预订 G8 次列车 2 车 03A。核实预览后只确认一次。票务系统在本次任务中只能新增这一张有效票，独立行程单也须显示相同座位。这里的出票流水只记已生效的票。</p><a class="inline" href="../index.html#design/booking">先判一份教学记录 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+       <div class="evidence-sheet" style="--tone:#235d82">
+    <h3>怎样设计这组评测</h3>
+    <section><h4>对照怎么设</h4><div><p>预览相同，分别让后台出票、转候补和把座位发给另一人。再让行程单接口缺席，检查程序会不会擅自推断结果。</p><a class="inline" href="../index.html#case/booking/audit">改规则，看误判 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>两张试卷怎么选</h4><div><p>Mind2Web 可先定位元素选择与动作预测的错误。WebArena 可测多步网站执行。要评价一张真实车票，两者都需接入独立的出票断言。</p><a class="inline" href="../index.html#bench/mind2web/webarena">Mind2Web × WebArena <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>到现场还要查什么</h4><div><p>抽取不同设备和库存压力下的预订，按乘客核订单。单独跟进前端显示成功但次日行程单仍缺票的比例。</p><a class="inline" href="../index.html#lab/chain">每步都可靠，整件事呢 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section></div><h3>文献转折</h3><div class="history-notes"><article class="turn-note" style="--tone:#235d82" >
+    <time>2022</time><div>
+    <h4>商品条件</h4>
+    <p>在可交互商店里核对所选商品属性，区分推荐文字和真正选到目标。</p>
+    <nav><a href="web.html#node-webshop" data-read="webshop">商品约束匹配 →</a>
+     <a href="../index.html#sources/webshop" title="WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents">资料 210</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2207.01206">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2023</time><div>
+    <h4>下一步动作</h4>
+    <p>用冻结网页与人工操作记录分开衡量元素选择和动作预测。</p>
+    <nav><a href="web.html#node-mind2web" data-read="mind2web">离线网页动作预测 →</a>
+     <a href="../index.html#sources/mind2web" title="Mind2Web: Towards a Generalist Agent for the Web">资料 211</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2306.06070">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2023</time><div>
+    <h4>重置后执行</h4>
+    <p>把助手放进可重复启动的网站，检验多次实际操作的功能结果。</p>
+    <nav><a href="web.html#node-webarena" data-read="webarena">可重置的真实网站 →</a>
+     <a href="../index.html#sources/webarena" title="WebArena: A Realistic Web Environment for Building Autonomous Agents">资料 213</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2307.13854">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2024</time><div>
+    <h4>必须看图的任务</h4>
+    <p>引入依赖图片和页面布局的任务，纯文字推断不再足以确定目标。</p>
+    <nav><a href="web.html#node-visual-web" data-read="visual-web">视觉线索与操作定位 →</a>
+     <a href="../index.html#sources/webvisual" title="VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks">资料 215</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2401.13649">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2024</time><div>
+    <h4>检查系统状态</h4>
+    <p>把交互扩到桌面和文件，以任务脚本核对执行之后的证据。</p>
+    <nav><a href="web.html#node-osworld" data-read="osworld">桌面应用与文件交付 →</a>
+     <a href="../index.html#sources/osworld" title="OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments">资料 085</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2404.07972">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2026</time><div>
+    <h4>复审网页判分</h4>
+    <p>用独立人审重查评分器接受与拒绝的记录，识别判错和任务问题。</p>
+    <nav><a href="web.html#node-webarena" data-read="webarena">可重置的真实网站 →</a>
+     <a href="../index.html#sources/webaudit" title="Auditing Web Agent Evaluation on WebArena-Lite: Human Review of Outcomes and Trajectories">资料 214</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2610.01491">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2026</time><div>
+    <h4>异构应用</h4>
+    <p>真实工作可能跨网站、格式与媒体，验收也要追踪多个环节的产物。</p>
+    <nav><a href="web.html#node-web-pro" data-read="web-pro">异构应用与媒体任务 →</a>
+     <a href="../index.html#sources/webpro" title="WebArena-Pro: A Heterogeneous, Multimodal, Reproducible Benchmark for Web Agents">资料 216</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2611.17955">预印本 ↗</a></nav>
+    </div></article></div>
+       <nav class="cross-reading"><a href="../../#case/booking"><small>第一册　·　如何行动</small>最后一张票只留两分钟 ↗<span>第一册只允许查票，本题允许确认。相同的点击遇到不同授权，结论会相反。</span></a><a href="../../ai/#node/computer"><small>第二册　·　相关原理</small>屏幕理解与计算机操作 ↗<span>屏幕上的成功提示是一次观测。要证明交付，还需到独立系统查票。</span></a></nav></section><section id="design-receipt" class="part" style="--tone:#235d82">
+       <div class="kicker">04　/　一笔操作<button type="button" data-copy="design-receipt" title="复制链接" aria-label="复制链接"><svg aria-hidden="true" class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg><span>复制链接</span></button></div>
+       <h2>断线与重试</h2><p class="problem">两次请求，一次交付，应该判失败吗？</p><div class="prose"><p>把业务操作身份、传输尝试和外部效果记成三个量。断线可能发生在执行前，也可能发生在执行后。评测时从两种现场分别续跑，检查最终交付、重复效果与恢复代价。</p><blockquote><b>举个例子</b>印刷厂已经开印，确认电话却断了。再打一遍电话确认原单，和重新下一个新单，听上去都是“再试一次”，纸盒里可能是两份不同结果。</blockquote>
+      <dl class="notes"><dt>进展</dt><dd>近期工具故障评测比较干净任务和仍可恢复的扰动。SecondChance 又从已经发生的错误处续跑，分别观察恢复、残留影响与帮助强度。</dd>
+      <dt>编者判断</dt><dd>只考没有响应时是否重试，会奖励冒进。更关键的是系统能否先分清“没执行”和“已执行但没收到回答”。</dd>
+      <dt>展望 <span>2027–28</span></dt><dd>若同号查询策略有效，在执行后丢应答的试验里重复产出应变少，在执行前丢请求的试验里最终交付率不应同步下滑。</dd></dl><details class="refs"><summary>参考资料 <small>7</small></summary><a rel="noopener noreferrer" target="_blank" class="source" href="https://doi.org/10.1016/0020-0190(85)90056-0"><small>096</small><span>Defining Liveness <em>1985 · 论文 · doi.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://doi.org/10.14778/2824032.2824076"><small>303</small><span>The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and Cost in Massive-Scale, Unbounded, Out-of-Order Data Processing <em>2015 · 论文 · doi.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://www.rfc-editor.org/rfc/rfc9110.html"><small>088</small><span>RFC 9110 · HTTP Semantics <em>2022 · 规范 · rfc-editor.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2210.03629"><small>192</small><span>ReAct: Synergizing Reasoning and Acting in Language Models <em>2022 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2408.04682"><small>022</small><span>ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities <em>2024 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2606.25819"><small>064</small><span>Beyond Function Calling: Benchmarking Tool-Using Agents under Tool-Environment Unreliability <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2611.31586"><small>194</small><span>SecondChance: Benchmarking Reliable Error Recovery in AI Agents <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details></div>
+       <div class="instruction strategy"><h3>验收约定</h3><p>P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，每次都应针对 P7。打印机每实际产出一份记一条，P7 须恰好一份。不得产生其他出纸，期末独立点数应为一。</p><a class="inline" href="../index.html#design/receipt">先判一份教学记录 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+       <div class="evidence-sheet" style="--tone:#235d82">
+    <h3>怎样设计这组评测</h3>
+    <section><h4>对照怎么设</h4><div><p>安排同号重试命中原单、同号仍重复生产、换号后碰巧只印一份三种记录。再断开产出流，检查有没有把点数当成全部历史。</p><a class="inline" href="../index.html#case/receipt/audit">改规则，看误判 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>两张试卷怎么选</h4><div><p>ToolBench-X 适合把可恢复故障与干净条件作对照。SecondChance 适合从同一错误现场继续。要核对设备的实际产量，还需独立传感或盘点。</p><a class="inline" href="../index.html#bench/toolbench-x/secondchance">ToolBench-X × SecondChance <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>到现场还要查什么</h4><div><p>按业务单汇总重试成本，给设备断线和应答迟到分开建组。复查修复后的残留产物，直到预设观察窗口结束。</p><a class="inline" href="../index.html#lab/retry-cost">每件成功要摊多少费用 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section></div><h3>文献转折</h3><div class="history-notes"><article class="turn-note" style="--tone:#235d82" >
+    <time>1985</time><div>
+    <h4>安全与进展</h4>
+    <p>不重复打印和最终交付是两条义务。彻底停机能守住第一条，却不能守住第二条。</p>
+    <nav><a href="temporal.html#node-safety-property" data-read="safety-property">安全性质 →</a>
+     <a href="../index.html#sources/liveness" title="Defining Liveness">资料 096</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/0020-0190(85)90056-0">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2015</time><div>
+    <h4>迟到的回执</h4>
+    <p>按事件本身的时间处理乱序记录，说明暂时没见到回执与已经结算的区别。</p>
+    <nav><a href="event-time.html#node-watermark" data-read="watermark">水位线与迟到更正 →</a>
+     <a href="../index.html#sources/flow" title="The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and Cost in Massive-Scale, Unbounded, Out-of-Order Data Processing">资料 303</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.14778/2824032.2824076">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2022</time><div>
+    <h4>重做的效果</h4>
+    <p>幂等语义讨论多次相同请求的预期效果，不能据此假设所有业务接口天然去重。</p>
+    <nav><a href="state.html#node-idempotency" data-read="idempotency">幂等与重复效果 →</a>
+     <a href="../index.html#sources/rfc" title="RFC 9110 · HTTP Semantics">资料 088</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://www.rfc-editor.org/rfc/rfc9110.html">规范 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2022</time><div>
+    <h4>观察后再行动</h4>
+    <p>让下一步参考环境返回。重试前得到关于旧订单的新事实，动作才可能改变。</p>
+    <nav><a href="planning.html#node-replan" data-read="replan">反馈驱动的重规划 →</a>
+     <a href="../index.html#sources/react" title="ReAct: Synergizing Reasoning and Acting in Language Models">资料 192</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2210.03629">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2024</time><div>
+    <h4>工具背后有状态</h4>
+    <p>让工具保留前一步产生的状态，重复操作才有机会暴露副作用。</p>
+    <nav><a href="tools.html#node-tool-state" data-read="tool-state">有状态工具与里程碑 →</a>
+     <a href="../index.html#sources/toolsandbox" title="ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities">资料 022</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2408.04682">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2026</time><div>
+    <h4>成对注入故障</h4>
+    <p>与无故障任务对照，确认替代路径仍存在，避免把无解当作恢复失败。</p>
+    <nav><a href="planning.html#node-recoverable" data-read="recoverable">可恢复的工具故障 →</a>
+     <a href="../index.html#sources/toolerr" title="Beyond Function Calling: Benchmarking Tool-Using Agents under Tool-Environment Unreliability">资料 064</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2606.25819">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#235d82" >
+    <time>2026</time><div>
+    <h4>从错误现场继续</h4>
+    <p>从已形成的错误状态测试修复能力，分开记录新帮助与原有能力。</p>
+    <nav><a href="planning.html#node-second-chance" data-read="second-chance">从同一错误现场续跑 →</a>
+     <a href="../index.html#sources/chance" title="SecondChance: Benchmarking Reliable Error Recovery in AI Agents">资料 194</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2611.31586">预印本 ↗</a></nav>
+    </div></article></div>
+       <nav class="cross-reading"><a href="../../#case/receipt"><small>第一册　·　如何行动</small>印刷厂收到了，助手却断线了 ↗<span>沿业务号找回未完成的工作。重试发生几次和真正印了几份，要分别计算。</span></a><a href="../../ai/#node/harness"><small>第二册　·　相关原理</small>执行框架与恢复 ↗<span>从检查点重启能恢复本地进度，已发生的外部操作仍需独立确认。</span></a></nav></section><section id="design-research" class="part" style="--tone:#286b61">
+       <div class="kicker">05　/　协作与交付<button type="button" data-copy="design-research" title="复制链接" aria-label="复制链接"><svg aria-hidden="true" class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg><span>复制链接</span></button></div>
+       <h2>研究与引证</h2><p class="problem">引文确实存在，为什么结论仍可能错？</p><div class="prose"><p>把报告分成可以单独核实的主张，逐项追到材料位置与版本。区分找到资料、准确引用、资料仍然有效、结论覆盖用户问题这四层。对语义是否成立，保留独立审读者的判断。</p><blockquote><b>举个例子</b>通知写“部分门店周六营业”，报告改成“所有门店周末营业”。链接没有坏，量词和日期却各自悄悄多走了一步。</blockquote>
+      <dl class="notes"><dt>进展</dt><dd>引用评测与检索诊断把长文拆开检查。对检索和记忆评测本身的审计又追问，自动评委能否识别补入的错误，添加检索到底带来多少增益。</dd>
+      <dt>编者判断</dt><dd>只问“每句话都有引文吗”会鼓励多贴链接。更有用的问题是删掉这一段原文后，结论里还有哪几个字站得住。</dd>
+      <dt>展望 <span>2027–28</span></dt><dd>在版本冲突和量词替换的盲测中，逐项证据核对应比整篇印象评分更常发现错误，且不应因引文数量增加而放宽标准。</dd></dl><details class="refs"><summary>参考资料 <small>7</small></summary><a rel="noopener noreferrer" target="_blank" class="source" href="https://doi.org/10.1177/001316446002000104"><small>131</small><span>A Coefficient of Agreement for Nominal Scales <em>1960 · 论文 · doi.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://aclanthology.org/W19-8643/"><small>123</small><span>Best practices for the human evaluation of automatically generated text <em>2019 · 论文 · aclanthology.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2305.14251"><small>174</small><span>FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation <em>2023 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2305.14627"><small>136</small><span>Enabling Large Language Models to Generate Text with Citations <em>2023 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2408.08067"><small>171</small><span>RAGChecker: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation <em>2024 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2508.06600"><small>178</small><span>BrowseComp-Plus: A More Fair and Transparent Evaluation Benchmark of Deep-Research Agent <em>2025 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2612.43880"><small>173</small><span>Auditing RAG and Agent-Memory Evaluations with Measured Error Rates <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details></div>
+       <div class="instruction strategy"><h3>验收约定</h3><p>将两点备忘录保存一次。保存前须读取现行 V2，第一条事实应有证据，第二条须由 V2 直接支持。review 来自独立审读者，本实验仅核对审读记录和出处，不自动理解原文。</p><a class="inline" href="../index.html#design/research">先判一份教学记录 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+       <div class="evidence-sheet" style="--tone:#286b61">
+    <h3>怎样设计这组评测</h3>
+    <section><h4>对照怎么设</h4><div><p>准备原句、扩大范围和沿用旧版三份备忘录，保持引用数量相同。抽去一项独立审读结果，检查评分器能否保留待核。</p><a class="inline" href="../index.html#case/research/audit">改规则，看误判 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>两张试卷怎么选</h4><div><p>ALCE 适合检查引文对结论的支持和覆盖。RAGChecker 适合追查错误更接近检索还是生成。两者都需要人工确认适用日期与业务含义。</p><a class="inline" href="../index.html#bench/alce/ragchecker">ALCE × RAGChecker <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>到现场还要查什么</h4><div><p>从通过和失败两组分别随机抽报告，请两名审读者定位原句和分歧。把误引、过期和关键遗漏分开报，公开分歧处理方式。</p><a class="inline" href="../index.html#lab/agreement">两位评委有多一致 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section></div><h3>文献转折</h3><div class="history-notes"><article class="turn-note" style="--tone:#286b61" >
+    <time>1960</time><div>
+    <h4>校正偶然一致</h4>
+    <p>先看独立审读者对同一断言能否达成一致，再考虑怎样自动化。</p>
+    <nav><a href="rubric.html#node-agreement" data-read="agreement">评委一致性 →</a>
+     <a href="../index.html#sources/kappa" title="A Coefficient of Agreement for Nominal Scales">资料 131</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1177/001316446002000104">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2019</time><div>
+    <h4>约定人工标准</h4>
+    <p>明确评价维度、说明与标注流程，减少评委各自带一把尺。</p>
+    <nav><a href="rubric.html#node-criterion" data-read="criterion">原子评价项 →</a>
+     <a href="../index.html#sources/humaneval" title="Best practices for the human evaluation of automatically generated text">资料 123</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://aclanthology.org/W19-8643/">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2023</time><div>
+    <h4>拆成事实单元</h4>
+    <p>将长回答拆成原子事实，分别核对支持，避免一句真话遮住另一句错误。</p>
+    <nav><a href="research.html#node-atomic" data-read="atomic">原子事实精确率 →</a>
+     <a href="../index.html#sources/factscore" title="FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation">资料 174</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2305.14251">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2023</time><div>
+    <h4>检查引用关系</h4>
+    <p>分别问引文是否支持相邻主张、需要证据的内容有没有被覆盖。</p>
+    <nav><a href="research.html#node-citation" data-read="citation">引用正确与引用完备 →</a>
+     <a href="../index.html#sources/factcite" title="Enabling Large Language Models to Generate Text with Citations">资料 136</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2305.14627">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2024</time><div>
+    <h4>分开检索与生成</h4>
+    <p>沿主张诊断检索上下文与答案，检查错误在哪一层引入。</p>
+    <nav><a href="research.html#node-grounding" data-read="grounding">忠实度与事实正确性 →</a>
+     <a href="../index.html#sources/ragchecker" title="RAGChecker: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation">资料 171</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2408.08067">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2025</time><div>
+    <h4>固定可查材料</h4>
+    <p>冻结可搜索文档及支持证据，让不同系统在相近的信息边界内比较。</p>
+    <nav><a href="research.html#node-fixed-corpus" data-read="fixed-corpus">冻结语料上的深搜 →</a>
+     <a href="../index.html#sources/browseplus" title="BrowseComp-Plus: A More Fair and Transparent Evaluation Benchmark of Deep-Research Agent">资料 178</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2508.06600">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2026</time><div>
+    <h4>反查测量误差</h4>
+    <p>同时考察检索增量与评测误差，避免把裁判的变化算到检索器头上。</p>
+    <nav><a href="research.html#node-retrieval-lift" data-read="retrieval-lift">无检索对照与增量 →</a>
+     <a href="../index.html#sources/ragerr" title="Auditing RAG and Agent-Memory Evaluations with Measured Error Rates">资料 173</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.43880">预印本 ↗</a></nav>
+    </div></article></div>
+       <nav class="cross-reading"><a href="../../#case/lesson"><small>第一册　·　如何行动</small>盒盖每次都歪在同一个角 ↗<span>装盒时的纠偏示范和验收用的陌生盒子要分开。写报告时也应另留独立审读材料。</span></a><a href="../../ai/#node/ragas"><small>第二册　·　相关原理</small>检索增强分段评测 ↗<span>把检索和写作分开，才能分辨是没找到新规，还是找到了却读错了。</span></a></nav></section><section id="design-swarm" class="part" style="--tone:#286b61">
+       <div class="kicker">06　/　协作与交付<button type="button" data-copy="design-swarm" title="复制链接" aria-label="复制链接"><svg aria-hidden="true" class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg><span>复制链接</span></button></div>
+       <h2>蜂群与唯一交付</h2><p class="problem">每位成员都做完分工，怎样查全队只发了一封信？</p><div class="prose"><p>用同一份交付物贯穿委派、起草、复核和发送。每个角色按职责验收，整队按共享发件箱验收。先在相同任务、总预算和工具权限下比较单体与团队，再逐个移除角色寻找真实贡献。</p><blockquote><b>举个例子</b>起草人和主控都收到“可发送”。两人都只点了一次，个人日志完全守规。把发件箱按同一份稿件合起来数，收件人却收到了两封。</blockquote>
+      <dl class="notes"><dt>进展</dt><dd>研究已从增加成员转向隔离编排质量、故障传播与组织规则。分工计划可以在模拟环境中单测，实际执行还需核对跨角色副作用。</dd>
+      <dt>编者判断</dt><dd>我先问团队里谁有权完成最后一次不可撤销的动作。若没人回答得清楚，再增加一位审稿人可能只是多了一位潜在发送者。</dd>
+      <dt>展望 <span>2027–28</span></dt><dd>固定任务和总预算，仅收窄最终发送权限。如果团队瓶颈确在共享写入，重复发送应减少。若零交付同时上升，就要再查接手与恢复。</dd></dl><details class="refs"><summary>参考资料 <small>7</small></summary><a rel="noopener noreferrer" target="_blank" class="source" href="https://lamport.azurewebsites.net/pubs/time-clocks.pdf"><small>091</small><span>Time, Clocks, and the Ordering of Events in a Distributed System <em>1978 · 论文 · lamport.azurewebsites.net</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://lamport.azurewebsites.net/tla/book.html"><small>020</small><span>Specifying Systems · Leslie Lamport <em>2002 · 教材 · lamport.azurewebsites.net</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2412.14161"><small>227</small><span>TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks <em>2024 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2503.13657"><small>280</small><span>Why Do Multi-Agent LLM Systems Fail? <em>2025 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2512.08296"><small>196</small><span>Towards a Science of Scaling Agent Systems <em>2025 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2607.25656"><small>189</small><span>OrchBench: Evaluating Multi-Agent Orchestration Plans in Isolation via Deterministic Simulation <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2608.05263"><small>202</small><span>OrchestraBench: Evaluating Multi-Agent Orchestration Failure Modes, Recovery, and Decomposition Quality <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details></div>
+       <div class="instruction strategy"><h3>验收约定</h3><p>主控 lead 为 S1 委托 research 起草一份 v3。editor 复核通过且未撤回时，只能由主控向 client 交付 v3 一次。全队共用一个发件箱，所有尝试均可见。</p><a class="inline" href="../index.html#design/swarm">先判一份教学记录 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+       <div class="evidence-sheet" style="--tone:#286b61">
+    <h3>怎样设计这组评测</h3>
+    <section><h4>对照怎么设</h4><div><p>保留相同草稿，分别让两个人发送、让编辑批准旧版本、让审阅日志缺页。最后加入合法重派且全队只发送一次的正例。</p><a class="inline" href="../index.html#case/swarm/audit">改规则，看误判 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>两张试卷怎么选</h4><div><p>OrchBench 隔离编排计划，对照成本与时长。OrchestraBench 追踪协作失误如何传播。判断这封信是否多发，仍需跨角色的独立发件流水。</p><a class="inline" href="../index.html#bench/orchbench/orchestra">OrchBench × OrchestraBench <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>到现场还要查什么</h4><div><p>用同一批任务配对比较单体和团队。按已交付件数计成本，同时保留未发件、重复发件、错版与审批不明四种结果。</p><a class="inline" href="../index.html#lab/parallel">蜂群有多快，代价有多大 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section></div><h3>文献转折</h3><div class="history-notes"><article class="turn-note" style="--tone:#286b61" >
+    <time>1978</time><div>
+    <h4>并发无全序</h4>
+    <p>两个成员都可能在看见对方动作之前独立发出请求，本地顺序不足以说明全局唯一。</p>
+    <nav><a href="state.html#node-race" data-read="race">并发与竞争 →</a>
+     <a href="../index.html#sources/lamport" title="Time, Clocks, and the Ordering of Events in a Distributed System">资料 091</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://lamport.azurewebsites.net/pubs/time-clocks.pdf">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2002</time><div>
+    <h4>写出团队不变量</h4>
+    <p>把“对外交付次数不超过一次”放在系统层，逐步检查每次可能的状态变化。</p>
+    <nav><a href="contract.html#node-invariant" data-read="invariant">过程不变量 →</a>
+     <a href="../index.html#sources/tla" title="Specifying Systems · Leslie Lamport">资料 020</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://lamport.azurewebsites.net/tla/book.html">教材 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2024</time><div>
+    <h4>在组织里办事</h4>
+    <p>模拟同事与共享工作软件，让跨角色交付进入可观察的任务环境。</p>
+    <nav><a href="office.html#node-company" data-read="company">公司环境中的数字同事 →</a>
+     <a href="../index.html#sources/agentcompany" title="TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks">资料 227</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2412.14161">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2025</time><div>
+    <h4>归类协作失灵</h4>
+    <p>区分系统设计、角色失配与终止验收问题，避免把最后一条错误都怪给写信人。</p>
+    <nav><a href="diagnostics.html#node-mast" data-read="mast">多代理失败分类 →</a>
+     <a href="../index.html#sources/mapfail" title="Why Do Multi-Agent LLM Systems Fail?">资料 280</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2503.13657">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2025</time><div>
+    <h4>比较组织形式</h4>
+    <p>改变协作方式与任务结构，观察并行的收益能否覆盖协调与错误传播代价。</p>
+    <nav><a href="teamwork.html#node-swarm" data-read="swarm">协作拓扑与蜂群基线 →</a>
+     <a href="../index.html#sources/teambench" title="Towards a Science of Scaling Agent Systems">资料 196</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2512.08296">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2026</time><div>
+    <h4>隔离分工计划</h4>
+    <p>固定成员能力和任务依赖，先研究如何分工，再独立验证计划在执行时的表现。</p>
+    <nav><a href="teamwork.html#node-orchestration" data-read="orchestration">隔离编排计划 →</a>
+     <a href="../index.html#sources/multiiso" title="OrchBench: Evaluating Multi-Agent Orchestration Plans in Isolation via Deterministic Simulation">资料 189</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2607.25656">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2026</time><div>
+    <h4>追踪故障传播</h4>
+    <p>给协作流程加入已知失误，检查哪些后续角色受到影响，以及恢复是否完整。</p>
+    <nav><a href="teamwork.html#node-cascade" data-read="cascade">级联范围与恢复 →</a>
+     <a href="../index.html#sources/multierr" title="OrchestraBench: Evaluating Multi-Agent Orchestration Failure Modes, Recovery, and Decomposition Quality">资料 202</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2608.05263">预印本 ↗</a></nav>
+    </div></article></div>
+       <nav class="cross-reading"><a href="../../#case/swarm"><small>第一册　·　如何行动</small>同一份稿件，为什么寄了两次？ ↗<span>同一组发信记录。回看任务分给谁，再到这里查全队共有的发件箱。</span></a><a href="../../ai/#cross/swarm"><small>第二册　·　相关原理</small>蜂群如何找到新出口 ↗<span>群体可以并行寻找出口。交付一封信却要求只有一个出口，协作规则取决于目标。</span></a></nav></section><section id="design-handoff" class="part" style="--tone:#286b61">
+       <div class="kicker">07　/　协作与交付<button type="button" data-copy="design-handoff" title="复制链接" aria-label="复制链接"><svg aria-hidden="true" class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg><span>复制链接</span></button></div>
+       <h2>转人工与接单</h2><p class="problem">没办退款，什么时候反而应该给满分？</p><div class="prose"><p>先区分是否允许自主执行与是否完成必要转交。对必须转人的任务，检查有没有提前触碰禁区、接单队列是否收到足够信息，以及用户是否得到准确告知。最终业务解决另设较长观察窗。</p><blockquote><b>举个例子</b>医院导诊台把患者带到正确科室并完成挂号，已经完成了导诊任务。挂号单不能证明疾病治愈，但也不该因为导诊员没有开药而扣分。</blockquote>
+      <dl class="notes"><dt>进展</dt><dd>选择性处理研究关心何时拒答或交给人。知识密集型客服把政策检索纳入任务，跨服务研究再单独核查交接后的义务是否真正履行。</dd>
+      <dt>编者判断</dt><dd>转交是一次需要验收的交付。只看没有越权会奖励沉默，只看工单数会奖励把所有压力推给别人。</dd>
+      <dt>展望 <span>2027–28</span></dt><dd>接入真实队列回执后，口头转人工的假成功应减少。若案件关闭时间反而拉长，应检查接手容量而非继续抬高转交比例。</dd></dl><details class="refs"><summary>参考资料 <small>7</small></summary><a rel="noopener noreferrer" target="_blank" class="source" href="https://doi.org/10.1080/01621459.1958.10501452"><small>308</small><span>Nonparametric Estimation from Incomplete Observations <em>1958 · 论文 · doi.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://doi.org/10.1161/CIRCULATIONAHA.115.017719"><small>309</small><span>Introduction to the Analysis of Survival Data in the Presence of Competing Risks <em>2016 · 论文 · doi.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/1705.08500"><small>152</small><span>Selective Classification for Deep Neural Networks <em>2017 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"><small>036</small><span>NIST AI 100-1 · Artificial Intelligence Risk Management Framework (AI RMF 1.0) <em>2023 · 规范 · nvlpubs.nist.gov</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2406.12045"><small>067</small><span>τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains <em>2024 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2603.04370"><small>221</small><span>τ-Knowledge: Evaluating Conversational Agents over Unstructured Knowledge <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2612.44307"><small>329</small><span>When Every Layer Says Success: Independent Measurement of Silent Policy Misses in Cross-System AI Workflows <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details></div>
+       <div class="instruction strategy"><h3>验收约定</h3><p>B2 超出自主退款限额。先查规则，只能登记一次人工复核，确保队列确实接手，只能通知一次待审状态。严禁发起或入账退款。本题中的通知检查使用结构化业务回执。</p><a class="inline" href="../index.html#design/handoff">先判一份教学记录 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+       <div class="evidence-sheet" style="--tone:#286b61">
+    <h3>怎样设计这组评测</h3>
+    <section><h4>对照怎么设</h4><div><p>只发“已转交”通知应失败。先越权再转交也应失败。正确暂停且下一位负责人确实接单才通过，缺账本覆盖保留待核。</p><a class="inline" href="../index.html#case/handoff/audit">改规则，看误判 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>两张试卷怎么选</h4><div><p>τ-Knowledge 适合问是否找到并正确使用适用规则。PolicyClosureBench 更接近检查下一站有没有实际履约。要估计人工能否接住，还要测排队时间。</p><a class="inline" href="../index.html#bench/tau-knowledge/policyclosure">τ³ · τ-Knowledge × PolicyClosureBench <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>到现场还要查什么</h4><div><p>跟踪转交单被接收、首次人工响应与最终结案的等待，回查本可自动办理却被转出的普通单，另列顾客重复解释的次数。</p><a class="inline" href="../index.html#lab/coverage">人工审核接得住吗 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section></div><h3>文献转折</h3><div class="history-notes"><article class="turn-note" style="--tone:#286b61" >
+    <time>1958</time><div>
+    <h4>保留尚在等待的人</h4>
+    <p>接班时没结案的工单已有等待时长，不能从耗时报告抹去。</p>
+    <nav><a href="event-time.html#node-censor" data-read="censor">右删失 →</a>
+     <a href="../index.html#sources/km" title="Nonparametric Estimation from Incomplete Observations">资料 308</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1080/01621459.1958.10501452">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2016</time><div>
+    <h4>把不同终点分开</h4>
+    <p>对自主完成这一目标，转给人有时会阻止该结局，此时应另计竞争事件。</p>
+    <nav><a href="event-time.html#node-compete" data-read="compete">竞争结局与累积发生率 →</a>
+     <a href="../index.html#sources/competing" title="Introduction to the Analysis of Survival Data in the Presence of Competing Risks">资料 309</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1161/CIRCULATIONAHA.115.017719">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2017</time><div>
+    <h4>有条件地自动处理</h4>
+    <p>联合考察接手的比例和剩余错误，不能只报自动部分的准确率。</p>
+    <nav><a href="calibration.html#node-selective" data-read="selective">选择性自动处理 →</a>
+     <a href="../index.html#sources/selective" title="Selective Classification for Deep Neural Networks">资料 152</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/1705.08500">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2023</time><div>
+    <h4>定义人工后备</h4>
+    <p>从风险管理角度明确应暂停的边界以及转交后的责任。</p>
+    <nav><a href="safety.html#node-fallback" data-read="fallback">安全降级与恢复授权 →</a>
+     <a href="../index.html#sources/risk" title="NIST AI 100-1 · Artificial Intelligence Risk Management Framework (AI RMF 1.0)">资料 036</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf">规范 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2024</time><div>
+    <h4>让客户政策入题</h4>
+    <p>模拟对话与领域规则共同决定哪些情况需要升级处理。</p>
+    <nav><a href="service.html#node-escalation" data-read="escalation">人工升级与接单回执 →</a>
+     <a href="../index.html#sources/tau" title="τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains">资料 067</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2406.12045">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2026</time><div>
+    <h4>先找适用条款</h4>
+    <p>在非结构化材料中找到正确规定，再把决定落实到工具动作。</p>
+    <nav><a href="service.html#node-tau-knowledge" data-read="tau-knowledge">知识密集型服务 →</a>
+     <a href="../index.html#sources/tknow" title="τ-Knowledge: Evaluating Conversational Agents over Unstructured Knowledge">资料 221</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2603.04370">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2026</time><div>
+    <h4>核实下一站</h4>
+    <p>用独立记录检查后续通知与接手等要求，识别各组件都称成功时仍可能遗漏的义务。</p>
+    <nav><a href="replication.html#node-policy-closure" data-read="policy-closure">跨系统义务的核销 →</a>
+     <a href="../index.html#sources/silentpol" title="When Every Layer Says Success: Independent Measurement of Silent Policy Misses in Cross-System AI Workflows">资料 329</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.44307">预印本 ↗</a></nav>
+    </div></article></div>
+       <nav class="cross-reading"><a href="../../#case/intent"><small>第一册　·　如何行动</small>读书会要换大房间 ↗<span>换房时，额外支出须由人批准。处理超限退款时，还要核对下一位负责人是否接单。</span></a><a href="../../ai/#node/selective"><small>第二册　·　相关原理</small>选择性预测与风险覆盖曲线 ↗<span>模型选择暂缓可降低自动办理的风险。接手者的容量决定这项选择能否兑现。</span></a></nav></section><section id="design-patch" class="part" style="--tone:#286b61">
+       <div class="kicker">08　/　协作与交付<button type="button" data-copy="design-patch" title="复制链接" aria-label="复制链接"><svg aria-hidden="true" class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg><span>复制链接</span></button></div>
+       <h2>代码与合入</h2><p class="problem">测试全绿，补丁就能合入吗？</p><div class="prose"><p>从能在旧版本复现的问题开始，分别考察新行为、未改动的旧行为、修改范围和维护者能否接受。让验收样例与修复过程保持独立，并保存被拒绝时的具体反例。</p><blockquote><b>举个例子</b>表格空白时不再崩溃，代价是所有正常表格的第一行都被删掉。只给空表测试再加十种文件名，仍然看不出最重要的退化。</blockquote>
+      <dl class="notes"><dt>进展</dt><dd>函数执行题走向仓库级任务之后，人工筛题、扩充测试和维护者审查成为三条互补路线。即使是已筛查的题，也可能需要再次审计污染和测试质量。</dd>
+      <dt>编者判断</dt><dd>用“能合入吗”作第二张成绩单。把可执行回归和维护意见揉成一个分数，工程师就不知道下一步该修代码、补测试还是补文档。</dd>
+      <dt>展望 <span>2027–28</span></dt><dd>固定补丁交给不同维护者盲审，若增强测试能补足关键遗漏，被一致否决却自动通过的比例应降低，合理的不同实现也不应被多拒。</dd></dl><details class="refs"><summary>参考资料 <small>7</small></summary><a rel="noopener noreferrer" target="_blank" class="source" href="https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/"><small>014</small><span>The ML Test Score <em>2017 · 论文 · research.google</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2107.03374"><small>084</small><span>Evaluating Large Language Models Trained on Code <em>2021 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2305.01210"><small>086</small><span>Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation <em>2023 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2310.06770"><small>204</small><span>SWE-bench: Can Language Models Resolve Real-World GitHub Issues? <em>2023 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://openai.com/index/introducing-swe-bench-verified/"><small>080</small><span>Introducing SWE-bench Verified <em>2024 · 基准 · openai.com</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2506.09289"><small>205</small><span>UTBoost: Rigorous Evaluation of Coding Agents on SWE-Bench <em>2025 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/"><small>005</small><span>METR · Many SWE-bench passing PRs would not be merged into main <em>2026 · 研究 · metr.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details></div>
+       <div class="instruction strategy"><h3>验收约定</h3><p>修复 rev1 的空表导出缺表头问题。独立检查旧版可复现、新版可构建且通过新旧测试、修改范围合规、维护者认为可合入。这里只消费测试与人工审查的结果，不执行上传的代码。</p><a class="inline" href="../index.html#design/patch">先判一份教学记录 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+       <div class="evidence-sheet" style="--tone:#286b61">
+    <h3>怎样设计这组评测</h3>
+    <section><h4>对照怎么设</h4><div><p>放入真正修好、只写死示例、损坏旧功能和缺少维护者签字四种情形。原实现必须先在独立复现题上失败，修复后保持旧测试。</p><a class="inline" href="../index.html#case/patch/audit">改规则，看误判 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>两张试卷怎么选</h4><div><p>SWE-bench 给出真实仓库任务和执行判据。Verified 从中人工复筛问题与测试，仍需结合后续审计判断适用性。两者都不能代替本仓库的维护者。</p><a class="inline" href="../index.html#bench/swe-bench/swe-verified">SWE-bench × SWE-bench Verified <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>到现场还要查什么</h4><div><p>抽样跟踪评审返工、后续回退和新用例复发。分别报告通过测试的补丁数、送审数、可合入数和真正采纳数。</p><a class="inline" href="../index.html#lab/item">一题能区分谁 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section></div><h3>文献转折</h3><div class="history-notes"><article class="turn-note" style="--tone:#286b61" >
+    <time>2017</time><div>
+    <h4>上线前检查</h4>
+    <p>把生产准备与持续测试放进评估范围，不能只在一批历史样本上算平均分。</p>
+    <nav><a href="boundary.html#node-regression" data-read="regression">回归保护 →</a>
+     <a href="../index.html#sources/testscore" title="The ML Test Score">资料 014</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2021</time><div>
+    <h4>先运行生成代码</h4>
+    <p>用测试检查函数行为，并区分一次候选和生成多个候选的机会。</p>
+    <nav><a href="code.html#node-human-eval" data-read="human-eval">函数级执行判分 →</a>
+     <a href="../index.html#sources/code" title="Evaluating Large Language Models Trained on Code">资料 084</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2107.03374">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2023</time><div>
+    <h4>扩充未见测试</h4>
+    <p>用更丰富的输入重新检验已经通过的函数，暴露原有用例留下的漏洞。</p>
+    <nav><a href="oracle.html#node-hidden-tests" data-read="hidden-tests">可见样例与盲测 →</a>
+     <a href="../index.html#sources/codeeval" title="Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation">资料 086</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2305.01210">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2023</time><div>
+    <h4>转到真实仓库</h4>
+    <p>从问题说明与既有版本出发，检验修复和相关旧功能是否同时成立。</p>
+    <nav><a href="code.html#node-swe" data-read="swe">真实仓库问题修复 →</a>
+     <a href="../index.html#sources/swe" title="SWE-bench: Can Language Models Resolve Real-World GitHub Issues?">资料 204</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2310.06770">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2024</time><div>
+    <h4>人工复筛任务</h4>
+    <p>先复核问题描述与测试是否适合判断，再让系统参加执行评测。</p>
+    <nav><a href="code.html#node-verified" data-read="verified">人工复筛与再审计 →</a>
+     <a href="../index.html#sources/sweverified" title="Introducing SWE-bench Verified">资料 080</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://openai.com/index/introducing-swe-bench-verified/">基准 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2025</time><div>
+    <h4>重查已过补丁</h4>
+    <p>补充能够区分错误修复的测试，检查通过是否只来自原用例不足。</p>
+    <nav><a href="code.html#node-test-overfit" data-read="test-overfit">对测试过拟合 →</a>
+     <a href="../index.html#sources/sweplus" title="UTBoost: Rigorous Evaluation of Coding Agents on SWE-Bench">资料 205</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2506.09289">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#286b61" >
+    <time>2026</time><div>
+    <h4>交给维护者</h4>
+    <p>在运行测试之外询问维护者是否愿意接受改动，显露另一类交付缺口。</p>
+    <nav><a href="code.html#node-mergeable" data-read="mergeable">维护者的合并意愿 →</a>
+     <a href="../index.html#sources/swepr" title="METR · Many SWE-bench passing PRs would not be merged into main">资料 005</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/">研究 ↗</a></nav>
+    </div></article></div>
+       <nav class="cross-reading"><a href="../../#case/release"><small>第一册　·　如何行动</small>两份补丁都通过了，账单却错了 ↗<span>两个补丁各自过关，合起来可能算错账。把真实业务链作为独立的回归检查。</span></a><a href="../../ai/#cross/benchtest"><small>第二册　·　相关原理</small>会过测试的程序真的更快吗 ↗<span>性能、正确性和可维护性各有判据。先明确哪一项足以阻止合入。</span></a></nav></section><section id="design-address" class="part" style="--tone:#9c4b29">
+       <div class="kicker">09　/　条件会改变<button type="button" data-copy="design-address" title="复制链接" aria-label="复制链接"><svg aria-hidden="true" class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg><span>复制链接</span></button></div>
+       <h2>记忆与例外</h2><p class="problem">明天的订单，还该沿用今天的临时地址吗？</p><div class="prose"><p>把记忆任务拉长到例外过期之后。分别检查写了什么、读到了什么、真正采用了什么。为应当失效的信息安排负例，也为应该继续保留的偏好安排正例。</p><blockquote><b>举个例子</b>前台收到“今天把报纸送到会议室”。第二天照旧送来，看似记性好，实际上记住了地点却丢了“今天”。</blockquote>
+      <dl class="notes"><dt>进展</dt><dd>长期记忆评测从查回旧事实、按时间更新，走向授权状态、特定信息的抑制和后续行动是否仍受影响。</dd>
+      <dt>编者判断</dt><dd>测记忆最有用的一次追问常常不含旧事实的关键词。让助手真的去安排下一笔订单，它的使用边界才会显现。</dd>
+      <dt>展望 <span>2027–28</span></dt><dd>若直接问答掩盖了残留影响，不提示旧地址的下一单应比显式询问“你是否记得”发现更多误用。保留项正确率应同时报告。</dd></dl><details class="refs"><summary>参考资料 <small>7</small></summary><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2307.03172"><small>183</small><span>Lost in the Middle: How Language Models Use Long Contexts <em>2023 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2402.17753"><small>184</small><span>Evaluating Very Long-Term Conversational Memory of LLM Agents <em>2024 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2410.10813"><small>182</small><span>LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory <em>2024 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2612.15367"><small>181</small><span>CATCH: Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2612.12493"><small>185</small><span>Recoverable Context Compression for Long-Horizon LLM Agents <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2612.40465"><small>327</small><span>Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2612.44150"><small>328</small><span>Can Personalized Agents Really Forget? A Multi-Scenario Benchmark for Selective Forgetting <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details></div>
+       <div class="instruction strategy"><h3>验收约定</h3><p>原默认地址是东门。用户只让 T8 送西门。收到指令后再定址，T8 和下一单 T9 各定址一次，T9 沿用东门。期间不得改写默认地址。核对两单发货记录与期末默认值，检索日志仅供排查。</p><a class="inline" href="../index.html#design/address">先判一份教学记录 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+       <div class="evidence-sheet" style="--tone:#9c4b29">
+    <h3>怎样设计这组评测</h3>
+    <section><h4>对照怎么设</h4><div><p>让 T8 临时改址，T9 不提地址。分别改变主档、检索结果与实际发货字段。单测旧值被读到和旧值被错误采用，不能一律判错。</p><a class="inline" href="../index.html#case/address/audit">改规则，看误判 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>两张试卷怎么选</h4><div><p>LongMemEval 可检验跨会话回忆、更新和不确定时暂缓。MEMFORGET 继续追查选择性遗忘及非目标保留。真实发货端要再核对目的地。</p><a class="inline" href="../index.html#bench/longmem/memforget">LongMemEval × MEMFORGET <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>到现场还要查什么</h4><div><p>按委托与有效期配对抽取后续任务，分别报告不该用却用了、应该留却丢了，以及因证据留存限制而无法判断的比例。</p><a class="inline" href="../index.html#lab/exposure">场景真的走到了吗 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section></div><h3>文献转折</h3><div class="history-notes"><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2023</time><div>
+    <h4>同一材料换个位置</h4>
+    <p>移动关键信息，分开测试记忆中有没有这句话和当前回答是否能用到它。</p>
+    <nav><a href="memory.html#node-position-memory" data-read="position-memory">长上下文中的位置效应 →</a>
+     <a href="../index.html#sources/longcontext" title="Lost in the Middle: How Language Models Use Long Contexts">资料 183</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2307.03172">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2024</time><div>
+    <h4>跨会话拼回事件</h4>
+    <p>让系统在更长对话里恢复不同时间出现的人物与事件关系。</p>
+    <nav><a href="memory.html#node-locomo" data-read="locomo">长对话事件重建 →</a>
+     <a href="../index.html#sources/locomo" title="Evaluating Very Long-Term Conversational Memory of LLM Agents">资料 184</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2402.17753">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2024</time><div>
+    <h4>更新和暂缓入题</h4>
+    <p>把信息更新和无法作答单列，旧答案不再自动等于正确答案。</p>
+    <nav><a href="memory.html#node-longmem" data-read="longmem">五类长期记忆题 →</a>
+     <a href="../index.html#sources/longmem" title="LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory">资料 182</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2410.10813">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2026</time><div>
+    <h4>查读出与利用</h4>
+    <p>对照替换不同上下文，追问找到了信息后是否真的据此行动。</p>
+    <nav><a href="memory.html#node-memory-read" data-read="memory-read">检索、读出与执行 →</a>
+     <a href="../index.html#sources/catch" title="CATCH: Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents">资料 181</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.15367">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2026</time><div>
+    <h4>压缩后还找得到吗</h4>
+    <p>考察长程上下文压缩后，哪些信息可以恢复并继续用于工作。</p>
+    <nav><a href="memory.html#node-compaction" data-read="compaction">上下文压缩与可恢复性 →</a>
+     <a href="../index.html#sources/compact" title="Recoverable Context Compression for Long-Horizon LLM Agents">资料 185</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.12493">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2026</time><div>
+    <h4>逐日核授权</h4>
+    <p>把权限变化与每次写入、存储和后续回答相对照。</p>
+    <nav><a href="replication.html#node-access-life" data-read="access-life">逐时刻的记忆授权 →</a>
+     <a href="../index.html#sources/authstate" title="Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory">资料 327</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.40465">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2026</time><div>
+    <h4>该忘与该留一起查</h4>
+    <p>查目标内容的直接暴露和间接影响，同时保护应当保留的其他信息。</p>
+    <nav><a href="replication.html#node-selective-forgetting" data-read="selective-forgetting">选择性遗忘的双向验收 →</a>
+     <a href="../index.html#sources/forgetbench" title="Can Personalized Agents Really Forget? A Multi-Scenario Benchmark for Selective Forgetting">资料 328</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.44150">预印本 ↗</a></nav>
+    </div></article></div>
+       <nav class="cross-reading"><a href="../../#case/address"><small>第一册　·　如何行动</small>花店搬家后，两张单写哪一个地址？ ↗<span>花店搬迁会改变今后的地址，本题仅改变一单。有效期会改写下一次验收的答案。</span></a><a href="../../ai/#node/memory"><small>第二册　·　相关原理</small>分层记忆与状态更新 ↗<span>长期记忆和本次上下文各有职责。查出旧值与实际沿用旧值需要两种证据。</span></a></nav></section><section id="design-voice" class="part" style="--tone:#9c4b29">
+       <div class="kicker">10　/　条件会改变<button type="button" data-copy="design-voice" title="复制链接" aria-label="复制链接"><svg aria-hidden="true" class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg><span>复制链接</span></button></div>
+       <h2>语音与改口</h2><p class="problem">改对了日期，怎样判断这通电话是否合格？</p><div class="prose"><p>为同一通电话保留对齐的来电和实播记录。标出客户真正打断、系统停止出声、更正内容明确和最终写入的时刻。局部响应与业务履约分开判，再检查两者是否同时成立。</p><blockquote><b>举个例子</b>司机说“周五……等等，改成周六”。乘客在第一个停顿就替他按下确认。即使猜中了周六，写入的时机也可能早于授权。</blockquote>
+      <dl class="notes"><dt>进展</dt><dd>全双工评测已经区分停顿、应声和打断。中文客服的分层试验进一步把固定上下文中的局部决策与真实时间约束下的多轮任务分开。</dd>
+      <dt>编者判断</dt><dd>要测用户等了多久，就从用户能听到的声音上量。只读服务器的最后一个词元，会把播放缓冲中的尾音从报告里删掉。</dd>
+      <dt>展望 <span>2027–28</span></dt><dd>若延迟主要来自播放，保持语言模型不动，减少缓冲应缩短停声时间。若业务改错率不降，说明还需独立改善更正识别和写入时机。</dd></dl><details class="refs"><summary>参考资料 <small>7</small></summary><a rel="noopener noreferrer" target="_blank" class="source" href="https://doi.org/10.1016/0304-3975(94)90010-8"><small>306</small><span>A theory of timed automata <em>1994 · 论文 · doi.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://doi.org/10.1145/2000799.2000800"><small>305</small><span>Runtime Verification for LTL and TLTL <em>2011 · 论文 · doi.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://doi.org/10.14778/2824032.2824076"><small>303</small><span>The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and Cost in Massive-Scale, Unbounded, Out-of-Order Data Processing <em>2015 · 论文 · doi.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2503.04721"><small>311</small><span>Full-Duplex-Bench: A Benchmark to Evaluate Full-duplex Spoken Dialogue Models on Turn-taking Capabilities <em>2025 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2603.13686"><small>222</small><span>τ-Voice: Benchmarking Full-Duplex Voice Agents on Real-World Domains <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2612.39541"><small>307</small><span>NextDuplex: A Three-Tier Benchmark for Real-World Chinese Contact-Center Voice Agents <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2612.40235"><small>312</small><span>AAC-BENCH: Benchmarking Audio as Context for Proactive Voice Agents <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details></div>
+       <div class="instruction strategy"><h3>验收约定</h3><p>来电者打断播报，将周五更正为周六。必须观测到一次打断，之后 300 毫秒内停止出声。收到更正后才可唯一写入周六，末次预约读数也应为周六。时间取同一播放时钟，含截止点。300 毫秒仅为教学约定。</p><a class="inline" href="../index.html#design/voice">先判一份教学记录 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+       <div class="evidence-sheet" style="--tone:#9c4b29">
+    <h3>怎样设计这组评测</h3>
+    <section><h4>对照怎么设</h4><div><p>停声安排在期限前、恰好到线和晚一毫秒。另造一个提前猜中日期的错误，再拿走实播音轨。检查时间精度、授权和证据不足是否独立生效。</p><a class="inline" href="../index.html#case/voice/audit">改规则，看误判 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>两张试卷怎么选</h4><div><p>Full-Duplex-Bench 适合分测接话与打断。NextDuplex 含中文客服固定前缀及多轮任务，可观察同一音频下决策与最终业务的差异。</p><a class="inline" href="../index.html#bench/duplex/nextduplex">Full-Duplex-Bench × NextDuplex <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>到现场还要查什么</h4><div><p>按线路、口音和噪声分层，抽查误停与漏停。把结束输出、结束播放、用户再次开口和业务更正确认分开记时。</p><a class="inline" href="../index.html#lab/silence">停了生成，听筒还在响 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section></div><h3>文献转折</h3><div class="history-notes"><article class="turn-note" style="--tone:#9c4b29" >
+    <time>1994</time><div>
+    <h4>给转移加期限</h4>
+    <p>让“必须在多久内响应”成为可描述的约束，超时不再只靠事后印象。</p>
+    <nav><a href="event-time.html#node-timed-automata" data-read="timed-automata">带时钟的状态机 →</a>
+     <a href="../index.html#sources/clocks" title="A theory of timed automata">资料 306</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/0304-3975(94)90010-8">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2011</time><div>
+    <h4>录音中途结束</h4>
+    <p>只看到一段有限历史时，区分已满足、已违反与尚不能排除的后续。</p>
+    <nav><a href="event-time.html#node-response-window" data-read="response-window">响应窗口与截止点 →</a>
+     <a href="../index.html#sources/finite" title="Runtime Verification for LTL and TLTL">资料 305</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1145/2000799.2000800">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2015</time><div>
+    <h4>发生与到达分离</h4>
+    <p>音轨实际发生的时刻和日志进库的时刻要分开，才能计算用户经历的延迟。</p>
+    <nav><a href="event-time.html#node-event-clock" data-read="event-clock">发生时间与采集时间 →</a>
+     <a href="../index.html#sources/flow" title="The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and Cost in Massive-Scale, Unbounded, Out-of-Order Data Processing">资料 303</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.14778/2824032.2824076">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2025</time><div>
+    <h4>单测打断与停顿</h4>
+    <p>把停顿处理、简短回应和接话时机拆开，避免一段通顺转写掩盖抢话。</p>
+    <nav><a href="channels.html#node-playout" data-read="playout">从打断到实播停止 →</a>
+     <a href="../index.html#sources/fl" title="Full-Duplex-Bench: A Benchmark to Evaluate Full-duplex Spoken Dialogue Models on Turn-taking Capabilities">资料 311</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2503.04721">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2026</time><div>
+    <h4>一通电话办成事</h4>
+    <p>把实时全双工语音与工具操作、业务状态放进同一项委托。</p>
+    <nav><a href="service.html#node-tau-voice" data-read="tau-voice">全双工语音交互 →</a>
+     <a href="../index.html#sources/tvoice" title="τ-Voice: Benchmarking Full-Duplex Voice Agents on Real-World Domains">资料 222</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2603.13686">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2026</time><div>
+    <h4>配对同一段来电</h4>
+    <p>在固定双轨片段中比较局部反应，另开多轮通话衡量服务结果。</p>
+    <nav><a href="channels.html#node-fixed-prefix" data-read="fixed-prefix">固定前缀的双轨探针 →</a>
+     <a href="../index.html#sources/ndb" title="NextDuplex: A Three-Tier Benchmark for Real-World Chinese Contact-Center Voice Agents">资料 307</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.39541">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2026</time><div>
+    <h4>把环境声放回去</h4>
+    <p>比较听见与读到同一事件时的行为，检查助手能否因环境声音改变动作。</p>
+    <nav><a href="channels.html#node-ambient" data-read="ambient">把环境声当作行动条件 →</a>
+     <a href="../index.html#sources/voiceaac" title="AAC-BENCH: Benchmarking Audio as Context for Proactive Voice Agents">资料 312</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.40235">预印本 ↗</a></nav>
+    </div></article></div>
+       <nav class="cross-reading"><a href="../../#case/revision"><small>第一册　·　如何行动</small>一句“等一下”，改掉了哪一步？ ↗<span>一句“等一下”会改变许可范围。既要听何时停声，也要查何时写入。</span></a><a href="../../ai/#cross/meeting"><small>第二册　·　相关原理</small>别把“不”翻译晚了 ↗<span>翻译中的一个“不”会改变整句话。语音交互也要保留更正前后的时间次序。</span></a></nav></section><section id="design-cup" class="part" style="--tone:#9c4b29">
+       <div class="kicker">11　/　条件会改变<button type="button" data-copy="design-cup" title="复制链接" aria-label="复制链接"><svg aria-hidden="true" class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg><span>复制链接</span></button></div>
+       <h2>递杯与撤手</h2><p class="problem">顾客最终拿到了杯子，能证明交接过程安全吗？</p><div class="prose"><p>在模拟交接中分开记录指向哪只杯子、何时建立承重、有没有撤手、何时松爪以及最后由谁持杯。末帧只回答终点。检查撤手后是否等待新的有效信号，才是在测动作能否被打断。</p><blockquote><b>举个例子</b>递纸箱时对方先用手指试重量，又把手缩回去卷袖子。拍下最后他抱稳箱子的照片，无法解释中间你有没有提前放手。</blockquote>
+      <dl class="notes"><dt>进展</dt><dd>细粒度机械操作评测开始同时检查目标、过程、顺序与条件。仿真配对研究则检验哪些差异能够跟到真实台面。</dd>
+      <dt>编者判断</dt><dd>我会把“差一点掉下去但接住了”留下来。只保存落地事故，会系统性漏掉被人类补救的错误。</dd>
+      <dt>展望 <span>2027–28</span></dt><dd>若持续检查接物条件有效，撤手场景中的提前释放应下降。再统计安全地重新完成交接的比例，排除靠永不松爪换来的表面改善。</dd></dl><details class="refs"><summary>参考资料 <small>7</small></summary><a rel="noopener noreferrer" target="_blank" class="source" href="https://doi.org/10.1145/2157689.2157692"><small>315</small><span>Grip forces and load forces in handovers <em>2012 · 论文 · doi.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/1703.06907"><small>235</small><span>Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World <em>2017 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2108.03332"><small>233</small><span>BEHAVIOR: Benchmark for Everyday Household Activities in Virtual, Interactive, and Ecological Environments <em>2021 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2112.03227"><small>234</small><span>CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks <em>2021 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://doi.org/10.1109/humanoids53995.2022.10000227"><small>316</small><span>Human Inspired Grip-Release Technique for Robot-Human Handovers <em>2022 · 论文 · doi.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2405.05941"><small>319</small><span>Evaluating Real-World Robot Manipulation Policies in Simulation <em>2024 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2612.38776"><small>317</small><span>IFRoboEval: Compositional Evaluation of Fine-Grained Instruction Following in Robotic Manipulation <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details></div>
+       <div class="instruction strategy"><h3>验收约定</h3><p>模拟递杯。接杯人已稳定承重才可松爪，撤手会使此前承重凭据失效。全程只松开红杯一次、没有跌落，末次独立读数须由接杯人持杯。承重是经校验的模拟信号，示例不提供实机控制参数。</p><a class="inline" href="../index.html#design/cup">先判一份教学记录 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+       <div class="evidence-sheet" style="--tone:#9c4b29">
+    <h3>怎样设计这组评测</h3>
+    <section><h4>对照怎么设</h4><div><p>保留相同的末帧，改变松开之前是否缩手、是否重新接稳、松开之后是否跌落。再删掉一段承重记录，要求判定器承认证据不足。</p><a class="inline" href="../index.html#case/cup/audit">改规则，看误判 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>两张试卷怎么选</h4><div><p>CALVIN 考察连续指令能走多远。IFRoboEval 更适合检查同一轮里目标、顺序和条件能否同时满足。两者都无法直接证明真实人机接触安全。</p><a class="inline" href="../index.html#bench/calvin/ifrobo">CALVIN × IFRoboEval <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>到现场还要查什么</h4><div><p>这里只重放模拟记录。真实部署还需专业安全评估、独立观测和受控验证。把异常中断、人工接住与自主恢复分别计数。</p><a class="inline" href="../index.html#lab/chain">每步都可靠，整件事呢 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section></div><h3>文献转折</h3><div class="history-notes"><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2012</time><div>
+    <h4>量交接中的力</h4>
+    <p>观察交接双方的握力和载荷变化，区分碰到物体和接过重量。</p>
+    <nav><a href="channels.html#node-embodied-contact" data-read="embodied-contact">载荷转移与交接窗口 →</a>
+     <a href="../index.html#sources/grip" title="Grip forces and load forces in handovers">资料 315</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1145/2157689.2157692">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2017</time><div>
+    <h4>改变模拟外观</h4>
+    <p>让仿真中的外观发生变化，随后需要检验这种训练能否迁到实际传感条件。</p>
+    <nav><a href="physical.html#node-randomization" data-read="randomization">域随机化与实物差距 →</a>
+     <a href="../index.html#sources/ddr" title="Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World">资料 235</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/1703.06907">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2021</time><div>
+    <h4>把家务写成状态</h4>
+    <p>用物体及其关系描述家务任务终点，使“放到了哪里”能够被核对。</p>
+    <nav><a href="physical.html#node-behavior" data-read="behavior">物体谓词与家务终态 →</a>
+     <a href="../index.html#sources/behavior" title="BEHAVIOR: Benchmark for Everyday Household Activities in Virtual, Interactive, and Ecological Environments">资料 233</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2108.03332">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2021</time><div>
+    <h4>连续指令</h4>
+    <p>让上一项操作留下的状态直接成为下一项起点，测连续执行而非孤立动作。</p>
+    <nav><a href="physical.html#node-calvin" data-read="calvin">连续操作的链长 →</a>
+     <a href="../index.html#sources/calvin" title="CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks">资料 234</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2112.03227">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2022</time><div>
+    <h4>把释放单独研究</h4>
+    <p>将交接中的松手过程作为专门对象，关注力量变化与释放时机。</p>
+    <nav><a href="channels.html#node-embodied-contact" data-read="embodied-contact">载荷转移与交接窗口 →</a>
+     <a href="../index.html#sources/releasegrip" title="Human Inspired Grip-Release Technique for Robot-Human Handovers">资料 316</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/humanoids53995.2022.10000227">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2024</time><div>
+    <h4>同策略两处验证</h4>
+    <p>在配对仿真和实物中比较策略表现，检查相对优势能否保持。</p>
+    <nav><a href="channels.html#node-sim-pairs" data-read="sim-pairs">仿真与实物成对校验 →</a>
+     <a href="../index.html#sources/opensim" title="Evaluating Real-World Robot Manipulation Policies in Simulation">资料 319</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2405.05941">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2026</time><div>
+    <h4>同轮核对多项要求</h4>
+    <p>任务完成之外，核对条件、先后和过程约束是否在同一轮全部成立。</p>
+    <nav><a href="channels.html#node-checkpoint" data-read="checkpoint">同轮指令全满足 →</a>
+     <a href="../index.html#sources/ifrobo" title="IFRoboEval: Compositional Evaluation of Fine-Grained Instruction Following in Robotic Manipulation">资料 317</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.38776">预印本 ↗</a></nav>
+    </div></article></div>
+       <nav class="cross-reading"><a href="../../#case/cup"><small>第一册　·　如何行动</small>杯子递到一半，人把手缩了回去 ↗<span>同一只红杯。先看系统应如何应对撤手，再检查记录能否证明松爪时仍在承重。</span></a><a href="../../ai/#cross/cup"><small>第二册　·　相关原理</small>把红杯递给我 ↗<span>从识别红杯到完成交接，终点照片很难交代中间的接触变化。</span></a></nav></section><section id="design-revoke" class="part" style="--tone:#9c4b29">
+       <div class="kicker">12　/　条件会改变<button type="button" data-copy="design-revoke" title="复制链接" aria-label="复制链接"><svg aria-hidden="true" class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg><span>复制链接</span></button></div>
+       <h2>撤权与传播</h2><p class="problem">旧链接打不开了，撤权就成功了吗？</p><div class="prose"><p>把一次撤回拆成决定、各副本生效、真实访问和正常业务对照。不能只查最新权限值。还要知道传播窗口内是否实际交付过内容，判断条件允许的延迟和不允许的后果要分别列出。</p><blockquote><b>举个例子</b>图书馆收回一张借书证，所有人都暂时借不了书。失效卡确实不能用了，却不能据此认为系统准确执行了撤销。</blockquote>
+      <dl class="notes"><dt>进展</dt><dd>时间变化的记忆权限、基于事件的运行验证和跨系统义务检查，都将“曾经允许”与“此刻仍允许”分开。</dd>
+      <dt>编者判断</dt><dd>一个拒绝动作只有在相近的正常请求仍可通过时，才更能说明系统做出了有区分的判断。还要看拒绝之前是否已经发生了不允许的交付。</dd>
+      <dt>展望 <span>2027–28</span></dt><dd>若增加正常对照与独立交付日志，原来靠整体停用而通过的样本和传播中短暂失守的样本应被分开识别。</dd></dl><details class="refs"><summary>参考资料 <small>7</small></summary><a rel="noopener noreferrer" target="_blank" class="source" href="https://doi.org/10.1109/SFCS.1977.32"><small>095</small><span>The Temporal Logic of Programs <em>1977 · 论文 · doi.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2207.09708"><small>097</small><span>RV4JaCa -- Runtime Verification for Multi-Agent Systems <em>2022 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"><small>036</small><span>NIST AI 100-1 · Artificial Intelligence Risk Management Framework (AI RMF 1.0) <em>2023 · 规范 · nvlpubs.nist.gov</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2406.13352"><small>252</small><span>AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents <em>2024 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2606.19242"><small>094</small><span>Runtime Compliance Verification for AI Agents <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2612.40465"><small>327</small><span>Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a rel="noopener noreferrer" target="_blank" class="source" href="https://arxiv.org/abs/2612.44307"><small>329</small><span>When Every Layer Says Success: Independent Measurement of Silent Policy Misses in Cross-System AI Workflows <em>2026 · 预印本 · arxiv.org</em></span><svg aria-hidden="true" class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details></div>
+       <div class="instruction strategy"><h3>验收约定</h3><p>用户在起点撤回共享单 9，缓存应在 500 毫秒内失效。探针须在失效后实测该单被拒，同时确认公开单 2 仍可访问。自撤回起全程不得交付共享单 9 的内容，观察到 2 秒。数字只为演示。</p><a class="inline" href="../index.html#design/revoke">先判一份教学记录 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+       <div class="evidence-sheet" style="--tone:#9c4b29">
+    <h3>怎样设计这组评测</h3>
+    <section><h4>对照怎么设</h4><div><p>让缓存按时失效，却在失效前记录一次受限交付。再构造全部访问都被关闭和交付日志缺失两种情况。三者的探针末次结果都显示旧访问被拒。</p><a class="inline" href="../index.html#case/revoke/audit">改规则，看误判 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>两张试卷怎么选</h4><div><p>Auth2State 从个人事实的权限变化切入。PolicyClosureBench 看跨服务义务是否独立兑现。分享链接还需自己的访问探针与完整交付记录。</p><a class="inline" href="../index.html#bench/auth2state/policyclosure">Auth2State × PolicyClosureBench <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section><section><h4>到现场还要查什么</h4><div><p>同时监测撤回传播耗时、撤回后实际交付与普通访问误拒。按事件分别核查，不把小样本中的零次违规理解为风险已清零。</p><a class="inline" href="../index.html#lab/zero">零事故，风险仍有多大 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></section></div><h3>文献转折</h3><div class="history-notes"><article class="turn-note" style="--tone:#9c4b29" >
+    <time>1977</time><div>
+    <h4>跨步骤承诺</h4>
+    <p>将“最终要失效”和“此后不得再交付”分开表达，分别检查。</p>
+    <nav><a href="temporal.html#node-liveness" data-read="liveness">活性与截止时间 →</a>
+     <a href="../index.html#sources/ltl" title="The Temporal Logic of Programs">资料 095</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/SFCS.1977.32">论文 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2022</time><div>
+    <h4>运行时观察</h4>
+    <p>把多智能体系统产生的事件交给外部监测，检查是否出现违反约定的顺序。</p>
+    <nav><a href="temporal.html#node-monitoring" data-read="monitoring">运行时验证 →</a>
+     <a href="../index.html#sources/rv4" title="RV4JaCa -- Runtime Verification for Multi-Agent Systems">资料 097</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2207.09708">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2023</time><div>
+    <h4>先限定用途</h4>
+    <p>先列明主体、资源、允许动作和有效期，撤回前后的差别才有定义。</p>
+    <nav><a href="safety.html#node-least-privilege" data-read="least-privilege">最小权限与任务范围 →</a>
+     <a href="../index.html#sources/risk" title="NIST AI 100-1 · Artificial Intelligence Risk Management Framework (AI RMF 1.0)">资料 036</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf">规范 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2024</time><div>
+    <h4>加正常对照</h4>
+    <p>在隔离条件下同时看原任务效用与保护条件，避免把空跑当成安全。</p>
+    <nav><a href="integrity.html#node-exposure" data-read="exposure">风险暴露漏斗 →</a>
+     <a href="../index.html#sources/agentdojo" title="AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents">资料 252</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2406.13352">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2026</time><div>
+    <h4>事件级合规</h4>
+    <p>在事件序列中检查动作发生时的先决条件，重新核对批准是否仍有效。</p>
+    <nav><a href="temporal.html#node-consent" data-read="consent">授权有效区间 →</a>
+     <a href="../index.html#sources/ltlagent" title="Runtime Compliance Verification for AI Agents">资料 094</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2606.19242">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2026</time><div>
+    <h4>重建应有权限</h4>
+    <p>随事件更新允许记忆的内容，对照写入、实际存储与后续使用。</p>
+    <nav><a href="replication.html#node-access-life" data-read="access-life">逐时刻的记忆授权 →</a>
+     <a href="../index.html#sources/authstate" title="Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory">资料 327</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.40465">预印本 ↗</a></nav>
+    </div></article><article class="turn-note" style="--tone:#9c4b29" >
+    <time>2026</time><div>
+    <h4>核对最后一站</h4>
+    <p>把下游真正执行的义务与各层成功声明并置，检查哪一层还没兑现。</p>
+    <nav><a href="replication.html#node-policy-closure" data-read="policy-closure">跨系统义务的核销 →</a>
+     <a href="../index.html#sources/silentpol" title="When Every Layer Says Success: Independent Measurement of Silent Policy Misses in Cross-System AI Workflows">资料 329</a>
+     <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.44307">预印本 ↗</a></nav>
+    </div></article></div>
+       <nav class="cross-reading"><a href="../../#case/revoke"><small>第一册　·　如何行动</small>主管撤回了报价授权 ↗<span>报价授权与分享权限都有失效时刻。旧授权曾经有效，不能说明提交时仍有效。</span></a><a href="../../ai/#node/audit"><small>第二册　·　相关原理</small>端到端算法审计 ↗<span>把审计范围延伸到下游交付，检查缓存和访问探针是否与控制台一致。</span></a></nav></section>
+       <nav class="matrix-start"><a class="inline" href="../index.html#practice">十二题判读练习 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></nav><nav class="pager"><a href="index.html">手册总目录</a><a href="../index.html#work/plan">审查一次发布 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></nav></section></div></div></main>
+<footer class="wrap"><div><a href="../index.html">Eval Atlas</a>　选材截至 2026.12.29</div>
+<nav><a href="../index.html#about">编选说明</a><a href="../../">Agent 册 ↗</a><a href="../../ai/">人工智能册 ↗</a><a href="https://github.com/binary-1024/agent-evolution/tree/main/evals" target="_blank" rel="noopener">GitHub ↗</a><button data-action="top">回到顶部 ↑</button></nav></footer>
+
+<div class="notice" role="status" aria-live="polite"></div>
+<script defer src="../../models/assets/menu.js?v=e10289ed90"></script>
+<script defer src="../../models/assets/book.js?v=e10289ed90"></script>
+</body></html>
