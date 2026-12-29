@@ -12,7 +12,7 @@ BLUE, INK, RUST, MUTED, RULE = '#1e4666', '#1e3344', '#a24b33', '#576b79', '#b7c
 DS = {d['id']:d for d in DATA['domains']}
 NS = {n['id']:n for n in DATA['nodes']}
 BANNER, FOOT = 935, 190
-NAME, TITLE = ('Eval Atlas', 'Agent 评测与验证图谱') if EVALUATION else ('Model Atlas','大模型演进图谱')
+NAME, TITLE = ('Eval Atlas', 'Agent 评测与验证图谱') if EVALUATION else ('AI Atlas','人工智能演进图谱')
 YEARS = '1927 – 2026' if EVALUATION else '1763 – 2026'
 
 
@@ -48,7 +48,7 @@ class Poster:
             self.text(x,676,str(n),69,BLUE,'Heading')
             self.text(x,757,text,33,MUTED,'Body')
         with Image.open(TMP/'fan.png') as sub:
-            span=min(1750,round(690*sub.width/sub.height)) if EVALUATION else 1750
+            span=min(1750,round(690*sub.width/sub.height))
             frame=sub.convert('RGBA').resize((span,round(span*sub.height/sub.width)),Image.Resampling.LANCZOS)
             self.img.paste(frame,(RIGHT-1790+(1750-span)//2,179),frame)
         self.line(M, height-FOOT+20,RIGHT,height-FOOT+20,RULE,3)

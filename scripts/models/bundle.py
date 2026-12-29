@@ -31,14 +31,16 @@ if EVALUATION:
     kit={k:MODELS/'kit'/k for k in ('README.md','evaluate.mjs','checks.js','contracts.json','trials.jsonl','labels.json','pairs.jsonl')}
     FILES.update({'kit/'+k:v for k,v in kit.items()})
     PACKS[DL/'eval-kit.zip']={'Eval-Kit/'+k:v for k,v in kit.items()}
-folder='Eval-Atlas/' if EVALUATION else 'Model-Atlas/'
+else:
+    FILES['fields.opml']=DL/'fields.opml'
+folder='Eval-Atlas/' if EVALUATION else 'AI-Atlas/'
 PACKS[KIT]={folder+k:v for k,v in FILES.items()}
 
 
 def manifest():
     # Only inputs used by the printed artifacts. Changes to website navigation
     # do not invalidate the book. Changes to content and the plate do.
-    artwork=['evals/src/shell.mjs','evals/assets/evals.css','evals/assets/mark.svg','models/assets/style.css'] if EVALUATION else ['models/assets/plate.js']
+    artwork=['evals/src/shell.mjs','evals/assets/evals.css','evals/assets/mark.svg','models/assets/style.css'] if EVALUATION else ['models/src/frontispiece.mjs','models/assets/mark.svg','models/assets/style.css','models/assets/fields.css']
     paths=[f'{EDITION}/data/atlas.json',*artwork,f'{EDITION}/assets/title.woff2',
            *['scripts/models/'+n+'.py' for n in ('art','fonts','posters','book')],*PRINT]
     return {p:sha256((ROOT/p).read_bytes()).hexdigest() for p in paths}
@@ -69,6 +71,45 @@ def check_sources():
                 assert {k for k in keys}=={k for k,n in expected.items() if n['era']==e['id']}
                 years=[expected[k]['year'] or 0 for k in keys]
                 assert years==sorted(years)
+    if not EVALUATION:
+        check_fields()
+
+
+def check_fields():
+    root=ElementTree.parse(DL/'fields.opml').find('body/outline')
+    ids=[o.attrib['id'] for o in root.iter('outline')]
+    assert len(ids)==len(set(ids))
+    expected={n['id']:n for n in DATA['nodes']}
+    refs={s['id']:s for s in DATA['sources']}
+    sections=list(dict.fromkeys(f['section'] for f in DATA['fields']))
+    assert len(root)==len(sections)
+    seen=set()
+    for shelf,name in zip(root,sections):
+        assert name in shelf.attrib['text']
+        fields=[f for f in DATA['fields'] if f['section']==name]
+        assert len(shelf)==len(fields)
+        for item,f in zip(shelf,fields):
+            key=f['id']
+            assert item.attrib['id']=='field-'+key and item.attrib['url'].endswith('/ai/#field/'+key)
+            assert all(f[k] in item.attrib['_note'] for k in ('core','example','now','view','forecast'))
+            turns,catalog=item
+            assert len(turns)==len(f['points'])
+            for turn,p in zip(turns,f['points']):
+                assert turn.attrib['url'].endswith('#field/'+key+'/'+p['node'])
+                assert turn.attrib['text']==str(p['year'])+'　'+p['label']
+                assert p['note'] in turn.attrib['_note'] and refs[p['ref']]['url'] in turn.attrib['_note']
+            keys=[]
+            for chapter in catalog:
+                for leaf in chapter:
+                    nid=leaf.attrib['url'].split('#node/')[1]
+                    n=expected[nid]
+                    assert chapter.attrib['url'].endswith('#tree/'+n['chapter'])
+                    assert leaf.attrib['id']=='field-node-'+key+'-'+nid
+                    assert all(n[k] in leaf.attrib['_note'] for k in ('alias','question','core','example','limit'))
+                    keys.append(nid)
+            assert sorted(keys)==sorted(f['nodes'])
+            seen.update(keys)
+    assert seen==set(expected)
 
 
 def inspect(path,entries):
@@ -107,7 +148,7 @@ def main():
             finally:
                 tmp.unlink(missing_ok=True)
         print(f"{archive.name} · {len(entries)} files · {archive.stat().st_size:,} bytes · checked against source")
-    print("Both OPML trees and print hashes verified for",EDITION)
+    print(2 if EVALUATION else 3,"OPML trees and print hashes verified for",EDITION)
 
 
 if __name__=='__main__':

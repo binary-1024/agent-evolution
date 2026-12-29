@@ -3,10 +3,11 @@
   const $=(sel,root=document)=>root.querySelector(sel);
   const $$=(sel,root=document)=>[...root.querySelectorAll(sel)];
   const edition=document.body.dataset.edition, offline=edition==='offline';
+  const library=document.body.dataset.root||'';
   const root=$('#content'),intro=$('#intro'),drawer=$('#drawer'),find=$('#search'),query=$('input',find),download=$('#downloads');
   let db;
   try{
-    db=offline?JSON.parse($('#offline-db').textContent):await (await fetch('data/atlas.json?v='+document.body.dataset.version)).json();
+    db=offline?JSON.parse($('#offline-db').textContent):await (await fetch(library+'data/atlas.json?v='+document.body.dataset.version)).json();
   }catch{
     $('.loading p').textContent='图谱数据暂未载入。可先打开静态手册，或下载离线版后使用。';return;
   }
@@ -16,9 +17,12 @@
   const graph=globalThis.modelGraph(db,ui);
   const families=globalThis.modelLineage?.(db,ui)??{points:[]};
   const extension=globalThis.atlasExtension?.(db,ui,offline);
-  const homeURL=extension?.url||'https://binary-1024.github.io/agent-evolution/models/';
+  const homeURL=extension?.url||'https://binary-1024.github.io/agent-evolution/ai/';
+  const defaultTab=extension?.defaultTab||'tree',initialHash='#'+defaultTab;
+  const bookURL=db.fields?new URL('../models/',homeURL).href:homeURL;
+  const extras=new Map((extension?.pages||[]).map(page=>[page.id,page]));
   const labs=db.labs;
-  const current=()=>(location.hash.slice(1)||'tree').split('/');
+  const current=()=>(location.hash.slice(1)||defaultTab).split('/');
   const has=(obj,key)=>Object.hasOwn(obj,key);
   const sourcePages=new Map(sources.map(s=>[s.id,[]]));
   const usesFor=(item,href)=>item.refs?.forEach(key=>sourcePages.get(key).push({title:item.name||item.title,href}));
@@ -87,7 +91,8 @@
       `<div class="tree-frame">${domains.map(d=>track(d,chapters.filter(c=>c.domain===d.id))).join('')}</div>`,''];
   }
   const routeRail=(type,title,items,active)=>rail(title,items.map((r,i)=>railLink('#'+type+'/'+r.id,r.title,'',r===active,'',`<b>${fmt(i+1)}</b>`)).join(''));
-  function timeline(id){
+  function timeline(id,field){
+    if(!id&&extension?.matrix)return extension.matrix();
     const e=has(E,id)?E[id]:eras[0],ns=records('era',e.id).sort((a,b)=>a.year-b.year);
     const sidebar=rail('年代演进',eras.map(r=>railLink('#time/'+r.id,`<time>${yearRange(r)}</time>${r.title}`,records('era',r.id).length,r===e,'','','era-link')).join(''));
     const bars=eras.map(r=>{
@@ -95,7 +100,7 @@
       const pieces=domains.map(d=>`<i style="--ink:${d.color};flex:${bin.filter(n=>n.domain===d.id).length}"></i>`).join('');
       return `<a title="${yearRange(r)} · ${r.title} · ${bin.length} 个概念" aria-label="${yearRange(r)} ${r.title}" href="#time/${r.id}" ${r===e?'aria-current="true"':''}><div>${pieces}</div><small>${r.from===0?'跨期':r.from}</small></a>`;
     }).join('');
-    const body=`<figure class="timeline"><div class="stripes" style="--cols:${eras.length}">${bars}</div><figcaption>各时期收录的概念构成，颜色对应九条主线。年份为代表文献或发布记录。</figcaption></figure>
+    const body=`${extension?.eraDetail?.(e,field)||''}<figure class="timeline"><div class="stripes" style="--cols:${eras.length}">${bars}</div><figcaption>各时期收录的概念构成，颜色对应 ${domains.length} 条主线。年份为代表文献或发布记录。</figcaption></figure>
       ${header('时期　/　'+yearRange(e),e.title,e.question,saveLink(''))}
       ${learnMore(e,'这个时期的变化与今天的联系',true)}
       ${domains.map(d=>{const part=ns.filter(n=>n.domain===d.id);return part.length?`<section class="era-block" style="--tone:${color(d)}"><h3><a href="#tree/${d.id}">${d.title} ${arrow}</a></h3>${tiles(part,true)}</section>`:''}).join('')}${pager(eras,e,'time')}`;
@@ -143,7 +148,8 @@
       `<label class="filter">${icon('search')}<input type="search" id="filter" aria-label="筛选资料" placeholder="标题、概念、域名、年份或 #编号" value="${anchor}"></label><div id="records">${sourcePanel(anchor)}</div>`,'资料索引'];
   }
   const about=()=>[treeRail('-'),header('NOTES','编选说明')+(extension?.about||`<div class="prose about">
-    <h3>收录的边界</h3><p>本图谱以语言与多模态基础模型为主，向前追溯概率、学习和序列决策，向后连接推理系统、应用和评测。选材截至 ${db.asOf}。每条主线挑选能解释技术转折的代表工作，因此不会收齐每个变体、产品版本和每周榜单。</p>
+    <h3>收录的边界</h3><p>本册以人工智能为主题，覆盖计算与推理、学习、感知、生成、机器人与人机协作。大模型训练和产品谱系是其中的专题。选材截至 ${db.asOf}。每条主线挑选能解释技术转折的代表工作，因此不会收齐每个变体、产品版本和每周榜单。</p>
+    <h3>领域和技术树</h3><p>${db.fields?.length} 条领域史允许同一概念出现在不同脉络中。技术树给每篇正文一个固定位置，卷号与章节号用于检索，顺序不表示技术的先后。保留原有章号和链接，方便继续引用。双线对读的留白只说明该年未选代表资料。交汇案例用教学情境连接不同技术，不能据此推断某个产品的内部实现。</p>
     <h3>树与连线怎么读</h3><p>树的父子关系表示本册的归类。强化学习和监督学习按反馈方式划分，深度学习按表示方法划分，它们能够交叉使用。每个概念只收录一篇，跨章的例子和路线会指回同一篇。相邻年代、相似机制均不足以证明直接继承。</p>
     <h3>怎样看年份与来源</h3><p>年份取代表论文、版本或模型发布的公开时间。它标出一个可核查的节点，概念本身可能更早出现。通用知识和持续演进的实践标注为“跨期”。章内并列多种方法时，时间锚点对应第一份代表资料。算法与案例可从各自的参考资料回查。</p>
     <h3>事实、示例与展望</h3><p>示例中的数字多为教学设定。实验室只做透明的小规模计算。分支分析中的“进展”介绍公开材料，“编者判断”说明解释与取舍，“展望”讨论 2027 至 2028 年可以检验的条件。产品与模型卡只代表发布方在所述配置下的披露。</p>
@@ -161,9 +167,9 @@
     const el=drawer.open?$('.notice',drawer):$('body>.notice');
     el.textContent=s;t=setTimeout(()=>el.textContent='',1700);
   }})();
-  const setTitle=s=>document.title=(s?s+' · ':'')+(extension?.title||'大模型演进图谱 · Model Atlas');
+  const setTitle=s=>document.title=(s?s+' · ':'')+(extension?.title||'人工智能演进图谱 · AI Atlas');
   let matrixScroll=0;
-  let underlying='',pageTitle='',backURL='#tree',followOrder=[],lastTarget=null,fromPage=false;
+  let underlying='',pageTitle='',backURL=initialHash,followOrder=[],lastTarget=null,fromPage=false;
   function close(el){
     if(el===drawer){
       if(fromPage)history.back();else location.replace(backURL);
@@ -173,7 +179,7 @@
   }
   function openNode(n){
     if(!drawer.open){
-      const onScreen=$$('a.twig,a.stop,.path-index a[data-step]',root).map(a=>N[a.hash.split('/')[1]]).filter(Boolean);
+      const onScreen=[...new Set($$('a.twig,a.stop,.path-index a[data-step],a[data-read]',root).map(a=>N[a.dataset.read||a.hash.split('/')[1]]).filter(Boolean))];
       followOrder=onScreen.includes(n)?onScreen:nodes;
     }
     if(!followOrder.includes(n))followOrder=nodes;
@@ -191,12 +197,12 @@
     if(find.open)find.close();
     if(download.open)download.close();
     if(tab==='content'){
-      history.replaceState(null,'',underlying||'#tree');
+      history.replaceState(null,'',underlying||initialHash);
       if(!underlying)render();
       root.focus();root.scrollIntoView();return
     }
     if(tab==='search'||tab==='downloads'){
-      const action=tab;history.replaceState(null,'',underlying||'#tree');if(!underlying)render();
+      const action=tab;history.replaceState(null,'',underlying||initialHash);if(!underlying)render();
       if(action==='search')showSearch();else showDownloads();return;
     }
     if(tab==='node'&&has(N,id)){
@@ -206,36 +212,41 @@
     }
     if(drawer.open){
       drawer.close();
-      if(location.hash===underlying||!location.hash&&underlying==='#tree'){
+      if(location.hash===underlying||!location.hash&&underlying===initialHash){
         setTitle(pageTitle);lastTarget?.focus?.({preventScroll:true});fromPage=false;return;
       }
     }
     fromPage=false;
-    if(tab==='read'&&!offline){location.replace(book(has(C,id)?id:'',/^[a-z0-9-]+$/.test(anchor||'')?anchor:''));return}
+    if(tab==='read'&&!offline){location.replace(book(has(C,id)||extras.has(id)?id:'',/^[a-z0-9-]+$/.test(anchor||'')?anchor:''));return}
     const views={tree,time:timeline,tour,compare,lab,map:graph.view,sources:refs,about,...extension?.views};
     if(families.view)views.lineage=families.view;
-    if(tab!=='read'&&!has(views,tab)){tab='tree';id='';history.replaceState(null,'','#tree')}
+    if(tab!=='read'&&!has(views,tab)){tab=defaultTab;id='';history.replaceState(null,'',initialHash)}
     const overview=tab==='tree'&&!id;
     const backToMatrix=tab==='lineage'&&!id&&underlying.startsWith('#lineage/');
-    intro.hidden=!overview;underlying=location.hash||'#tree';
+    intro.hidden=!overview;
+    const mainIntro=$('#ai-intro');
+    if(mainIntro)mainIntro.hidden=tab!=='field'||extension.F.has(id);
+    underlying=location.hash||initialHash;
     $$('[data-nav]').forEach(a=>a.dataset.nav===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
     if(tab==='read'){
       const c=has(C,id)?C[id]:null;
-      root.innerHTML=c?paperChapter(c):indexPaper();
-      pageTitle=c?.title||'研读手册';
+      const supplement=extras.get(id);
+      root.innerHTML=supplement?extension.handbook(supplement):c?paperChapter(c):indexPaper();
+      pageTitle=c?.title||supplement?.title||'研读手册';
     }else{
       const [aside,body,title]=views[tab](id,anchor);
       pageTitle=title;
-      root.innerHTML=`<div class="layout">${aside}<section class="right">${body}</section></div>`;
+      root.innerHTML=extension?.fullWidth?.(tab,id)?body:`<div class="layout">${aside}<section class="right">${body}</section></div>`;
     }
     setTitle(pageTitle);
     globalThis.mountModelMenu(root);
-    extension?.mount(tab,id,anchor,root);
     scrollTo(0,backToMatrix?matrixScroll:0);
+    extension?.mount(tab,id,anchor,root);
     const stripe=$('.stripes [aria-current]');
     if(stripe)stripe.parentElement.scrollLeft=stripe.offsetLeft-stripe.parentElement.clientWidth*.48;
     const selected=$('.main-nav [aria-current]');if(selected&&innerWidth<1050)selected.parentElement.scrollLeft=selected.offsetLeft-innerWidth*.32;
     if(tab==='read'&&anchor) document.getElementById(anchor)?.scrollIntoView();
+    if(tab==='field'&&anchor)$('.field-point[aria-current]',root)?.scrollIntoView({block:'center'});
     if(tab==='lineage'&&anchor)$('.milestone[aria-current]')?.scrollIntoView({block:'center'});
     if(tab==='lab'){
       const box=$('.experiment');
@@ -251,7 +262,7 @@
         for(const type of ['mouseenter','mouseleave','focus','blur'])el.addEventListener(type,()=>related.forEach(x=>x.classList.toggle('lit',type==='mouseenter'||type==='focus')));
       }
     }
-    root.focus({preventScroll:true});
+    if(!root.contains(document.activeElement))root.focus({preventScroll:true});
   }
   let pick=null,searchLimit=48;
   const defaultPlaceholder=query.placeholder;
@@ -267,13 +278,15 @@
     const side=choosing?(pick===0?'起点':'终点'):'';
     const list=search(q).filter(match);
     const groups=Object.values(G);
-    const ms=choosing?[]:all.concat(labs,groups,extension?.search||[]).filter(v=>s&&normalize(v.title+v.question).includes(s));
+    const ms=choosing?[]:all.concat(labs,groups,extension?.search||[]).filter(v=>s&&normalize(v.title+v.question+(v.en||'')+(v.section||'')+(v.points?.map?.(p=>p.label).join('')||'')).includes(s));
+    const history=m=>db.fields?.includes(m)||db.crossings?.includes(m);
+    if(db.fields)ms.sort((a,b)=>Number(history(b))-Number(history(a)));
     const ref=s.match(/^(?:#|资料|文献)(\d+)$/),year=/^\d{4}$/.test(s);
     const releases=choosing?[]:families.points.filter(v=>s&&(year?String(v.year)===s:normalize(v.lane.title+v.name).includes(s))).sort((a,b)=>Number(normalize(b.name)===s)-Number(normalize(a.name)===s));
     const matches=choosing?[]:sources.filter(v=>s&&(ref?v.num===+ref[1]:year?v.year===+s:normalize(v.title).includes(s)));
     const other=ms.slice(0,extend?ms.length:5).map(m=>{
       const href=m.href||(groups.includes(m)?book(ui.chapterOf(m).id,'part-'+m.id):go((labs.includes(m)?'lab':ax(m))+'/'+m.id));
-      return `<a class="hit" href="${href}"><div><b>${h(m.title)}</b><small>${h(m.question)}</small></div>${arrow}</a>`
+      return `<a class="hit" href="${href}"><div><b>${history(m)?(db.fields.includes(m)?'领域史 · ':'交汇案例 · '):''}${h(m.title)}</b><small>${h(m.question)}</small></div>${arrow}</a>`
     }).join('');
     const href=n=>choosing?go('map/'+(pick===0?[n.id,ends[1]]:[ends[0],n.id]).filter(Boolean).join('/')):go('node/'+n.id);
     const results=list.slice(0,searchLimit).map(n=>`<a class="hit" href="${href(n)}" style="--tone:${color(n)}"><div><b>${h(n.name)}</b><small>${h(n.question)}</small></div><time>${labelYear(n)}</time></a>`).join('');
@@ -284,11 +297,12 @@
     if(q){
       const pages=choosing?` · 选择${side}`:` · ${ms.length} 个专题 · ${families.points.length?releases.length+' 项谱系记录 · ':''} ${matches.length} 份资料`;
       const precise=releases.some(v=>normalize(v.name)===s)&&!list.some(n=>normalize(n.id)===s||normalize(n.name)===s);
-      const hits=ref?refs+results+other:precise?marks+results+other+refs:results+marks+other+refs;
+      const showHistory=history(ms[0])&&!list.some(n=>normalize(n.name)===s||normalize(n.id)===s);
+      const hits=ref?refs+results+other:precise?marks+results+other+refs:showHistory?other+results+marks+refs:results+marks+other+refs;
       panel.innerHTML=`<div class="result-count" role="status">${list.length} 个概念${pages}</div><div class="hits">${hits||'<p>换一个短词，或试试英文缩写。</p>'}${more?'<button class="more-hits" data-action="all-hits">展开全部匹配</button>':''}</div>`;
     }else{
       const nearby=choosing&&banned?adjacency[banned].map(e=>e.to):[];
-      const ideas=[...new Set(nearby.concat(db.suggestions||['ml','deep','rl','llm','attention','grpo','rag','moe','swarm','q4','lora','ddpm']))].map(id=>N[id]).filter(match).slice(0,12);
+      const ideas=[...new Set(nearby.concat(db.suggestions||['ai','ml','deep','rl','astar','swarm','rt2','sam','transformer','slam','clip','ddpm']))].map(id=>N[id]).filter(match).slice(0,12);
       panel.innerHTML=`<div class="suggested"><h4>${choosing?'选择'+side:'从一个熟悉的概念开始'}</h4>
         <div class="tags">${ideas.map(n=>`<a class="tag" style="--tone:${color(n)}" href="${href(n)}">${h(n.name)}</a>`).join('')}</div>
         <p>${choosing?`${selected?'当前'+side+'为“'+h(N[selected].name)+'”。':''}可搜索任一概念的中文名或英文缩写。`:extension?.searchTip||'支持中文、英文、年份和资料编号，例如 2017 或 #012。'}</p></div>`;
@@ -309,12 +323,13 @@
       ['../output/pdf/model-atlas.pdf','印刷图册','逐章研读，带书签与原文链接'],
       ['downloads/tree.png','技术全景长图','按主线、章节和专题展开'],
       ['downloads/timeline.png','年代演进长图','按代表文献年份排列'],
+      ['downloads/fields.opml','领域树 OPML','按领域查阅技术转折与概念短文'],
       ['downloads/tree.opml','技术树 OPML','导入大纲或思维导图软件'],
       ['downloads/timeline.opml','年代树 OPML','按时期浏览'],
       ['downloads/atlas.md','全书 Markdown','纯文字，可导入笔记工具'],
       ['data/atlas.json','结构化数据 JSON','分类、条目、关系、分析与来源']
     ];
-    const base=offline?homeURL:'';
+    const base=offline?bookURL:library;
     download.innerHTML=`<div class="find-bar"><h2>下载图谱</h2><button data-action="close" aria-label="关闭">${icon('cross')}</button></div>${items.map(([path,title,desc])=>`<a class="hit" href="${base}${path}" download><div><b>${title}</b><small>${desc}</small></div>${icon('download')}</a>`).join('')}`;
     download.showModal();
   }
@@ -332,10 +347,11 @@
   });
   const share=async id=>{
     const u=offline?new URL(homeURL):new URL(location.href);
+    if(!offline&&db.fields&&u.hostname==='binary-1024.github.io')u.pathname=new URL(homeURL).pathname;
     u.hash=id.startsWith('#')?id:location.hash;
     if(offline&&current()[0]==='read'){
       const ch=current()[1];
-      u.pathname+='read/'+(has(C,ch)?ch:'index')+'.html';
+      u.pathname=new URL('read/'+(has(C,ch)||extras.has(ch)?ch:'index')+'.html',bookURL).pathname;
       u.hash=id;
     }
     try{await navigator.clipboard.writeText(u.href);say('已复制链接')}catch{prompt('复制链接',u.href)}

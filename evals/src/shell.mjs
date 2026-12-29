@@ -83,13 +83,13 @@ ${css}</head>
 ${offline?`<a class="primary" href="${url}">在线版 ${icon('jump',15)}</a>`:paper?`<a class="primary" href="${go('downloads')}">${icon('download',16)}下载</a>`:`<button class="primary" data-action="download">${icon('download',16)}下载</button>`}</div>
 </div></header>
 <main class="wrap">${paper?'':`<section id="intro"><div class="intro-copy">
-<div class="eyebrow">VOL. 03<i></i><a class="companion" href="${base}">Agent 演进树 ↗</a><a class="companion" href="${base}models/">大模型图谱 ↗</a></div>
+<div class="eyebrow">VOL. 03<i></i><a class="companion" href="${base}">Agent 演进树 ↗</a><a class="companion" href="${base}ai/">人工智能图谱 ↗</a></div>
 <h1><i>Agent</i> 评测与验证</h1><p>怎样证明一次任务做对了？<br>从一次通过，到可以放心交付，还差什么？</p>
 <nav class="stats" aria-label="图谱统计">${link('#tree',db.domains.length,'条主线')+link('#tree/all',db.nodes.length,'个概念')+link('#case',db.trials.length,'条记录')+link('#sources',db.sources.length,'份资料')}</nav>
 </div>${plate(db)}</section>`}
 <div id="content" tabindex="-1">${paper?(chapter?paperChapter(chapter):indexPaper()):`<section class="loading"><h2>从一次验收到长期可靠</h2><p>${desc}</p><p><a href="${book()}" class="inline">直接阅读研读手册 ${icon('arrow')}</a></p></section>`}</div></main>
 <footer class="wrap"><div><a href="${home}">Eval Atlas</a>　选材截至 ${db.asOf.replaceAll('-','.')}</div>
-<nav><a href="${go('about')}">编选说明</a><a href="${base}">Agent 册 ↗</a><a href="${base}models/">大模型册 ↗</a><a href="https://github.com/binary-1024/agent-evolution/tree/main/evals" target="_blank" rel="noopener">GitHub ↗</a><button data-action="top">回到顶部 ↑</button></nav></footer>
+<nav><a href="${go('about')}">编选说明</a><a href="${base}">Agent 册 ↗</a><a href="${base}ai/">人工智能册 ↗</a><a href="https://github.com/binary-1024/agent-evolution/tree/main/evals" target="_blank" rel="noopener">GitHub ↗</a><button data-action="top">回到顶部 ↑</button></nav></footer>
 ${paper?'':`<dialog class="drawer" id="drawer" aria-labelledby="essay-title"><div class="drawer-head"></div><div class="drawer-body" tabindex="-1" autofocus></div><div class="notice" role="status" aria-live="polite"></div></dialog>
 <dialog id="search" aria-label="检索图谱"><div class="find-bar">${icon('search',21)}<input autocomplete="off" spellcheck="false" type="search" placeholder="概念、问题、案例、基准或资料编号" aria-label="搜索图谱"><button data-action="close">取消</button></div><div id="suggestions"></div></dialog>
 <dialog id="downloads" aria-label="下载图谱"></dialog>`}

@@ -1,10 +1,10 @@
-# 大模型演进图谱
+# 人工智能演进图谱
 
-Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　·　852 份资料
+AI Atlas　/　2026-12-29　·　14 卷　·　68 章　·　870 个概念　·　1102 份资料
 
-[交互图谱](https://binary-1024.github.io/agent-evolution/models/)　·　[第一次读大模型](#tour-start)　·　[从一个模型到蜂群](#tour-swarm-guide)　·　[配套 Agent 演进树](https://binary-1024.github.io/agent-evolution/)
+[交互图谱](https://binary-1024.github.io/agent-evolution/ai/)　·　[第一次读人工智能](#tour-first-ai)　·　[从一个模型到蜂群](#tour-swarm-guide)　·　[配套 Agent 演进树](https://binary-1024.github.io/agent-evolution/)
 
-本册按问题归类，分支可以交叉。监督学习和强化学习按反馈信号区分，深度学习关注表示怎样学来，一个深度网络可以同时出现在多种学习方法里。
+本册从人工智能的数学前史读到感知、推理、交流与行动。各领域交叉取材，技术树为每个概念保留一篇正文。监督学习和强化学习按反馈信号区分，深度学习关注表示怎样学来，一个深度网络可以同时出现在多种学习方法里。
 
 年份采用代表论文、版本或发布的公开时间。通用知识和持续演进的实践标为“跨期”。不同版本可能更早或更晚，年份不主张发明优先权。产品细节以发布方在特定配置下的披露为限。
 
@@ -13,6 +13,8 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 <a id="contents"></a>
 
 ## 全书目录
+
+[领域史](#fields)　·　[交汇案例](#crossings)　·　[把红杯递给我](#cross-cup)
 
 **[01　机器学习](#volume-learners)**　机器究竟从样本里学到了什么？
 
@@ -50,7 +52,1470 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 [41 评测、基准与排行榜](#chapter-bench)　·　[42 幻觉、置信与知道何时停下](#chapter-trust)　·　[43 模型内部发生了什么](#chapter-inspect)　·　[44 开放、隐私与责任边界](#chapter-govern)　·　[45 可下载的模型与复现路线](#chapter-weights)　·　[46 中文与多语模型谱系](#chapter-china)　·　[47 托管模型与产品的演变](#chapter-hosted)　·　[48 怎样选择模型与判断下一步](#chapter-choice)
 
-[年代演进](#time)　·　[问题路线](#tour)　·　[概念对照](#compare)　·　[动手实验](#lab)　·　[模型谱系](#lineage)　·　[概念关系](#map)　·　[资料索引](#sources)
+**[10　符号推理、搜索与演化](#volume-logic)**　没有标准答案或可求的梯度，机器如何找到出路？
+
+[49 符号计算与机器推理](#chapter-symbols)　·　[50 路径、博弈与任务规划](#chapter-searchplan)　·　[51 常识、知识图谱与神经符号方法](#chapter-knowledgegraph)　·　[52 概率推断与因果判断](#chapter-inference)　·　[53 进化计算与群体智能](#chapter-nature)
+
+**[11　语言、听觉与跨模态理解](#volume-communication)**　一句话说给机器听，和指着实物说，有什么差别？
+
+[54 从语法到语义与翻译](#chapter-linguistics)　·　[55 听觉、语音识别与说话人](#chapter-listening)　·　[56 跨感官学习与组合理解](#chapter-fusion)
+
+**[12　视觉、图像生成与时空几何](#volume-visual)**　一台相机看到的画面，能告诉机器多少关于世界的事？
+
+[57 计算机视觉与物体识别](#chapter-sight)　·　[58 图像合成、修复与编辑](#chapter-pictures)　·　[59 视频、运动与时间一致性](#chapter-motion)　·　[60 多视几何与三维表示](#chapter-geometry3d)
+
+**[13　机器人、具身智能与世界模型](#volume-robotics)**　当判断会改变真实世界，怎样及时发现自己做错了？
+
+[61 控制论、反馈与运动规划](#chapter-control)　·　[62 移动机器人、定位与地图](#chapter-mapping)　·　[63 抓取、触觉与技能组合](#chapter-manipulation)　·　[64 仿真、动力学学习与世界模型](#chapter-simulation)
+
+**[14　多方协作、人机关系与科学发现](#volume-cooperation)**　当机器参与共同决策，谁提出假设，谁检验，谁承担后果？
+
+[65 博弈、协商与多方协作](#chapter-games)　·　[66 认知架构、人机协作与公平](#chapter-people)　·　[67 机器猜想、形式证明与算法发现](#chapter-formal)　·　[68 从观测到定律与地球系统](#chapter-earth)
+
+[年代演进](#time)　·　[问题路线](#tour)　·　[概念对照](#compare)　·　[动手实验](#lab)　·　[领域史](#fields)　·　[交汇案例](#crossings)　·　[模型谱系](#lineage)　·　[概念关系](#map)　·　[资料索引](#sources)
+
+<a id="fields"></a>
+
+## 领域史
+
+[自然语言处理](#field-language)　·　[计算机视觉](#field-vision)　·　[语音与听觉](#field-audio)　·　[多模态学习](#field-multimodal)　·　[图像生成与编辑](#field-images)　·　[视频理解与生成](#field-video)　·　[三维视觉与空间智能](#field-spatial)　·　[仿真与世界模型](#field-worlds)　·　[具身智能与机器人](#field-embodied)　·　[智能体与协作](#field-agents)　·　[博弈、激励与机制](#field-games)　·　[认知、人机协作与治理](#field-people)　·　[数学、信息与计算](#field-math)　·　[符号推理与知识](#field-logic)　·　[概率推断与因果](#field-inference)　·　[搜索、规划与决策](#field-planning)　·　[机器学习](#field-learning)　·　[神经网络与深度学习](#field-neural)　·　[强化学习](#field-rl)　·　[进化计算与群体智能](#field-evolution)　·　[基础模型与系统工程](#field-engineering)　·　[数学推理与程序发现](#field-proof)　·　[科学发现与预测](#field-science)　·　[评测、解释与验证](#field-evaluation)
+
+<a id="field-language"></a>
+
+### 01　自然语言处理 · Language
+
+感知与交流　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/language/vision)
+
+**一句话里哪些内容写在字上，哪些藏在说话的情境里？**
+
+语法解释词怎样组成结构，统计模型从语料学习哪些组合常见，语义分析要把角色和所指认对。预训练让许多任务共用一种表示，谈话中的省略、时效和事实仍需要回到上下文或外部世界核实。
+
+> **例子**　“把它寄给上次来的人。”即使每个字都认识，系统仍要确定包裹、收件人和时间。让两位客人交换到访顺序，就能试出它究竟在查记录还是沿用熟悉的姓名。
+
+**进展**　从成对翻译到多语种迁移，训练样本越来越能跨任务复用。长文本检索、上下文学习和不同生成顺序，分别试着解决查找、临时学习和修改答案的问题。
+
+**编者判断**　语言能力最容易被顺畅的句子高估。我会把“读对原文、查对版本、说清未知”拆成三次验收，尤其检查否定、指代和日期。
+
+**展望　2027–28**　若新模型确实更会利用篇章关系，把指代对象移到几页之前，再交换两个人的出场顺序，正确率下降幅度应当缩小。
+
+**资料**　[910](#ref-chomsky) · [917](#ref-smt) · [155](#ref-s2s) · [160](#ref-transformer) · [023](#ref-bert) · [024](#ref-gpt3) · [264](#ref-nllb) · [312](#ref-llada)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1951 | 用上下文猜词 | 香农用英文预测实验估计冗余。紧接着的词有多难猜，变成可测的问题。 | [N 元语言模型](#node-ngram) | [251](#ref-language) |
+| 1956 | 句子有层次 | 形式语法比较不同生成规则能描述的语言结构，词的排列次序只是其中一层。 | [短语结构与形式文法](#node-cfgsyntax) | [910](#ref-chomsky) |
+| 1966 | 对话的错觉 | 用模式匹配和重组便能让人愿意继续说话，暴露了流畅和理解之间的距离。 | [规则对话与 ELIZA](#node-eliza) | [249](#ref-eliza) |
+| 1972 | 词语落到物体上 | 积木世界把指代、问答和执行放在同一个可检查的环境里。 | [微型世界与语言理解](#node-shrdlu) | [250](#ref-shrdlu) |
+| 1993 | 从译文中学对应 | 双语句对没有逐字标记。统计对齐把看不见的对应关系也变成学习对象。 | [统计词对齐](#node-ibmalign) | [917](#ref-smt) |
+| 2003 | 词之间分享经验 | 把词投到连续空间，稀少的词序列也有机会借到相近表达的统计信息。 | [神经概率语言模型](#node-nnlm) | [270](#ref-bnn) |
+| 2014 | 从一串到另一串 | 编码器和解码器共同训练，译文长度可以不同于原文。 | [编码器与解码器](#node-seq2seq) | [155](#ref-s2s) |
+| 2017 | 改写信息通路 | 自注意力让相距很远的词直接交换信息，弱化训练时按词递推的依赖。 | [Transformer 架构](#node-transformer) | [160](#ref-transformer) |
+| 2018 | 在上下文中填空 | 同一个词可以借左右两侧的证据形成不同表示，再迁移到下游任务。 | [双向掩码预训练](#node-bert) | [023](#ref-bert) |
+| 2020 | 把例子写进输入 | 少量演示便可能改变输出格式和任务行为，推断时不必更新权重。 | [GPT-3 与上下文示范](#node-gpt3) | [024](#ref-gpt3) |
+| 2022 | 补上少见语言 | 多语翻译开始系统比较资源很少的语种，平均值之外还要看每种语言的退步。 | [低资源与多向翻译](#node-lowresource) | [264](#ref-nllb) |
+| 2025 | 尝试另一种生成次序 | 掩码扩散模型反复恢复缺失位置，提供检验逐词生成假设的另一条路线。 | [掩码扩散语言模型](#node-llada) | [312](#ref-llada) |
+
+**领域概念**　[短语结构与形式文法](#node-cfgsyntax) · [图表句法分析](#node-earley) · [树库与结构标注](#node-treebank) · [依存句法](#node-dependency) · [词义网络与消歧](#node-wordsense) · [语义角色标注](#node-srl) · [共指消解](#node-coref) · [自然语言推断](#node-nli) · [统计词对齐](#node-ibmalign) · [短语统计机器翻译](#node-phrasemt) · [低资源与多向翻译](#node-lowresource) · [规则对话与 ELIZA](#node-eliza) · [微型世界与语言理解](#node-shrdlu) · [N 元语言模型](#node-ngram) · [平滑、退避与插值](#node-smoothing) · [词元、词表与特殊符号](#node-token) · [字节对编码](#node-bpe) · [WordPiece 子词词表](#node-wordpiece) · [Unigram 与 SentencePiece](#node-unigram) · [字符、字节与规范化](#node-unicode) · [字节级语言模型](#node-byte) · [动态字节分块](#node-blt) · [多语共享与语言迁移](#node-multilingual) · [独热编码与词袋](#node-bow) · [词频与逆文档频率](#node-tfidf) · [共现矩阵与互信息](#node-pmi) · [潜在语义分析](#node-lsa) · [神经概率语言模型](#node-nnlm) · [Word2Vec 两种预测方向](#node-w2v) · [负采样](#node-negative) · [全局词向量](#node-glove) · [字符片段词向量](#node-fasttext) · [上下文化词表示](#node-elmo) · [句向量与双塔编码](#node-sentence) · [输入输出权重共享](#node-tying) · [马尔可夫性](#node-markov) · [隐马尔可夫模型](#node-hmm) · [维特比解码](#node-viterbi) · [前向后向算法](#node-forward) · [循环神经网络](#node-rnn) · [随时间反向传播](#node-bptt) · [长短期记忆网络](#node-lstm) · [门控循环单元](#node-gru) · [双向循环网络](#node-birnn) · [连接时序分类](#node-ctc) · [编码器与解码器](#node-seq2seq) · [加性注意力与软对齐](#node-bahdanau) · [条件随机场](#node-crf) · [教师强制](#node-teacher) · [暴露偏差与计划采样](#node-exposure) · [前缀分布与错误恢复](#node-onpolicyprefix) · [Transformer 架构](#node-transformer) · [查询、键和值](#node-qkv) · [Softmax 与对数分数](#node-softmax) · [缩放点积注意力](#node-attention) · [自注意力与交叉注意力](#node-selfattn) · [多头注意力](#node-heads) · [因果遮罩与填充遮罩](#node-mask) · [逐位置前馈网络](#node-ffn) · [绝对位置编码](#node-position) · [旋转位置编码](#node-rope) · [线性注意力偏置](#node-alibi) · [归一化位置与残差流](#node-prenorm) · [语言模型输出头](#node-lmhead) · [通用语言模型微调](#node-ulmfit) · [生成式预训练](#node-gpt1) · [双向掩码预训练](#node-bert) · [RoBERTa 的训练复查](#node-roberta) · [排列语言建模](#node-xlnet) · [去噪序列到序列](#node-bart) · [文本到文本与片段破坏](#node-t5) · [替换词元检测](#node-electra) · [因果语言建模](#node-clm) · [GPT-2 与零样本迁移](#node-gpt2) · [GPT-3 与上下文示范](#node-gpt3) · [上下文学习的机制](#node-icl) · [大语言模型](#node-llm) · [基础模型与下游适配](#node-foundation) · [混合去噪目标](#node-ul2) · [元学习与快速适配](#node-maml) · [原型网络](#node-proto) · [提示、模板与标签词](#node-prompt) · [示范内容与顺序敏感性](#node-demonstration) · [状态空间模型与 S4](#node-ssm) · [选择性状态空间](#node-mamba) · [状态空间对偶](#node-ssd) · [循环式加权读写](#node-rwkv) · [线性注意力](#node-linearattn) · [门控线性注意力](#node-gla) · [门控差量网络](#node-gateddelta) · [Kimi Linear 与 KDA](#node-kimi-linear) · [混合序列架构](#node-hybrid) · [共享层与循环深度](#node-loop) · [掩码扩散语言模型](#node-llada) · [分块文本扩散](#node-diffgem) · [词项相关性评分](#node-bm25) · [稠密段落检索](#node-dpr) · [近似近邻与分层图](#node-hnsw) · [多向量后交互](#node-colbert) · [文档切块与上下文化](#node-chunk) · [假设文档检索](#node-hyde) · [混合检索与倒数排名融合](#node-rrf) · [交叉编码重排](#node-rerank) · [检索增强生成](#node-rag) · [检索增强预训练](#node-retro) · [按需检索与自我批评](#node-selfrag) · [检索纠错](#node-crag) · [图检索与全局摘要](#node-graphrag) · [检索增强分段评测](#node-ragas) · [基座模型与对话模型](#node-base) · [有监督微调](#node-sft) · [对话模板与角色标记](#node-template) · [回答掩码与轮次监督](#node-lossmask) · [多任务指令微调](#node-flan) · [模型自生成指令](#node-selfinstruct) · [少量精选示范](#node-lima) · [可检查的指令约束](#node-ifeval) · [领域继续预训练](#node-dapt) · [采样、筛选与再训练](#node-rest) · [推理冷启动](#node-cold) · [开放后训练配方](#node-recipe) · [贪心解码](#node-greedy) · [束搜索与长度归一化](#node-beam) · [按概率抽样](#node-sample) · [停止条件与输出预算](#node-stop) · [采样温度](#node-temperature) · [保留前 K 项](#node-topk) · [核采样](#node-topp) · [相对概率门槛](#node-minp) · [重复惩罚与禁用片段](#node-repeatpen) · [对比搜索](#node-contrastive) · [语法约束解码](#node-grammar) · [结构化输出与模式校验](#node-structured) · [中间计算草稿](#node-scratch) · [思维链提示](#node-cot) · [由简到繁的分解](#node-least) · [程序辅助推理](#node-pal) · [连续潜在推理](#node-coconut) · [自洽性投票](#node-selfconsistency) · [多次采样择优](#node-bestn) · [思维树搜索](#node-tot) · [反馈修订与自纠](#node-refine) · [推理时计算扩展](#node-ttc) · [预算强制与思考长度](#node-s1) · [思考模式与预算接口](#node-effort) · [按难度分配计算](#node-adaptive) · [语言协商与策略协调](#node-diplomacy) · [中文整词掩蔽](#node-chinesebert) · [从知识掩蔽到异构专家](#node-ernie) · [模仿游戏与行为测试](#node-turing) · [翻译与摘要重叠指标](#node-overlap) · [通用语言理解套件](#node-glue)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-vision"></a>
+
+### 02　计算机视觉 · Computer vision
+
+感知与交流　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/vision/language)
+
+**从一片明暗变化，怎样走到“桌上有两只杯子”？**
+
+边缘和局部特征帮助图像之间相认。分类给整幅图一个名字，检测找出位置，实例分割再把同类物体逐个分开。表示学习改变了特征的来源，任务仍要先说明希望机器保留哪些信息。
+
+> **例子**　蓝杯大半藏在红杯后。分类器说“有杯子”已算正确，清点系统得报两只，机械臂还得沿着露出的杯沿找到可接近的位置。给三者用同一个分数会漏掉后两种失败。
+
+**进展**　大规模自监督视觉特征、开放词汇定位与提示分割可以分工。只靠图像学习的密集特征也在重新接受深度估计、分割和局部匹配的检验。
+
+**编者判断**　看视觉进步，我会先问输出的空间精度。缩小图片可能不影响类别，却会让细刻度和两个相邻目标一起消失。
+
+**展望　2027–28**　若通用视觉表示保住了细节，冻结主干、给相同面积的标注，新场景中的小物召回和遮挡边界质量应同步改善。
+
+**资料**　[942](#ref-earlyvision) · [944](#ref-canny) · [947](#ref-sift) · [126](#ref-alex) · [949](#ref-cocovis) · [133](#ref-vit) · [131](#ref-sam) · [138](#ref-dino3)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1966 | 拆开看懂画面的任务 | MIT 的夏季视觉计划把区域、物体与背景处理写进同一研究计划，任务难度远超一个暑假。 | [图像区域与早期视觉计划](#node-summer) | [942](#ref-earlyvision) |
+| 1972 | 让局部线索投票 | 分散的边界点到参数空间相遇，即使线段中间断开也可能找到整体形状。 | [霍夫变换与形状投票](#node-hough) | [943](#ref-hough) |
+| 1986 | 边缘有了权衡标准 | 把漏检、定位偏差和重复响应分开，滤波强弱开始有可讨论的依据。 | [多尺度边缘与细化](#node-canny) | [944](#ref-canny) |
+| 2001 | 尽快排掉背景 | 级联分类器把便宜的测试放在前面，让实时扫描大图变得可行。 | [积分图与级联检测](#node-cascadeface) | [946](#ref-violajones) |
+| 2004 | 跨尺度认回同一点 | 局部描述子在大小和方向变化时仍能匹配，用途从检索延伸到重建。 | [尺度不变的局部描述](#node-sift) | [947](#ref-sift) |
+| 2012 | 特征跟着任务学习 | 大规模标注、卷积网络和并行训练共同推动图像分类的改进。 | [ImageNet 与 AlexNet](#node-alex) | [126](#ref-alex) |
+| 2014 | 从图片走进场景 | 日常照片里的多实例标注要求机器处理遮挡、邻接和小目标。 | [场景中的对象与实例标注](#node-coco) | [949](#ref-cocovis) |
+| 2017 | 给每个实例画轮廓 | 共享特征之上分别预测类别、框和掩码，框内的背景可以被排除。 | [实例分割与区域对齐](#node-maskrcnn) | [951](#ref-maskrcnn) |
+| 2020 | 把图像拆成块 | 图像块组成序列，注意力能跨越整张图传递信息。 | [视觉 Transformer](#node-vit) | [133](#ref-vit) |
+| 2023 | 让人指定分割对象 | 点和框成为选择目标的接口，同一张图能回应多种分割要求。 | [可提示分割](#node-sam) | [131](#ref-sam) |
+| 2025 | 检查每个位置学到什么 | DINOv3 把高分辨率密集特征的质量放回视觉预训练的核心评估里。 | [稠密视觉特征的保持](#node-densefeature) | [138](#ref-dino3) |
+
+**领域概念**　[图像区域与早期视觉计划](#node-summer) · [霍夫变换与形状投票](#node-hough) · [多尺度边缘与细化](#node-canny) · [积分图与级联检测](#node-cascadeface) · [尺度不变的局部描述](#node-sift) · [方向梯度直方图](#node-hog) · [场景中的对象与实例标注](#node-coco) · [实例分割与区域对齐](#node-maskrcnn) · [集合预测与二分匹配](#node-detr) · [稠密视觉特征的保持](#node-densefeature) · [卷积与权重共享](#node-conv) · [池化、步幅与感受野](#node-pool) · [LeNet 与手写识别](#node-lenet) · [ImageNet 与 AlexNet](#node-alex) · [物体检测](#node-detect) · [语义分割与 U-Net](#node-unet) · [可提示分割](#node-sam) · [视觉 Transformer](#node-vit) · [对比学习](#node-simclr) · [掩码图像建模](#node-mae) · [无标签自蒸馏](#node-dino) · [图神经网络](#node-gnn) · [堆叠小卷积与网络深度](#node-vgg) · [深度可分离卷积](#node-mobile) · [深度、宽度与分辨率联合缩放](#node-efficientnet) · [图卷积与邻域聚合](#node-gcn) · [图注意力](#node-gat) · [针孔相机与投影](#node-pinhole) · [极线约束与双视重建](#node-epipolar) · [双目视差与三角测量](#node-stereo) · [对比式图文预训练](#node-clip) · [逐对图文匹配](#node-siglip) · [描述生成与数据净化](#node-blip) · [跨模态向量检索](#node-multiencode) · [邻域采样与纹理合成](#node-texture) · [图块匹配与传播](#node-patchmatch) · [单图像超分辨率](#node-superres) · [视觉问答与成对换图](#node-vqa) · [可控场景与组合推理](#node-clevr) · [双图双句组合测试](#node-winoground) · [开放词汇检测与短语定位](#node-opendet) · [视觉定位与指代表达](#node-ground) · [光流与孔径问题](#node-optflow) · [视觉伺服](#node-visualservo) · [特征地图与视觉惯性定位](#node-orbslam)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-audio"></a>
+
+### 03　语音与听觉 · Speech & hearing
+
+感知与交流　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/audio/multimodal)
+
+**机器怎样听清谁在说什么，又知道何时该停下来听？**
+
+声音同时携带词义、音色和轮次。声学前端把波形变成随时间变化的特征，对齐和解码找到文字，分离与说话人分段找回各人的声音。语音交互又把响应时间变成任务的一部分。
+
+> **例子**　两个人几乎同时说“行”和“先别”。逐字稿可以一个字也没漏，却把反对者写成赞成者。正在发言的助手还得判断这声“别”是否指向自己。
+
+**进展**　自监督学习、端到端识别和神经音频编码把波形与语义接在一起。全双工系统尝试边听边答，重叠发言、回声和改口仍会让实验室成绩失真。
+
+**编者判断**　我会保存原始时间轴。去除沉默、合并短句后再打分，可能刚好删掉让对话真正困难的部分。
+
+**展望　2027–28**　若全双工带来实际帮助，在相同回声和网络条件下，打断后的停说时间与错误执行率应一起下降，普通附和也不该频繁触发停说。
+
+**资料**　[920](#ref-spectra) · [921](#ref-mfcc) · [146](#ref-hmm) · [154](#ref-ctc) · [514](#ref-wav2vec) · [517](#ref-whisper) · [526](#ref-moshi) · [529](#ref-gemduo)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1946 | 看见频率的变化 | 短时窗口把声音画成时频图，不同发音留下了可比较的局部结构。 | [声谱图与短时分析](#node-spectro) | [920](#ref-spectra) |
+| 1978 | 让快慢两遍对齐 | 动态时间规整允许时间轴局部伸缩，比较相同内容的不同语速。 | [动态时间规整](#node-dtw) | [922](#ref-dtw) |
+| 1980 | 压缩发音轮廓 | 听觉尺度上的滤波与倒谱给识别器一串紧凑的短时描述。 | [梅尔频率倒谱系数](#node-mfcc) | [921](#ref-mfcc) |
+| 1989 | 在隐状态间前进 | 经典教程系统整理了如何从观测推断状态路径，以及如何估计模型参数。 | [隐马尔可夫模型](#node-hmm) | [146](#ref-hmm) |
+| 2006 | 省掉逐帧标字 | 训练时汇总多条可能对齐路径，录音和文字可以长度不同。 | [连接时序分类](#node-ctc) | [154](#ref-ctc) |
+| 2016 | 从样点生成声音 | 条件生成模型把直接合成波形变成可学习的任务。 | [波形自回归生成](#node-wavenet) | [518](#ref-wavenet) |
+| 2019 | 同一秒可以有两位发言人 | 端到端分段方法把重叠说话表示成多个同时活跃的标签。 | [说话人分段与重叠检测](#node-diarization) | [928](#ref-eend) |
+| 2020 | 用无标注录音预习 | 从声音本身学习表示，降低部分语言对逐字转写的需求。 | [掩蔽语音对比学习](#node-wav2vec) | [514](#ref-wav2vec) |
+| 2022 | 吸收多语弱监督 | 从大规模音频和文字配对学习，评估重心移向陌生录音条件下的表现。 | [弱监督多任务语音识别](#node-whisper) | [517](#ref-whisper) |
+| 2024 | 听和说同时进行 | 多条并行语音流让模型能在自己发声时继续接收对方的信号。 | [并行语流建模](#node-moshi) | [526](#ref-moshi) |
+| 2026 | 把画面也接进话轮 | 视听助手面对持续变化的指代对象，打断、转头和停说需要共用时钟。 | [视听全双工与话轮管理](#node-duplex) | [529](#ref-gemduo) |
+
+**领域概念**　[声谱图与短时分析](#node-spectro) · [梅尔频率倒谱系数](#node-mfcc) · [动态时间规整](#node-dtw) · [混合式声学模型](#node-hybridasr) · [端到端语音转写](#node-deepspeech) · [卷积增强的语音编码器](#node-conformer) · [麦克风阵列与波束形成](#node-beamform) · [声源分离与深度聚类](#node-separation) · [说话人分段与重叠检测](#node-diarization) · [流式转导器](#node-rnnt) · [掩蔽语音对比学习](#node-wav2vec) · [聚类伪标签与视听表示](#node-hubert) · [弱监督多任务语音识别](#node-whisper) · [波形自回归生成](#node-wavenet) · [文字转语音与声码器](#node-tts) · [神经音频编解码器](#node-codec) · [分层音频语言模型](#node-audiolm) · [多语种语音互译](#node-seamless) · [并行语流建模](#node-moshi) · [思考与发声分工](#node-omni) · [视听全双工与话轮管理](#node-duplex) · [马尔可夫性](#node-markov) · [隐马尔可夫模型](#node-hmm) · [维特比解码](#node-viterbi) · [前向后向算法](#node-forward) · [循环神经网络](#node-rnn) · [随时间反向传播](#node-bptt) · [长短期记忆网络](#node-lstm) · [门控循环单元](#node-gru) · [双向循环网络](#node-birnn) · [连接时序分类](#node-ctc) · [编码器与解码器](#node-seq2seq) · [加性注意力与软对齐](#node-bahdanau) · [视听冲突与麦格克效应](#node-mcgurk) · [以图像为中介的跨模态绑定](#node-imagebind)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-multimodal"></a>
+
+### 04　多模态学习 · Multimodal learning
+
+感知与交流　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/multimodal/embodied)
+
+**照片、话语和声音讲的是同一件事吗？**
+
+跨模态学习要找出信号间的对应。共享向量适合找相似内容，跨注意力能在回答某个词时回看局部，联合序列可以接入不同输入。更难的部分是确认哪一路证据足以改变回答。
+
+> **例子**　画面里有两扇门，旁白说“左边这扇在响”。只看门或只听旁白都能猜到常用答案。交换音轨、镜像画面，再问同一个问题，才能定位系统依赖的证据。
+
+**进展**　图文之外的绑定延伸到声音、深度和惯性信号。高分辨率、早期融合与实时视听交互把挑战带到空间细节、跨通道时序和证据冲突。
+
+**编者判断**　我更关心一种通道何时能推翻另一种通道的强先验。能接收几种输入只是接口信息，替换证据后的行为才揭示融合深度。
+
+**展望　2027–28**　若更早的融合能保留局部对应，固定输入带宽后，它在错位音轨、细小标牌和角色互换三类反例上的整组通过率应提升。
+
+**资料**　[929](#ref-cca) · [931](#ref-visualspeech) · [938](#ref-vqadata) · [474](#ref-clip) · [941](#ref-mcbench) · [932](#ref-bind) · [483](#ref-gl12)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1936 | 找共同变化 | 典型相关分析为两组配对观测寻找相关的投影方向，提供一种对齐方法。 | [典型相关分析](#node-cca) | [929](#ref-cca) |
+| 1976 | 让两种感觉冲突 | 改变嘴形可能改变人听到的音节。冲突实验让研究者看见各通道的贡献。 | [视听冲突与麦格克效应](#node-mcgurk) | [931](#ref-visualspeech) |
+| 2015 | 逐词选择画面区域 | 图像描述器在生成不同词时，能从不同位置读取视觉表示。 | [看图描述与视觉注意力](#node-showattend) | [933](#ref-attentionvqa) |
+| 2015 | 把问题和图放在一起 | 开放问答让图像理解进入语言接口，也使只靠问题猜答案的捷径暴露出来。 | [视觉问答与成对换图](#node-vqa) | [938](#ref-vqadata) |
+| 2016 | 把推理拆成步骤 | 可控场景让筛选、空间关系和计数的组合难度可以独立变化。 | [可控场景与组合推理](#node-clevr) | [940](#ref-clevr) |
+| 2021 | 图文可以互相查找 | 对比学习使图片与对应文字在共享空间里更容易相遇。 | [对比式图文预训练](#node-clip) | [474](#ref-clip) |
+| 2022 | 看图文交错的示例 | 跨注意力把图像信息接进语言模型，多个示例可以一起出现在上下文中。 | [交错图文与门控跨注意力](#node-flamingo) | [479](#ref-flamingo) |
+| 2022 | 交换角色再试一次 | 词汇不变，只改变组合关系。整组配对要求系统分清谁作用于谁。 | [双图双句组合测试](#node-winoground) | [941](#ref-mcbench) |
+| 2023 | 借图像连接更多感觉 | 多种传感信号通过共同的图像参照，获得跨通道检索的机会。 | [以图像为中介的跨模态绑定](#node-imagebind) | [932](#ref-bind) |
+| 2023 | 让语义参与选择动作 | 对物体用途的理解开始通过动作符号影响机器人操作。 | [视觉语言动作模型](#node-rt2) | [532](#ref-rt2) |
+| 2026 | 更早地交换信息 | 新架构探索在共享计算中更早接入多种信号，让局部对应有更多处理机会。 | [无独立编码器的多模态输入](#node-earlyfusion) | [483](#ref-gl12) |
+
+**领域概念**　[典型相关分析](#node-cca) · [视听冲突与麦格克效应](#node-mcgurk) · [以图像为中介的跨模态绑定](#node-imagebind) · [看图描述与视觉注意力](#node-showattend) · [潜变量查询与信息瓶颈](#node-perceiver) · [开放词汇检测与短语定位](#node-opendet) · [视觉问答与成对换图](#node-vqa) · [可控场景与组合推理](#node-clevr) · [双图双句组合测试](#node-winoground) · [对比式图文预训练](#node-clip) · [逐对图文匹配](#node-siglip) · [描述生成与数据净化](#node-blip) · [跨模态向量检索](#node-multiencode) · [交错图文与门控跨注意力](#node-flamingo) · [查询变换器](#node-qformer) · [视觉指令微调](#node-llava) · [无独立编码器的多模态输入](#node-earlyfusion) · [视觉定位与指代表达](#node-ground) · [动态分辨率与多轴位置](#node-dynamicres) · [文档理解与光学压缩](#node-doc) · [按页面视觉检索](#node-colpali) · [视频抽帧与时间定位](#node-videotime) · [主动视频检索与复看](#node-agentvideo) · [多语种语音互译](#node-seamless) · [并行语流建模](#node-moshi) · [思考与发声分工](#node-omni) · [视听全双工与话轮管理](#node-duplex) · [缩放点积注意力](#node-attention) · [自注意力与交叉注意力](#node-selfattn) · [视觉语言动作模型](#node-rt2) · [理解与生成共享主干](#node-janus) · [原生跨模态与交互延迟](#node-gpt4o) · [原生多模态与长窗口](#node-gemini) · [从读图到全模态与编程](#node-qwenbranch)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-images"></a>
+
+### 05　图像生成与编辑 · Image synthesis
+
+生成与空间　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/images/vision)
+
+**怎样画出一个合理的世界，又只改用户点名的部分？**
+
+纹理合成从样本借局部，生成模型学习整类图像的分布。对抗学习用判别器提供反馈，扩散通过一系列去噪学会生成。编辑还需要把“该变的属性”和“必须保留的内容”分开。
+
+> **例子**　请把老照片里的黑伞换成黄伞。整幅图看上去更鲜艳，却顺手改了祖母的脸，就算画得再逼真也没完成委托。可单独检查伞面、伞边和远处的脸。
+
+**进展**　潜在扩散降低高分辨率成本。结构条件、参考图和自然语言指令给修改加上不同约束，理解与生成也开始复用部分计算。
+
+**编者判断**　从零作画时可以自己选背景，改画时要接过一张已有签名的作品。评估编辑器时，未授权区域的变化应有独立的否决条件。
+
+**展望　2027–28**　若新接口能同时表达“改哪里”和“留什么”，连续改三次后，未选区域的身份漂移应下降，局部指令成功率仍能保持。
+
+**资料**　[954](#ref-texture) · [955](#ref-patchmatch) · [171](#ref-gan) · [175](#ref-ddpm) · [495](#ref-sd) · [499](#ref-controlnet) · [962](#ref-instructpix) · [963](#ref-ipadapter)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1999 | 从邻域长出图案 | 顺着已经合成的纹理寻找相似局部，把样本里的规律延伸到新区域。 | [邻域采样与纹理合成](#node-texture) | [954](#ref-texture) |
+| 2009 | 让相似块互相带路 | 随机搜索与邻域传播加速对应块查找，补洞和搬移物体有了实用工具。 | [图块匹配与传播](#node-patchmatch) | [955](#ref-patchmatch) |
+| 2013 | 在潜在空间采样 | 学习编码、解码和受约束的潜在分布，生成与表示由同一个目标联系起来。 | [变分自动编码器](#node-vae) | [170](#ref-vae) |
+| 2014 | 让判别器参与训练 | 生成器从对手区分真实与合成样本的能力中获得更新信号。 | [生成对抗网络](#node-gan) | [171](#ref-gan) |
+| 2015 | 拆分内容与风格 | 让不同层的特征匹配不同目标，可以保留景物布局、改变视觉质感。 | [神经风格迁移](#node-styletransfer) | [958](#ref-neuralstyle) |
+| 2016 | 学习图像之间的翻译 | 成对样本把线稿上色、标签转照片等任务放进共同框架。 | [配对图像翻译](#node-pix2pix) | [959](#ref-pix2pix) |
+| 2020 | 逐步还原图像 | 反向去噪过程把复杂生成拆成许多小的估计任务。 | [去噪扩散概率模型](#node-ddpm) | [175](#ref-ddpm) |
+| 2021 | 压缩之后再生成 | 在编码器给出的潜在空间里执行扩散，减少直接处理高分辨率像素的负担。 | [潜在扩散与稳定扩散](#node-ldm) | [495](#ref-sd) |
+| 2022 | 用一句话发起修改 | 在图像和编辑指令的共同条件下生成结果，修改范围也成为待学习的信息。 | [按自然语言编辑图片](#node-instructpix) | [962](#ref-instructpix) |
+| 2023 | 把结构单独交给用户 | 边缘、姿态或深度图可以提供空间约束，补充文字难以讲清的布局。 | [结构条件网络](#node-controlnet) | [499](#ref-controlnet) |
+| 2025 | 理解与作画共享主干 | 给两项工作不同的视觉编码路径，再探索哪些中间计算适合共享。 | [理解与生成共享主干](#node-janus) | [497](#ref-janus) |
+
+**领域概念**　[邻域采样与纹理合成](#node-texture) · [图块匹配与传播](#node-patchmatch) · [单图像超分辨率](#node-superres) · [神经风格迁移](#node-styletransfer) · [配对图像翻译](#node-pix2pix) · [无配对图像翻译](#node-cyclegan) · [交叉注意力与提示编辑](#node-promptedit) · [按自然语言编辑图片](#node-instructpix) · [图像提示适配器](#node-ipadapter) · [感知距离](#node-lpips) · [图像集合的分布距离](#node-fid) · [联想记忆网络](#node-hopfield) · [玻尔兹曼机](#node-boltzmann) · [自动编码器](#node-ae) · [向量量化编码](#node-vq) · [变分自动编码器](#node-vae) · [生成对抗网络](#node-gan) · [风格调制](#node-stylegan) · [归一化流](#node-flow) · [扩散的前向过程与时间反演](#node-diffuse) · [分数函数与去噪](#node-score) · [去噪扩散概率模型](#node-ddpm) · [隐式扩散采样](#node-ddim) · [流匹配与校正流](#node-flowmatch) · [离散图像词元生成](#node-dalle) · [潜在扩散与稳定扩散](#node-ldm) · [扩散 Transformer](#node-dit) · [校正流与多模态扩散主干](#node-rectified) · [理解与生成共享主干](#node-janus) · [无分类器引导](#node-cfg) · [结构条件网络](#node-controlnet) · [局部重绘与图生图](#node-inpaint) · [主体定制](#node-dreambooth) · [一致性模型与少步生成](#node-lcm) · [对比式图文预训练](#node-clip) · [可提示分割](#node-sam) · [逐对图文匹配](#node-siglip) · [Dreamer 与潜空间想象](#node-dreamer)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-video"></a>
+
+### 06　视频理解与生成 · Video
+
+生成与空间　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/video/worlds)
+
+**怎样让跨越许多帧的“同一件事”保持一致？**
+
+光流描述像素运动，跟踪保持对象身份，动作识别还要推断事件边界与先后。视频生成要反过来安排这些变化。时间既增加了运动线索，也带来了遮挡、剪辑和因果顺序。
+
+> **例子**　一只杯子被书挡住三秒。后面的杯子若换了颜色，单帧依旧漂亮，但物体身份已经断了。把整段倒着放，“倒入”和“倒出”又会变成相反的动作。
+
+**进展**　长视频问答开始要求指出证据时刻。视频生成的评测逐步拆分身份、运动、物理常识与指令遵循，交互式生成还要接收中途动作。
+
+**编者判断**　最有鉴别力的片段有时只占一秒。读长视频的时候，我会保留原始采样清单，以区分从未读到和读到后答错。
+
+**展望　2027–28**　若自适应采样能节省计算，固定帧数下它应更常找到短暂交接的起止点，同时不牺牲跨镜头的对象追踪。
+
+**资料**　[966](#ref-flowfield) · [972](#ref-twostream) · [976](#ref-videomae) · [979](#ref-vbench) · [980](#ref-physicsbench) · [492](#ref-vlbench) · [493](#ref-agentvideo)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1981 | 估计连续位移 | 从局部亮度变化与空间平滑假设推断运动，纹理不足时只能得到部分约束。 | [光流与孔径问题](#node-optflow) | [966](#ref-flowfield) |
+| 2014 | 把外观和动作分开读 | 一支网络读画面，另一支读光流，借此区分场景相同的不同动作。 | [双流动作识别](#node-twostream) | [972](#ref-twostream) |
+| 2016 | 给检测框接上身份 | 预测下一帧的位置再匹配检测框，让漏检和误关联可以分别追查。 | [检测、关联与身份保持](#node-tracking) | [968](#ref-sort) |
+| 2017 | 把卷积扩到时间轴 | 把预训练二维滤波器扩展到时间维，借图像经验学习动态片段。 | [时空卷积与权重膨胀](#node-i3d) | [973](#ref-i3d) |
+| 2018 | 用两种速度采样 | 缓慢通道保留外观，高频轻量通道捕捉转瞬即逝的运动。 | [快慢双速率网络](#node-slowfast) | [974](#ref-slowfast) |
+| 2021 | 沿时空交换信息 | 把相距较远的帧与图块纳入注意力计算，探索跨帧关系。 | [分解时空注意力](#node-timesformer) | [975](#ref-timesformer) |
+| 2022 | 遮住大部分再恢复 | 利用邻帧冗余进行高比例遮挡预训练，让标签较少的任务借用视频表示。 | [视频掩码预训练](#node-videomae) | [976](#ref-videomae) |
+| 2023 | 让静态先验动起来 | 在图像生成器上加入时间建模，把画质和运动一致性分开训练。 | [从图像先验学习运动](#node-videoldm) | [977](#ref-videoldm) |
+| 2023 | 把“好看”拆成多项 | 主体一致、动作、闪烁等指标分开，暴露单个偏好分数掩盖的失误。 | [视频质量分项测量](#node-vbench) | [979](#ref-vbench) |
+| 2024 | 追问运动是否合理 | 用物理互动描述检验生成结果，让表面平滑与规律符合度分开计分。 | [物理常识与视频检验](#node-videophy) | [980](#ref-physicsbench) |
+| 2026 | 回到证据片段 | 长视频系统按问题选取并重看局部，找到哪一秒开始变得与答对同样关键。 | [主动视频检索与复看](#node-agentvideo) | [493](#ref-agentvideo) |
+
+**领域概念**　[光流与孔径问题](#node-optflow) · [全对相关与迭代光流](#node-raft) · [检测、关联与身份保持](#node-tracking) · [联合点跟踪](#node-cotracker) · [双流动作识别](#node-twostream) · [时空卷积与权重膨胀](#node-i3d) · [快慢双速率网络](#node-slowfast) · [分解时空注意力](#node-timesformer) · [视频掩码预训练](#node-videomae) · [从图像先验学习运动](#node-videoldm) · [视频质量分项测量](#node-vbench) · [物理常识与视频检验](#node-videophy) · [视觉定位与指代表达](#node-ground) · [动态分辨率与多轴位置](#node-dynamicres) · [文档理解与光学压缩](#node-doc) · [按页面视觉检索](#node-colpali) · [视频抽帧与时间定位](#node-videotime) · [主动视频检索与复看](#node-agentvideo) · [视频扩散与时序建模](#node-videodiff) · [时空块与视频压缩](#node-spacetime) · [神经辐射场](#node-nerf) · [三维高斯泼溅](#node-splat) · [可交互视频世界](#node-interactive) · [世界模型](#node-world) · [Dreamer 与潜空间想象](#node-dreamer) · [联合嵌入预测](#node-jepa) · [可交互生成环境](#node-genie) · [动作条件下的潜在预测](#node-vjepa) · [从语言条件到镜头约束](#node-seedance)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-spatial"></a>
+
+### 07　三维视觉与空间智能 · Spatial intelligence
+
+生成与空间　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/spatial/embodied)
+
+**两张平面照片，凭什么能确定物体在三维空间里的位置？**
+
+投影把深度压掉，多个视点之间的对应与相机运动提供恢复线索。建图还要同时估计自己在哪里。显式点云和表面适合量距离，辐射场与高斯表示可以从新视角重绘画面。
+
+> **例子**　沿走廊拍一圈。墙上的图案可以让新画面很逼真，可门宽若缩小五厘米，搬运车就可能拒绝本来能通过的门。看起来像和量得准需要两种标尺。
+
+**进展**　学习式多视图重建可以直接提出相机与几何初值。神经渲染、显式约束和连续定位共同延伸到陌生环境，尺度、动态物体和回环误差仍需独立处理。
+
+**编者判断**　我会先写清输出坐标系、长度单位和可见范围。没有真实尺度的漂亮重建可以服务导览，直接交给控制器则多了一层风险。
+
+**展望　2027–28**　若通用几何模型真正减少了标定负担，在同一组陌生相机上，达到厘米级定位目标所需的人工对应点应减少。
+
+**资料**　[982](#ref-eight) · [984](#ref-ransac) · [1014](#ref-ekf) · [986](#ref-bundle) · [510](#ref-nerf) · [511](#ref-splat) · [989](#ref-dust3r) · [990](#ref-vggt)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1960 | 递推位置和不确定性 | 把上一步预测与新测量按误差模型合并，让定位能随着时间不断修正。 | [卡尔曼滤波](#node-kalman) | [1010](#ref-kalman) |
+| 1981 | 利用两幅图的约束 | 同一点在另一个画面中的可能位置受到一条线约束，匹配范围大幅缩小。 | [极线约束与双视重建](#node-epipolar) | [982](#ref-eight) |
+| 1981 | 先允许有错配 | 从小批样本反复提出几何假设，再用全体观测检查支持程度。 | [随机采样一致性](#node-ransac) | [984](#ref-ransac) |
+| 1990 | 地图与位置共同估计 | 用相互关联的状态记录机器人和地标，使重新观测能修正过去的误差。 | [同步定位与建图](#node-slam) | [1014](#ref-ekf) |
+| 2000 | 让所有视角一起校正 | 联合调整相机和空间点，使投影落回观测位置。所选综述整理了这套方法。 | [光束法平差](#node-bundle) | [986](#ref-bundle) |
+| 2015 | 从实时特征回到旧地点 | 一套特征同时服务跟踪、建图和闭环检测，走回起点可以校正累计漂移。 | [特征地图与视觉惯性定位](#node-orbslam) | [1016](#ref-orbslam) |
+| 2016 | 直接读无序点集 | 对称聚合让网络处理点云时不依赖输入顺序。 | [点集网络与排列不变性](#node-pointnet) | [987](#ref-pointnet) |
+| 2020 | 在空间中查询颜色与密度 | 连续辐射场利用多幅已定位图像合成新视角，改变了场景保存方式。 | [神经辐射场](#node-nerf) | [510](#ref-nerf) |
+| 2023 | 把场景拆成可投影的高斯 | 显式基元配合高效光栅化，支持实时浏览训练过的空间。 | [三维高斯泼溅](#node-splat) | [511](#ref-splat) |
+| 2023 | 直接预测对应三维点 | 把图像对放到共同坐标系，减少对显式相机参数和匹配流水线的依赖。 | [双视图点图回归](#node-dust3r) | [989](#ref-dust3r) |
+| 2025 | 一次估计多种几何量 | 共享网络联合输出相机、深度、点图与轨迹，再交给几何检验。 | [前向多视几何预测](#node-vggt) | [990](#ref-vggt) |
+
+**领域概念**　[针孔相机与投影](#node-pinhole) · [极线约束与双视重建](#node-epipolar) · [双目视差与三角测量](#node-stereo) · [随机采样一致性](#node-ransac) · [运动恢复结构](#node-sfm) · [光束法平差](#node-bundle) · [点集网络与排列不变性](#node-pointnet) · [符号距离场与隐式表面](#node-sdf) · [双视图点图回归](#node-dust3r) · [前向多视几何预测](#node-vggt) · [Shakey 的感知与行动回路](#node-shakey) · [包容架构与行为分层](#node-subsumption) · [自主驾驶的系统集成](#node-stanley) · [卡尔曼滤波](#node-kalman) · [占据栅格地图](#node-occupancy) · [迭代最近点配准](#node-icp) · [同步定位与建图](#node-slam) · [轨迹采样与条件地图](#node-fastslam) · [位姿图与闭环校正](#node-graphslam) · [特征地图与视觉惯性定位](#node-orbslam) · [坐标系与正运动学](#node-forwardkin) · [逆运动学与可达性](#node-ik) · [速度雅可比与奇异位形](#node-jacobian) · [视觉伺服](#node-visualservo) · [位置与力混合控制](#node-hybridforce) · [阻抗控制与柔顺操作](#node-impedance) · [神经辐射场](#node-nerf) · [三维高斯泼溅](#node-splat) · [尺度不变的局部描述](#node-sift) · [快速扩展随机树](#node-rrt) · [从仿真到现实](#node-simreal)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-worlds"></a>
+
+### 08　仿真与世界模型 · World models
+
+生成与空间　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/worlds/video)
+
+**预测下一帧和预测“如果我推一下”有多远？**
+
+模拟器按给定规则推进状态，学习式世界模型从观测和行动估计变化。决策者可以在内部比较多条候选未来。只看旁观视频得不到所有备选动作的后果，预测还要经受真实干预的检验。
+
+> **例子**　手伸向杯子的视频常以“杯子被拿起”收尾。如果夹爪没合拢，真正有用的模型应该预告杯子留在桌上，哪怕这种画面在训练集中很少出现。
+
+**进展**　学习式环境可生成交互画面，也可只在潜在空间预测与控制有关的量。误差怎样随步数扩大、策略是否会挑模型漏洞，仍是这条路线的分水岭。
+
+**编者判断**　规划器会专挑预测最好的路径，偶然过于乐观的误差因此会被放大。我会额外复测被选中的少数动作，不能只报随机轨迹的平均误差。
+
+**展望　2027–28**　若不确定性能约束想象长度，在真实试验次数相同的条件下，按风险及时重观测的系统应少做无效动作，尤其在罕见接触状态。
+
+**资料**　[234](#ref-dyna) · [1029](#ref-simulator) · [1033](#ref-pets) · [241](#ref-world) · [242](#ref-dreamer) · [240](#ref-muzero) · [246](#ref-vjepa) · [248](#ref-genie3)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1991 | 把模拟经验送回学习器 | 真实交互更新模型，模型再产生可用于改进价值估计的经历。 | [Dyna 学习与规划](#node-dyna) | [234](#ref-dyna) |
+| 2000 | 只执行计划的开头 | 滚动优化把新测量带回下一轮计划。所选综述解释为何约束和稳定性同样重要。 | [模型预测控制](#node-mpc) | [1005](#ref-mpc) |
+| 2012 | 把接触放进物理计算 | 面向多关节与接触的引擎让研究者能重复试验相同初始条件。 | [接触动力学与物理引擎](#node-mujoco) | [1029](#ref-simulator) |
+| 2018 | 让多个模型表达分歧 | 对动力学进行集成建模，用多条随机轨迹比较动作后果。 | [概率动力学集成](#node-pets) | [1033](#ref-pets) |
+| 2018 | 压缩经验再模拟 | 视觉编码和动态记忆组成内部环境，小控制器可以在其中练习。 | [世界模型](#node-world) | [241](#ref-world) |
+| 2019 | 在想象轨迹里学习行为 | 从潜在动力学展开未来，依据预测的回报更新策略和价值。 | [Dreamer 与潜空间想象](#node-dreamer) | [242](#ref-dreamer) |
+| 2019 | 只预测决策需要的量 | 搜索可使用学习到的状态转移、回报和价值，不要求逐像素复原棋盘。 | [MuZero](#node-muzero) | [240](#ref-muzero) |
+| 2023 | 短期推演接上长期价值 | 在潜在空间比较短动作串，末端的价值估计补上视野以外的影响。 | [面向控制的潜在轨迹优化](#node-tdmpc) | [1036](#ref-tdmpc) |
+| 2024 | 从视频中发现交互方式 | 研究者尝试从无动作标签的视频学习一组潜在操作，控制后续画面。 | [可交互生成环境](#node-genie) | [247](#ref-genie) |
+| 2025 | 用少量动作数据校正 | 视频预训练得到的表示接入机器人交互数据，检验它能否支持目标导向的动作选择。 | [动作条件下的潜在预测](#node-vjepa) | [246](#ref-vjepa) |
+
+**领域概念**　[接触动力学与物理引擎](#node-mujoco) · [可微分仿真](#node-diffsim) · [并行物理环境](#node-isaacgym) · [动态模态分解](#node-dmd) · [概率动力学集成](#node-pets) · [潜在动力学与在线规划](#node-planet) · [短分支模型训练](#node-mbpo) · [面向控制的潜在轨迹优化](#node-tdmpc) · [交互式家务与状态验收](#node-behaviorbench) · [世界模型](#node-world) · [Dreamer 与潜空间想象](#node-dreamer) · [联合嵌入预测](#node-jepa) · [可交互生成环境](#node-genie) · [有模型与无模型方法](#node-modelbased) · [Dyna 学习与规划](#node-dyna) · [蒙特卡洛树搜索](#node-mcts) · [UCT 与策略先验](#node-uct) · [从仿真到现实](#node-simreal) · [动作条件下的潜在预测](#node-vjepa) · [具身推理与技能编排](#node-embodiedplan) · [实机评测与恢复能力](#node-robotcheck) · [从图像先验学习运动](#node-videoldm) · [视频质量分项测量](#node-vbench) · [物理常识与视频检验](#node-videophy) · [MuZero](#node-muzero) · [部分可观测决策](#node-pomdp) · [贝尔曼方程](#node-bellman) · [卡尔曼滤波](#node-kalman) · [模型预测控制](#node-mpc) · [视频扩散与时序建模](#node-videodiff) · [时空块与视频压缩](#node-spacetime) · [可交互视频世界](#node-interactive) · [神经算子](#node-fno) · [数值与神经混合气候模型](#node-neuralgcm)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-embodied"></a>
+
+### 09　具身智能与机器人 · Embodied AI
+
+行动与协作　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/embodied/multimodal)
+
+**听到“把红杯递给我”，机器人怎样把杯子稳稳交到对方手里？**
+
+身体限制了看得见的范围、到得了的位置和能承受的力。系统把意图变成可执行目标，依靠感知估计状态，以规划和控制产生动作。接触又改变世界，下一步必须读取变化后的证据。
+
+> **例子**　递杯时对方临时收手。只播一遍示范轨迹，夹爪可能按时松开。更可靠的系统会等到接收者承重再释放，迟迟没有接住就停下或放回桌面。
+
+**进展**　视觉语言动作模型借助跨机器示范扩大任务范围，触觉与力控处理遮挡后的接触。实机验证开始追问干预、恢复和跨环境复现，仿真成功率只能回答其中一部分。
+
+**编者判断**　最值得画清的是各层多久能改一次主意。识别指令容许几百毫秒，抓持将滑落的物体可能要求更快的本地反馈。
+
+**展望　2027–28**　若分层控制确实缓解延迟，给高层推理增加同样的网络抖动，保留本地闭环的系统应更少掉物，也更少需要人接管。
+
+**资料**　[994](#ref-pid) · [871](#ref-robotshakey) · [1019](#ref-force) · [1014](#ref-ekf) · [1018](#ref-servo) · [532](#ref-rt2) · [535](#ref-dp) · [219](#ref-vla) · [542](#ref-gemgo)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1942 | 误差变成纠正动作 | 调节器根据当前偏差、累计偏差和变化趋势纠偏。这里选取经典整定论文。 | [比例、积分与微分控制](#node-pid) | [994](#ref-pid) |
+| 1955 | 关节角度换算为空间位置 | 统一描述连杆坐标系的办法，使一串关节运动能换算成末端姿态。 | [坐标系与正运动学](#node-forwardkin) | [997](#ref-dh) |
+| 1966 | 让规划器拥有身体 | Shakey 项目把感知、推理与移动放在同一台机器人上，环境变化开始考验计划。 | [Shakey 的感知与行动回路](#node-shakey) | [871](#ref-robotshakey) |
+| 1981 | 一边沿表面走一边控制力 | 把位置目标与接触力约束分配到不同方向，接触从意外变成任务本身。 | [位置与力混合控制](#node-hybridforce) | [1019](#ref-force) |
+| 1986 | 让反应层先接管 | 分层行为直接连接传感器与动作，使避障等响应不必等完整世界模型算完。 | [包容架构与行为分层](#node-subsumption) | [1007](#ref-brooks) |
+| 1990 | 边走边建立参照 | 机器人用重见的地标同时修正地图和自身位置。 | [同步定位与建图](#node-slam) | [1014](#ref-ekf) |
+| 1996 | 让相机进入控制回路 | 持续比较目标与当前画面，执行中也能校正抓取方向。 | [视觉伺服](#node-visualservo) | [1018](#ref-servo) |
+| 2006 | 开出实验室 | 自动驾驶实车在长距离越野条件下整合感知、路线判断与控制。 | [自主驾驶的系统集成](#node-stanley) | [1009](#ref-stanley) |
+| 2022 | 把可做程度交给技能评估 | 自然语言提出有用的下一步，机器人据自身技能和现场情况判断能否做到。 | [语言规划与技能可行性](#node-saycan) | [1027](#ref-saycan) |
+| 2023 | 视觉语言知识进入动作 | 用动作符号连接语义训练与机器人示范，探索陌生指令下的迁移。 | [视觉语言动作模型](#node-rt2) | [532](#ref-rt2) |
+| 2024 | 让触觉也能预训练 | 从触觉图像学习可复用表示，补充手指遮住目标后相机缺失的证据。 | [触觉表征预训练](#node-sparsh) | [1025](#ref-sparsh24) |
+| 2026 | 把恢复与人工干预算进去 | 用重复实机试验检查任务能否独立完成，记录偏差后系统怎样收场。 | [实机评测与恢复能力](#node-robotcheck) | [542](#ref-gemgo) |
+
+**领域概念**　[负反馈与控制论](#node-feedback) · [比例、积分与微分控制](#node-pid) · [稳定性与李雅普诺夫函数](#node-stability) · [坐标系与正运动学](#node-forwardkin) · [逆运动学与可达性](#node-ik) · [速度雅可比与奇异位形](#node-jacobian) · [概率路图](#node-prmroad) · [快速扩展随机树](#node-rrt) · [模型预测控制](#node-mpc) · [Shakey 的感知与行动回路](#node-shakey) · [包容架构与行为分层](#node-subsumption) · [自主驾驶的系统集成](#node-stanley) · [卡尔曼滤波](#node-kalman) · [占据栅格地图](#node-occupancy) · [迭代最近点配准](#node-icp) · [同步定位与建图](#node-slam) · [轨迹采样与条件地图](#node-fastslam) · [位姿图与闭环校正](#node-graphslam) · [特征地图与视觉惯性定位](#node-orbslam) · [视觉伺服](#node-visualservo) · [位置与力混合控制](#node-hybridforce) · [阻抗控制与柔顺操作](#node-impedance) · [鲁棒抓取与合成监督](#node-dexnet) · [光学触觉与接触成像](#node-gelsight) · [触觉表征预训练](#node-sparsh) · [抓取与放置的空间对应](#node-transporter) · [语言规划与技能可行性](#node-saycan) · [多场景机器人示范](#node-droid) · [动作离散化与操作策略](#node-rt1) · [视觉语言动作模型](#node-rt2) · [跨本体示范数据](#node-openx) · [开放动作基座与适配](#node-openvla) · [动作分块与时间集成](#node-act) · [动作扩散策略](#node-diffpolicy) · [流匹配动作专家](#node-pizero) · [理解与动作双系统](#node-groot) · [从仿真到现实](#node-simreal) · [动作条件下的潜在预测](#node-vjepa) · [具身推理与技能编排](#node-embodiedplan) · [实机评测与恢复能力](#node-robotcheck) · [接触动力学与物理引擎](#node-mujoco) · [可微分仿真](#node-diffsim) · [并行物理环境](#node-isaacgym) · [行为克隆](#node-bc) · [数据集聚合](#node-dagger) · [逆强化学习](#node-irl) · [生成对抗模仿](#node-gail) · [动作的前提与效果](#node-strips) · [通用问题求解器与手段目的分析](#node-meansends) · [规划图与互斥传播](#node-graphplan) · [规划领域描述语言](#node-pddl) · [针孔相机与投影](#node-pinhole) · [极线约束与双视重建](#node-epipolar) · [双目视差与三角测量](#node-stereo) · [部分可观测决策](#node-pomdp) · [约束决策与代价预算](#node-constrained) · [柔性行动者评论家](#node-sac) · [开放词汇检测与短语定位](#node-opendet)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-agents"></a>
+
+### 10　智能体与协作 · Agents
+
+行动与协作　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/agents/games)
+
+**一个会回答的程序，怎样变成会把事情做完的行动者？**
+
+智能体持续读取环境，按目标选择动作，观察结果后调整下一步。多个智能体还要协商分工、共享必要信息，处理互相矛盾的判断。规划、记忆、工具和交接各自承担一种责任。
+
+> **例子**　旅行助手查到最后一张票。甲负责订票，乙负责改日程。网络超时后如果甲不知道付款是否生效，乙就应等核对记录再改日程，以免一次旅行产生两份订单。
+
+**进展**　工具接口与代理间协议降低接入成本，协调者也能动态派工。长任务评测正在分开记录工作时长、并行成本、人类复核与外部状态是否正确。
+
+**编者判断**　判断“蜂群”是否有价值，先看分工后有没有新增独立证据。多份使用同一来源的摘要很容易给人虚假的确定感。
+
+**展望　2027–28**　若动态分工能带来净收益，固定总预算和人工复核时长后，多源冲突任务的漏项应减少，简单任务的重复调用也应变少。
+
+**资料**　[870](#ref-strips) · [1048](#ref-contractnet) · [1051](#ref-bdi2) · [631](#ref-react) · [646](#ref-swarm) · [627](#ref-mcp) · [629](#ref-a2a) · [648](#ref-k25) · [651](#ref-tau)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1966 | 把行动接到推理之后 | 一条计划必须通过机器人改变真实环境，行动结果可能推翻原先的假设。 | [Shakey 的感知与行动回路](#node-shakey) | [871](#ref-robotshakey) |
+| 1971 | 显式写下行动后果 | 规划器用前提和增删效果描述可执行步骤，目标可达性进入搜索。 | [动作的前提与效果](#node-strips) | [870](#ref-strips) |
+| 1980 | 把任务发布给同伴 | 任务公告、投标与授予形成分布式分工机制，消息本身也有成本。 | [合同网与任务分配](#node-contractnet) | [1048](#ref-contractnet) |
+| 1990 | 区分信念、愿望与意图 | 系统需要记住已承诺的计划，并判断新信息是否足以让它改主意。 | [信念、愿望与意图](#node-bdi) | [1051](#ref-bdi2) |
+| 2017 | 训练时多看，行动时各自判断 | 训练器可使用联合信息，执行者仍得靠本地所见行动。 | [集中训练、分散执行](#node-ctde) | [226](#ref-marl) |
+| 2022 | 推理与观察轮流发生 | 把工具返回值插回下一步判断，减少依赖最初猜测的长计划。 | [推理与行动交替](#node-react) | [631](#ref-react) |
+| 2023 | 把动作写成有结构的请求 | 模型给出函数与参数，应用负责验证请求、执行和记录结果。 | [函数调用与参数生成](#node-function) | [624](#ref-function) |
+| 2024 | 把控制权交给另一位代理 | 教学框架用交接和上下文变量展示角色切换，便于与自然群体的局部规则对照。 | [蜂群、交接与并行编排](#node-swarm) | [646](#ref-swarm) |
+| 2025 | 约定跨系统的任务状态 | 不同服务可以发现能力、协商任务并传递结果，完成标准仍要由应用定义。 | [跨智能体任务委托](#node-a2a) | [629](#ref-a2a) |
+| 2026 | 学习什么时候并行 | 协调策略尝试按任务调度多个子代理，关键路径与总计算量需要一起核算。 | [并行智能体强化学习](#node-parl) | [648](#ref-k25) |
+
+**领域概念**　[函数调用与参数生成](#node-function) · [自监督工具学习](#node-toolformer) · [模型上下文协议](#node-mcp) · [跨智能体任务委托](#node-a2a) · [浏览器辅助问答](#node-webgpt) · [推理与行动交替](#node-react) · [检索交互强化学习](#node-searchr1) · [工具选择与分项奖励](#node-toolrl) · [屏幕理解与计算机操作](#node-computer) · [上下文工程与工作集](#node-context) · [分层记忆与状态更新](#node-memory) · [技能包与渐进载入](#node-skill) · [执行框架与恢复](#node-harness) · [蜂群、交接与并行编排](#node-swarm) · [并行智能体强化学习](#node-parl) · [Soar 与子目标学习](#node-soar) · [信念、愿望与意图](#node-bdi) · [ACT-R 与认知过程建模](#node-actr) · [次价拍卖与激励相容](#node-auction) · [合同网与任务分配](#node-contractnet) · [语言协商与策略协调](#node-diplomacy) · [合作收益与边际贡献](#node-shapley) · [多智能体强化学习](#node-marl) · [集中训练、分散执行](#node-ctde) · [单调价值分解](#node-qmix) · [自我博弈与策略联盟](#node-league) · [检索增强生成](#node-rag) · [检索增强预训练](#node-retro) · [按需检索与自我批评](#node-selfrag) · [检索纠错](#node-crag) · [图检索与全局摘要](#node-graphrag) · [检索增强分段评测](#node-ragas) · [有模型与无模型方法](#node-modelbased) · [Dyna 学习与规划](#node-dyna) · [蒙特卡洛树搜索](#node-mcts) · [UCT 与策略先验](#node-uct) · [动作的前提与效果](#node-strips) · [通用问题求解器与手段目的分析](#node-meansends) · [规划图与互斥传播](#node-graphplan) · [规划领域描述语言](#node-pddl) · [自洽性投票](#node-selfconsistency) · [多次采样择优](#node-bestn) · [思维树搜索](#node-tot) · [反馈修订与自纠](#node-refine) · [可验证奖励强化学习](#node-rlvr) · [结果监督与结果奖励模型](#node-orm) · [过程奖励模型](#node-prm) · [用续写估计步骤价值](#node-rolloutscore) · [函数实现与隐藏测试](#node-humaneval) · [仓库级软件工程基准](#node-swe) · [真实界面与长任务](#node-osworld) · [职业工作样本评测](#node-gdpval) · [任务时间跨度](#node-horizon) · [合成数据与反馈瓶颈](#node-feedbackloop) · [训练与使用成本的联合前沿](#node-budgetcurve) · [整段轨迹的可靠性](#node-trajectory) · [复核负担与净节省](#node-reviewtime) · [混合主动权](#node-initiative) · [Shakey 的感知与行动回路](#node-shakey) · [群集运动与局部规则](#node-boids) · [蚁群优化](#node-aco) · [粒子群优化](#node-pso) · [语言规划与技能可行性](#node-saycan) · [具身推理与技能编排](#node-embodiedplan) · [重复可靠性](#node-passall)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-games"></a>
+
+### 11　博弈、激励与机制 · Games & incentives
+
+行动与协作　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/games/agents)
+
+**当对手也会适应我的做法，什么才叫好策略？**
+
+博弈把参与者、可见信息、行动顺序与收益写进同一个问题。均衡研究各方为何没有动力单独改选，机制设计反过来改规则，让个体的合理选择更接近集体目标。
+
+> **例子**　两辆车在窄桥相遇，各自最快的选择都是抢先，结果可能一起堵住。红绿灯增加一份公共信号，收费又改变抢时间的收益。三种情形需要重新分析。
+
+**进展**　明棋与暗牌的搜索开始共享一部分学习方法。协商游戏还要推断队友的意图，让对话能改变下一步动作。文字对局把更换对手、交换先后手变成可以重复的实验。
+
+**编者判断**　我会把对手名单视作评测数据。长期只和同一类对手练习，即使胜率升高也可能更容易被另一路打法克制。
+
+**展望　2027–28**　若对手多样性提高稳健性，在冻结策略后换上从未参训的对手，最差一成对局的损失应缩小，并能承受有限的规则变化。
+
+**资料**　[1040](#ref-nash) · [1041](#ref-nash2) · [1047](#ref-vickrey) · [1043](#ref-correlated) · [1044](#ref-cfr) · [236](#ref-alphago) · [1045](#ref-libratus) · [228](#ref-alphastar) · [1099](#ref-cicero) · [1101](#ref-studentgames) · [1100](#ref-textarena)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1950 | 在对手会反击的前提下选择 | 象棋程序用可计算的局面评价截断搜索，研究如何分配有限思考时间。 | [极小化极大与逆向归纳](#node-minimaxgame) | [867](#ref-shannonchess) |
+| 1950 | 从最优走向相互回应 | 均衡描述谁也无法靠单独改变策略获益的局面，可能有多个结果。 | [纳什均衡](#node-nash) | [1040](#ref-nash) |
+| 1953 | 估计合作的边际贡献 | 把成员在不同加入顺序下的增益取平均，给共同收益的分摊提供原则。 | [合作收益与边际贡献](#node-shapley) | [1049](#ref-shapley) |
+| 1961 | 设计让人愿意说真话的规则 | 二价拍卖展示在特定假设下如何改变出价激励。 | [次价拍卖与激励相容](#node-auction) | [1047](#ref-vickrey) |
+| 1974 | 让建议彼此相关 | 参与者可以听取同一协调机制的不同建议，仍需愿意按建议行动。 | [相关均衡与共同信号](#node-correlated) | [1043](#ref-correlated) |
+| 2007 | 在信息不全时分配遗憾 | 按信息集估计换一种行动可能带来的改善，用重复更新逼近稳健策略。 | [反事实遗憾最小化](#node-cfr) | [1044](#ref-cfr) |
+| 2016 | 棋感和搜索共同决定落子 | 策略网络缩小候选，价值估计与模拟帮助分配继续搜索的机会。 | [AlphaGo](#node-alphago) | [236](#ref-alphago) |
+| 2018 | 在看不见底牌时行动 | 整体策略、局部再求解和赛间修补共同服务不完全信息对局。 | [策略蓝图与子博弈重求解](#node-libratus) | [1045](#ref-libratus) |
+| 2019 | 保留风格不同的对手 | 联赛训练用多类对手施压，减少只会应对当前主力策略的风险。 | [自我博弈与策略联盟](#node-league) | [228](#ref-alphastar) |
+| 2022 | 把商量接到行动上 | 计划影响要说的话，新的对话又会改变对其他人意图的估计。 | [语言协商与策略协调](#node-diplomacy) | [1099](#ref-cicero) |
+| 2023 | 把明棋和暗牌放在一起研究 | 学习、搜索与博弈推理在多种规则下结合，决策要服从各方能看到的信息。 | [跨信息条件的博弈搜索](#node-studentgames) | [1101](#ref-studentgames) |
+| 2025 | 把评测放进动态对局 | 规则、先后手和对手都能改变题目，胜率也需要附上配对条件。 | [用动态对局评测策略](#node-textarena) | [1100](#ref-textarena) |
+
+**领域概念**　[纳什均衡](#node-nash) · [混合策略与可预测性](#node-mixedstrategy) · [相关均衡与共同信号](#node-correlated) · [用动态对局评测策略](#node-textarena) · [信息集与不完全信息](#node-infoset) · [反事实遗憾最小化](#node-cfr) · [策略蓝图与子博弈重求解](#node-libratus) · [隐蔽信息下的无搜索自博弈](#node-deepnash) · [跨信息条件的博弈搜索](#node-studentgames) · [次价拍卖与激励相容](#node-auction) · [合同网与任务分配](#node-contractnet) · [语言协商与策略协调](#node-diplomacy) · [合作收益与边际贡献](#node-shapley) · [极小化极大与逆向归纳](#node-minimaxgame) · [α–β 剪枝](#node-alphabeta) · [深蓝与专用棋机](#node-deepblue) · [塞缪尔的跳棋程序](#node-checkers) · [AlphaGo](#node-alphago) · [AlphaGo Zero 与 AlphaZero](#node-alphazero) · [MuZero](#node-muzero) · [多智能体强化学习](#node-marl) · [集中训练、分散执行](#node-ctde) · [单调价值分解](#node-qmix) · [自我博弈与策略联盟](#node-league) · [蒙特卡洛树搜索](#node-mcts) · [UCT 与策略先验](#node-uct) · [多臂老虎机](#node-bandit) · [置信上界](#node-ucb) · [汤普森采样](#node-thompson) · [REINFORCE](#node-reinforce) · [特征贡献分摊](#node-shap)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-people"></a>
+
+### 12　认知、人机协作与治理 · People & society
+
+行动与协作　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/people/evaluation)
+
+**AI 进入一项工作后，人还能看见错误、改变决定和追究原因吗？**
+
+认知架构提出关于人如何记忆与选择的可运行假说。交互设计分配人和机器的主动权，治理把数据来历、不同群体受到的影响与纠错责任纳入全流程。
+
+> **例子**　两位审核员都拿到九成正确的建议。一位先写自己的判断再看机器意见，另一位先看默认勾选的答案。模型分数相同，人机组合漏掉的错误却可能不同。
+
+**进展**　群体交叉分析揭示平均表现隐藏的差距。模型文档、解释方法、监督实验和安全论证开始从不同角度检查部署后的影响。
+
+**编者判断**　要求人确认只有在他能发现错误、拿到证据并且来得及否决时才有意义。人按过按钮本身只说明流程走完。
+
+**展望　2027–28**　若先独立作答再查看建议能抵抗过度依赖，在人工时长相同的盲测里，系统性错误被错误采纳的比例应下降。
+
+**资料**　[013](#ref-aihist) · [1054](#ref-intelligence) · [1056](#ref-mixedhci) · [1061](#ref-gender) · [714](#ref-cards) · [1058](#ref-hci2) · [1063](#ref-datagov) · [738](#ref-ohuman)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1950 | 把观察者放进问题 | 模仿游戏用可交流的行为讨论机器智能，观察方法本身也成为争议对象。 | [模仿游戏与行为测试](#node-turing) | [013](#ref-aihist) |
+| 1960 | 设想人机共同工作 | 人提出方向、机器协助计算与整理，研究对象从单独解题扩展到合作过程。 | [人机共生与互补](#node-symbiosis) | [1054](#ref-intelligence) |
+| 1966 | 机器引出的信任 | 简单的改写规则也能引发倾诉，提醒研究者观察用户怎样解释系统行为。 | [规则对话与 ELIZA](#node-eliza) | [249](#ref-eliza) |
+| 1987 | 用共同机制组织认知任务 | 问题空间、选择与受阻后的学习被组织进可运行的认知架构。 | [Soar 与子目标学习](#node-soar) | [1050](#ref-soar) |
+| 1999 | 谁该主动打断谁 | 混合主动式交互把用户意图、帮助收益和打扰成本放在一起。 | [混合主动权](#node-initiative) | [1056](#ref-mixedhci) |
+| 2016 | 拆开群体之间的机会 | 在真实正例中比较被正确选中的比例，明确一种公平准则要保护谁。 | [机会均等与错误率](#node-equalopp) | [1059](#ref-equal) |
+| 2018 | 让交叉群体可见 | 分开报告不同组合群体的识别错误，揭示大样本平均值的盲区。 | [交叉群体与切片审计](#node-intersection) | [1061](#ref-gender) |
+| 2020 | 沿系统生命周期追查决定 | 内部审计要求从问题定义、数据到部署留下可检查记录。 | [端到端算法审计](#node-audit) | [1063](#ref-datagov) |
+| 2021 | 让人先想一遍 | 认知强制实验检验界面如何改变对错误建议的采纳，同时记录使用负担。 | [自动化偏误与独立判断](#node-overreliance) | [1058](#ref-hci2) |
+| 2026 | 把监督本身也列入评测 | 长流程工作需要记录复核耗时、漏检与人类能处理的任务规模。 | [有效人工监督](#node-oversight) | [738](#ref-ohuman) |
+
+**领域概念**　[Soar 与子目标学习](#node-soar) · [信念、愿望与意图](#node-bdi) · [ACT-R 与认知过程建模](#node-actr) · [人机共生与互补](#node-symbiosis) · [混合主动权](#node-initiative) · [自动化偏误与独立判断](#node-overreliance) · [机会均等与错误率](#node-equalopp) · [交叉群体与切片审计](#node-intersection) · [端到端算法审计](#node-audit) · [模型卡与适用范围](#node-modelcard) · [数据说明与来源记录](#node-datasheet) · [开放权重与开源定义](#node-open) · [内容来源与凭证](#node-provenance) · [生成文本水印](#node-watermark) · [训练记忆与泛化](#node-memorize) · [联邦学习与本地更新](#node-fed) · [差分隐私与组合](#node-dp) · [差分隐私训练](#node-dpsgd) · [机器遗忘与删除验证](#node-unlearning) · [指令层级与不可信资料](#node-hierarchyinst) · [社会偏差与群体差异](#node-biasbench) · [合理拒绝与过度拒绝](#node-refusal) · [有效人工监督](#node-oversight) · [安全论证与上线证据](#node-safetycase) · [局部替身解释](#node-lime) · [特征贡献分摊](#node-shap) · [积分梯度](#node-ig) · [线性探针与信息可读性](#node-probe) · [逐层词表透镜](#node-lens) · [注意力权重与解释边界](#node-attnexp) · [归纳头与模式续写](#node-induction) · [激活替换与因果定位](#node-patch) · [回路追踪与归因图](#node-circuit) · [特征叠加与多义单元](#node-superposition) · [稀疏自编码器](#node-sae) · [激活方向与行为干预](#node-steer) · [模型差异与交叉编码器](#node-diffmodel) · [自然语言自编码器](#node-nla) · [候选全局工作空间](#node-workspace) · [成对比较模型](#node-bt) · [奖励模型](#node-rm) · [人类反馈强化学习](#node-rlhf) · [参考策略与偏离代价](#node-klcontrol) · [直接偏好优化](#node-dpo) · [有限差距的偏好优化](#node-ipo) · [单条好坏反馈](#node-kto) · [平均对数概率与偏好间隔](#node-simpo) · [赔率比偏好优化](#node-orpo) · [人工智能反馈强化学习](#node-rlaif) · [原则引导的对齐](#node-cai) · [自奖励训练](#node-selfreward) · [代理奖励过度优化](#node-rewardhack) · [幻觉与无依据补全](#node-hallucination) · [流行误解与真实问答](#node-truthful) · [原子事实核查](#node-factscore) · [迎合与错误前提](#node-sycophancy) · [匿名对战与人类偏好](#node-arena) · [大模型裁判与位置偏差](#node-judge) · [滚动新题与时间切分](#node-livebench) · [双盲评测与题库隔离](#node-blind) · [合成数据与反馈瓶颈](#node-feedbackloop) · [训练与使用成本的联合前沿](#node-budgetcurve) · [整段轨迹的可靠性](#node-trajectory) · [复核负担与净节省](#node-reviewtime) · [模仿游戏与行为测试](#node-turing) · [人工智能的研究范围](#node-ai) · [规则对话与 ELIZA](#node-eliza) · [视听冲突与麦格克效应](#node-mcgurk) · [视听全双工与话轮管理](#node-duplex) · [合作收益与边际贡献](#node-shapley) · [因果效应与混杂](#node-causal)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-math"></a>
+
+### 13　数学、信息与计算 · Computation
+
+计算与推理　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/math/inference)
+
+**一台机器能算什么，需要多少信息，又付出多少计算代价？**
+
+可计算性研究能否把规则写成一套有限步骤。概率和信息论描述不确定性，线性代数给高维观测选择坐标，优化用有限的测量移动参数。可解性、统计精度和实际运行时间各有约束。
+
+> **例子**　给千张照片找相似的一对。精确两两比较有近五十万对，先压缩成小向量能省下许多运算。若压掉的恰好是旧照片角落的日期，就得为这个用途重新选坐标。
+
+**进展**　混合精度和硬件感知优化让同一个公式有多种实际成本。自动搜索还能给出新的小矩阵乘法和排序实现，数学等价性、数值误差与芯片速度需要分别核验。
+
+**编者判断**　计算量常被当作时间的代称。一段计算能复用多少已读数据、能否并行，往往决定节省的乘法能不能换成更短的等待。
+
+**展望　2027–28**　若程序搜索把内存访问也纳入目标，在未参与搜索的矩阵尺寸上，速度提升应能保留一部分，且误差不会越出预先约定的范围。
+
+**资料**　[008](#ref-bayes) · [061](#ref-pca) · [853](#ref-churchmachine) · [010](#ref-shannon) · [012](#ref-kl) · [345](#ref-roof) · [1072](#ref-alphatensor) · [1073](#ref-alphadev) · [550](#ref-evolve)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1763 | 见到证据后改信念 | 贝叶斯身后发表的工作讨论由观察反推未知机会，为后来的概率推断提供起点。 | [贝叶斯更新](#node-bayes) | [008](#ref-bayes) |
+| 1901 | 用少数方向描述变化 | 几何拟合给高维数据找较低维的近似，选择保留哪部分差异成为明确问题。 | [主成分分析](#node-pca) | [061](#ref-pca) |
+| 1922 | 让观测支持参数选择 | 费舍尔系统讨论似然与估计，区分数据给参数的支持和参数自身的概率。 | [最大似然估计](#node-mle) | [009](#ref-fisher) |
+| 1937 | 把计算写成读写步骤 | 抽象机器给可计算性划界，也让程序可以被另一台通用机器读取。 | [图灵机与可计算性](#node-tmachine) | [853](#ref-churchmachine) |
+| 1943 | 让神经元执行逻辑 | 简化的开关单元通过连线实现逻辑关系，给计算和脑的类比提供数学对象。 | [阈值神经元](#node-mcp-neuron) | [089](#ref-nn) |
+| 1948 | 度量平均不确定性 | 香农从通信问题出发，把信源规律、编码长度与信息量联系起来。 | [信息熵](#node-entropy) | [010](#ref-shannon) |
+| 1951 | 比较两种概率说法 | 分布之间的方向性差异可以量化，替换预测模型的代价有了尺度。 | [KL 散度](#node-kl) | [012](#ref-kl) |
+| 1951 | 从带噪观测逼近目标 | 随机逼近用一次次不完整测量修正估计，为大样本迭代更新提供基础。 | [随机梯度下降](#node-sgd) | [106](#ref-sgd) |
+| 2009 | 找出硬件的瓶颈 | 在同一幅图上比较数据搬运与计算上限，说明速度受哪一侧限制。 | [算术强度与屋顶线模型](#node-roofline) | [345](#ref-roof) |
+| 2017 | 为不同计算分配精度 | 低精度计算与高精度累积协作，在吞吐与数值稳定之间取舍。 | [混合精度训练](#node-mixed) | [347](#ref-mixed) |
+| 2022 | 让学习器寻找计算步骤 | 把分解问题变成序列决策，候选结果仍可用明确的数学关系检验。 | [矩阵计算的算法搜索](#node-alphatensor) | [1072](#ref-alphatensor) |
+| 2025 | 由程序生成器提出实现 | AlphaEvolve 用自动检验与筛选改写候选程序，矩阵算法是其中一个试验场。 | [程序进化与自动评价](#node-evolve) | [550](#ref-evolve) |
+
+**领域概念**　[向量与张量](#node-vector) · [内积与余弦](#node-dot) · [矩阵乘法](#node-matmul) · [秩与奇异值分解](#node-svd) · [随机变量与概率分布](#node-distribution) · [期望、方差与标准差](#node-expectation) · [协方差、相关与独立性](#node-covariance) · [样本、总体与估计误差](#node-samplingerror) · [条件概率](#node-conditional) · [贝叶斯更新](#node-bayes) · [最大似然估计](#node-mle) · [最大后验估计](#node-map) · [信息熵](#node-entropy) · [交叉熵](#node-ce) · [KL 散度](#node-kl) · [困惑度](#node-ppl) · [导数与梯度](#node-gradient) · [反向传播](#node-backprop) · [自动微分与计算图](#node-autodiff) · [梯度消失、爆炸与裁剪](#node-vanish) · [随机梯度下降](#node-sgd) · [动量法](#node-momentum) · [AdaGrad 与 RMSprop](#node-adagrad) · [Adam 与偏差校正](#node-adam) · [图灵机与可计算性](#node-tmachine) · [阈值神经元](#node-mcp-neuron) · [主成分分析](#node-pca) · [线性判别分析](#node-lda-fisher) · [典型相关分析](#node-cca) · [模仿游戏与行为测试](#node-turing) · [人工智能的研究范围](#node-ai) · [N 元语言模型](#node-ngram) · [随机采样一致性](#node-ransac) · [算术强度与屋顶线模型](#node-roofline) · [GPU、TPU 与矩阵单元](#node-accelerator) · [稠密训练量的粗估](#node-flops) · [混合精度训练](#node-mixed) · [八位浮点训练](#node-fp8) · [矩阵计算的算法搜索](#node-alphatensor) · [小规模排序的程序优化](#node-alphadev) · [程序进化与自动评价](#node-evolve)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-logic"></a>
+
+### 14　符号推理与知识 · Symbolic AI
+
+计算与推理　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/logic/neural)
+
+**怎样让机器说得出结论，也能交代每一步依靠的规则？**
+
+符号系统把对象、关系和推理规则显式表示。证明器寻找合法推导，约束求解器寻找满足条件的赋值，知识库整理可复用的事实。学习系统还可以负责提出候选，再交给规则检查。
+
+> **例子**　“本馆读者可借五本，珍本不得外借。”姓名识别和书籍分类可以靠学习，借阅许可要结合读者资格、文献类型和当前册数。缺一项事实时，应留下未决原因。
+
+**进展**　知识图谱提供实体关系，概率逻辑刻画不确定事实，神经引导的证明系统尝试把候选生成与可信检查分离。难题往往转移到自然语言如何准确写成形式条件。
+
+**编者判断**　一条完美的证明也可能回答了错误的问题。我会连同假设、例外和规则的生效日期一起保存，允许从结论退回原始约束。
+
+**展望　2027–28**　若神经符号结合能稳定迁移，改写业务叙述、保留逻辑结构时，通过检查的解应更稳定。故意删去必要前提时，拒绝率应升高。
+
+**资料**　[014](#ref-dartmouth) · [854](#ref-logicmachine) · [857](#ref-resol) · [860](#ref-mycin) · [861](#ref-csp) · [863](#ref-z3) · [886](#ref-deepproblog) · [017](#ref-geom)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1937 | 把程序也写成符号 | 通用机器可以解释被编码的规则，为用程序研究推理奠定计算基础。 | [图灵机与可计算性](#node-tmachine) | [853](#ref-churchmachine) |
+| 1955 | 提出人工智能研究计划 | 1955 年的达特茅斯提案把语言、抽象、学习等放进同一个问题群，暑期项目在次年举行。 | [人工智能的研究范围](#node-ai) | [014](#ref-dartmouth) |
+| 1956 | 用程序寻找证明 | 逻辑理论家把证明拆为候选步骤，借助启发信息减少需要尝试的路径。 | [逻辑理论机](#node-logictheorist) | [854](#ref-logicmachine) |
+| 1960 | 用表结构操作表达式 | 递归函数和符号表达式提供了编写语言、规划和推理程序的工具。 | [Lisp 与符号表达式](#node-lisp) | [855](#ref-lisp) |
+| 1965 | 把证明转成寻找矛盾 | 归结使机器能按统一的推导规则尝试排除结论的否定。 | [合一与归结](#node-resolution) | [857](#ref-resol) |
+| 1974 | 给常识留下默认位置 | 框架用槽位组织典型情境，遇到新事实时需要识别哪些默认值应撤回。 | [框架与默认槽位](#node-frame) | [877](#ref-minsky) |
+| 1975 | 把专门知识编成规则 | MYCIN 等系统展示狭窄领域的规则推理，也暴露知识采集和维护成本。 | [专家系统与置信因子](#node-expert) | [860](#ref-mycin) |
+| 1977 | 先删掉不可能的选择 | 约束传播在完整搜索之前检查局部一致性，减少无效组合。 | [约束满足与弧一致性](#node-constraint) | [861](#ref-csp) |
+| 2008 | 让逻辑与算术求解器合作 | Z3 把布尔搜索同多种专用理论连接起来，能处理更丰富的约束。 | [命题可满足性与理论求解](#node-smt) | [863](#ref-z3) |
+| 2013 | 把关系编码进向量 | 用向量变换为缺失的图谱关系排序，预测的事实仍需核实来源。 | [平移式知识嵌入](#node-transe) | [885](#ref-transe) |
+| 2018 | 让感知与逻辑联合学习 | 神经预测可以进入概率逻辑程序，推导结果也能为感知模块提供训练信号。 | [神经谓词与概率逻辑](#node-neurosymbolic) | [886](#ref-deepproblog) |
+| 2024 | 让生成器帮几何证明找路 | 候选辅助构造交给符号推理器继续推导，提出灵感与核验步骤各有所长。 | [神经符号几何推理](#node-geometry) | [017](#ref-geom) |
+
+**领域概念**　[图灵机与可计算性](#node-tmachine) · [逻辑理论机](#node-logictheorist) · [Lisp 与符号表达式](#node-lisp) · [一阶逻辑与量词](#node-predicate) · [合一与归结](#node-resolution) · [霍恩规则与逻辑编程](#node-logicprogram) · [专家系统与置信因子](#node-expert) · [约束满足与弧一致性](#node-constraint) · [命题可满足性与理论求解](#node-smt) · [语义网络](#node-semnet) · [框架与默认槽位](#node-frame) · [常识库与语境](#node-cyc) · [三元组与资源标识](#node-rdf) · [本体与开放世界假设](#node-ontology) · [图模式查询](#node-sparql) · [证据驱动的问答](#node-watson) · [平移式知识嵌入](#node-transe) · [神经谓词与概率逻辑](#node-neurosymbolic) · [模仿游戏与行为测试](#node-turing) · [人工智能的研究范围](#node-ai) · [符号主义、规则与搜索](#node-symbolic) · [模糊集合与规则控制](#node-fuzzy) · [动作的前提与效果](#node-strips) · [通用问题求解器与手段目的分析](#node-meansends) · [规划图与互斥传播](#node-graphplan) · [规划领域描述语言](#node-pddl) · [贝叶斯网络与条件独立](#node-bayesnet) · [微型世界与语言理解](#node-shrdlu) · [Soar 与子目标学习](#node-soar) · [信念、愿望与意图](#node-bdi) · [语法约束解码](#node-grammar) · [结构化输出与模式校验](#node-structured) · [图检索与全局摘要](#node-graphrag) · [形式语言与证明检查](#node-lean) · [神经符号几何推理](#node-geometry) · [形式化数学库](#node-mathlib) · [证明环境与前提选择](#node-leandojo)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-inference"></a>
+
+### 15　概率推断与因果 · Probabilistic AI
+
+计算与推理　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/inference/learning)
+
+**看见一件事发生，能否推断主动改变它会有什么结果？**
+
+概率模型用条件依赖压缩联合分布。推断用已知证据更新未知量，因果分析再规定哪些关系在干预后保持不变。要从观察数据回答行动问题，需要补充关于分配机制和混杂因素的假设。
+
+> **例子**　常带伞的人鞋子反而更湿，可能因为他们出门时雨更大。用是否带伞预测鞋湿程度可以有效，建议大家别带伞则需要在可比较的天气条件下检查干预效果。
+
+**进展**　可微结构学习让部分因果图搜索能用连续优化处理。模型校准、可选择的预测和反事实分析帮助区分“我有多确信”与“改做另一件事会怎样”。
+
+**编者判断**　图的一条箭头值得写一行理由。时间顺序、实验或领域约束能支撑的方向，应和仅由相关性筛出的候选分开保存。
+
+**展望　2027–28**　若因果表示确有跨环境价值，在政策变化打破旧相关性之后，依赖稳定机制的预测应较少退化，同时干预估计仍能通过独立试验复查。
+
+**资料**　[008](#ref-bayes) · [893](#ref-simpson) · [889](#ref-mcmc) · [1010](#ref-kalman) · [051](#ref-bnt) · [896](#ref-rubin) · [894](#ref-dagcausal) · [888](#ref-daglearn) · [1098](#ref-cladder) · [685](#ref-sem)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1763 | 利用观测反推未知 | 在给定建模假设下用证据修正原来的不确定性，成为许多后续推断方法的共同语言。 | [贝叶斯更新](#node-bayes) | [008](#ref-bayes) |
+| 1951 | 汇总可能翻转方向 | 分组里都成立的比较，合并时可能反过来。该怎样分组需要额外的因果判断。 | [辛普森悖论](#node-simpson) | [893](#ref-simpson) |
+| 1953 | 用走过的样本近似分布 | 设计一条长期分布符合目标的随机链，避开直接计算某些高维积分。 | [马尔可夫链蒙特卡洛](#node-mcmc) | [889](#ref-mcmc) |
+| 1960 | 边观测边更新 | 在合适的线性与噪声假设下，预测和校正可以递推地交替进行。 | [卡尔曼滤波](#node-kalman) | [1010](#ref-kalman) |
+| 1974 | 把没发生的结果写进定义 | 潜在结果框架明确同一对象在不同处理下的比较，也说明数据缺了哪一半。 | [潜在结果与个案反事实](#node-counterfactual) | [896](#ref-rubin) |
+| 1977 | 在隐变量和参数之间迭代 | 根据当前参数估计隐含归属，再据此更新参数，处理不完整观测。 | [期望最大化](#node-em) | [067](#ref-em) |
+| 1986 | 用图表达条件依赖 | 把大分布拆成局部条件表，利用图结构安排证据传播。 | [贝叶斯网络与条件独立](#node-bayesnet) | [051](#ref-bnt) |
+| 1993 | 用一群假设追踪状态 | 加权样本近似非线性系统的状态，允许同时保留多个可能位置。 | [粒子滤波](#node-particle) | [891](#ref-particle) |
+| 1995 | 把观察与操作分开 | 因果图显式表示干预改变了哪些生成机制，帮助判断能否从已有数据识别效应。 | [干预与后门调整](#node-do) | [894](#ref-dagcausal) |
+| 1999 | 把求分布改写成优化 | 在容易计算的分布族中选择近似，用可控成本换取一部分推断精度。 | [变分推断](#node-variational) | [890](#ref-variational) |
+| 2018 | 用连续约束搜索有向图 | 无环性被写成可微条件，图结构优化获得新工具。方向仍受数据和假设限制。 | [从数据学习图结构](#node-notears) | [888](#ref-daglearn) |
+| 2023 | 让提问方式接受检验 | 从预设的因果图生成观察、干预与反事实问题，逐层检查答案。 | [因果问题的分层检验](#node-cladder) | [1098](#ref-cladder) |
+| 2024 | 估计含义上的分歧 | 多次采样后把等义答案合并，再度量分歧。即使所有答案一致，也可能一起出错。 | [语义熵与生成分歧](#node-sementropy) | [685](#ref-sem) |
+
+**领域概念**　[因子图](#node-factorgraph) · [和积算法与信念传播](#node-sumproduct) · [从数据学习图结构](#node-notears) · [马尔可夫链蒙特卡洛](#node-mcmc) · [变分推断](#node-variational) · [粒子滤波](#node-particle) · [辛普森悖论](#node-simpson) · [干预与后门调整](#node-do) · [潜在结果与个案反事实](#node-counterfactual) · [因果问题的分层检验](#node-cladder) · [随机变量与概率分布](#node-distribution) · [期望、方差与标准差](#node-expectation) · [协方差、相关与独立性](#node-covariance) · [样本、总体与估计误差](#node-samplingerror) · [条件概率](#node-conditional) · [贝叶斯更新](#node-bayes) · [最大似然估计](#node-mle) · [最大后验估计](#node-map) · [贝叶斯网络与条件独立](#node-bayesnet) · [高斯过程回归](#node-gp) · [贝叶斯优化](#node-bayesopt) · [网格、随机搜索与调参偏差](#node-hpo) · [高斯混合模型](#node-gmm) · [期望最大化](#node-em) · [潜在狄利克雷分配](#node-topic) · [隐变量与后验推断](#node-latent) · [马尔可夫性](#node-markov) · [隐马尔可夫模型](#node-hmm) · [维特比解码](#node-viterbi) · [前向后向算法](#node-forward) · [卡尔曼滤波](#node-kalman) · [占据栅格地图](#node-occupancy) · [迭代最近点配准](#node-icp) · [概率校准与可靠性图](#node-calibration) · [概率预报的平方误差](#node-brier) · [模型自评与可答性](#node-selfeval) · [语义熵与生成分歧](#node-sementropy) · [朴素贝叶斯](#node-naive) · [因果效应与混杂](#node-causal) · [共形预测与预测集合](#node-conformal) · [选择性预测与风险覆盖曲线](#node-selective) · [轨迹采样与条件地图](#node-fastslam) · [部分可观测决策](#node-pomdp) · [模型预测控制](#node-mpc)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-planning"></a>
+
+### 16　搜索、规划与决策 · Search & planning
+
+计算与推理　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/planning/rl)
+
+**还没试过所有选择，怎样有把握决定下一步？**
+
+搜索展开可能状态，启发值估计还要走多远。规划用动作的条件和效果描述未来，序列决策还要处理随机后果与不完整观察。搜索预算决定能留多少备选，也决定何时必须停止思考。
+
+> **例子**　救援车要先取器材再到现场。最短路能算两点距离，规划器要先满足取件顺序。若桥梁通行状态未知，还得决定是否绕路去看一眼。
+
+**进展**　学习得到的策略与价值可以为搜索指路，滚动规划允许途中重算。推理时计算也尝试多路径生成与筛选，但开放任务往往缺少可信的转移模型和终局判分。
+
+**编者判断**　我会分别统计候选里是否曾有好解、排序能否选中、现场执行能否兑现。这三处任何一处出错，增加搜索宽度的收益都不同。
+
+**展望　2027–28**　若按难度自适应分配搜索真能省计算，在相同成功率下，简单问题展开的状态数应下降，困难问题仍应保有恢复路径。
+
+**资料**　[864](#ref-dijkstra) · [865](#ref-astar) · [870](#ref-strips) · [872](#ref-graphplan) · [235](#ref-mcts) · [236](#ref-alphago) · [240](#ref-muzero) · [440](#ref-reason)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1950 | 先想对手会怎样回应 | 棋局的备选变化把决策转成树搜索，有限时间迫使系统估计未走完的局面。 | [极小化极大与逆向归纳](#node-minimaxgame) | [867](#ref-shannonchess) |
+| 1957 | 从子问题接起长期价值 | 把眼前收益与未来最优值联系起来，重复出现的子问题得以复用。 | [贝尔曼方程](#node-bellman) | [184](#ref-mdp) |
+| 1959 | 依累计代价扩展 | 在非负权图里逐步确定到达各点的最短距离，给路径规划提供可核查的基线。 | [按累计代价扩展](#node-dijk) | [864](#ref-dijkstra) |
+| 1959 | 把差距变成子目标 | 通用问题求解器先挑缩小差距的操作，再把缺少的执行条件列为下一道题。 | [通用问题求解器与手段目的分析](#node-meansends) | [1094](#ref-gps1959) |
+| 1968 | 把离终点还有多远算进去 | 累计成本加启发估计指导展开顺序，在适当条件下仍能保住最优性。 | [A\* 启发式搜索](#node-astar) | [865](#ref-astar) |
+| 1971 | 用动作描述世界变化 | 前提、增加和删除的事实压缩了状态转移描述，规划可以处理复合目标。 | [动作的前提与效果](#node-strips) | [870](#ref-strips) |
+| 1997 | 把互斥关系提前算出来 | 在分层图中传播可达性与互斥约束，排除不能同时成立的子目标。 | [规划图与互斥传播](#node-graphplan) | [872](#ref-graphplan) |
+| 1998 | 向未知空间长出树枝 | 随机采样让路径搜索更常扩向尚未覆盖的区域，帮助处理高维运动。 | [快速扩展随机树](#node-rrt) | [1003](#ref-rrt) |
+| 2006 | 把模拟集中到有希望的分支 | 有限次模拟逐步改善选择依据，探索与利用在树的多层反复出现。 | [蒙特卡洛树搜索](#node-mcts) | [235](#ref-mcts) |
+| 2016 | 用学习到的直觉引导搜索 | 策略先验与价值估计改变每次模拟的去处，也改变有限预算的效果。 | [AlphaGo](#node-alphago) | [236](#ref-alphago) |
+| 2019 | 学会供搜索使用的转移 | 内部模型直接为行动选择服务，规划器不必预先拿到完整规则实现。 | [MuZero](#node-muzero) | [240](#ref-muzero) |
+| 2024 | 把推理开销也当作变量 | 比较给一条路径更多思考时间和多试几个候选，在固定成本下重新安排预算。 | [推理时计算扩展](#node-ttc) | [440](#ref-reason) |
+
+**领域概念**　[按累计代价扩展](#node-dijk) · [A\* 启发式搜索](#node-astar) · [松弛问题与启发函数](#node-heuristic) · [极小化极大与逆向归纳](#node-minimaxgame) · [α–β 剪枝](#node-alphabeta) · [深蓝与专用棋机](#node-deepblue) · [动作的前提与效果](#node-strips) · [通用问题求解器与手段目的分析](#node-meansends) · [规划图与互斥传播](#node-graphplan) · [规划领域描述语言](#node-pddl) · [有模型与无模型方法](#node-modelbased) · [Dyna 学习与规划](#node-dyna) · [蒙特卡洛树搜索](#node-mcts) · [UCT 与策略先验](#node-uct) · [塞缪尔的跳棋程序](#node-checkers) · [AlphaGo](#node-alphago) · [AlphaGo Zero 与 AlphaZero](#node-alphazero) · [MuZero](#node-muzero) · [多臂老虎机](#node-bandit) · [置信上界](#node-ucb) · [汤普森采样](#node-thompson) · [马尔可夫决策过程](#node-mdp) · [部分可观测决策](#node-pomdp) · [策略与轨迹](#node-policy) · [奖励、折扣与回报](#node-return) · [时间抽象与选项](#node-options) · [状态价值与动作价值](#node-value) · [贝尔曼方程](#node-bellman) · [策略迭代与价值迭代](#node-iteration) · [信用分配](#node-credit) · [环境与观测接口](#node-environment) · [回合、终止与截断](#node-episode) · [稀疏奖励与事后经验回放](#node-her) · [约束决策与代价预算](#node-constrained) · [概率路图](#node-prmroad) · [快速扩展随机树](#node-rrt) · [模型预测控制](#node-mpc) · [自洽性投票](#node-selfconsistency) · [多次采样择优](#node-bestn) · [思维树搜索](#node-tot) · [反馈修订与自纠](#node-refine) · [推理时计算扩展](#node-ttc) · [预算强制与思考长度](#node-s1) · [思考模式与预算接口](#node-effort) · [按难度分配计算](#node-adaptive) · [约束满足与弧一致性](#node-constraint) · [命题可满足性与理论求解](#node-smt) · [Shakey 的感知与行动回路](#node-shakey) · [语言规划与技能可行性](#node-saycan) · [具身推理与技能编排](#node-embodiedplan) · [反事实遗憾最小化](#node-cfr) · [跨信息条件的博弈搜索](#node-studentgames)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-learning"></a>
+
+### 17　机器学习 · Machine learning
+
+经验与学习　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/learning/inference)
+
+**从一堆例子学到的规则，换一批人、一个季节后还成立吗？**
+
+学习器从候选函数中寻找对样本表现好的规律。数据决定可见范围，目标函数决定偏好，表示与约束决定容易学到什么。独立评估要模拟将来真正使用时的信息边界。
+
+> **例子**　用往年销量预测新店备货。随机切一部分旧店日期做测试，可能因见过同一家店而显得很准。把整家店留在测试集，才能检验换地点的能力。
+
+**进展**　树模型仍是表格学习的有力基线。预训练表格模型把一批已标注行当上下文，自监督学习则从无标注数据提取可迁移结构。跨环境验证和泄漏审计越发重要。
+
+**编者判断**　选模型之前应先选留出的单位。预测下一天、下一座城和下一位用户，看起来是同一张表，实际对应三种外推。
+
+**展望　2027–28**　若通用表格学习器能减少人工试错，在跨机构、跨时间的留出数据上，应以更少调参轮次达到稳定效果，且概率校准仍然可靠。
+
+**资料**　[037](#ref-flda) · [072](#ref-cv) · [044](#ref-idt) · [041](#ref-svm) · [045](#ref-forest) · [049](#ref-xgb) · [071](#ref-wild) · [043](#ref-tabpfn)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1901 | 让样本给出表示方向 | 从数据变化里选轴，不依赖类别标签也能组织观测。 | [主成分分析](#node-pca) | [061](#ref-pca) |
+| 1936 | 用类别帮助选方向 | 费舍尔判别寻找让组间差别相对组内波动更突出的线性组合。 | [线性判别分析](#node-lda-fisher) | [037](#ref-flda) |
+| 1958 | 犯错后移动边界 | 分类器可以依靠标注样本更新参数，减少手工编写判断条件。 | [感知机](#node-perceptron) | [091](#ref-perc) |
+| 1967 | 保留例子到预测时 | 相邻样本直接参与新判断，距离的定义开始承担很大一部分建模工作。 | [近邻分类与回归](#node-knn) | [040](#ref-knn) |
+| 1974 | 把未见样本留出来 | 轮换训练集和验证集来考察预测方法，减少直接依赖训练误差的乐观偏差。 | [交叉验证](#node-cv) | [072](#ref-cv) |
+| 1986 | 按条件逐步划分 | 学习器选择能区分类别的问题，最终规则可以沿树路径读出。 | [决策树](#node-tree) | [044](#ref-idt) |
+| 1995 | 在边界周围留余量 | 最大间隔和核方法把复杂分类边界与容量控制联系起来。 | [支持向量机](#node-svm) | [041](#ref-svm) |
+| 2001 | 让一组树各有不同 | 样本和特征随机化降低成员间相关性，聚合可以稳定预测。 | [装袋与随机森林](#node-forest) | [045](#ref-forest) |
+| 2016 | 让提升树适应大数据 | 正则化、稀疏处理与高效系统实现共同推动梯度提升的应用。 | [XGBoost 与 LightGBM](#node-xgb) | [049](#ref-xgb) |
+| 2020 | 把环境变化写进测试集 | WILDS 按地点、时间等差异组织评测，跨域退化成为可比较对象。 | [分布漂移](#node-shift) | [071](#ref-wild) |
+| 2025 | 读几行样本直接预测 | 面向小型表格的预训练模型把部分学习成本前移，在新数据上通过上下文推断。 | [表格基础模型](#node-tabpfn) | [043](#ref-tabpfn) |
+
+**领域概念**　[模仿游戏与行为测试](#node-turing) · [人工智能的研究范围](#node-ai) · [符号主义、规则与搜索](#node-symbolic) · [模糊集合与规则控制](#node-fuzzy) · [机器学习](#node-ml) · [样本、特征与标签](#node-features) · [参数与超参数](#node-parameter) · [损失函数与经验风险](#node-risk) · [监督学习](#node-supervised) · [无监督学习](#node-unsupervised) · [自监督学习](#node-selfsupervised) · [强化学习](#node-rl) · [半监督与伪标签](#node-semisup) · [主动学习](#node-active) · [迁移学习](#node-transfer) · [零样本与少样本](#node-fewshot) · [标准化与缩放](#node-standard) · [类别编码与目标泄漏](#node-categorical) · [缺失值与缺失机制](#node-missing) · [特征选择与处理流水线](#node-featureselect) · [线性回归](#node-linear) · [逻辑回归](#node-logit) · [线性判别分析](#node-lda-fisher) · [朴素贝叶斯](#node-naive) · [近邻分类与回归](#node-knn) · [支持向量机](#node-svm) · [核技巧](#node-kernel) · [表格基础模型](#node-tabpfn) · [决策树](#node-tree) · [装袋与随机森林](#node-forest) · [AdaBoost 与梯度提升](#node-boost) · [XGBoost 与 LightGBM](#node-xgb) · [贝叶斯网络与条件独立](#node-bayesnet) · [高斯过程回归](#node-gp) · [贝叶斯优化](#node-bayesopt) · [网格、随机搜索与调参偏差](#node-hpo) · [K 均值聚类](#node-kmeans) · [密度聚类](#node-dbscan) · [层次聚类](#node-hierarchy) · [异常检测](#node-density) · [主成分分析](#node-pca) · [非负矩阵分解](#node-nmf) · [t-SNE 可视化](#node-tsne) · [UMAP 流形投影](#node-umap) · [高斯混合模型](#node-gmm) · [期望最大化](#node-em) · [潜在狄利克雷分配](#node-topic) · [隐变量与后验推断](#node-latent) · [局部离群因子](#node-lof) · [孤立森林](#node-isolation) · [新颖性检测与分布外输入](#node-novelty) · [训练、验证与测试](#node-split) · [交叉验证](#node-cv) · [数据泄漏](#node-leakage) · [分布漂移](#node-shift) · [偏差与方差](#node-bias) · [岭回归与 L2 正则](#node-ridge) · [Lasso 与 L1 正则](#node-lasso) · [提前停止与数据增强](#node-early) · [容量与 VC 维](#node-vc) · [双下降](#node-double) · [延迟泛化](#node-grok) · [因果效应与混杂](#node-causal) · [混淆矩阵与准确率](#node-confusion) · [精确率、召回率与 F1](#node-precision) · [阈值、ROC 与精确率召回曲线](#node-roc) · [宏平均与微平均](#node-macro) · [平方、绝对值与稳健损失](#node-regloss) · [条件概率](#node-conditional) · [贝叶斯更新](#node-bayes) · [最大似然估计](#node-mle) · [最大后验估计](#node-map) · [随机失活](#node-dropout) · [标签平滑](#node-labelsmooth) · [样本与标签的线性混合](#node-mixup) · [难例加权与焦点损失](#node-focal) · [随机梯度下降](#node-sgd) · [动量法](#node-momentum) · [AdaGrad 与 RMSprop](#node-adagrad) · [Adam 与偏差校正](#node-adam) · [领域采样与 DoReMi](#node-mixture) · [课程学习与训练顺序](#node-curriculum) · [合成数据与教材式样本](#node-synthetic) · [递归合成与模型坍塌](#node-collapse) · [混合去噪目标](#node-ul2) · [元学习与快速适配](#node-maml) · [原型网络](#node-proto) · [提示、模板与标签词](#node-prompt) · [示范内容与顺序敏感性](#node-demonstration) · [感知机](#node-perceptron) · [对比学习](#node-simclr) · [掩码图像建模](#node-mae) · [无标签自蒸馏](#node-dino) · [概率校准与可靠性图](#node-calibration) · [共形预测与预测集合](#node-conformal) · [局部替身解释](#node-lime) · [特征贡献分摊](#node-shap)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-neural"></a>
+
+### 18　神经网络与深度学习 · Neural networks
+
+经验与学习　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/neural/logic)
+
+**一堆简单的计算单元，怎样分工学出复杂表示？**
+
+网络把可调函数逐层组合，损失衡量输出偏差，反向传播把每个参数对偏差的局部影响送回去。卷积共享局部模式，递推压缩过去，注意力按内容取用远处信息，结构影响哪些关系容易学。
+
+> **例子**　认出门牌“86”，底层可以响应短边和弧线，高层把它们组合为数字。换成倒影或竖排以后，原先带来便利的位置假设也可能变成误导。
+
+**进展**　残差通路、选择性状态空间与稀疏专家探索不同的信息传递方式。机制解释研究尝试以干预检查某些内部特征是否真的影响输出。
+
+**编者判断**　比较架构，我先问信息能走哪些路、每条路会丢掉什么。只看参数量，很难预测远处的小字或十分钟前的一句承诺能否影响结果。
+
+**展望　2027–28**　若混合结构能兼顾精确回查与持续压缩，在相同显存和延迟上限下，长序列末端的精确复制与整体归纳应同时受益。
+
+**资料**　[089](#ref-nn) · [090](#ref-hebb) · [091](#ref-perc) · [098](#ref-bp) · [126](#ref-alex) · [122](#ref-res) · [160](#ref-transformer) · [299](#ref-mamba) · [123](#ref-mhc)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1943 | 用简单单元搭出逻辑 | 理想化神经元把多个输入合成一次开关判断，网络的连接方式决定能做哪些计算。 | [阈值神经元](#node-mcp-neuron) | [089](#ref-nn) |
+| 1949 | 让共同活动改变连接 | 局部可塑性假说把经验与连接强度的改变联系起来。 | [赫布学习](#node-hebb) | [090](#ref-hebb) |
+| 1958 | 从示例学习分类 | 线性阈值单元可以依据反馈更新，表达能力的边界也更容易分析。 | [感知机](#node-perceptron) | [091](#ref-perc) |
+| 1980 | 利用局部和层级结构 | 新认知机探索局部感受野和逐层聚合，让识别更能容忍位置变化。 | [卷积与权重共享](#node-conv) | [124](#ref-cnn) |
+| 1982 | 把记忆放在稳定状态里 | 反复更新网络可以从残缺输入恢复储存过的模式。 | [联想记忆网络](#node-hopfield) | [164](#ref-hopfield) |
+| 1986 | 让隐藏层收到训练信号 | 经典实验展示反向传播如何调整中间表示，推动多层网络训练。 | [反向传播](#node-backprop) | [098](#ref-bp) |
+| 1997 | 用门控保留重要过去 | 专门的记忆通路缓解长序列学习困难，写入与读取可以按内容调节。 | [长短期记忆网络](#node-lstm) | [150](#ref-lstm) |
+| 2012 | 深层卷积走向大规模 | 数据、算力和优化细节一起扩大视觉网络能从样本中学到的特征范围。 | [ImageNet 与 AlexNet](#node-alex) | [126](#ref-alex) |
+| 2015 | 给信号一条直接通道 | 残差块学习相对于输入的修正，深网络的优化变得容易一些。 | [残差连接](#node-residual) | [122](#ref-res) |
+| 2017 | 按内容取回上下文 | 多头注意力在序列不同位置之间建立动态连接，随后迁移到多种模态。 | [Transformer 架构](#node-transformer) | [160](#ref-transformer) |
+| 2023 | 按输入选择保留的状态 | 选择性递推尝试以随长度线性增长的计算处理长输入，同时保留依内容变化的记忆。 | [选择性状态空间](#node-mamba) | [299](#ref-mamba) |
+| 2025 | 重新约束残差混合 | 多路信息交换扩大表示空间，连接系数又需受约束以控制深层传播的稳定性。 | [流形约束超连接](#node-mhc) | [123](#ref-mhc) |
+
+**领域概念**　[阈值神经元](#node-mcp-neuron) · [赫布学习](#node-hebb) · [感知机](#node-perceptron) · [多层感知机与异或](#node-mlp) · [深度学习与表示学习](#node-deep) · [Sigmoid 与双曲正切](#node-sigmoid) · [线性整流单元](#node-relu) · [高斯误差线性单元](#node-gelu) · [门控前馈层](#node-swiglu) · [导数与梯度](#node-gradient) · [反向传播](#node-backprop) · [自动微分与计算图](#node-autodiff) · [梯度消失、爆炸与裁剪](#node-vanish) · [随机失活](#node-dropout) · [标签平滑](#node-labelsmooth) · [样本与标签的线性混合](#node-mixup) · [难例加权与焦点损失](#node-focal) · [随机梯度下降](#node-sgd) · [动量法](#node-momentum) · [AdaGrad 与 RMSprop](#node-adagrad) · [Adam 与偏差校正](#node-adam) · [解耦权重衰减](#node-adamw) · [预热与批量缩放](#node-warmup) · [余弦退火与重启](#node-cosine) · [Muon 矩阵优化](#node-muon) · [Xavier 与 He 初始化](#node-init) · [批归一化](#node-bn) · [层归一化与 RMSNorm](#node-ln) · [残差连接](#node-residual) · [流形约束超连接](#node-mhc) · [卷积与权重共享](#node-conv) · [池化、步幅与感受野](#node-pool) · [LeNet 与手写识别](#node-lenet) · [ImageNet 与 AlexNet](#node-alex) · [物体检测](#node-detect) · [语义分割与 U-Net](#node-unet) · [可提示分割](#node-sam) · [视觉 Transformer](#node-vit) · [对比学习](#node-simclr) · [掩码图像建模](#node-mae) · [无标签自蒸馏](#node-dino) · [图神经网络](#node-gnn) · [堆叠小卷积与网络深度](#node-vgg) · [深度可分离卷积](#node-mobile) · [深度、宽度与分辨率联合缩放](#node-efficientnet) · [图卷积与邻域聚合](#node-gcn) · [图注意力](#node-gat) · [马尔可夫性](#node-markov) · [隐马尔可夫模型](#node-hmm) · [维特比解码](#node-viterbi) · [前向后向算法](#node-forward) · [循环神经网络](#node-rnn) · [随时间反向传播](#node-bptt) · [长短期记忆网络](#node-lstm) · [门控循环单元](#node-gru) · [双向循环网络](#node-birnn) · [连接时序分类](#node-ctc) · [编码器与解码器](#node-seq2seq) · [加性注意力与软对齐](#node-bahdanau) · [条件随机场](#node-crf) · [教师强制](#node-teacher) · [暴露偏差与计划采样](#node-exposure) · [前缀分布与错误恢复](#node-onpolicyprefix) · [联想记忆网络](#node-hopfield) · [玻尔兹曼机](#node-boltzmann) · [自动编码器](#node-ae) · [向量量化编码](#node-vq) · [变分自动编码器](#node-vae) · [生成对抗网络](#node-gan) · [风格调制](#node-stylegan) · [归一化流](#node-flow) · [扩散的前向过程与时间反演](#node-diffuse) · [分数函数与去噪](#node-score) · [去噪扩散概率模型](#node-ddpm) · [隐式扩散采样](#node-ddim) · [流匹配与校正流](#node-flowmatch) · [Transformer 架构](#node-transformer) · [查询、键和值](#node-qkv) · [Softmax 与对数分数](#node-softmax) · [缩放点积注意力](#node-attention) · [自注意力与交叉注意力](#node-selfattn) · [多头注意力](#node-heads) · [因果遮罩与填充遮罩](#node-mask) · [逐位置前馈网络](#node-ffn) · [绝对位置编码](#node-position) · [旋转位置编码](#node-rope) · [线性注意力偏置](#node-alibi) · [归一化位置与残差流](#node-prenorm) · [语言模型输出头](#node-lmhead) · [状态空间模型与 S4](#node-ssm) · [选择性状态空间](#node-mamba) · [状态空间对偶](#node-ssd) · [循环式加权读写](#node-rwkv) · [线性注意力](#node-linearattn) · [门控线性注意力](#node-gla) · [门控差量网络](#node-gateddelta) · [Kimi Linear 与 KDA](#node-kimi-linear) · [混合序列架构](#node-hybrid) · [共享层与循环深度](#node-loop) · [掩码扩散语言模型](#node-llada) · [分块文本扩散](#node-diffgem) · [混合专家](#node-moe) · [稀疏门控与 Top-k 路由](#node-router) · [单专家路由](#node-switch) · [Mixtral 与激活参数](#node-mixtral) · [专家容量与溢出](#node-capacity) · [负载均衡与路由偏置](#node-balance) · [细粒度与共享专家](#node-shared) · [专家并行与全互换](#node-ep) · [条件记忆与查表](#node-engram) · [DeepSeek-V3 的组合设计](#node-dsv3) · [Qwen4 的混合布局](#node-q4) · [稀疏计算的不同对象](#node-sparsity) · [注意力权重与解释边界](#node-attnexp) · [归纳头与模式续写](#node-induction) · [激活替换与因果定位](#node-patch) · [回路追踪与归因图](#node-circuit) · [特征叠加与多义单元](#node-superposition) · [稀疏自编码器](#node-sae) · [激活方向与行为干预](#node-steer) · [模型差异与交叉编码器](#node-diffmodel) · [自然语言自编码器](#node-nla) · [候选全局工作空间](#node-workspace) · [自监督学习](#node-selfsupervised) · [对比式图文预训练](#node-clip) · [深度 Q 网络](#node-dqn)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-rl"></a>
+
+### 19　强化学习 · Reinforcement learning
+
+经验与学习　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/rl/planning)
+
+**奖励常常到最后才出现，机器怎样知道早先哪一步做对了？**
+
+策略决定行动，行动又改变下一次会遇到的状态。价值估计把未来回报带回早期选择，策略梯度直接调整行动倾向。探索负责发现未试过的路，离线学习要警惕记录里几乎没出现的动作。
+
+> **例子**　教一台送餐车。当班送达次数变多，可能因为车学会绕开拥堵，也可能因为它放弃了远处住户。把未接订单和延误投诉加入记录，奖励的缺口才显现出来。
+
+**进展**　深度强化学习结合表示、搜索与模拟。偏好学习和可验证奖励将交互反馈引入语言、程序与数学任务，组内更新也改变了采样预算和信用分配方式。
+
+**编者判断**　从游戏迁移到开放任务，最昂贵的部件常是能反复给出可靠反馈的环境。若裁判有漏洞，训练越久可能越偏离目标。
+
+**展望　2027–28**　若可验证奖励扩展了能力边界，隔离训练题型后，新策略在相同高采样预算下的正确解覆盖率应继续领先，优势也能通过第二个独立裁判复核。
+
+**资料**　[184](#ref-mdp) · [195](#ref-td) · [197](#ref-q) · [204](#ref-policy) · [199](#ref-dqn) · [210](#ref-ppo) · [414](#ref-rlhf) · [447](#ref-grpo) · [408](#ref-r1) · [455](#ref-pass)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1933 | 试一试还有多大价值 | 根据当前不确定性抽取可能的优胜方案，让探索强度随证据变化。 | [汤普森采样](#node-thompson) | [183](#ref-ts) |
+| 1957 | 把长远收益拆到每一步 | 价值递推给出局部选择与未来回报之间的联系。 | [贝尔曼方程](#node-bellman) | [184](#ref-mdp) |
+| 1959 | 从棋局经验改善估值 | 跳棋程序用对局和搜索所得信息调整局面评价，研究机器如何在实践中进步。 | [塞缪尔的跳棋程序](#node-checkers) | [238](#ref-pops) |
+| 1988 | 不用等一局结束再改估计 | 用新一步的奖励和后继估值校正先前判断，更早分配学习信号。 | [时序差分学习](#node-td0) | [195](#ref-td) |
+| 1992 | 把价值记在动作上 | 从交互样本更新状态与动作的价值，学习目标可以不同于采样行为。 | [Q 学习](#node-qlearn) | [197](#ref-q) |
+| 1992 | 直接调整动作概率 | 回报较高的样本提高相应行动的倾向，估计方差成为重要问题。 | [REINFORCE](#node-reinforce) | [204](#ref-policy) |
+| 2013 | 让网络读高维观察 | 从游戏像素估计动作价值，表示学习进入控制循环。 | [深度 Q 网络](#node-dqn) | [199](#ref-dqn) |
+| 2016 | 让搜索复查直觉 | 学习的策略和价值引导树搜索，推理时还可以继续花计算量。 | [AlphaGo](#node-alphago) | [236](#ref-alphago) |
+| 2017 | 限制每轮更新的激进程度 | 裁剪替代目标缓解重复利用样本带来的过度更新，实际变化仍要监测。 | [近端策略优化](#node-ppo) | [210](#ref-ppo) |
+| 2017 | 请人比较两段行为 | 偏好对训练奖励模型，为难以手写分数的任务提供一种反馈来源。 | [人类反馈强化学习](#node-rlhf) | [414](#ref-rlhf) |
+| 2024 | 在同题候选间比较 | 一组样本的相对成绩可用于估计学习信号，组内全对或全错时区分度下降。 | [组相对策略优化](#node-grpo) | [447](#ref-grpo) |
+| 2025 | 把结果反馈接入推理训练 | 数学、代码等任务展示可验证奖励、冷启动示范与蒸馏的不同作用。 | [从 R1-Zero 到 R1](#node-r1) | [408](#ref-r1) |
+
+**领域概念**　[多臂老虎机](#node-bandit) · [置信上界](#node-ucb) · [汤普森采样](#node-thompson) · [马尔可夫决策过程](#node-mdp) · [部分可观测决策](#node-pomdp) · [策略与轨迹](#node-policy) · [奖励、折扣与回报](#node-return) · [时间抽象与选项](#node-options) · [状态价值与动作价值](#node-value) · [贝尔曼方程](#node-bellman) · [策略迭代与价值迭代](#node-iteration) · [信用分配](#node-credit) · [环境与观测接口](#node-environment) · [回合、终止与截断](#node-episode) · [稀疏奖励与事后经验回放](#node-her) · [约束决策与代价预算](#node-constrained) · [蒙特卡洛回报](#node-mc) · [时序差分学习](#node-td0) · [多步回报](#node-nstep) · [资格迹与 TD(λ)](#node-trace) · [ε 贪心探索](#node-epsilon) · [SARSA 同策略控制](#node-sarsa) · [Q 学习](#node-qlearn) · [重要性采样](#node-importance) · [深度 Q 网络](#node-dqn) · [经验回放与优先采样](#node-replay) · [目标网络与双重估计](#node-target) · [Dueling 与 Rainbow](#node-rainbow) · [REINFORCE](#node-reinforce) · [基线与优势函数](#node-advantage) · [行动者与评论家](#node-actorcritic) · [广义优势估计](#node-gae) · [信赖域策略优化](#node-trpo) · [近端策略优化](#node-ppo) · [异步行动者评论家](#node-a3c) · [熵奖励](#node-entropybonus) · [深度确定性策略梯度](#node-ddpg) · [双评论家与延迟更新](#node-td3) · [柔性行动者评论家](#node-sac) · [好奇心与内在奖励](#node-curiosity) · [行为克隆](#node-bc) · [数据集聚合](#node-dagger) · [逆强化学习](#node-irl) · [生成对抗模仿](#node-gail) · [离线与在线强化学习](#node-offline) · [保守 Q 学习](#node-cql) · [隐式 Q 学习](#node-iql) · [决策 Transformer](#node-dt) · [多智能体强化学习](#node-marl) · [集中训练、分散执行](#node-ctde) · [单调价值分解](#node-qmix) · [自我博弈与策略联盟](#node-league) · [分布强化学习](#node-distributional) · [风险敏感决策](#node-tailrisk) · [异策略评估与双重稳健估计](#node-ope) · [重训波动与跨任务汇总](#node-rlstats) · [有模型与无模型方法](#node-modelbased) · [Dyna 学习与规划](#node-dyna) · [蒙特卡洛树搜索](#node-mcts) · [UCT 与策略先验](#node-uct) · [塞缪尔的跳棋程序](#node-checkers) · [AlphaGo](#node-alphago) · [AlphaGo Zero 与 AlphaZero](#node-alphazero) · [MuZero](#node-muzero) · [世界模型](#node-world) · [Dreamer 与潜空间想象](#node-dreamer) · [联合嵌入预测](#node-jepa) · [可交互生成环境](#node-genie) · [成对比较模型](#node-bt) · [奖励模型](#node-rm) · [人类反馈强化学习](#node-rlhf) · [参考策略与偏离代价](#node-klcontrol) · [直接偏好优化](#node-dpo) · [有限差距的偏好优化](#node-ipo) · [单条好坏反馈](#node-kto) · [平均对数概率与偏好间隔](#node-simpo) · [赔率比偏好优化](#node-orpo) · [人工智能反馈强化学习](#node-rlaif) · [原则引导的对齐](#node-cai) · [自奖励训练](#node-selfreward) · [代理奖励过度优化](#node-rewardhack) · [可验证奖励强化学习](#node-rlvr) · [结果监督与结果奖励模型](#node-orm) · [过程奖励模型](#node-prm) · [用续写估计步骤价值](#node-rolloutscore) · [组相对策略优化](#node-grpo) · [去偏的组相对更新](#node-drgrpo) · [动态采样与非对称裁剪](#node-dapo) · [序列级组策略优化](#node-gspo) · [从 R1-Zero 到 R1](#node-r1) · [策略熵与探索收缩](#node-explore) · [自出题与可验证自博弈](#node-azero) · [可达范围与单次成功](#node-boundary) · [动态模态分解](#node-dmd) · [概率动力学集成](#node-pets) · [潜在动力学与在线规划](#node-planet) · [短分支模型训练](#node-mbpo) · [面向控制的潜在轨迹优化](#node-tdmpc) · [交互式家务与状态验收](#node-behaviorbench) · [信息集与不完全信息](#node-infoset) · [反事实遗憾最小化](#node-cfr) · [策略蓝图与子博弈重求解](#node-libratus) · [隐蔽信息下的无搜索自博弈](#node-deepnash) · [跨信息条件的博弈搜索](#node-studentgames) · [浏览器辅助问答](#node-webgpt) · [推理与行动交替](#node-react) · [检索交互强化学习](#node-searchr1) · [工具选择与分项奖励](#node-toolrl) · [屏幕理解与计算机操作](#node-computer) · [负反馈与控制论](#node-feedback) · [模型预测控制](#node-mpc) · [从仿真到现实](#node-simreal) · [矩阵计算的算法搜索](#node-alphatensor) · [小规模排序的程序优化](#node-alphadev) · [至少一次成功](#node-passk) · [重复可靠性](#node-passall)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-evolution"></a>
+
+### 20　进化计算与群体智能 · Evolution & swarms
+
+经验与学习　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/evolution/agents)
+
+**没有统一指挥、也没有梯度时，多次试探怎样留下有用经验？**
+
+进化计算用选择、变异和重组改变候选种群。群体智能研究局部互动如何产生整体行为，有些算法共享好位置，有些把痕迹留在环境。二者可以结合，但组成队形和优化得分是两种目标。
+
+> **例子**　派二十个人寻找山口。有人沿邻居的足迹走，有人记住自己最好的观察点，还有人保留每种地形下最快的路线。暴雨冲断一条路以后，保留多套经验的价值才显现。
+
+**进展**　质量多样性搜索维护不同风格的候选，开放式学习同时产生环境与策略。程序发现把生成模型接到演化循环上，执行器决定哪些改动能够留下。
+
+**编者判断**　看见 Swarm 一词，先找个体能读的信号、记忆放在哪里、失败由谁淘汰。只有交接和统一派工的实现，无法据名推断存在蚁群优化。
+
+**展望　2027–28**　若保留行为多样性能够提高韧性，在候选评测总数相同的情况下，临时关闭常用路线后，多样性档案恢复到可用性能所需的轮次应更少。
+
+**资料**　[1095](#ref-holland75) · [645](#ref-boids) · [898](#ref-genreview) · [905](#ref-pso) · [906](#ref-ants) · [908](#ref-mapelites) · [909](#ref-poet) · [549](#ref-funsearch) · [646](#ref-swarm)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1975 | 用选择和重组积累改进 | Holland 的专著系统讨论适应过程怎样积累可用的组合。这里采用初版年份。 | [遗传算法与选择压力](#node-ga) | [1095](#ref-holland75) |
+| 1987 | 局部规则产生群集运动 | 每个成员依据邻居分离、对齐与靠拢，队形可以在没有中央轨迹表的情况下出现。 | [群集运动与局部规则](#node-boids) | [645](#ref-boids) |
+| 1995 | 共享搜索到的好位置 | 个体经验和邻居的发现共同调整下一步速度，利用好解与保持探索发生竞争。 | [粒子群优化](#node-pso) | [905](#ref-pso) |
+| 1996 | 把记忆留在路径上 | 可蒸发的信息素强化部分路线，较新的经验有机会覆盖旧偏好。 | [蚁群优化](#node-aco) | [906](#ref-ants) |
+| 2002 | 让网络结构也能演化 | 历史标记帮助不同拓扑的候选对齐连接，结构创新得到继续尝试的机会。 | [演化网络拓扑](#node-neat) | [907](#ref-neat) |
+| 2009 | 进化可读的规律表达式 | 用观测筛选符号表达式，让发现的候选规律能被人检查。 | [符号回归与公式发现](#node-symbolfit) | [1074](#ref-noisy) |
+| 2015 | 按行为保存多种优胜者 | 每一种行为区间都保留代表，搜索结果成为可供挑选的档案。 | [质量多样性与精英档案](#node-mapelites) | [908](#ref-mapelites) |
+| 2019 | 让题目与解法一起变化 | 新环境和策略共同演化，旧策略可能成为另一个任务的突破口。 | [开放式环境与解的共同演化](#node-poet) | [909](#ref-poet) |
+| 2024 | 让程序生成器参与变异 | FunSearch 用可执行的评分与候选群体筛选新程序，评价设计决定了搜索方向。 | [程序进化与自动评价](#node-evolve) | [549](#ref-funsearch) |
+
+**领域概念**　[遗传算法与选择压力](#node-ga) · [协方差矩阵自适应](#node-cma) · [遗传编程](#node-gpcode) · [群集运动与局部规则](#node-boids) · [粒子群优化](#node-pso) · [蚁群优化](#node-aco) · [演化网络拓扑](#node-neat) · [质量多样性与精英档案](#node-mapelites) · [开放式环境与解的共同演化](#node-poet) · [次价拍卖与激励相容](#node-auction) · [合同网与任务分配](#node-contractnet) · [语言协商与策略协调](#node-diplomacy) · [合作收益与边际贡献](#node-shapley) · [多智能体强化学习](#node-marl) · [集中训练、分散执行](#node-ctde) · [单调价值分解](#node-qmix) · [自我博弈与策略联盟](#node-league) · [蜂群、交接与并行编排](#node-swarm) · [并行智能体强化学习](#node-parl) · [程序进化与自动评价](#node-evolve) · [矩阵计算的算法搜索](#node-alphatensor) · [符号回归与公式发现](#node-symbolfit)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-engineering"></a>
+
+### 21　基础模型与系统工程 · Foundation models
+
+工程与求证　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/engineering/neural)
+
+**把能跑一次的模型做成成千上万人能依赖的服务，要解决哪些新问题？**
+
+基础模型让一次预训练支撑许多下游任务。数据配方与架构约束可学到的能力，后训练塑造交互，推断服务管理显存、计算和等待。权重、应用与在线服务各有可独立升级的部分。
+
+> **例子**　同一份模型在个人电脑上能回答得很好，百人同时提问却要排队。压缩权重只解决一部分压力，长对话的缓存、请求调度和工具等待仍占用资源。
+
+**进展**　长上下文架构、稀疏路由、低精度和推理预算分别改变内存、吞吐与质量。开放权重、训练报告和服务接口能提供的证据不同，另附版本谱系供逐条查证。
+
+**编者判断**　选型时我会同时留一份干净的离线题、一段真实请求轨迹和一套费用上限。模型能力、服务容量与工作流收益要能分别复现。
+
+**展望　2027–28**　若分层路由和缓存确实节省资源，计入失败重试与人工复核后，每份验收合格任务的成本仍应降低，长尾等待也不应恶化。
+
+**资料**　[366](#ref-moe0) · [160](#ref-transformer) · [292](#ref-scale) · [291](#ref-foundation) · [332](#ref-chin) · [346](#ref-flash) · [579](#ref-vllm) · [341](#ref-dsv3) · [373](#ref-engram) · [117](#ref-ds4)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1991 | 让不同输入找到不同专家 | 早期混合专家把路由选择和局部预测放在同一个学习框架里。 | [混合专家](#node-moe) | [366](#ref-moe0) |
+| 2017 | 序列训练能更充分并行 | 自注意力改变上下文计算方式，也留下随输入长度增长的存储与计算问题。 | [Transformer 架构](#node-transformer) | [160](#ref-transformer) |
+| 2018 | 按任务适配预训练表示 | 共享文本编码器加少量任务参数，缩短新任务从标注到部署的路径。 | [双向掩码预训练](#node-bert) | [023](#ref-bert) |
+| 2020 | 把训练规模画成曲线 | 在一组实验条件下比较模型、数据和计算量与损失的关系，方便预算外推。 | [神经语言模型规模律](#node-scaling) | [292](#ref-scale) |
+| 2021 | 讨论共享底座的连锁影响 | 基础模型报告把广泛适配的收益和系统性风险放进同一研究议程。 | [基础模型与下游适配](#node-foundation) | [291](#ref-foundation) |
+| 2021 | 把更新集中在小矩阵 | 冻结大部分参数，只训练低秩增量，让多种适配版本能共用底座。 | [低秩适配](#node-lora) | [461](#ref-lora) |
+| 2022 | 重新分配数据与参数 | 在给定训练计算量下，更多参数未必抵得上增加有效训练样本。 | [计算最优训练](#node-chinchilla) | [332](#ref-chin) |
+| 2022 | 先算清读写量 | 分块计算减少高带宽显存往返，精确注意力也能从硬件感知算法受益。 | [分块精确注意力](#node-flash) | [346](#ref-flash) |
+| 2023 | 把缓存按块管理 | 按需分配请求的键值缓存，减少显存浪费，为连续批处理腾出空间。 | [分页注意力](#node-paged) | [579](#ref-vllm) |
+| 2024 | 把稀疏计算与系统协同设计 | 公开报告一起讨论专家负载、低精度与跨设备通信，吞吐要连着架构看。 | [DeepSeek-V3 的组合设计](#node-dsv3) | [341](#ref-dsv3) |
+| 2026 | 给模式查找单独的存储 | 条件记忆研究把部分重复模式交给可扩展查表，探索计算与存储的新分配。 | [条件记忆与查表](#node-engram) | [373](#ref-engram) |
+
+**领域概念**　[网页抓取与 Common Crawl](#node-crawl) · [C4 的清洗与审计](#node-c4) · [多来源语料与 The Pile](#node-pile) · [可追溯语料工程](#node-dolma) · [质量过滤与领域分类](#node-filter) · [精确去重与近似去重](#node-dedup) · [训练与评测污染](#node-contamination) · [网页数据配方](#node-fineweb) · [领域采样与 DoReMi](#node-mixture) · [课程学习与训练顺序](#node-curriculum) · [合成数据与教材式样本](#node-synthetic) · [递归合成与模型坍塌](#node-collapse) · [参数规模与模型宽深](#node-parameters) · [训练词元与轮次](#node-tokens) · [稠密训练量的粗估](#node-flops) · [批量、步数与梯度累积](#node-batch) · [神经语言模型规模律](#node-scaling) · [计算最优训练](#node-chinchilla) · [数据受限与重复训练](#node-repetition) · [训练与服务的联合预算](#node-inferenceopt) · [最大更新参数化](#node-mup) · [序列打包与样本隔离](#node-packing) · [多词元预测](#node-mtp) · [模型检查点与训练轨迹](#node-pythia) · [GPU、TPU 与矩阵单元](#node-accelerator) · [算术强度与屋顶线模型](#node-roofline) · [混合精度训练](#node-mixed) · [八位浮点训练](#node-fp8) · [数据并行与梯度同步](#node-ddp) · [张量并行](#node-tensor) · [流水线并行](#node-pipeline) · [序列与上下文并行](#node-seqparallel) · [状态分片与全分片并行](#node-zero) · [激活检查点与重计算](#node-recompute) · [持久化与断点恢复](#node-checkpoint) · [低通信分布式训练](#node-diloco) · [混合专家](#node-moe) · [稀疏门控与 Top-k 路由](#node-router) · [单专家路由](#node-switch) · [Mixtral 与激活参数](#node-mixtral) · [专家容量与溢出](#node-capacity) · [负载均衡与路由偏置](#node-balance) · [细粒度与共享专家](#node-shared) · [专家并行与全互换](#node-ep) · [条件记忆与查表](#node-engram) · [DeepSeek-V3 的组合设计](#node-dsv3) · [Qwen4 的混合布局](#node-q4) · [稀疏计算的不同对象](#node-sparsity) · [分块精确注意力](#node-flash) · [多查询与分组查询](#node-gqa) · [多头潜在注意力](#node-mla) · [滑动窗口与全局位置](#node-window) · [原生稀疏注意力](#node-nsa) · [DeepSeek 稀疏注意力](#node-dsa) · [压缩稀疏与高压缩注意力](#node-ds4) · [注意力汇聚点与流式缓存](#node-stream) · [跨段记忆](#node-txl) · [位置插值](#node-pi) · [分频伸缩与长窗适配](#node-yarn) · [中间信息丢失](#node-lost) · [有效上下文测量](#node-ruler) · [基座模型与对话模型](#node-base) · [有监督微调](#node-sft) · [对话模板与角色标记](#node-template) · [回答掩码与轮次监督](#node-lossmask) · [多任务指令微调](#node-flan) · [模型自生成指令](#node-selfinstruct) · [少量精选示范](#node-lima) · [可检查的指令约束](#node-ifeval) · [领域继续预训练](#node-dapt) · [采样、筛选与再训练](#node-rest) · [推理冷启动](#node-cold) · [开放后训练配方](#node-recipe) · [成对比较模型](#node-bt) · [奖励模型](#node-rm) · [人类反馈强化学习](#node-rlhf) · [参考策略与偏离代价](#node-klcontrol) · [直接偏好优化](#node-dpo) · [有限差距的偏好优化](#node-ipo) · [单条好坏反馈](#node-kto) · [平均对数概率与偏好间隔](#node-simpo) · [赔率比偏好优化](#node-orpo) · [人工智能反馈强化学习](#node-rlaif) · [原则引导的对齐](#node-cai) · [自奖励训练](#node-selfreward) · [代理奖励过度优化](#node-rewardhack) · [中间计算草稿](#node-scratch) · [思维链提示](#node-cot) · [由简到繁的分解](#node-least) · [程序辅助推理](#node-pal) · [连续潜在推理](#node-coconut) · [自洽性投票](#node-selfconsistency) · [多次采样择优](#node-bestn) · [思维树搜索](#node-tot) · [反馈修订与自纠](#node-refine) · [推理时计算扩展](#node-ttc) · [预算强制与思考长度](#node-s1) · [思考模式与预算接口](#node-effort) · [按难度分配计算](#node-adaptive) · [可验证奖励强化学习](#node-rlvr) · [结果监督与结果奖励模型](#node-orm) · [过程奖励模型](#node-prm) · [用续写估计步骤价值](#node-rolloutscore) · [组相对策略优化](#node-grpo) · [去偏的组相对更新](#node-drgrpo) · [动态采样与非对称裁剪](#node-dapo) · [序列级组策略优化](#node-gspo) · [从 R1-Zero 到 R1](#node-r1) · [策略熵与探索收缩](#node-explore) · [自出题与可验证自博弈](#node-azero) · [可达范围与单次成功](#node-boundary) · [瓶颈适配器](#node-adapters) · [软提示与前缀微调](#node-prefix) · [低秩适配](#node-lora) · [量化基座上的低秩适配](#node-qlora) · [幅度与方向分解](#node-dora) · [知识蒸馏与软标签](#node-kd) · [回答与推理轨迹蒸馏](#node-seqdistill) · [在策略蒸馏](#node-opd) · [从正确结果反推示范](#node-star) · [灾难性遗忘与弹性权重巩固](#node-ewc) · [权重平均与模型汤](#node-soup) · [任务向量与算术合并](#node-arithmetic) · [更新冲突与稀疏合并](#node-ties) · [贪心解码](#node-greedy) · [束搜索与长度归一化](#node-beam) · [按概率抽样](#node-sample) · [停止条件与输出预算](#node-stop) · [采样温度](#node-temperature) · [保留前 K 项](#node-topk) · [核采样](#node-topp) · [相对概率门槛](#node-minp) · [重复惩罚与禁用片段](#node-repeatpen) · [对比搜索](#node-contrastive) · [语法约束解码](#node-grammar) · [结构化输出与模式校验](#node-structured) · [预填充](#node-prefill) · [逐步解码与带宽](#node-decodephase) · [键值缓存](#node-kv) · [首词、间隔与有效吞吐](#node-latency) · [连续批处理](#node-batching) · [分页注意力](#node-paged) · [前缀缓存与基数树](#node-prefixcache) · [分块预填充](#node-chunkprefill) · [预填充与解码分离](#node-pd) · [推测解码与接受校正](#node-spec) · [多头草稿与树形验证](#node-medusa) · [特征预测与多层草稿](#node-eagle) · [推测解码模块与验收](#node-dspark) · [仿射量化、尺度与零点](#node-quant) · [训练后量化与校准](#node-ptq) · [量化感知训练](#node-qat) · [三值权重网络](#node-bitnet) · [逐层重建与误差补偿](#node-gptq) · [激活感知权重量化](#node-awq) · [激活异常值与混合精度](#node-outlier) · [迁移量化难度](#node-smoothquant) · [历史键值量化](#node-kivi) · [稀疏剪枝与子网络](#node-pruning) · [一次性大模型剪枝](#node-wanda) · [模型容器与量化类型](#node-gguf) · [端侧运行与分层卸载](#node-edge) · [词项相关性评分](#node-bm25) · [稠密段落检索](#node-dpr) · [近似近邻与分层图](#node-hnsw) · [多向量后交互](#node-colbert) · [文档切块与上下文化](#node-chunk) · [假设文档检索](#node-hyde) · [混合检索与倒数排名融合](#node-rrf) · [交叉编码重排](#node-rerank) · [检索增强生成](#node-rag) · [检索增强预训练](#node-retro) · [按需检索与自我批评](#node-selfrag) · [检索纠错](#node-crag) · [图检索与全局摘要](#node-graphrag) · [检索增强分段评测](#node-ragas) · [从 GPT-J 到 GPT-NeoX](#node-neox) · [公开训练日志与多尺寸基座](#node-opt) · [多语协作训练](#node-bloom) · [网络语料与 Falcon](#node-falcon) · [开放训练全流程](#node-olmo) · [从 LLaMA 到 Llama 2](#node-llama) · [稠密大模型到原生多模态专家](#node-llama34) · [滑窗、混合专家与多模态](#node-mistral) · [研究成果到设备规格](#node-gemma) · [教材式数据与紧凑模型](#node-phi) · [小模型的训练配方](#node-smol) · [开放推理权重与消息格式](#node-gptoss) · [混合状态与潜在专家](#node-nemotron) · [企业检索与可私有部署的基座](#node-command) · [中文整词掩蔽](#node-chinesebert) · [从知识掩蔽到异构专家](#node-ernie) · [双语与中文开放基座](#node-bilingual) · [空白填充与对话工具](#node-glm) · [千问的多任务分化](#node-qwen) · [从 Qwen3-Next 到 Qwen4](#node-qnext) · [从读图到全模态与编程](#node-qwenbranch) · [从 DeepSeek LLM 到 V3.2](#node-deepseek) · [长上下文与能力整合](#node-deepseek4) · [稀疏读取与循环主干](#node-glm5) · [从优化器到并行任务](#node-kimi) · [长窗规格与任务成本](#node-kimi3) · [长历史的不同读法](#node-minimax) · [专家与多词元模块的统计口径](#node-hunyuan) · [视觉主干与思考档位](#node-step) · [从语言条件到镜头约束](#node-seedance) · [对话应用与基座](#node-chatgpt) · [技术报告与多模态输入](#node-gpt4) · [原生跨模态与交互延迟](#node-gpt4o) · [推理计算与工具结合](#node-oseries) · [应用层路由与自动选模](#node-gpt5) · [分档服务与持续工作](#node-astra) · [对话质量与规模路线](#node-palm) · [原生多模态与长窗口](#node-gemini) · [从生成到工具推理](#node-geminithink) · [按工作负载分档](#node-argon) · [判断型模型](#node-decisionmodel) · [从助手到多规格系列](#node-claude) · [电脑操作、混合推理与代码工具](#node-claudetools) · [技术任务与版本证据](#node-claudefront) · [开放基座与实时搜索的边界](#node-grokfamily) · [服务别名、协议与版本漂移](#node-service) · [先尝试再升级](#node-cascade) · [请求级模型路由](#node-routing) · [专用判别器与生成器协作](#node-specialist) · [组件消融与替换实验](#node-ablation) · [每份合格结果的总成本](#node-cost) · [缓存的经济账](#node-cacheeconomy) · [质量、延迟与帕累托前沿](#node-pareto) · [能耗、碳与系统边界](#node-energy) · [合成数据与反馈瓶颈](#node-feedbackloop) · [训练与使用成本的联合前沿](#node-budgetcurve) · [整段轨迹的可靠性](#node-trajectory) · [复核负担与净节省](#node-reviewtime) · [Transformer 架构](#node-transformer) · [查询、键和值](#node-qkv) · [Softmax 与对数分数](#node-softmax) · [缩放点积注意力](#node-attention) · [自注意力与交叉注意力](#node-selfattn) · [多头注意力](#node-heads) · [因果遮罩与填充遮罩](#node-mask) · [逐位置前馈网络](#node-ffn) · [绝对位置编码](#node-position) · [旋转位置编码](#node-rope) · [线性注意力偏置](#node-alibi) · [归一化位置与残差流](#node-prenorm) · [语言模型输出头](#node-lmhead) · [通用语言模型微调](#node-ulmfit) · [生成式预训练](#node-gpt1) · [双向掩码预训练](#node-bert) · [RoBERTa 的训练复查](#node-roberta) · [排列语言建模](#node-xlnet) · [去噪序列到序列](#node-bart) · [文本到文本与片段破坏](#node-t5) · [替换词元检测](#node-electra) · [因果语言建模](#node-clm) · [GPT-2 与零样本迁移](#node-gpt2) · [GPT-3 与上下文示范](#node-gpt3) · [上下文学习的机制](#node-icl) · [大语言模型](#node-llm) · [基础模型与下游适配](#node-foundation) · [混合去噪目标](#node-ul2) · [元学习与快速适配](#node-maml) · [原型网络](#node-proto) · [提示、模板与标签词](#node-prompt) · [示范内容与顺序敏感性](#node-demonstration) · [状态空间模型与 S4](#node-ssm) · [选择性状态空间](#node-mamba) · [状态空间对偶](#node-ssd) · [循环式加权读写](#node-rwkv) · [线性注意力](#node-linearattn) · [门控线性注意力](#node-gla) · [门控差量网络](#node-gateddelta) · [Kimi Linear 与 KDA](#node-kimi-linear) · [混合序列架构](#node-hybrid) · [共享层与循环深度](#node-loop) · [掩码扩散语言模型](#node-llada) · [分块文本扩散](#node-diffgem) · [函数调用与参数生成](#node-function) · [自监督工具学习](#node-toolformer) · [模型上下文协议](#node-mcp) · [跨智能体任务委托](#node-a2a) · [对比式图文预训练](#node-clip) · [视觉 Transformer](#node-vit) · [潜在扩散与稳定扩散](#node-ldm)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-proof"></a>
+
+### 22　数学推理与程序发现 · Proof & programs
+
+工程与求证　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/proof/logic)
+
+**机器提出了一条出人意料的规律，人怎样判断它是否真的成立？**
+
+提出猜想、翻译题意、寻找证明和独立检查是不同工作。证明助手让内核逐项验证形式推导，程序搜索则用执行、测试或等价性检查筛选候选。证据强度取决于检查覆盖的命题。
+
+> **例子**　程序给前一万个正整数都返回偶数。第 10001 个输入仍可能触发另一条分支。审查一条“对所有输入”的结论，要回到定义、边界条件和能涵盖所有情况的证明。
+
+**进展**　形式库和证明轨迹用于检索前提、训练搜索器。数学竞赛、矩阵算法与排序程序展示生成和验证的分工，自动形式化能否忠实保留原题仍是独立难题。
+
+**编者判断**　我会先审阅形式命题，再庆祝证明通过。若多加一个让假设永远无法满足的条件，推理器可以毫无瑕疵地证明一件毫无用处的事。
+
+**展望　2027–28**　若题意翻译成为主要瓶颈，给同一证明器一组人工审核后的命题，端到端正确率提升应大于把候选次数加倍。可分别报告译对率与条件证明率。
+
+**资料**　[854](#ref-logicmachine) · [857](#ref-resol) · [863](#ref-z3) · [1068](#ref-mathlib) · [1071](#ref-minif2f) · [1066](#ref-autoformal) · [1070](#ref-searchproof) · [1072](#ref-alphatensor) · [554](#ref-prover2)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1956 | 证明成为搜索任务 | 机器尝试组合已知命题寻找推导，启发式选择控制候选规模。 | [逻辑理论机](#node-logictheorist) | [854](#ref-logicmachine) |
+| 1965 | 统一部分推理步骤 | 把命题组织成适合归结的形式，自动证明器可以系统地寻找矛盾。 | [合一与归结](#node-resolution) | [857](#ref-resol) |
+| 2008 | 让多类约束协同求解 | 逻辑和算术等理论由专门模块处理，工程验证有了可复用的判定工具。 | [命题可满足性与理论求解](#node-smt) | [863](#ref-z3) |
+| 2019 | 共同建设可检查的数学库 | 形式化定义与引理可以被检索和复用，证明开始依赖明确版本的公共基础设施。 | [形式化数学库](#node-mathlib) | [1068](#ref-mathlib) |
+| 2021 | 从中间证明状态学习 | 训练样本可以包含目标、前提和局部步骤，为后续搜索提供更细的指导。 | [证明项与辅助训练任务](#node-prooftrace) | [1069](#ref-term) |
+| 2021 | 共用一批形式题目 | 跨证明系统的竞赛题基准便于比较，仍需检查版本、预算与题目泄漏。 | [跨系统形式证明评测](#node-minif2f) | [1071](#ref-minif2f) |
+| 2022 | 尝试翻译自然语言题目 | 生成器把叙述写成形式陈述，语义忠实度成为证明前的独立验收项。 | [自动形式化与语义核对](#node-autoformal) | [1066](#ref-autoformal) |
+| 2022 | 把算法发现写成游戏 | 候选矩阵分解可以被检查，搜索结果还需按具体硬件评估。 | [矩阵计算的算法搜索](#node-alphatensor) | [1072](#ref-alphatensor) |
+| 2023 | 让搜索器与证明环境交互 | 检索可用前提、尝试步骤、读回检查结果，形成可重复的实验接口。 | [证明环境与前提选择](#node-leandojo) | [1070](#ref-searchproof) |
+| 2024 | 用辅助构造推进证明 | 神经系统提出额外点线，符号引擎追踪能否推出目标结论。 | [神经符号几何推理](#node-geometry) | [017](#ref-geom) |
+| 2025 | 用可核验结果改进策略 | 形式证明环境为多步训练提供明确反馈，命题是否正确翻译仍须另查。 | [子目标分解与证明模型](#node-prover) | [554](#ref-prover2) |
+
+**领域概念**　[计算机辅助猜想](#node-conjecture) · [用预测引导数学直觉](#node-intuition) · [自动形式化与语义核对](#node-autoformal) · [形式化数学库](#node-mathlib) · [证明项与辅助训练任务](#node-prooftrace) · [证明环境与前提选择](#node-leandojo) · [跨系统形式证明评测](#node-minif2f) · [矩阵计算的算法搜索](#node-alphatensor) · [小规模排序的程序优化](#node-alphadev) · [搜索中的独立验收](#node-holdoutprog) · [代码与自然语言联合表示](#node-codebert) · [从规格到程序](#node-codex) · [中间填空训练](#node-fim) · [候选程序筛选与聚类](#node-alphacode) · [程序进化与自动评价](#node-evolve) · [形式语言与证明检查](#node-lean) · [神经符号几何推理](#node-geometry) · [形式环境中的证明搜索](#node-alphaproof) · [子目标分解与证明模型](#node-prover) · [一阶逻辑与量词](#node-predicate) · [合一与归结](#node-resolution) · [霍恩规则与逻辑编程](#node-logicprogram) · [中间计算草稿](#node-scratch) · [思维链提示](#node-cot) · [由简到繁的分解](#node-least) · [程序辅助推理](#node-pal) · [连续潜在推理](#node-coconut) · [可验证奖励强化学习](#node-rlvr) · [结果监督与结果奖励模型](#node-orm) · [过程奖励模型](#node-prm) · [用续写估计步骤价值](#node-rolloutscore) · [翻译与摘要重叠指标](#node-overlap) · [至少一次成功](#node-passk) · [重复可靠性](#node-passall) · [置信区间与配对重采样](#node-interval) · [逻辑理论机](#node-logictheorist) · [命题可满足性与理论求解](#node-smt) · [约束满足与弧一致性](#node-constraint) · [直接偏好优化](#node-dpo) · [组相对策略优化](#node-grpo) · [从 R1-Zero 到 R1](#node-r1) · [函数实现与隐藏测试](#node-humaneval) · [仓库级软件工程基准](#node-swe)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-science"></a>
+
+### 23　科学发现与预测 · AI for science
+
+工程与求证　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/science/worlds)
+
+**机器找到的规律，怎样从历史数据走到可检验的科学解释？**
+
+科学工作需要从观测中提出候选，用物理约束、独立数据或新实验筛除错误。数据驱动预测可以很有用，即便还没有辨明因果机制。一个吻合历史的公式也可能被下一次观测推翻。
+
+> **例子**　气象系统报明天下雨概率八成。单看明天晴或雨无法判断八成是否合理，要查看许多类似预报。若用于水库调度，还要单查极端降水是否总被压低。
+
+**进展**　神经算子和图网络加快高维场演化估计，混合模型把已知动力学和可学习过程接在一起。天文档案中的候选发现仍需后续观测和独立确认。
+
+**编者判断**　科学成果里最有价值的附页可能是“什么观测会让我放弃这条解释”。可失败的预测比一张漂亮的拟合曲线提供更多信息。
+
+**展望　2027–28**　若混合模型学到可迁移结构，留出陌生气候区和极端年份后，长程误差增长与守恒偏差应同步受控。只在常见天气上占优不能支持这一点。
+
+**资料**　[1079](#ref-numeric) · [1074](#ref-noisy) · [1077](#ref-sindy) · [1078](#ref-kepler) · [557](#ref-fno) · [559](#ref-gcast) · [1080](#ref-neuralgcm) · [562](#ref-gencast) · [564](#ref-astro)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1950 | 把天气写成可推进的方程 | 早期数值预报利用离散网格和动力学计算未来大气状态，为后来方法提供物理基线。 | [数值天气预报](#node-nwp) | [1079](#ref-numeric) |
+| 1950 | 给概率预报打分 | 天气事件是否发生只有两种结果，许多次预报却能检验一个概率是否说得恰当。 | [概率预报的平方误差](#node-brier) | [682](#ref-brier) |
+| 2007 | 检查整条预测分布 | 连续变量的评分同时考虑可能值的分散程度和位置，适合评价集合预报。 | [连续概率预报评分](#node-crps) | [1085](#ref-uncertainty) |
+| 2009 | 从测量中搜索简洁公式 | 候选表达式要同时面对数据吻合度和复杂性，给人留下能进一步检查的规律。 | [符号回归与公式发现](#node-symbolfit) | [1074](#ref-noisy) |
+| 2016 | 从候选项中筛动力学 | 稀疏回归尝试保留少量支配变化的项，结论受噪声和函数库限制。 | [稀疏动力系统辨识](#node-sindy) | [1077](#ref-sindy) |
+| 2017 | 从光变曲线找候选 | 学习器帮助筛选潜在凌星信号，天文解释还需排除其他可能来源。 | [凌星信号与候选筛选](#node-kepler) | [1078](#ref-kepler) |
+| 2019 | 把物理残差写进训练 | 数据误差和方程残差共同约束近似函数，多个目标之间仍要调节权重。 | [物理信息神经网络](#node-pinn) | [556](#ref-pinn) |
+| 2020 | 学习一类方程的解映射 | 频域算子在多组输入和解之间学习关系，让重复求解有机会加速。 | [神经算子](#node-fno) | [557](#ref-fno) |
+| 2023 | 在多尺度图上预报天气 | 用图网络交换全球不同尺度的信息，滚动预测未来多个时刻的大气变量。 | [全球天气场预测](#node-graphcast) | [559](#ref-gcast) |
+| 2024 | 结合动力学与学习组件 | 把可学习过程接入可微动力核心，短期天气与长期气候需要分别评估。 | [数值与神经混合气候模型](#node-neuralgcm) | [1080](#ref-neuralgcm) |
+| 2025 | 生成一组可能的未来 | 集合预测支持概率与风险决策，评估对象扩展到分布质量与极端事件。 | [概率天气与集合预报](#node-gencast) | [562](#ref-gencast) |
+| 2026 | 用工具重新检索旧观测 | 公开案例报告一项天体候选。找到值得复查的信号与完成正式确认仍是两个阶段。 | [候选发现与独立观测](#node-discovery) | [564](#ref-astro) |
+
+**领域概念**　[符号回归与公式发现](#node-symbolfit) · [稀疏动力系统辨识](#node-sindy) · [凌星信号与候选筛选](#node-kepler) · [数值天气预报](#node-nwp) · [资料同化与再分析](#node-era5) · [谱域学习与全球预报](#node-fourcast) · [数值与神经混合气候模型](#node-neuralgcm) · [统一天气预报对照](#node-weatherbench) · [连续概率预报评分](#node-crps) · [代码与自然语言联合表示](#node-codebert) · [从规格到程序](#node-codex) · [中间填空训练](#node-fim) · [候选程序筛选与聚类](#node-alphacode) · [程序进化与自动评价](#node-evolve) · [形式语言与证明检查](#node-lean) · [神经符号几何推理](#node-geometry) · [形式环境中的证明搜索](#node-alphaproof) · [子目标分解与证明模型](#node-prover) · [物理信息神经网络](#node-pinn) · [神经算子](#node-fno) · [时间序列基础模型](#node-timeseries) · [全球天气场预测](#node-graphcast) · [概率天气与集合预报](#node-gencast) · [候选发现与独立观测](#node-discovery) · [计算机辅助猜想](#node-conjecture) · [用预测引导数学直觉](#node-intuition) · [自动形式化与语义核对](#node-autoformal) · [动态模态分解](#node-dmd) · [概率动力学集成](#node-pets) · [潜在动力学与在线规划](#node-planet) · [辛普森悖论](#node-simpson) · [干预与后门调整](#node-do) · [潜在结果与个案反事实](#node-counterfactual) · [因果问题的分层检验](#node-cladder) · [随机变量与概率分布](#node-distribution) · [期望、方差与标准差](#node-expectation) · [协方差、相关与独立性](#node-covariance) · [样本、总体与估计误差](#node-samplingerror) · [符号主义、规则与搜索](#node-symbolic) · [遗传编程](#node-gpcode) · [卡尔曼滤波](#node-kalman) · [概率预报的平方误差](#node-brier) · [共形预测与预测集合](#node-conformal) · [分布漂移](#node-shift)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="field-evaluation"></a>
+
+### 24　评测、解释与验证 · Evaluation
+
+工程与求证　·　[双线对读](https://binary-1024.github.io/agent-evolution/ai/#parallel/evaluation/people)
+
+**看到“准确率提高了”，还需要追问哪些条件？**
+
+先定义被测对象和任务分布，再选择可观察证据和判分方法。重复运行估计波动，分组检查失效范围，解释实验追问哪些部件真正影响结果。涉及行动时，还要核对外部状态和副作用。
+
+> **例子**　一位助手连续五次修改同一份表格，一次结果正确。研究者可以说它曾找到解，用户却更在乎交付的那一份能否直接用。若改坏旁边的单元格，目标值正确仍应算失败。
+
+**进展**　从静态题库到动态试题、软件仓库、桌面操作和实机恢复，评测越来越依赖环境快照、可重放记录与判分器本身的质量。主观任务还要审计裁判偏好。
+
+**编者判断**　我会先写出一句容易被系统钻空子的成功定义，再设计能把它推翻的反例。没有这一步，排行榜可能奖励的是题目里最容易取巧的部分。
+
+**展望　2027–28**　若任务型评测更接近真实交付，控制使用人群与成本之后，它对上线返工率和人工接管率的预测应好于单轮均分。
+
+**资料**　[013](#ref-aihist) · [682](#ref-brier) · [072](#ref-cv) · [649](#ref-bleu) · [651](#ref-tau) · [664](#ref-swe) · [635](#ref-osworld) · [669](#ref-metr) · [676](#ref-blind) · [542](#ref-gemgo)
+
+| 年份 | 转折 | 缘由 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1950 | 把问题转成可观察行为 | 图灵用模仿游戏讨论可观察证据，也让观察者与提问方式成为实验条件。 | [模仿游戏与行为测试](#node-turing) | [013](#ref-aihist) |
+| 1950 | 让概率承担代价 | 同样猜对多数情况，过度自信的错误仍可承受更高损失。 | [概率预报的平方误差](#node-brier) | [682](#ref-brier) |
+| 1974 | 轮换样本做外部检查 | 独立验证开始成为比较预测规则的基本手段，切分方式决定考验哪种泛化。 | [交叉验证](#node-cv) | [072](#ref-cv) |
+| 1979 | 给估计结果标出波动 | 重采样方法让研究者用已有样本近似估计量的变动范围。 | [置信区间与配对重采样](#node-interval) | [652](#ref-boot) |
+| 2002 | 把机器翻译变成可批量比较的分数 | BLEU 使语料级对照更便宜，合格译文也可能使用完全不同的措辞。 | [翻译与摘要重叠指标](#node-overlap) | [649](#ref-bleu) |
+| 2016 | 用局部扰动探查判断 | 观察输入附近的预测变化，拟合容易阅读的近似，解释范围受采样影响。 | [局部替身解释](#node-lime) | [690](#ref-lime) |
+| 2018 | 从一项语言任务走向一组任务 | 共同基准同时检验句子关系、判断和分类等能力，综合分仍要回到分项看。 | [通用语言理解套件](#node-glue) | [654](#ref-glue) |
+| 2021 | 分开一次成功与多次覆盖 | 程序可用测试执行，生成多个候选后有无解和能否选中解开始分开报告。 | [至少一次成功](#node-passk) | [544](#ref-code) |
+| 2023 | 把整座代码库带进考场 | 系统要从问题描述走到通过测试的修改，定位与跨文件依赖进入任务。 | [仓库级软件工程基准](#node-swe) | [664](#ref-swe) |
+| 2024 | 在实际界面核对结果 | 操作过程留在可执行环境里，文字声称完成不能替代对最终状态的检查。 | [真实界面与长任务](#node-osworld) | [635](#ref-osworld) |
+| 2025 | 按人类任务时长刻画难度 | 研究成功机会随工作规模如何变化，人类完成时间与系统运行时间需分开。 | [任务时间跨度](#node-horizon) | [669](#ref-metr) |
+| 2026 | 把题库隔离也纳入设计 | 双盲试点关注模型方和出题方能接触哪些材料，评测治理本身变得可检查。 | [双盲评测与题库隔离](#node-blind) | [676](#ref-blind) |
+
+**领域概念**　[翻译与摘要重叠指标](#node-overlap) · [至少一次成功](#node-passk) · [重复可靠性](#node-passall) · [置信区间与配对重采样](#node-interval) · [通用语言理解套件](#node-glue) · [多学科知识与理解](#node-mmlu) · [中文与本土知识评测](#node-chinesebench) · [专家难题与前沿饱和](#node-expertbench) · [少样本抽象归纳](#node-arc) · [函数实现与隐藏测试](#node-humaneval) · [仓库级软件工程基准](#node-swe) · [真实界面与长任务](#node-osworld) · [职业工作样本评测](#node-gdpval) · [任务时间跨度](#node-horizon) · [匿名对战与人类偏好](#node-arena) · [大模型裁判与位置偏差](#node-judge) · [滚动新题与时间切分](#node-livebench) · [双盲评测与题库隔离](#node-blind) · [幻觉与无依据补全](#node-hallucination) · [流行误解与真实问答](#node-truthful) · [原子事实核查](#node-factscore) · [迎合与错误前提](#node-sycophancy) · [概率校准与可靠性图](#node-calibration) · [概率预报的平方误差](#node-brier) · [模型自评与可答性](#node-selfeval) · [语义熵与生成分歧](#node-sementropy) · [选择性预测与风险覆盖曲线](#node-selective) · [共形预测与预测集合](#node-conformal) · [黑盒一致性核查](#node-selfcheck) · [外部核验与纠错净收益](#node-verification) · [局部替身解释](#node-lime) · [特征贡献分摊](#node-shap) · [积分梯度](#node-ig) · [线性探针与信息可读性](#node-probe) · [逐层词表透镜](#node-lens) · [注意力权重与解释边界](#node-attnexp) · [归纳头与模式续写](#node-induction) · [激活替换与因果定位](#node-patch) · [回路追踪与归因图](#node-circuit) · [特征叠加与多义单元](#node-superposition) · [稀疏自编码器](#node-sae) · [激活方向与行为干预](#node-steer) · [模型差异与交叉编码器](#node-diffmodel) · [自然语言自编码器](#node-nla) · [候选全局工作空间](#node-workspace) · [模型卡与适用范围](#node-modelcard) · [数据说明与来源记录](#node-datasheet) · [开放权重与开源定义](#node-open) · [内容来源与凭证](#node-provenance) · [生成文本水印](#node-watermark) · [训练记忆与泛化](#node-memorize) · [联邦学习与本地更新](#node-fed) · [差分隐私与组合](#node-dp) · [差分隐私训练](#node-dpsgd) · [机器遗忘与删除验证](#node-unlearning) · [指令层级与不可信资料](#node-hierarchyinst) · [社会偏差与群体差异](#node-biasbench) · [合理拒绝与过度拒绝](#node-refusal) · [有效人工监督](#node-oversight) · [安全论证与上线证据](#node-safetycase) · [先尝试再升级](#node-cascade) · [请求级模型路由](#node-routing) · [专用判别器与生成器协作](#node-specialist) · [组件消融与替换实验](#node-ablation) · [每份合格结果的总成本](#node-cost) · [缓存的经济账](#node-cacheeconomy) · [质量、延迟与帕累托前沿](#node-pareto) · [能耗、碳与系统边界](#node-energy) · [合成数据与反馈瓶颈](#node-feedbackloop) · [训练与使用成本的联合前沿](#node-budgetcurve) · [整段轨迹的可靠性](#node-trajectory) · [复核负担与净节省](#node-reviewtime) · [训练、验证与测试](#node-split) · [交叉验证](#node-cv) · [数据泄漏](#node-leakage) · [分布漂移](#node-shift) · [偏差与方差](#node-bias) · [岭回归与 L2 正则](#node-ridge) · [Lasso 与 L1 正则](#node-lasso) · [提前停止与数据增强](#node-early) · [容量与 VC 维](#node-vc) · [双下降](#node-double) · [延迟泛化](#node-grok) · [因果效应与混杂](#node-causal) · [混淆矩阵与准确率](#node-confusion) · [精确率、召回率与 F1](#node-precision) · [阈值、ROC 与精确率召回曲线](#node-roc) · [宏平均与微平均](#node-macro) · [平方、绝对值与稳健损失](#node-regloss) · [分布强化学习](#node-distributional) · [风险敏感决策](#node-tailrisk) · [异策略评估与双重稳健估计](#node-ope) · [重训波动与跨任务汇总](#node-rlstats) · [视觉问答与成对换图](#node-vqa) · [可控场景与组合推理](#node-clevr) · [双图双句组合测试](#node-winoground) · [从图像先验学习运动](#node-videoldm) · [视频质量分项测量](#node-vbench) · [物理常识与视频检验](#node-videophy) · [交叉注意力与提示编辑](#node-promptedit) · [按自然语言编辑图片](#node-instructpix) · [图像提示适配器](#node-ipadapter) · [感知距离](#node-lpips) · [图像集合的分布距离](#node-fid) · [可验证奖励强化学习](#node-rlvr) · [结果监督与结果奖励模型](#node-orm) · [过程奖励模型](#node-prm) · [用续写估计步骤价值](#node-rolloutscore) · [机会均等与错误率](#node-equalopp) · [交叉群体与切片审计](#node-intersection) · [端到端算法审计](#node-audit) · [模仿游戏与行为测试](#node-turing) · [可检查的指令约束](#node-ifeval) · [有效上下文测量](#node-ruler) · [训练与评测污染](#node-contamination) · [检索增强分段评测](#node-ragas) · [实机评测与恢复能力](#node-robotcheck) · [交互式家务与状态验收](#node-behaviorbench) · [跨系统形式证明评测](#node-minif2f) · [统一天气预报对照](#node-weatherbench) · [连续概率预报评分](#node-crps) · [用动态对局评测策略](#node-textarena) · [因果问题的分层检验](#node-cladder)
+
+[返回领域索引](#fields)　·　[返回总目录](#contents)
+
+<a id="crossings"></a>
+
+## 交汇案例
+
+[把红杯递给我](#cross-cup)　·　[别把“不”翻译晚了](#cross-meeting)　·　[只把这把伞换成黄色](#cross-umbrella)　·　[影片里的球会按指令转向吗](#cross-screen)　·　[蜂群如何找到新出口](#cross-swarm)　·　[明天下雨八成，要停赛吗](#cross-rain)　·　[机器证明了原来的题吗](#cross-proofreader)　·　[棋手为什么还要现场计算](#cross-board)　·　[为什么榜首没有通过试用](#cross-release)　·　[导航建议让所有人更慢了](#cross-detour)　·　[让导览员看懂旧照片](#cross-museum)　·　[会过测试的程序真的更快吗](#cross-benchtest)
+
+<a id="cross-cup"></a>
+
+### 01　把红杯递给我
+
+**一句六个字的请求，为什么会把几十年的研究放到一张桌上？**
+
+“红杯”划定目标，“递给我”还指定了终点与交接。听懂话、认出物体、估计空间关系之后，机器人要选一条能到达的路径，在抓取和交付时连续感知受力。任何一步都可能迫使前面的判断重做。
+
+> **例子**　把红杯和白杯交换位置，在机器人伸手时把接收的手缩回。前一处变化检查它跟的是颜色还是旧坐标，后一处检查它在等人接稳还是按预定秒数松手。
+
+**进展**　视觉语言动作模型能借用图文经验，触觉表征和动作分块补充接触与执行。实机测试仍需记录对象位置、碰撞、接管、重试及物体最后归属。
+
+**编者判断**　在这项任务里，最后几厘米值得单独计分。碰到正确的杯子、把它举起来、让对方接稳是三个不同的成功条件。
+
+**展望　2027–28**　把接收时刻随机推迟一至三秒，若系统真在利用接触反馈，误释放率应保持较低。再遮住杯柄，便能检查它是否知道何时需要重新观察。
+
+**资料**　[914](#ref-semrole) · [935](#ref-glip) · [131](#ref-sam) · [983](#ref-stereo2) · [1018](#ref-servo) · [1019](#ref-force) · [532](#ref-rt2) · [542](#ref-gemgo)
+
+**核心概念**　[视觉语言动作模型](#node-rt2)
+
+**读懂谁给谁**　[自然语言处理](#field-language) · [语义角色标注](#node-srl)
+
+把动作、物品和接收者分开。若改成“把我的杯子递给她”，代词指向也要随之改变。
+
+**把词落到画面**　[多模态学习](#field-multimodal) · [开放词汇检测与短语定位](#node-opendet)
+
+用“红杯”去找相符的局部候选。若有两只都符合，就需要更多指代线索。
+
+**沿边缘分出目标**　[计算机视觉](#field-vision) · [可提示分割](#node-sam)
+
+依据框或点取出杯身，排除邻近的桌布。可见轮廓仍不等于可抓的位置。
+
+**把像素换成距离**　[三维视觉与空间智能](#field-spatial) · [双目视差与三角测量](#node-stereo)
+
+用双目对应和标定估计深度，再把相机坐标变到机械臂能够使用的坐标系。
+
+**为手臂找路**　[搜索、规划与决策](#field-planning) · [快速扩展随机树](#node-rrt)
+
+在关节空间寻找绕开桌边和花瓶的路径，连同肘部和夹爪一起检查碰撞。
+
+**等对方接稳**　[具身智能与机器人](#field-embodied) · [位置与力混合控制](#node-hybridforce)
+
+把靠近目标的运动与接触方向的受力分开处理，结合承重变化决定能否释放。
+
+**核实交付结果**　[评测、解释与验证](#field-evaluation) · [实机评测与恢复能力](#node-robotcheck)
+
+记录拿错、洒出、过早松手、恢复和接管。只看最后一帧会漏掉中间掉落再捡起的过程。
+
+[返回案例索引](#crossings)　·　[返回总目录](#contents)
+
+<a id="cross-meeting"></a>
+
+### 02　别把“不”翻译晚了
+
+**会议上两人同时开口，哪一句才是最终决定？**
+
+同传需要在听到完整语义之前开始组织译文。声源分离、发言归属、语序转换与输出节奏共同影响听众得到的结论。延迟越低，可用来消歧的后文通常越少。
+
+> **例子**　甲说“周五可以”，乙插话“周五不可以，周四可以”。让两人轮换座位，再加入一段轻微回声。若纪要仍把周五写成一致同意，回听原始时间点便能追到出错阶段。
+
+**进展**　多语语音翻译可以缩短中间处理链，全双工交互还允许助手在输出时接收新信息。字幕能撤回，已经播出的语音需要明确更正。
+
+**编者判断**　我会按关键事件测量纠正延迟。漏掉否定词后两秒才改口，与一开始多等半秒给出正确答案，对听众的影响完全不同。
+
+**展望　2027–28**　若新系统更会控制话轮，在相同播报延迟下，交叠语音里的错误归属和未经纠正的否定反转应同时减少。
+
+**资料**　[927](#ref-deepcluster) · [928](#ref-eend) · [264](#ref-nllb) · [524](#ref-seamless) · [526](#ref-moshi) · [529](#ref-gemduo)
+
+**核心概念**　[多语种语音互译](#node-seamless)
+
+**辨明发言人**　[语音与听觉](#field-audio) · [说话人分段与重叠检测](#node-diarization)
+
+给每一段标出活跃的说话人，允许两条语音在同一时刻重叠。
+
+**在两种语序之间转换**　[自然语言处理](#field-language) · [编码器与解码器](#node-seq2seq)
+
+译文不必和原文等长。提出一版译文时，要知道原句末尾是否还可能改写结论。
+
+**听见临时改口**　[多模态学习](#field-multimodal) · [视听全双工与话轮管理](#node-duplex)
+
+结合持续输入的声音和画面判断谁在插话，决定暂停、继续或撤回上一句。
+
+**决定何时打断**　[认知、人机协作与治理](#field-people) · [混合主动权](#node-initiative)
+
+轻微附和可以放过，涉及时间或否定的纠正应让听众知道上一版已失效。
+
+**检查文字分数漏掉什么**　[评测、解释与验证](#field-evaluation) · [翻译与摘要重叠指标](#node-overlap)
+
+把自动译文与参考译文比对，再单列日期、否定和说话人。很高的词组重合也能掩盖一次立场颠倒。
+
+[返回案例索引](#crossings)　·　[返回总目录](#contents)
+
+<a id="cross-umbrella"></a>
+
+### 03　只把这把伞换成黄色
+
+**编辑一张照片时，怎样同时遵守要改和不要改的要求？**
+
+编辑指令包含对象、属性和隐含的保护范围。区域定位确定要动的部分，生成先验补出新的纹理与光照，局部与全局比较检查附带改动。几种检查各自有盲区。
+
+> **例子**　两把蓝伞同时出镜，右边的伞压在左边人物的脸前。要求只改右伞颜色。把照片镜像后仍说“右边”，目标应该换成另一把。重做五次，观察人脸、商标和背景是否慢慢漂移。
+
+**进展**　结构条件、参考图适配与指令编辑能分别约束布局、风格与操作。感知距离有助检查整体改动，但小字和身份特征仍需专门复核。
+
+**编者判断**　准确改色与保护原图应各有门槛。一次醒目的成功不能抵消对受保护区域的破坏，尤其在档案、设计稿和商品照片中。
+
+**展望　2027–28**　若边界控制确实改进，缩细伞骨、加入透明伞面后，前景达标率与背景保留率的落差应缩小。
+
+**资料**　[131](#ref-sam) · [935](#ref-glip) · [962](#ref-instructpix) · [499](#ref-controlnet) · [963](#ref-ipadapter) · [964](#ref-lpips)
+
+**核心概念**　[按自然语言编辑图片](#node-instructpix)
+
+**选对右边那把**　[多模态学习](#field-multimodal) · [开放词汇检测与短语定位](#node-opendet)
+
+把相对方位和物品类别一起用于定位，防止只响应“伞”这一个名词。
+
+**区分挨在一起的实例**　[计算机视觉](#field-vision) · [实例分割与区域对齐](#node-maskrcnn)
+
+将两把同类物品拆成不同掩码，重叠处还要分清谁遮住了谁。
+
+**只补指定区域**　[图像生成与编辑](#field-images) · [局部重绘与图生图](#node-inpaint)
+
+给出可修改范围与周围上下文，利用原图保留边缘照明和阴影。
+
+**逐步形成新纹理**　[神经网络与深度学习](#field-neural) · [去噪扩散概率模型](#node-ddpm)
+
+条件去噪提供一种可行的生成过程，约束不足时也可能重画形状。
+
+**检查旁边的人脸**　[评测、解释与验证](#field-evaluation) · [感知距离](#node-lpips)
+
+在保护区域比较修改前后的感知特征，并另查文字、身份等不能容忍漂移的细节。
+
+[返回案例索引](#crossings)　·　[返回总目录](#contents)
+
+<a id="cross-screen"></a>
+
+### 04　影片里的球会按指令转向吗
+
+**一段流畅的视频离可操纵的世界还差什么？**
+
+视频模型可以延续常见运动，交互系统还必须让不同动作产生可区分的后果。对同一个初始场景分叉重放，才能把动作响应、物体恒常与画面质量拆开。
+
+> **例子**　让球在桌面向前滚，分别不碰、轻推向左和放一块挡板。随后让球钻进纸箱，从另一头出来。若三段都走同一条漂亮弧线，控制信号就没有真正改变未来。
+
+**进展**　可交互生成让人持续输入行动，潜在预测模型则试图避开完整渲染。物理常识测试开始追问物体是否凭空出现、消失或穿过障碍。
+
+**编者判断**　视频像真的可以由常见画面统计支持。用于决策时还要问，未选动作的后果是否具有可信的差异，以及模型能记住多少看不见的状态。
+
+**展望　2027–28**　若模型学到更稳定的动作后果，固定起点并逐步增大推力，短时位移响应应在合理范围内有序变化。延长遮挡后，再检查这种趋势是否保留。
+
+**资料**　[971](#ref-cotrack) · [980](#ref-physicsbench) · [247](#ref-genie) · [248](#ref-genie3) · [246](#ref-vjepa) · [1029](#ref-simulator)
+
+**核心概念**　[可交互视频世界](#node-interactive)
+
+**记住同一只球**　[视频理解与生成](#field-video) · [联合点跟踪](#node-cotracker)
+
+沿多帧追踪球面上的点，记录何时被遮住、何时重新出现。
+
+**排除相机移动**　[三维视觉与空间智能](#field-spatial) · [运动恢复结构](#node-sfm)
+
+利用静态背景恢复相机运动，区分画面平移与球在桌上的实际位移。
+
+**准备可复查的对照**　[仿真与世界模型](#field-worlds) · [接触动力学与物理引擎](#node-mujoco)
+
+用明确的摩擦和接触参数生成参考轨迹，改变一个条件并保持其他设置一致。
+
+**检查能否据此行动**　[强化学习](#field-rl) · [有模型与无模型方法](#node-modelbased)
+
+让策略按预测选择推力，再用独立环境检验是否更接近目标。
+
+**逐项记录物理失误**　[评测、解释与验证](#field-evaluation) · [物理常识与视频检验](#node-videophy)
+
+把碰撞、遮挡和形变单独记分，不让流畅度遮住穿模或身份跳变。
+
+[返回案例索引](#crossings)　·　[返回总目录](#contents)
+
+<a id="cross-swarm"></a>
+
+### 05　蜂群如何找到新出口
+
+**二十个成员同时出发，为什么反而可能比一个探路者更慢？**
+
+群体能共享局部线索，任务系统可以显式派单，策略学习则尝试从历史表现改进协调。把它们放进同一张地图，才能看出路线来自哪里、遇到冲突谁来让路、旧线索怎样失效。
+
+> **例子**　虚拟展馆有两扇出口。前半程东门最快，中途临时关闭。对照三组行人，一组跟着邻居，一组按会消退的路标选择，一组听中央协调员。记录何时最后一个人离开，以及重复探路次数。
+
+**进展**　群体智能研究局部通信与适应，代理框架可以显式交接任务，学习式协调者还会决定是否增派成员。三类做法能相互借用，单凭“蜂群”这个名字不能认定实际机制。
+
+**编者判断**　先拿走全局通讯，再让一条消息过期，最能看出系统的依赖。成员数翻倍若只复制同一条旧消息，更多并行反而会放大拥堵。
+
+**展望　2027–28**　若局部痕迹的衰减速度与环境变化相称，封门后的恢复时间应更短。若出口始终不变，过快衰减反而会增大重复探索的成本。
+
+**资料**　[645](#ref-boids) · [906](#ref-ants) · [1048](#ref-contractnet) · [226](#ref-marl) · [646](#ref-swarm) · [648](#ref-k25)
+
+**核心概念**　[蜂群、交接与并行编排](#node-swarm)
+
+**把经验留在路上**　[进化计算与群体智能](#field-evolution) · [蚁群优化](#node-aco)
+
+每条候选路线按表现留下痕迹，让旧痕迹逐渐淡去，给新出口留出被发现的机会。
+
+**把探路任务分开**　[博弈、激励与机制](#field-games) · [合同网与任务分配](#node-contractnet)
+
+在有协调者的一组里发布任务，成员按距离、能力与负载报出能否承担。
+
+**决定何时增派成员**　[智能体与协作](#field-agents) · [并行智能体强化学习](#node-parl)
+
+比较一次大规模派出和根据返回情况逐步增派，记录总工作量与最慢路径。
+
+**训练时看到全局**　[强化学习](#field-rl) · [集中训练、分散执行](#node-ctde)
+
+用全局状态评估分工，执行时只给每个成员允许看到的局部信息。
+
+**算一条事后基线**　[搜索、规划与决策](#field-planning) · [按累计代价扩展](#node-dijk)
+
+在完整地图上算出已知封门后的最短距离，用来估计多走的代价。基线并没有替现场成员提前获知变化。
+
+[返回案例索引](#crossings)　·　[返回总目录](#contents)
+
+<a id="cross-rain"></a>
+
+### 06　明天下雨八成，要停赛吗
+
+**一条概率预报，如何变成一项可以解释的公共决定？**
+
+天气预测产生对未来的分布，决策还要知道哪种天气足以中断活动、改期要付出多少代价。若预报说的是全市任意地点小雨，赛场真正关心的却是两小时内的强雷暴，两者不能直接替换。
+
+> **例子**　假设目标事件已定义清楚，提前改期固定损失两万元，照常举行遇到目标事件损失十万元，其他情况忽略。在只看期望损失的简化条件下，分界是两成。现实还需服从安全规则。
+
+**进展**　集合预报能呈现多种路径，混合物理模型在更长时间尺度接受检验。概率评分、地区校准与行动收益给同一份预报提供三种读法。
+
+**编者判断**　一场没下雨的比赛不足以证明改期错了。应把决策当时掌握的概率、规则与成本存下来，按一批事件复盘。
+
+**展望　2027–28**　若更细的本地校准有价值，在跨年份留出的赛事上，用同一决策规则应降低平均损失。极端情形里的漏报也不能增加。
+
+**资料**　[1079](#ref-numeric) · [1080](#ref-neuralgcm) · [562](#ref-gencast) · [682](#ref-brier) · [1085](#ref-uncertainty) · [1083](#ref-benchweather)
+
+**核心概念**　[概率天气与集合预报](#node-gencast)
+
+**从当前大气状态出发**　[科学发现与预测](#field-science) · [数值天气预报](#node-nwp)
+
+用动力学推进未来状态，提供数据驱动预测可以比较的物理参照。
+
+**学习难以显式解析的过程**　[仿真与世界模型](#field-worlds) · [数值与神经混合气候模型](#node-neuralgcm)
+
+将可学习部分接入物理动力学，分别检查短期预报和长期统计是否可信。
+
+**复查八成意味着什么**　[概率推断与因果](#field-inference) · [概率预报的平方误差](#node-brier)
+
+保存历史上同等概率的事件，看实际频率与概率差多远，再用全样本分数检查综合误差。
+
+**把概率接到损失**　[数学、信息与计算](#field-math) · [期望、方差与标准差](#node-expectation)
+
+列出每个选择在不同天气下的代价，按对应概率加权比较。
+
+**检查整条降水分布**　[评测、解释与验证](#field-evaluation) · [连续概率预报评分](#node-crps)
+
+若模型提供的是降水量集合，就不要只验收会不会下雨。把预测分布和实测雨量在一系列阈值上比较。
+
+[返回案例索引](#crossings)　·　[返回总目录](#contents)
+
+<a id="cross-proofreader"></a>
+
+### 07　机器证明了原来的题吗
+
+**一个验证器同意的证明，为什么仍可能答非所问？**
+
+自然语言先变成形式命题，搜索器借助库中引理推进目标，检查器判断每一步是否合法。命题有没有遗漏边界、引用有没有暗含更强条件，必须另做核对。
+
+> **例子**　原题说“每个整数的平方非负”，系统翻成了“每个正整数的平方为正”。后者可以被正确证明，却跳过零和负数。把零列为必须被命题覆盖的输入，即可发现翻译范围缩小。
+
+**进展**　形式库检索、证明状态学习和以验证结果训练的生成器正在结合。公开基准多从已经写好的形式题开始，端到端流程还需要为题意保存独立证据。
+
+**编者判断**　最廉价的一关常是先试着用几个特例反驳译文。它不能替代证明，却能及早发现量词方向、定义域和等号的变化。
+
+**展望　2027–28**　若引入双向题意核对，故意替换“所有”和“存在”或删去边界值时，错题通过率应显著降低，原题通过率仍应接近原水平。
+
+**资料**　[857](#ref-resol) · [1068](#ref-mathlib) · [1071](#ref-minif2f) · [1066](#ref-autoformal) · [1070](#ref-searchproof) · [554](#ref-prover2)
+
+**核心概念**　[自动形式化与语义核对](#node-autoformal)
+
+**比较断言强弱**　[自然语言处理](#field-language) · [自然语言推断](#node-nli)
+
+用自然语言复述形式式子，分别问原题能否推出复述、复述能否推出原题，标记需要人工审阅的差异。
+
+**写清量词与范围**　[符号推理与知识](#field-logic) · [一阶逻辑与量词](#node-predicate)
+
+分开定义对象类型、前提和结论，逐个确认零、空集等边界是否应被包括。
+
+**在形式环境推进**　[数学推理与程序发现](#field-proof) · [证明环境与前提选择](#node-leandojo)
+
+让候选步骤只使用当前允许的前提，读取剩余目标直到证明完成。
+
+**把检查结果用作反馈**　[强化学习](#field-rl) · [可验证奖励强化学习](#node-rlvr)
+
+训练生成策略时可利用通过与否，但这个反馈只覆盖交给检查器的陈述。
+
+**分开报告两段成绩**　[评测、解释与验证](#field-evaluation) · [跨系统形式证明评测](#node-minif2f)
+
+在已有形式题上测证明能力，再用原始文字题单测翻译与证明整条链。
+
+[返回案例索引](#crossings)　·　[返回总目录](#contents)
+
+<a id="cross-board"></a>
+
+### 08　棋手为什么还要现场计算
+
+**网络已经学会估计胜负，搜索还多出了什么？**
+
+策略给出值得检查的着法，价值估计对未下完的局面打分，树搜索把有限试算分配给能改变决定的分支。系统还要考虑对手会怎样选择，以及多算一次要花多久。
+
+> **例子**　一手棋能立刻吃掉对方的子，却在三步后让自己的后方暴露。固定同一张棋盘和同一份网络，分别给十次、一百次模拟，比较是否更常发现关键反击。
+
+**进展**　从专家棋谱和自我对弈，到学习搜索所需的内部转移，研究者逐渐改变需要预先交给程序的知识。不完全信息博弈还要避免行动泄露自己的底牌。
+
+**编者判断**　公开胜率时应附上对手、先后手和思考预算。同一模型算得更久取得的收益，不能全部记为训练改进。
+
+**展望　2027–28**　如果学习的先验确实减少搜索浪费，在同样的目标胜率下，应少展开大量无关分支。换到罕见残局后能否保住优势，是更强的检验。
+
+**资料**　[867](#ref-shannonchess) · [235](#ref-mcts) · [236](#ref-alphago) · [239](#ref-alphagozero) · [240](#ref-muzero) · [1045](#ref-libratus)
+
+**核心概念**　[AlphaGo](#node-alphago)
+
+**把反击纳入选择**　[博弈、激励与机制](#field-games) · [极小化极大与逆向归纳](#node-minimaxgame)
+
+即使眼前分数很高，也要检查对手选择不利回应后会留下什么局面。
+
+**读取局部棋形**　[神经网络与深度学习](#field-neural) · [卷积与权重共享](#node-conv)
+
+相似局部结构可以共享计算，整盘胜负还依赖跨区域关系。
+
+**安排有限次试算**　[搜索、规划与决策](#field-planning) · [蒙特卡洛树搜索](#node-mcts)
+
+试走、估值、回传结果，反复平衡热门选择与尚未探索的机会。
+
+**让搜索经验返回训练**　[强化学习](#field-rl) · [AlphaGo Zero 与 AlphaZero](#node-alphazero)
+
+从自我对弈中取得搜索产生的动作分布与最终结果，供下一轮策略和价值学习。
+
+**研究能否学会内部转移**　[仿真与世界模型](#field-worlds) · [MuZero](#node-muzero)
+
+换用学习得到的模型再搜索，观察哪些局面会因多步预测偏差而选错行动。
+
+[返回案例索引](#crossings)　·　[返回总目录](#contents)
+
+<a id="cross-release"></a>
+
+### 09　为什么榜首没有通过试用
+
+**分数更高的系统，怎样会让团队每天晚一小时下班？**
+
+上线后的单位是一次合格交付。数据分布改变、长请求挤占服务、证据遗漏和人工复核都能改变实际收益。离线能力、服务能力与人的工作量应沿着同一批任务一起测。
+
+> **例子**　旧系统每天做一百份摘要，九十份可直接用。新系统多做对三份，却要求每份额外核对一分钟，合计多了一百分钟。若省下的三次返工每次二十分钟，净负担仍增加四十分钟。
+
+**进展**　长任务评测、动态预算和监督研究开始量化任务耗时与人工成本。缓存、路由和检索配置都会改变实测结果，即使模型权重完全相同。
+
+**编者判断**　把“省下的分钟”算到最后一次修改结束，保留失败和超时。本来被发回重写的工作若从统计中消失，越难用的系统反而可能越快。
+
+**展望　2027–28**　若改进来自更好的任务分流，按难度分层重复试用后，简单任务的尾部等待应下降，困难任务的一次合格率也应提高。
+
+**资料**　[071](#ref-wild) · [579](#ref-vllm) · [834](#ref-routellm) · [669](#ref-metr) · [738](#ref-ohuman) · [651](#ref-tau)
+
+**核心概念**　[训练与使用成本的联合前沿](#node-budgetcurve)
+
+**检查题目变没变**　[机器学习](#field-learning) · [分布漂移](#node-shift)
+
+按时间、来源和难度比较测试材料与真实请求，单列旧题库几乎没有的长文。
+
+**决定请求去哪里**　[基础模型与系统工程](#field-engineering) · [请求级模型路由](#node-routing)
+
+让轻任务走成本较低的路径，把需要深度检查的部分交给更强的系统。
+
+**重放失败过程**　[智能体与协作](#field-agents) · [执行框架与恢复](#node-harness)
+
+记录工具、重试、停止条件和外部结果，区分模型答错与执行环节失败。
+
+**量出人实际花的时间**　[认知、人机协作与治理](#field-people) · [有效人工监督](#node-oversight)
+
+从查看证据到做出修正全程计时，同时抽样检查被人放过的错误。
+
+**检查反复使用的可靠性**　[评测、解释与验证](#field-evaluation) · [重复可靠性](#node-passall)
+
+在相同条件下要求多次独立尝试都通过，和允许挑最好一次的结果并列报告。
+
+[返回案例索引](#crossings)　·　[返回总目录](#contents)
+
+<a id="cross-detour"></a>
+
+### 10　导航建议让所有人更慢了
+
+**一条准确预测“哪条路最快”的建议，为什么可能在发出去时就过期？**
+
+路况来自过去的行车选择，推荐本身会改变流量。预测系统、驾驶者和道路容量形成反馈，个体节省的时间可能由其他人承担。评估应比较干预后整张路网的表现。
+
+> **例子**　两条路平时分别需要十分钟和十二分钟。所有司机同时收到快两分钟的建议，第一条路开始排队。拿昨天的十分钟当作今天改道后的真实耗时，漏掉了大家一起行动带来的变化。
+
+**进展**　时序预测、路径搜索和交通分流可以分别做得很好。接入真实决策后，仍需处理反馈数据的偏差、临时事件与不同人群获得服务的差异。
+
+**编者判断**　把历史路况当成固定地图回放，只能检验在原有选择下的预测。要验证推荐，需要显式模拟其他人的回应，或在适当范围比较不同分流方案。
+
+**展望　2027–28**　若负载感知的分流优于全量推荐最短路径，逐渐增加使用比例时，全网总等待应更慢上升，周边低流量道路的极端拥堵也不能被平均值盖住。
+
+**资料**　[864](#ref-dijkstra) · [1040](#ref-nash) · [894](#ref-dagcausal) · [1034](#ref-plannet) · [071](#ref-wild)
+
+**核心概念**　[潜在结果与个案反事实](#node-counterfactual)
+
+**求当前代价下的快路**　[搜索、规划与决策](#field-planning) · [按累计代价扩展](#node-dijk)
+
+在一张权重固定的路网中给出最短时路线，明确这个快照对应的时间。
+
+**估计不同路段的耗时**　[机器学习](#field-learning) · [装袋与随机森林](#node-forest)
+
+从历史上的天气、时段和流量拟合通行时间，标注缺乏历史经验的拥挤状态。
+
+**考虑别人也会改道**　[博弈、激励与机制](#field-games) · [纳什均衡](#node-nash)
+
+把路线代价写成使用人数的函数，个人不愿再换路时仍可能有更好的集体安排。
+
+**询问主动推荐的影响**　[概率推断与因果](#field-inference) · [干预与后门调整](#node-do)
+
+把“过去选择甲路的用户多快”与“给所有用户推荐甲路会怎样”写成不同问题。
+
+**在多套假设下重算**　[仿真与世界模型](#field-worlds) · [概率动力学集成](#node-pets)
+
+把集成预测的思路用作教学对照，变化驾驶者采纳比例，找出对假设特别敏感的方案。
+
+[返回案例索引](#crossings)　·　[返回总目录](#contents)
+
+<a id="cross-museum"></a>
+
+### 11　让导览员看懂旧照片
+
+**照片背面的“去年春天”，究竟指哪一年？**
+
+图像给出地点和场景线索，背注包含相对时间，登记资料可能记录了写字和拍摄两个不同日期。系统要先匹配对象，再组织有来源的事实，最后才适合用自然语言讲述。
+
+> **例子**　一张老照片显示已经竣工的桥，背面有“去年春天”。档案员在 1986 年写过背注，扫描时间却是 2024 年。若只按扫描时间推算，故事会平白晚三十八年。
+
+**进展**　跨模态检索能以图找图、以文找图，图谱和重排有助区分相似实体。模型仍可能引用一份内容真实却不能支持这张照片的材料。
+
+**编者判断**　我会把展签逐句连回原件，并用不同标记区分直接记载与推断。拍摄时间若只能落在一个区间，就让读者看到区间和依据。
+
+**展望　2027–28**　若图文证据真正互补，加入同名异地桥梁和重复扫描件后，错配引用应更少。撤走背注日期时，系统也应停止给出唯一年份。
+
+**资料**　[474](#ref-clip) · [947](#ref-sift) · [883](#ref-sparql) · [617](#ref-rag) · [623](#ref-factscore)
+
+**核心概念**　[检索增强生成](#node-rag)
+
+**认回同一处建筑**　[计算机视觉](#field-vision) · [尺度不变的局部描述](#node-sift)
+
+比对桥墩与窗框等局部特征，排除外观相似却属于另一座城市的候选。
+
+**把说明和图像放在一起找**　[多模态学习](#field-multimodal) · [对比式图文预训练](#node-clip)
+
+先用文字描述查找相符的照片，再核对是否确实包含要讲述的对象。
+
+**分开不同日期**　[符号推理与知识](#field-logic) · [图模式查询](#node-sparql)
+
+用有明确属性的查询分别取出拍摄、题记、入藏和扫描时间，保留每项记录的出处。
+
+**给候选证据重新排序**　[自然语言处理](#field-language) · [交叉编码重排](#node-rerank)
+
+联合阅读问题与短段落，优先保留说明“是谁在何时写了背注”的直接记录。
+
+**逐条检查展签陈述**　[评测、解释与验证](#field-evaluation) · [原子事实核查](#node-factscore)
+
+把地点、年份与人物拆成事实单元，逐项标明有原始证据、仅有推断或目前未知。
+
+[返回案例索引](#crossings)　·　[返回总目录](#contents)
+
+<a id="cross-benchtest"></a>
+
+### 12　会过测试的程序真的更快吗
+
+**一个搜索器发现更短的排序程序，何时可以说它改进了算法？**
+
+自动搜索提出动作序列，执行与检查器验证是否得到正确结果。少一条指令可能减少工作，也可能增加等待。输入范围、芯片和计时方式都会影响能否把局部改进带到真实应用。
+
+> **例子**　给三个整数排序，只测从大到小和从小到大的输入会漏掉四种互异次序，还漏了相等的值。补齐这些后，再把程序放进长数组排序的内层，检查整体速度是否改变。
+
+**进展**　学习式搜索与进化程序发现都可以利用自动评分。真实部署还需处理正确性、未见输入、编译目标与维护复杂度，不能把训练成绩直接等同于工程收益。
+
+**编者判断**　生成器能无限次接触的测试，本质上已经参与训练。应留出一批不可用于选择候选的输入，并尽可能给小程序补上覆盖允许范围的等价性检查。
+
+**展望　2027–28**　若发现的改进来自更好的计算结构，改变输入排列、编译优化和机器负载后，收益应保留一部分。若仅来自特定缓存状态，换平台后会明显收缩。
+
+**资料**　[1073](#ref-alphadev) · [1072](#ref-alphatensor) · [549](#ref-funsearch) · [863](#ref-z3) · [345](#ref-roof)
+
+**核心概念**　[小规模排序的程序优化](#node-alphadev)
+
+**生成和筛选不同程序**　[进化计算与群体智能](#field-evolution) · [程序进化与自动评价](#node-evolve)
+
+用多个可执行候选迭代寻找更好的实现，独立保存评分记录与程序版本。
+
+**看另一个可验证搜索问题**　[强化学习](#field-rl) · [矩阵计算的算法搜索](#node-alphatensor)
+
+矩阵分解展示怎样把选择步骤与最终检查分开。借此比较排序任务的状态、动作与反馈。
+
+**核对小程序的行为**　[符号推理与知识](#field-logic) · [命题可满足性与理论求解](#node-smt)
+
+在限定整数宽度和输入范围内寻找排序或元素保留被破坏的反例，记录覆盖边界。
+
+**避免反复看同一批考题**　[数学推理与程序发现](#field-proof) · [搜索中的独立验收](#node-holdoutprog)
+
+从程序筛选开始就隔离测试，避免只学会题库中那几种常用输入。
+
+**解释节省的运算去了哪里**　[数学、信息与计算](#field-math) · [算术强度与屋顶线模型](#node-roofline)
+
+先判断整个应用受计算还是数据搬运限制，再理解为何局部优化没有等比例加速。
+
+[返回案例索引](#crossings)　·　[返回总目录](#contents)
 
 <a id="volume-learners"></a>
 
@@ -114,7 +1579,7 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 ##### № 001　向量与张量
 
-**跨期**　·　Vector Tensor 维度 shape　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/vector)
+**跨期**　·　Vector Tensor 维度 shape　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/vector)
 
 **一批句子在内存里长什么样？**
 
@@ -128,13 +1593,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[UMAP 流形投影](#node-umap) · [词元、词表与特殊符号](#node-token) · [矩阵乘法](#node-matmul)
 
-**延伸**　[一句话怎样变成回答](#tour-next-token)
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [一句话怎样变成回答](#tour-next-token)
 
 <a id="node-dot"></a>
 
 ##### № 002　内积与余弦
 
-**跨期**　·　Dot product Cosine similarity 相似度　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dot)
+**跨期**　·　Dot product Cosine similarity 相似度　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dot)
 
 **两个方向有多一致？**
 
@@ -148,11 +1613,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[缩放点积注意力](#node-attention) · [句向量与双塔编码](#node-sentence)
 
+**延伸**　[领域史 · 数学、信息与计算](#field-math)
+
 <a id="node-matmul"></a>
 
 ##### № 003　矩阵乘法
 
-**跨期**　·　Matrix multiplication 线性映射 权重　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/matmul)
+**跨期**　·　Matrix multiplication 线性映射 权重　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/matmul)
 
 **一层网络怎样重新组织特征？**
 
@@ -164,15 +1631,15 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **资料**　[001](#ref-matrix) · [002](#ref-dl2)
 
-**关联**　[向量与张量](#node-vector) · [查询、键和值](#node-qkv)
+**关联**　[坐标系与正运动学](#node-forwardkin) · [矩阵计算的算法搜索](#node-alphatensor) · [向量与张量](#node-vector) · [查询、键和值](#node-qkv)
 
-**延伸**　[一句话怎样变成回答](#tour-next-token)
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [一句话怎样变成回答](#tour-next-token)
 
 <a id="node-svd"></a>
 
 ##### № 004　秩与奇异值分解
 
-**跨期**　·　SVD Singular Value Decomposition 低秩　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/svd)
+**跨期**　·　SVD Singular Value Decomposition 低秩　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/svd)
 
 **一张大表里有几种独立变化？**
 
@@ -184,7 +1651,9 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **资料**　[001](#ref-matrix) · [003](#ref-skmatrix)
 
-**关联**　[低秩适配](#node-lora) · [主成分分析](#node-pca) · [潜在语义分析](#node-lsa) · [幅度与方向分解](#node-dora)
+**关联**　[低秩适配](#node-lora) · [主成分分析](#node-pca) · [潜在语义分析](#node-lsa) · [幅度与方向分解](#node-dora) · [速度雅可比与奇异位形](#node-jacobian) · [动态模态分解](#node-dmd)
+
+**延伸**　[领域史 · 数学、信息与计算](#field-math)
 
 <a id="part-math-2"></a>
 
@@ -210,7 +1679,7 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 ##### № 005　随机变量与概率分布
 
-**跨期**　·　Random variable Probability distribution Bernoulli Categorical Gaussian　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/distribution)
+**跨期**　·　Random variable Probability distribution Bernoulli Categorical Gaussian　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/distribution)
 
 **一个模型说“有七成机会”，在描述什么对象？**
 
@@ -224,11 +1693,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[期望、方差与标准差](#node-expectation) · [模糊集合与规则控制](#node-fuzzy)
 
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 概率推断与因果](#field-inference) · [领域史 · 科学发现与预测](#field-science)
+
 <a id="node-expectation"></a>
 
 ##### № 006　期望、方差与标准差
 
-**跨期**　·　Expectation Mean Variance Standard deviation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/expectation)
+**跨期**　·　Expectation Mean Variance Standard deviation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/expectation)
 
 **平均分相同，为什么两名选手差别很大？**
 
@@ -242,11 +1713,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[随机变量与概率分布](#node-distribution) · [奖励、折扣与回报](#node-return)
 
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 概率推断与因果](#field-inference) · [领域史 · 科学发现与预测](#field-science) · [交汇 · 明天下雨八成，要停赛吗](#cross-rain)
+
 <a id="node-covariance"></a>
 
 ##### № 007　协方差、相关与独立性
 
-**跨期**　·　Covariance Pearson correlation Independence IID 独立同分布　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/covariance)
+**跨期**　·　Covariance Pearson correlation Independence IID 独立同分布　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/covariance)
 
 **十次采样就等于十份独立证据吗？**
 
@@ -258,13 +1731,15 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **资料**　[001](#ref-matrix) · [004](#ref-dlbook)
 
-**关联**　[主成分分析](#node-pca) · [样本、总体与估计误差](#node-samplingerror)
+**关联**　[主成分分析](#node-pca) · [样本、总体与估计误差](#node-samplingerror) · [协方差矩阵自适应](#node-cma)
+
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 概率推断与因果](#field-inference) · [领域史 · 科学发现与预测](#field-science) · [定位该信谁](#lab-filter-gain)
 
 <a id="node-samplingerror"></a>
 
 ##### № 008　样本、总体与估计误差
 
-**跨期**　·　Sampling error Law of large numbers Standard error Monte Carlo　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/samplingerror)
+**跨期**　·　Sampling error Law of large numbers Standard error Monte Carlo　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/samplingerror)
 
 **多测四倍的题，误差会缩小四倍吗？**
 
@@ -277,6 +1752,8 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 **资料**　[005](#ref-it) · [001](#ref-matrix) · [006](#ref-rlstat)
 
 **关联**　[协方差、相关与独立性](#node-covariance) · [置信区间与配对重采样](#node-interval)
+
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 概率推断与因果](#field-inference) · [领域史 · 科学发现与预测](#field-science)
 
 <a id="part-math-3"></a>
 
@@ -302,7 +1779,7 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 ##### № 009　条件概率
 
-**跨期**　·　Conditional probability 联合概率 链式法则　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/conditional)
+**跨期**　·　Conditional probability 联合概率 链式法则　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/conditional)
 
 **为什么看见前文就能改变预测？**
 
@@ -316,13 +1793,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[贝叶斯更新](#node-bayes) · [因果语言建模](#node-clm) · [贝叶斯网络与条件独立](#node-bayesnet)
 
-**延伸**　[警报有多可信](#lab-bayes)
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 概率推断与因果](#field-inference) · [领域史 · 机器学习](#field-learning) · [警报有多可信](#lab-bayes)
 
 <a id="node-bayes"></a>
 
 ##### № 010　贝叶斯更新
 
-**1763**　·　Bayes theorem 先验 后验 似然　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bayes)
+**1763**　·　Bayes theorem 先验 后验 似然　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bayes)
 
 **警报很灵，为什么仍常常误报？**
 
@@ -336,13 +1813,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[条件概率](#node-conditional) · [朴素贝叶斯](#node-naive) · [汤普森采样](#node-thompson) · [多臂老虎机](#node-bandit)
 
-**延伸**　[警报有多可信](#lab-bayes)
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 概率推断与因果](#field-inference) · [领域史 · 机器学习](#field-learning) · [警报有多可信](#lab-bayes)
 
 <a id="node-mle"></a>
 
 ##### № 011　最大似然估计
 
-**1922**　·　MLE Maximum likelihood estimation 极大似然　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mle)
+**1922**　·　MLE Maximum likelihood estimation 极大似然　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mle)
 
 **怎样从样本反推模型参数？**
 
@@ -356,13 +1833,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[最大后验估计](#node-map) · [交叉熵](#node-ce)
 
-**延伸**　[猜对一次值几比特](#lab-loss)
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 概率推断与因果](#field-inference) · [领域史 · 机器学习](#field-learning) · [猜对一次值几比特](#lab-loss)
 
 <a id="node-map"></a>
 
 ##### № 012　最大后验估计
 
-**跨期**　·　MAP Maximum a posteriori 参数先验　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/map)
+**跨期**　·　MAP Maximum a posteriori 参数先验　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/map)
 
 **观察太少时，有办法让估计别走极端吗？**
 
@@ -375,6 +1852,8 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 **资料**　[004](#ref-dlbook) · [007](#ref-mlnotes)
 
 **关联**　[最大似然估计](#node-mle) · [岭回归与 L2 正则](#node-ridge)
+
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 概率推断与因果](#field-inference) · [领域史 · 机器学习](#field-learning)
 
 <a id="part-math-4"></a>
 
@@ -400,7 +1879,7 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 ##### № 013　信息熵
 
-**1948**　·　Entropy Shannon information 比特　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/entropy)
+**1948**　·　Entropy Shannon information 比特　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/entropy)
 
 **一次猜测平均有多难？**
 
@@ -414,13 +1893,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[交叉熵](#node-ce) · [熵奖励](#node-entropybonus) · [语义熵与生成分歧](#node-sementropy)
 
-**延伸**　[猜对一次值几比特](#lab-loss)
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [猜对一次值几比特](#lab-loss)
 
 <a id="node-ce"></a>
 
 ##### № 014　交叉熵
 
-**跨期**　·　Cross entropy NLL 负对数似然　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ce)
+**跨期**　·　Cross entropy NLL 负对数似然　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ce)
 
 **模型押错一次要付多少代价？**
 
@@ -434,13 +1913,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[最大似然估计](#node-mle) · [信息熵](#node-entropy) · [KL 散度](#node-kl) · [困惑度](#node-ppl) · [难例加权与焦点损失](#node-focal)
 
-**延伸**　[猜对一次值几比特](#lab-loss)
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [猜对一次值几比特](#lab-loss)
 
 <a id="node-kl"></a>
 
 ##### № 015　KL 散度
 
-**1951**　·　Kullback Leibler divergence 相对熵　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/kl)
+**1951**　·　Kullback Leibler divergence 相对熵　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/kl)
 
 **两个概率分布究竟差在哪儿？**
 
@@ -454,11 +1933,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[交叉熵](#node-ce) · [参考策略与偏离代价](#node-klcontrol) · [信赖域策略优化](#node-trpo)
 
+**延伸**　[领域史 · 数学、信息与计算](#field-math)
+
 <a id="node-ppl"></a>
 
 ##### № 016　困惑度
 
-**跨期**　·　PPL Perplexity bits per byte　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ppl)
+**跨期**　·　PPL Perplexity bits per byte　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ppl)
 
 **语言模型的平均损失怎样读得直观？**
 
@@ -472,7 +1953,7 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[交叉熵](#node-ce) · [字节级语言模型](#node-byte)
 
-**延伸**　[猜对一次值几比特](#lab-loss)
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [猜对一次值几比特](#lab-loss)
 
 [返回总目录](#contents)
 
@@ -520,7 +2001,7 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 ##### № 017　模仿游戏与行为测试
 
-**1950**　·　Alan Turing Imitation game Turing test　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/turing)
+**1950**　·　Alan Turing Imitation game Turing test　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/turing)
 
 **如何把“机器会思考吗”变成一场可观察的实验？**
 
@@ -532,7 +2013,9 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **资料**　[013](#ref-aihist)
 
-**关联**　[规则对话与 ELIZA](#node-eliza) · [人工智能的研究范围](#node-ai) · [对话应用与基座](#node-chatgpt)
+**关联**　[规则对话与 ELIZA](#node-eliza) · [人工智能的研究范围](#node-ai) · [对话应用与基座](#node-chatgpt) · [图灵机与可计算性](#node-tmachine)
+
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 数学、信息与计算](#field-math) · [领域史 · 符号推理与知识](#field-logic) · [领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation)
 
 **Agent 册**　[模仿游戏](https://binary-1024.github.io/agent-evolution/#node/turing)
 
@@ -540,7 +2023,7 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 ##### № 018　人工智能的研究范围
 
-**1955**　·　Artificial intelligence Dartmouth proposal 达特茅斯　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ai)
+**1955**　·　Artificial intelligence Dartmouth proposal 达特茅斯　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ai)
 
 **人工智能、机器学习和大模型是三个年代的名字吗？**
 
@@ -552,15 +2035,15 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **资料**　[014](#ref-dartmouth) · [015](#ref-aisource)
 
-**关联**　[模仿游戏与行为测试](#node-turing) · [符号主义、规则与搜索](#node-symbolic) · [机器学习](#node-ml)
+**关联**　[模仿游戏与行为测试](#node-turing) · [符号主义、规则与搜索](#node-symbolic) · [逻辑理论机](#node-logictheorist) · [机器学习](#node-ml)
 
-**延伸**　[第一次读大模型](#tour-start) · [人工智能、学习与大模型](#compare-levels)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 数学、信息与计算](#field-math) · [领域史 · 符号推理与知识](#field-logic) · [领域史 · 机器学习](#field-learning) · [第一次读人工智能](#tour-first-ai) · [第一次读大模型](#tour-start) · [人工智能、学习与大模型](#compare-levels)
 
 <a id="node-symbolic"></a>
 
 ##### № 019　符号主义、规则与搜索
 
-**1976**　·　Symbolic AI Production rules Physical symbol system　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/symbolic)
+**1976**　·　Symbolic AI Production rules Physical symbol system　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/symbolic)
 
 **知识如果能明确写成规则，还需要海量样本吗？**
 
@@ -572,15 +2055,15 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **资料**　[016](#ref-nyphys) · [015](#ref-aisource) · [017](#ref-geom)
 
-**关联**　[微型世界与语言理解](#node-shrdlu) · [神经符号几何推理](#node-geometry) · [人工智能的研究范围](#node-ai) · [形式语言与证明检查](#node-lean)
+**关联**　[微型世界与语言理解](#node-shrdlu) · [神经符号几何推理](#node-geometry) · [人工智能的研究范围](#node-ai) · [形式语言与证明检查](#node-lean) · [逻辑理论机](#node-logictheorist)
 
-**延伸**　[人工智能、学习与大模型](#compare-levels)
+**延伸**　[领域史 · 符号推理与知识](#field-logic) · [领域史 · 机器学习](#field-learning) · [领域史 · 科学发现与预测](#field-science) · [人工智能、学习与大模型](#compare-levels)
 
 <a id="node-fuzzy"></a>
 
 ##### № 020　模糊集合与规则控制
 
-**1965**　·　Fuzzy sets Fuzzy logic Membership　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/fuzzy)
+**1965**　·　Fuzzy sets Fuzzy logic Membership　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/fuzzy)
 
 **“有点热”是温度不确定，还是“热”的边界不清晰？**
 
@@ -592,7 +2075,9 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **资料**　[018](#ref-fuzzy) · [015](#ref-aisource)
 
-**关联**　[随机变量与概率分布](#node-distribution) · [逻辑回归](#node-logit)
+**关联**　[随机变量与概率分布](#node-distribution) · [逻辑回归](#node-logit) · [专家系统与置信因子](#node-expert)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic) · [领域史 · 机器学习](#field-learning)
 
 <a id="part-learn-2"></a>
 
@@ -618,7 +2103,7 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 ##### № 021　机器学习
 
-**跨期**　·　ML Machine learning 统计学习　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ml)
+**跨期**　·　ML Machine learning 统计学习　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ml)
 
 **什么算机器从经验中学到了东西？**
 
@@ -632,13 +2117,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[无监督学习](#node-unsupervised) · [强化学习](#node-rl) · [深度学习与表示学习](#node-deep) · [人工智能的研究范围](#node-ai) · [监督学习](#node-supervised)
 
-**延伸**　[第一次读大模型](#tour-start) · [人工智能、学习与大模型](#compare-levels)
+**延伸**　[领域史 · 机器学习](#field-learning) · [第一次读大模型](#tour-start) · [人工智能、学习与大模型](#compare-levels)
 
 <a id="node-features"></a>
 
 ##### № 022　样本、特征与标签
 
-**跨期**　·　Sample Feature Label 特征工程　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/features)
+**跨期**　·　Sample Feature Label 特征工程　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/features)
 
 **一条记录中哪些字段能喂给模型？**
 
@@ -652,13 +2137,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[特征选择与处理流水线](#node-featureselect) · [监督学习](#node-supervised) · [深度学习与表示学习](#node-deep)
 
-**延伸**　[第一次读大模型](#tour-start)
+**延伸**　[领域史 · 机器学习](#field-learning) · [第一次读大模型](#tour-start)
 
 <a id="node-parameter"></a>
 
 ##### № 023　参数与超参数
 
-**跨期**　·　Parameters Hyperparameters 权重 偏置　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/parameter)
+**跨期**　·　Parameters Hyperparameters 权重 偏置　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/parameter)
 
 **训练和调参分别在调整什么？**
 
@@ -672,13 +2157,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[网格、随机搜索与调参偏差](#node-hpo) · [参数规模与模型宽深](#node-parameters)
 
-**延伸**　[记忆到底放在哪](#compare-which-memory)
+**延伸**　[领域史 · 机器学习](#field-learning) · [记忆到底放在哪](#compare-which-memory)
 
 <a id="node-risk"></a>
 
 ##### № 024　损失函数与经验风险
 
-**跨期**　·　Loss ERM Empirical risk minimization 目标函数　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/risk)
+**跨期**　·　Loss ERM Empirical risk minimization 目标函数　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/risk)
 
 **模型怎么知道一大堆错误该先改哪一个？**
 
@@ -691,6 +2176,8 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 **资料**　[007](#ref-mlnotes) · [004](#ref-dlbook)
 
 **关联**　[训练、验证与测试](#node-split) · [容量与 VC 维](#node-vc) · [偏差与方差](#node-bias)
+
+**延伸**　[领域史 · 机器学习](#field-learning)
 
 <a id="part-learn-3"></a>
 
@@ -716,7 +2203,7 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 ##### № 025　监督学习
 
-**跨期**　·　Supervised learning 分类 回归　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/supervised)
+**跨期**　·　Supervised learning 分类 回归　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/supervised)
 
 **有标准答案的样本怎样教会模型？**
 
@@ -730,13 +2217,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[半监督与伪标签](#node-semisup) · [决策树](#node-tree) · [样本与标签的线性混合](#node-mixup) · [机器学习](#node-ml) · [样本、特征与标签](#node-features)
 
-**延伸**　[第一次读大模型](#tour-start) · [标签、原文、偏好与回报](#compare-signals)
+**延伸**　[领域史 · 机器学习](#field-learning) · [第一次读大模型](#tour-start) · [标签、原文、偏好与回报](#compare-signals)
 
 <a id="node-unsupervised"></a>
 
 ##### № 026　无监督学习
 
-**跨期**　·　Unsupervised learning 密度估计　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/unsupervised)
+**跨期**　·　Unsupervised learning 密度估计　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/unsupervised)
 
 **没有人工答案时，数据还能告诉我们什么？**
 
@@ -750,13 +2237,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[K 均值聚类](#node-kmeans) · [机器学习](#node-ml)
 
-**延伸**　[标签、原文、偏好与回报](#compare-signals)
+**延伸**　[领域史 · 机器学习](#field-learning) · [标签、原文、偏好与回报](#compare-signals)
 
 <a id="node-selfsupervised"></a>
 
 ##### № 027　自监督学习
 
-**跨期**　·　SSL Self-supervised learning 预训练　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/selfsupervised)
+**跨期**　·　SSL Self-supervised learning 预训练　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/selfsupervised)
 
 **谁给全网句子逐一写答案？**
 
@@ -770,13 +2257,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[无标签自蒸馏](#node-dino) · [自监督工具学习](#node-toolformer) · [深度学习与表示学习](#node-deep) · [大语言模型](#node-llm)
 
-**延伸**　[第一次读大模型](#tour-start) · [标签、原文、偏好与回报](#compare-signals)
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 神经网络与深度学习](#field-neural) · [第一次读大模型](#tour-start) · [标签、原文、偏好与回报](#compare-signals)
 
 <a id="node-rl"></a>
 
 ##### № 028　强化学习
 
-**跨期**　·　RL Reinforcement learning 奖励 回报　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rl)
+**跨期**　·　RL Reinforcement learning 奖励 回报　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rl)
 
 **只在任务结束给分，能学会中途怎样做吗？**
 
@@ -788,9 +2275,9 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **资料**　[025](#ref-spin) · [026](#ref-rlbk)
 
-**关联**　[马尔可夫决策过程](#node-mdp) · [人类反馈强化学习](#node-rlhf) · [机器学习](#node-ml) · [深度学习与表示学习](#node-deep) · [可验证奖励强化学习](#node-rlvr) · [并行智能体强化学习](#node-parl) · [有监督微调](#node-sft) · [训练、验证与测试](#node-split)
+**关联**　[马尔可夫决策过程](#node-mdp) · [人类反馈强化学习](#node-rlhf) · [机器学习](#node-ml) · [深度学习与表示学习](#node-deep) · [可验证奖励强化学习](#node-rlvr) · [并行智能体强化学习](#node-parl) · [负反馈与控制论](#node-feedback) · [有监督微调](#node-sft) · [训练、验证与测试](#node-split)
 
-**延伸**　[第一次读大模型](#tour-start) · [人工智能、学习与大模型](#compare-levels) · [标签、原文、偏好与回报](#compare-signals)
+**延伸**　[领域史 · 机器学习](#field-learning) · [第一次读大模型](#tour-start) · [人工智能、学习与大模型](#compare-levels) · [标签、原文、偏好与回报](#compare-signals)
 
 <a id="part-learn-4"></a>
 
@@ -816,7 +2303,7 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 ##### № 029　半监督与伪标签
 
-**跨期**　·　Semi-supervised learning Pseudo-labeling FixMatch　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/semisup)
+**跨期**　·　Semi-supervised learning Pseudo-labeling FixMatch　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/semisup)
 
 **有十万张图，只有一千张标好了怎么办？**
 
@@ -830,11 +2317,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[主动学习](#node-active) · [监督学习](#node-supervised)
 
+**延伸**　[领域史 · 机器学习](#field-learning)
+
 <a id="node-active"></a>
 
 ##### № 030　主动学习
 
-**跨期**　·　Active learning 不确定性采样　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/active)
+**跨期**　·　Active learning 不确定性采样　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/active)
 
 **专家一天只标二十条，应该给他看什么？**
 
@@ -848,11 +2337,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[半监督与伪标签](#node-semisup) · [选择性预测与风险覆盖曲线](#node-selective)
 
+**延伸**　[领域史 · 机器学习](#field-learning)
+
 <a id="node-transfer"></a>
 
 ##### № 031　迁移学习
 
-**跨期**　·　Transfer learning Domain adaptation 域适应　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/transfer)
+**跨期**　·　Transfer learning Domain adaptation 域适应　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/transfer)
 
 **为什么训练新任务可以不从零开始？**
 
@@ -866,11 +2357,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[通用语言模型微调](#node-ulmfit) · [基础模型与下游适配](#node-foundation)
 
+**延伸**　[领域史 · 机器学习](#field-learning)
+
 <a id="node-fewshot"></a>
 
 ##### № 032　零样本与少样本
 
-**2020**　·　Zero-shot Few-shot learning 小样本　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/fewshot)
+**2020**　·　Zero-shot Few-shot learning 小样本　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/fewshot)
 
 **只给两条例子就能算学会了吗？**
 
@@ -883,6 +2376,8 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 **资料**　[024](#ref-gpt3)
 
 **关联**　[元学习与快速适配](#node-maml) · [上下文学习的机制](#node-icl)
+
+**延伸**　[领域史 · 机器学习](#field-learning)
 
 <a id="part-learn-5"></a>
 
@@ -908,7 +2403,7 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 ##### № 033　标准化与缩放
 
-**跨期**　·　Standardization Z-score Min-max scaling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/standard)
+**跨期**　·　Standardization Z-score Min-max scaling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/standard)
 
 **一列用千米，一列用元，谁会主导距离？**
 
@@ -922,11 +2417,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[近邻分类与回归](#node-knn) · [AdaGrad 与 RMSprop](#node-adagrad)
 
+**延伸**　[领域史 · 机器学习](#field-learning)
+
 <a id="node-categorical"></a>
 
 ##### № 034　类别编码与目标泄漏
 
-**2017**　·　One-hot encoding Ordinal Target encoding CatBoost　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/categorical)
+**2017**　·　One-hot encoding Ordinal Target encoding CatBoost　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/categorical)
 
 **城市名换成 1、2、3，机器就理解城市了吗？**
 
@@ -940,11 +2437,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[数据泄漏](#node-leakage) · [XGBoost 与 LightGBM](#node-xgb)
 
+**延伸**　[领域史 · 机器学习](#field-learning)
+
 <a id="node-missing"></a>
 
 ##### № 035　缺失值与缺失机制
 
-**跨期**　·　Imputation Missing indicator Missing not at random　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/missing)
+**跨期**　·　Imputation Missing indicator Missing not at random　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/missing)
 
 **空格究竟是零、不适用，还是没测过？**
 
@@ -958,11 +2457,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[分布漂移](#node-shift) · [表格基础模型](#node-tabpfn)
 
+**延伸**　[领域史 · 机器学习](#field-learning)
+
 <a id="node-featureselect"></a>
 
 ##### № 036　特征选择与处理流水线
 
-**跨期**　·　Feature selection Pipeline Filter Wrapper Embedded　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/featureselect)
+**跨期**　·　Feature selection Pipeline Filter Wrapper Embedded　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/featureselect)
 
 **从一万列里挑十列，再做交叉验证，为什么仍可能泄题？**
 
@@ -975,6 +2476,8 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 **资料**　[034](#ref-skselect) · [035](#ref-skpipe) · [021](#ref-skcv)
 
 **关联**　[交叉验证](#node-cv) · [样本、特征与标签](#node-features) · [Lasso 与 L1 正则](#node-lasso) · [局部替身解释](#node-lime)
+
+**延伸**　[领域史 · 机器学习](#field-learning)
 
 [返回总目录](#contents)
 
@@ -1022,7 +2525,7 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 ##### № 037　线性回归
 
-**跨期**　·　Linear regression OLS 最小二乘　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/linear)
+**跨期**　·　Linear regression OLS 最小二乘　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/linear)
 
 **知道面积，如何估算租金？**
 
@@ -1036,13 +2539,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[逻辑回归](#node-logit) · [平方、绝对值与稳健损失](#node-regloss)
 
-**延伸**　[表格任务先用哪一类模型](#compare-classic-or-deep)
+**延伸**　[领域史 · 机器学习](#field-learning) · [表格任务先用哪一类模型](#compare-classic-or-deep)
 
 <a id="node-logit"></a>
 
 ##### № 038　逻辑回归
 
-**跨期**　·　Logistic regression Sigmoid 二分类　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/logit)
+**跨期**　·　Logistic regression Sigmoid 二分类　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/logit)
 
 **为什么名字有“回归”，却能拿来分类？**
 
@@ -1056,13 +2559,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[线性回归](#node-linear) · [Sigmoid 与双曲正切](#node-sigmoid) · [支持向量机](#node-svm) · [模糊集合与规则控制](#node-fuzzy)
 
-**延伸**　[表格任务先用哪一类模型](#compare-classic-or-deep)
+**延伸**　[领域史 · 机器学习](#field-learning) · [表格任务先用哪一类模型](#compare-classic-or-deep)
 
 <a id="node-lda-fisher"></a>
 
 ##### № 039　线性判别分析
 
-**1936**　·　Fisher LDA Linear discriminant analysis　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/lda-fisher)
+**1936**　·　Fisher LDA Linear discriminant analysis　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/lda-fisher)
 
 **哪一个观察角度最能区分两组？**
 
@@ -1076,11 +2579,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[主成分分析](#node-pca) · [朴素贝叶斯](#node-naive)
 
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 机器学习](#field-learning)
+
 <a id="node-naive"></a>
 
 ##### № 040　朴素贝叶斯
 
-**跨期**　·　Naive Bayes 条件独立　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/naive)
+**跨期**　·　Naive Bayes 条件独立　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/naive)
 
 **极少的邮件也能训练过滤器吗？**
 
@@ -1094,7 +2599,7 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[贝叶斯更新](#node-bayes) · [线性判别分析](#node-lda-fisher)
 
-**延伸**　[警报有多可信](#lab-bayes)
+**延伸**　[领域史 · 概率推断与因果](#field-inference) · [领域史 · 机器学习](#field-learning) · [警报有多可信](#lab-bayes)
 
 <a id="part-class-2"></a>
 
@@ -1120,7 +2625,7 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 ##### № 041　近邻分类与回归
 
-**1967**　·　kNN k-nearest neighbors　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/knn)
+**1967**　·　kNN k-nearest neighbors　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/knn)
 
 **能否把判断留到新问题出现时？**
 
@@ -1134,11 +2639,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[标准化与缩放](#node-standard) · [原型网络](#node-proto) · [层次聚类](#node-hierarchy) · [局部离群因子](#node-lof)
 
+**延伸**　[领域史 · 机器学习](#field-learning)
+
 <a id="node-svm"></a>
 
 ##### № 042　支持向量机
 
-**1995**　·　SVM Support vector machine 最大间隔　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/svm)
+**1995**　·　SVM Support vector machine 最大间隔　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/svm)
 
 **分类都全对，哪条分界线更好？**
 
@@ -1150,15 +2657,15 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **资料**　[041](#ref-svm) · [042](#ref-skkernel)
 
-**关联**　[核技巧](#node-kernel) · [逻辑回归](#node-logit)
+**关联**　[核技巧](#node-kernel) · [逻辑回归](#node-logit) · [方向梯度直方图](#node-hog)
 
-**延伸**　[表格任务先用哪一类模型](#compare-classic-or-deep)
+**延伸**　[领域史 · 机器学习](#field-learning) · [表格任务先用哪一类模型](#compare-classic-or-deep)
 
 <a id="node-kernel"></a>
 
 ##### № 043　核技巧
 
-**跨期**　·　Kernel trick RBF 核方法　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/kernel)
+**跨期**　·　Kernel trick RBF 核方法　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/kernel)
 
 **弯曲的边界也能用线性算法求吗？**
 
@@ -1172,13 +2679,13 @@ Model Atlas　/　2026-12-29　·　9 卷　·　48 章　·　673 个概念　�
 
 **关联**　[支持向量机](#node-svm) · [高斯过程回归](#node-gp)
 
-**延伸**　[表格任务先用哪一类模型](#compare-classic-or-deep)
+**延伸**　[领域史 · 机器学习](#field-learning) · [表格任务先用哪一类模型](#compare-classic-or-deep)
 
 <a id="node-tabpfn"></a>
 
 ##### № 044　表格基础模型
 
-**2025**　·　TabPFN Prior-data fitted networks　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/tabpfn)
+**2025**　·　TabPFN Prior-data fitted networks　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/tabpfn)
 
 **新表格一定要专门训练一个模型吗？**
 
@@ -1192,7 +2699,7 @@ TabPFN 先在许多合成表格任务上学习怎样根据示例预测未知行�
 
 **关联**　[上下文学习的机制](#node-icl) · [缺失值与缺失机制](#node-missing)
 
-**延伸**　[表格任务先用哪一类模型](#compare-classic-or-deep)
+**延伸**　[领域史 · 机器学习](#field-learning) · [表格任务先用哪一类模型](#compare-classic-or-deep)
 
 <a id="part-class-3"></a>
 
@@ -1218,7 +2725,7 @@ TabPFN 先在许多合成表格任务上学习怎样根据示例预测未知行�
 
 ##### № 045　决策树
 
-**1986**　·　Decision tree ID3 CART 信息增益　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/tree)
+**1986**　·　Decision tree ID3 CART 信息增益　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/tree)
 
 **机器怎样自己排出一串判断题？**
 
@@ -1232,11 +2739,13 @@ TabPFN 先在许多合成表格任务上学习怎样根据示例预测未知行�
 
 **关联**　[装袋与随机森林](#node-forest) · [监督学习](#node-supervised)
 
+**延伸**　[领域史 · 机器学习](#field-learning)
+
 <a id="node-forest"></a>
 
 ##### № 046　装袋与随机森林
 
-**2001**　·　Bagging Random forest RF 自助采样　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/forest)
+**2001**　·　Bagging Random forest RF 自助采样　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/forest)
 
 **为什么给每棵树少看一些信息？**
 
@@ -1250,13 +2759,13 @@ TabPFN 先在许多合成表格任务上学习怎样根据示例预测未知行�
 
 **关联**　[决策树](#node-tree) · [AdaBoost 与梯度提升](#node-boost)
 
-**延伸**　[表格任务先用哪一类模型](#compare-classic-or-deep)
+**延伸**　[领域史 · 机器学习](#field-learning) · [交汇 · 导航建议让所有人更慢了](#cross-detour) · [表格任务先用哪一类模型](#compare-classic-or-deep)
 
 <a id="node-boost"></a>
 
 ##### № 047　AdaBoost 与梯度提升
 
-**1997**　·　Boosting GBDT Gradient boosting　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/boost)
+**1997**　·　Boosting GBDT Gradient boosting　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/boost)
 
 **后一棵树应该学什么？**
 
@@ -1268,15 +2777,15 @@ AdaBoost 增加难分样本的权重。梯度提升把当前预测沿损失下�
 
 **资料**　[047](#ref-ada) · [048](#ref-boost)
 
-**关联**　[装袋与随机森林](#node-forest) · [XGBoost 与 LightGBM](#node-xgb)
+**关联**　[装袋与随机森林](#node-forest) · [XGBoost 与 LightGBM](#node-xgb) · [积分图与级联检测](#node-cascadeface)
 
-**延伸**　[表格任务先用哪一类模型](#compare-classic-or-deep)
+**延伸**　[领域史 · 机器学习](#field-learning) · [表格任务先用哪一类模型](#compare-classic-or-deep)
 
 <a id="node-xgb"></a>
 
 ##### № 048　XGBoost 与 LightGBM
 
-**2016**　·　Gradient boosted trees 直方图分裂　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/xgb)
+**2016**　·　Gradient boosted trees 直方图分裂　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/xgb)
 
 **怎样在数百万行上寻找树的分裂点？**
 
@@ -1290,7 +2799,7 @@ XGBoost 的目标利用梯度和二阶信息，并显式约束树复杂度。Lig
 
 **关联**　[AdaBoost 与梯度提升](#node-boost) · [类别编码与目标泄漏](#node-categorical)
 
-**延伸**　[表格任务先用哪一类模型](#compare-classic-or-deep)
+**延伸**　[领域史 · 机器学习](#field-learning) · [表格任务先用哪一类模型](#compare-classic-or-deep)
 
 <a id="part-class-4"></a>
 
@@ -1316,7 +2825,7 @@ XGBoost 的目标利用梯度和二阶信息，并显式约束树复杂度。Lig
 
 ##### № 049　贝叶斯网络与条件独立
 
-**1986**　·　Bayesian network DAG Probabilistic graphical model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bayesnet)
+**1986**　·　Bayesian network DAG Probabilistic graphical model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bayesnet)
 
 **许多变量相互依赖，必须保存每种组合的概率吗？**
 
@@ -1328,13 +2837,15 @@ XGBoost 的目标利用梯度和二阶信息，并显式约束树复杂度。Lig
 
 **资料**　[051](#ref-bnt) · [052](#ref-mld)
 
-**关联**　[因果效应与混杂](#node-causal) · [条件概率](#node-conditional)
+**关联**　[因果效应与混杂](#node-causal) · [条件概率](#node-conditional) · [因子图](#node-factorgraph) · [从数据学习图结构](#node-notears) · [多尺度边缘与细化](#node-canny) · [反向传播](#node-backprop)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic) · [领域史 · 概率推断与因果](#field-inference) · [领域史 · 机器学习](#field-learning) · [第一次读人工智能](#tour-first-ai) · [规则、概率、网络与演化](#compare-ways)
 
 <a id="node-gp"></a>
 
 ##### № 050　高斯过程回归
 
-**2006**　·　Gaussian process GP Kernel regression Predictive variance　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gp)
+**2006**　·　Gaussian process GP Kernel regression Predictive variance　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gp)
 
 **只有五个观测点，怎样画出一条带不确定区间的曲线？**
 
@@ -1348,11 +2859,13 @@ XGBoost 的目标利用梯度和二阶信息，并显式约束树复杂度。Lig
 
 **关联**　[贝叶斯优化](#node-bayesopt) · [核技巧](#node-kernel)
 
+**延伸**　[领域史 · 概率推断与因果](#field-inference) · [领域史 · 机器学习](#field-learning)
+
 <a id="node-bayesopt"></a>
 
 ##### № 051　贝叶斯优化
 
-**2012**　·　Bayesian optimization Acquisition function Expected improvement　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bayesopt)
+**2012**　·　Bayesian optimization Acquisition function Expected improvement　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bayesopt)
 
 **只够完整训练六次，下一组超参数怎么挑？**
 
@@ -1366,11 +2879,13 @@ XGBoost 的目标利用梯度和二阶信息，并显式约束树复杂度。Lig
 
 **关联**　[高斯过程回归](#node-gp) · [网格、随机搜索与调参偏差](#node-hpo)
 
+**延伸**　[领域史 · 概率推断与因果](#field-inference) · [领域史 · 机器学习](#field-learning)
+
 <a id="node-hpo"></a>
 
 ##### № 052　网格、随机搜索与调参偏差
 
-**2012**　·　Hyperparameter optimization HPO Random search Grid search　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/hpo)
+**2012**　·　Hyperparameter optimization HPO Random search Grid search　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/hpo)
 
 **把所有参数各试五档，一定最公平吗？**
 
@@ -1383,6 +2898,8 @@ XGBoost 的目标利用梯度和二阶信息，并显式约束树复杂度。Lig
 **资料**　[056](#ref-randsearch) · [057](#ref-skgrid)
 
 **关联**　[参数与超参数](#node-parameter) · [贝叶斯优化](#node-bayesopt) · [最大更新参数化](#node-mup) · [交叉验证](#node-cv)
+
+**延伸**　[领域史 · 概率推断与因果](#field-inference) · [领域史 · 机器学习](#field-learning)
 
 [返回总目录](#contents)
 
@@ -1430,7 +2947,7 @@ XGBoost 的目标利用梯度和二阶信息，并显式约束树复杂度。Lig
 
 ##### № 053　K 均值聚类
 
-**1982**　·　K-means Lloyd quantization 质心　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/kmeans)
+**1982**　·　K-means Lloyd quantization 质心　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/kmeans)
 
 **怎样用少数代表点概括成千上万条记录？**
 
@@ -1444,13 +2961,13 @@ XGBoost 的目标利用梯度和二阶信息，并显式约束树复杂度。Lig
 
 **关联**　[无监督学习](#node-unsupervised) · [高斯混合模型](#node-gmm) · [密度聚类](#node-dbscan)
 
-**延伸**　[标签、原文、偏好与回报](#compare-signals)
+**延伸**　[领域史 · 机器学习](#field-learning) · [标签、原文、偏好与回报](#compare-signals)
 
 <a id="node-dbscan"></a>
 
 ##### № 054　密度聚类
 
-**1996**　·　DBSCAN 邻域 核心点 噪声　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dbscan)
+**1996**　·　DBSCAN 邻域 核心点 噪声　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dbscan)
 
 **两条弯曲的人流怎样分开？**
 
@@ -1464,11 +2981,13 @@ XGBoost 的目标利用梯度和二阶信息，并显式约束树复杂度。Lig
 
 **关联**　[层次聚类](#node-hierarchy) · [K 均值聚类](#node-kmeans)
 
+**延伸**　[领域史 · 机器学习](#field-learning)
+
 <a id="node-hierarchy"></a>
 
 ##### № 055　层次聚类
 
-**跨期**　·　Hierarchical clustering dendrogram 凝聚聚类　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/hierarchy)
+**跨期**　·　Hierarchical clustering dendrogram 凝聚聚类　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/hierarchy)
 
 **希望事后决定分成几组，怎么办？**
 
@@ -1482,11 +3001,13 @@ XGBoost 的目标利用梯度和二阶信息，并显式约束树复杂度。Lig
 
 **关联**　[密度聚类](#node-dbscan) · [近邻分类与回归](#node-knn)
 
+**延伸**　[领域史 · 机器学习](#field-learning)
+
 <a id="node-density"></a>
 
 ##### № 056　异常检测
 
-**跨期**　·　Outlier detection Isolation Forest 离群点　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/density)
+**跨期**　·　Outlier detection Isolation Forest 离群点　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/density)
 
 **数据里最少见的东西一定有问题吗？**
 
@@ -1499,6 +3020,8 @@ XGBoost 的目标利用梯度和二阶信息，并显式约束树复杂度。Lig
 **资料**　[060](#ref-skout) · [033](#ref-sk)
 
 **关联**　[新颖性检测与分布外输入](#node-novelty) · [孤立森林](#node-isolation)
+
+**延伸**　[领域史 · 机器学习](#field-learning)
 
 <a id="part-discover-2"></a>
 
@@ -1524,7 +3047,7 @@ XGBoost 的目标利用梯度和二阶信息，并显式约束树复杂度。Lig
 
 ##### № 057　主成分分析
 
-**1901**　·　PCA Principal component analysis　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/pca)
+**1901**　·　PCA Principal component analysis　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pca)
 
 **几十项指标能不能用两三个综合指标代替？**
 
@@ -1538,11 +3061,13 @@ XGBoost 的目标利用梯度和二阶信息，并显式约束树复杂度。Lig
 
 **关联**　[秩与奇异值分解](#node-svd) · [协方差、相关与独立性](#node-covariance) · [线性判别分析](#node-lda-fisher) · [t-SNE 可视化](#node-tsne)
 
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 机器学习](#field-learning)
+
 <a id="node-nmf"></a>
 
 ##### № 058　非负矩阵分解
 
-**1999**　·　NMF Non-negative matrix factorization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/nmf)
+**1999**　·　NMF Non-negative matrix factorization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/nmf)
 
 **能不能把复杂对象拆成几种可叠加的部件？**
 
@@ -1556,11 +3081,13 @@ XGBoost 的目标利用梯度和二阶信息，并显式约束树复杂度。Lig
 
 **关联**　[潜在狄利克雷分配](#node-topic) · [潜在语义分析](#node-lsa)
 
+**延伸**　[领域史 · 机器学习](#field-learning)
+
 <a id="node-tsne"></a>
 
 ##### № 059　t-SNE 可视化
 
-**2008**　·　t-distributed stochastic neighbor embedding　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/tsne)
+**2008**　·　t-distributed stochastic neighbor embedding　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/tsne)
 
 **为什么高维向量画出来像一座座岛？**
 
@@ -1574,11 +3101,13 @@ XGBoost 的目标利用梯度和二阶信息，并显式约束树复杂度。Lig
 
 **关联**　[UMAP 流形投影](#node-umap) · [主成分分析](#node-pca)
 
+**延伸**　[领域史 · 机器学习](#field-learning)
+
 <a id="node-umap"></a>
 
 ##### № 060　UMAP 流形投影
 
-**2018**　·　Uniform manifold approximation and projection　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/umap)
+**2018**　·　Uniform manifold approximation and projection　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/umap)
 
 **如何让一张图尽量保住各处的邻居？**
 
@@ -1591,6 +3120,8 @@ XGBoost 的目标利用梯度和二阶信息，并显式约束树复杂度。Lig
 **资料**　[065](#ref-umap) · [064](#ref-ica)
 
 **关联**　[t-SNE 可视化](#node-tsne) · [向量与张量](#node-vector)
+
+**延伸**　[领域史 · 机器学习](#field-learning)
 
 <a id="part-discover-3"></a>
 
@@ -1616,7 +3147,7 @@ XGBoost 的目标利用梯度和二阶信息，并显式约束树复杂度。Lig
 
 ##### № 061　高斯混合模型
 
-**跨期**　·　GMM Gaussian mixture model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gmm)
+**跨期**　·　GMM Gaussian mixture model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gmm)
 
 **同一项测量为什么会有两个峰？**
 
@@ -1630,11 +3161,13 @@ XGBoost 的目标利用梯度和二阶信息，并显式约束树复杂度。Lig
 
 **关联**　[K 均值聚类](#node-kmeans) · [期望最大化](#node-em)
 
+**延伸**　[领域史 · 概率推断与因果](#field-inference) · [领域史 · 机器学习](#field-learning)
+
 <a id="node-em"></a>
 
 ##### № 062　期望最大化
 
-**1977**　·　EM Expectation maximization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/em)
+**1977**　·　EM Expectation maximization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/em)
 
 **不知道每条记录来自哪一组，怎么估计各组参数？**
 
@@ -1646,13 +3179,15 @@ E 步用现有参数估计隐变量的条件分布。M 步最大化完整数据�
 
 **资料**　[067](#ref-em) · [066](#ref-skmix)
 
-**关联**　[高斯混合模型](#node-gmm) · [隐变量与后验推断](#node-latent)
+**关联**　[高斯混合模型](#node-gmm) · [隐变量与后验推断](#node-latent) · [统计词对齐](#node-ibmalign)
+
+**延伸**　[领域史 · 概率推断与因果](#field-inference) · [领域史 · 机器学习](#field-learning)
 
 <a id="node-topic"></a>
 
 ##### № 063　潜在狄利克雷分配
 
-**2003**　·　LDA Latent Dirichlet allocation 主题模型　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/topic)
+**2003**　·　LDA Latent Dirichlet allocation 主题模型　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/topic)
 
 **一篇文章能否同时谈交通和经济？**
 
@@ -1666,11 +3201,13 @@ E 步用现有参数估计隐变量的条件分布。M 步最大化完整数据�
 
 **关联**　[非负矩阵分解](#node-nmf) · [领域采样与 DoReMi](#node-mixture)
 
+**延伸**　[领域史 · 概率推断与因果](#field-inference) · [领域史 · 机器学习](#field-learning)
+
 <a id="node-latent"></a>
 
 ##### № 064　隐变量与后验推断
 
-**跨期**　·　Latent variable Inference 边缘化　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/latent)
+**跨期**　·　Latent variable Inference 边缘化　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/latent)
 
 **照片里没有标出光照，能把它纳入模型吗？**
 
@@ -1683,6 +3220,8 @@ E 步用现有参数估计隐变量的条件分布。M 步最大化完整数据�
 **资料**　[004](#ref-dlbook) · [052](#ref-mld)
 
 **关联**　[变分自动编码器](#node-vae) · [期望最大化](#node-em) · [玻尔兹曼机](#node-boltzmann)
+
+**延伸**　[领域史 · 概率推断与因果](#field-inference) · [领域史 · 机器学习](#field-learning)
 
 <a id="part-discover-4"></a>
 
@@ -1708,7 +3247,7 @@ E 步用现有参数估计隐变量的条件分布。M 步最大化完整数据�
 
 ##### № 065　局部离群因子
 
-**2000**　·　LOF Local outlier factor Local density　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/lof)
+**2000**　·　LOF Local outlier factor Local density　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/lof)
 
 **在偏远村落里，离市中心很远就算异常吗？**
 
@@ -1722,11 +3261,13 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **关联**　[孤立森林](#node-isolation) · [近邻分类与回归](#node-knn)
 
+**延伸**　[领域史 · 机器学习](#field-learning)
+
 <a id="node-isolation"></a>
 
 ##### № 066　孤立森林
 
-**2008**　·　Isolation Forest Random partition Anomaly detection　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/isolation)
+**2008**　·　Isolation Forest Random partition Anomaly detection　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/isolation)
 
 **不先拟合正常数据的完整形状，也能发现离群点吗？**
 
@@ -1740,11 +3281,13 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **关联**　[局部离群因子](#node-lof) · [异常检测](#node-density)
 
+**延伸**　[领域史 · 机器学习](#field-learning)
+
 <a id="node-novelty"></a>
 
 ##### № 067　新颖性检测与分布外输入
 
-**跨期**　·　Novelty detection OOD One-class SVM　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/novelty)
+**跨期**　·　Novelty detection OOD One-class SVM　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/novelty)
 
 **只有正常产品样本，怎样发现从没见过的样式？**
 
@@ -1757,6 +3300,8 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 **资料**　[060](#ref-skout) · [042](#ref-skkernel) · [071](#ref-wild)
 
 **关联**　[异常检测](#node-density) · [分布漂移](#node-shift)
+
+**延伸**　[领域史 · 机器学习](#field-learning)
 
 [返回总目录](#contents)
 
@@ -1804,7 +3349,7 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 ##### № 068　训练、验证与测试
 
-**跨期**　·　Train validation test split 留出法　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/split)
+**跨期**　·　Train validation test split 留出法　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/split)
 
 **一次训练究竟能看几份数据？**
 
@@ -1818,7 +3363,7 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **关联**　[损失函数与经验风险](#node-risk) · [提前停止与数据增强](#node-early) · [强化学习](#node-rl)
 
-**延伸**　[第一次读大模型](#tour-start) · [两个百分点可靠吗](#lab-interval)
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation) · [第一次读大模型](#tour-start) · [两个百分点可靠吗](#lab-interval)
 
 **Agent 册**　[失败集、回归集与留出集](https://binary-1024.github.io/agent-evolution/#node/regression)
 
@@ -1826,7 +3371,7 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 ##### № 069　交叉验证
 
-**1974**　·　K-fold cross-validation 分层 嵌套　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/cv)
+**1974**　·　K-fold cross-validation 分层 嵌套　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/cv)
 
 **数据很少，怎样避免一次切分左右结论？**
 
@@ -1840,11 +3385,13 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **关联**　[特征选择与处理流水线](#node-featureselect) · [网格、随机搜索与调参偏差](#node-hpo)
 
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-leakage"></a>
 
 ##### № 070　数据泄漏
 
-**跨期**　·　Data leakage Target leakage 时间穿越　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/leakage)
+**跨期**　·　Data leakage Target leakage 时间穿越　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/leakage)
 
 **模型为什么上线就突然失灵？**
 
@@ -1858,11 +3405,13 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **关联**　[类别编码与目标泄漏](#node-categorical) · [训练与评测污染](#node-contamination)
 
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-shift"></a>
 
 ##### № 071　分布漂移
 
-**2020**　·　Distribution shift OOD 协变量偏移 概念漂移　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/shift)
+**2020**　·　Distribution shift OOD 协变量偏移 概念漂移　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/shift)
 
 **昨天的准确率为什么会过期？**
 
@@ -1876,7 +3425,7 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **关联**　[缺失值与缺失机制](#node-missing) · [新颖性检测与分布外输入](#node-novelty) · [服务别名、协议与版本漂移](#node-service) · [训练与评测污染](#node-contamination)
 
-**延伸**　[榜单赢两分，要换模型吗](#tour-deploy)
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 科学发现与预测](#field-science) · [领域史 · 评测、解释与验证](#field-evaluation) · [交汇 · 为什么榜首没有通过试用](#cross-release) · [榜单赢两分，要换模型吗](#tour-deploy) · [分组都赢，总分却输了](#lab-simpson)
 
 <a id="part-generalize-2"></a>
 
@@ -1902,7 +3451,7 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 ##### № 072　偏差与方差
 
-**1992**　·　Bias variance tradeoff 欠拟合 过拟合　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bias)
+**1992**　·　Bias variance tradeoff 欠拟合 过拟合　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bias)
 
 **模型是一直猜偏，还是换批数据就变？**
 
@@ -1916,11 +3465,13 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **关联**　[双下降](#node-double) · [损失函数与经验风险](#node-risk)
 
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-ridge"></a>
 
 ##### № 073　岭回归与 L2 正则
 
-**1970**　·　Ridge regression Tikhonov L2　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ridge)
+**1970**　·　Ridge regression Tikhonov L2　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ridge)
 
 **两个高度相关的特征让系数乱跳，怎么办？**
 
@@ -1934,11 +3485,13 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **关联**　[最大后验估计](#node-map) · [Lasso 与 L1 正则](#node-lasso)
 
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-lasso"></a>
 
 ##### № 074　Lasso 与 L1 正则
 
-**1996**　·　Least absolute shrinkage selection operator 稀疏　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/lasso)
+**1996**　·　Least absolute shrinkage selection operator 稀疏　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/lasso)
 
 **能否一边拟合，一边让部分特征退出？**
 
@@ -1952,11 +3505,13 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **关联**　[岭回归与 L2 正则](#node-ridge) · [特征选择与处理流水线](#node-featureselect)
 
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-early"></a>
 
 ##### № 075　提前停止与数据增强
 
-**跨期**　·　Early stopping Data augmentation Mixup　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/early)
+**跨期**　·　Early stopping Data augmentation Mixup　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/early)
 
 **少练一会儿，或者换种方式练，为什么有用？**
 
@@ -1969,6 +3524,8 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 **资料**　[077](#ref-early) · [078](#ref-mixup)
 
 **关联**　[随机失活](#node-dropout) · [训练、验证与测试](#node-split)
+
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation)
 
 <a id="part-generalize-3"></a>
 
@@ -1994,7 +3551,7 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 ##### № 076　容量与 VC 维
 
-**1971**　·　VC dimension shattering 一致收敛　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/vc)
+**1971**　·　VC dimension shattering 一致收敛　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/vc)
 
 **怎样描述一个分类器有多灵活？**
 
@@ -2008,11 +3565,13 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **关联**　[损失函数与经验风险](#node-risk) · [延迟泛化](#node-grok)
 
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-double"></a>
 
 ##### № 077　双下降
 
-**2019**　·　Double descent 插值阈值　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/double)
+**2019**　·　Double descent 插值阈值　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/double)
 
 **更大的模型为什么有时又变好了？**
 
@@ -2026,11 +3585,13 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **关联**　[偏差与方差](#node-bias) · [参数规模与模型宽深](#node-parameters)
 
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-grok"></a>
 
 ##### № 078　延迟泛化
 
-**2022**　·　Grokking 顿悟　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/grok)
+**2022**　·　Grokking 顿悟　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/grok)
 
 **训练集早已满分，为什么后来才会做新题？**
 
@@ -2044,11 +3605,13 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **关联**　[模型检查点与训练轨迹](#node-pythia) · [容量与 VC 维](#node-vc)
 
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-causal"></a>
 
 ##### № 079　因果效应与混杂
 
-**跨期**　·　Causal inference Confounding Intervention A/B test　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/causal)
+**跨期**　·　Causal inference Confounding Intervention A/B test　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/causal)
 
 **模型说高风险人群常收到优惠券，该停发吗？**
 
@@ -2060,7 +3623,9 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **资料**　[082](#ref-causal)
 
-**关联**　[贝叶斯网络与条件独立](#node-bayesnet) · [组件消融与替换实验](#node-ablation)
+**关联**　[贝叶斯网络与条件独立](#node-bayesnet) · [组件消融与替换实验](#node-ablation) · [潜在结果与个案反事实](#node-counterfactual)
+
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 概率推断与因果](#field-inference) · [领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation)
 
 <a id="part-generalize-4"></a>
 
@@ -2086,7 +3651,7 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 ##### № 080　混淆矩阵与准确率
 
-**跨期**　·　Confusion matrix Accuracy TP FP TN FN　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/confusion)
+**跨期**　·　Confusion matrix Accuracy TP FP TN FN　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/confusion)
 
 **模型说“有问题”和实际“有问题”，有几种组合？**
 
@@ -2098,15 +3663,15 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **资料**　[083](#ref-skmetrics)
 
-**关联**　[精确率、召回率与 F1](#node-precision) · [宏平均与微平均](#node-macro) · [选择性预测与风险覆盖曲线](#node-selective)
+**关联**　[精确率、召回率与 F1](#node-precision) · [宏平均与微平均](#node-macro) · [选择性预测与风险覆盖曲线](#node-selective) · [机会均等与错误率](#node-equalopp)
 
-**延伸**　[四种分数的分母](#compare-metrics) · [错拦还是漏过](#lab-threshold)
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation) · [四种分数的分母](#compare-metrics) · [错拦还是漏过](#lab-threshold)
 
 <a id="node-precision"></a>
 
 ##### № 081　精确率、召回率与 F1
 
-**跨期**　·　Precision Recall Sensitivity Specificity F-score　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/precision)
+**跨期**　·　Precision Recall Sensitivity Specificity F-score　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/precision)
 
 **警报里有多少是真的，和坏货里抓住多少件，是同一个比例吗？**
 
@@ -2118,15 +3683,15 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **资料**　[084](#ref-metricf) · [083](#ref-skmetrics)
 
-**关联**　[混淆矩阵与准确率](#node-confusion) · [阈值、ROC 与精确率召回曲线](#node-roc)
+**关联**　[混淆矩阵与准确率](#node-confusion) · [阈值、ROC 与精确率召回曲线](#node-roc) · [凌星信号与候选筛选](#node-kepler)
 
-**延伸**　[四种分数的分母](#compare-metrics) · [错拦还是漏过](#lab-threshold)
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation) · [四种分数的分母](#compare-metrics) · [错拦还是漏过](#lab-threshold)
 
 <a id="node-roc"></a>
 
 ##### № 082　阈值、ROC 与精确率召回曲线
 
-**2006**　·　ROC AUC PR curve Average precision　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/roc)
+**2006**　·　ROC AUC PR curve Average precision　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/roc)
 
 **把报警线从 0.8 降到 0.4，会发生什么？**
 
@@ -2140,13 +3705,13 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **关联**　[精确率、召回率与 F1](#node-precision) · [概率校准与可靠性图](#node-calibration)
 
-**延伸**　[四种分数的分母](#compare-metrics) · [错拦还是漏过](#lab-threshold)
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation) · [四种分数的分母](#compare-metrics) · [错拦还是漏过](#lab-threshold)
 
 <a id="node-macro"></a>
 
 ##### № 083　宏平均与微平均
 
-**跨期**　·　Macro Micro Weighted averaging Class imbalance　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/macro)
+**跨期**　·　Macro Micro Weighted averaging Class imbalance　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/macro)
 
 **为什么同一张成绩单，有人说 95 分，有人说 75 分？**
 
@@ -2158,15 +3723,15 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **资料**　[084](#ref-metricf)
 
-**关联**　[混淆矩阵与准确率](#node-confusion) · [中文与本土知识评测](#node-chinesebench) · [社会偏差与群体差异](#node-biasbench)
+**关联**　[混淆矩阵与准确率](#node-confusion) · [中文与本土知识评测](#node-chinesebench) · [社会偏差与群体差异](#node-biasbench) · [辛普森悖论](#node-simpson)
 
-**延伸**　[四种分数的分母](#compare-metrics)
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation) · [四种分数的分母](#compare-metrics)
 
 <a id="node-regloss"></a>
 
 ##### № 084　平方、绝对值与稳健损失
 
-**1964**　·　MSE RMSE MAE Huber loss Robust regression　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/regloss)
+**1964**　·　MSE RMSE MAE Huber loss Robust regression　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/regloss)
 
 **一次特别大的错，应该抵多少次小错？**
 
@@ -2179,6 +3744,8 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 **资料**　[087](#ref-huber) · [083](#ref-skmetrics) · [088](#ref-pytorchloss)
 
 **关联**　[线性回归](#node-linear) · [难例加权与焦点损失](#node-focal) · [物理信息神经网络](#node-pinn)
+
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation)
 
 [返回总目录](#contents)
 
@@ -2244,7 +3811,7 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 ##### № 085　阈值神经元
 
-**1943**　·　McCulloch Pitts neuron 人工神经元　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mcp-neuron)
+**1943**　·　McCulloch Pitts neuron 人工神经元　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mcp-neuron)
 
 **怎样用一个开关表示逻辑判断？**
 
@@ -2258,11 +3825,13 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **关联**　[感知机](#node-perceptron) · [Sigmoid 与双曲正切](#node-sigmoid)
 
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-hebb"></a>
 
 ##### № 086　赫布学习
 
-**1949**　·　Hebbian learning 联结主义　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/hebb)
+**1949**　·　Hebbian learning 联结主义　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/hebb)
 
 **没有标准答案，连接为何会改变？**
 
@@ -2276,11 +3845,13 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **关联**　[联想记忆网络](#node-hopfield) · [深度学习与表示学习](#node-deep)
 
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-perceptron"></a>
 
 ##### № 087　感知机
 
-**1958**　·　Perceptron 二元线性分类器　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/perceptron)
+**1958**　·　Perceptron 二元线性分类器　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/perceptron)
 
 **分错一条记录后，最简单的纠正办法是什么？**
 
@@ -2292,13 +3863,15 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **资料**　[091](#ref-perc) · [007](#ref-mlnotes)
 
-**关联**　[阈值神经元](#node-mcp-neuron) · [多层感知机与异或](#node-mlp)
+**关联**　[阈值神经元](#node-mcp-neuron) · [多层感知机与异或](#node-mlp) · [A\* 启发式搜索](#node-astar) · [多尺度边缘与细化](#node-canny)
+
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 神经网络与深度学习](#field-neural) · [第一次读人工智能](#tour-first-ai)
 
 <a id="node-mlp"></a>
 
 ##### № 088　多层感知机与异或
 
-**跨期**　·　MLP XOR Feedforward network　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mlp)
+**跨期**　·　MLP XOR Feedforward network　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mlp)
 
 **一条直线分不开的点，隐藏层能做什么？**
 
@@ -2312,13 +3885,13 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **关联**　[感知机](#node-perceptron) · [逐位置前馈网络](#node-ffn)
 
-**延伸**　[人工智能、学习与大模型](#compare-levels) · [表格任务先用哪一类模型](#compare-classic-or-deep)
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural) · [人工智能、学习与大模型](#compare-levels) · [表格任务先用哪一类模型](#compare-classic-or-deep) · [规则、概率、网络与演化](#compare-ways)
 
 <a id="node-deep"></a>
 
 ##### № 089　深度学习与表示学习
 
-**2015**　·　Deep learning Representation learning DNN End-to-end 端到端　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/deep)
+**2015**　·　Deep learning Representation learning DNN End-to-end 端到端　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/deep)
 
 **过去要人设计的特征，怎样让模型自己去找？**
 
@@ -2332,7 +3905,7 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 **关联**　[随机失活](#node-dropout) · [赫布学习](#node-hebb) · [反向传播](#node-backprop) · [机器学习](#node-ml) · [强化学习](#node-rl) · [Transformer 架构](#node-transformer) · [深度 Q 网络](#node-dqn) · [样本、特征与标签](#node-features) · [自监督学习](#node-selfsupervised)
 
-**延伸**　[第一次读大模型](#tour-start) · [人工智能、学习与大模型](#compare-levels) · [表格任务先用哪一类模型](#compare-classic-or-deep)
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural) · [第一次读大模型](#tour-start) · [人工智能、学习与大模型](#compare-levels) · [表格任务先用哪一类模型](#compare-classic-or-deep)
 
 <a id="part-net-2"></a>
 
@@ -2358,7 +3931,7 @@ LOF 根据邻居之间的可达距离估计局部密度，再比较一个点与�
 
 ##### № 090　Sigmoid 与双曲正切
 
-**跨期**　·　tanh logistic activation 饱和　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/sigmoid)
+**跨期**　·　tanh logistic activation 饱和　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/sigmoid)
 
 **怎样把任意实数变成柔和的开关？**
 
@@ -2372,11 +3945,13 @@ Sigmoid 把输入映到 0 和 1 之间，tanh 把它映到负一与一之间。�
 
 **关联**　[逻辑回归](#node-logit) · [长短期记忆网络](#node-lstm) · [阈值神经元](#node-mcp-neuron)
 
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-relu"></a>
 
 ##### № 091　线性整流单元
 
-**跨期**　·　ReLU Rectified linear unit 死神经元　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/relu)
+**跨期**　·　ReLU Rectified linear unit 死神经元　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/relu)
 
 **切掉负数这样简单的操作有何用处？**
 
@@ -2390,11 +3965,13 @@ ReLU 输出输入与零的较大者。很多这样的单元在不同位置折弯
 
 **关联**　[高斯误差线性单元](#node-gelu) · [梯度消失、爆炸与裁剪](#node-vanish)
 
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-gelu"></a>
 
 ##### № 092　高斯误差线性单元
 
-**2016**　·　GELU Gaussian error linear unit　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gelu)
+**2016**　·　GELU Gaussian error linear unit　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gelu)
 
 **负数一定得整段抹掉吗？**
 
@@ -2408,11 +3985,13 @@ GELU 把输入乘以标准正态分布的累积分布函数值。较大的正输
 
 **关联**　[线性整流单元](#node-relu) · [门控前馈层](#node-swiglu)
 
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-swiglu"></a>
 
 ##### № 093　门控前馈层
 
-**2020**　·　GLU SwiGLU SiLU FFN　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/swiglu)
+**2020**　·　GLU SwiGLU SiLU FFN　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/swiglu)
 
 **两个投影相乘为什么能筛选内容？**
 
@@ -2425,6 +4004,8 @@ SwiGLU 让输入走两套线性投影。一支经过 SiLU 激活，与另一支�
 **资料**　[096](#ref-glu) · [097](#ref-llama)
 
 **关联**　[高斯误差线性单元](#node-gelu) · [逐位置前馈网络](#node-ffn)
+
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural)
 
 <a id="part-net-3"></a>
 
@@ -2450,7 +4031,7 @@ SwiGLU 让输入走两套线性投影。一支经过 SiLU 激活，与另一支�
 
 ##### № 094　导数与梯度
 
-**跨期**　·　Gradient Partial derivative Chain rule 链式法则　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gradient)
+**跨期**　·　Gradient Partial derivative Chain rule 链式法则　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gradient)
 
 **参数往哪儿动一点，损失会变小？**
 
@@ -2464,13 +4045,13 @@ SwiGLU 让输入走两套线性投影。一支经过 SiLU 激活，与另一支�
 
 **关联**　[反向传播](#node-backprop) · [随机梯度下降](#node-sgd)
 
-**延伸**　[梯度下降的步子](#lab-gradient)
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 神经网络与深度学习](#field-neural) · [梯度下降的步子](#lab-gradient)
 
 <a id="node-backprop"></a>
 
 ##### № 095　反向传播
 
-**1986**　·　Backpropagation BP 误差反传　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/backprop)
+**1986**　·　Backpropagation BP 误差反传　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/backprop)
 
 **每个权重都要单独试一遍吗？**
 
@@ -2482,15 +4063,15 @@ SwiGLU 让输入走两套线性投影。一支经过 SiLU 激活，与另一支�
 
 **资料**　[098](#ref-bp) · [004](#ref-dlbook)
 
-**关联**　[导数与梯度](#node-gradient) · [自动微分与计算图](#node-autodiff) · [深度学习与表示学习](#node-deep)
+**关联**　[导数与梯度](#node-gradient) · [自动微分与计算图](#node-autodiff) · [深度学习与表示学习](#node-deep) · [贝叶斯网络与条件独立](#node-bayesnet) · [时序差分学习](#node-td0)
 
-**延伸**　[梯度下降的步子](#lab-gradient)
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 神经网络与深度学习](#field-neural) · [第一次读人工智能](#tour-first-ai) · [规则、概率、网络与演化](#compare-ways) · [梯度下降的步子](#lab-gradient)
 
 <a id="node-autodiff"></a>
 
 ##### № 096　自动微分与计算图
 
-**跨期**　·　Autograd Reverse-mode automatic differentiation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/autodiff)
+**跨期**　·　Autograd Reverse-mode automatic differentiation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/autodiff)
 
 **一段带分支的程序也能求导吗？**
 
@@ -2502,13 +4083,15 @@ SwiGLU 让输入走两套线性投影。一支经过 SiLU 激活，与另一支�
 
 **资料**　[099](#ref-autograd) · [002](#ref-dl2)
 
-**关联**　[反向传播](#node-backprop) · [激活检查点与重计算](#node-recompute)
+**关联**　[反向传播](#node-backprop) · [激活检查点与重计算](#node-recompute) · [可微分仿真](#node-diffsim)
+
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 神经网络与深度学习](#field-neural)
 
 <a id="node-vanish"></a>
 
 ##### № 097　梯度消失、爆炸与裁剪
 
-**2012**　·　Vanishing exploding gradient clipping　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/vanish)
+**2012**　·　Vanishing exploding gradient clipping　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/vanish)
 
 **为什么很长的链条会突然学不动？**
 
@@ -2521,6 +4104,8 @@ SwiGLU 让输入走两套线性投影。一支经过 SiLU 激活，与另一支�
 **资料**　[100](#ref-gradient)
 
 **关联**　[随时间反向传播](#node-bptt) · [Xavier 与 He 初始化](#node-init) · [线性整流单元](#node-relu) · [残差连接](#node-residual)
+
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 神经网络与深度学习](#field-neural)
 
 <a id="part-net-4"></a>
 
@@ -2546,7 +4131,7 @@ SwiGLU 让输入走两套线性投影。一支经过 SiLU 激活，与另一支�
 
 ##### № 098　随机失活
 
-**2014**　·　Dropout Inverted dropout Co-adaptation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dropout)
+**2014**　·　Dropout Inverted dropout Co-adaptation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dropout)
 
 **训练时刻意让一些神经元休息，怎么反而可能更可靠？**
 
@@ -2560,11 +4145,13 @@ SwiGLU 让输入走两套线性投影。一支经过 SiLU 激活，与另一支�
 
 **关联**　[提前停止与数据增强](#node-early) · [深度学习与表示学习](#node-deep)
 
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-labelsmooth"></a>
 
 ##### № 099　标签平滑
 
-**2019**　·　Label smoothing Soft targets Calibration　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/labelsmooth)
+**2019**　·　Label smoothing Soft targets Calibration　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/labelsmooth)
 
 **每道训练题都要求把正确类别推到 100%，有何代价？**
 
@@ -2578,11 +4165,13 @@ SwiGLU 让输入走两套线性投影。一支经过 SiLU 激活，与另一支�
 
 **关联**　[样本与标签的线性混合](#node-mixup) · [知识蒸馏与软标签](#node-kd)
 
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-mixup"></a>
 
 ##### № 100　样本与标签的线性混合
 
-**2017**　·　Mixup Vicinal risk minimization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mixup)
+**2017**　·　Mixup Vicinal risk minimization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mixup)
 
 **两个样本中间的区域，模型应该怎样预测？**
 
@@ -2596,11 +4185,13 @@ Mixup 对两个输入作加权平均，也按同一系数混合目标，训练�
 
 **关联**　[标签平滑](#node-labelsmooth) · [监督学习](#node-supervised)
 
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-focal"></a>
 
 ##### № 101　难例加权与焦点损失
 
-**2017**　·　Focal loss Class imbalance Hard examples　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/focal)
+**2017**　·　Focal loss Class imbalance Hard examples　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/focal)
 
 **检测一张图时，几万个明显的背景位置会淹没少数目标吗？**
 
@@ -2613,6 +4204,8 @@ Focal Loss 在交叉熵上加入随正确类概率升高而减小的因子，让
 **资料**　[104](#ref-focal) · [105](#ref-classweight)
 
 **关联**　[交叉熵](#node-ce) · [平方、绝对值与稳健损失](#node-regloss)
+
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 神经网络与深度学习](#field-neural)
 
 [返回总目录](#contents)
 
@@ -2660,7 +4253,7 @@ Focal Loss 在交叉熵上加入随正确类概率升高而减小的因子，让
 
 ##### № 102　随机梯度下降
 
-**1951**　·　SGD Mini-batch 随机近似　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/sgd)
+**1951**　·　SGD Mini-batch 随机近似　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/sgd)
 
 **每次调一个参数都要读完全部数据吗？**
 
@@ -2674,13 +4267,13 @@ Focal Loss 在交叉熵上加入随正确类概率升高而减小的因子，让
 
 **关联**　[动量法](#node-momentum) · [导数与梯度](#node-gradient) · [余弦退火与重启](#node-cosine) · [差分隐私训练](#node-dpsgd)
 
-**延伸**　[梯度下降的步子](#lab-gradient)
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 机器学习](#field-learning) · [领域史 · 神经网络与深度学习](#field-neural) · [梯度下降的步子](#lab-gradient)
 
 <a id="node-momentum"></a>
 
 ##### № 103　动量法
 
-**跨期**　·　Momentum Nesterov 加速梯度　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/momentum)
+**跨期**　·　Momentum Nesterov 加速梯度　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/momentum)
 
 **怎样压住左右摆动，同时保留前进方向？**
 
@@ -2694,11 +4287,13 @@ Focal Loss 在交叉熵上加入随正确类概率升高而减小的因子，让
 
 **关联**　[随机梯度下降](#node-sgd) · [Adam 与偏差校正](#node-adam)
 
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 机器学习](#field-learning) · [领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-adagrad"></a>
 
 ##### № 104　AdaGrad 与 RMSprop
 
-**2011**　·　Adaptive gradient Root mean square propagation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/adagrad)
+**2011**　·　Adaptive gradient Root mean square propagation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/adagrad)
 
 **很久才出现一次的特征会不会学得太慢？**
 
@@ -2712,11 +4307,13 @@ AdaGrad 按坐标累计过去梯度的平方，常被更新的坐标有效步幅
 
 **关联**　[Adam 与偏差校正](#node-adam) · [标准化与缩放](#node-standard)
 
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 机器学习](#field-learning) · [领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-adam"></a>
 
 ##### № 105　Adam 与偏差校正
 
-**2014**　·　Adaptive moment estimation 一阶矩 二阶矩　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/adam)
+**2014**　·　Adaptive moment estimation 一阶矩 二阶矩　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/adam)
 
 **怎样既看长期方向，又照顾不同参数的尺度？**
 
@@ -2729,6 +4326,8 @@ Adam 分别追踪梯度和梯度平方的指数移动平均，校正它们从零
 **资料**　[110](#ref-adam)
 
 **关联**　[AdaGrad 与 RMSprop](#node-adagrad) · [解耦权重衰减](#node-adamw) · [动量法](#node-momentum)
+
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 机器学习](#field-learning) · [领域史 · 神经网络与深度学习](#field-neural)
 
 <a id="part-optimize-2"></a>
 
@@ -2754,7 +4353,7 @@ Adam 分别追踪梯度和梯度平方的指数移动平均，校正它们从零
 
 ##### № 106　解耦权重衰减
 
-**2017**　·　AdamW Decoupled weight decay　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/adamw)
+**2017**　·　AdamW Decoupled weight decay　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/adamw)
 
 **给 Adam 加 L2 惩罚，就等于每步缩小权重吗？**
 
@@ -2768,11 +4367,13 @@ Adam 分别追踪梯度和梯度平方的指数移动平均，校正它们从零
 
 **关联**　[Adam 与偏差校正](#node-adam) · [Muon 矩阵优化](#node-muon)
 
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-warmup"></a>
 
 ##### № 107　预热与批量缩放
 
-**2017**　·　Warmup Learning rate Batch size　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/warmup)
+**2017**　·　Warmup Learning rate Batch size　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/warmup)
 
 **训练初期为什么先用很小的学习率？**
 
@@ -2786,11 +4387,13 @@ Adam 分别追踪梯度和梯度平方的指数移动平均，校正它们从零
 
 **关联**　[余弦退火与重启](#node-cosine) · [批量、步数与梯度累积](#node-batch)
 
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-cosine"></a>
 
 ##### № 108　余弦退火与重启
 
-**2016**　·　Cosine annealing SGDR 学习率调度　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/cosine)
+**2016**　·　Cosine annealing SGDR 学习率调度　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/cosine)
 
 **接近训练终点时怎样慢下来？**
 
@@ -2804,11 +4407,13 @@ Adam 分别追踪梯度和梯度平方的指数移动平均，校正它们从零
 
 **关联**　[预热与批量缩放](#node-warmup) · [随机梯度下降](#node-sgd)
 
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-muon"></a>
 
 ##### № 109　Muon 矩阵优化
 
-**2024**　·　Momentum orthogonalization Newton Schulz　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/muon)
+**2024**　·　Momentum orthogonalization Newton Schulz　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/muon)
 
 **能否把一整块权重当成矩阵来更新？**
 
@@ -2821,6 +4426,8 @@ Muon 对隐藏层矩阵的动量更新做近似正交化，常用少量 Newton�
 **资料**　[115](#ref-muon) · [116](#ref-muons) · [117](#ref-ds4)
 
 **关联**　[解耦权重衰减](#node-adamw) · [从优化器到并行任务](#node-kimi)
+
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural)
 
 <a id="part-optimize-3"></a>
 
@@ -2846,7 +4453,7 @@ Muon 对隐藏层矩阵的动量更新做近似正交化，常用少量 Newton�
 
 ##### № 110　Xavier 与 He 初始化
 
-**2010**　·　Glorot Kaiming initialization fan-in　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/init)
+**2010**　·　Glorot Kaiming initialization fan-in　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/init)
 
 **随机权重为什么不能随手取一个固定范围？**
 
@@ -2860,11 +4467,13 @@ Muon 对隐藏层矩阵的动量更新做近似正交化，常用少量 Newton�
 
 **关联**　[梯度消失、爆炸与裁剪](#node-vanish) · [最大更新参数化](#node-mup)
 
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-bn"></a>
 
 ##### № 111　批归一化
 
-**2015**　·　BatchNorm BN 批标准化　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bn)
+**2015**　·　BatchNorm BN 批标准化　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bn)
 
 **同一张图和不同样本一起训练，结果会变吗？**
 
@@ -2878,11 +4487,13 @@ Muon 对隐藏层矩阵的动量更新做近似正交化，常用少量 Newton�
 
 **关联**　[层归一化与 RMSNorm](#node-ln) · [批量、步数与梯度累积](#node-batch)
 
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-ln"></a>
 
 ##### № 112　层归一化与 RMSNorm
 
-**2016**　·　LayerNorm Root mean square normalization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ln)
+**2016**　·　LayerNorm Root mean square normalization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ln)
 
 **一条句子也能独立稳定自己的尺度吗？**
 
@@ -2896,11 +4507,13 @@ Transformer 常在每个词元自己的隐藏维度上做层归一化。LayerNor
 
 **关联**　[批归一化](#node-bn) · [归一化位置与残差流](#node-prenorm) · [Transformer 架构](#node-transformer)
 
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-residual"></a>
 
 ##### № 113　残差连接
 
-**2015**　·　ResNet Skip connection Shortcut　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/residual)
+**2015**　·　ResNet Skip connection Shortcut　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/residual)
 
 **为什么让一层只学习需要修改的部分？**
 
@@ -2914,11 +4527,13 @@ Transformer 常在每个词元自己的隐藏维度上做层归一化。LayerNor
 
 **关联**　[流形约束超连接](#node-mhc) · [堆叠小卷积与网络深度](#node-vgg) · [归一化位置与残差流](#node-prenorm) · [梯度消失、爆炸与裁剪](#node-vanish)
 
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-mhc"></a>
 
 ##### № 114　流形约束超连接
 
-**2025**　·　mHC Manifold-constrained hyper-connections　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mhc)
+**2025**　·　mHC Manifold-constrained hyper-connections　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mhc)
 
 **把一条残差通路拓宽成多条，怎么防止越传越偏？**
 
@@ -2931,6 +4546,8 @@ mHC 将残差流之间的混合矩阵约束到近似双随机矩阵的集合，�
 **资料**　[123](#ref-mhc) · [117](#ref-ds4)
 
 **关联**　[残差连接](#node-residual) · [压缩稀疏与高压缩注意力](#node-ds4)
+
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural)
 
 [返回总目录](#contents)
 
@@ -2978,7 +4595,7 @@ mHC 将残差流之间的混合矩阵约束到近似双随机矩阵的集合，�
 
 ##### № 115　卷积与权重共享
 
-**1980**　·　CNN Convolution kernel Neocognitron　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/conv)
+**1980**　·　CNN Convolution kernel Neocognitron　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/conv)
 
 **识别左上角的竖线后，右下角还要重学吗？**
 
@@ -2990,15 +4607,15 @@ mHC 将残差流之间的混合矩阵约束到近似双随机矩阵的集合，�
 
 **资料**　[124](#ref-cnn) · [125](#ref-lenet) · [002](#ref-dl2)
 
-**关联**　[池化、步幅与感受野](#node-pool) · [LeNet 与手写识别](#node-lenet) · [深度可分离卷积](#node-mobile) · [视觉 Transformer](#node-vit)
+**关联**　[池化、步幅与感受野](#node-pool) · [LeNet 与手写识别](#node-lenet) · [深度可分离卷积](#node-mobile) · [时空卷积与权重膨胀](#node-i3d) · [时序差分学习](#node-td0) · [Transformer 架构](#node-transformer) · [视觉 Transformer](#node-vit)
 
-**延伸**　[从看图到动手](#tour-see-and-act)
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 神经网络与深度学习](#field-neural) · [交汇 · 棋手为什么还要现场计算](#cross-board) · [第一次读人工智能](#tour-first-ai) · [从看图到动手](#tour-see-and-act)
 
 <a id="node-pool"></a>
 
 ##### № 116　池化、步幅与感受野
 
-**跨期**　·　Pooling stride receptive field 下采样　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/pool)
+**跨期**　·　Pooling stride receptive field 下采样　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pool)
 
 **层数变多，单个输出为何能看到更大范围？**
 
@@ -3010,13 +4627,15 @@ mHC 将残差流之间的混合矩阵约束到近似双随机矩阵的集合，�
 
 **资料**　[125](#ref-lenet) · [002](#ref-dl2)
 
-**关联**　[卷积与权重共享](#node-conv) · [语义分割与 U-Net](#node-unet)
+**关联**　[卷积与权重共享](#node-conv) · [语义分割与 U-Net](#node-unet) · [点集网络与排列不变性](#node-pointnet)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 神经网络与深度学习](#field-neural)
 
 <a id="node-lenet"></a>
 
 ##### № 117　LeNet 与手写识别
 
-**1998**　·　LeNet-5 Gradient-based document recognition　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/lenet)
+**1998**　·　LeNet-5 Gradient-based document recognition　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/lenet)
 
 **能否直接从像素学到适合识字的特征？**
 
@@ -3030,11 +4649,13 @@ LeNet 系列把卷积、下采样和分类层连起来，用最终识别误差�
 
 **关联**　[ImageNet 与 AlexNet](#node-alex) · [卷积与权重共享](#node-conv)
 
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-alex"></a>
 
 ##### № 118　ImageNet 与 AlexNet
 
-**2012**　·　ILSVRC GPU AlexNet　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/alex)
+**2012**　·　ILSVRC GPU AlexNet　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/alex)
 
 **为什么卷积网络在 2012 年受到广泛关注？**
 
@@ -3047,6 +4668,8 @@ ImageNet 提供大规模带标签图像。AlexNet 把深层卷积、GPU 训练�
 **资料**　[126](#ref-alex) · [127](#ref-imagenet)
 
 **关联**　[LeNet 与手写识别](#node-lenet) · [堆叠小卷积与网络深度](#node-vgg)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 神经网络与深度学习](#field-neural) · [识别、定位、分割与跟踪](#compare-see-where)
 
 <a id="part-perception-2"></a>
 
@@ -3072,7 +4695,7 @@ ImageNet 提供大规模带标签图像。AlexNet 把深层卷积、GPU 训练�
 
 ##### № 119　物体检测
 
-**2013**　·　Object detection R-CNN YOLO IoU　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/detect)
+**2013**　·　Object detection R-CNN YOLO IoU　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/detect)
 
 **画面里同类物体有多个，怎样逐个找出来？**
 
@@ -3084,13 +4707,15 @@ ImageNet 提供大规模带标签图像。AlexNet 把深层卷积、GPU 训练�
 
 **资料**　[128](#ref-rcnn) · [129](#ref-yolo)
 
-**关联**　[可提示分割](#node-sam) · [视觉定位与指代表达](#node-ground)
+**关联**　[可提示分割](#node-sam) · [视觉定位与指代表达](#node-ground) · [开放词汇检测与短语定位](#node-opendet) · [场景中的对象与实例标注](#node-coco) · [集合预测与二分匹配](#node-detr) · [检测、关联与身份保持](#node-tracking)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 神经网络与深度学习](#field-neural) · [识别、定位、分割与跟踪](#compare-see-where) · [偏五格算不算找对](#lab-overlap-box)
 
 <a id="node-unet"></a>
 
 ##### № 120　语义分割与 U-Net
 
-**2015**　·　Semantic segmentation Encoder decoder　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/unet)
+**2015**　·　Semantic segmentation Encoder decoder　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/unet)
 
 **如何同时知道像素是什么、边界在哪里？**
 
@@ -3102,13 +4727,15 @@ ImageNet 提供大规模带标签图像。AlexNet 把深层卷积、GPU 训练�
 
 **资料**　[130](#ref-unet)
 
-**关联**　[潜在扩散与稳定扩散](#node-ldm) · [池化、步幅与感受野](#node-pool)
+**关联**　[潜在扩散与稳定扩散](#node-ldm) · [池化、步幅与感受野](#node-pool) · [图像区域与早期视觉计划](#node-summer) · [实例分割与区域对齐](#node-maskrcnn)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 神经网络与深度学习](#field-neural)
 
 <a id="node-sam"></a>
 
 ##### № 121　可提示分割
 
-**2023**　·　SAM Segment Anything SAM 2　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/sam)
+**2023**　·　SAM Segment Anything SAM 2　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/sam)
 
 **点击一下，模型怎么知道要抠谁？**
 
@@ -3120,13 +4747,15 @@ ImageNet 提供大规模带标签图像。AlexNet 把深层卷积、GPU 训练�
 
 **资料**　[131](#ref-sam) · [132](#ref-sam2)
 
-**关联**　[物体检测](#node-detect) · [局部重绘与图生图](#node-inpaint)
+**关联**　[物体检测](#node-detect) · [局部重绘与图生图](#node-inpaint) · [稠密视觉特征的保持](#node-densefeature)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 图像生成与编辑](#field-images) · [领域史 · 神经网络与深度学习](#field-neural) · [交汇 · 把红杯递给我](#cross-cup) · [识别、定位、分割与跟踪](#compare-see-where) · [只改伞面，怎样算对](#lab-edit-mask)
 
 <a id="node-vit"></a>
 
 ##### № 122　视觉 Transformer
 
-**2020**　·　ViT Vision Transformer Patch embedding　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/vit)
+**2020**　·　ViT Vision Transformer Patch embedding　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/vit)
 
 **图片也能当作一串词元读吗？**
 
@@ -3138,9 +4767,9 @@ ImageNet 提供大规模带标签图像。AlexNet 把深层卷积、GPU 训练�
 
 **资料**　[133](#ref-vit) · [134](#ref-swin)
 
-**关联**　[动态字节分块](#node-blt) · [Transformer 架构](#node-transformer) · [卷积与权重共享](#node-conv) · [动态分辨率与多轴位置](#node-dynamicres)
+**关联**　[动态字节分块](#node-blt) · [Transformer 架构](#node-transformer) · [分解时空注意力](#node-timesformer) · [卷积与权重共享](#node-conv) · [动态分辨率与多轴位置](#node-dynamicres)
 
-**延伸**　[从看图到动手](#tour-see-and-act) · [一张图要读多少步](#lab-patches) · [谱系 · 视觉表示](#lane-vision-series)
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [从看图到动手](#tour-see-and-act) · [识别、定位、分割与跟踪](#compare-see-where) · [一张图要读多少步](#lab-patches) · [谱系 · 视觉表示](#lane-vision-series)
 
 <a id="part-perception-3"></a>
 
@@ -3166,7 +4795,7 @@ ImageNet 提供大规模带标签图像。AlexNet 把深层卷积、GPU 训练�
 
 ##### № 123　对比学习
 
-**2020**　·　Contrastive learning SimCLR InfoNCE 正负样本　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/simclr)
+**2020**　·　Contrastive learning SimCLR InfoNCE 正负样本　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/simclr)
 
 **不标类别，如何告诉网络两张图相似？**
 
@@ -3180,11 +4809,13 @@ ImageNet 提供大规模带标签图像。AlexNet 把深层卷积、GPU 训练�
 
 **关联**　[无标签自蒸馏](#node-dino) · [对比式图文预训练](#node-clip)
 
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 机器学习](#field-learning) · [领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-mae"></a>
 
 ##### № 124　掩码图像建模
 
-**2021**　·　MAE Masked autoencoder　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mae)
+**2021**　·　MAE Masked autoencoder　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mae)
 
 **遮住大半张图，为什么反而能学表示？**
 
@@ -3196,13 +4827,15 @@ MAE 只让编码器处理可见图块，再由轻量解码器根据上下文和�
 
 **资料**　[136](#ref-mae)
 
-**关联**　[双向掩码预训练](#node-bert) · [联合嵌入预测](#node-jepa) · [自动编码器](#node-ae)
+**关联**　[双向掩码预训练](#node-bert) · [联合嵌入预测](#node-jepa) · [自动编码器](#node-ae) · [视频掩码预训练](#node-videomae) · [触觉表征预训练](#node-sparsh)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 机器学习](#field-learning) · [领域史 · 神经网络与深度学习](#field-neural)
 
 <a id="node-dino"></a>
 
 ##### № 125　无标签自蒸馏
 
-**2021**　·　DINO DINOv3 Self-distillation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dino)
+**2021**　·　DINO DINOv3 Self-distillation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dino)
 
 **没有人工标签时，教师从哪里来？**
 
@@ -3214,15 +4847,15 @@ MAE 只让编码器处理可见图块，再由轻量解码器根据上下文和�
 
 **资料**　[137](#ref-dino) · [138](#ref-dino3)
 
-**关联**　[对比学习](#node-simclr) · [自监督学习](#node-selfsupervised)
+**关联**　[对比学习](#node-simclr) · [自监督学习](#node-selfsupervised) · [稠密视觉特征的保持](#node-densefeature)
 
-**延伸**　[谱系 · 视觉表示](#lane-vision-series)
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 机器学习](#field-learning) · [领域史 · 神经网络与深度学习](#field-neural) · [谱系 · 视觉表示](#lane-vision-series)
 
 <a id="node-gnn"></a>
 
 ##### № 126　图神经网络
 
-**2009**　·　GNN GCN GAT Message passing 消息传递　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gnn)
+**2009**　·　GNN GCN GAT Message passing 消息传递　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gnn)
 
 **地铁站之间隔多远，要看地图还是线路？**
 
@@ -3234,7 +4867,9 @@ MAE 只让编码器处理可见图块，再由轻量解码器根据上下文和�
 
 **资料**　[139](#ref-gnns) · [140](#ref-gnn) · [141](#ref-gat)
 
-**关联**　[图卷积与邻域聚合](#node-gcn) · [图检索与全局摘要](#node-graphrag)
+**关联**　[图卷积与邻域聚合](#node-gcn) · [图检索与全局摘要](#node-graphrag) · [和积算法与信念传播](#node-sumproduct)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 神经网络与深度学习](#field-neural)
 
 <a id="part-perception-4"></a>
 
@@ -3260,7 +4895,7 @@ MAE 只让编码器处理可见图块，再由轻量解码器根据上下文和�
 
 ##### № 127　堆叠小卷积与网络深度
 
-**2014**　·　VGG Deep convolutional networks　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/vgg)
+**2014**　·　VGG Deep convolutional networks　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/vgg)
 
 **为什么把一次大范围观察拆成几次小范围观察？**
 
@@ -3274,11 +4909,13 @@ MAE 只让编码器处理可见图块，再由轻量解码器根据上下文和�
 
 **关联**　[ImageNet 与 AlexNet](#node-alex) · [残差连接](#node-residual)
 
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-mobile"></a>
 
 ##### № 128　深度可分离卷积
 
-**2017**　·　Depthwise separable convolution MobileNet Pointwise　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mobile)
+**2017**　·　Depthwise separable convolution MobileNet Pointwise　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mobile)
 
 **手机上的卷积网络能把空间计算和通道混合拆开吗？**
 
@@ -3292,11 +4929,13 @@ MAE 只让编码器处理可见图块，再由轻量解码器根据上下文和�
 
 **关联**　[深度、宽度与分辨率联合缩放](#node-efficientnet) · [卷积与权重共享](#node-conv)
 
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-efficientnet"></a>
 
 ##### № 129　深度、宽度与分辨率联合缩放
 
-**2019**　·　EfficientNet Compound scaling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/efficientnet)
+**2019**　·　EfficientNet Compound scaling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/efficientnet)
 
 **多一倍算力，应该把网络变深、变宽，还是给更大的图？**
 
@@ -3310,11 +4949,13 @@ EfficientNet 从基础网络出发，用联合系数在给定算力增长下协�
 
 **关联**　[深度可分离卷积](#node-mobile) · [神经语言模型规模律](#node-scaling)
 
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-gcn"></a>
 
 ##### № 130　图卷积与邻域聚合
 
-**2016**　·　GCN Graph convolution GraphSAGE Neighbor sampling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gcn)
+**2016**　·　GCN Graph convolution GraphSAGE Neighbor sampling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gcn)
 
 **没有上下左右的规则网格，卷积还能怎样推广？**
 
@@ -3328,11 +4969,13 @@ GCN 按归一化图连接汇集自身和邻居特征，再进行变换。GraphSA
 
 **关联**　[图神经网络](#node-gnn) · [图注意力](#node-gat)
 
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-gat"></a>
 
 ##### № 131　图注意力
 
-**2017**　·　GAT Graph attention network Edge weights　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gat)
+**2017**　·　GAT Graph attention network Edge weights　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gat)
 
 **同一个节点的所有邻居，都该给相同的发言权吗？**
 
@@ -3345,6 +4988,8 @@ GCN 按归一化图连接汇集自身和邻居特征，再进行变换。GraphSA
 **资料**　[141](#ref-gat)
 
 **关联**　[图卷积与邻域聚合](#node-gcn) · [多头注意力](#node-heads)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 神经网络与深度学习](#field-neural)
 
 [返回总目录](#contents)
 
@@ -3392,7 +5037,7 @@ GCN 按归一化图连接汇集自身和邻居特征，再进行变换。GraphSA
 
 ##### № 132　马尔可夫性
 
-**跨期**　·　Markov property Markov chain 转移概率　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/markov)
+**跨期**　·　Markov property Markov chain 转移概率　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/markov)
 
 **什么时候可以不保留完整历史？**
 
@@ -3404,13 +5049,15 @@ GCN 按归一化图连接汇集自身和邻居特征，再进行变换。GraphSA
 
 **资料**　[026](#ref-rlbk) · [011](#ref-slp)
 
-**关联**　[马尔可夫决策过程](#node-mdp) · [隐马尔可夫模型](#node-hmm)
+**关联**　[马尔可夫决策过程](#node-mdp) · [隐马尔可夫模型](#node-hmm) · [马尔可夫链蒙特卡洛](#node-mcmc)
+
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 语音与听觉](#field-audio) · [领域史 · 概率推断与因果](#field-inference) · [领域史 · 神经网络与深度学习](#field-neural)
 
 <a id="node-hmm"></a>
 
 ##### № 133　隐马尔可夫模型
 
-**1989**　·　HMM Hidden Markov model 发射概率　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/hmm)
+**1989**　·　HMM Hidden Markov model 发射概率　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/hmm)
 
 **听见声音而看不见发音状态，如何建模？**
 
@@ -3422,13 +5069,15 @@ GCN 按归一化图连接汇集自身和邻居特征，再进行变换。GraphSA
 
 **资料**　[146](#ref-hmm) · [011](#ref-slp)
 
-**关联**　[部分可观测决策](#node-pomdp) · [条件随机场](#node-crf) · [马尔可夫性](#node-markov) · [前向后向算法](#node-forward)
+**关联**　[部分可观测决策](#node-pomdp) · [条件随机场](#node-crf) · [马尔可夫性](#node-markov) · [前向后向算法](#node-forward) · [混合式声学模型](#node-hybridasr)
+
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 语音与听觉](#field-audio) · [领域史 · 概率推断与因果](#field-inference) · [领域史 · 神经网络与深度学习](#field-neural)
 
 <a id="node-viterbi"></a>
 
 ##### № 134　维特比解码
 
-**1967**　·　Viterbi algorithm 最优路径 动态规划　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/viterbi)
+**1967**　·　Viterbi algorithm 最优路径 动态规划　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/viterbi)
 
 **可能的状态序列成指数增长，怎样找到最可能的一条？**
 
@@ -3440,13 +5089,15 @@ GCN 按归一化图连接汇集自身和邻居特征，再进行变换。GraphSA
 
 **资料**　[147](#ref-viterbi) · [146](#ref-hmm)
 
-**关联**　[前向后向算法](#node-forward) · [条件随机场](#node-crf)
+**关联**　[前向后向算法](#node-forward) · [条件随机场](#node-crf) · [动态时间规整](#node-dtw)
+
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 语音与听觉](#field-audio) · [领域史 · 概率推断与因果](#field-inference) · [领域史 · 神经网络与深度学习](#field-neural)
 
 <a id="node-forward"></a>
 
 ##### № 135　前向后向算法
 
-**跨期**　·　Forward backward smoothing Baum Welch　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/forward)
+**跨期**　·　Forward backward smoothing Baum Welch　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/forward)
 
 **只保留最佳路线，会漏掉多少不确定性？**
 
@@ -3459,6 +5110,8 @@ GCN 按归一化图连接汇集自身和邻居特征，再进行变换。GraphSA
 **资料**　[146](#ref-hmm)
 
 **关联**　[维特比解码](#node-viterbi) · [隐马尔可夫模型](#node-hmm)
+
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 语音与听觉](#field-audio) · [领域史 · 概率推断与因果](#field-inference) · [领域史 · 神经网络与深度学习](#field-neural)
 
 <a id="part-sequence-2"></a>
 
@@ -3484,7 +5137,7 @@ GCN 按归一化图连接汇集自身和邻居特征，再进行变换。GraphSA
 
 ##### № 136　循环神经网络
 
-**1990**　·　RNN Elman network 隐藏状态　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rnn)
+**1990**　·　RNN Elman network 隐藏状态　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rnn)
 
 **同一个词在不同句子里怎样有不同含义？**
 
@@ -3498,13 +5151,13 @@ GCN 按归一化图连接汇集自身和邻居特征，再进行变换。GraphSA
 
 **关联**　[随时间反向传播](#node-bptt) · [循环式加权读写](#node-rwkv) · [门控循环单元](#node-gru) · [状态空间模型与 S4](#node-ssm)
 
-**延伸**　[序列模型怎样保存历史](#compare-sequence-families)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 语音与听觉](#field-audio) · [领域史 · 神经网络与深度学习](#field-neural) · [序列模型怎样保存历史](#compare-sequence-families)
 
 <a id="node-bptt"></a>
 
 ##### № 137　随时间反向传播
 
-**1990**　·　BPTT Truncated BPTT　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bptt)
+**1990**　·　BPTT Truncated BPTT　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bptt)
 
 **一套权重在许多时刻重复使用，梯度算几次？**
 
@@ -3518,11 +5171,13 @@ GCN 按归一化图连接汇集自身和邻居特征，再进行变换。GraphSA
 
 **关联**　[梯度消失、爆炸与裁剪](#node-vanish) · [循环神经网络](#node-rnn)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 语音与听觉](#field-audio) · [领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-lstm"></a>
 
 ##### № 138　长短期记忆网络
 
-**1997**　·　LSTM Cell state 遗忘门　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/lstm)
+**1997**　·　LSTM Cell state 遗忘门　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/lstm)
 
 **怎样让一条信息穿过许多时间步？**
 
@@ -3536,13 +5191,13 @@ LSTM 用独立的记忆单元和门控控制写入与读出。常用版本还加
 
 **关联**　[Sigmoid 与双曲正切](#node-sigmoid) · [门控循环单元](#node-gru)
 
-**延伸**　[序列模型怎样保存历史](#compare-sequence-families)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 语音与听觉](#field-audio) · [领域史 · 神经网络与深度学习](#field-neural) · [序列模型怎样保存历史](#compare-sequence-families)
 
 <a id="node-gru"></a>
 
 ##### № 139　门控循环单元
 
-**2014**　·　GRU Gated recurrent unit　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gru)
+**2014**　·　GRU Gated recurrent unit　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gru)
 
 **门控记忆能否做得更简洁？**
 
@@ -3555,6 +5210,8 @@ GRU 用更新门混合旧状态和候选状态，用重置门调节计算候选�
 **资料**　[152](#ref-gru)
 
 **关联**　[长短期记忆网络](#node-lstm) · [循环神经网络](#node-rnn)
+
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 语音与听觉](#field-audio) · [领域史 · 神经网络与深度学习](#field-neural)
 
 <a id="part-sequence-3"></a>
 
@@ -3580,7 +5237,7 @@ GRU 用更新门混合旧状态和候选状态，用重置门调节计算候选�
 
 ##### № 140　双向循环网络
 
-**1997**　·　BiRNN Bidirectional RNN　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/birnn)
+**1997**　·　BiRNN Bidirectional RNN　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/birnn)
 
 **一个位置能同时参考前文和后文吗？**
 
@@ -3594,11 +5251,13 @@ GRU 用更新门混合旧状态和候选状态，用重置门调节计算候选�
 
 **关联**　[双向掩码预训练](#node-bert) · [连接时序分类](#node-ctc)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 语音与听觉](#field-audio) · [领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-ctc"></a>
 
 ##### № 141　连接时序分类
 
-**2006**　·　CTC Connectionist temporal classification　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ctc)
+**2006**　·　CTC Connectionist temporal classification　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ctc)
 
 **只有整段转录，没有逐帧标注，怎么训练？**
 
@@ -3610,15 +5269,15 @@ GRU 用更新门混合旧状态和候选状态，用重置门调节计算候选�
 
 **资料**　[154](#ref-ctc)
 
-**关联**　[双向循环网络](#node-birnn) · [流式转导器](#node-rnnt)
+**关联**　[双向循环网络](#node-birnn) · [端到端语音转写](#node-deepspeech) · [流式转导器](#node-rnnt)
 
-**延伸**　[语音助手怎样接上话](#tour-hear)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 语音与听觉](#field-audio) · [领域史 · 神经网络与深度学习](#field-neural) · [语音助手怎样接上话](#tour-hear) · [“好”和“好好”](#lab-ctc-repeat)
 
 <a id="node-seq2seq"></a>
 
 ##### № 142　编码器与解码器
 
-**2014**　·　Seq2Seq Sequence to sequence　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/seq2seq)
+**2014**　·　Seq2Seq Sequence to sequence　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/seq2seq)
 
 **输入一段话，怎样输出长度完全不同的另一段？**
 
@@ -3632,11 +5291,13 @@ GRU 用更新门混合旧状态和候选状态，用重置门调节计算候选�
 
 **关联**　[加性注意力与软对齐](#node-bahdanau) · [教师强制](#node-teacher)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 语音与听觉](#field-audio) · [领域史 · 神经网络与深度学习](#field-neural) · [交汇 · 别把“不”翻译晚了](#cross-meeting)
+
 <a id="node-bahdanau"></a>
 
 ##### № 143　加性注意力与软对齐
 
-**2014**　·　Bahdanau attention Alignment　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bahdanau)
+**2014**　·　Bahdanau attention Alignment　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bahdanau)
 
 **翻译到某个词时，能重新看看原句吗？**
 
@@ -3648,7 +5309,9 @@ GRU 用更新门混合旧状态和候选状态，用重置门调节计算候选�
 
 **资料**　[156](#ref-bahdanau)
 
-**关联**　[编码器与解码器](#node-seq2seq) · [Transformer 架构](#node-transformer)
+**关联**　[编码器与解码器](#node-seq2seq) · [Transformer 架构](#node-transformer) · [短语统计机器翻译](#node-phrasemt) · [看图描述与视觉注意力](#node-showattend)
+
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 语音与听觉](#field-audio) · [领域史 · 神经网络与深度学习](#field-neural)
 
 <a id="part-sequence-4"></a>
 
@@ -3674,7 +5337,7 @@ GRU 用更新门混合旧状态和候选状态，用重置门调节计算候选�
 
 ##### № 144　条件随机场
 
-**2001**　·　CRF Conditional random fields Sequence labeling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/crf)
+**2001**　·　CRF Conditional random fields Sequence labeling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/crf)
 
 **给一句话的每个字贴标签，怎样避免前后标记互相冲突？**
 
@@ -3688,11 +5351,13 @@ GRU 用更新门混合旧状态和候选状态，用重置门调节计算候选�
 
 **关联**　[隐马尔可夫模型](#node-hmm) · [维特比解码](#node-viterbi)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-teacher"></a>
 
 ##### № 145　教师强制
 
-**跨期**　·　Teacher forcing Autoregressive training　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/teacher)
+**跨期**　·　Teacher forcing Autoregressive training　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/teacher)
 
 **训练一个翻译模型时，上一词要用它自己刚才猜的，还是标准答案？**
 
@@ -3706,11 +5371,13 @@ GRU 用更新门混合旧状态和候选状态，用重置门调节计算候选�
 
 **关联**　[暴露偏差与计划采样](#node-exposure) · [编码器与解码器](#node-seq2seq)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-exposure"></a>
 
 ##### № 146　暴露偏差与计划采样
 
-**2015**　·　Exposure bias Scheduled sampling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/exposure)
+**2015**　·　Exposure bias Scheduled sampling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/exposure)
 
 **为什么每个位置的预测都不错，整段生成却有时一路跑偏？**
 
@@ -3724,11 +5391,13 @@ GRU 用更新门混合旧状态和候选状态，用重置门调节计算候选�
 
 **关联**　[教师强制](#node-teacher) · [前缀分布与错误恢复](#node-onpolicyprefix)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-onpolicyprefix"></a>
 
 ##### № 147　前缀分布与错误恢复
 
-**2023**　·　Distribution mismatch Student rollouts Error recovery　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/onpolicyprefix)
+**2023**　·　Distribution mismatch Student rollouts Error recovery　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/onpolicyprefix)
 
 **如果前文已经偏离参考，怎样提供更有用的反馈？**
 
@@ -3741,6 +5410,8 @@ GRU 用更新门混合旧状态和候选状态，用重置门调节计算候选�
 **资料**　[162](#ref-onpolicy) · [163](#ref-cepo)
 
 **关联**　[在策略蒸馏](#node-opd) · [数据集聚合](#node-dagger) · [暴露偏差与计划采样](#node-exposure)
+
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural)
 
 [返回总目录](#contents)
 
@@ -3788,7 +5459,7 @@ GRU 用更新门混合旧状态和候选状态，用重置门调节计算候选�
 
 ##### № 148　联想记忆网络
 
-**1982**　·　Hopfield network 能量函数 吸引子　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/hopfield)
+**1982**　·　Hopfield network 能量函数 吸引子　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/hopfield)
 
 **只给半幅图，怎样回到熟悉的完整图案？**
 
@@ -3802,11 +5473,13 @@ GRU 用更新门混合旧状态和候选状态，用重置门调节计算候选�
 
 **关联**　[赫布学习](#node-hebb) · [玻尔兹曼机](#node-boltzmann)
 
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-boltzmann"></a>
 
 ##### № 149　玻尔兹曼机
 
-**1985**　·　Boltzmann machine RBM 深度信念网络 DBN　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/boltzmann)
+**1985**　·　Boltzmann machine RBM 深度信念网络 DBN　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/boltzmann)
 
 **如果一个残缺图样有几个合理答案呢？**
 
@@ -3820,11 +5493,13 @@ GRU 用更新门混合旧状态和候选状态，用重置门调节计算候选�
 
 **关联**　[联想记忆网络](#node-hopfield) · [隐变量与后验推断](#node-latent)
 
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 神经网络与深度学习](#field-neural)
+
 <a id="node-ae"></a>
 
 ##### № 150　自动编码器
 
-**2006**　·　AE Autoencoder 重建 瓶颈　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ae)
+**2006**　·　AE Autoencoder 重建 瓶颈　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ae)
 
 **只要求还原输入，网络会学到什么？**
 
@@ -3838,13 +5513,13 @@ GRU 用更新门混合旧状态和候选状态，用重置门调节计算候选�
 
 **关联**　[掩码图像建模](#node-mae) · [变分自动编码器](#node-vae)
 
-**延伸**　[从噪声到一幅画](#tour-pixels)
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 神经网络与深度学习](#field-neural) · [从噪声到一幅画](#tour-pixels)
 
 <a id="node-vq"></a>
 
 ##### № 151　向量量化编码
 
-**2017**　·　VQ-VAE Codebook 离散潜变量　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/vq)
+**2017**　·　VQ-VAE Codebook 离散潜变量　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/vq)
 
 **连续的声音和图像如何变成离散编号？**
 
@@ -3857,6 +5532,8 @@ GRU 用更新门混合旧状态和候选状态，用重置门调节计算候选�
 **资料**　[168](#ref-vq) · [169](#ref-encodec)
 
 **关联**　[神经音频编解码器](#node-codec) · [离散图像词元生成](#node-dalle)
+
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 神经网络与深度学习](#field-neural)
 
 <a id="part-generative-2"></a>
 
@@ -3882,7 +5559,7 @@ VAE 约束内部表示的分布，GAN 用判别反馈改进样本，可逆流追
 
 ##### № 152　变分自动编码器
 
-**2013**　·　VAE ELBO Reparameterization trick　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/vae)
+**2013**　·　VAE ELBO Reparameterization trick　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/vae)
 
 **如何让压缩空间适合随机采样？**
 
@@ -3894,15 +5571,15 @@ VAE 约束内部表示的分布，GAN 用判别反馈改进样本，可逆流追
 
 **资料**　[170](#ref-vae)
 
-**关联**　[隐变量与后验推断](#node-latent) · [归一化流](#node-flow) · [自动编码器](#node-ae) · [潜在扩散与稳定扩散](#node-ldm)
+**关联**　[隐变量与后验推断](#node-latent) · [归一化流](#node-flow) · [变分推断](#node-variational) · [自动编码器](#node-ae) · [潜在扩散与稳定扩散](#node-ldm)
 
-**延伸**　[从噪声到一幅画](#tour-pixels) · [生成模型的几种练法](#compare-make-images)
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 神经网络与深度学习](#field-neural) · [从噪声到一幅画](#tour-pixels) · [生成模型的几种练法](#compare-make-images)
 
 <a id="node-gan"></a>
 
 ##### № 153　生成对抗网络
 
-**2014**　·　GAN Generator discriminator 模式坍塌　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gan)
+**2014**　·　GAN Generator discriminator 模式坍塌　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gan)
 
 **没有给定每个噪声应该对应哪张图，如何学生成？**
 
@@ -3914,15 +5591,15 @@ VAE 约束内部表示的分布，GAN 用判别反馈改进样本，可逆流追
 
 **资料**　[171](#ref-gan)
 
-**关联**　[风格调制](#node-stylegan) · [生成对抗模仿](#node-gail)
+**关联**　[风格调制](#node-stylegan) · [生成对抗模仿](#node-gail) · [无配对图像翻译](#node-cyclegan) · [图像集合的分布距离](#node-fid)
 
-**延伸**　[生成模型的几种练法](#compare-make-images)
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 神经网络与深度学习](#field-neural) · [生成模型的几种练法](#compare-make-images)
 
 <a id="node-stylegan"></a>
 
 ##### № 154　风格调制
 
-**2018**　·　StyleGAN Style mixing　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/stylegan)
+**2018**　·　StyleGAN Style mixing　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/stylegan)
 
 **怎样分别影响整体构图与局部纹理？**
 
@@ -3936,13 +5613,13 @@ VAE 约束内部表示的分布，GAN 用判别反馈改进样本，可逆流追
 
 **关联**　[生成对抗网络](#node-gan) · [主体定制](#node-dreambooth)
 
-**延伸**　[生成模型的几种练法](#compare-make-images)
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 神经网络与深度学习](#field-neural) · [生成模型的几种练法](#compare-make-images)
 
 <a id="node-flow"></a>
 
 ##### № 155　归一化流
 
-**2015**　·　Normalizing flow 可逆变换 Jacobian　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/flow)
+**2015**　·　Normalizing flow 可逆变换 Jacobian　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/flow)
 
 **变形之后，还能算出一个样本的概率密度吗？**
 
@@ -3956,7 +5633,7 @@ VAE 约束内部表示的分布，GAN 用判别反馈改进样本，可逆流追
 
 **关联**　[流匹配与校正流](#node-flowmatch) · [变分自动编码器](#node-vae)
 
-**延伸**　[生成模型的几种练法](#compare-make-images)
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 神经网络与深度学习](#field-neural) · [生成模型的几种练法](#compare-make-images)
 
 <a id="part-generative-3"></a>
 
@@ -3982,7 +5659,7 @@ VAE 约束内部表示的分布，GAN 用判别反馈改进样本，可逆流追
 
 ##### № 156　扩散的前向过程与时间反演
 
-**2015**　·　Diffusion probabilistic models Nonequilibrium thermodynamics　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/diffuse)
+**2015**　·　Diffusion probabilistic models Nonequilibrium thermodynamics　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/diffuse)
 
 **想学复杂分布，为什么先把它变成简单噪声？**
 
@@ -3996,13 +5673,13 @@ VAE 约束内部表示的分布，GAN 用判别反馈改进样本，可逆流追
 
 **关联**　[潜在扩散与稳定扩散](#node-ldm) · [去噪扩散概率模型](#node-ddpm)
 
-**延伸**　[从噪声到一幅画](#tour-pixels)
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 神经网络与深度学习](#field-neural) · [从噪声到一幅画](#tour-pixels)
 
 <a id="node-score"></a>
 
 ##### № 157　分数函数与去噪
 
-**2019**　·　Score matching Denoising score matching　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/score)
+**2019**　·　Score matching Denoising score matching　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/score)
 
 **不知道整个分布的公式，能估计往哪儿走更像数据吗？**
 
@@ -4016,13 +5693,13 @@ VAE 约束内部表示的分布，GAN 用判别反馈改进样本，可逆流追
 
 **关联**　[去噪扩散概率模型](#node-ddpm) · [流匹配与校正流](#node-flowmatch)
 
-**延伸**　[生成模型的几种练法](#compare-make-images)
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 神经网络与深度学习](#field-neural) · [生成模型的几种练法](#compare-make-images)
 
 <a id="node-ddpm"></a>
 
 ##### № 158　去噪扩散概率模型
 
-**2020**　·　DDPM Diffusion model 反向扩散　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ddpm)
+**2020**　·　DDPM Diffusion model 反向扩散　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ddpm)
 
 **为什么训练时要主动把好图弄脏？**
 
@@ -4036,13 +5713,13 @@ VAE 约束内部表示的分布，GAN 用判别反馈改进样本，可逆流追
 
 **关联**　[分数函数与去噪](#node-score) · [扩散 Transformer](#node-dit) · [扩散的前向过程与时间反演](#node-diffuse) · [隐式扩散采样](#node-ddim)
 
-**延伸**　[从噪声到一幅画](#tour-pixels) · [生成模型的几种练法](#compare-make-images) · [谱系 · 图像合成](#lane-image-series)
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 神经网络与深度学习](#field-neural) · [交汇 · 只把这把伞换成黄色](#cross-umbrella) · [从噪声到一幅画](#tour-pixels) · [生成模型的几种练法](#compare-make-images) · [谱系 · 图像合成](#lane-image-series)
 
 <a id="node-ddim"></a>
 
 ##### № 159　隐式扩散采样
 
-**2020**　·　DDIM Deterministic sampling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ddim)
+**2020**　·　DDIM Deterministic sampling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ddim)
 
 **能用较少的步骤跑同一个去噪网络吗？**
 
@@ -4056,13 +5733,13 @@ DDIM 构造与一类扩散训练目标兼容的采样过程，可以选择较稀
 
 **关联**　[一致性模型与少步生成](#node-lcm) · [去噪扩散概率模型](#node-ddpm) · [无分类器引导](#node-cfg)
 
-**延伸**　[从噪声到一幅画](#tour-pixels)
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 神经网络与深度学习](#field-neural) · [从噪声到一幅画](#tour-pixels)
 
 <a id="node-flowmatch"></a>
 
 ##### № 160　流匹配与校正流
 
-**2022**　·　Flow matching Rectified flow ODE　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/flowmatch)
+**2022**　·　Flow matching Rectified flow ODE　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/flowmatch)
 
 **能不能直接学一张从噪声到数据的速度图？**
 
@@ -4076,7 +5753,7 @@ DDIM 构造与一类扩散训练目标兼容的采样过程，可以选择较稀
 
 **关联**　[归一化流](#node-flow) · [校正流与多模态扩散主干](#node-rectified) · [分数函数与去噪](#node-score) · [流匹配动作专家](#node-pizero)
 
-**延伸**　[生成模型的几种练法](#compare-make-images)
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 神经网络与深度学习](#field-neural) · [生成模型的几种练法](#compare-make-images)
 
 [返回总目录](#contents)
 
@@ -4142,7 +5819,7 @@ DDIM 构造与一类扩散训练目标兼容的采样过程，可以选择较稀
 
 ##### № 161　多臂老虎机
 
-**跨期**　·　Multi-armed bandit 遗憾 regret　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bandit)
+**跨期**　·　Multi-armed bandit 遗憾 regret　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bandit)
 
 **试新方法和用熟方法，时间怎么分？**
 
@@ -4156,11 +5833,13 @@ DDIM 构造与一类扩散训练目标兼容的采样过程，可以选择较稀
 
 **关联**　[置信上界](#node-ucb) · [马尔可夫决策过程](#node-mdp) · [ε 贪心探索](#node-epsilon) · [贝叶斯更新](#node-bayes)
 
+**延伸**　[领域史 · 博弈、激励与机制](#field-games) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl)
+
 <a id="node-ucb"></a>
 
 ##### № 162　置信上界
 
-**2002**　·　UCB Upper confidence bound 探索奖励　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ucb)
+**2002**　·　UCB Upper confidence bound 探索奖励　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ucb)
 
 **为什么一个暂时落后的选项仍值得试？**
 
@@ -4174,11 +5853,13 @@ DDIM 构造与一类扩散训练目标兼容的采样过程，可以选择较稀
 
 **关联**　[多臂老虎机](#node-bandit) · [汤普森采样](#node-thompson) · [UCT 与策略先验](#node-uct)
 
+**延伸**　[领域史 · 博弈、激励与机制](#field-games) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl)
+
 <a id="node-thompson"></a>
 
 ##### № 163　汤普森采样
 
-**1933**　·　Thompson sampling 概率匹配　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/thompson)
+**1933**　·　Thompson sampling 概率匹配　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/thompson)
 
 **能不能按“成为最佳的机会”分配尝试？**
 
@@ -4192,11 +5873,13 @@ DDIM 构造与一类扩散训练目标兼容的采样过程，可以选择较稀
 
 **关联**　[贝叶斯更新](#node-bayes) · [置信上界](#node-ucb)
 
+**延伸**　[领域史 · 博弈、激励与机制](#field-games) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl)
+
 <a id="node-mdp"></a>
 
 ##### № 164　马尔可夫决策过程
 
-**1957**　·　MDP Markov decision process　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mdp)
+**1957**　·　MDP Markov decision process　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mdp)
 
 **把连续选择写成模型，需要交代什么？**
 
@@ -4210,7 +5893,7 @@ DDIM 构造与一类扩散训练目标兼容的采样过程，可以选择较稀
 
 **关联**　[马尔可夫性](#node-markov) · [强化学习](#node-rl) · [多臂老虎机](#node-bandit) · [策略与轨迹](#node-policy)
 
-**延伸**　[从游戏到推理训练](#tour-from-game-to-rlvr)
+**延伸**　[领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl) · [从游戏到推理训练](#tour-from-game-to-rlvr)
 
 **Agent 册**　[MDP 马尔可夫决策过程](https://binary-1024.github.io/agent-evolution/#node/mdp)
 
@@ -4238,7 +5921,7 @@ DDIM 构造与一类扩散训练目标兼容的采样过程，可以选择较稀
 
 ##### № 165　部分可观测决策
 
-**1998**　·　POMDP Belief state 信念状态　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/pomdp)
+**1998**　·　POMDP Belief state 信念状态　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pomdp)
 
 **状态看不全时，还能做出合理选择吗？**
 
@@ -4250,7 +5933,9 @@ DDIM 构造与一类扩散训练目标兼容的采样过程，可以选择较稀
 
 **资料**　[185](#ref-pomdp)
 
-**关联**　[隐马尔可夫模型](#node-hmm) · [分层记忆与状态更新](#node-memory)
+**关联**　[隐马尔可夫模型](#node-hmm) · [分层记忆与状态更新](#node-memory) · [粒子滤波](#node-particle)
+
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 概率推断与因果](#field-inference) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl)
 
 **Agent 册**　[POMDP 部分可观测决策](https://binary-1024.github.io/agent-evolution/#node/pomdp)
 
@@ -4258,7 +5943,7 @@ DDIM 构造与一类扩散训练目标兼容的采样过程，可以选择较稀
 
 ##### № 166　策略与轨迹
 
-**跨期**　·　Policy Trajectory rollout 策略分布　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/policy)
+**跨期**　·　Policy Trajectory rollout 策略分布　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/policy)
 
 **模型输出动作和真正完成任务有什么差别？**
 
@@ -4272,13 +5957,13 @@ DDIM 构造与一类扩散训练目标兼容的采样过程，可以选择较稀
 
 **关联**　[深度确定性策略梯度](#node-ddpg) · [因果语言建模](#node-clm) · [马尔可夫决策过程](#node-mdp) · [奖励、折扣与回报](#node-return)
 
-**延伸**　[从游戏到推理训练](#tour-from-game-to-rlvr) · [人工智能、学习与大模型](#compare-levels)
+**延伸**　[领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl) · [从游戏到推理训练](#tour-from-game-to-rlvr) · [人工智能、学习与大模型](#compare-levels)
 
 <a id="node-return"></a>
 
 ##### № 167　奖励、折扣与回报
 
-**跨期**　·　Reward Discount factor Return gamma　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/return)
+**跨期**　·　Reward Discount factor Return gamma　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/return)
 
 **眼前的一分值不值得换未来的两分？**
 
@@ -4292,13 +5977,13 @@ DDIM 构造与一类扩散训练目标兼容的采样过程，可以选择较稀
 
 **关联**　[期望、方差与标准差](#node-expectation) · [策略与轨迹](#node-policy) · [信用分配](#node-credit)
 
-**延伸**　[从游戏到推理训练](#tour-from-game-to-rlvr) · [标签、原文、偏好与回报](#compare-signals) · [现在四分，还是以后六分](#lab-return) · [录像停止，比赛结束了吗](#lab-episode)
+**延伸**　[领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl) · [从游戏到推理训练](#tour-from-game-to-rlvr) · [标签、原文、偏好与回报](#compare-signals) · [现在四分，还是以后六分](#lab-return) · [录像停止，比赛结束了吗](#lab-episode)
 
 <a id="node-options"></a>
 
 ##### № 168　时间抽象与选项
 
-**1999**　·　Options Hierarchical RL 半马尔可夫过程　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/options)
+**1999**　·　Options Hierarchical RL 半马尔可夫过程　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/options)
 
 **每一步都从最细动作重新计划吗？**
 
@@ -4311,6 +5996,8 @@ DDIM 构造与一类扩散训练目标兼容的采样过程，可以选择较稀
 **资料**　[186](#ref-opt)
 
 **关联**　[动作分块与时间集成](#node-act) · [技能包与渐进载入](#node-skill)
+
+**延伸**　[领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl)
 
 **Agent 册**　[Options 时间抽象](https://binary-1024.github.io/agent-evolution/#node/options)
 
@@ -4338,7 +6025,7 @@ DDIM 构造与一类扩散训练目标兼容的采样过程，可以选择较稀
 
 ##### № 169　状态价值与动作价值
 
-**跨期**　·　V function Q function 价值函数　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/value)
+**跨期**　·　V function Q function 价值函数　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/value)
 
 **问“这里好不好”和“走左边好不好”差在哪？**
 
@@ -4352,13 +6039,13 @@ V 估计从当前状态起按某策略行动的期望回报。Q 把第一步动�
 
 **关联**　[用续写估计步骤价值](#node-rolloutscore) · [贝尔曼方程](#node-bellman) · [塞缪尔的跳棋程序](#node-checkers) · [信用分配](#node-credit) · [基线与优势函数](#node-advantage)
 
-**延伸**　[从游戏到推理训练](#tour-from-game-to-rlvr) · [现在四分，还是以后六分](#lab-return)
+**延伸**　[领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl) · [从游戏到推理训练](#tour-from-game-to-rlvr) · [现在四分，还是以后六分](#lab-return)
 
 <a id="node-bellman"></a>
 
 ##### № 170　贝尔曼方程
 
-**1957**　·　Bellman equation Dynamic programming 动态规划　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bellman)
+**1957**　·　Bellman equation Dynamic programming 动态规划　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bellman)
 
 **为什么只往前看一步也能估算整段未来？**
 
@@ -4370,15 +6057,15 @@ V 估计从当前状态起按某策略行动的期望回报。Q 把第一步动�
 
 **资料**　[184](#ref-mdp) · [026](#ref-rlbk)
 
-**关联**　[策略迭代与价值迭代](#node-iteration) · [时序差分学习](#node-td0) · [状态价值与动作价值](#node-value)
+**关联**　[策略迭代与价值迭代](#node-iteration) · [时序差分学习](#node-td0) · [状态价值与动作价值](#node-value) · [按累计代价扩展](#node-dijk)
 
-**延伸**　[现在四分，还是以后六分](#lab-return)
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl) · [现在四分，还是以后六分](#lab-return)
 
 <a id="node-iteration"></a>
 
 ##### № 171　策略迭代与价值迭代
 
-**跨期**　·　Policy iteration Value iteration 规划　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/iteration)
+**跨期**　·　Policy iteration Value iteration 规划　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/iteration)
 
 **地图和费用都知道，怎样逐步改出一条好路线？**
 
@@ -4392,11 +6079,13 @@ V 估计从当前状态起按某策略行动的期望回报。Q 把第一步动�
 
 **关联**　[贝尔曼方程](#node-bellman) · [Q 学习](#node-qlearn)
 
+**延伸**　[领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl)
+
 <a id="node-credit"></a>
 
 ##### № 172　信用分配
 
-**跨期**　·　Credit assignment Delayed reward 延迟反馈　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/credit)
+**跨期**　·　Credit assignment Delayed reward 延迟反馈　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/credit)
 
 **最后赢了，哪一步应得到表扬？**
 
@@ -4408,9 +6097,9 @@ V 估计从当前状态起按某策略行动的期望回报。Q 把第一步动�
 
 **资料**　[026](#ref-rlbk) · [187](#ref-prm)
 
-**关联**　[单调价值分解](#node-qmix) · [奖励、折扣与回报](#node-return) · [状态价值与动作价值](#node-value)
+**关联**　[单调价值分解](#node-qmix) · [合作收益与边际贡献](#node-shapley) · [奖励、折扣与回报](#node-return) · [状态价值与动作价值](#node-value)
 
-**延伸**　[从游戏到推理训练](#tour-from-game-to-rlvr)
+**延伸**　[领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl) · [从游戏到推理训练](#tour-from-game-to-rlvr)
 
 <a id="part-decision-4"></a>
 
@@ -4436,7 +6125,7 @@ V 估计从当前状态起按某策略行动的期望回报。Q 把第一步动�
 
 ##### № 173　环境与观测接口
 
-**2016**　·　Gym Gymnasium Reset Step Action space Observation space　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/environment)
+**2016**　·　Gym Gymnasium Reset Step Action space Observation space　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/environment)
 
 **一个学习算法怎样接上不同的游戏？**
 
@@ -4448,15 +6137,15 @@ V 估计从当前状态起按某策略行动的期望回报。Q 把第一步动�
 
 **资料**　[188](#ref-rewardgym) · [189](#ref-newgym) · [190](#ref-rleval) · [191](#ref-cartpole)
 
-**关联**　[回合、终止与截断](#node-episode) · [有模型与无模型方法](#node-modelbased)
+**关联**　[回合、终止与截断](#node-episode) · [有模型与无模型方法](#node-modelbased) · [规划领域描述语言](#node-pddl) · [交互式家务与状态验收](#node-behaviorbench)
 
-**延伸**　[录像停止，比赛结束了吗](#lab-episode)
+**延伸**　[领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl) · [录像停止，比赛结束了吗](#lab-episode)
 
 <a id="node-episode"></a>
 
 ##### № 174　回合、终止与截断
 
-**跨期**　·　Episode Terminated Truncated Time limit Bootstrap　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/episode)
+**跨期**　·　Episode Terminated Truncated Time limit Bootstrap　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/episode)
 
 **都要重开一局，为什么还要区分两种结尾？**
 
@@ -4470,13 +6159,13 @@ V 估计从当前状态起按某策略行动的期望回报。Q 把第一步动�
 
 **关联**　[环境与观测接口](#node-environment) · [时序差分学习](#node-td0)
 
-**延伸**　[录像停止，比赛结束了吗](#lab-episode)
+**延伸**　[领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl) · [录像停止，比赛结束了吗](#lab-episode)
 
 <a id="node-her"></a>
 
 ##### № 175　稀疏奖励与事后经验回放
 
-**2017**　·　HER Hindsight experience replay Goal-conditioned RL　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/her)
+**2017**　·　HER Hindsight experience replay Goal-conditioned RL　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/her)
 
 **几乎从未成功的机器人能从失败中学什么？**
 
@@ -4490,11 +6179,13 @@ V 估计从当前状态起按某策略行动的期望回报。Q 把第一步动�
 
 **关联**　[经验回放与优先采样](#node-replay) · [离线与在线强化学习](#node-offline)
 
+**延伸**　[领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl)
+
 <a id="node-constrained"></a>
 
 ##### № 176　约束决策与代价预算
 
-**2017**　·　CMDP Constrained policy optimization CPO　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/constrained)
+**2017**　·　CMDP Constrained policy optimization CPO　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/constrained)
 
 **为什么不把准时和省电随便加成一个总分？**
 
@@ -4507,6 +6198,8 @@ V 估计从当前状态起按某策略行动的期望回报。Q 把第一步动�
 **资料**　[194](#ref-cpo)
 
 **关联**　[风险敏感决策](#node-tailrisk) · [安全论证与上线证据](#node-safetycase)
+
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl) · [预测、规划、控制与监督](#compare-predict-act)
 
 [返回总目录](#contents)
 
@@ -4554,7 +6247,7 @@ V 估计从当前状态起按某策略行动的期望回报。Q 把第一步动�
 
 ##### № 177　蒙特卡洛回报
 
-**跨期**　·　Monte Carlo prediction MC 无自举　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mc)
+**跨期**　·　Monte Carlo prediction MC 无自举　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mc)
 
 **能否只靠走完全程来估价？**
 
@@ -4568,11 +6261,13 @@ V 估计从当前状态起按某策略行动的期望回报。Q 把第一步动�
 
 **关联**　[时序差分学习](#node-td0) · [多步回报](#node-nstep)
 
+**延伸**　[领域史 · 强化学习](#field-rl)
+
 <a id="node-td0"></a>
 
 ##### № 178　时序差分学习
 
-**1988**　·　TD(0) Temporal difference 自举 Bootstrapping　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/td0)
+**1988**　·　TD(0) Temporal difference 自举 Bootstrapping　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/td0)
 
 **还没到终点，为什么已经知道之前估错了？**
 
@@ -4584,9 +6279,9 @@ V 估计从当前状态起按某策略行动的期望回报。Q 把第一步动�
 
 **资料**　[195](#ref-td) · [026](#ref-rlbk)
 
-**关联**　[贝尔曼方程](#node-bellman) · [回合、终止与截断](#node-episode) · [蒙特卡洛回报](#node-mc)
+**关联**　[贝尔曼方程](#node-bellman) · [回合、终止与截断](#node-episode) · [蒙特卡洛回报](#node-mc) · [反向传播](#node-backprop) · [卷积与权重共享](#node-conv)
 
-**延伸**　[录像停止，比赛结束了吗](#lab-episode)
+**延伸**　[领域史 · 强化学习](#field-rl) · [第一次读人工智能](#tour-first-ai) · [录像停止，比赛结束了吗](#lab-episode)
 
 **Agent 册**　[TD 时序差分](https://binary-1024.github.io/agent-evolution/#node/td)
 
@@ -4594,7 +6289,7 @@ V 估计从当前状态起按某策略行动的期望回报。Q 把第一步动�
 
 ##### № 179　多步回报
 
-**跨期**　·　n-step return Bootstrap horizon　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/nstep)
+**跨期**　·　n-step return Bootstrap horizon　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/nstep)
 
 **能在真实奖励和预测之间折中吗？**
 
@@ -4608,11 +6303,13 @@ V 估计从当前状态起按某策略行动的期望回报。Q 把第一步动�
 
 **关联**　[资格迹与 TD(λ)](#node-trace) · [蒙特卡洛回报](#node-mc)
 
+**延伸**　[领域史 · 强化学习](#field-rl)
+
 <a id="node-trace"></a>
 
 ##### № 180　资格迹与 TD(λ)
 
-**跨期**　·　Eligibility trace Lambda return　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/trace)
+**跨期**　·　Eligibility trace Lambda return　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/trace)
 
 **一条新消息能同时纠正刚经过的多个位置吗？**
 
@@ -4625,6 +6322,8 @@ V 估计从当前状态起按某策略行动的期望回报。Q 把第一步动�
 **资料**　[195](#ref-td) · [026](#ref-rlbk)
 
 **关联**　[多步回报](#node-nstep) · [广义优势估计](#node-gae)
+
+**延伸**　[领域史 · 强化学习](#field-rl)
 
 <a id="part-td-2"></a>
 
@@ -4650,7 +6349,7 @@ V 估计从当前状态起按某策略行动的期望回报。Q 把第一步动�
 
 ##### № 181　ε 贪心探索
 
-**跨期**　·　Epsilon greedy Exploration exploitation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/epsilon)
+**跨期**　·　Epsilon greedy Exploration exploitation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/epsilon)
 
 **有了价值表，为什么还要偶尔随机走？**
 
@@ -4664,11 +6363,13 @@ V 估计从当前状态起按某策略行动的期望回报。Q 把第一步动�
 
 **关联**　[SARSA 同策略控制](#node-sarsa) · [多臂老虎机](#node-bandit)
 
+**延伸**　[领域史 · 强化学习](#field-rl)
+
 <a id="node-sarsa"></a>
 
 ##### № 182　SARSA 同策略控制
 
-**跨期**　·　State action reward state action On-policy　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/sarsa)
+**跨期**　·　State action reward state action On-policy　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/sarsa)
 
 **探索过程中真走了哪一步，会影响上一步估值吗？**
 
@@ -4682,13 +6383,13 @@ SARSA 用状态、动作、奖励、下一状态和实际选出的下一动作�
 
 **关联**　[ε 贪心探索](#node-epsilon) · [Q 学习](#node-qlearn)
 
-**延伸**　[在线、离线与异策略](#compare-data-policy)
+**延伸**　[领域史 · 强化学习](#field-rl) · [在线、离线与异策略](#compare-data-policy)
 
 <a id="node-qlearn"></a>
 
 ##### № 183　Q 学习
 
-**1992**　·　Q-learning Off-policy control Watkins　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/qlearn)
+**1992**　·　Q-learning Off-policy control Watkins　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/qlearn)
 
 **能一边试错，一边估计理想走法吗？**
 
@@ -4702,7 +6403,7 @@ SARSA 用状态、动作、奖励、下一状态和实际选出的下一动作�
 
 **关联**　[SARSA 同策略控制](#node-sarsa) · [深度 Q 网络](#node-dqn) · [策略迭代与价值迭代](#node-iteration) · [近端策略优化](#node-ppo)
 
-**延伸**　[学价值还是直接学动作](#compare-value-policy) · [在线、离线与异策略](#compare-data-policy)
+**延伸**　[领域史 · 强化学习](#field-rl) · [学价值还是直接学动作](#compare-value-policy) · [在线、离线与异策略](#compare-data-policy)
 
 **Agent 册**　[Q-learning](https://binary-1024.github.io/agent-evolution/#node/q)
 
@@ -4710,7 +6411,7 @@ SARSA 用状态、动作、奖励、下一状态和实际选出的下一动作�
 
 ##### № 184　重要性采样
 
-**跨期**　·　Importance sampling IS 行为策略 概率比　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/importance)
+**跨期**　·　Importance sampling IS 行为策略 概率比　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/importance)
 
 **怎样用旧策略的记录估算新策略的效果？**
 
@@ -4724,7 +6425,7 @@ SARSA 用状态、动作、奖励、下一状态和实际选出的下一动作�
 
 **关联**　[异策略评估与双重稳健估计](#node-ope) · [近端策略优化](#node-ppo)
 
-**延伸**　[在线、离线与异策略](#compare-data-policy) · [PPO 裁剪了什么](#lab-ppo)
+**延伸**　[领域史 · 强化学习](#field-rl) · [在线、离线与异策略](#compare-data-policy) · [PPO 裁剪了什么](#lab-ppo)
 
 <a id="part-td-3"></a>
 
@@ -4750,7 +6451,7 @@ SARSA 用状态、动作、奖励、下一状态和实际选出的下一动作�
 
 ##### № 185　深度 Q 网络
 
-**2013**　·　DQN Deep Q-network Atari 深度强化学习　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dqn)
+**2013**　·　DQN Deep Q-network Atari 深度强化学习　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dqn)
 
 **每一帧游戏画面都不同，还能学 Q 表吗？**
 
@@ -4764,7 +6465,7 @@ DQN 用神经网络从连续画面提取表示，为各离散动作预测价值�
 
 **关联**　[Q 学习](#node-qlearn) · [经验回放与优先采样](#node-replay) · [目标网络与双重估计](#node-target) · [Dueling 与 Rainbow](#node-rainbow) · [深度学习与表示学习](#node-deep)
 
-**延伸**　[学价值还是直接学动作](#compare-value-policy)
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 强化学习](#field-rl) · [学价值还是直接学动作](#compare-value-policy)
 
 **Agent 册**　[DQN 深度动作价值](https://binary-1024.github.io/agent-evolution/#node/dqn)
 
@@ -4772,7 +6473,7 @@ DQN 用神经网络从连续画面提取表示，为各离散动作预测价值�
 
 ##### № 186　经验回放与优先采样
 
-**2015**　·　Experience replay PER Replay buffer　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/replay)
+**2015**　·　Experience replay PER Replay buffer　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/replay)
 
 **昨天的一次失败能不能多学几遍？**
 
@@ -4786,13 +6487,13 @@ DQN 用神经网络从连续画面提取表示，为各离散动作预测价值�
 
 **关联**　[稀疏奖励与事后经验回放](#node-her) · [深度 Q 网络](#node-dqn)
 
-**延伸**　[在线、离线与异策略](#compare-data-policy)
+**延伸**　[领域史 · 强化学习](#field-rl) · [在线、离线与异策略](#compare-data-policy)
 
 <a id="node-target"></a>
 
 ##### № 187　目标网络与双重估计
 
-**2015**　·　Target network Double DQN Double Q-learning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/target)
+**2015**　·　Target network Double DQN Double Q-learning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/target)
 
 **自己一边改答案，一边拿答案当标准，怎样稳定？**
 
@@ -4806,11 +6507,13 @@ DQN 用神经网络从连续画面提取表示，为各离散动作预测价值�
 
 **关联**　[深度 Q 网络](#node-dqn) · [双评论家与延迟更新](#node-td3)
 
+**延伸**　[领域史 · 强化学习](#field-rl)
+
 <a id="node-rainbow"></a>
 
 ##### № 188　Dueling 与 Rainbow
 
-**2017**　·　Distributional RL Rainbow DQN Advantage 分布强化学习　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rainbow)
+**2017**　·　Distributional RL Rainbow DQN Advantage 分布强化学习　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rainbow)
 
 **同一局面里，动作差异很小时该重点学什么？**
 
@@ -4823,6 +6526,8 @@ Dueling 结构分别估计局面价值与各动作相对优势，再经中心化
 **资料**　[196](#ref-rainbow) · [203](#ref-duel)
 
 **关联**　[分布强化学习](#node-distributional) · [深度 Q 网络](#node-dqn)
+
+**延伸**　[领域史 · 强化学习](#field-rl)
 
 [返回总目录](#contents)
 
@@ -4870,7 +6575,7 @@ Dueling 结构分别估计局面价值与各动作相对优势，再经中心化
 
 ##### № 189　REINFORCE
 
-**1992**　·　Monte Carlo policy gradient 似然比梯度　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/reinforce)
+**1992**　·　Monte Carlo policy gradient 似然比梯度　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/reinforce)
 
 **裁判只给胜负，动作还可以怎样学习？**
 
@@ -4884,13 +6589,13 @@ Dueling 结构分别估计局面价值与各动作相对优势，再经中心化
 
 **关联**　[行动者与评论家](#node-actorcritic) · [基线与优势函数](#node-advantage)
 
-**延伸**　[学价值还是直接学动作](#compare-value-policy)
+**延伸**　[领域史 · 博弈、激励与机制](#field-games) · [领域史 · 强化学习](#field-rl) · [学价值还是直接学动作](#compare-value-policy)
 
 <a id="node-advantage"></a>
 
 ##### № 190　基线与优势函数
 
-**跨期**　·　Baseline Advantage function A(s,a)　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/advantage)
+**跨期**　·　Baseline Advantage function A(s,a)　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/advantage)
 
 **收益为正的动作，为什么要降低它的概率？**
 
@@ -4904,13 +6609,13 @@ Dueling 结构分别估计局面价值与各动作相对优势，再经中心化
 
 **关联**　[REINFORCE](#node-reinforce) · [隐式 Q 学习](#node-iql) · [状态价值与动作价值](#node-value) · [近端策略优化](#node-ppo)
 
-**延伸**　[从游戏到推理训练](#tour-from-game-to-rlvr) · [结果奖励与组策略更新](#compare-rlvr-algos) · [PPO 裁剪了什么](#lab-ppo)
+**延伸**　[领域史 · 强化学习](#field-rl) · [从游戏到推理训练](#tour-from-game-to-rlvr) · [结果奖励与组策略更新](#compare-rlvr-algos) · [PPO 裁剪了什么](#lab-ppo)
 
 <a id="node-actorcritic"></a>
 
 ##### № 191　行动者与评论家
 
-**1999**　·　Actor-Critic Actor Critic Value head　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/actorcritic)
+**1999**　·　Actor-Critic Actor Critic Value head　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/actorcritic)
 
 **负责选动作的网络，也能从另一套估价中学习吗？**
 
@@ -4924,13 +6629,13 @@ Dueling 结构分别估计局面价值与各动作相对优势，再经中心化
 
 **关联**　[REINFORCE](#node-reinforce) · [异步行动者评论家](#node-a3c)
 
-**延伸**　[学价值还是直接学动作](#compare-value-policy)
+**延伸**　[领域史 · 强化学习](#field-rl) · [学价值还是直接学动作](#compare-value-policy)
 
 <a id="node-gae"></a>
 
 ##### № 192　广义优势估计
 
-**2015**　·　GAE Generalized advantage estimation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gae)
+**2015**　·　GAE Generalized advantage estimation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gae)
 
 **怎样估计一步动作对整段过程的贡献？**
 
@@ -4944,7 +6649,7 @@ Dueling 结构分别估计局面价值与各动作相对优势，再经中心化
 
 **关联**　[资格迹与 TD(λ)](#node-trace) · [近端策略优化](#node-ppo)
 
-**延伸**　[学价值还是直接学动作](#compare-value-policy)
+**延伸**　[领域史 · 强化学习](#field-rl) · [学价值还是直接学动作](#compare-value-policy)
 
 <a id="part-policy-2"></a>
 
@@ -4970,7 +6675,7 @@ Dueling 结构分别估计局面价值与各动作相对优势，再经中心化
 
 ##### № 193　信赖域策略优化
 
-**2015**　·　TRPO Trust region policy optimization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/trpo)
+**2015**　·　TRPO Trust region policy optimization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/trpo)
 
 **能否在改进目标时直接限制策略变化？**
 
@@ -4984,11 +6689,13 @@ TRPO 用旧策略收集的样本构造局部替代目标，并用平均 KL 约�
 
 **关联**　[近端策略优化](#node-ppo) · [KL 散度](#node-kl)
 
+**延伸**　[领域史 · 强化学习](#field-rl)
+
 <a id="node-ppo"></a>
 
 ##### № 194　近端策略优化
 
-**2017**　·　PPO Proximal policy optimization PPO-Clip　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ppo)
+**2017**　·　PPO Proximal policy optimization PPO-Clip　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ppo)
 
 **怎样用简单目标缓和策略更新？**
 
@@ -5002,7 +6709,7 @@ PPO-Clip 比较新旧策略给已采动作的概率之比，将原比率与裁�
 
 **关联**　[信赖域策略优化](#node-trpo) · [序列级组策略优化](#node-gspo) · [重要性采样](#node-importance) · [广义优势估计](#node-gae) · [人类反馈强化学习](#node-rlhf) · [Q 学习](#node-qlearn) · [基线与优势函数](#node-advantage) · [组相对策略优化](#node-grpo)
 
-**延伸**　[从游戏到推理训练](#tour-from-game-to-rlvr) · [在线、离线与异策略](#compare-data-policy) · [SFT、RLHF、DPO 与 RLVR](#compare-alignment-map) · [结果奖励与组策略更新](#compare-rlvr-algos) · [PPO 裁剪了什么](#lab-ppo)
+**延伸**　[领域史 · 强化学习](#field-rl) · [从游戏到推理训练](#tour-from-game-to-rlvr) · [在线、离线与异策略](#compare-data-policy) · [SFT、RLHF、DPO 与 RLVR](#compare-alignment-map) · [结果奖励与组策略更新](#compare-rlvr-algos) · [PPO 裁剪了什么](#lab-ppo)
 
 **Agent 册**　[PPO 近端策略优化](https://binary-1024.github.io/agent-evolution/#node/ppo)
 
@@ -5010,7 +6717,7 @@ PPO-Clip 比较新旧策略给已采动作的概率之比，将原比率与裁�
 
 ##### № 195　异步行动者评论家
 
-**2016**　·　A3C A2C Asynchronous advantage actor critic　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/a3c)
+**2016**　·　A3C A2C Asynchronous advantage actor critic　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/a3c)
 
 **多份环境能否一起给同一策略积累经验？**
 
@@ -5024,11 +6731,13 @@ A3C 让多名工作者在各自环境中采样，计算局部梯度后异步更�
 
 **关联**　[行动者与评论家](#node-actorcritic) · [数据并行与梯度同步](#node-ddp)
 
+**延伸**　[领域史 · 强化学习](#field-rl)
+
 <a id="node-entropybonus"></a>
 
 ##### № 196　熵奖励
 
-**跨期**　·　Entropy bonus Policy entropy 探索塌缩　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/entropybonus)
+**跨期**　·　Entropy bonus Policy entropy 探索塌缩　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/entropybonus)
 
 **怎样避免策略太早只会一个动作？**
 
@@ -5042,7 +6751,7 @@ A3C 让多名工作者在各自环境中采样，计算局部梯度后异步更�
 
 **关联**　[柔性行动者评论家](#node-sac) · [信息熵](#node-entropy)
 
-**延伸**　[学价值还是直接学动作](#compare-value-policy)
+**延伸**　[领域史 · 强化学习](#field-rl) · [学价值还是直接学动作](#compare-value-policy)
 
 <a id="part-policy-3"></a>
 
@@ -5068,7 +6777,7 @@ A3C 让多名工作者在各自环境中采样，计算局部梯度后异步更�
 
 ##### № 197　深度确定性策略梯度
 
-**2015**　·　DDPG Deterministic policy gradient　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ddpg)
+**2015**　·　DDPG Deterministic policy gradient　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ddpg)
 
 **连续动作怎样绕过枚举搜索？**
 
@@ -5082,11 +6791,13 @@ A3C 让多名工作者在各自环境中采样，计算局部梯度后异步更�
 
 **关联**　[双评论家与延迟更新](#node-td3) · [策略与轨迹](#node-policy)
 
+**延伸**　[领域史 · 强化学习](#field-rl)
+
 <a id="node-td3"></a>
 
 ##### № 198　双评论家与延迟更新
 
-**2018**　·　TD3 Twin delayed DDPG　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/td3)
+**2018**　·　TD3 Twin delayed DDPG　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/td3)
 
 **如何避免行动者专挑评价器高估的位置？**
 
@@ -5100,11 +6811,13 @@ TD3 在目标值里取两位评论家估计的较小者，延迟部分策略更�
 
 **关联**　[深度确定性策略梯度](#node-ddpg) · [柔性行动者评论家](#node-sac) · [目标网络与双重估计](#node-target)
 
+**延伸**　[领域史 · 强化学习](#field-rl)
+
 <a id="node-sac"></a>
 
 ##### № 199　柔性行动者评论家
 
-**2018**　·　SAC Soft Actor-Critic 最大熵强化学习　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/sac)
+**2018**　·　SAC Soft Actor-Critic 最大熵强化学习　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/sac)
 
 **多种走法同样好，值得都保留吗？**
 
@@ -5118,13 +6831,13 @@ SAC 在累计奖励中加入策略熵，训练可采样的行动者与估计软�
 
 **关联**　[熵奖励](#node-entropybonus) · [双评论家与延迟更新](#node-td3)
 
-**延伸**　[学价值还是直接学动作](#compare-value-policy)
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 强化学习](#field-rl) · [学价值还是直接学动作](#compare-value-policy)
 
 <a id="node-curiosity"></a>
 
 ##### № 200　好奇心与内在奖励
 
-**2017**　·　ICM Intrinsic motivation Prediction error　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/curiosity)
+**2017**　·　ICM Intrinsic motivation Prediction error　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/curiosity)
 
 **外部奖励很稀少，探索靠什么维持？**
 
@@ -5137,6 +6850,8 @@ SAC 在累计奖励中加入策略熵，训练可采样的行动者与估计软�
 **资料**　[217](#ref-curiosity)
 
 **关联**　[策略熵与探索收缩](#node-explore) · [世界模型](#node-world)
+
+**延伸**　[领域史 · 强化学习](#field-rl)
 
 [返回总目录](#contents)
 
@@ -5184,7 +6899,7 @@ SAC 在累计奖励中加入策略熵，训练可采样的行动者与估计软�
 
 ##### № 201　行为克隆
 
-**跨期**　·　BC Behavior cloning 监督模仿　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bc)
+**跨期**　·　BC Behavior cloning 监督模仿　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bc)
 
 **能否直接把专家动作当标签？**
 
@@ -5196,13 +6911,15 @@ SAC 在累计奖励中加入策略熵，训练可采样的行动者与估计软�
 
 **资料**　[218](#ref-dagger) · [219](#ref-vla)
 
-**关联**　[数据集聚合](#node-dagger) · [有监督微调](#node-sft)
+**关联**　[数据集聚合](#node-dagger) · [有监督微调](#node-sft) · [多场景机器人示范](#node-droid)
+
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 强化学习](#field-rl)
 
 <a id="node-dagger"></a>
 
 ##### № 202　数据集聚合
 
-**2010**　·　DAgger Dataset aggregation 交互模仿　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dagger)
+**2010**　·　DAgger Dataset aggregation 交互模仿　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dagger)
 
 **怎样专门补上学生容易走偏的局面？**
 
@@ -5216,11 +6933,13 @@ SAC 在累计奖励中加入策略熵，训练可采样的行动者与估计软�
 
 **关联**　[行为克隆](#node-bc) · [前缀分布与错误恢复](#node-onpolicyprefix)
 
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 强化学习](#field-rl)
+
 <a id="node-irl"></a>
 
 ##### № 203　逆强化学习
 
-**2000**　·　IRL Inverse reinforcement learning 奖励推断　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/irl)
+**2000**　·　IRL Inverse reinforcement learning 奖励推断　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/irl)
 
 **看见别人选哪条路，能猜到他重视什么吗？**
 
@@ -5234,11 +6953,13 @@ SAC 在累计奖励中加入策略熵，训练可采样的行动者与估计软�
 
 **关联**　[生成对抗模仿](#node-gail) · [奖励模型](#node-rm)
 
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 强化学习](#field-rl)
+
 <a id="node-gail"></a>
 
 ##### № 204　生成对抗模仿
 
-**2016**　·　GAIL Generative adversarial imitation learning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gail)
+**2016**　·　GAIL Generative adversarial imitation learning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gail)
 
 **不明确写出老师的奖励，也能让行为越来越像老师吗？**
 
@@ -5251,6 +6972,8 @@ SAC 在累计奖励中加入策略熵，训练可采样的行动者与估计软�
 **资料**　[222](#ref-gail)
 
 **关联**　[逆强化学习](#node-irl) · [生成对抗网络](#node-gan)
+
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 强化学习](#field-rl)
 
 <a id="part-experience-2"></a>
 
@@ -5276,7 +6999,7 @@ SAC 在累计奖励中加入策略熵，训练可采样的行动者与估计软�
 
 ##### № 205　离线与在线强化学习
 
-**2020**　·　Offline RL Batch RL Online RL　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/offline)
+**2020**　·　Offline RL Batch RL Online RL　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/offline)
 
 **只拿一份历史日志，和持续试错有多大不同？**
 
@@ -5290,13 +7013,13 @@ SAC 在累计奖励中加入策略熵，训练可采样的行动者与估计软�
 
 **关联**　[保守 Q 学习](#node-cql) · [稀疏奖励与事后经验回放](#node-her) · [决策 Transformer](#node-dt)
 
-**延伸**　[在线、离线与异策略](#compare-data-policy)
+**延伸**　[领域史 · 强化学习](#field-rl) · [在线、离线与异策略](#compare-data-policy)
 
 <a id="node-cql"></a>
 
 ##### № 206　保守 Q 学习
 
-**2020**　·　CQL Conservative Q-learning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/cql)
+**2020**　·　CQL Conservative Q-learning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/cql)
 
 **从没试过的动作，为什么模型会给出异常高分？**
 
@@ -5310,13 +7033,13 @@ SAC 在累计奖励中加入策略熵，训练可采样的行动者与估计软�
 
 **关联**　[离线与在线强化学习](#node-offline) · [隐式 Q 学习](#node-iql)
 
-**延伸**　[在线、离线与异策略](#compare-data-policy)
+**延伸**　[领域史 · 强化学习](#field-rl) · [在线、离线与异策略](#compare-data-policy)
 
 <a id="node-iql"></a>
 
 ##### № 207　隐式 Q 学习
 
-**2021**　·　IQL Implicit Q-learning Expectile　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/iql)
+**2021**　·　IQL Implicit Q-learning Expectile　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/iql)
 
 **怎样尽量不去评估日志里没做过的动作？**
 
@@ -5330,13 +7053,13 @@ IQL 使用数据中动作的价值，通过非对称平方损失估计偏向较�
 
 **关联**　[保守 Q 学习](#node-cql) · [基线与优势函数](#node-advantage)
 
-**延伸**　[在线、离线与异策略](#compare-data-policy)
+**延伸**　[领域史 · 强化学习](#field-rl) · [在线、离线与异策略](#compare-data-policy)
 
 <a id="node-dt"></a>
 
 ##### № 208　决策 Transformer
 
-**2021**　·　Decision Transformer Return-to-go　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dt)
+**2021**　·　Decision Transformer Return-to-go　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dt)
 
 **把希望获得的分数写进输入，能生成动作吗？**
 
@@ -5349,6 +7072,8 @@ IQL 使用数据中动作的价值，通过非对称平方损失估计偏向较�
 **资料**　[225](#ref-dt)
 
 **关联**　[因果语言建模](#node-clm) · [离线与在线强化学习](#node-offline)
+
+**延伸**　[领域史 · 强化学习](#field-rl)
 
 **Agent 册**　[Decision Transformer](https://binary-1024.github.io/agent-evolution/#node/dt)
 
@@ -5376,7 +7101,7 @@ IQL 使用数据中动作的价值，通过非对称平方损失估计偏向较�
 
 ##### № 209　多智能体强化学习
 
-**跨期**　·　MARL Multi-agent RL 随机博弈　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/marl)
+**跨期**　·　MARL Multi-agent RL 随机博弈　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/marl)
 
 **为什么同样的动作今天有效，明天就失灵？**
 
@@ -5388,15 +7113,15 @@ IQL 使用数据中动作的价值，通过非对称平方损失估计偏向较�
 
 **资料**　[226](#ref-marl) · [227](#ref-qmix)
 
-**关联**　[集中训练、分散执行](#node-ctde) · [并行智能体强化学习](#node-parl) · [自我博弈与策略联盟](#node-league) · [蜂群、交接与并行编排](#node-swarm)
+**关联**　[集中训练、分散执行](#node-ctde) · [并行智能体强化学习](#node-parl) · [自我博弈与策略联盟](#node-league) · [蜂群、交接与并行编排](#node-swarm) · [蚁群优化](#node-aco) · [相关均衡与共同信号](#node-correlated)
 
-**延伸**　[专家、路由与蜂群](#compare-expert-or-swarm)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 博弈、激励与机制](#field-games) · [领域史 · 强化学习](#field-rl) · [领域史 · 进化计算与群体智能](#field-evolution) · [专家、路由与蜂群](#compare-expert-or-swarm)
 
 <a id="node-ctde"></a>
 
 ##### № 210　集中训练、分散执行
 
-**2017**　·　CTDE MADDPG Centralized critic　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ctde)
+**2017**　·　CTDE MADDPG Centralized critic　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ctde)
 
 **队员比赛时看不到全场，教练还能用全场录像训练吗？**
 
@@ -5410,13 +7135,15 @@ IQL 使用数据中动作的价值，通过非对称平方损失估计偏向较�
 
 **关联**　[多智能体强化学习](#node-marl) · [单调价值分解](#node-qmix)
 
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 博弈、激励与机制](#field-games) · [领域史 · 强化学习](#field-rl) · [领域史 · 进化计算与群体智能](#field-evolution) · [交汇 · 蜂群如何找到新出口](#cross-swarm)
+
 **Agent 册**　[MADDPG 集中训练分散执行](https://binary-1024.github.io/agent-evolution/#node/maddpg)
 
 <a id="node-qmix"></a>
 
 ##### № 211　单调价值分解
 
-**2018**　·　QMIX Value factorization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/qmix)
+**2018**　·　QMIX Value factorization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/qmix)
 
 **怎样让大家各自挑最优动作，也能兼顾团队评分？**
 
@@ -5430,13 +7157,15 @@ IQL 使用数据中动作的价值，通过非对称平方损失估计偏向较�
 
 **关联**　[集中训练、分散执行](#node-ctde) · [信用分配](#node-credit)
 
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 博弈、激励与机制](#field-games) · [领域史 · 强化学习](#field-rl) · [领域史 · 进化计算与群体智能](#field-evolution)
+
 **Agent 册**　[QMIX 价值分解](https://binary-1024.github.io/agent-evolution/#node/qmix)
 
 <a id="node-league"></a>
 
 ##### № 212　自我博弈与策略联盟
 
-**2019**　·　Self-play League training AlphaStar OpenAI Five　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/league)
+**2019**　·　Self-play League training AlphaStar OpenAI Five　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/league)
 
 **为什么训练时要保留曾经输过的对手？**
 
@@ -5448,7 +7177,9 @@ IQL 使用数据中动作的价值，通过非对称平方损失估计偏向较�
 
 **资料**　[228](#ref-alphastar) · [229](#ref-openaifive)
 
-**关联**　[AlphaGo Zero 与 AlphaZero](#node-alphazero) · [多智能体强化学习](#node-marl)
+**关联**　[AlphaGo Zero 与 AlphaZero](#node-alphazero) · [多智能体强化学习](#node-marl) · [隐蔽信息下的无搜索自博弈](#node-deepnash)
+
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 博弈、激励与机制](#field-games) · [领域史 · 强化学习](#field-rl) · [领域史 · 进化计算与群体智能](#field-evolution)
 
 <a id="part-experience-4"></a>
 
@@ -5474,7 +7205,7 @@ IQL 使用数据中动作的价值，通过非对称平方损失估计偏向较�
 
 ##### № 213　分布强化学习
 
-**2017**　·　Distributional RL C51 Categorical DQN　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/distributional)
+**2017**　·　Distributional RL C51 Categorical DQN　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/distributional)
 
 **两个动作的期望回报相同，还能看出其他区别吗？**
 
@@ -5488,11 +7219,13 @@ IQL 使用数据中动作的价值，通过非对称平方损失估计偏向较�
 
 **关联**　[Dueling 与 Rainbow](#node-rainbow) · [风险敏感决策](#node-tailrisk)
 
+**延伸**　[领域史 · 强化学习](#field-rl) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-tailrisk"></a>
 
 ##### № 214　风险敏感决策
 
-**2015**　·　Risk-sensitive RL CVaR Conditional value at risk 尾部风险　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/tailrisk)
+**2015**　·　Risk-sensitive RL CVaR Conditional value at risk 尾部风险　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/tailrisk)
 
 **最糟的那些日子，平均会损失多少？**
 
@@ -5506,11 +7239,13 @@ IQL 使用数据中动作的价值，通过非对称平方损失估计偏向较�
 
 **关联**　[约束决策与代价预算](#node-constrained) · [分布强化学习](#node-distributional)
 
+**延伸**　[领域史 · 强化学习](#field-rl) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-ope"></a>
 
 ##### № 215　异策略评估与双重稳健估计
 
-**2015**　·　Off-policy evaluation OPE Doubly robust DR　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ope)
+**2015**　·　Off-policy evaluation OPE Doubly robust DR　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ope)
 
 **不直接上线新策略，能先估计它的回报吗？**
 
@@ -5524,13 +7259,13 @@ IQL 使用数据中动作的价值，通过非对称平方损失估计偏向较�
 
 **关联**　[重要性采样](#node-importance) · [重训波动与跨任务汇总](#node-rlstats)
 
-**延伸**　[在线、离线与异策略](#compare-data-policy)
+**延伸**　[领域史 · 强化学习](#field-rl) · [领域史 · 评测、解释与验证](#field-evaluation) · [在线、离线与异策略](#compare-data-policy)
 
 <a id="node-rlstats"></a>
 
 ##### № 216　重训波动与跨任务汇总
 
-**2021**　·　RLiable Interquartile mean IQM Stratified bootstrap　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rlstats)
+**2021**　·　RLiable Interquartile mean IQM Stratified bootstrap　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rlstats)
 
 **只训练三次就报“超越”，有多可信？**
 
@@ -5543,6 +7278,8 @@ IQL 使用数据中动作的价值，通过非对称平方损失估计偏向较�
 **资料**　[006](#ref-rlstat) · [233](#ref-unplug)
 
 **关联**　[置信区间与配对重采样](#node-interval) · [异策略评估与双重稳健估计](#node-ope)
+
+**延伸**　[领域史 · 强化学习](#field-rl) · [领域史 · 评测、解释与验证](#field-evaluation)
 
 [返回总目录](#contents)
 
@@ -5590,7 +7327,7 @@ IQL 使用数据中动作的价值，通过非对称平方损失估计偏向较�
 
 ##### № 217　有模型与无模型方法
 
-**跨期**　·　Model-based Model-free 转移模型　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/modelbased)
+**跨期**　·　Model-based Model-free 转移模型　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/modelbased)
 
 **学会走哪条路，等于学会预测走后会发生什么吗？**
 
@@ -5604,13 +7341,13 @@ IQL 使用数据中动作的价值，通过非对称平方损失估计偏向较�
 
 **关联**　[环境与观测接口](#node-environment) · [Dyna 学习与规划](#node-dyna)
 
-**延伸**　[从棋盘到世界模型](#tour-real-or-learned) · [学价值还是直接学动作](#compare-value-policy)
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl) · [交汇 · 影片里的球会按指令转向吗](#cross-screen) · [从棋盘到世界模型](#tour-real-or-learned) · [学价值还是直接学动作](#compare-value-policy)
 
 <a id="node-dyna"></a>
 
 ##### № 218　Dyna 学习与规划
 
-**1991**　·　Dyna-Q Simulated experience　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dyna)
+**1991**　·　Dyna-Q Simulated experience　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dyna)
 
 **走过一次的路能在脑中多练几遍吗？**
 
@@ -5622,9 +7359,9 @@ IQL 使用数据中动作的价值，通过非对称平方损失估计偏向较�
 
 **资料**　[234](#ref-dyna) · [026](#ref-rlbk)
 
-**关联**　[有模型与无模型方法](#node-modelbased) · [蒙特卡洛树搜索](#node-mcts)
+**关联**　[短分支模型训练](#node-mbpo) · [有模型与无模型方法](#node-modelbased) · [蒙特卡洛树搜索](#node-mcts)
 
-**延伸**　[从棋盘到世界模型](#tour-real-or-learned)
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl) · [从棋盘到世界模型](#tour-real-or-learned)
 
 **Agent 册**　[Dyna 学习与规划](https://binary-1024.github.io/agent-evolution/#node/dyna)
 
@@ -5632,7 +7369,7 @@ IQL 使用数据中动作的价值，通过非对称平方损失估计偏向较�
 
 ##### № 219　蒙特卡洛树搜索
 
-**2006**　·　MCTS Selection expansion simulation backup　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mcts)
+**2006**　·　MCTS Selection expansion simulation backup　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mcts)
 
 **每条路都很深，怎样边试边缩小范围？**
 
@@ -5644,9 +7381,9 @@ IQL 使用数据中动作的价值，通过非对称平方损失估计偏向较�
 
 **资料**　[235](#ref-mcts) · [236](#ref-alphago)
 
-**关联**　[思维树搜索](#node-tot) · [Dyna 学习与规划](#node-dyna) · [UCT 与策略先验](#node-uct)
+**关联**　[思维树搜索](#node-tot) · [极小化极大与逆向归纳](#node-minimaxgame) · [Dyna 学习与规划](#node-dyna) · [UCT 与策略先验](#node-uct)
 
-**延伸**　[从棋盘到世界模型](#tour-real-or-learned)
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 博弈、激励与机制](#field-games) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl) · [交汇 · 棋手为什么还要现场计算](#cross-board) · [从棋盘到世界模型](#tour-real-or-learned) · [搜索为什么很快用完预算](#lab-search-width)
 
 **Agent 册**　[UCT 与蒙特卡洛树搜索](https://binary-1024.github.io/agent-evolution/#node/mcts) · [LATS 语言智能体树搜索](https://binary-1024.github.io/agent-evolution/#node/lats)
 
@@ -5654,7 +7391,7 @@ IQL 使用数据中动作的价值，通过非对称平方损失估计偏向较�
 
 ##### № 220　UCT 与策略先验
 
-**2006**　·　Upper confidence bounds applied to trees PUCT　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/uct)
+**2006**　·　Upper confidence bounds applied to trees PUCT　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/uct)
 
 **搜索怎样给冷门分支一个机会？**
 
@@ -5668,7 +7405,7 @@ UCT 在树节点用平均收益加探索项选择子节点。PUCT 类规则再�
 
 **关联**　[置信上界](#node-ucb) · [蒙特卡洛树搜索](#node-mcts) · [AlphaGo](#node-alphago)
 
-**延伸**　[从棋盘到世界模型](#tour-real-or-learned)
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 博弈、激励与机制](#field-games) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl) · [从棋盘到世界模型](#tour-real-or-learned)
 
 **Agent 册**　[UCT 与蒙特卡洛树搜索](https://binary-1024.github.io/agent-evolution/#node/mcts)
 
@@ -5696,7 +7433,7 @@ UCT 在树节点用平均收益加探索项选择子节点。PUCT 类规则再�
 
 ##### № 221　塞缪尔的跳棋程序
 
-**1959**　·　Arthur Samuel Machine learning Checkers　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/checkers)
+**1959**　·　Arthur Samuel Machine learning Checkers　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/checkers)
 
 **在神经网络流行之前，程序怎样从下棋中改进？**
 
@@ -5710,11 +7447,13 @@ UCT 在树节点用平均收益加探索项选择子节点。PUCT 类规则再�
 
 **关联**　[AlphaGo](#node-alphago) · [状态价值与动作价值](#node-value)
 
+**延伸**　[领域史 · 博弈、激励与机制](#field-games) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl)
+
 <a id="node-alphago"></a>
 
 ##### № 222　AlphaGo
 
-**2016**　·　策略网络 价值网络 围棋　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/alphago)
+**2016**　·　策略网络 价值网络 围棋　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/alphago)
 
 **棋盘上的合法落点太多，怎样把搜索用在刀刃上？**
 
@@ -5726,9 +7465,9 @@ AlphaGo 用人类棋谱学习策略，并通过自我博弈进一步改进。策
 
 **资料**　[236](#ref-alphago)
 
-**关联**　[塞缪尔的跳棋程序](#node-checkers) · [UCT 与策略先验](#node-uct) · [AlphaGo Zero 与 AlphaZero](#node-alphazero)
+**关联**　[塞缪尔的跳棋程序](#node-checkers) · [深蓝与专用棋机](#node-deepblue) · [跨信息条件的博弈搜索](#node-studentgames) · [UCT 与策略先验](#node-uct) · [AlphaGo Zero 与 AlphaZero](#node-alphazero)
 
-**延伸**　[从棋盘到世界模型](#tour-real-or-learned)
+**延伸**　[领域史 · 博弈、激励与机制](#field-games) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl) · [交汇 · 棋手为什么还要现场计算](#cross-board) · [从棋盘到世界模型](#tour-real-or-learned)
 
 **Agent 册**　[AlphaGo 策略与价值网络](https://binary-1024.github.io/agent-evolution/#node/alphago)
 
@@ -5736,7 +7475,7 @@ AlphaGo 用人类棋谱学习策略，并通过自我博弈进一步改进。策
 
 ##### № 223　AlphaGo Zero 与 AlphaZero
 
-**2017**　·　Self-play Policy improvement zero knowledge　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/alphazero)
+**2017**　·　Self-play Policy improvement zero knowledge　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/alphazero)
 
 **不读人类棋谱还能把策略越练越好吗？**
 
@@ -5750,7 +7489,7 @@ AlphaGo Zero 用自我博弈结果学价值，用树搜索后的访问分布学�
 
 **关联**　[自我博弈与策略联盟](#node-league) · [自出题与可验证自博弈](#node-azero) · [AlphaGo](#node-alphago) · [MuZero](#node-muzero)
 
-**延伸**　[从棋盘到世界模型](#tour-real-or-learned) · [谱系 · 自我博弈与规划](#lane-decision-series)
+**延伸**　[领域史 · 博弈、激励与机制](#field-games) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl) · [交汇 · 棋手为什么还要现场计算](#cross-board) · [从棋盘到世界模型](#tour-real-or-learned) · [谱系 · 自我博弈与规划](#lane-decision-series)
 
 **Agent 册**　[AlphaZero 自我博弈](https://binary-1024.github.io/agent-evolution/#node/alphazero)
 
@@ -5758,7 +7497,7 @@ AlphaGo Zero 用自我博弈结果学价值，用树搜索后的访问分布学�
 
 ##### № 224　MuZero
 
-**2019**　·　Learned dynamics Latent planning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/muzero)
+**2019**　·　Learned dynamics Latent planning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/muzero)
 
 **不知道完整规则，树搜索还用得上吗？**
 
@@ -5772,7 +7511,7 @@ MuZero 学习将观察转成潜在状态，在其中按动作推演，并预测�
 
 **关联**　[AlphaGo Zero 与 AlphaZero](#node-alphazero) · [Dreamer 与潜空间想象](#node-dreamer)
 
-**延伸**　[从棋盘到世界模型](#tour-real-or-learned) · [学价值还是直接学动作](#compare-value-policy) · [谱系 · 自我博弈与规划](#lane-decision-series)
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 博弈、激励与机制](#field-games) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl) · [交汇 · 棋手为什么还要现场计算](#cross-board) · [从棋盘到世界模型](#tour-real-or-learned) · [学价值还是直接学动作](#compare-value-policy) · [谱系 · 自我博弈与规划](#lane-decision-series)
 
 **Agent 册**　[MuZero 学习式规划](https://binary-1024.github.io/agent-evolution/#node/muzero)
 
@@ -5800,7 +7539,7 @@ MuZero 学习将观察转成潜在状态，在其中按动作推演，并预测�
 
 ##### № 225　世界模型
 
-**2018**　·　World Models Latent dynamics 梦境训练　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/world)
+**2018**　·　World Models Latent dynamics 梦境训练　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/world)
 
 **一套学来的模拟器能替代多少练习？**
 
@@ -5814,7 +7553,7 @@ World Models 的代表方案将画面编码为低维向量，用循环动力学�
 
 **关联**　[Dreamer 与潜空间想象](#node-dreamer) · [好奇心与内在奖励](#node-curiosity) · [可交互生成环境](#node-genie)
 
-**延伸**　[谱系 · 可交互世界](#lane-world-series)
+**延伸**　[领域史 · 视频理解与生成](#field-video) · [领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 强化学习](#field-rl) · [世界模型能想多远](#lab-drift) · [谱系 · 可交互世界](#lane-world-series)
 
 **Agent 册**　[World Models 世界模型](https://binary-1024.github.io/agent-evolution/#node/world)
 
@@ -5822,7 +7561,7 @@ World Models 的代表方案将画面编码为低维向量，用循环动力学�
 
 ##### № 226　Dreamer 与潜空间想象
 
-**2019**　·　DreamerV3 Latent imagination RSSM　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dreamer)
+**2019**　·　DreamerV3 Latent imagination RSSM　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dreamer)
 
 **能在压缩后的想象里训练行动者吗？**
 
@@ -5834,9 +7573,9 @@ Dreamer 从真实经验学状态、奖励等预测，在潜空间展开未来轨
 
 **资料**　[242](#ref-dreamer) · [243](#ref-dream3) · [244](#ref-sol)
 
-**关联**　[世界模型](#node-world) · [MuZero](#node-muzero) · [动作条件下的潜在预测](#node-vjepa)
+**关联**　[世界模型](#node-world) · [潜在动力学与在线规划](#node-planet) · [MuZero](#node-muzero) · [动作条件下的潜在预测](#node-vjepa)
 
-**延伸**　[从棋盘到世界模型](#tour-real-or-learned) · [谱系 · 可交互世界](#lane-world-series)
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 视频理解与生成](#field-video) · [领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 强化学习](#field-rl) · [从棋盘到世界模型](#tour-real-or-learned) · [谱系 · 可交互世界](#lane-world-series)
 
 **Agent 册**　[Dreamer 潜空间想象](https://binary-1024.github.io/agent-evolution/#node/dreamer)
 
@@ -5844,7 +7583,7 @@ Dreamer 从真实经验学状态、奖励等预测，在潜空间展开未来轨
 
 ##### № 227　联合嵌入预测
 
-**2023**　·　I-JEPA V-JEPA 2 Joint embedding predictive architecture　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/jepa)
+**2023**　·　I-JEPA V-JEPA 2 Joint embedding predictive architecture　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/jepa)
 
 **只预测缺失部分的表示，能学到什么？**
 
@@ -5858,11 +7597,13 @@ Dreamer 从真实经验学状态、奖励等预测，在潜空间展开未来轨
 
 **关联**　[掩码图像建模](#node-mae) · [动作条件下的潜在预测](#node-vjepa)
 
+**延伸**　[领域史 · 视频理解与生成](#field-video) · [领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 强化学习](#field-rl)
+
 <a id="node-genie"></a>
 
 ##### № 228　可交互生成环境
 
-**2024**　·　Genie Genie 3 Interactive world model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/genie)
+**2024**　·　Genie Genie 3 Interactive world model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/genie)
 
 **能否让生成的场景随人的操作变化？**
 
@@ -5876,7 +7617,7 @@ Dreamer 从真实经验学状态、奖励等预测，在潜空间展开未来轨
 
 **关联**　[可交互视频世界](#node-interactive) · [世界模型](#node-world)
 
-**延伸**　[谱系 · 可交互世界](#lane-world-series)
+**延伸**　[领域史 · 视频理解与生成](#field-video) · [领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 强化学习](#field-rl) · [谱系 · 可交互世界](#lane-world-series)
 
 [返回总目录](#contents)
 
@@ -5942,7 +7683,7 @@ Dreamer 从真实经验学状态、奖励等预测，在潜空间展开未来轨
 
 ##### № 229　规则对话与 ELIZA
 
-**1966**　·　Pattern matching DOCTOR 模板　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/eliza)
+**1966**　·　Pattern matching DOCTOR 模板　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/eliza)
 
 **一个程序怎样让人觉得自己被听懂了？**
 
@@ -5956,13 +7697,15 @@ ELIZA 用脚本指定关键词、分解规则与重组模板，把输入的部�
 
 **关联**　[模仿游戏与行为测试](#node-turing) · [微型世界与语言理解](#node-shrdlu)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 认知、人机协作与治理](#field-people)
+
 **Agent 册**　[ELIZA 模式对话](https://binary-1024.github.io/agent-evolution/#node/eliza)
 
 <a id="node-shrdlu"></a>
 
 ##### № 230　微型世界与语言理解
 
-**1972**　·　SHRDLU Symbolic AI 符号主义　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/shrdlu)
+**1972**　·　SHRDLU Symbolic AI 符号主义　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/shrdlu)
 
 **语言怎样和一个真实可检查的动作连起来？**
 
@@ -5976,13 +7719,15 @@ SHRDLU 在受限积木世界里结合自然语言处理、显式物体状态、�
 
 **关联**　[符号主义、规则与搜索](#node-symbolic) · [规则对话与 ELIZA](#node-eliza)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 符号推理与知识](#field-logic)
+
 **Agent 册**　[SHRDLU 积木世界](https://binary-1024.github.io/agent-evolution/#node/shrdlu)
 
 <a id="node-ngram"></a>
 
 ##### № 231　N 元语言模型
 
-**1951**　·　n-gram Unigram Bigram Trigram 香农　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ngram)
+**1951**　·　n-gram Unigram Bigram Trigram 香农　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ngram)
 
 **只记住最近几个词，也能预测一句话吗？**
 
@@ -5996,13 +7741,13 @@ SHRDLU 在受限积木世界里结合自然语言处理、显式物体状态、�
 
 **关联**　[独热编码与词袋](#node-bow) · [条件记忆与查表](#node-engram) · [因果语言建模](#node-clm) · [平滑、退避与插值](#node-smoothing)
 
-**延伸**　[从数词频到预训练](#tour-why-pretrain)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 数学、信息与计算](#field-math) · [从数词频到预训练](#tour-why-pretrain)
 
 <a id="node-smoothing"></a>
 
 ##### № 232　平滑、退避与插值
 
-**1996**　·　Smoothing Backoff Interpolation Kneser-Ney　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/smoothing)
+**1996**　·　Smoothing Backoff Interpolation Kneser-Ney　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/smoothing)
 
 **训练里没见过的组合，概率就该是零吗？**
 
@@ -6016,7 +7761,7 @@ SHRDLU 在受限积木世界里结合自然语言处理、显式物体状态、�
 
 **关联**　[N 元语言模型](#node-ngram) · [神经概率语言模型](#node-nnlm)
 
-**延伸**　[从数词频到预训练](#tour-why-pretrain)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [从数词频到预训练](#tour-why-pretrain)
 
 <a id="part-words-2"></a>
 
@@ -6042,7 +7787,7 @@ SHRDLU 在受限积木世界里结合自然语言处理、显式物体状态、�
 
 ##### № 233　词元、词表与特殊符号
 
-**跨期**　·　Token Tokenizer Vocabulary BOS EOS PAD UNK　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/token)
+**跨期**　·　Token Tokenizer Vocabulary BOS EOS PAD UNK　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/token)
 
 **词元是一个字、一个词，还是一个数字？**
 
@@ -6056,13 +7801,13 @@ SHRDLU 在受限积木世界里结合自然语言处理、显式物体状态、�
 
 **关联**　[字符、字节与规范化](#node-unicode) · [动作离散化与操作策略](#node-rt1) · [大语言模型](#node-llm) · [训练词元与轮次](#node-tokens) · [字节对编码](#node-bpe) · [WordPiece 子词词表](#node-wordpiece) · [向量与张量](#node-vector)
 
-**延伸**　[一句话怎样变成回答](#tour-next-token) · [记忆到底放在哪](#compare-which-memory) · [把字合成词元](#lab-bpe)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [一句话怎样变成回答](#tour-next-token) · [记忆到底放在哪](#compare-which-memory) · [把字合成词元](#lab-bpe)
 
 <a id="node-bpe"></a>
 
 ##### № 234　字节对编码
 
-**2016**　·　BPE Byte pair encoding Subword 子词　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bpe)
+**2016**　·　BPE Byte pair encoding Subword 子词　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bpe)
 
 **怎样自动把常用片段缩成一个单位？**
 
@@ -6076,13 +7821,13 @@ SHRDLU 在受限积木世界里结合自然语言处理、显式物体状态、�
 
 **关联**　[WordPiece 子词词表](#node-wordpiece) · [Unigram 与 SentencePiece](#node-unigram) · [词元、词表与特殊符号](#node-token) · [绝对位置编码](#node-position)
 
-**延伸**　[长文能读到哪里](#tour-context-window) · [把字合成词元](#lab-bpe)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [长文能读到哪里](#tour-context-window) · [把字合成词元](#lab-bpe)
 
 <a id="node-wordpiece"></a>
 
 ##### № 235　WordPiece 子词词表
 
-**2012**　·　WordPiece continuation greedy BERT　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/wordpiece)
+**2012**　·　WordPiece continuation greedy BERT　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/wordpiece)
 
 **词表里没有整个单词时，怎样避免整词丢失？**
 
@@ -6096,13 +7841,13 @@ WordPiece 使用学到的子词集合。经典 BERT 实现按最长匹配从左�
 
 **关联**　[字节对编码](#node-bpe) · [字符片段词向量](#node-fasttext) · [词元、词表与特殊符号](#node-token)
 
-**延伸**　[把字合成词元](#lab-bpe)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [把字合成词元](#lab-bpe)
 
 <a id="node-unigram"></a>
 
 ##### № 236　Unigram 与 SentencePiece
 
-**2018**　·　Unigram LM Subword regularization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/unigram)
+**2018**　·　Unigram LM Subword regularization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/unigram)
 
 **同一个词有两种合理切法，该选谁？**
 
@@ -6116,7 +7861,7 @@ Unigram 模型为候选子词分配概率，可以寻找整串概率最高的切
 
 **关联**　[字节对编码](#node-bpe) · [多语共享与语言迁移](#node-multilingual)
 
-**延伸**　[把字合成词元](#lab-bpe)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [把字合成词元](#lab-bpe)
 
 <a id="part-words-3"></a>
 
@@ -6142,7 +7887,7 @@ Unigram 模型为候选子词分配概率，可以寻找整串概率最高的切
 
 ##### № 237　字符、字节与规范化
 
-**跨期**　·　Unicode UTF-8 NFC NFKC Grapheme　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/unicode)
+**跨期**　·　Unicode UTF-8 NFC NFKC Grapheme　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/unicode)
 
 **看起来完全一样的字符串，机器为何说不同？**
 
@@ -6156,11 +7901,13 @@ Unigram 模型为候选子词分配概率，可以寻找整串概率最高的切
 
 **关联**　[字节级语言模型](#node-byte) · [词元、词表与特殊符号](#node-token)
 
+**延伸**　[领域史 · 自然语言处理](#field-language)
+
 <a id="node-byte"></a>
 
 ##### № 238　字节级语言模型
 
-**2021**　·　ByT5 Byte-level UTF-8　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/byte)
+**2021**　·　ByT5 Byte-level UTF-8　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/byte)
 
 **完全绕开预先学好的子词表行不行？**
 
@@ -6174,11 +7921,13 @@ ByT5 等模型直接处理字节序列。基本字节取值只有 256 种，另�
 
 **关联**　[困惑度](#node-ppl) · [字符、字节与规范化](#node-unicode) · [动态字节分块](#node-blt) · [字符片段词向量](#node-fasttext)
 
+**延伸**　[领域史 · 自然语言处理](#field-language)
+
 <a id="node-blt"></a>
 
 ##### № 239　动态字节分块
 
-**2024**　·　BLT Byte latent transformer Entropy patching　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/blt)
+**2024**　·　BLT Byte latent transformer Entropy patching　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/blt)
 
 **可预测的段落能不能读得快，生僻处再细读？**
 
@@ -6192,11 +7941,13 @@ BLT 让局部模块处理字节，用局部可预测性等信号决定分块，�
 
 **关联**　[字节级语言模型](#node-byte) · [视觉 Transformer](#node-vit)
 
+**延伸**　[领域史 · 自然语言处理](#field-language)
+
 <a id="node-multilingual"></a>
 
 ##### № 240　多语共享与语言迁移
 
-**2019**　·　XLM-R mT5 NLLB Low-resource languages　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/multilingual)
+**2019**　·　XLM-R mT5 NLLB Low-resource languages　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/multilingual)
 
 **一种语言的数据为什么可能帮助另一种？**
 
@@ -6208,7 +7959,9 @@ BLT 让局部模块处理字节，用局部可预测性等信号决定分块，�
 
 **资料**　[262](#ref-xlmr) · [263](#ref-mt5) · [264](#ref-nllb)
 
-**关联**　[双语与中文开放基座](#node-bilingual) · [多语协作训练](#node-bloom) · [Unigram 与 SentencePiece](#node-unigram) · [多语种语音互译](#node-seamless)
+**关联**　[双语与中文开放基座](#node-bilingual) · [多语协作训练](#node-bloom) · [Unigram 与 SentencePiece](#node-unigram) · [多语种语音互译](#node-seamless) · [低资源与多向翻译](#node-lowresource)
+
+**延伸**　[领域史 · 自然语言处理](#field-language)
 
 [返回总目录](#contents)
 
@@ -6256,7 +8009,7 @@ BLT 让局部模块处理字节，用局部可预测性等信号决定分块，�
 
 ##### № 241　独热编码与词袋
 
-**跨期**　·　One-hot Bag of words BoW 稀疏向量　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bow)
+**跨期**　·　One-hot Bag of words BoW 稀疏向量　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bow)
 
 **怎样把词编号变成可以统计的输入？**
 
@@ -6270,11 +8023,13 @@ BLT 让局部模块处理字节，用局部可预测性等信号决定分块，�
 
 **关联**　[词频与逆文档频率](#node-tfidf) · [N 元语言模型](#node-ngram)
 
+**延伸**　[领域史 · 自然语言处理](#field-language)
+
 <a id="node-tfidf"></a>
 
 ##### № 242　词频与逆文档频率
 
-**1972**　·　TF-IDF Term frequency Inverse document frequency　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/tfidf)
+**1972**　·　TF-IDF Term frequency Inverse document frequency　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/tfidf)
 
 **为什么罕见的词常比满篇出现的词更能帮助检索？**
 
@@ -6288,11 +8043,13 @@ BLT 让局部模块处理字节，用局部可预测性等信号决定分块，�
 
 **关联**　[独热编码与词袋](#node-bow) · [词项相关性评分](#node-bm25)
 
+**延伸**　[领域史 · 自然语言处理](#field-language)
+
 <a id="node-pmi"></a>
 
 ##### № 243　共现矩阵与互信息
 
-**跨期**　·　PMI PPMI Pointwise mutual information　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/pmi)
+**跨期**　·　PMI PPMI Pointwise mutual information　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pmi)
 
 **两个词经常一起出现，关系就一定紧吗？**
 
@@ -6306,11 +8063,13 @@ BLT 让局部模块处理字节，用局部可预测性等信号决定分块，�
 
 **关联**　[负采样](#node-negative) · [全局词向量](#node-glove)
 
+**延伸**　[领域史 · 自然语言处理](#field-language)
+
 <a id="node-lsa"></a>
 
 ##### № 244　潜在语义分析
 
-**1990**　·　LSA LSI Latent semantic indexing　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/lsa)
+**1990**　·　LSA LSI Latent semantic indexing　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/lsa)
 
 **没有共同关键词，怎样借第三批文档建立联系？**
 
@@ -6323,6 +8082,8 @@ BLT 让局部模块处理字节，用局部可预测性等信号决定分块，�
 **资料**　[268](#ref-lsa) · [003](#ref-skmatrix) · [269](#ref-stableml)
 
 **关联**　[秩与奇异值分解](#node-svd) · [非负矩阵分解](#node-nmf)
+
+**延伸**　[领域史 · 自然语言处理](#field-language)
 
 <a id="part-vectors-2"></a>
 
@@ -6348,7 +8109,7 @@ BLT 让局部模块处理字节，用局部可预测性等信号决定分块，�
 
 ##### № 245　神经概率语言模型
 
-**2003**　·　NNLM Bengio distributed representation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/nnlm)
+**2003**　·　NNLM Bengio distributed representation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/nnlm)
 
 **没见过整句话，怎样借相似词的经验猜下一个？**
 
@@ -6362,13 +8123,13 @@ BLT 让局部模块处理字节，用局部可预测性等信号决定分块，�
 
 **关联**　[平滑、退避与插值](#node-smoothing) · [Word2Vec 两种预测方向](#node-w2v)
 
-**延伸**　[从数词频到预训练](#tour-why-pretrain)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [从数词频到预训练](#tour-why-pretrain)
 
 <a id="node-w2v"></a>
 
 ##### № 246　Word2Vec 两种预测方向
 
-**2013**　·　CBOW Skip-gram Word2Vec　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/w2v)
+**2013**　·　CBOW Skip-gram Word2Vec　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/w2v)
 
 **预测中心词和预测周围词有什么差别？**
 
@@ -6380,15 +8141,15 @@ CBOW 汇总周围词的表示来猜中心词。Skip-gram 用中心词去预测�
 
 **资料**　[271](#ref-w2v) · [272](#ref-sgns)
 
-**关联**　[全局词向量](#node-glove) · [负采样](#node-negative) · [神经概率语言模型](#node-nnlm) · [上下文化词表示](#node-elmo)
+**关联**　[全局词向量](#node-glove) · [负采样](#node-negative) · [平移式知识嵌入](#node-transe) · [神经概率语言模型](#node-nnlm) · [上下文化词表示](#node-elmo)
 
-**延伸**　[从数词频到预训练](#tour-why-pretrain)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [从数词频到预训练](#tour-why-pretrain)
 
 <a id="node-negative"></a>
 
 ##### № 247　负采样
 
-**2013**　·　SGNS Negative sampling 噪声分布　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/negative)
+**2013**　·　SGNS Negative sampling 噪声分布　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/negative)
 
 **每看见一个词，都需要把整个词表算一遍吗？**
 
@@ -6402,11 +8163,13 @@ CBOW 汇总周围词的表示来猜中心词。Skip-gram 用中心词去预测�
 
 **关联**　[共现矩阵与互信息](#node-pmi) · [Word2Vec 两种预测方向](#node-w2v)
 
+**延伸**　[领域史 · 自然语言处理](#field-language)
+
 <a id="node-glove"></a>
 
 ##### № 248　全局词向量
 
-**2014**　·　GloVe Global vectors　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/glove)
+**2014**　·　GloVe Global vectors　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/glove)
 
 **整张共现表能不能直接用来学习词坐标？**
 
@@ -6419,6 +8182,8 @@ GloVe 用词向量与上下文向量的内积加偏置，拟合非零共现次�
 **资料**　[266](#ref-glove)
 
 **关联**　[Word2Vec 两种预测方向](#node-w2v) · [共现矩阵与互信息](#node-pmi)
+
+**延伸**　[领域史 · 自然语言处理](#field-language)
 
 <a id="part-vectors-3"></a>
 
@@ -6444,7 +8209,7 @@ GloVe 用词向量与上下文向量的内积加偏置，拟合非零共现次�
 
 ##### № 249　字符片段词向量
 
-**2016**　·　fastText Character n-grams OOV　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/fasttext)
+**2016**　·　fastText Character n-grams OOV　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/fasttext)
 
 **拼写没见过的新词，能先给它一个有用的表示吗？**
 
@@ -6458,11 +8223,13 @@ GloVe 用词向量与上下文向量的内积加偏置，拟合非零共现次�
 
 **关联**　[WordPiece 子词词表](#node-wordpiece) · [字节级语言模型](#node-byte)
 
+**延伸**　[领域史 · 自然语言处理](#field-language)
+
 <a id="node-elmo"></a>
 
 ##### № 250　上下文化词表示
 
-**2018**　·　ELMo Contextualized embeddings BiLM　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/elmo)
+**2018**　·　ELMo Contextualized embeddings BiLM　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/elmo)
 
 **词向量能随着所在句子改变吗？**
 
@@ -6474,15 +8241,15 @@ ELMo 从双向语言模型的多层内部状态提取表示，下游任务学习
 
 **资料**　[275](#ref-elmo)
 
-**关联**　[Word2Vec 两种预测方向](#node-w2v) · [双向掩码预训练](#node-bert)
+**关联**　[词义网络与消歧](#node-wordsense) · [Word2Vec 两种预测方向](#node-w2v) · [双向掩码预训练](#node-bert)
 
-**延伸**　[从数词频到预训练](#tour-why-pretrain)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [从数词频到预训练](#tour-why-pretrain)
 
 <a id="node-sentence"></a>
 
 ##### № 251　句向量与双塔编码
 
-**2019**　·　Sentence-BERT SBERT Bi-encoder Pooling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/sentence)
+**2019**　·　Sentence-BERT SBERT Bi-encoder Pooling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/sentence)
 
 **一百万条候选语句能否预先算好？**
 
@@ -6496,11 +8263,13 @@ ELMo 从双向语言模型的多层内部状态提取表示，下游任务学习
 
 **关联**　[内积与余弦](#node-dot) · [稠密段落检索](#node-dpr) · [跨模态向量检索](#node-multiencode)
 
+**延伸**　[领域史 · 自然语言处理](#field-language)
+
 <a id="node-tying"></a>
 
 ##### № 252　输入输出权重共享
 
-**2016**　·　Weight tying Embedding matrix LM head　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/tying)
+**2016**　·　Weight tying Embedding matrix LM head　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/tying)
 
 **读入一个词和决定写出它，可否共用一张表？**
 
@@ -6513,6 +8282,8 @@ ELMo 从双向语言模型的多层内部状态提取表示，下游任务学习
 **资料**　[277](#ref-poutput)
 
 **关联**　[语言模型输出头](#node-lmhead) · [参数规模与模型宽深](#node-parameters)
+
+**延伸**　[领域史 · 自然语言处理](#field-language)
 
 [返回总目录](#contents)
 
@@ -6560,7 +8331,7 @@ ELMo 从双向语言模型的多层内部状态提取表示，下游任务学习
 
 ##### № 253　Transformer 架构
 
-**2017**　·　Attention Is All You Need Encoder Decoder 变换器　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/transformer)
+**2017**　·　Attention Is All You Need Encoder Decoder 变换器　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/transformer)
 
 **Transformer 让序列模型的哪部分工作变得不同？**
 
@@ -6572,9 +8343,9 @@ ELMo 从双向语言模型的多层内部状态提取表示，下游任务学习
 
 **资料**　[160](#ref-transformer)
 
-**关联**　[加性注意力与软对齐](#node-bahdanau) · [自注意力与交叉注意力](#node-selfattn) · [扩散 Transformer](#node-dit) · [层归一化与 RMSNorm](#node-ln) · [大语言模型](#node-llm) · [视觉 Transformer](#node-vit) · [混合专家](#node-moe) · [深度学习与表示学习](#node-deep) · [生成式预训练](#node-gpt1) · [双向掩码预训练](#node-bert) · [缩放点积注意力](#node-attention) · [状态空间模型与 S4](#node-ssm)
+**关联**　[加性注意力与软对齐](#node-bahdanau) · [自注意力与交叉注意力](#node-selfattn) · [扩散 Transformer](#node-dit) · [层归一化与 RMSNorm](#node-ln) · [大语言模型](#node-llm) · [视觉 Transformer](#node-vit) · [混合专家](#node-moe) · [深度学习与表示学习](#node-deep) · [生成式预训练](#node-gpt1) · [双向掩码预训练](#node-bert) · [缩放点积注意力](#node-attention) · [状态空间模型与 S4](#node-ssm) · [卷积与权重共享](#node-conv) · [对比式图文预训练](#node-clip)
 
-**延伸**　[序列模型怎样保存历史](#compare-sequence-families) · [谱系 · 上下文表示](#lane-contextual)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [第一次读人工智能](#tour-first-ai) · [序列模型怎样保存历史](#compare-sequence-families) · [谱系 · 上下文表示](#lane-contextual)
 
 **Agent 册**　[Transformer 自注意力](https://binary-1024.github.io/agent-evolution/#node/transformer)
 
@@ -6582,7 +8353,7 @@ ELMo 从双向语言模型的多层内部状态提取表示，下游任务学习
 
 ##### № 254　查询、键和值
 
-**2017**　·　QKV Query Key Value 线性投影　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/qkv)
+**2017**　·　QKV Query Key Value 线性投影　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/qkv)
 
 **同一段文字为什么要投影三次？**
 
@@ -6596,13 +8367,13 @@ ELMo 从双向语言模型的多层内部状态提取表示，下游任务学习
 
 **关联**　[键值缓存](#node-kv) · [矩阵乘法](#node-matmul) · [旋转位置编码](#node-rope)
 
-**延伸**　[一句话怎样变成回答](#tour-next-token) · [一次注意力计算](#lab-attention)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [一句话怎样变成回答](#tour-next-token) · [一次注意力计算](#lab-attention)
 
 <a id="node-softmax"></a>
 
 ##### № 255　Softmax 与对数分数
 
-**跨期**　·　Logits Softmax 归一化 LogSumExp　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/softmax)
+**跨期**　·　Logits Softmax 归一化 LogSumExp　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/softmax)
 
 **任意正负分数怎样变成总和为一的权重？**
 
@@ -6616,13 +8387,13 @@ ELMo 从双向语言模型的多层内部状态提取表示，下游任务学习
 
 **关联**　[语言模型输出头](#node-lmhead) · [按概率抽样](#node-sample)
 
-**延伸**　[一句话怎样变成回答](#tour-next-token) · [有把握、说得对与有证据](#compare-certainty) · [一次注意力计算](#lab-attention)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [一句话怎样变成回答](#tour-next-token) · [有把握、说得对与有证据](#compare-certainty) · [一次注意力计算](#lab-attention)
 
 <a id="node-attention"></a>
 
 ##### № 256　缩放点积注意力
 
-**2017**　·　Scaled dot-product attention SDPA　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/attention)
+**2017**　·　Scaled dot-product attention SDPA　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/attention)
 
 **匹配分数算完，模型实际拿回了什么？**
 
@@ -6636,7 +8407,7 @@ ELMo 从双向语言模型的多层内部状态提取表示，下游任务学习
 
 **关联**　[内积与余弦](#node-dot) · [注意力权重与解释边界](#node-attnexp) · [Transformer 架构](#node-transformer) · [上下文工程与工作集](#node-context) · [因果遮罩与填充遮罩](#node-mask) · [逐位置前馈网络](#node-ffn)
 
-**延伸**　[一句话怎样变成回答](#tour-next-token) · [一次注意力计算](#lab-attention) · [一张图要读多少步](#lab-patches)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 多模态学习](#field-multimodal) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [一句话怎样变成回答](#tour-next-token) · [一次注意力计算](#lab-attention) · [一张图要读多少步](#lab-patches)
 
 <a id="part-transformer-2"></a>
 
@@ -6662,7 +8433,7 @@ ELMo 从双向语言模型的多层内部状态提取表示，下游任务学习
 
 ##### № 257　自注意力与交叉注意力
 
-**2017**　·　Self-attention Cross-attention 跨模态融合　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/selfattn)
+**2017**　·　Self-attention Cross-attention 跨模态融合　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/selfattn)
 
 **翻译时，回看自己和回看原文如何区分？**
 
@@ -6676,13 +8447,13 @@ ELMo 从双向语言模型的多层内部状态提取表示，下游任务学习
 
 **关联**　[Transformer 架构](#node-transformer) · [多头注意力](#node-heads)
 
-**延伸**　[序列模型怎样保存历史](#compare-sequence-families)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 多模态学习](#field-multimodal) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [序列模型怎样保存历史](#compare-sequence-families)
 
 <a id="node-heads"></a>
 
 ##### № 258　多头注意力
 
-**2017**　·　MHA Multi-head attention Head dimension　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/heads)
+**2017**　·　MHA Multi-head attention Head dimension　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/heads)
 
 **为什么不用一个更宽的头解决所有匹配？**
 
@@ -6696,13 +8467,13 @@ ELMo 从双向语言模型的多层内部状态提取表示，下游任务学习
 
 **关联**　[自注意力与交叉注意力](#node-selfattn) · [多查询与分组查询](#node-gqa) · [图注意力](#node-gat) · [归纳头与模式续写](#node-induction)
 
-**延伸**　[看见、读出与因果作用](#compare-interpret)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [看见、读出与因果作用](#compare-interpret)
 
 <a id="node-mask"></a>
 
 ##### № 259　因果遮罩与填充遮罩
 
-**2017**　·　Causal mask Padding mask Teacher forcing　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mask)
+**2017**　·　Causal mask Padding mask Teacher forcing　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mask)
 
 **训练时整句话都在显存里，模型会偷看后文吗？**
 
@@ -6716,13 +8487,13 @@ ELMo 从双向语言模型的多层内部状态提取表示，下游任务学习
 
 **关联**　[序列打包与样本隔离](#node-packing) · [排列语言建模](#node-xlnet) · [旋转位置编码](#node-rope) · [缩放点积注意力](#node-attention)
 
-**延伸**　[一句话怎样变成回答](#tour-next-token) · [一次注意力计算](#lab-attention)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [一句话怎样变成回答](#tour-next-token) · [一次注意力计算](#lab-attention)
 
 <a id="node-ffn"></a>
 
 ##### № 260　逐位置前馈网络
 
-**2017**　·　FFN Position-wise feed-forward MLP block　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ffn)
+**2017**　·　FFN Position-wise feed-forward MLP block　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ffn)
 
 **注意力搬来的内容由谁加工？**
 
@@ -6736,7 +8507,7 @@ ELMo 从双向语言模型的多层内部状态提取表示，下游任务学习
 
 **关联**　[多层感知机与异或](#node-mlp) · [门控前馈层](#node-swiglu) · [混合专家](#node-moe) · [缩放点积注意力](#node-attention) · [语言模型输出头](#node-lmhead)
 
-**延伸**　[一句话怎样变成回答](#tour-next-token)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [一句话怎样变成回答](#tour-next-token)
 
 <a id="part-transformer-3"></a>
 
@@ -6762,7 +8533,7 @@ ELMo 从双向语言模型的多层内部状态提取表示，下游任务学习
 
 ##### № 261　绝对位置编码
 
-**2017**　·　Sinusoidal position encoding Learned positions　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/position)
+**2017**　·　Sinusoidal position encoding Learned positions　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/position)
 
 **不给网络顺序编号，会怎样？**
 
@@ -6776,13 +8547,13 @@ ELMo 从双向语言模型的多层内部状态提取表示，下游任务学习
 
 **关联**　[字节对编码](#node-bpe) · [旋转位置编码](#node-rope)
 
-**延伸**　[长文能读到哪里](#tour-context-window)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [长文能读到哪里](#tour-context-window)
 
 <a id="node-rope"></a>
 
 ##### № 262　旋转位置编码
 
-**2021**　·　RoPE Rotary position embedding RoFormer　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rope)
+**2021**　·　RoPE Rotary position embedding RoFormer　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rope)
 
 **怎样让两个词隔了多远直接进入注意力打分？**
 
@@ -6796,13 +8567,13 @@ ELMo 从双向语言模型的多层内部状态提取表示，下游任务学习
 
 **关联**　[线性注意力偏置](#node-alibi) · [位置插值](#node-pi) · [查询、键和值](#node-qkv) · [因果遮罩与填充遮罩](#node-mask) · [绝对位置编码](#node-position) · [分频伸缩与长窗适配](#node-yarn)
 
-**延伸**　[一句话怎样变成回答](#tour-next-token) · [长文能读到哪里](#tour-context-window)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [一句话怎样变成回答](#tour-next-token) · [长文能读到哪里](#tour-context-window)
 
 <a id="node-alibi"></a>
 
 ##### № 263　线性注意力偏置
 
-**2021**　·　ALiBi Attention with linear biases　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/alibi)
+**2021**　·　ALiBi Attention with linear biases　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/alibi)
 
 **能否在分数上直接表达“更偏爱近处”？**
 
@@ -6816,11 +8587,13 @@ ALiBi 给注意力分数加入与位置距离成比例的负偏置，不同头�
 
 **关联**　[旋转位置编码](#node-rope) · [中间信息丢失](#node-lost)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-prenorm"></a>
 
 ##### № 264　归一化位置与残差流
 
-**2020**　·　Pre-LN Post-LN Residual stream　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/prenorm)
+**2020**　·　Pre-LN Post-LN Residual stream　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/prenorm)
 
 **为何两张几乎一样的结构图，训练稳定性不同？**
 
@@ -6834,11 +8607,13 @@ Post-LN 在子层与残差相加后归一化，Pre-LN 先规范送进子层的�
 
 **关联**　[层归一化与 RMSNorm](#node-ln) · [残差连接](#node-residual)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-lmhead"></a>
 
 ##### № 265　语言模型输出头
 
-**跨期**　·　LM head Next-token distribution Logits　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/lmhead)
+**跨期**　·　LM head Next-token distribution Logits　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/lmhead)
 
 **最后一层向量怎样变成一个可以显示的字？**
 
@@ -6852,7 +8627,7 @@ Post-LN 在子层与残差相加后归一化，Pre-LN 先规范送进子层的�
 
 **关联**　[输入输出权重共享](#node-tying) · [因果语言建模](#node-clm) · [逐层词表透镜](#node-lens) · [逐位置前馈网络](#node-ffn) · [Softmax 与对数分数](#node-softmax) · [采样温度](#node-temperature)
 
-**延伸**　[一句话怎样变成回答](#tour-next-token) · [同一句话为何每次不同](#tour-sampling-guide)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [一句话怎样变成回答](#tour-next-token) · [同一句话为何每次不同](#tour-sampling-guide)
 
 [返回总目录](#contents)
 
@@ -6900,7 +8675,7 @@ Post-LN 在子层与残差相加后归一化，Pre-LN 先规范送进子层的�
 
 ##### № 266　通用语言模型微调
 
-**2018**　·　ULMFiT Discriminative fine-tuning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ulmfit)
+**2018**　·　ULMFiT Discriminative fine-tuning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ulmfit)
 
 **读普通文章学来的表达能搬到专业分类吗？**
 
@@ -6914,11 +8689,13 @@ ULMFiT 先做通用语言模型预训练，再在目标领域文本上适应，�
 
 **关联**　[迁移学习](#node-transfer) · [领域继续预训练](#node-dapt)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-gpt1"></a>
 
 ##### № 267　生成式预训练
 
-**2018**　·　GPT-1 Generative pre-training Decoder-only　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gpt1)
+**2018**　·　GPT-1 Generative pre-training Decoder-only　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gpt1)
 
 **为什么预测下一项可以帮助阅读理解？**
 
@@ -6932,7 +8709,7 @@ ULMFiT 先做通用语言模型预训练，再在目标领域文本上适应，�
 
 **关联**　[Transformer 架构](#node-transformer) · [双向掩码预训练](#node-bert) · [因果语言建模](#node-clm)
 
-**延伸**　[从数词频到预训练](#tour-why-pretrain) · [遮词、续写与去噪](#compare-objectives) · [谱系 · GPT 与 ChatGPT](#lane-gpt-series)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [从数词频到预训练](#tour-why-pretrain) · [遮词、续写与去噪](#compare-objectives) · [谱系 · GPT 与 ChatGPT](#lane-gpt-series)
 
 **Agent 册**　[GPT 生成式预训练](https://binary-1024.github.io/agent-evolution/#node/gpt)
 
@@ -6940,7 +8717,7 @@ ULMFiT 先做通用语言模型预训练，再在目标领域文本上适应，�
 
 ##### № 268　双向掩码预训练
 
-**2018**　·　BERT MLM Masked language model NSP　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bert)
+**2018**　·　BERT MLM Masked language model NSP　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bert)
 
 **补空题怎样迫使模型同时看左右文？**
 
@@ -6954,7 +8731,7 @@ BERT 选取部分位置作为预测目标，并用遮盖、替换或保留等方
 
 **关联**　[掩码图像建模](#node-mae) · [双向循环网络](#node-birnn) · [RoBERTa 的训练复查](#node-roberta) · [替换词元检测](#node-electra) · [中文整词掩蔽](#node-chinesebert) · [掩码扩散语言模型](#node-llada) · [Transformer 架构](#node-transformer) · [上下文化词表示](#node-elmo) · [生成式预训练](#node-gpt1)
 
-**延伸**　[从数词频到预训练](#tour-why-pretrain) · [遮词、续写与去噪](#compare-objectives) · [谱系 · 上下文表示](#lane-contextual)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [从数词频到预训练](#tour-why-pretrain) · [遮词、续写与去噪](#compare-objectives) · [谱系 · 上下文表示](#lane-contextual)
 
 **Agent 册**　[BERT 双向表示](https://binary-1024.github.io/agent-evolution/#node/bert)
 
@@ -6962,7 +8739,7 @@ BERT 选取部分位置作为预测目标，并用遮盖、替换或保留等方
 
 ##### № 269　RoBERTa 的训练复查
 
-**2019**　·　Dynamic masking Robustly optimized BERT　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/roberta)
+**2019**　·　Dynamic masking Robustly optimized BERT　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/roberta)
 
 **新模型更强，究竟来自新结构还是训练更充分？**
 
@@ -6976,7 +8753,7 @@ RoBERTa 系统重访 BERT 的训练方案，增加训练量和数据，采用动
 
 **关联**　[双向掩码预训练](#node-bert) · [替换词元检测](#node-electra)
 
-**延伸**　[遮词、续写与去噪](#compare-objectives) · [谱系 · 上下文表示](#lane-contextual)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [遮词、续写与去噪](#compare-objectives) · [谱系 · 上下文表示](#lane-contextual)
 
 <a id="part-pretrain-2"></a>
 
@@ -7002,7 +8779,7 @@ RoBERTa 系统重访 BERT 的训练方案，增加训练量和数据，采用动
 
 ##### № 270　排列语言建模
 
-**2019**　·　XLNet Permutation language modeling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/xlnet)
+**2019**　·　XLNet Permutation language modeling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/xlnet)
 
 **自回归目标能不能有时也利用右侧词语？**
 
@@ -7016,11 +8793,13 @@ XLNet 在多种位置预测次序上最大化自回归似然，保留原位置�
 
 **关联**　[因果语言建模](#node-clm) · [因果遮罩与填充遮罩](#node-mask)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-bart"></a>
 
 ##### № 271　去噪序列到序列
 
-**2019**　·　BART Denoising seq2seq Text infilling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bart)
+**2019**　·　BART Denoising seq2seq Text infilling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bart)
 
 **既要完整读输入，又要逐字生成怎么办？**
 
@@ -7034,13 +8813,13 @@ BART 将文档做片段遮挡、删改或句序扰动，交给双向编码器，
 
 **关联**　[文本到文本与片段破坏](#node-t5) · [空白填充与对话工具](#node-glm) · [混合去噪目标](#node-ul2) · [中间填空训练](#node-fim)
 
-**延伸**　[遮词、续写与去噪](#compare-objectives) · [谱系 · 文本到文本](#lane-text2text)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [遮词、续写与去噪](#compare-objectives) · [谱系 · 文本到文本](#lane-text2text)
 
 <a id="node-t5"></a>
 
 ##### № 272　文本到文本与片段破坏
 
-**2019**　·　T5 Text-to-text transfer transformer Span corruption　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/t5)
+**2019**　·　T5 Text-to-text transfer transformer Span corruption　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/t5)
 
 **分类、翻译和摘要能共享同一种输出形式吗？**
 
@@ -7054,13 +8833,13 @@ T5 用任务前缀把多种任务改写为输入文本到目标文本。预训�
 
 **关联**　[去噪序列到序列](#node-bart) · [混合去噪目标](#node-ul2) · [C4 的清洗与审计](#node-c4)
 
-**延伸**　[遮词、续写与去噪](#compare-objectives) · [谱系 · 文本到文本](#lane-text2text)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [遮词、续写与去噪](#compare-objectives) · [谱系 · 文本到文本](#lane-text2text)
 
 <a id="node-electra"></a>
 
 ##### № 273　替换词元检测
 
-**2020**　·　ELECTRA Replaced token detection　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/electra)
+**2020**　·　ELECTRA Replaced token detection　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/electra)
 
 **为什么不给每个位置都出一道真假题？**
 
@@ -7074,7 +8853,7 @@ T5 用任务前缀把多种任务改写为输入文本到目标文本。预训�
 
 **关联**　[双向掩码预训练](#node-bert) · [RoBERTa 的训练复查](#node-roberta)
 
-**延伸**　[谱系 · 上下文表示](#lane-contextual)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · 上下文表示](#lane-contextual)
 
 <a id="part-pretrain-3"></a>
 
@@ -7100,7 +8879,7 @@ T5 用任务前缀把多种任务改写为输入文本到目标文本。预训�
 
 ##### № 274　因果语言建模
 
-**跨期**　·　CLM Causal language modeling Next token prediction 自回归 预训练　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/clm)
+**跨期**　·　CLM Causal language modeling Next token prediction 自回归 预训练　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/clm)
 
 **预测下一词元，怎样一次练完整段话？**
 
@@ -7114,13 +8893,13 @@ T5 用任务前缀把多种任务改写为输入文本到目标文本。预训�
 
 **关联**　[条件概率](#node-conditional) · [决策 Transformer](#node-dt) · [排列语言建模](#node-xlnet) · [大语言模型](#node-llm) · [语言模型输出头](#node-lmhead) · [波形自回归生成](#node-wavenet) · [时间序列基础模型](#node-timeseries) · [检索增强预训练](#node-retro) · [策略与轨迹](#node-policy) · [N 元语言模型](#node-ngram) · [生成式预训练](#node-gpt1) · [GPT-3 与上下文示范](#node-gpt3)
 
-**延伸**　[从数词频到预训练](#tour-why-pretrain) · [标签、原文、偏好与回报](#compare-signals) · [遮词、续写与去噪](#compare-objectives) · [有把握、说得对与有证据](#compare-certainty) · [猜对一次值几比特](#lab-loss)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [从数词频到预训练](#tour-why-pretrain) · [标签、原文、偏好与回报](#compare-signals) · [遮词、续写与去噪](#compare-objectives) · [有把握、说得对与有证据](#compare-certainty) · [猜对一次值几比特](#lab-loss)
 
 <a id="node-gpt2"></a>
 
 ##### № 275　GPT-2 与零样本迁移
 
-**2019**　·　Unsupervised multitask learning Zero-shot　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gpt2)
+**2019**　·　Unsupervised multitask learning Zero-shot　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gpt2)
 
 **不给下游任务单独训练，续写也能完成任务吗？**
 
@@ -7134,13 +8913,13 @@ GPT-2 展示了从多样网页文本中学习语言建模后，用适合的上�
 
 **关联**　[GPT-3 与上下文示范](#node-gpt3) · [基础模型与下游适配](#node-foundation)
 
-**延伸**　[谱系 · GPT 与 ChatGPT](#lane-gpt-series)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · GPT 与 ChatGPT](#lane-gpt-series)
 
 <a id="node-gpt3"></a>
 
 ##### № 276　GPT-3 与上下文示范
 
-**2020**　·　GPT-3 In-context few-shot learning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gpt3)
+**2020**　·　GPT-3 In-context few-shot learning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gpt3)
 
 **大模型能从提示里的例子读出任务吗？**
 
@@ -7154,7 +8933,7 @@ GPT-3 系统比较零样本、单样本与少样本设置，把任务说明和�
 
 **关联**　[GPT-2 与零样本迁移](#node-gpt2) · [对话应用与基座](#node-chatgpt) · [因果语言建模](#node-clm) · [上下文学习的机制](#node-icl)
 
-**延伸**　[从数词频到预训练](#tour-why-pretrain) · [谱系 · GPT 与 ChatGPT](#lane-gpt-series)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [从数词频到预训练](#tour-why-pretrain) · [谱系 · GPT 与 ChatGPT](#lane-gpt-series)
 
 **Agent 册**　[GPT-3 与上下文学习](https://binary-1024.github.io/agent-evolution/#node/fewshot)
 
@@ -7162,7 +8941,7 @@ GPT-3 系统比较零样本、单样本与少样本设置，把任务说明和�
 
 ##### № 277　上下文学习的机制
 
-**2022**　·　ICL In-context learning Induction hypotheses　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/icl)
+**2022**　·　ICL In-context learning Induction hypotheses　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/icl)
 
 **提示中的“学习”和参数学习有何不同？**
 
@@ -7176,7 +8955,7 @@ GPT-3 系统比较零样本、单样本与少样本设置，把任务说明和�
 
 **关联**　[零样本与少样本](#node-fewshot) · [表格基础模型](#node-tabpfn) · [示范内容与顺序敏感性](#node-demonstration) · [归纳头与模式续写](#node-induction) · [少样本抽象归纳](#node-arc) · [GPT-3 与上下文示范](#node-gpt3)
 
-**延伸**　[从数词频到预训练](#tour-why-pretrain) · [提示、检索还是再训练](#compare-knowledge-change)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [从数词频到预训练](#tour-why-pretrain) · [提示、检索还是再训练](#compare-knowledge-change)
 
 **Agent 册**　[GPT-3 与上下文学习](https://binary-1024.github.io/agent-evolution/#node/fewshot)
 
@@ -7184,7 +8963,7 @@ GPT-3 系统比较零样本、单样本与少样本设置，把任务说明和�
 
 ##### № 278　大语言模型
 
-**跨期**　·　LLM Large language model 语言大模型 大模型　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/llm)
+**跨期**　·　LLM Large language model 语言大模型 大模型　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/llm)
 
 **模型很大，到底是哪一部分大？**
 
@@ -7198,13 +8977,13 @@ GPT-3 系统比较零样本、单样本与少样本设置，把任务说明和�
 
 **关联**　[因果语言建模](#node-clm) · [Transformer 架构](#node-transformer) · [基座模型与对话模型](#node-base) · [检索增强生成](#node-rag) · [神经语言模型规模律](#node-scaling) · [词元、词表与特殊符号](#node-token) · [自监督学习](#node-selfsupervised) · [有监督微调](#node-sft)
 
-**延伸**　[第一次读大模型](#tour-start) · [人工智能、学习与大模型](#compare-levels)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [第一次读大模型](#tour-start) · [人工智能、学习与大模型](#compare-levels)
 
 <a id="node-foundation"></a>
 
 ##### № 279　基础模型与下游适配
 
-**2021**　·　Foundation model 基座模型 Pre-trained model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/foundation)
+**2021**　·　Foundation model 基座模型 Pre-trained model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/foundation)
 
 **为什么一次训练会影响许多下游产品？**
 
@@ -7218,7 +8997,7 @@ GPT-3 系统比较零样本、单样本与少样本设置，把任务说明和�
 
 **关联**　[基座模型与对话模型](#node-base) · [迁移学习](#node-transfer) · [GPT-2 与零样本迁移](#node-gpt2)
 
-**延伸**　[人工智能、学习与大模型](#compare-levels) · [记忆到底放在哪](#compare-which-memory)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [人工智能、学习与大模型](#compare-levels) · [记忆到底放在哪](#compare-which-memory)
 
 <a id="part-pretrain-4"></a>
 
@@ -7244,7 +9023,7 @@ GPT-3 系统比较零样本、单样本与少样本设置，把任务说明和�
 
 ##### № 280　混合去噪目标
 
-**2022**　·　UL2 Mixture of denoisers R S X denoising　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ul2)
+**2022**　·　UL2 Mixture of denoisers R S X denoising　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ul2)
 
 **要训练填空还是续写，能把多种练习混在一起吗？**
 
@@ -7258,13 +9037,13 @@ UL2 混合常规片段恢复、由前缀生成后缀和更极端的大段遮挡�
 
 **关联**　[文本到文本与片段破坏](#node-t5) · [去噪序列到序列](#node-bart)
 
-**延伸**　[遮词、续写与去噪](#compare-objectives) · [谱系 · 文本到文本](#lane-text2text)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 机器学习](#field-learning) · [领域史 · 基础模型与系统工程](#field-engineering) · [遮词、续写与去噪](#compare-objectives) · [谱系 · 文本到文本](#lane-text2text)
 
 <a id="node-maml"></a>
 
 ##### № 281　元学习与快速适配
 
-**2017**　·　Meta-learning MAML inner loop outer loop 学会学习　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/maml)
+**2017**　·　Meta-learning MAML inner loop outer loop 学会学习　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/maml)
 
 **能不能训练出一个特别适合再学几步的起点？**
 
@@ -7278,11 +9057,13 @@ UL2 混合常规片段恢复、由前缀生成后缀和更极端的大段遮挡�
 
 **关联**　[零样本与少样本](#node-fewshot) · [原型网络](#node-proto)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 机器学习](#field-learning) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-proto"></a>
 
 ##### № 282　原型网络
 
-**2017**　·　Prototypical networks Metric learning Support set Query set　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/proto)
+**2017**　·　Prototypical networks Metric learning Support set Query set　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/proto)
 
 **新类别只给几张照片，分类器从哪儿来？**
 
@@ -7296,11 +9077,13 @@ UL2 混合常规片段恢复、由前缀生成后缀和更极端的大段遮挡�
 
 **关联**　[近邻分类与回归](#node-knn) · [元学习与快速适配](#node-maml)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 机器学习](#field-learning) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-prompt"></a>
 
 ##### № 283　提示、模板与标签词
 
-**2021**　·　Prompt engineering Cloze Verbalizer Prompt template　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/prompt)
+**2021**　·　Prompt engineering Cloze Verbalizer Prompt template　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/prompt)
 
 **怎样把“判断情绪”变成语言模型会做的题？**
 
@@ -7314,7 +9097,7 @@ UL2 混合常规片段恢复、由前缀生成后缀和更极端的大段遮挡�
 
 **关联**　[示范内容与顺序敏感性](#node-demonstration) · [软提示与前缀微调](#node-prefix)
 
-**延伸**　[提示、检索还是再训练](#compare-knowledge-change)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 机器学习](#field-learning) · [领域史 · 基础模型与系统工程](#field-engineering) · [提示、检索还是再训练](#compare-knowledge-change)
 
 **Agent 册**　[Prompt Engineering 提示工程](https://binary-1024.github.io/agent-evolution/#node/prompt)
 
@@ -7322,7 +9105,7 @@ UL2 混合常规片段恢复、由前缀生成后缀和更极端的大段遮挡�
 
 ##### № 284　示范内容与顺序敏感性
 
-**2022**　·　Demonstrations Label mapping Input distribution Prompt sensitivity　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/demonstration)
+**2022**　·　Demonstrations Label mapping Input distribution Prompt sensitivity　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/demonstration)
 
 **给出几道样题，模型学会的是答案还是题型？**
 
@@ -7335,6 +9118,8 @@ UL2 混合常规片段恢复、由前缀生成后缀和更极端的大段遮挡�
 **资料**　[297](#ref-incontext) · [024](#ref-gpt3)
 
 **关联**　[提示、模板与标签词](#node-prompt) · [上下文学习的机制](#node-icl)
+
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 机器学习](#field-learning) · [领域史 · 基础模型与系统工程](#field-engineering)
 
 [返回总目录](#contents)
 
@@ -7382,7 +9167,7 @@ UL2 混合常规片段恢复、由前缀生成后缀和更极端的大段遮挡�
 
 ##### № 285　状态空间模型与 S4
 
-**2021**　·　SSM Structured state space sequence model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ssm)
+**2021**　·　SSM Structured state space sequence model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ssm)
 
 **长时间信号能否用一组动态变量压缩？**
 
@@ -7396,13 +9181,13 @@ UL2 混合常规片段恢复、由前缀生成后缀和更极端的大段遮挡�
 
 **关联**　[选择性状态空间](#node-mamba) · [循环神经网络](#node-rnn) · [Transformer 架构](#node-transformer)
 
-**延伸**　[序列模型怎样保存历史](#compare-sequence-families) · [谱系 · 序列状态](#lane-state)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [序列模型怎样保存历史](#compare-sequence-families) · [谱系 · 序列状态](#lane-state)
 
 <a id="node-mamba"></a>
 
 ##### № 286　选择性状态空间
 
-**2023**　·　Mamba Selective SSM Selective scan　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mamba)
+**2023**　·　Mamba Selective SSM Selective scan　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mamba)
 
 **模型能否在读到关键词时才重点更新记忆？**
 
@@ -7416,13 +9201,13 @@ Mamba 让部分状态空间参数依赖当前输入，以选择性扫描高效�
 
 **关联**　[状态空间模型与 S4](#node-ssm) · [状态空间对偶](#node-ssd)
 
-**延伸**　[序列模型怎样保存历史](#compare-sequence-families) · [谱系 · 序列状态](#lane-state)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [序列模型怎样保存历史](#compare-sequence-families) · [谱系 · 序列状态](#lane-state)
 
 <a id="node-ssd"></a>
 
 ##### № 287　状态空间对偶
 
-**2024**　·　Mamba-2 SSD State space duality　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ssd)
+**2024**　·　Mamba-2 SSD State space duality　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ssd)
 
 **循环网络和注意力为何能放在一起讨论？**
 
@@ -7436,13 +9221,13 @@ Mamba 让部分状态空间参数依赖当前输入，以选择性扫描高效�
 
 **关联**　[选择性状态空间](#node-mamba) · [线性注意力](#node-linearattn) · [混合状态与潜在专家](#node-nemotron)
 
-**延伸**　[谱系 · 序列状态](#lane-state)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · 序列状态](#lane-state)
 
 <a id="node-rwkv"></a>
 
 ##### № 288　循环式加权读写
 
-**2023**　·　RWKV Time mixing RWKV-7 Goose　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rwkv)
+**2023**　·　RWKV Time mixing RWKV-7 Goose　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rwkv)
 
 **循环推理能不能配合并行训练？**
 
@@ -7456,7 +9241,7 @@ RWKV 把跨时间的信息混合写成可递推的加权读写，另用通道混
 
 **关联**　[循环神经网络](#node-rnn) · [门控线性注意力](#node-gla)
 
-**延伸**　[谱系 · 序列状态](#lane-state)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · 序列状态](#lane-state)
 
 <a id="part-alternatives-2"></a>
 
@@ -7482,7 +9267,7 @@ RWKV 把跨时间的信息混合写成可递推的加权读写，另用通道混
 
 ##### № 289　线性注意力
 
-**2020**　·　Linear attention Kernel feature map　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/linearattn)
+**2020**　·　Linear attention Kernel feature map　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/linearattn)
 
 **如何绕开所有位置两两打分？**
 
@@ -7496,13 +9281,13 @@ RWKV 把跨时间的信息混合写成可递推的加权读写，另用通道混
 
 **关联**　[门控线性注意力](#node-gla) · [长历史的不同读法](#node-minimax) · [状态空间对偶](#node-ssd)
 
-**延伸**　[序列模型怎样保存历史](#compare-sequence-families)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [序列模型怎样保存历史](#compare-sequence-families)
 
 <a id="node-gla"></a>
 
 ##### № 290　门控线性注意力
 
-**2023**　·　GLA Gated linear attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gla)
+**2023**　·　GLA Gated linear attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gla)
 
 **新信息到达时，旧摘要该忘掉多少？**
 
@@ -7516,11 +9301,13 @@ RWKV 把跨时间的信息混合写成可递推的加权读写，另用通道混
 
 **关联**　[线性注意力](#node-linearattn) · [门控差量网络](#node-gateddelta) · [循环式加权读写](#node-rwkv)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-gateddelta"></a>
 
 ##### № 291　门控差量网络
 
-**2024**　·　Gated DeltaNet Delta rule Associative memory　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gateddelta)
+**2024**　·　Gated DeltaNet Delta rule Associative memory　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gateddelta)
 
 **同一把钥匙对应的内容变了，怎样减少旧值干扰？**
 
@@ -7534,13 +9321,13 @@ RWKV 把跨时间的信息混合写成可递推的加权读写，另用通道混
 
 **关联**　[门控线性注意力](#node-gla) · [Kimi Linear 与 KDA](#node-kimi-linear)
 
-**延伸**　[序列模型怎样保存历史](#compare-sequence-families)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [序列模型怎样保存历史](#compare-sequence-families)
 
 <a id="node-kimi-linear"></a>
 
 ##### № 292　Kimi Linear 与 KDA
 
-**2025**　·　Kimi Delta Attention Hybrid linear attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/kimi-linear)
+**2025**　·　Kimi Delta Attention Hybrid linear attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/kimi-linear)
 
 **怎样让不同记忆通道以不同速度变化？**
 
@@ -7554,7 +9341,7 @@ KDA 将门控差量更新细化到更灵活的通道控制，并用分块算法�
 
 **关联**　[门控差量网络](#node-gateddelta) · [长窗规格与任务成本](#node-kimi3)
 
-**延伸**　[谱系 · Kimi](#lane-kimi-series)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · Kimi](#lane-kimi-series)
 
 <a id="part-alternatives-3"></a>
 
@@ -7580,7 +9367,7 @@ KDA 将门控差量更新细化到更灵活的通道控制，并用分块算法�
 
 ##### № 293　混合序列架构
 
-**2024**　·　Jamba Hybrid Transformer Mamba　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/hybrid)
+**2024**　·　Jamba Hybrid Transformer Mamba　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/hybrid)
 
 **同一个网络可以有两种记忆系统吗？**
 
@@ -7594,13 +9381,13 @@ Jamba 交错使用 Transformer 和 Mamba 层，并在部分层加入混合专家
 
 **关联**　[从 Qwen3-Next 到 Qwen4](#node-qnext) · [混合状态与潜在专家](#node-nemotron)
 
-**延伸**　[序列模型怎样保存历史](#compare-sequence-families) · [谱系 · 序列状态](#lane-state)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [序列模型怎样保存历史](#compare-sequence-families) · [谱系 · 序列状态](#lane-state)
 
 <a id="node-loop"></a>
 
 ##### № 294　共享层与循环深度
 
-**2018**　·　Universal Transformer Recurrent depth Loop Transformer　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/loop)
+**2018**　·　Universal Transformer Recurrent depth Loop Transformer　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/loop)
 
 **能否用同一块参数多想几轮？**
 
@@ -7614,11 +9401,13 @@ Jamba 交错使用 Transformer 和 Mamba 层，并在部分层加入混合专家
 
 **关联**　[稀疏读取与循环主干](#node-glm5) · [连续潜在推理](#node-coconut)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-llada"></a>
 
 ##### № 295　掩码扩散语言模型
 
-**2025**　·　LLaDA Masked diffusion language model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/llada)
+**2025**　·　LLaDA Masked diffusion language model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/llada)
 
 **生成文字必须从最左边逐词确定吗？**
 
@@ -7632,13 +9421,13 @@ LLaDA 在不同遮挡程度下训练 Transformer 预测被掩码的词元。生�
 
 **关联**　[分块文本扩散](#node-diffgem) · [双向掩码预训练](#node-bert)
 
-**延伸**　[遮词、续写与去噪](#compare-objectives) · [谱系 · 文本扩散](#lane-diffusion)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [遮词、续写与去噪](#compare-objectives) · [谱系 · 文本扩散](#lane-diffusion)
 
 <a id="node-diffgem"></a>
 
 ##### № 296　分块文本扩散
 
-**2026**　·　DiffusionGemma Diffusion head　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/diffgem)
+**2026**　·　DiffusionGemma Diffusion head　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/diffgem)
 
 **能不能既按段续写，又在段内并行生成？**
 
@@ -7652,7 +9441,7 @@ Google 的实验模型 DiffusionGemma 引入扩散头，以整块文字为单位
 
 **关联**　[掩码扩散语言模型](#node-llada) · [研究成果到设备规格](#node-gemma)
 
-**延伸**　[遮词、续写与去噪](#compare-objectives) · [谱系 · 文本扩散](#lane-diffusion)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [遮词、续写与去噪](#compare-objectives) · [谱系 · 文本扩散](#lane-diffusion)
 
 [返回总目录](#contents)
 
@@ -7718,7 +9507,7 @@ Google 的实验模型 DiffusionGemma 引入扩散头，以整块文字为单位
 
 ##### № 297　网页抓取与 Common Crawl
 
-**跨期**　·　Web corpus WARC WET Common Crawl　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/crawl)
+**跨期**　·　Web corpus WARC WET Common Crawl　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/crawl)
 
 **下载一份网页归档就能开训吗？**
 
@@ -7732,13 +9521,13 @@ Google 的实验模型 DiffusionGemma 引入扩散头，以整块文字为单位
 
 **关联**　[C4 的清洗与审计](#node-c4) · [网络语料与 Falcon](#node-falcon) · [质量过滤与领域分类](#node-filter)
 
-**延伸**　[训练一套模型要算什么](#tour-training-budget)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [训练一套模型要算什么](#tour-training-budget)
 
 <a id="node-c4"></a>
 
 ##### № 298　C4 的清洗与审计
 
-**2019**　·　Colossal Clean Crawled Corpus　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/c4)
+**2019**　·　Colossal Clean Crawled Corpus　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/c4)
 
 **“干净”在文本语料里意味着什么？**
 
@@ -7752,11 +9541,13 @@ T5 使用的 C4 从网页抓取中按规则保留文本。后续审计研究来�
 
 **关联**　[文本到文本与片段破坏](#node-t5) · [网页抓取与 Common Crawl](#node-crawl)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-pile"></a>
 
 ##### № 299　多来源语料与 The Pile
 
-**2021**　·　The Pile Domain diversity　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/pile)
+**2021**　·　The Pile Domain diversity　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pile)
 
 **为什么要在通用网页之外加入论文和代码？**
 
@@ -7770,11 +9561,13 @@ The Pile 汇集不同来源的英文资料，让长文、学术语体和专业�
 
 **关联**　[从 GPT-J 到 GPT-NeoX](#node-neox) · [可追溯语料工程](#node-dolma)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-dolma"></a>
 
 ##### № 300　可追溯语料工程
 
-**2024**　·　Dolma RedPajama Data V2 数据谱系　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dolma)
+**2024**　·　Dolma RedPajama Data V2 数据谱系　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dolma)
 
 **两份都说来自公开网页的模型，如何追查差别？**
 
@@ -7787,6 +9580,8 @@ Dolma 公开语料与构建工具，RedPajama 项目提供多种质量和重复�
 **资料**　[318](#ref-dolma) · [319](#ref-redp)
 
 **关联**　[开放训练全流程](#node-olmo) · [多来源语料与 The Pile](#node-pile)
+
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
 
 <a id="part-corpora-2"></a>
 
@@ -7812,7 +9607,7 @@ Dolma 公开语料与构建工具，RedPajama 项目提供多种质量和重复�
 
 ##### № 301　质量过滤与领域分类
 
-**2024**　·　Data filtering Quality classifier DCLM　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/filter)
+**2024**　·　Data filtering Quality classifier DCLM　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/filter)
 
 **文本“高质量”能靠一个分数表示吗？**
 
@@ -7826,13 +9621,13 @@ Dolma 公开语料与构建工具，RedPajama 项目提供多种质量和重复�
 
 **关联**　[网页数据配方](#node-fineweb) · [网页抓取与 Common Crawl](#node-crawl) · [精确去重与近似去重](#node-dedup)
 
-**延伸**　[训练一套模型要算什么](#tour-training-budget)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [训练一套模型要算什么](#tour-training-budget)
 
 <a id="node-dedup"></a>
 
 ##### № 302　精确去重与近似去重
 
-**2021**　·　Deduplication MinHash 近重复　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dedup)
+**2021**　·　Deduplication MinHash 近重复　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dedup)
 
 **文章只改了标题，还需要算一条新样本吗？**
 
@@ -7846,13 +9641,13 @@ Dolma 公开语料与构建工具，RedPajama 项目提供多种质量和重复�
 
 **关联**　[数据受限与重复训练](#node-repetition) · [训练记忆与泛化](#node-memorize) · [质量过滤与领域分类](#node-filter) · [训练词元与轮次](#node-tokens)
 
-**延伸**　[训练一套模型要算什么](#tour-training-budget)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [训练一套模型要算什么](#tour-training-budget)
 
 <a id="node-contamination"></a>
 
 ##### № 303　训练与评测污染
 
-**2023**　·　Benchmark contamination Decontamination 泄题　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/contamination)
+**2023**　·　Benchmark contamination Decontamination 泄题　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/contamination)
 
 **测试题搜不到原句，是否就能放心？**
 
@@ -7866,7 +9661,7 @@ Dolma 公开语料与构建工具，RedPajama 项目提供多种质量和重复�
 
 **关联**　[数据泄漏](#node-leakage) · [滚动新题与时间切分](#node-livebench) · [分布漂移](#node-shift) · [大模型裁判与位置偏差](#node-judge)
 
-**延伸**　[榜单赢两分，要换模型吗](#tour-deploy)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 评测、解释与验证](#field-evaluation) · [榜单赢两分，要换模型吗](#tour-deploy)
 
 **Agent 册**　[基准污染与测试缺陷](https://binary-1024.github.io/agent-evolution/#node/contamination)
 
@@ -7874,7 +9669,7 @@ Dolma 公开语料与构建工具，RedPajama 项目提供多种质量和重复�
 
 ##### № 304　网页数据配方
 
-**2024**　·　FineWeb FineWeb-Edu FineWeb2　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/fineweb)
+**2024**　·　FineWeb FineWeb-Edu FineWeb2　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/fineweb)
 
 **多做一道清洗工序，真的会让模型变好吗？**
 
@@ -7887,6 +9682,8 @@ FineWeb 系列通过对照训练研究去重、过滤和教育性筛选。FineWe
 **资料**　[322](#ref-fineweb) · [323](#ref-fw2)
 
 **关联**　[质量过滤与领域分类](#node-filter) · [网络语料与 Falcon](#node-falcon)
+
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
 
 <a id="part-corpora-3"></a>
 
@@ -7912,7 +9709,7 @@ FineWeb 系列通过对照训练研究去重、过滤和教育性筛选。FineWe
 
 ##### № 305　领域采样与 DoReMi
 
-**2023**　·　Domain reweighting Data mixture　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mixture)
+**2023**　·　Domain reweighting Data mixture　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mixture)
 
 **网页、论文和代码各占几成才合适？**
 
@@ -7926,11 +9723,13 @@ DoReMi 先用较小代理模型和参考损失研究各领域的相对困难，�
 
 **关联**　[课程学习与训练顺序](#node-curriculum) · [潜在狄利克雷分配](#node-topic)
 
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-curriculum"></a>
 
 ##### № 306　课程学习与训练顺序
 
-**2009**　·　Curriculum learning Staged training　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/curriculum)
+**2009**　·　Curriculum learning Staged training　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/curriculum)
 
 **学同样的东西，顺序会改变结果吗？**
 
@@ -7942,13 +9741,15 @@ DoReMi 先用较小代理模型和参考损失研究各领域的相对困难，�
 
 **资料**　[325](#ref-curric) · [326](#ref-olmo3)
 
-**关联**　[领域采样与 DoReMi](#node-mixture) · [小模型的训练配方](#node-smol)
+**关联**　[领域采样与 DoReMi](#node-mixture) · [小模型的训练配方](#node-smol) · [开放式环境与解的共同演化](#node-poet)
+
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 基础模型与系统工程](#field-engineering)
 
 <a id="node-synthetic"></a>
 
 ##### № 307　合成数据与教材式样本
 
-**2023**　·　Synthetic data Phi Textbooks　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/synthetic)
+**2023**　·　Synthetic data Phi Textbooks　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/synthetic)
 
 **模型自己编教材，能给学生提供什么新东西？**
 
@@ -7962,11 +9763,13 @@ DoReMi 先用较小代理模型和参考损失研究各领域的相对困难，�
 
 **关联**　[递归合成与模型坍塌](#node-collapse) · [教材式数据与紧凑模型](#node-phi) · [合成数据与反馈瓶颈](#node-feedbackloop) · [模型自生成指令](#node-selfinstruct)
 
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-collapse"></a>
 
 ##### № 308　递归合成与模型坍塌
 
-**2024**　·　Model collapse Recursive training 分布尾部　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/collapse)
+**2024**　·　Model collapse Recursive training 分布尾部　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/collapse)
 
 **一代模型只读上一代写的东西会怎样？**
 
@@ -7979,6 +9782,8 @@ DoReMi 先用较小代理模型和参考损失研究各领域的相对困难，�
 **资料**　[329](#ref-collapse) · [330](#ref-synth)
 
 **关联**　[合成数据与教材式样本](#node-synthetic) · [数据受限与重复训练](#node-repetition)
+
+**延伸**　[领域史 · 机器学习](#field-learning) · [领域史 · 基础模型与系统工程](#field-engineering)
 
 [返回总目录](#contents)
 
@@ -8026,7 +9831,7 @@ DoReMi 先用较小代理模型和参考损失研究各领域的相对困难，�
 
 ##### № 309　参数规模与模型宽深
 
-**跨期**　·　Parameter count Width Depth B M　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/parameters)
+**跨期**　·　Parameter count Width Depth B M　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/parameters)
 
 **7B 表示什么，能直接推算占多少显存吗？**
 
@@ -8040,13 +9845,13 @@ B 指十亿个参数。线性层的矩阵元素数是输入宽度乘输出宽度
 
 **关联**　[参数与超参数](#node-parameter) · [双下降](#node-double) · [输入输出权重共享](#node-tying) · [仿射量化、尺度与零点](#node-quant)
 
-**延伸**　[本地运行要多大显存](#tour-local-llm) · [多少专家同时工作](#lab-moe)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [本地运行要多大显存](#tour-local-llm) · [多少专家同时工作](#lab-moe)
 
 <a id="node-tokens"></a>
 
 ##### № 310　训练词元与轮次
 
-**跨期**　·　Training tokens Epoch Data exposure　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/tokens)
+**跨期**　·　Training tokens Epoch Data exposure　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/tokens)
 
 **说“训练了一万亿词元”，有多少是新内容？**
 
@@ -8060,13 +9865,13 @@ B 指十亿个参数。线性层的矩阵元素数是输入宽度乘输出宽度
 
 **关联**　[词元、词表与特殊符号](#node-token) · [每份合格结果的总成本](#node-cost) · [精确去重与近似去重](#node-dedup) · [计算最优训练](#node-chinchilla)
 
-**延伸**　[训练一套模型要算什么](#tour-training-budget) · [选模型看哪一本账](#compare-buy-or-build) · [训练要算多久](#lab-compute)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [训练一套模型要算什么](#tour-training-budget) · [选模型看哪一本账](#compare-buy-or-build) · [训练要算多久](#lab-compute)
 
 <a id="node-flops"></a>
 
 ##### № 311　稠密训练量的粗估
 
-**跨期**　·　FLOPs 6ND Model FLOPs utilization MFU　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/flops)
+**跨期**　·　FLOPs 6ND Model FLOPs utilization MFU　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/flops)
 
 **没有集群，能先估计一次实验多大吗？**
 
@@ -8080,13 +9885,13 @@ B 指十亿个参数。线性层的矩阵元素数是输入宽度乘输出宽度
 
 **关联**　[计算最优训练](#node-chinchilla) · [算术强度与屋顶线模型](#node-roofline)
 
-**延伸**　[训练一套模型要算什么](#tour-training-budget) · [训练要算多久](#lab-compute)
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 基础模型与系统工程](#field-engineering) · [训练一套模型要算什么](#tour-training-budget) · [训练要算多久](#lab-compute)
 
 <a id="node-batch"></a>
 
 ##### № 312　批量、步数与梯度累积
 
-**2018**　·　Global batch Microbatch Gradient accumulation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/batch)
+**2018**　·　Global batch Microbatch Gradient accumulation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/batch)
 
 **一张卡放不下大批量，怎样模拟一次大更新？**
 
@@ -8099,6 +9904,8 @@ B 指十亿个参数。线性层的矩阵元素数是输入宽度乘输出宽度
 **资料**　[334](#ref-batch) · [335](#ref-accum)
 
 **关联**　[数据并行与梯度同步](#node-ddp) · [预热与批量缩放](#node-warmup) · [批归一化](#node-bn) · [序列打包与样本隔离](#node-packing)
+
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
 
 <a id="part-budget-2"></a>
 
@@ -8124,7 +9931,7 @@ B 指十亿个参数。线性层的矩阵元素数是输入宽度乘输出宽度
 
 ##### № 313　神经语言模型规模律
 
-**2020**　·　Kaplan scaling laws 幂律　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/scaling)
+**2020**　·　Kaplan scaling laws 幂律　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/scaling)
 
 **为什么在双对数坐标上画训练曲线？**
 
@@ -8138,13 +9945,13 @@ B 指十亿个参数。线性层的矩阵元素数是输入宽度乘输出宽度
 
 **关联**　[计算最优训练](#node-chinchilla) · [对话质量与规模路线](#node-palm) · [深度、宽度与分辨率联合缩放](#node-efficientnet) · [最大更新参数化](#node-mup) · [大语言模型](#node-llm)
 
-**延伸**　[训练要算多久](#lab-compute)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [训练要算多久](#lab-compute)
 
 <a id="node-chinchilla"></a>
 
 ##### № 314　计算最优训练
 
-**2022**　·　Chinchilla IsoFLOP Hoffmann scaling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/chinchilla)
+**2022**　·　Chinchilla IsoFLOP Hoffmann scaling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/chinchilla)
 
 **固定训练量下，大参数配少数据一定划算吗？**
 
@@ -8158,13 +9965,13 @@ Chinchilla 研究在不同计算预算上比较多种参数和词元组合。在
 
 **关联**　[神经语言模型规模律](#node-scaling) · [训练词元与轮次](#node-tokens) · [稠密训练量的粗估](#node-flops)
 
-**延伸**　[训练一套模型要算什么](#tour-training-budget) · [训练要算多久](#lab-compute)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [训练一套模型要算什么](#tour-training-budget) · [训练要算多久](#lab-compute)
 
 <a id="node-repetition"></a>
 
 ##### № 315　数据受限与重复训练
 
-**2023**　·　Data-constrained scaling Effective tokens　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/repetition)
+**2023**　·　Data-constrained scaling Effective tokens　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/repetition)
 
 **新资料不够时，再读一遍有多大帮助？**
 
@@ -8178,11 +9985,13 @@ Chinchilla 研究在不同计算预算上比较多种参数和词元组合。在
 
 **关联**　[精确去重与近似去重](#node-dedup) · [递归合成与模型坍塌](#node-collapse)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-inferenceopt"></a>
 
 ##### № 316　训练与服务的联合预算
 
-**2024**　·　Inference-aware scaling Overtraining　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/inferenceopt)
+**2024**　·　Inference-aware scaling Overtraining　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/inferenceopt)
 
 **为何有些小模型读的文本远超训练最优配比？**
 
@@ -8196,7 +10005,7 @@ Chinchilla 研究在不同计算预算上比较多种参数和词元组合。在
 
 **关联**　[训练与使用成本的联合前沿](#node-budgetcurve) · [从 LLaMA 到 Llama 2](#node-llama)
 
-**延伸**　[训练要算多久](#lab-compute)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [训练要算多久](#lab-compute)
 
 <a id="part-budget-3"></a>
 
@@ -8222,7 +10031,7 @@ Chinchilla 研究在不同计算预算上比较多种参数和词元组合。在
 
 ##### № 317　最大更新参数化
 
-**2022**　·　μP muTransfer Maximal update parametrization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mup)
+**2022**　·　μP muTransfer Maximal update parametrization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mup)
 
 **小模型选出的学习率怎样带到更宽的网络？**
 
@@ -8236,11 +10045,13 @@ Chinchilla 研究在不同计算预算上比较多种参数和词元组合。在
 
 **关联**　[网格、随机搜索与调参偏差](#node-hpo) · [Xavier 与 He 初始化](#node-init) · [神经语言模型规模律](#node-scaling)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-packing"></a>
 
 ##### № 318　序列打包与样本隔离
 
-**2021**　·　Sequence packing Block diagonal mask Padding　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/packing)
+**2021**　·　Sequence packing Block diagonal mask Padding　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/packing)
 
 **为何显卡明明在忙，却没读到多少新内容？**
 
@@ -8254,11 +10065,13 @@ Chinchilla 研究在不同计算预算上比较多种参数和词元组合。在
 
 **关联**　[因果遮罩与填充遮罩](#node-mask) · [批量、步数与梯度累积](#node-batch)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-mtp"></a>
 
 ##### № 319　多词元预测
 
-**2024**　·　MTP Multi-token prediction Auxiliary heads　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mtp)
+**2024**　·　MTP Multi-token prediction Auxiliary heads　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mtp)
 
 **每个位置只能学预测下一项吗？**
 
@@ -8272,11 +10085,13 @@ Chinchilla 研究在不同计算预算上比较多种参数和词元组合。在
 
 **关联**　[推测解码与接受校正](#node-spec) · [专家与多词元模块的统计口径](#node-hunyuan)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-pythia"></a>
 
 ##### № 320　模型检查点与训练轨迹
 
-**2023**　·　Pythia Training dynamics Scaling suite　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/pythia)
+**2023**　·　Pythia Training dynamics Scaling suite　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pythia)
 
 **能否回到模型学会某项能力之前？**
 
@@ -8290,7 +10105,7 @@ Pythia 提供不同规模、按可比数据顺序训练的模型与中间检查�
 
 **关联**　[延迟泛化](#node-grok) · [从 GPT-J 到 GPT-NeoX](#node-neox) · [持久化与断点恢复](#node-checkpoint)
 
-**延伸**　[训练一套模型要算什么](#tour-training-budget) · [可调用、可下载与可复现](#compare-open-or-hosted)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [训练一套模型要算什么](#tour-training-budget) · [可调用、可下载与可复现](#compare-open-or-hosted)
 
 [返回总目录](#contents)
 
@@ -8338,7 +10153,7 @@ Pythia 提供不同规模、按可比数据顺序训练的模型与中间检查�
 
 ##### № 321　GPU、TPU 与矩阵单元
 
-**2017**　·　Accelerator Tensor core Systolic array CUDA　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/accelerator)
+**2017**　·　Accelerator Tensor core Systolic array CUDA　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/accelerator)
 
 **神经网络为什么特别适合并行硬件？**
 
@@ -8352,11 +10167,13 @@ Pythia 提供不同规模、按可比数据顺序训练的模型与中间检查�
 
 **关联**　[算术强度与屋顶线模型](#node-roofline) · [混合精度训练](#node-mixed)
 
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-roofline"></a>
 
 ##### № 322　算术强度与屋顶线模型
 
-**2009**　·　Roofline HBM SRAM Memory bandwidth　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/roofline)
+**2009**　·　Roofline HBM SRAM Memory bandwidth　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/roofline)
 
 **怎样判断程序卡在计算还是搬运？**
 
@@ -8370,13 +10187,13 @@ Pythia 提供不同规模、按可比数据顺序训练的模型与中间检查�
 
 **关联**　[GPU、TPU 与矩阵单元](#node-accelerator) · [稠密训练量的粗估](#node-flops) · [张量并行](#node-tensor)
 
-**延伸**　[训练一套模型要算什么](#tour-training-budget)
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 基础模型与系统工程](#field-engineering) · [交汇 · 会过测试的程序真的更快吗](#cross-benchtest) · [训练一套模型要算什么](#tour-training-budget)
 
 <a id="node-mixed"></a>
 
 ##### № 323　混合精度训练
 
-**2017**　·　FP32 FP16 BF16 AMP Loss scaling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mixed)
+**2017**　·　FP32 FP16 BF16 AMP Loss scaling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mixed)
 
 **怎样用更少的位数训练，又不让小梯度消失？**
 
@@ -8390,11 +10207,13 @@ Pythia 提供不同规模、按可比数据顺序训练的模型与中间检查�
 
 **关联**　[八位浮点训练](#node-fp8) · [GPU、TPU 与矩阵单元](#node-accelerator) · [迁移量化难度](#node-smoothquant)
 
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-fp8"></a>
 
 ##### № 324　八位浮点训练
 
-**2022**　·　FP8 E4M3 E5M2 Block scaling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/fp8)
+**2022**　·　FP8 E4M3 E5M2 Block scaling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/fp8)
 
 **再减一半位宽，还能保住哪些数字？**
 
@@ -8407,6 +10226,8 @@ FP8 用不同指数和尾数配比适应不同张量。训练通常以分块尺�
 **资料**　[350](#ref-fp8) · [341](#ref-dsv3)
 
 **关联**　[混合精度训练](#node-mixed) · [DeepSeek-V3 的组合设计](#node-dsv3)
+
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 基础模型与系统工程](#field-engineering)
 
 <a id="part-parallel-2"></a>
 
@@ -8432,7 +10253,7 @@ FP8 用不同指数和尾数配比适应不同张量。训练通常以分块尺�
 
 ##### № 325　数据并行与梯度同步
 
-**跨期**　·　DP DDP All-reduce 数据并行副本　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ddp)
+**跨期**　·　DP DDP All-reduce 数据并行副本　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ddp)
 
 **不同设备各学了一批数据，如何保持同一个模型？**
 
@@ -8446,11 +10267,13 @@ FP8 用不同指数和尾数配比适应不同张量。训练通常以分块尺�
 
 **关联**　[批量、步数与梯度累积](#node-batch) · [低通信分布式训练](#node-diloco) · [异步行动者评论家](#node-a3c)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-tensor"></a>
 
 ##### № 326　张量并行
 
-**2019**　·　Tensor parallelism TP Megatron-LM　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/tensor)
+**2019**　·　Tensor parallelism TP Megatron-LM　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/tensor)
 
 **一层矩阵本身就放不下怎么办？**
 
@@ -8464,13 +10287,13 @@ FP8 用不同指数和尾数配比适应不同张量。训练通常以分块尺�
 
 **关联**　[流水线并行](#node-pipeline) · [算术强度与屋顶线模型](#node-roofline) · [状态分片与全分片并行](#node-zero)
 
-**延伸**　[训练一套模型要算什么](#tour-training-budget)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [训练一套模型要算什么](#tour-training-budget)
 
 <a id="node-pipeline"></a>
 
 ##### № 327　流水线并行
 
-**2018**　·　Pipeline parallelism GPipe PP 1F1B　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/pipeline)
+**2018**　·　Pipeline parallelism GPipe PP 1F1B　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pipeline)
 
 **把不同层分给不同机器，怎样避免轮流发呆？**
 
@@ -8484,11 +10307,13 @@ FP8 用不同指数和尾数配比适应不同张量。训练通常以分块尺�
 
 **关联**　[张量并行](#node-tensor) · [专家并行与全互换](#node-ep)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-seqparallel"></a>
 
 ##### № 328　序列与上下文并行
 
-**2022**　·　Sequence parallelism Context parallelism Ring attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/seqparallel)
+**2022**　·　Sequence parallelism Context parallelism Ring attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/seqparallel)
 
 **一篇长文的激活比权重还大，怎样拆分？**
 
@@ -8501,6 +10326,8 @@ Megatron 式序列并行把部分逐位置运算与激活按序列轴分片。�
 **资料**　[355](#ref-seqparallel) · [356](#ref-ring) · [357](#ref-ulys)
 
 **关联**　[分块精确注意力](#node-flash) · [激活检查点与重计算](#node-recompute)
+
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
 
 <a id="part-parallel-3"></a>
 
@@ -8526,7 +10353,7 @@ Megatron 式序列并行把部分逐位置运算与激活按序列轴分片。�
 
 ##### № 329　状态分片与全分片并行
 
-**2019**　·　ZeRO-1 ZeRO-2 ZeRO-3 FSDP　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/zero)
+**2019**　·　ZeRO-1 ZeRO-2 ZeRO-3 FSDP　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/zero)
 
 **数据并行为什么要在每张卡保存一样的优化器状态？**
 
@@ -8540,13 +10367,13 @@ ZeRO 逐级分摊优化器状态、梯度和参数。全分片策略按计算需
 
 **关联**　[张量并行](#node-tensor) · [持久化与断点恢复](#node-checkpoint)
 
-**延伸**　[训练一套模型要算什么](#tour-training-budget)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [训练一套模型要算什么](#tour-training-budget)
 
 <a id="node-recompute"></a>
 
 ##### № 330　激活检查点与重计算
 
-**2016**　·　Activation checkpointing Gradient checkpointing　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/recompute)
+**2016**　·　Activation checkpointing Gradient checkpointing　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/recompute)
 
 **反向需要前向中间结果，能少存一点吗？**
 
@@ -8560,11 +10387,13 @@ ZeRO 逐级分摊优化器状态、梯度和参数。全分片策略按计算需
 
 **关联**　[持久化与断点恢复](#node-checkpoint) · [自动微分与计算图](#node-autodiff) · [序列与上下文并行](#node-seqparallel)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-checkpoint"></a>
 
 ##### № 331　持久化与断点恢复
 
-**跨期**　·　Distributed checkpoint Resume 容错　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/checkpoint)
+**跨期**　·　Distributed checkpoint Resume 容错　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/checkpoint)
 
 **训练跑了两周突然中断，怎样接着跑？**
 
@@ -8578,13 +10407,13 @@ ZeRO 逐级分摊优化器状态、梯度和参数。全分片策略按计算需
 
 **关联**　[激活检查点与重计算](#node-recompute) · [公开训练日志与多尺寸基座](#node-opt) · [权重平均与模型汤](#node-soup) · [状态分片与全分片并行](#node-zero) · [模型检查点与训练轨迹](#node-pythia)
 
-**延伸**　[训练一套模型要算什么](#tour-training-budget)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [训练一套模型要算什么](#tour-training-budget)
 
 <a id="node-diloco"></a>
 
 ##### № 332　低通信分布式训练
 
-**2023**　·　DiLoCo Decoupled DiLoCo Local updates　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/diloco)
+**2023**　·　DiLoCo Decoupled DiLoCo Local updates　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/diloco)
 
 **相距很远的机房一定要每步同步吗？**
 
@@ -8597,6 +10426,8 @@ DiLoCo 让各工作者先做多次本地优化，再用外层更新协调变化�
 **资料**　[364](#ref-diloco) · [365](#ref-ddiloco)
 
 **关联**　[数据并行与梯度同步](#node-ddp) · [联邦学习与本地更新](#node-fed)
+
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
 
 [返回总目录](#contents)
 
@@ -8644,7 +10475,7 @@ DiLoCo 让各工作者先做多次本地优化，再用外层更新协调变化�
 
 ##### № 333　混合专家
 
-**1991**　·　MoE Mixture of experts Gating network　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/moe)
+**1991**　·　MoE Mixture of experts Gating network　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/moe)
 
 **能让不同子网络各管一部分输入吗？**
 
@@ -8658,7 +10489,7 @@ DiLoCo 让各工作者先做多次本地优化，再用外层更新协调变化�
 
 **关联**　[条件记忆与查表](#node-engram) · [稀疏门控与 Top-k 路由](#node-router) · [稀疏计算的不同对象](#node-sparsity) · [从知识掩蔽到异构专家](#node-ernie) · [Transformer 架构](#node-transformer) · [蜂群、交接与并行编排](#node-swarm) · [逐位置前馈网络](#node-ffn) · [稠密大模型到原生多模态专家](#node-llama34) · [Qwen4 的混合布局](#node-q4)
 
-**延伸**　[怎样读一张模型卡](#tour-read-a-card) · [专家、路由与蜂群](#compare-expert-or-swarm) · [多少专家同时工作](#lab-moe)
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [怎样读一张模型卡](#tour-read-a-card) · [专家、路由与蜂群](#compare-expert-or-swarm) · [多少专家同时工作](#lab-moe)
 
 **Agent 册**　[MoE 稀疏专家路由](https://binary-1024.github.io/agent-evolution/#node/moe)
 
@@ -8666,7 +10497,7 @@ DiLoCo 让各工作者先做多次本地优化，再用外层更新协调变化�
 
 ##### № 334　稀疏门控与 Top-k 路由
 
-**2017**　·　Sparsely gated MoE Top-k router　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/router)
+**2017**　·　Sparsely gated MoE Top-k router　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/router)
 
 **一个词元具体走哪几位专家？**
 
@@ -8680,13 +10511,13 @@ DiLoCo 让各工作者先做多次本地优化，再用外层更新协调变化�
 
 **关联**　[单专家路由](#node-switch) · [混合专家](#node-moe) · [细粒度与共享专家](#node-shared)
 
-**延伸**　[专家、路由与蜂群](#compare-expert-or-swarm) · [多少专家同时工作](#lab-moe)
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [专家、路由与蜂群](#compare-expert-or-swarm) · [多少专家同时工作](#lab-moe)
 
 <a id="node-switch"></a>
 
 ##### № 335　单专家路由
 
-**2021**　·　Switch Transformer Top-1　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/switch)
+**2021**　·　Switch Transformer Top-1　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/switch)
 
 **如果每个词元在一层只去一位专家呢？**
 
@@ -8700,11 +10531,13 @@ Switch 将稀疏前馈路由简化到 Top-1，让单个词元只分发到一个�
 
 **关联**　[稀疏门控与 Top-k 路由](#node-router) · [Mixtral 与激活参数](#node-mixtral) · [专家容量与溢出](#node-capacity)
 
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-mixtral"></a>
 
 ##### № 336　Mixtral 与激活参数
 
-**2024**　·　Mixtral 8×7B Active parameters　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mixtral)
+**2024**　·　Mixtral 8×7B Active parameters　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mixtral)
 
 **为什么 8×7B 不能直接算成八个完整 7B 模型？**
 
@@ -8717,6 +10550,8 @@ Mixtral 8×7B 的各层共享注意力等模块，主要在前馈部分设置八
 **资料**　[369](#ref-mixtral)
 
 **关联**　[单专家路由](#node-switch) · [滑窗、混合专家与多模态](#node-mistral)
+
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering)
 
 <a id="part-experts-2"></a>
 
@@ -8742,7 +10577,7 @@ Mixtral 8×7B 的各层共享注意力等模块，主要在前馈部分设置八
 
 ##### № 337　专家容量与溢出
 
-**2020**　·　Capacity factor Token dropping Dispatch　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/capacity)
+**2020**　·　Capacity factor Token dropping Dispatch　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/capacity)
 
 **为什么某个词元选中了专家，却没得到完整处理？**
 
@@ -8756,11 +10591,13 @@ Mixtral 8×7B 的各层共享注意力等模块，主要在前馈部分设置八
 
 **关联**　[负载均衡与路由偏置](#node-balance) · [单专家路由](#node-switch)
 
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-balance"></a>
 
 ##### № 338　负载均衡与路由偏置
 
-**2024**　·　Auxiliary loss Loss-free balancing Routing bias　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/balance)
+**2024**　·　Auxiliary loss Loss-free balancing Routing bias　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/balance)
 
 **能否避免均衡目标干扰主任务？**
 
@@ -8774,11 +10611,13 @@ Mixtral 8×7B 的各层共享注意力等模块，主要在前馈部分设置八
 
 **关联**　[专家容量与溢出](#node-capacity) · [专家并行与全互换](#node-ep)
 
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-shared"></a>
 
 ##### № 339　细粒度与共享专家
 
-**2024**　·　DeepSeekMoE Shared expert Fine-grained expert　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/shared)
+**2024**　·　DeepSeekMoE Shared expert Fine-grained expert　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/shared)
 
 **为何把一位大专家拆成多位小专家？**
 
@@ -8792,11 +10631,13 @@ Mixtral 8×7B 的各层共享注意力等模块，主要在前馈部分设置八
 
 **关联**　[稀疏计算的不同对象](#node-sparsity) · [稀疏门控与 Top-k 路由](#node-router)
 
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-ep"></a>
 
 ##### № 340　专家并行与全互换
 
-**2020**　·　EP Expert parallelism All-to-all　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ep)
+**2020**　·　EP Expert parallelism All-to-all　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ep)
 
 **若专家散在不同设备上，词元如何找到它们？**
 
@@ -8810,7 +10651,7 @@ Mixtral 8×7B 的各层共享注意力等模块，主要在前馈部分设置八
 
 **关联**　[负载均衡与路由偏置](#node-balance) · [流水线并行](#node-pipeline)
 
-**延伸**　[多少专家同时工作](#lab-moe)
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [多少专家同时工作](#lab-moe)
 
 <a id="part-experts-3"></a>
 
@@ -8836,7 +10677,7 @@ Mixtral 8×7B 的各层共享注意力等模块，主要在前馈部分设置八
 
 ##### № 341　条件记忆与查表
 
-**2026**　·　Engram Conditional memory Scalable lookup　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/engram)
+**2026**　·　Engram Conditional memory Scalable lookup　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/engram)
 
 **为何不用深层网络重新拼出每个固定搭配？**
 
@@ -8850,11 +10691,13 @@ Engram 用局部 n-gram 等确定性线索查可学习的记忆表，再根据�
 
 **关联**　[混合专家](#node-moe) · [N 元语言模型](#node-ngram)
 
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-dsv3"></a>
 
 ##### № 342　DeepSeek-V3 的组合设计
 
-**2024**　·　DeepSeek V3 MoE MLA FP8 MTP　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dsv3)
+**2024**　·　DeepSeek V3 MoE MLA FP8 MTP　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dsv3)
 
 **一份技术报告里为什么同时讲路由、精度和解码？**
 
@@ -8868,11 +10711,13 @@ V3 报告列出 671B 总参数与约 37B 每词元激活，组合 MLA、细粒�
 
 **关联**　[八位浮点训练](#node-fp8) · [从 DeepSeek LLM 到 V3.2](#node-deepseek)
 
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-q4"></a>
 
 ##### № 343　Qwen4 的混合布局
 
-**2026**　·　Qwen4-35B-A3B Qwen Sparse Attention QSA 通义千问　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/q4)
+**2026**　·　Qwen4-35B-A3B Qwen Sparse Attention QSA 通义千问　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/q4)
 
 **为什么模型名称写 35B，模型卡却还列了别的参数？**
 
@@ -8886,13 +10731,13 @@ V3 报告列出 671B 总参数与约 37B 每词元激活，组合 MLA、细粒�
 
 **关联**　[从 Qwen3-Next 到 Qwen4](#node-qnext) · [混合专家](#node-moe) · [长上下文与能力整合](#node-deepseek4)
 
-**延伸**　[怎样读一张模型卡](#tour-read-a-card) · [序列模型怎样保存历史](#compare-sequence-families) · [谱系 · Qwen](#lane-qwen-series)
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [怎样读一张模型卡](#tour-read-a-card) · [序列模型怎样保存历史](#compare-sequence-families) · [谱系 · Qwen](#lane-qwen-series)
 
 <a id="node-sparsity"></a>
 
 ##### № 344　稀疏计算的不同对象
 
-**跨期**　·　Parameter sparsity Attention sparsity Conditional computation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/sparsity)
+**跨期**　·　Parameter sparsity Attention sparsity Conditional computation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/sparsity)
 
 **同样写“稀疏”，节省的是哪项工作？**
 
@@ -8905,6 +10750,8 @@ V3 报告列出 671B 总参数与约 37B 每词元激活，组合 MLA、细粒�
 **资料**　[372](#ref-dmoe) · [374](#ref-dsa) · [373](#ref-engram)
 
 **关联**　[细粒度与共享专家](#node-shared) · [混合专家](#node-moe) · [序列级组策略优化](#node-gspo) · [稀疏剪枝与子网络](#node-pruning) · [专家与多词元模块的统计口径](#node-hunyuan)
+
+**延伸**　[领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering)
 
 [返回总目录](#contents)
 
@@ -8952,7 +10799,7 @@ V3 报告列出 671B 总参数与约 37B 每词元激活，组合 MLA、细粒�
 
 ##### № 345　分块精确注意力
 
-**2022**　·　FlashAttention Online softmax IO-aware tiling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/flash)
+**2022**　·　FlashAttention Online softmax IO-aware tiling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/flash)
 
 **不保存整张注意力分数表，还能算出相同结果吗？**
 
@@ -8966,13 +10813,13 @@ V3 报告列出 671B 总参数与约 37B 每词元激活，组合 MLA、细粒�
 
 **关联**　[序列与上下文并行](#node-seqparallel) · [原生稀疏注意力](#node-nsa) · [分频伸缩与长窗适配](#node-yarn) · [多查询与分组查询](#node-gqa)
 
-**延伸**　[长文能读到哪里](#tour-context-window) · [加速的到底是哪一段](#compare-speed) · [历史记录占多少显存](#lab-kv)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [长文能读到哪里](#tour-context-window) · [加速的到底是哪一段](#compare-speed) · [历史记录占多少显存](#lab-kv)
 
 <a id="node-gqa"></a>
 
 ##### № 346　多查询与分组查询
 
-**2023**　·　MQA GQA Grouped-query Multi-query attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gqa)
+**2023**　·　MQA GQA Grouped-query Multi-query attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gqa)
 
 **每个查询头都必须保存自己的一份键和值吗？**
 
@@ -8986,13 +10833,13 @@ MHA 通常每个查询头对应独立键值头。MQA 让全部查询共享一组
 
 **关联**　[多头注意力](#node-heads) · [分块精确注意力](#node-flash) · [多头潜在注意力](#node-mla)
 
-**延伸**　[长文能读到哪里](#tour-context-window) · [历史记录占多少显存](#lab-kv)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [长文能读到哪里](#tour-context-window) · [历史记录占多少显存](#lab-kv)
 
 <a id="node-mla"></a>
 
 ##### № 347　多头潜在注意力
 
-**2024**　·　MLA Multi-head latent attention DeepSeek-V2　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mla)
+**2024**　·　MLA Multi-head latent attention DeepSeek-V2　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mla)
 
 **能否把各头需要的历史压进较短的公共向量？**
 
@@ -9006,13 +10853,13 @@ MLA 对键和值进行联合低秩压缩，把潜在向量留作缓存，配合�
 
 **关联**　[多查询与分组查询](#node-gqa) · [DeepSeek 稀疏注意力](#node-dsa)
 
-**延伸**　[长文能读到哪里](#tour-context-window) · [历史记录占多少显存](#lab-kv)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [长文能读到哪里](#tour-context-window) · [历史记录占多少显存](#lab-kv)
 
 <a id="node-window"></a>
 
 ##### № 348　滑动窗口与全局位置
 
-**2020**　·　Sliding window Longformer BigBird 局部注意力　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/window)
+**2020**　·　Sliding window Longformer BigBird 局部注意力　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/window)
 
 **每个词只看附近，远处消息怎么传过来？**
 
@@ -9025,6 +10872,8 @@ MLA 对键和值进行联合低秩压缩，把潜在向量留作缓存，配合�
 **资料**　[381](#ref-longform) · [382](#ref-bigbird) · [383](#ref-mistral)
 
 **关联**　[注意力汇聚点与流式缓存](#node-stream) · [滑窗、混合专家与多模态](#node-mistral)
+
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
 
 <a id="part-length-2"></a>
 
@@ -9050,7 +10899,7 @@ MLA 对键和值进行联合低秩压缩，把潜在向量留作缓存，配合�
 
 ##### № 349　原生稀疏注意力
 
-**2025**　·　NSA Native sparse attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/nsa)
+**2025**　·　NSA Native sparse attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/nsa)
 
 **怎样让模型在训练中就学会舍弃大部分连接？**
 
@@ -9064,11 +10913,13 @@ NSA 将压缩后的粗粒度信息、选中块的细粒度读取和局部窗口�
 
 **关联**　[DeepSeek 稀疏注意力](#node-dsa) · [分块精确注意力](#node-flash)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-dsa"></a>
 
 ##### № 350　DeepSeek 稀疏注意力
 
-**2025**　·　DeepSeek Sparse Attention DSA Lightning indexer　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dsa)
+**2025**　·　DeepSeek Sparse Attention DSA Lightning indexer　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dsa)
 
 **怎样决定查询应该精读哪些历史位置？**
 
@@ -9082,13 +10933,13 @@ DSA 借助较轻量的索引打分筛出相关位置，再让主要注意力计�
 
 **关联**　[原生稀疏注意力](#node-nsa) · [多头潜在注意力](#node-mla) · [压缩稀疏与高压缩注意力](#node-ds4)
 
-**延伸**　[长文能读到哪里](#tour-context-window)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [长文能读到哪里](#tour-context-window)
 
 <a id="node-ds4"></a>
 
 ##### № 351　压缩稀疏与高压缩注意力
 
-**2026**　·　DeepSeek-V4 CSA HCA Hybrid attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ds4)
+**2026**　·　DeepSeek-V4 CSA HCA Hybrid attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ds4)
 
 **长到百万词元时，能否先把历史本身压短？**
 
@@ -9102,13 +10953,13 @@ DeepSeek V4 公开介绍组合压缩稀疏注意力 CSA 与高压缩注意力 HC
 
 **关联**　[长上下文与能力整合](#node-deepseek4) · [流形约束超连接](#node-mhc) · [DeepSeek 稀疏注意力](#node-dsa) · [中间信息丢失](#node-lost)
 
-**延伸**　[长文能读到哪里](#tour-context-window)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [长文能读到哪里](#tour-context-window)
 
 <a id="node-stream"></a>
 
 ##### № 352　注意力汇聚点与流式缓存
 
-**2023**　·　StreamingLLM Attention sinks Rolling KV　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/stream)
+**2023**　·　StreamingLLM Attention sinks Rolling KV　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/stream)
 
 **无限追加内容，只留最新一段行不行？**
 
@@ -9121,6 +10972,8 @@ DeepSeek V4 公开介绍组合压缩稀疏注意力 CSA 与高压缩注意力 HC
 **资料**　[387](#ref-stream)
 
 **关联**　[滑动窗口与全局位置](#node-window) · [跨段记忆](#node-txl)
+
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
 
 <a id="part-length-3"></a>
 
@@ -9146,7 +10999,7 @@ DeepSeek V4 公开介绍组合压缩稀疏注意力 CSA 与高压缩注意力 HC
 
 ##### № 353　跨段记忆
 
-**2019**　·　Transformer-XL Segment recurrence 相对位置　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/txl)
+**2019**　·　Transformer-XL Segment recurrence 相对位置　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/txl)
 
 **把长文章切成段以后，下一段如何承接前文？**
 
@@ -9160,11 +11013,13 @@ DeepSeek V4 公开介绍组合压缩稀疏注意力 CSA 与高压缩注意力 HC
 
 **关联**　[键值缓存](#node-kv) · [注意力汇聚点与流式缓存](#node-stream)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-pi"></a>
 
 ##### № 354　位置插值
 
-**2023**　·　PI Position interpolation Context extension　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/pi)
+**2023**　·　PI Position interpolation Context extension　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pi)
 
 **已学会 4096 个位置，怎样适应更长距离？**
 
@@ -9178,11 +11033,13 @@ DeepSeek V4 公开介绍组合压缩稀疏注意力 CSA 与高压缩注意力 HC
 
 **关联**　[分频伸缩与长窗适配](#node-yarn) · [旋转位置编码](#node-rope)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-yarn"></a>
 
 ##### № 355　分频伸缩与长窗适配
 
-**2023**　·　YaRN LongRoPE Non-uniform interpolation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/yarn)
+**2023**　·　YaRN LongRoPE Non-uniform interpolation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/yarn)
 
 **所有位置频率都该等比例缩短吗？**
 
@@ -9196,13 +11053,13 @@ YaRN 等方法根据旋转维度的不同频率调整伸缩，并处理注意力
 
 **关联**　[位置插值](#node-pi) · [旋转位置编码](#node-rope) · [分块精确注意力](#node-flash)
 
-**延伸**　[长文能读到哪里](#tour-context-window)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [长文能读到哪里](#tour-context-window)
 
 <a id="node-lost"></a>
 
 ##### № 356　中间信息丢失
 
-**2023**　·　Lost in the Middle Position bias　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/lost)
+**2023**　·　Lost in the Middle Position bias　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/lost)
 
 **同一份证据放在文中为什么更难用？**
 
@@ -9216,7 +11073,7 @@ YaRN 等方法根据旋转维度的不同频率调整伸缩，并处理注意力
 
 **关联**　[线性注意力偏置](#node-alibi) · [压缩稀疏与高压缩注意力](#node-ds4) · [有效上下文测量](#node-ruler)
 
-**延伸**　[长文能读到哪里](#tour-context-window)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [长文能读到哪里](#tour-context-window)
 
 **Agent 册**　[Lost in the Middle 位置效应](https://binary-1024.github.io/agent-evolution/#node/lost)
 
@@ -9224,7 +11081,7 @@ YaRN 等方法根据旋转维度的不同频率调整伸缩，并处理注意力
 
 ##### № 357　有效上下文测量
 
-**2024**　·　RULER Needle in a haystack NIAH 大海捞针　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ruler)
+**2024**　·　RULER Needle in a haystack NIAH 大海捞针　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ruler)
 
 **从长文找到一串编号能证明什么？**
 
@@ -9238,7 +11095,7 @@ YaRN 等方法根据旋转维度的不同频率调整伸缩，并处理注意力
 
 **关联**　[原生多模态与长窗口](#node-gemini) · [中间信息丢失](#node-lost)
 
-**延伸**　[长文能读到哪里](#tour-context-window)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 评测、解释与验证](#field-evaluation) · [长文能读到哪里](#tour-context-window)
 
 [返回总目录](#contents)
 
@@ -9304,7 +11161,7 @@ YaRN 等方法根据旋转维度的不同频率调整伸缩，并处理注意力
 
 ##### № 358　基座模型与对话模型
 
-**2022**　·　Base Instruct Chat Post-training　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/base)
+**2022**　·　Base Instruct Chat Post-training　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/base)
 
 **同样的参数规模，为什么一个像文档续写器，另一个会主动追问？**
 
@@ -9318,7 +11175,7 @@ YaRN 等方法根据旋转维度的不同频率调整伸缩，并处理注意力
 
 **关联**　[基础模型与下游适配](#node-foundation) · [大语言模型](#node-llm) · [函数调用与参数生成](#node-function)
 
-**延伸**　[从一个模型到蜂群](#tour-swarm-guide)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [从一个模型到蜂群](#tour-swarm-guide)
 
 **Agent 册**　[InstructGPT 与 RLHF](https://binary-1024.github.io/agent-evolution/#node/instruct)
 
@@ -9326,7 +11183,7 @@ YaRN 等方法根据旋转维度的不同频率调整伸缩，并处理注意力
 
 ##### № 359　有监督微调
 
-**2022**　·　SFT Supervised fine-tuning Full fine-tuning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/sft)
+**2022**　·　SFT Supervised fine-tuning Full fine-tuning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/sft)
 
 **一本示范答案集怎样改变模型？**
 
@@ -9340,7 +11197,7 @@ YaRN 等方法根据旋转维度的不同频率调整伸缩，并处理注意力
 
 **关联**　[少量精选示范](#node-lima) · [行为克隆](#node-bc) · [多任务指令微调](#node-flan) · [直接偏好优化](#node-dpo) · [视觉指令微调](#node-llava) · [大语言模型](#node-llm) · [强化学习](#node-rl) · [回答掩码与轮次监督](#node-lossmask)
 
-**延伸**　[第一次读大模型](#tour-start) · [从示范到偏好](#tour-choose-feedback) · [SFT、RLHF、DPO 与 RLVR](#compare-alignment-map) · [提示、检索还是再训练](#compare-knowledge-change) · [谱系 · GPT 与 ChatGPT](#lane-gpt-series)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [第一次读大模型](#tour-start) · [从示范到偏好](#tour-choose-feedback) · [SFT、RLHF、DPO 与 RLVR](#compare-alignment-map) · [提示、检索还是再训练](#compare-knowledge-change) · [谱系 · GPT 与 ChatGPT](#lane-gpt-series)
 
 **Agent 册**　[InstructGPT 与 RLHF](https://binary-1024.github.io/agent-evolution/#node/instruct)
 
@@ -9348,7 +11205,7 @@ YaRN 等方法根据旋转维度的不同频率调整伸缩，并处理注意力
 
 ##### № 360　对话模板与角色标记
 
-**跨期**　·　Chat template System User Assistant EOS　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/template)
+**跨期**　·　Chat template System User Assistant EOS　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/template)
 
 **模型从哪里知道轮到它说话了？**
 
@@ -9362,13 +11219,13 @@ YaRN 等方法根据旋转维度的不同频率调整伸缩，并处理注意力
 
 **关联**　[开放推理权重与消息格式](#node-gptoss) · [指令层级与不可信资料](#node-hierarchyinst) · [回答掩码与轮次监督](#node-lossmask) · [成对比较模型](#node-bt)
 
-**延伸**　[从示范到偏好](#tour-choose-feedback)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [从示范到偏好](#tour-choose-feedback)
 
 <a id="node-lossmask"></a>
 
 ##### № 361　回答掩码与轮次监督
 
-**跨期**　·　Completion-only loss Assistant-only loss Label masking　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/lossmask)
+**跨期**　·　Completion-only loss Assistant-only loss Label masking　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/lossmask)
 
 **训练时把用户问题的标签遮掉，模型还看得见题目吗？**
 
@@ -9382,7 +11239,7 @@ YaRN 等方法根据旋转维度的不同频率调整伸缩，并处理注意力
 
 **关联**　[有监督微调](#node-sft) · [对话模板与角色标记](#node-template)
 
-**延伸**　[从示范到偏好](#tour-choose-feedback) · [SFT、RLHF、DPO 与 RLVR](#compare-alignment-map)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [从示范到偏好](#tour-choose-feedback) · [SFT、RLHF、DPO 与 RLVR](#compare-alignment-map)
 
 <a id="part-instruct-2"></a>
 
@@ -9408,7 +11265,7 @@ YaRN 等方法根据旋转维度的不同频率调整伸缩，并处理注意力
 
 ##### № 362　多任务指令微调
 
-**2021**　·　FLAN Flan-T5 Instruction tuning Zero-shot　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/flan)
+**2021**　·　FLAN Flan-T5 Instruction tuning Zero-shot　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/flan)
 
 **学过翻译和分类，为什么可能更会做没见过的任务？**
 
@@ -9422,13 +11279,13 @@ YaRN 等方法根据旋转维度的不同频率调整伸缩，并处理注意力
 
 **关联**　[模型自生成指令](#node-selfinstruct) · [有监督微调](#node-sft)
 
-**延伸**　[谱系 · 文本到文本](#lane-text2text)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · 文本到文本](#lane-text2text)
 
 <a id="node-selfinstruct"></a>
 
 ##### № 363　模型自生成指令
 
-**2022**　·　Self-Instruct Stanford Alpaca Synthetic instructions　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/selfinstruct)
+**2022**　·　Self-Instruct Stanford Alpaca Synthetic instructions　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/selfinstruct)
 
 **怎样从几十类人工任务扩成更大的练习册？**
 
@@ -9442,11 +11299,13 @@ YaRN 等方法根据旋转维度的不同频率调整伸缩，并处理注意力
 
 **关联**　[多任务指令微调](#node-flan) · [合成数据与教材式样本](#node-synthetic)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-lima"></a>
 
 ##### № 364　少量精选示范
 
-**2023**　·　LIMA Superficial alignment hypothesis　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/lima)
+**2023**　·　LIMA Superficial alignment hypothesis　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/lima)
 
 **只看很少的示范，模型为什么也能像助手一样回答？**
 
@@ -9460,11 +11319,13 @@ LIMA 用一千条精选样本微调已有较强能力的基座，考察少量数
 
 **关联**　[有监督微调](#node-sft) · [可检查的指令约束](#node-ifeval)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-ifeval"></a>
 
 ##### № 365　可检查的指令约束
 
-**2023**　·　IFEval Instruction-following evaluation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ifeval)
+**2023**　·　IFEval Instruction-following evaluation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ifeval)
 
 **“按要求写得很好”能不能客观打分？**
 
@@ -9477,6 +11338,8 @@ LIMA 用一千条精选样本微调已有较强能力的基座，考察少量数
 **资料**　[405](#ref-inst)
 
 **关联**　[语法约束解码](#node-grammar) · [少量精选示范](#node-lima)
+
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 评测、解释与验证](#field-evaluation)
 
 <a id="part-instruct-3"></a>
 
@@ -9502,7 +11365,7 @@ LIMA 用一千条精选样本微调已有较强能力的基座，考察少量数
 
 ##### № 366　领域继续预训练
 
-**2020**　·　DAPT TAPT Continued pretraining Mid-training　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dapt)
+**2020**　·　DAPT TAPT Continued pretraining Mid-training　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dapt)
 
 **要让通用模型读懂船舶维修手册，先做问答标注吗？**
 
@@ -9516,13 +11379,13 @@ LIMA 用一千条精选样本微调已有较强能力的基座，考察少量数
 
 **关联**　[通用语言模型微调](#node-ulmfit) · [灾难性遗忘与弹性权重巩固](#node-ewc)
 
-**延伸**　[提示、检索还是再训练](#compare-knowledge-change)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [提示、检索还是再训练](#compare-knowledge-change)
 
 <a id="node-rest"></a>
 
 ##### № 367　采样、筛选与再训练
 
-**2023**　·　ReST Rejection sampling fine-tuning RSFT　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rest)
+**2023**　·　ReST Rejection sampling fine-tuning RSFT　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rest)
 
 **模型自己写的答案也能当老师吗？**
 
@@ -9536,11 +11399,13 @@ LIMA 用一千条精选样本微调已有较强能力的基座，考察少量数
 
 **关联**　[从正确结果反推示范](#node-star) · [多次采样择优](#node-bestn)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-cold"></a>
 
 ##### № 368　推理冷启动
 
-**2025**　·　Cold start Reasoning demonstrations　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/cold)
+**2025**　·　Cold start Reasoning demonstrations　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/cold)
 
 **强化学习刚开始时，大多数输出都得零分怎么办？**
 
@@ -9554,11 +11419,13 @@ LIMA 用一千条精选样本微调已有较强能力的基座，考察少量数
 
 **关联**　[从 R1-Zero 到 R1](#node-r1) · [开放后训练配方](#node-recipe)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-recipe"></a>
 
 ##### № 369　开放后训练配方
 
-**2024**　·　Tülu 3 Olmo 3 Model flow Checkpoints　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/recipe)
+**2024**　·　Tülu 3 Olmo 3 Model flow Checkpoints　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/recipe)
 
 **为什么下载到最终权重，还很难知道哪种训练最有效？**
 
@@ -9571,6 +11438,8 @@ LIMA 用一千条精选样本微调已有较强能力的基座，考察少量数
 **资料**　[397](#ref-tulu) · [326](#ref-olmo3)
 
 **关联**　[可验证奖励强化学习](#node-rlvr) · [推理冷启动](#node-cold)
+
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering)
 
 [返回总目录](#contents)
 
@@ -9618,7 +11487,7 @@ LIMA 用一千条精选样本微调已有较强能力的基座，考察少量数
 
 ##### № 370　成对比较模型
 
-**1952**　·　Bradley–Terry Pairwise preference Logistic ranking　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bt)
+**1952**　·　Bradley–Terry Pairwise preference Logistic ranking　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bt)
 
 **第一篇比第二篇好，究竟好多少？**
 
@@ -9632,13 +11501,13 @@ LIMA 用一千条精选样本微调已有较强能力的基座，考察少量数
 
 **关联**　[单条好坏反馈](#node-kto) · [对话模板与角色标记](#node-template) · [奖励模型](#node-rm)
 
-**延伸**　[从示范到偏好](#tour-choose-feedback) · [标签、原文、偏好与回报](#compare-signals) · [偏好改变了多少](#lab-dpo)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [从示范到偏好](#tour-choose-feedback) · [标签、原文、偏好与回报](#compare-signals) · [偏好改变了多少](#lab-dpo)
 
 <a id="node-rm"></a>
 
 ##### № 371　奖励模型
 
-**2020**　·　RM Reward model Preference model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rm)
+**2020**　·　RM Reward model Preference model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rm)
 
 **人无法给每次生成打分，模型能否代评？**
 
@@ -9652,7 +11521,7 @@ LIMA 用一千条精选样本微调已有较强能力的基座，考察少量数
 
 **关联**　[逆强化学习](#node-irl) · [人工智能反馈强化学习](#node-rlaif) · [成对比较模型](#node-bt) · [人类反馈强化学习](#node-rlhf)
 
-**延伸**　[从示范到偏好](#tour-choose-feedback) · [SFT、RLHF、DPO 与 RLVR](#compare-alignment-map)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [从示范到偏好](#tour-choose-feedback) · [SFT、RLHF、DPO 与 RLVR](#compare-alignment-map)
 
 **Agent 册**　[人类偏好学习](https://binary-1024.github.io/agent-evolution/#node/preferences)
 
@@ -9660,7 +11529,7 @@ LIMA 用一千条精选样本微调已有较强能力的基座，考察少量数
 
 ##### № 372　人类反馈强化学习
 
-**2017**　·　RLHF Human preferences InstructGPT PPO　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rlhf)
+**2017**　·　RLHF Human preferences InstructGPT PPO　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rlhf)
 
 **人的一次选择，怎样改变助手下次的说法？**
 
@@ -9674,7 +11543,7 @@ LIMA 用一千条精选样本微调已有较强能力的基座，考察少量数
 
 **关联**　[对话应用与基座](#node-chatgpt) · [强化学习](#node-rl) · [近端策略优化](#node-ppo) · [直接偏好优化](#node-dpo) · [奖励模型](#node-rm) · [参考策略与偏离代价](#node-klcontrol)
 
-**延伸**　[从示范到偏好](#tour-choose-feedback) · [SFT、RLHF、DPO 与 RLVR](#compare-alignment-map)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [从示范到偏好](#tour-choose-feedback) · [SFT、RLHF、DPO 与 RLVR](#compare-alignment-map)
 
 **Agent 册**　[InstructGPT 与 RLHF](https://binary-1024.github.io/agent-evolution/#node/instruct) · [人类偏好学习](https://binary-1024.github.io/agent-evolution/#node/preferences)
 
@@ -9682,7 +11551,7 @@ LIMA 用一千条精选样本微调已有较强能力的基座，考察少量数
 
 ##### № 373　参考策略与偏离代价
 
-**2022**　·　KL penalty Reference policy Trust constraint　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/klcontrol)
+**2022**　·　KL penalty Reference policy Trust constraint　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/klcontrol)
 
 **有了奖励，为什么还要记住旧模型会怎么说？**
 
@@ -9696,7 +11565,7 @@ LIMA 用一千条精选样本微调已有较强能力的基座，考察少量数
 
 **关联**　[KL 散度](#node-kl) · [人类反馈强化学习](#node-rlhf) · [直接偏好优化](#node-dpo)
 
-**延伸**　[从示范到偏好](#tour-choose-feedback) · [偏好改变了多少](#lab-dpo)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [从示范到偏好](#tour-choose-feedback) · [偏好改变了多少](#lab-dpo)
 
 <a id="part-preference-2"></a>
 
@@ -9722,7 +11591,7 @@ LIMA 用一千条精选样本微调已有较强能力的基座，考察少量数
 
 ##### № 374　直接偏好优化
 
-**2023**　·　DPO Direct Preference Optimization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dpo)
+**2023**　·　DPO Direct Preference Optimization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dpo)
 
 **怎样直接提高好回答相对坏回答的机会？**
 
@@ -9736,7 +11605,7 @@ LIMA 用一千条精选样本微调已有较强能力的基座，考察少量数
 
 **关联**　[有限差距的偏好优化](#node-ipo) · [人类反馈强化学习](#node-rlhf) · [有监督微调](#node-sft) · [参考策略与偏离代价](#node-klcontrol) · [代理奖励过度优化](#node-rewardhack)
 
-**延伸**　[从示范到偏好](#tour-choose-feedback) · [标签、原文、偏好与回报](#compare-signals) · [SFT、RLHF、DPO 与 RLVR](#compare-alignment-map) · [五种偏好损失](#compare-preference-loss) · [偏好改变了多少](#lab-dpo)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 数学推理与程序发现](#field-proof) · [从示范到偏好](#tour-choose-feedback) · [标签、原文、偏好与回报](#compare-signals) · [SFT、RLHF、DPO 与 RLVR](#compare-alignment-map) · [五种偏好损失](#compare-preference-loss) · [偏好改变了多少](#lab-dpo)
 
 **Agent 册**　[DPO 直接偏好优化](https://binary-1024.github.io/agent-evolution/#node/dpo)
 
@@ -9744,7 +11613,7 @@ LIMA 用一千条精选样本微调已有较强能力的基座，考察少量数
 
 ##### № 375　有限差距的偏好优化
 
-**2023**　·　IPO Identity Preference Optimization ΨPO　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ipo)
+**2023**　·　IPO Identity Preference Optimization ΨPO　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ipo)
 
 **一对样本每次都选甲，就该无限拉开差距吗？**
 
@@ -9758,13 +11627,13 @@ IPO 从更一般的偏好目标出发，用平方损失让两份回答相对参�
 
 **关联**　[直接偏好优化](#node-dpo) · [平均对数概率与偏好间隔](#node-simpo)
 
-**延伸**　[五种偏好损失](#compare-preference-loss) · [偏好改变了多少](#lab-dpo)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [五种偏好损失](#compare-preference-loss) · [偏好改变了多少](#lab-dpo)
 
 <a id="node-kto"></a>
 
 ##### № 376　单条好坏反馈
 
-**2024**　·　KTO Kahneman–Tversky Optimization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/kto)
+**2024**　·　KTO Kahneman–Tversky Optimization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/kto)
 
 **用户只给一条回答点赞或点踩，缺了另一份怎么办？**
 
@@ -9778,13 +11647,13 @@ KTO 借鉴前景理论，用回答相对参考模型的变化和一个基准衡�
 
 **关联**　[成对比较模型](#node-bt) · [赔率比偏好优化](#node-orpo)
 
-**延伸**　[五种偏好损失](#compare-preference-loss)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [五种偏好损失](#compare-preference-loss)
 
 <a id="node-simpo"></a>
 
 ##### № 377　平均对数概率与偏好间隔
 
-**2024**　·　SimPO Simple Preference Optimization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/simpo)
+**2024**　·　SimPO Simple Preference Optimization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/simpo)
 
 **没有参考模型，怎样比较长短不同的两份回答？**
 
@@ -9798,13 +11667,13 @@ KTO 借鉴前景理论，用回答相对参考模型的变化和一个基准衡�
 
 **关联**　[赔率比偏好优化](#node-orpo) · [有限差距的偏好优化](#node-ipo)
 
-**延伸**　[五种偏好损失](#compare-preference-loss)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [五种偏好损失](#compare-preference-loss)
 
 <a id="node-orpo"></a>
 
 ##### № 378　赔率比偏好优化
 
-**2024**　·　ORPO Odds Ratio Preference Optimization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/orpo)
+**2024**　·　ORPO Odds Ratio Preference Optimization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/orpo)
 
 **能否边学示范，边学哪些回答要少写？**
 
@@ -9818,7 +11687,7 @@ ORPO 把优选答案的监督损失与成对赔率比惩罚合在一次训练里
 
 **关联**　[平均对数概率与偏好间隔](#node-simpo) · [单条好坏反馈](#node-kto)
 
-**延伸**　[五种偏好损失](#compare-preference-loss)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [五种偏好损失](#compare-preference-loss)
 
 <a id="part-preference-3"></a>
 
@@ -9844,7 +11713,7 @@ ORPO 把优选答案的监督损失与成对赔率比惩罚合在一次训练里
 
 ##### № 379　人工智能反馈强化学习
 
-**2022**　·　RLAIF Reinforcement learning from AI feedback　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rlaif)
+**2022**　·　RLAIF Reinforcement learning from AI feedback　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rlaif)
 
 **能否让另一个模型先看完成千上万份候选？**
 
@@ -9858,11 +11727,13 @@ ORPO 把优选答案的监督损失与成对赔率比惩罚合在一次训练里
 
 **关联**　[原则引导的对齐](#node-cai) · [自奖励训练](#node-selfreward) · [奖励模型](#node-rm)
 
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-cai"></a>
 
 ##### № 380　原则引导的对齐
 
-**2022**　·　Constitutional AI Critique Revision　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/cai)
+**2022**　·　Constitutional AI Critique Revision　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/cai)
 
 **人写一组原则，怎样影响大量新情境下的回答？**
 
@@ -9876,13 +11747,15 @@ ORPO 把优选答案的监督损失与成对赔率比惩罚合在一次训练里
 
 **关联**　[人工智能反馈强化学习](#node-rlaif) · [从助手到多规格系列](#node-claude) · [迎合与错误前提](#node-sycophancy)
 
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 **Agent 册**　[Constitutional AI](https://binary-1024.github.io/agent-evolution/#node/cai)
 
 <a id="node-selfreward"></a>
 
 ##### № 381　自奖励训练
 
-**2024**　·　Self-Rewarding Language Models Iterative DPO　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/selfreward)
+**2024**　·　Self-Rewarding Language Models Iterative DPO　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/selfreward)
 
 **同一个模型能否同时练习写稿和评稿？**
 
@@ -9896,11 +11769,13 @@ ORPO 把优选答案的监督损失与成对赔率比惩罚合在一次训练里
 
 **关联**　[人工智能反馈强化学习](#node-rlaif) · [代理奖励过度优化](#node-rewardhack)
 
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-rewardhack"></a>
 
 ##### № 382　代理奖励过度优化
 
-**2022**　·　Reward hacking Goodhart's law Overoptimization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rewardhack)
+**2022**　·　Reward hacking Goodhart's law Overoptimization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rewardhack)
 
 **为什么训练分数还在涨，真实体验却开始下降？**
 
@@ -9914,7 +11789,7 @@ ORPO 把优选答案的监督损失与成对赔率比惩罚合在一次训练里
 
 **关联**　[自奖励训练](#node-selfreward) · [直接偏好优化](#node-dpo) · [迎合与错误前提](#node-sycophancy)
 
-**延伸**　[从示范到偏好](#tour-choose-feedback)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [从示范到偏好](#tour-choose-feedback)
 
 [返回总目录](#contents)
 
@@ -9962,7 +11837,7 @@ ORPO 把优选答案的监督损失与成对赔率比惩罚合在一次训练里
 
 ##### № 383　中间计算草稿
 
-**2021**　·　Scratchpad Intermediate computation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/scratch)
+**2021**　·　Scratchpad Intermediate computation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/scratch)
 
 **让模型先写草稿，和直接报结果有什么区别？**
 
@@ -9976,13 +11851,13 @@ ORPO 把优选答案的监督损失与成对赔率比惩罚合在一次训练里
 
 **关联**　[程序辅助推理](#node-pal) · [思维链提示](#node-cot)
 
-**延伸**　[多想一会儿有用吗](#tour-more-thinking) · [推导、投票、搜索与核验](#compare-think-search)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 数学推理与程序发现](#field-proof) · [多想一会儿有用吗](#tour-more-thinking) · [推导、投票、搜索与核验](#compare-think-search)
 
 <a id="node-cot"></a>
 
 ##### № 384　思维链提示
 
-**2022**　·　CoT Chain-of-thought Zero-shot CoT　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/cot)
+**2022**　·　CoT Chain-of-thought Zero-shot CoT　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/cot)
 
 **为什么给出带过程的例题会改变答题表现？**
 
@@ -9996,7 +11871,7 @@ ORPO 把优选答案的监督损失与成对赔率比惩罚合在一次训练里
 
 **关联**　[由简到繁的分解](#node-least) · [连续潜在推理](#node-coconut) · [从正确结果反推示范](#node-star) · [可验证奖励强化学习](#node-rlvr) · [中间计算草稿](#node-scratch) · [自洽性投票](#node-selfconsistency)
 
-**延伸**　[多想一会儿有用吗](#tour-more-thinking) · [推导、投票、搜索与核验](#compare-think-search)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 数学推理与程序发现](#field-proof) · [多想一会儿有用吗](#tour-more-thinking) · [推导、投票、搜索与核验](#compare-think-search)
 
 **Agent 册**　[CoT 思维链提示](https://binary-1024.github.io/agent-evolution/#node/cot)
 
@@ -10004,7 +11879,7 @@ ORPO 把优选答案的监督损失与成对赔率比惩罚合在一次训练里
 
 ##### № 385　由简到繁的分解
 
-**2022**　·　Least-to-Most prompting Problem decomposition　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/least)
+**2022**　·　Least-to-Most prompting Problem decomposition　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/least)
 
 **复杂题能不能先变成几道小题？**
 
@@ -10018,13 +11893,15 @@ ORPO 把优选答案的监督损失与成对赔率比惩罚合在一次训练里
 
 **关联**　[思维链提示](#node-cot) · [思维树搜索](#node-tot)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 数学推理与程序发现](#field-proof)
+
 **Agent 册**　[Least-to-Most 由简到繁](https://binary-1024.github.io/agent-evolution/#node/least)
 
 <a id="node-pal"></a>
 
 ##### № 386　程序辅助推理
 
-**2022**　·　PAL Program of Thoughts PoT Tool execution　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/pal)
+**2022**　·　PAL Program of Thoughts PoT Tool execution　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pal)
 
 **哪些步骤值得交给确定性程序？**
 
@@ -10038,7 +11915,7 @@ ORPO 把优选答案的监督损失与成对赔率比惩罚合在一次训练里
 
 **关联**　[函数调用与参数生成](#node-function) · [中间计算草稿](#node-scratch)
 
-**延伸**　[推导、投票、搜索与核验](#compare-think-search)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 数学推理与程序发现](#field-proof) · [推导、投票、搜索与核验](#compare-think-search)
 
 **Agent 册**　[PAL 程序辅助求解](https://binary-1024.github.io/agent-evolution/#node/pal)
 
@@ -10046,7 +11923,7 @@ ORPO 把优选答案的监督损失与成对赔率比惩罚合在一次训练里
 
 ##### № 387　连续潜在推理
 
-**2024**　·　Coconut Chain of Continuous Thought Latent reasoning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/coconut)
+**2024**　·　Coconut Chain of Continuous Thought Latent reasoning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/coconut)
 
 **计算过程一定要逐字写成自然语言吗？**
 
@@ -10059,6 +11936,8 @@ Coconut 在部分推理位置把上一位置的隐藏状态直接作为下一步
 **资料**　[435](#ref-coco)
 
 **关联**　[共享层与循环深度](#node-loop) · [思维链提示](#node-cot)
+
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 数学推理与程序发现](#field-proof)
 
 <a id="part-thinking-2"></a>
 
@@ -10084,7 +11963,7 @@ Coconut 在部分推理位置把上一位置的隐藏状态直接作为下一步
 
 ##### № 388　自洽性投票
 
-**2022**　·　Self-Consistency Majority vote　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/selfconsistency)
+**2022**　·　Self-Consistency Majority vote　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/selfconsistency)
 
 **生成的解法不同，最后的答案能否互相作证？**
 
@@ -10098,7 +11977,7 @@ Coconut 在部分推理位置把上一位置的隐藏状态直接作为下一步
 
 **关联**　[思维链提示](#node-cot) · [多次采样择优](#node-bestn)
 
-**延伸**　[多想一会儿有用吗](#tour-more-thinking) · [推导、投票、搜索与核验](#compare-think-search)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 基础模型与系统工程](#field-engineering) · [多想一会儿有用吗](#tour-more-thinking) · [推导、投票、搜索与核验](#compare-think-search)
 
 **Agent 册**　[Self-Consistency 自洽采样](https://binary-1024.github.io/agent-evolution/#node/consistency)
 
@@ -10106,7 +11985,7 @@ Coconut 在部分推理位置把上一位置的隐藏状态直接作为下一步
 
 ##### № 389　多次采样择优
 
-**2021**　·　Best-of-N Reranking Rejection selection　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bestn)
+**2021**　·　Best-of-N Reranking Rejection selection　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bestn)
 
 **正确答案只偶尔出现，怎样把它捞出来？**
 
@@ -10120,7 +11999,7 @@ Coconut 在部分推理位置把上一位置的隐藏状态直接作为下一步
 
 **关联**　[候选程序筛选与聚类](#node-alphacode) · [采样、筛选与再训练](#node-rest) · [自洽性投票](#node-selfconsistency) · [过程奖励模型](#node-prm)
 
-**延伸**　[多想一会儿有用吗](#tour-more-thinking) · [推导、投票、搜索与核验](#compare-think-search) · [答对、会选与可靠交付](#compare-evidence-tests) · [至少一次与每次都对](#lab-reliability)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 基础模型与系统工程](#field-engineering) · [多想一会儿有用吗](#tour-more-thinking) · [推导、投票、搜索与核验](#compare-think-search) · [答对、会选与可靠交付](#compare-evidence-tests) · [至少一次与每次都对](#lab-reliability)
 
 **Agent 册**　[候选验证器 Verifier](https://binary-1024.github.io/agent-evolution/#node/verify)
 
@@ -10128,7 +12007,7 @@ Coconut 在部分推理位置把上一位置的隐藏状态直接作为下一步
 
 ##### № 390　思维树搜索
 
-**2023**　·　Tree of Thoughts ToT BFS DFS Backtracking　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/tot)
+**2023**　·　Tree of Thoughts ToT BFS DFS Backtracking　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/tot)
 
 **一条思路走不通，怎样退回有希望的岔路？**
 
@@ -10142,7 +12021,7 @@ Coconut 在部分推理位置把上一位置的隐藏状态直接作为下一步
 
 **关联**　[由简到繁的分解](#node-least) · [蒙特卡洛树搜索](#node-mcts) · [过程奖励模型](#node-prm) · [推理时计算扩展](#node-ttc)
 
-**延伸**　[多想一会儿有用吗](#tour-more-thinking) · [推导、投票、搜索与核验](#compare-think-search)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 基础模型与系统工程](#field-engineering) · [多想一会儿有用吗](#tour-more-thinking) · [推导、投票、搜索与核验](#compare-think-search)
 
 **Agent 册**　[ToT 思维树](https://binary-1024.github.io/agent-evolution/#node/tot)
 
@@ -10150,7 +12029,7 @@ Coconut 在部分推理位置把上一位置的隐藏状态直接作为下一步
 
 ##### № 391　反馈修订与自纠
 
-**2023**　·　Self-Refine SCoRe Iterative revision　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/refine)
+**2023**　·　Self-Refine SCoRe Iterative revision　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/refine)
 
 **让模型再检查一遍，什么情况下真能纠错？**
 
@@ -10163,6 +12042,8 @@ Coconut 在部分推理位置把上一位置的隐藏状态直接作为下一步
 **资料**　[439](#ref-selfrefine) · [163](#ref-cepo)
 
 **关联**　[外部核验与纠错净收益](#node-verification) · [黑盒一致性核查](#node-selfcheck)
+
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 基础模型与系统工程](#field-engineering)
 
 **Agent 册**　[Self-Refine 自我修订](https://binary-1024.github.io/agent-evolution/#node/selfrefine)
 
@@ -10190,7 +12071,7 @@ Coconut 在部分推理位置把上一位置的隐藏状态直接作为下一步
 
 ##### № 392　推理时计算扩展
 
-**2024**　·　Test-time compute Inference-time scaling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ttc)
+**2024**　·　Test-time compute Inference-time scaling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ttc)
 
 **模型训练结束以后，计算量还可以换取更好的答案吗？**
 
@@ -10204,7 +12085,7 @@ Coconut 在部分推理位置把上一位置的隐藏状态直接作为下一步
 
 **关联**　[推理计算与工具结合](#node-oseries) · [预算强制与思考长度](#node-s1) · [思维树搜索](#node-tot) · [按难度分配计算](#node-adaptive)
 
-**延伸**　[多想一会儿有用吗](#tour-more-thinking)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 基础模型与系统工程](#field-engineering) · [多想一会儿有用吗](#tour-more-thinking)
 
 **Agent 册**　[按难度分配推理计算](https://binary-1024.github.io/agent-evolution/#node/testtime)
 
@@ -10212,7 +12093,7 @@ Coconut 在部分推理位置把上一位置的隐藏状态直接作为下一步
 
 ##### № 393　预算强制与思考长度
 
-**2025**　·　s1 Budget forcing Early termination　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/s1)
+**2025**　·　s1 Budget forcing Early termination　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/s1)
 
 **怎样实验“再想一会儿”本身有没有帮助？**
 
@@ -10226,13 +12107,15 @@ s1 精选一千条带推理轨迹的样本做微调，并试验提前终止思�
 
 **关联**　[思考模式与预算接口](#node-effort) · [推理时计算扩展](#node-ttc)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 **Agent 册**　[s1 推理预算控制](https://binary-1024.github.io/agent-evolution/#node/s1)
 
 <a id="node-effort"></a>
 
 ##### № 394　思考模式与预算接口
 
-**2025**　·　Reasoning effort Thinking mode Hybrid reasoning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/effort)
+**2025**　·　Reasoning effort Thinking mode Hybrid reasoning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/effort)
 
 **产品里的“快速”和“深入”究竟控制什么？**
 
@@ -10246,11 +12129,13 @@ s1 精选一千条带推理轨迹的样本做微调，并试验提前终止思�
 
 **关联**　[预算强制与思考长度](#node-s1) · [视觉主干与思考档位](#node-step) · [按难度分配计算](#node-adaptive)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-adaptive"></a>
 
 ##### № 395　按难度分配计算
 
-**2024**　·　Compute-optimal inference Adaptive compute allocation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/adaptive)
+**2024**　·　Compute-optimal inference Adaptive compute allocation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/adaptive)
 
 **只有一小时处理百道题，把时间平分好吗？**
 
@@ -10264,7 +12149,7 @@ s1 精选一千条带推理轨迹的样本做微调，并试验提前终止思�
 
 **关联**　[从生成到工具推理](#node-geminithink) · [思考模式与预算接口](#node-effort) · [推理时计算扩展](#node-ttc) · [外部核验与纠错净收益](#node-verification)
 
-**延伸**　[多想一会儿有用吗](#tour-more-thinking)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 基础模型与系统工程](#field-engineering) · [多想一会儿有用吗](#tour-more-thinking)
 
 **Agent 册**　[按难度分配推理计算](https://binary-1024.github.io/agent-evolution/#node/testtime)
 
@@ -10314,7 +12199,7 @@ s1 精选一千条带推理轨迹的样本做微调，并试验提前终止思�
 
 ##### № 396　可验证奖励强化学习
 
-**2024**　·　RLVR Reinforcement learning with verifiable rewards　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rlvr)
+**2024**　·　RLVR Reinforcement learning with verifiable rewards　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rlvr)
 
 **没有人逐条选优，怎样奖励正确回答？**
 
@@ -10328,7 +12213,7 @@ s1 精选一千条带推理轨迹的样本做微调，并试验提前终止思�
 
 **关联**　[开放后训练配方](#node-recipe) · [工具选择与分项奖励](#node-toolrl) · [自出题与可验证自博弈](#node-azero) · [开放推理权重与消息格式](#node-gptoss) · [合成数据与反馈瓶颈](#node-feedbackloop) · [思维链提示](#node-cot) · [强化学习](#node-rl) · [组相对策略优化](#node-grpo) · [从 R1-Zero 到 R1](#node-r1)
 
-**延伸**　[从游戏到推理训练](#tour-from-game-to-rlvr) · [SFT、RLHF、DPO 与 RLVR](#compare-alignment-map) · [结果奖励与组策略更新](#compare-rlvr-algos) · [组内谁值得鼓励](#lab-grpo)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 评测、解释与验证](#field-evaluation) · [交汇 · 机器证明了原来的题吗](#cross-proofreader) · [从游戏到推理训练](#tour-from-game-to-rlvr) · [SFT、RLHF、DPO 与 RLVR](#compare-alignment-map) · [结果奖励与组策略更新](#compare-rlvr-algos) · [组内谁值得鼓励](#lab-grpo)
 
 **Agent 册**　[RLVR 可验证奖励](https://binary-1024.github.io/agent-evolution/#node/rlvr)
 
@@ -10336,7 +12221,7 @@ s1 精选一千条带推理轨迹的样本做微调，并试验提前终止思�
 
 ##### № 397　结果监督与结果奖励模型
 
-**2021**　·　Outcome supervision ORM Outcome reward model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/orm)
+**2021**　·　Outcome supervision ORM Outcome reward model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/orm)
 
 **只标最后对错，能够训练一个判卷者吗？**
 
@@ -10350,13 +12235,13 @@ s1 精选一千条带推理轨迹的样本做微调，并试验提前终止思�
 
 **关联**　[过程奖励模型](#node-prm) · [用续写估计步骤价值](#node-rolloutscore)
 
-**延伸**　[推导、投票、搜索与核验](#compare-think-search)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 评测、解释与验证](#field-evaluation) · [推导、投票、搜索与核验](#compare-think-search)
 
 <a id="node-prm"></a>
 
 ##### № 398　过程奖励模型
 
-**2023**　·　PRM Process reward model Step supervision　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/prm)
+**2023**　·　PRM Process reward model Step supervision　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/prm)
 
 **怎样在最后一行算错之前就发现问题？**
 
@@ -10370,7 +12255,7 @@ s1 精选一千条带推理轨迹的样本做微调，并试验提前终止思�
 
 **关联**　[结果监督与结果奖励模型](#node-orm) · [多次采样择优](#node-bestn) · [思维树搜索](#node-tot)
 
-**延伸**　[多想一会儿有用吗](#tour-more-thinking) · [推导、投票、搜索与核验](#compare-think-search)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 评测、解释与验证](#field-evaluation) · [多想一会儿有用吗](#tour-more-thinking) · [推导、投票、搜索与核验](#compare-think-search)
 
 **Agent 册**　[过程奖励与结果奖励](https://binary-1024.github.io/agent-evolution/#node/prm)
 
@@ -10378,7 +12263,7 @@ s1 精选一千条带推理轨迹的样本做微调，并试验提前终止思�
 
 ##### № 399　用续写估计步骤价值
 
-**2023**　·　Math-Shepherd Monte Carlo rollouts　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rolloutscore)
+**2023**　·　Math-Shepherd Monte Carlo rollouts　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rolloutscore)
 
 **没有老师给每一行批注，怎样估计这一步有没有希望？**
 
@@ -10391,6 +12276,8 @@ s1 精选一千条带推理轨迹的样本做微调，并试验提前终止思�
 **资料**　[446](#ref-mathshep)
 
 **关联**　[状态价值与动作价值](#node-value) · [结果监督与结果奖励模型](#node-orm)
+
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 评测、解释与验证](#field-evaluation)
 
 <a id="part-verify-2"></a>
 
@@ -10416,7 +12303,7 @@ s1 精选一千条带推理轨迹的样本做微调，并试验提前终止思�
 
 ##### № 400　组相对策略优化
 
-**2024**　·　GRPO Group Relative Policy Optimization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/grpo)
+**2024**　·　GRPO Group Relative Policy Optimization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/grpo)
 
 **不额外训练一个价值网络，怎样判断哪次尝试更值得鼓励？**
 
@@ -10430,7 +12317,7 @@ s1 精选一千条带推理轨迹的样本做微调，并试验提前终止思�
 
 **关联**　[去偏的组相对更新](#node-drgrpo) · [动态采样与非对称裁剪](#node-dapo) · [从 DeepSeek LLM 到 V3.2](#node-deepseek) · [近端策略优化](#node-ppo) · [可验证奖励强化学习](#node-rlvr)
 
-**延伸**　[从游戏到推理训练](#tour-from-game-to-rlvr) · [SFT、RLHF、DPO 与 RLVR](#compare-alignment-map) · [结果奖励与组策略更新](#compare-rlvr-algos) · [组内谁值得鼓励](#lab-grpo) · [谱系 · DeepSeek](#lane-deepseek-series)
+**延伸**　[领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 数学推理与程序发现](#field-proof) · [从游戏到推理训练](#tour-from-game-to-rlvr) · [SFT、RLHF、DPO 与 RLVR](#compare-alignment-map) · [结果奖励与组策略更新](#compare-rlvr-algos) · [组内谁值得鼓励](#lab-grpo) · [谱系 · DeepSeek](#lane-deepseek-series)
 
 **Agent 册**　[GRPO 组相对策略优化](https://binary-1024.github.io/agent-evolution/#node/grpo)
 
@@ -10438,7 +12325,7 @@ s1 精选一千条带推理轨迹的样本做微调，并试验提前终止思�
 
 ##### № 401　去偏的组相对更新
 
-**2025**　·　Dr. GRPO Length bias Difficulty bias　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/drgrpo)
+**2025**　·　Dr. GRPO Length bias Difficulty bias　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/drgrpo)
 
 **训练后回答越来越长，一定是学会深思了吗？**
 
@@ -10452,13 +12339,13 @@ s1 精选一千条带推理轨迹的样本做微调，并试验提前终止思�
 
 **关联**　[组相对策略优化](#node-grpo) · [动态采样与非对称裁剪](#node-dapo)
 
-**延伸**　[结果奖励与组策略更新](#compare-rlvr-algos) · [组内谁值得鼓励](#lab-grpo)
+**延伸**　[领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [结果奖励与组策略更新](#compare-rlvr-algos) · [组内谁值得鼓励](#lab-grpo)
 
 <a id="node-dapo"></a>
 
 ##### № 402　动态采样与非对称裁剪
 
-**2025**　·　DAPO Clip-Higher Dynamic sampling Token-level loss　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dapo)
+**2025**　·　DAPO Clip-Higher Dynamic sampling Token-level loss　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dapo)
 
 **长推理训练为何会出现大量无效样本和突然变长的回答？**
 
@@ -10472,13 +12359,13 @@ DAPO 结合非对称裁剪、动态补采样、按词元聚合损失与超长奖
 
 **关联**　[组相对策略优化](#node-grpo) · [去偏的组相对更新](#node-drgrpo)
 
-**延伸**　[结果奖励与组策略更新](#compare-rlvr-algos)
+**延伸**　[领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [结果奖励与组策略更新](#compare-rlvr-algos)
 
 <a id="node-gspo"></a>
 
 ##### № 403　序列级组策略优化
 
-**2025**　·　GSPO Group Sequence Policy Optimization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gspo)
+**2025**　·　GSPO Group Sequence Policy Optimization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gspo)
 
 **一篇长解答只得一个终局分，应当在哪里限制策略变化？**
 
@@ -10492,7 +12379,7 @@ GSPO 用新旧策略对整条序列的似然比，按长度取几何平均，在
 
 **关联**　[近端策略优化](#node-ppo) · [稀疏计算的不同对象](#node-sparsity)
 
-**延伸**　[结果奖励与组策略更新](#compare-rlvr-algos) · [组内谁值得鼓励](#lab-grpo)
+**延伸**　[领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [结果奖励与组策略更新](#compare-rlvr-algos) · [组内谁值得鼓励](#lab-grpo)
 
 <a id="part-verify-3"></a>
 
@@ -10518,7 +12405,7 @@ GSPO 用新旧策略对整条序列的似然比，按长度取几何平均，在
 
 ##### № 404　从 R1-Zero 到 R1
 
-**2025**　·　DeepSeek-R1 Reasoning RL Cold start　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/r1)
+**2025**　·　DeepSeek-R1 Reasoning RL Cold start　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/r1)
 
 **“纯强化学习学会推理”中的“纯”指哪一段？**
 
@@ -10532,7 +12419,7 @@ R1-Zero 从已有预训练基座直接进行强化学习，省去这一步前的
 
 **关联**　[推理冷启动](#node-cold) · [回答与推理轨迹蒸馏](#node-seqdistill) · [可验证奖励强化学习](#node-rlvr) · [可达范围与单次成功](#node-boundary)
 
-**延伸**　[从游戏到推理训练](#tour-from-game-to-rlvr) · [谱系 · DeepSeek](#lane-deepseek-series)
+**延伸**　[领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 数学推理与程序发现](#field-proof) · [从游戏到推理训练](#tour-from-game-to-rlvr) · [谱系 · DeepSeek](#lane-deepseek-series)
 
 **Agent 册**　[DeepSeek-R1 与 R1-Zero](https://binary-1024.github.io/agent-evolution/#node/r1)
 
@@ -10540,7 +12427,7 @@ R1-Zero 从已有预训练基座直接进行强化学习，省去这一步前的
 
 ##### № 405　策略熵与探索收缩
 
-**2025**　·　Policy entropy Collapse Exploration in RLVR　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/explore)
+**2025**　·　Policy entropy Collapse Exploration in RLVR　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/explore)
 
 **为什么多次尝试渐渐只剩同一种解法？**
 
@@ -10554,11 +12441,13 @@ R1-Zero 从已有预训练基座直接进行强化学习，省去这一步前的
 
 **关联**　[好奇心与内在奖励](#node-curiosity) · [可达范围与单次成功](#node-boundary)
 
+**延伸**　[领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-azero"></a>
 
 ##### № 406　自出题与可验证自博弈
 
-**2025**　·　Absolute Zero AZR Task proposal and solving　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/azero)
+**2025**　·　Absolute Zero AZR Task proposal and solving　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/azero)
 
 **没有人不断出新题，练习能持续吗？**
 
@@ -10572,11 +12461,13 @@ R1-Zero 从已有预训练基座直接进行强化学习，省去这一步前的
 
 **关联**　[AlphaGo Zero 与 AlphaZero](#node-alphazero) · [可验证奖励强化学习](#node-rlvr)
 
+**延伸**　[领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-boundary"></a>
 
 ##### № 407　可达范围与单次成功
 
-**2025**　·　Pass@k curve Reasoning boundary Generalization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/boundary)
+**2025**　·　Pass@k curve Reasoning boundary Generalization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/boundary)
 
 **一次答对率提高，就证明模型能解更多种题吗？**
 
@@ -10590,7 +12481,7 @@ R1-Zero 从已有预训练基座直接进行强化学习，省去这一步前的
 
 **关联**　[策略熵与探索收缩](#node-explore) · [从 R1-Zero 到 R1](#node-r1)
 
-**延伸**　[从游戏到推理训练](#tour-from-game-to-rlvr) · [答对、会选与可靠交付](#compare-evidence-tests) · [至少一次与每次都对](#lab-reliability)
+**延伸**　[领域史 · 强化学习](#field-rl) · [领域史 · 基础模型与系统工程](#field-engineering) · [从游戏到推理训练](#tour-from-game-to-rlvr) · [答对、会选与可靠交付](#compare-evidence-tests) · [至少一次与每次都对](#lab-reliability)
 
 [返回总目录](#contents)
 
@@ -10638,7 +12529,7 @@ R1-Zero 从已有预训练基座直接进行强化学习，省去这一步前的
 
 ##### № 408　瓶颈适配器
 
-**2019**　·　Adapter PEFT Parameter-efficient fine-tuning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/adapters)
+**2019**　·　Adapter PEFT Parameter-efficient fine-tuning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/adapters)
 
 **同一套基座要服务许多任务，每个任务都要复制全套权重吗？**
 
@@ -10652,13 +12543,13 @@ R1-Zero 从已有预训练基座直接进行强化学习，省去这一步前的
 
 **关联**　[低秩适配](#node-lora) · [软提示与前缀微调](#node-prefix)
 
-**延伸**　[一层矩阵要改多少参数](#lab-lora)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [一层矩阵要改多少参数](#lab-lora)
 
 <a id="node-prefix"></a>
 
 ##### № 409　软提示与前缀微调
 
-**2021**　·　Soft prompt Prompt tuning Prefix tuning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/prefix)
+**2021**　·　Soft prompt Prompt tuning Prefix tuning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/prefix)
 
 **提示必须由人读得懂的词组成吗？**
 
@@ -10672,11 +12563,13 @@ R1-Zero 从已有预训练基座直接进行强化学习，省去这一步前的
 
 **关联**　[提示、模板与标签词](#node-prompt) · [瓶颈适配器](#node-adapters)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-lora"></a>
 
 ##### № 410　低秩适配
 
-**2021**　·　LoRA Low-rank adaptation Rank Alpha　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/lora)
+**2021**　·　LoRA Low-rank adaptation Rank Alpha　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/lora)
 
 **修改一块巨大的权重矩阵，能否只保存少数变化方向？**
 
@@ -10690,7 +12583,7 @@ R1-Zero 从已有预训练基座直接进行强化学习，省去这一步前的
 
 **关联**　[秩与奇异值分解](#node-svd) · [瓶颈适配器](#node-adapters) · [量化基座上的低秩适配](#node-qlora) · [幅度与方向分解](#node-dora) · [更新冲突与稀疏合并](#node-ties) · [开放动作基座与适配](#node-openvla)
 
-**延伸**　[微调、蒸馏和量化](#compare-adapt-or-shrink) · [提示、检索还是再训练](#compare-knowledge-change) · [一层矩阵要改多少参数](#lab-lora)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [微调、蒸馏和量化](#compare-adapt-or-shrink) · [提示、检索还是再训练](#compare-knowledge-change) · [一层矩阵要改多少参数](#lab-lora)
 
 **Agent 册**　[LoRA 低秩适配](https://binary-1024.github.io/agent-evolution/#node/lora)
 
@@ -10698,7 +12591,7 @@ R1-Zero 从已有预训练基座直接进行强化学习，省去这一步前的
 
 ##### № 411　量化基座上的低秩适配
 
-**2023**　·　QLoRA NF4 Double quantization Paged optimizer　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/qlora)
+**2023**　·　QLoRA NF4 Double quantization Paged optimizer　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/qlora)
 
 **基座太大放不下，还能做微调吗？**
 
@@ -10712,13 +12605,13 @@ R1-Zero 从已有预训练基座直接进行强化学习，省去这一步前的
 
 **关联**　[低秩适配](#node-lora) · [仿射量化、尺度与零点](#node-quant)
 
-**延伸**　[微调、蒸馏和量化](#compare-adapt-or-shrink) · [一层矩阵要改多少参数](#lab-lora)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [微调、蒸馏和量化](#compare-adapt-or-shrink) · [一层矩阵要改多少参数](#lab-lora)
 
 <a id="node-dora"></a>
 
 ##### № 412　幅度与方向分解
 
-**2024**　·　DoRA Weight-decomposed Low-rank Adaptation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dora)
+**2024**　·　DoRA Weight-decomposed Low-rank Adaptation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dora)
 
 **把向量拉长和把向量转向，值得分开学吗？**
 
@@ -10732,7 +12625,7 @@ DoRA 将权重分成幅度与归一化方向，对方向使用低秩更新，同
 
 **关联**　[低秩适配](#node-lora) · [秩与奇异值分解](#node-svd)
 
-**延伸**　[一层矩阵要改多少参数](#lab-lora)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [一层矩阵要改多少参数](#lab-lora)
 
 <a id="part-distill-2"></a>
 
@@ -10758,7 +12651,7 @@ DoRA 将权重分成幅度与归一化方向，对方向使用低秩更新，同
 
 ##### № 413　知识蒸馏与软标签
 
-**2015**　·　KD Knowledge distillation Soft targets Temperature　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/kd)
+**2015**　·　KD Knowledge distillation Soft targets Temperature　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/kd)
 
 **一张只写“猫”的标签，少告诉了学生什么？**
 
@@ -10772,13 +12665,13 @@ DoRA 将权重分成幅度与归一化方向，对方向使用低秩更新，同
 
 **关联**　[回答与推理轨迹蒸馏](#node-seqdistill) · [标签平滑](#node-labelsmooth) · [一致性模型与少步生成](#node-lcm)
 
-**延伸**　[微调、蒸馏和量化](#compare-adapt-or-shrink)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [微调、蒸馏和量化](#compare-adapt-or-shrink)
 
 <a id="node-seqdistill"></a>
 
 ##### № 414　回答与推理轨迹蒸馏
 
-**2023**　·　Sequence distillation Reasoning distillation R1-Distill　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/seqdistill)
+**2023**　·　Sequence distillation Reasoning distillation R1-Distill　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/seqdistill)
 
 **只能取得教师写出的文字，还能蒸馏吗？**
 
@@ -10792,13 +12685,13 @@ DoRA 将权重分成幅度与归一化方向，对方向使用低秩更新，同
 
 **关联**　[知识蒸馏与软标签](#node-kd) · [在策略蒸馏](#node-opd) · [从 R1-Zero 到 R1](#node-r1)
 
-**延伸**　[微调、蒸馏和量化](#compare-adapt-or-shrink)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [微调、蒸馏和量化](#compare-adapt-or-shrink)
 
 <a id="node-opd"></a>
 
 ##### № 415　在策略蒸馏
 
-**2023**　·　OPD On-policy distillation Generalized KD　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/opd)
+**2023**　·　OPD On-policy distillation Generalized KD　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/opd)
 
 **教师的范文都学过，为什么学生一写错开头就救不回来？**
 
@@ -10812,11 +12705,13 @@ DoRA 将权重分成幅度与归一化方向，对方向使用低秩更新，同
 
 **关联**　[前缀分布与错误恢复](#node-onpolicyprefix) · [回答与推理轨迹蒸馏](#node-seqdistill)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-star"></a>
 
 ##### № 416　从正确结果反推示范
 
-**2022**　·　STaR Self-Taught Reasoner Rationalization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/star)
+**2022**　·　STaR Self-Taught Reasoner Rationalization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/star)
 
 **只有问题、答案和很少几份讲解，怎样扩充推理示范？**
 
@@ -10829,6 +12724,8 @@ STaR 让模型生成理由与答案，保留答对的推理。对部分答错样
 **资料**　[468](#ref-star)
 
 **关联**　[采样、筛选与再训练](#node-rest) · [思维链提示](#node-cot)
+
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
 
 <a id="part-distill-3"></a>
 
@@ -10854,7 +12751,7 @@ STaR 让模型生成理由与答案，保留答对的推理。对部分答错样
 
 ##### № 417　灾难性遗忘与弹性权重巩固
 
-**2016**　·　Continual learning Catastrophic forgetting EWC　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ewc)
+**2016**　·　Continual learning Catastrophic forgetting EWC　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ewc)
 
 **学会新任务后，为什么以前做得好的事突然做不好了？**
 
@@ -10868,11 +12765,13 @@ STaR 让模型生成理由与答案，保留答对的推理。对部分答错样
 
 **关联**　[领域继续预训练](#node-dapt) · [机器遗忘与删除验证](#node-unlearning)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-soup"></a>
 
 ##### № 418　权重平均与模型汤
 
-**2022**　·　Model soups Weight averaging　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/soup)
+**2022**　·　Model soups Weight averaging　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/soup)
 
 **几个微调版本的优点，可以装进一次前向计算吗？**
 
@@ -10886,11 +12785,13 @@ STaR 让模型生成理由与答案，保留答对的推理。对部分答错样
 
 **关联**　[任务向量与算术合并](#node-arithmetic) · [持久化与断点恢复](#node-checkpoint)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-arithmetic"></a>
 
 ##### № 419　任务向量与算术合并
 
-**2022**　·　Task arithmetic Delta weights Task vector　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/arithmetic)
+**2022**　·　Task arithmetic Delta weights Task vector　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/arithmetic)
 
 **模型“学会翻译”的变化可以单独拿出来吗？**
 
@@ -10904,11 +12805,13 @@ STaR 让模型生成理由与答案，保留答对的推理。对部分答错样
 
 **关联**　[权重平均与模型汤](#node-soup) · [更新冲突与稀疏合并](#node-ties)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-ties"></a>
 
 ##### № 420　更新冲突与稀疏合并
 
-**2023**　·　TIES-Merging DARE Trim Elect Merge　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ties)
+**2023**　·　TIES-Merging DARE Trim Elect Merge　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ties)
 
 **两个模型都变好了，为什么相加后反而退步？**
 
@@ -10921,6 +12824,8 @@ STaR 让模型生成理由与答案，保留答对的推理。对部分答错样
 **资料**　[472](#ref-ties) · [473](#ref-dare)
 
 **关联**　[任务向量与算术合并](#node-arithmetic) · [低秩适配](#node-lora)
+
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
 
 [返回总目录](#contents)
 
@@ -10986,7 +12891,7 @@ STaR 让模型生成理由与答案，保留答对的推理。对部分答错样
 
 ##### № 421　对比式图文预训练
 
-**2021**　·　CLIP Dual encoder Zero-shot image classification　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/clip)
+**2021**　·　CLIP Dual encoder Zero-shot image classification　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/clip)
 
 **模型没专门学过某类图片的分类器，怎样给它贴标签？**
 
@@ -10998,9 +12903,9 @@ STaR 让模型生成理由与答案，保留答对的推理。对部分答错样
 
 **资料**　[474](#ref-clip) · [475](#ref-align)
 
-**关联**　[逐对图文匹配](#node-siglip) · [对比学习](#node-simclr) · [描述生成与数据净化](#node-blip) · [视觉指令微调](#node-llava) · [动态分辨率与多轴位置](#node-dynamicres) · [视觉定位与指代表达](#node-ground)
+**关联**　[逐对图文匹配](#node-siglip) · [对比学习](#node-simclr) · [描述生成与数据净化](#node-blip) · [视觉指令微调](#node-llava) · [典型相关分析](#node-cca) · [双图双句组合测试](#node-winoground) · [Transformer 架构](#node-transformer) · [视觉语言动作模型](#node-rt2) · [动态分辨率与多轴位置](#node-dynamicres) · [视觉定位与指代表达](#node-ground)
 
-**延伸**　[从看图到动手](#tour-see-and-act) · [看见、检索与生成图像](#compare-modal-fusion) · [谱系 · 视觉表示](#lane-vision-series)
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 多模态学习](#field-multimodal) · [领域史 · 图像生成与编辑](#field-images) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 基础模型与系统工程](#field-engineering) · [交汇 · 让导览员看懂旧照片](#cross-museum) · [第一次读人工智能](#tour-first-ai) · [从看图到动手](#tour-see-and-act) · [看见、检索与生成图像](#compare-modal-fusion) · [究竟是谁追谁](#lab-paired-images) · [谱系 · 视觉表示](#lane-vision-series)
 
 **Agent 册**　[CLIP 图文对齐](https://binary-1024.github.io/agent-evolution/#node/clip)
 
@@ -11008,7 +12913,7 @@ STaR 让模型生成理由与答案，保留答对的推理。对部分答错样
 
 ##### № 422　逐对图文匹配
 
-**2023**　·　SigLIP Sigmoid loss for language-image pre-training　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/siglip)
+**2023**　·　SigLIP Sigmoid loss for language-image pre-training　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/siglip)
 
 **判断图文是否相配，一定要让所有候选争同一份概率吗？**
 
@@ -11022,13 +12927,13 @@ SigLIP 对图文对使用带正负标签的 sigmoid 损失，逐对判断匹配�
 
 **关联**　[对比式图文预训练](#node-clip) · [跨模态向量检索](#node-multiencode)
 
-**延伸**　[看见、检索与生成图像](#compare-modal-fusion)
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 多模态学习](#field-multimodal) · [领域史 · 图像生成与编辑](#field-images) · [看见、检索与生成图像](#compare-modal-fusion)
 
 <a id="node-blip"></a>
 
 ##### № 423　描述生成与数据净化
 
-**2022**　·　BLIP Captioning and filtering Vision-language pre-training　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/blip)
+**2022**　·　BLIP Captioning and filtering Vision-language pre-training　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/blip)
 
 **网页图片旁边的文字常常文不对图，能拿来训练吗？**
 
@@ -11042,13 +12947,13 @@ BLIP 结合图文对比、图文匹配与描述生成。它还让描述器补写
 
 **关联**　[查询变换器](#node-qformer) · [对比式图文预训练](#node-clip)
 
-**延伸**　[谱系 · 视觉表示](#lane-vision-series)
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 多模态学习](#field-multimodal) · [谱系 · 视觉表示](#lane-vision-series)
 
 <a id="node-multiencode"></a>
 
 ##### № 424　跨模态向量检索
 
-**2026**　·　Multimodal embeddings EmbeddingGemma 2　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/multiencode)
+**2026**　·　Multimodal embeddings EmbeddingGemma 2　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/multiencode)
 
 **一段语音备忘，能否直接找出对应的视频片段？**
 
@@ -11060,9 +12965,9 @@ BLIP 结合图文对比、图文匹配与描述生成。它还让描述器补写
 
 **资料**　[478](#ref-embed2)
 
-**关联**　[句向量与双塔编码](#node-sentence) · [逐对图文匹配](#node-siglip) · [按页面视觉检索](#node-colpali)
+**关联**　[句向量与双塔编码](#node-sentence) · [逐对图文匹配](#node-siglip) · [按页面视觉检索](#node-colpali) · [以图像为中介的跨模态绑定](#node-imagebind)
 
-**延伸**　[谱系 · 视觉表示](#lane-vision-series)
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 多模态学习](#field-multimodal) · [谱系 · 视觉表示](#lane-vision-series)
 
 <a id="part-vision-2"></a>
 
@@ -11088,7 +12993,7 @@ BLIP 结合图文对比、图文匹配与描述生成。它还让描述器补写
 
 ##### № 425　交错图文与门控跨注意力
 
-**2022**　·　Flamingo Perceiver Resampler Cross-attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/flamingo)
+**2022**　·　Flamingo Perceiver Resampler Cross-attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/flamingo)
 
 **语言模型怎样边读说明，边查看多张示例图？**
 
@@ -11100,13 +13005,15 @@ Flamingo 将视觉特征重采样成固定数量的表示，在冻结的语言�
 
 **资料**　[479](#ref-flamingo)
 
-**关联**　[视觉指令微调](#node-llava) · [查询变换器](#node-qformer)
+**关联**　[视觉指令微调](#node-llava) · [查询变换器](#node-qformer) · [潜变量查询与信息瓶颈](#node-perceiver)
+
+**延伸**　[领域史 · 多模态学习](#field-multimodal)
 
 <a id="node-qformer"></a>
 
 ##### № 426　查询变换器
 
-**2023**　·　BLIP-2 Q-Former Learnable queries　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/qformer)
+**2023**　·　BLIP-2 Q-Former Learnable queries　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/qformer)
 
 **冻结两座已经训练好的大网络，中间怎样搭桥？**
 
@@ -11118,15 +13025,15 @@ BLIP-2 用一组可学习查询向量从视觉编码器提取紧凑信息，先�
 
 **资料**　[480](#ref-blip2)
 
-**关联**　[描述生成与数据净化](#node-blip) · [交错图文与门控跨注意力](#node-flamingo)
+**关联**　[描述生成与数据净化](#node-blip) · [交错图文与门控跨注意力](#node-flamingo) · [潜变量查询与信息瓶颈](#node-perceiver)
 
-**延伸**　[看见、检索与生成图像](#compare-modal-fusion) · [谱系 · 视觉表示](#lane-vision-series)
+**延伸**　[领域史 · 多模态学习](#field-multimodal) · [看见、检索与生成图像](#compare-modal-fusion) · [谱系 · 视觉表示](#lane-vision-series)
 
 <a id="node-llava"></a>
 
 ##### № 427　视觉指令微调
 
-**2023**　·　LLaVA Visual instruction tuning Projection　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/llava)
+**2023**　·　LLaVA Visual instruction tuning Projection　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/llava)
 
 **图文能匹配以后，怎样继续教模型围绕图片问答？**
 
@@ -11140,7 +13047,7 @@ BLIP-2 用一组可学习查询向量从视觉编码器提取紧凑信息，先�
 
 **关联**　[交错图文与门控跨注意力](#node-flamingo) · [无独立编码器的多模态输入](#node-earlyfusion) · [对比式图文预训练](#node-clip) · [有监督微调](#node-sft)
 
-**延伸**　[看见、检索与生成图像](#compare-modal-fusion) · [谱系 · 视觉表示](#lane-vision-series)
+**延伸**　[领域史 · 多模态学习](#field-multimodal) · [看见、检索与生成图像](#compare-modal-fusion) · [谱系 · 视觉表示](#lane-vision-series)
 
 **Agent 册**　[LLaVA 视觉指令微调](https://binary-1024.github.io/agent-evolution/#node/llava)
 
@@ -11148,7 +13055,7 @@ BLIP-2 用一组可学习查询向量从视觉编码器提取紧凑信息，先�
 
 ##### № 428　无独立编码器的多模态输入
 
-**2026**　·　Encoder-free Early fusion Gemma 4 12B　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/earlyfusion)
+**2026**　·　Encoder-free Early fusion Gemma 4 12B　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/earlyfusion)
 
 **输入图像和声音一定要先经过两座专门网络吗？**
 
@@ -11162,7 +13069,7 @@ Gemma 4 12B 的模型卡描述把图像块和音频波形片段映射进共享�
 
 **关联**　[视觉指令微调](#node-llava) · [研究成果到设备规格](#node-gemma) · [理解与生成共享主干](#node-janus)
 
-**延伸**　[谱系 · Gemma](#lane-gemma-series)
+**延伸**　[领域史 · 多模态学习](#field-multimodal) · [谱系 · Gemma](#lane-gemma-series)
 
 <a id="part-vision-3"></a>
 
@@ -11188,7 +13095,7 @@ Gemma 4 12B 的模型卡描述把图像块和音频波形片段映射进共享�
 
 ##### № 429　视觉定位与指代表达
 
-**2023**　·　Visual grounding Referring expressions Bounding box　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ground)
+**2023**　·　Visual grounding Referring expressions Bounding box　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ground)
 
 **“左边第二只杯子”怎样落实到画面里的对象？**
 
@@ -11200,15 +13107,15 @@ Gemma 4 12B 的模型卡描述把图像块和音频波形片段映射进共享�
 
 **资料**　[484](#ref-qvl) · [485](#ref-qvl25) · [132](#ref-sam2)
 
-**关联**　[物体检测](#node-detect) · [文档理解与光学压缩](#node-doc) · [屏幕理解与计算机操作](#node-computer) · [对比式图文预训练](#node-clip) · [视觉语言动作模型](#node-rt2)
+**关联**　[物体检测](#node-detect) · [文档理解与光学压缩](#node-doc) · [屏幕理解与计算机操作](#node-computer) · [开放词汇检测与短语定位](#node-opendet) · [对比式图文预训练](#node-clip) · [视觉语言动作模型](#node-rt2)
 
-**延伸**　[从看图到动手](#tour-see-and-act) · [看见、检索与生成图像](#compare-modal-fusion) · [谱系 · 千问专项](#lane-qwen-tasks)
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 多模态学习](#field-multimodal) · [领域史 · 视频理解与生成](#field-video) · [从看图到动手](#tour-see-and-act) · [看见、检索与生成图像](#compare-modal-fusion) · [谱系 · 千问专项](#lane-qwen-tasks)
 
 <a id="node-dynamicres"></a>
 
 ##### № 430　动态分辨率与多轴位置
 
-**2024**　·　Dynamic resolution Multimodal RoPE M-RoPE　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dynamicres)
+**2024**　·　Dynamic resolution Multimodal RoPE M-RoPE　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dynamicres)
 
 **一张小图标和一页密密麻麻的报表，应该占同样多的词元吗？**
 
@@ -11222,13 +13129,13 @@ Gemma 4 12B 的模型卡描述把图像块和音频波形片段映射进共享�
 
 **关联**　[三维高斯泼溅](#node-splat) · [视觉主干与思考档位](#node-step) · [视觉 Transformer](#node-vit) · [对比式图文预训练](#node-clip)
 
-**延伸**　[从看图到动手](#tour-see-and-act) · [看见、检索与生成图像](#compare-modal-fusion) · [一张图要读多少步](#lab-patches) · [谱系 · 千问专项](#lane-qwen-tasks)
+**延伸**　[领域史 · 多模态学习](#field-multimodal) · [领域史 · 视频理解与生成](#field-video) · [从看图到动手](#tour-see-and-act) · [看见、检索与生成图像](#compare-modal-fusion) · [一张图要读多少步](#lab-patches) · [谱系 · 千问专项](#lane-qwen-tasks)
 
 <a id="node-doc"></a>
 
 ##### № 431　文档理解与光学压缩
 
-**2021**　·　OCR-free Donut DeepSeek-OCR Document parsing　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/doc)
+**2021**　·　OCR-free Donut DeepSeek-OCR Document parsing　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/doc)
 
 **把一页表格全部转成纯文字，为什么有时丢掉了答案？**
 
@@ -11242,11 +13149,13 @@ Gemma 4 12B 的模型卡描述把图像块和音频波形片段映射进共享�
 
 **关联**　[按页面视觉检索](#node-colpali) · [视觉定位与指代表达](#node-ground)
 
+**延伸**　[领域史 · 多模态学习](#field-multimodal) · [领域史 · 视频理解与生成](#field-video)
+
 <a id="node-colpali"></a>
 
 ##### № 432　按页面视觉检索
 
-**2024**　·　ColPali Patch embeddings Late interaction　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/colpali)
+**2024**　·　ColPali Patch embeddings Late interaction　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/colpali)
 
 **查询一张图表，必须先把图片完整读成文字吗？**
 
@@ -11260,13 +13169,13 @@ Gemma 4 12B 的模型卡描述把图像块和音频波形片段映射进共享�
 
 **关联**　[文档理解与光学压缩](#node-doc) · [跨模态向量检索](#node-multiencode)
 
-**延伸**　[看见、检索与生成图像](#compare-modal-fusion)
+**延伸**　[领域史 · 多模态学习](#field-multimodal) · [领域史 · 视频理解与生成](#field-video) · [看见、检索与生成图像](#compare-modal-fusion)
 
 <a id="node-videotime"></a>
 
 ##### № 433　视频抽帧与时间定位
 
-**2024**　·　Temporal grounding Frame sampling Video-MME　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/videotime)
+**2024**　·　Temporal grounding Frame sampling Video-MME　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/videotime)
 
 **视频问答为什么需要时间戳？**
 
@@ -11278,15 +13187,15 @@ Gemma 4 12B 的模型卡描述把图像块和音频波形片段映射进共享�
 
 **资料**　[492](#ref-vlbench) · [487](#ref-qvl3)
 
-**关联**　[主动视频检索与复看](#node-agentvideo) · [时空块与视频压缩](#node-spacetime) · [从语言条件到镜头约束](#node-seedance)
+**关联**　[主动视频检索与复看](#node-agentvideo) · [时空块与视频压缩](#node-spacetime) · [从语言条件到镜头约束](#node-seedance) · [快慢双速率网络](#node-slowfast)
 
-**延伸**　[一张图要读多少步](#lab-patches)
+**延伸**　[领域史 · 多模态学习](#field-multimodal) · [领域史 · 视频理解与生成](#field-video) · [一张图要读多少步](#lab-patches) · [那一秒拍到了吗](#lab-sample-event)
 
 <a id="node-agentvideo"></a>
 
 ##### № 434　主动视频检索与复看
 
-**2026**　·　Agentic video understanding Adaptive sampling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/agentvideo)
+**2026**　·　Agentic video understanding Adaptive sampling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/agentvideo)
 
 **问两小时录像里的一个动作，要逐帧精读全片吗？**
 
@@ -11299,6 +13208,8 @@ Gemma 4 12B 的模型卡描述把图像块和音频波形片段映射进共享�
 **资料**　[493](#ref-agentvideo) · [492](#ref-vlbench)
 
 **关联**　[视频抽帧与时间定位](#node-videotime) · [检索交互强化学习](#node-searchr1)
+
+**延伸**　[领域史 · 多模态学习](#field-multimodal) · [领域史 · 视频理解与生成](#field-video) · [那一秒拍到了吗](#lab-sample-event)
 
 [返回总目录](#contents)
 
@@ -11346,7 +13257,7 @@ Gemma 4 12B 的模型卡描述把图像块和音频波形片段映射进共享�
 
 ##### № 435　离散图像词元生成
 
-**2021**　·　DALL·E dVAE Autoregressive text-to-image　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dalle)
+**2021**　·　DALL·E dVAE Autoregressive text-to-image　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dalle)
 
 **怎样把“画一只蓝茶壶”变成下一个词元预测？**
 
@@ -11360,13 +13271,13 @@ Gemma 4 12B 的模型卡描述把图像块和音频波形片段映射进共享�
 
 **关联**　[理解与生成共享主干](#node-janus) · [向量量化编码](#node-vq)
 
-**延伸**　[谱系 · 图像合成](#lane-image-series)
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [谱系 · 图像合成](#lane-image-series)
 
 <a id="node-ldm"></a>
 
 ##### № 436　潜在扩散与稳定扩散
 
-**2021**　·　LDM Latent Diffusion Stable Diffusion　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ldm)
+**2021**　·　LDM Latent Diffusion Stable Diffusion　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ldm)
 
 **每次都在高清像素上去噪，算力够用吗？**
 
@@ -11378,15 +13289,15 @@ Gemma 4 12B 的模型卡描述把图像块和音频波形片段映射进共享�
 
 **资料**　[495](#ref-sd)
 
-**关联**　[语义分割与 U-Net](#node-unet) · [变分自动编码器](#node-vae) · [扩散的前向过程与时间反演](#node-diffuse)
+**关联**　[语义分割与 U-Net](#node-unet) · [交叉注意力与提示编辑](#node-promptedit) · [变分自动编码器](#node-vae) · [扩散的前向过程与时间反演](#node-diffuse)
 
-**延伸**　[从噪声到一幅画](#tour-pixels) · [看见、检索与生成图像](#compare-modal-fusion) · [谱系 · 图像合成](#lane-image-series)
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 基础模型与系统工程](#field-engineering) · [从噪声到一幅画](#tour-pixels) · [看见、检索与生成图像](#compare-modal-fusion) · [谱系 · 图像合成](#lane-image-series)
 
 <a id="node-dit"></a>
 
 ##### № 437　扩散 Transformer
 
-**2022**　·　DiT Diffusion Transformer adaLN　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dit)
+**2022**　·　DiT Diffusion Transformer adaLN　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dit)
 
 **扩散模型只能用 U-Net 去噪吗？**
 
@@ -11400,13 +13311,13 @@ DiT 把带噪的潜在图切成小块，用 Transformer 在块之间交换信息
 
 **关联**　[Transformer 架构](#node-transformer) · [校正流与多模态扩散主干](#node-rectified) · [去噪扩散概率模型](#node-ddpm)
 
-**延伸**　[看见、检索与生成图像](#compare-modal-fusion) · [谱系 · 图像合成](#lane-image-series)
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [看见、检索与生成图像](#compare-modal-fusion) · [谱系 · 图像合成](#lane-image-series)
 
 <a id="node-rectified"></a>
 
 ##### № 438　校正流与多模态扩散主干
 
-**2022**　·　Rectified flow MMDiT Stable Diffusion 3　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rectified)
+**2022**　·　Rectified flow MMDiT Stable Diffusion 3　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rectified)
 
 **能让噪声到图像的生成路径更直接吗？**
 
@@ -11420,13 +13331,13 @@ DiT 把带噪的潜在图切成小块，用 Transformer 在块之间交换信息
 
 **关联**　[流匹配与校正流](#node-flowmatch) · [扩散 Transformer](#node-dit)
 
-**延伸**　[生成模型的几种练法](#compare-make-images) · [谱系 · 图像合成](#lane-image-series)
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [生成模型的几种练法](#compare-make-images) · [谱系 · 图像合成](#lane-image-series)
 
 <a id="node-janus"></a>
 
 ##### № 439　理解与生成共享主干
 
-**2025**　·　Janus-Pro Unified multimodal generation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/janus)
+**2025**　·　Janus-Pro Unified multimodal generation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/janus)
 
 **同一套模型能否既描述图片，又按描述生成图？**
 
@@ -11440,7 +13351,7 @@ Janus 系列把适合理解的视觉编码和适合生成的图像编码分开�
 
 **关联**　[离散图像词元生成](#node-dalle) · [无独立编码器的多模态输入](#node-earlyfusion)
 
-**延伸**　[看见、检索与生成图像](#compare-modal-fusion) · [谱系 · 图像合成](#lane-image-series)
+**延伸**　[领域史 · 多模态学习](#field-multimodal) · [领域史 · 图像生成与编辑](#field-images) · [看见、检索与生成图像](#compare-modal-fusion) · [谱系 · 图像合成](#lane-image-series)
 
 <a id="part-image-2"></a>
 
@@ -11466,7 +13377,7 @@ Janus 系列把适合理解的视觉编码和适合生成的图像编码分开�
 
 ##### № 440　无分类器引导
 
-**2022**　·　CFG Classifier-free guidance Guidance scale　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/cfg)
+**2022**　·　CFG Classifier-free guidance Guidance scale　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/cfg)
 
 **为什么提高引导强度，画面可能更贴题却更生硬？**
 
@@ -11480,13 +13391,13 @@ Janus 系列把适合理解的视觉编码和适合生成的图像编码分开�
 
 **关联**　[隐式扩散采样](#node-ddim) · [结构条件网络](#node-controlnet)
 
-**延伸**　[从噪声到一幅画](#tour-pixels)
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [从噪声到一幅画](#tour-pixels)
 
 <a id="node-controlnet"></a>
 
 ##### № 441　结构条件网络
 
-**2023**　·　ControlNet Edges Depth Pose　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/controlnet)
+**2023**　·　ControlNet Edges Depth Pose　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/controlnet)
 
 **怎样要求生成结果沿用已有草图的轮廓？**
 
@@ -11498,15 +13409,15 @@ Janus 系列把适合理解的视觉编码和适合生成的图像编码分开�
 
 **资料**　[499](#ref-controlnet)
 
-**关联**　[主体定制](#node-dreambooth) · [无分类器引导](#node-cfg) · [局部重绘与图生图](#node-inpaint)
+**关联**　[主体定制](#node-dreambooth) · [图像提示适配器](#node-ipadapter) · [无分类器引导](#node-cfg) · [局部重绘与图生图](#node-inpaint)
 
-**延伸**　[从噪声到一幅画](#tour-pixels)
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [从噪声到一幅画](#tour-pixels)
 
 <a id="node-inpaint"></a>
 
 ##### № 442　局部重绘与图生图
 
-**跨期**　·　Inpainting Mask Img2img Denoising strength　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/inpaint)
+**跨期**　·　Inpainting Mask Img2img Denoising strength　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/inpaint)
 
 **给定一张原图，怎样决定保留多少、重画多少？**
 
@@ -11518,15 +13429,15 @@ Janus 系列把适合理解的视觉编码和适合生成的图像编码分开�
 
 **资料**　[500](#ref-fit) · [501](#ref-flimg)
 
-**关联**　[可提示分割](#node-sam) · [结构条件网络](#node-controlnet) · [视频扩散与时序建模](#node-videodiff)
+**关联**　[可提示分割](#node-sam) · [邻域采样与纹理合成](#node-texture) · [结构条件网络](#node-controlnet) · [视频扩散与时序建模](#node-videodiff)
 
-**延伸**　[从噪声到一幅画](#tour-pixels)
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [交汇 · 只把这把伞换成黄色](#cross-umbrella) · [从噪声到一幅画](#tour-pixels)
 
 <a id="node-dreambooth"></a>
 
 ##### № 443　主体定制
 
-**2022**　·　DreamBooth Subject-driven generation Prior preservation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dreambooth)
+**2022**　·　DreamBooth Subject-driven generation Prior preservation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dreambooth)
 
 **怎样在新场景里保留某件物品的独特外观？**
 
@@ -11540,11 +13451,13 @@ Janus 系列把适合理解的视觉编码和适合生成的图像编码分开�
 
 **关联**　[结构条件网络](#node-controlnet) · [风格调制](#node-stylegan)
 
+**延伸**　[领域史 · 图像生成与编辑](#field-images)
+
 <a id="node-lcm"></a>
 
 ##### № 444　一致性模型与少步生成
 
-**2023**　·　Consistency models LCM Latent Consistency Models　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/lcm)
+**2023**　·　Consistency models LCM Latent Consistency Models　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/lcm)
 
 **能否从去噪路径中途直接估计终点？**
 
@@ -11557,6 +13470,8 @@ Janus 系列把适合理解的视觉编码和适合生成的图像编码分开�
 **资料**　[503](#ref-consistency) · [504](#ref-lcm)
 
 **关联**　[隐式扩散采样](#node-ddim) · [知识蒸馏与软标签](#node-kd)
+
+**延伸**　[领域史 · 图像生成与编辑](#field-images)
 
 <a id="part-image-3"></a>
 
@@ -11582,7 +13497,7 @@ Janus 系列把适合理解的视觉编码和适合生成的图像编码分开�
 
 ##### № 445　视频扩散与时序建模
 
-**2022**　·　Video Diffusion Models Stable Video Diffusion　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/videodiff)
+**2022**　·　Video Diffusion Models Stable Video Diffusion　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/videodiff)
 
 **给每一帧使用同一段提示，为什么播放起来还会闪烁？**
 
@@ -11594,15 +13509,15 @@ Janus 系列把适合理解的视觉编码和适合生成的图像编码分开�
 
 **资料**　[505](#ref-videodiff) · [506](#ref-svdvideo)
 
-**关联**　[时空块与视频压缩](#node-spacetime) · [局部重绘与图生图](#node-inpaint)
+**关联**　[时空块与视频压缩](#node-spacetime) · [从图像先验学习运动](#node-videoldm) · [局部重绘与图生图](#node-inpaint)
 
-**延伸**　[从噪声到一幅画](#tour-pixels) · [谱系 · 视频生成](#lane-video-series)
+**延伸**　[领域史 · 视频理解与生成](#field-video) · [领域史 · 仿真与世界模型](#field-worlds) · [从噪声到一幅画](#tour-pixels) · [谱系 · 视频生成](#lane-video-series)
 
 <a id="node-spacetime"></a>
 
 ##### № 446　时空块与视频压缩
 
-**2024**　·　Spacetime patches 3D VAE Sora CogVideoX Wan　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/spacetime)
+**2024**　·　Spacetime patches 3D VAE Sora CogVideoX Wan　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/spacetime)
 
 **数百帧高清视频，怎样放进同一套生成网络？**
 
@@ -11616,13 +13531,13 @@ Janus 系列把适合理解的视觉编码和适合生成的图像编码分开�
 
 **关联**　[视频扩散与时序建模](#node-videodiff) · [从语言条件到镜头约束](#node-seedance) · [视频抽帧与时间定位](#node-videotime)
 
-**延伸**　[谱系 · 视频生成](#lane-video-series)
+**延伸**　[领域史 · 视频理解与生成](#field-video) · [领域史 · 仿真与世界模型](#field-worlds) · [谱系 · 视频生成](#lane-video-series)
 
 <a id="node-nerf"></a>
 
 ##### № 447　神经辐射场
 
-**2020**　·　NeRF Neural Radiance Fields Novel view synthesis　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/nerf)
+**2020**　·　NeRF Neural Radiance Fields Novel view synthesis　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/nerf)
 
 **只有从几个角度拍的照片，怎样看见两个机位之间的样子？**
 
@@ -11634,13 +13549,15 @@ Janus 系列把适合理解的视觉编码和适合生成的图像编码分开�
 
 **资料**　[510](#ref-nerf)
 
-**关联**　[三维高斯泼溅](#node-splat) · [可交互视频世界](#node-interactive)
+**关联**　[三维高斯泼溅](#node-splat) · [可交互视频世界](#node-interactive) · [针孔相机与投影](#node-pinhole) · [符号距离场与隐式表面](#node-sdf)
+
+**延伸**　[领域史 · 视频理解与生成](#field-video) · [领域史 · 三维视觉与空间智能](#field-spatial)
 
 <a id="node-splat"></a>
 
 ##### № 448　三维高斯泼溅
 
-**2023**　·　3D Gaussian Splatting 3DGS　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/splat)
+**2023**　·　3D Gaussian Splatting 3DGS　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/splat)
 
 **能否不用每条光线反复询问一个大网络，就画出新视角？**
 
@@ -11654,11 +13571,13 @@ Janus 系列把适合理解的视觉编码和适合生成的图像编码分开�
 
 **关联**　[神经辐射场](#node-nerf) · [动态分辨率与多轴位置](#node-dynamicres)
 
+**延伸**　[领域史 · 视频理解与生成](#field-video) · [领域史 · 三维视觉与空间智能](#field-spatial)
+
 <a id="node-interactive"></a>
 
 ##### № 449　可交互视频世界
 
-**2025**　·　Genie 3 Genie 4 Interactive world simulation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/interactive)
+**2025**　·　Genie 3 Genie 4 Interactive world simulation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/interactive)
 
 **随时改变动作时，预先生成一条视频为什么不够？**
 
@@ -11670,9 +13589,9 @@ Janus 系列把适合理解的视觉编码和适合生成的图像编码分开�
 
 **资料**　[248](#ref-genie3) · [512](#ref-genie4)
 
-**关联**　[可交互生成环境](#node-genie) · [神经辐射场](#node-nerf) · [动作条件下的潜在预测](#node-vjepa)
+**关联**　[可交互生成环境](#node-genie) · [神经辐射场](#node-nerf) · [物理常识与视频检验](#node-videophy) · [动作条件下的潜在预测](#node-vjepa)
 
-**延伸**　[从棋盘到世界模型](#tour-real-or-learned) · [谱系 · 可交互世界](#lane-world-series)
+**延伸**　[领域史 · 视频理解与生成](#field-video) · [领域史 · 仿真与世界模型](#field-worlds) · [交汇 · 影片里的球会按指令转向吗](#cross-screen) · [从棋盘到世界模型](#tour-real-or-learned) · [谱系 · 可交互世界](#lane-world-series)
 
 [返回总目录](#contents)
 
@@ -11720,7 +13639,7 @@ Janus 系列把适合理解的视觉编码和适合生成的图像编码分开�
 
 ##### № 450　流式转导器
 
-**2012**　·　RNN-T Recurrent Neural Network Transducer ASR　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rnnt)
+**2012**　·　RNN-T Recurrent Neural Network Transducer ASR　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rnnt)
 
 **说话还没结束，字幕怎样逐渐出现？**
 
@@ -11732,15 +13651,15 @@ Janus 系列把适合理解的视觉编码和适合生成的图像编码分开�
 
 **资料**　[513](#ref-trans)
 
-**关联**　[连接时序分类](#node-ctc) · [掩蔽语音对比学习](#node-wav2vec)
+**关联**　[卷积增强的语音编码器](#node-conformer) · [连接时序分类](#node-ctc) · [掩蔽语音对比学习](#node-wav2vec)
 
-**延伸**　[语音助手怎样接上话](#tour-hear)
+**延伸**　[领域史 · 语音与听觉](#field-audio) · [语音助手怎样接上话](#tour-hear)
 
 <a id="node-wav2vec"></a>
 
 ##### № 451　掩蔽语音对比学习
 
-**2020**　·　wav2vec 2.0 Self-supervised speech　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/wav2vec)
+**2020**　·　wav2vec 2.0 Self-supervised speech　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/wav2vec)
 
 **只有海量录音、几乎没有逐字稿，能先学点什么？**
 
@@ -11754,13 +13673,13 @@ Janus 系列把适合理解的视觉编码和适合生成的图像编码分开�
 
 **关联**　[流式转导器](#node-rnnt) · [聚类伪标签与视听表示](#node-hubert)
 
-**延伸**　[语音助手怎样接上话](#tour-hear) · [谱系 · 语音与实时交互](#lane-speech-series)
+**延伸**　[领域史 · 语音与听觉](#field-audio) · [语音助手怎样接上话](#tour-hear) · [谱系 · 语音与实时交互](#lane-speech-series)
 
 <a id="node-hubert"></a>
 
 ##### № 452　聚类伪标签与视听表示
 
-**2021**　·　HuBERT AV-HuBERT Masked unit prediction　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/hubert)
+**2021**　·　HuBERT AV-HuBERT Masked unit prediction　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/hubert)
 
 **不知道每段声音属于哪个音素，能不能先给它临时编号？**
 
@@ -11772,15 +13691,15 @@ Janus 系列把适合理解的视觉编码和适合生成的图像编码分开�
 
 **资料**　[515](#ref-hubert) · [516](#ref-avlm)
 
-**关联**　[掩蔽语音对比学习](#node-wav2vec) · [弱监督多任务语音识别](#node-whisper)
+**关联**　[视听冲突与麦格克效应](#node-mcgurk) · [掩蔽语音对比学习](#node-wav2vec) · [弱监督多任务语音识别](#node-whisper)
 
-**延伸**　[语音助手怎样接上话](#tour-hear) · [谱系 · 语音与实时交互](#lane-speech-series)
+**延伸**　[领域史 · 语音与听觉](#field-audio) · [语音助手怎样接上话](#tour-hear) · [谱系 · 语音与实时交互](#lane-speech-series)
 
 <a id="node-whisper"></a>
 
 ##### № 453　弱监督多任务语音识别
 
-**2022**　·　Whisper Multilingual ASR Speech translation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/whisper)
+**2022**　·　Whisper Multilingual ASR Speech translation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/whisper)
 
 **转写、识别语言和翻译能共用一套模型吗？**
 
@@ -11794,7 +13713,7 @@ Whisper 使用大规模配有文字的音频学习多任务序列到序列映射
 
 **关联**　[多语种语音互译](#node-seamless) · [聚类伪标签与视听表示](#node-hubert) · [文字转语音与声码器](#node-tts)
 
-**延伸**　[语音助手怎样接上话](#tour-hear) · [谱系 · 语音与实时交互](#lane-speech-series)
+**延伸**　[领域史 · 语音与听觉](#field-audio) · [语音助手怎样接上话](#tour-hear) · [谱系 · 语音与实时交互](#lane-speech-series)
 
 <a id="part-audio-2"></a>
 
@@ -11820,7 +13739,7 @@ Whisper 使用大规模配有文字的音频学习多任务序列到序列映射
 
 ##### № 454　波形自回归生成
 
-**2016**　·　WaveNet Causal dilated convolutions Vocoder　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/wavenet)
+**2016**　·　WaveNet Causal dilated convolutions Vocoder　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/wavenet)
 
 **能否让网络直接预测扬声器下一刻要播放的波形？**
 
@@ -11834,11 +13753,13 @@ WaveNet 用因果空洞卷积扩大可见的历史范围，按过去的采样值
 
 **关联**　[文字转语音与声码器](#node-tts) · [因果语言建模](#node-clm)
 
+**延伸**　[领域史 · 语音与听觉](#field-audio)
+
 <a id="node-tts"></a>
 
 ##### № 455　文字转语音与声码器
 
-**2017**　·　TTS Tacotron Spectrogram VITS　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/tts)
+**2017**　·　TTS Tacotron Spectrogram VITS　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/tts)
 
 **写下“重来一次”，机器怎样决定读音、轻重和长度？**
 
@@ -11850,15 +13771,15 @@ WaveNet 用因果空洞卷积扩大可见的历史范围，按过去的采样值
 
 **资料**　[519](#ref-spect) · [520](#ref-vits)
 
-**关联**　[波形自回归生成](#node-wavenet) · [弱监督多任务语音识别](#node-whisper) · [神经音频编解码器](#node-codec)
+**关联**　[波形自回归生成](#node-wavenet) · [声谱图与短时分析](#node-spectro) · [弱监督多任务语音识别](#node-whisper) · [神经音频编解码器](#node-codec)
 
-**延伸**　[语音助手怎样接上话](#tour-hear)
+**延伸**　[领域史 · 语音与听觉](#field-audio) · [语音助手怎样接上话](#tour-hear)
 
 <a id="node-codec"></a>
 
 ##### № 456　神经音频编解码器
 
-**2021**　·　SoundStream EnCodec RVQ Residual vector quantization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/codec)
+**2021**　·　SoundStream EnCodec RVQ Residual vector quantization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/codec)
 
 **怎样把高频率波形压成少量离散编号？**
 
@@ -11872,13 +13793,13 @@ WaveNet 用因果空洞卷积扩大可见的历史范围，按过去的采样值
 
 **关联**　[向量量化编码](#node-vq) · [文字转语音与声码器](#node-tts) · [分层音频语言模型](#node-audiolm)
 
-**延伸**　[语音助手怎样接上话](#tour-hear)
+**延伸**　[领域史 · 语音与听觉](#field-audio) · [语音助手怎样接上话](#tour-hear)
 
 <a id="node-audiolm"></a>
 
 ##### № 457　分层音频语言模型
 
-**2022**　·　AudioLM Semantic tokens Acoustic tokens　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/audiolm)
+**2022**　·　AudioLM Semantic tokens Acoustic tokens　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/audiolm)
 
 **用文字模型的办法预测声音，需要先转成文字吗？**
 
@@ -11892,7 +13813,7 @@ AudioLM 将语音自监督模型提供的较高层单元与神经编解码器提
 
 **关联**　[神经音频编解码器](#node-codec) · [并行语流建模](#node-moshi)
 
-**延伸**　[语音助手怎样接上话](#tour-hear)
+**延伸**　[领域史 · 语音与听觉](#field-audio) · [语音助手怎样接上话](#tour-hear)
 
 <a id="part-audio-3"></a>
 
@@ -11918,7 +13839,7 @@ AudioLM 将语音自监督模型提供的较高层单元与神经编解码器提
 
 ##### № 458　多语种语音互译
 
-**2023**　·　SeamlessM4T Speech-to-speech translation Simultaneous translation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/seamless)
+**2023**　·　SeamlessM4T Speech-to-speech translation Simultaneous translation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/seamless)
 
 **口译员为什么有时要等到句尾才开口？**
 
@@ -11930,15 +13851,15 @@ AudioLM 将语音自监督模型提供的较高层单元与神经编解码器提
 
 **资料**　[524](#ref-seamless) · [525](#ref-gtrans)
 
-**关联**　[弱监督多任务语音识别](#node-whisper) · [多语共享与语言迁移](#node-multilingual)
+**关联**　[弱监督多任务语音识别](#node-whisper) · [多语共享与语言迁移](#node-multilingual) · [低资源与多向翻译](#node-lowresource)
 
-**延伸**　[谱系 · 语音与实时交互](#lane-speech-series)
+**延伸**　[领域史 · 语音与听觉](#field-audio) · [领域史 · 多模态学习](#field-multimodal) · [交汇 · 别把“不”翻译晚了](#cross-meeting) · [谱系 · 语音与实时交互](#lane-speech-series)
 
 <a id="node-moshi"></a>
 
 ##### № 459　并行语流建模
 
-**2024**　·　Moshi Full-duplex spoken dialogue Inner monologue　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/moshi)
+**2024**　·　Moshi Full-duplex spoken dialogue Inner monologue　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/moshi)
 
 **对话必须严格轮流说完整句吗？**
 
@@ -11952,13 +13873,13 @@ Moshi 分开表示用户和系统的声音流，在共享时间轴上并行建�
 
 **关联**　[分层音频语言模型](#node-audiolm) · [视听全双工与话轮管理](#node-duplex)
 
-**延伸**　[语音助手怎样接上话](#tour-hear) · [谱系 · 语音与实时交互](#lane-speech-series)
+**延伸**　[领域史 · 语音与听觉](#field-audio) · [领域史 · 多模态学习](#field-multimodal) · [语音助手怎样接上话](#tour-hear) · [谱系 · 语音与实时交互](#lane-speech-series)
 
 <a id="node-omni"></a>
 
 ##### № 460　思考与发声分工
 
-**2025**　·　Qwen2.5-Omni Qwen3-Omni Thinker-Talker　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/omni)
+**2025**　·　Qwen2.5-Omni Qwen3-Omni Thinker-Talker　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/omni)
 
 **模型怎样既处理画面和声音，又尽快把回答说出来？**
 
@@ -11972,13 +13893,13 @@ Qwen-Omni 系列公开的 Thinker-Talker 架构让理解与文字内容生成、
 
 **关联**　[视听全双工与话轮管理](#node-duplex) · [从读图到全模态与编程](#node-qwenbranch) · [原生跨模态与交互延迟](#node-gpt4o)
 
-**延伸**　[谱系 · 千问专项](#lane-qwen-tasks)
+**延伸**　[领域史 · 语音与听觉](#field-audio) · [领域史 · 多模态学习](#field-multimodal) · [谱系 · 千问专项](#lane-qwen-tasks)
 
 <a id="node-duplex"></a>
 
 ##### № 461　视听全双工与话轮管理
 
-**2026**　·　Full-duplex video Barge-in Turn taking Backchannel　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/duplex)
+**2026**　·　Full-duplex video Barge-in Turn taking Backchannel　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/duplex)
 
 **说话时画面变了，助手能否即时调整？**
 
@@ -11990,9 +13911,9 @@ Qwen-Omni 系列公开的 Thinker-Talker 架构让理解与文字内容生成、
 
 **资料**　[529](#ref-gemduo) · [530](#ref-olive)
 
-**关联**　[思考与发声分工](#node-omni) · [并行语流建模](#node-moshi)
+**关联**　[思考与发声分工](#node-omni) · [说话人分段与重叠检测](#node-diarization) · [并行语流建模](#node-moshi)
 
-**延伸**　[语音助手怎样接上话](#tour-hear) · [谱系 · 语音与实时交互](#lane-speech-series)
+**延伸**　[领域史 · 语音与听觉](#field-audio) · [领域史 · 多模态学习](#field-multimodal) · [领域史 · 认知、人机协作与治理](#field-people) · [交汇 · 别把“不”翻译晚了](#cross-meeting) · [语音助手怎样接上话](#tour-hear) · [谱系 · 语音与实时交互](#lane-speech-series)
 
 [返回总目录](#contents)
 
@@ -12040,7 +13961,7 @@ Qwen-Omni 系列公开的 Thinker-Talker 架构让理解与文字内容生成、
 
 ##### № 462　动作离散化与操作策略
 
-**2022**　·　RT-1 Robotics Transformer Action tokenization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rt1)
+**2022**　·　RT-1 Robotics Transformer Action tokenization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rt1)
 
 **能用预测词元的网络预测机械臂的运动吗？**
 
@@ -12054,7 +13975,7 @@ RT-1 将多帧图像与文字指令结合，把平移、旋转、夹爪等控制
 
 **关联**　[视觉语言动作模型](#node-rt2) · [词元、词表与特殊符号](#node-token)
 
-**延伸**　[谱系 · 机器人行动](#lane-robot-series)
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [谱系 · 机器人行动](#lane-robot-series)
 
 **Agent 册**　[RT-1 机器人策略](https://binary-1024.github.io/agent-evolution/#node/rt1)
 
@@ -12062,7 +13983,7 @@ RT-1 将多帧图像与文字指令结合，把平移、旋转、夹爪等控制
 
 ##### № 463　视觉语言动作模型
 
-**2023**　·　VLA RT-2 Vision-Language-Action　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rt2)
+**2023**　·　VLA RT-2 Vision-Language-Action　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rt2)
 
 **互联网上学到的词义怎样帮机器人选对物品？**
 
@@ -12074,9 +13995,9 @@ RT-2 把机器人动作编码成可预测符号，将视觉语言训练和真实
 
 **资料**　[532](#ref-rt2)
 
-**关联**　[动作离散化与操作策略](#node-rt1) · [视觉定位与指代表达](#node-ground) · [跨本体示范数据](#node-openx)
+**关联**　[动作离散化与操作策略](#node-rt1) · [对比式图文预训练](#node-clip) · [实机评测与恢复能力](#node-robotcheck) · [视觉定位与指代表达](#node-ground) · [跨本体示范数据](#node-openx)
 
-**延伸**　[从看图到动手](#tour-see-and-act) · [谱系 · 机器人行动](#lane-robot-series)
+**延伸**　[领域史 · 多模态学习](#field-multimodal) · [领域史 · 具身智能与机器人](#field-embodied) · [交汇 · 把红杯递给我](#cross-cup) · [第一次读人工智能](#tour-first-ai) · [从看图到动手](#tour-see-and-act) · [谱系 · 机器人行动](#lane-robot-series)
 
 **Agent 册**　[RT-2 与 VLA](https://binary-1024.github.io/agent-evolution/#node/rt2)
 
@@ -12084,7 +14005,7 @@ RT-2 把机器人动作编码成可预测符号，将视觉语言训练和真实
 
 ##### № 464　跨本体示范数据
 
-**2023**　·　Open X-Embodiment RT-X Cross-embodiment　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/openx)
+**2023**　·　Open X-Embodiment RT-X Cross-embodiment　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/openx)
 
 **不同机械臂的经验如何放进一个训练集？**
 
@@ -12096,9 +14017,9 @@ RT-2 把机器人动作编码成可预测符号，将视觉语言训练和真实
 
 **资料**　[533](#ref-rtx)
 
-**关联**　[开放动作基座与适配](#node-openvla) · [视觉语言动作模型](#node-rt2) · [动作分块与时间集成](#node-act)
+**关联**　[开放动作基座与适配](#node-openvla) · [多场景机器人示范](#node-droid) · [视觉语言动作模型](#node-rt2) · [动作分块与时间集成](#node-act)
 
-**延伸**　[从看图到动手](#tour-see-and-act) · [谱系 · 机器人行动](#lane-robot-series)
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [从看图到动手](#tour-see-and-act) · [谱系 · 机器人行动](#lane-robot-series)
 
 **Agent 册**　[Open X-Embodiment 与 RT-X](https://binary-1024.github.io/agent-evolution/#node/rtx)
 
@@ -12106,7 +14027,7 @@ RT-2 把机器人动作编码成可预测符号，将视觉语言训练和真实
 
 ##### № 465　开放动作基座与适配
 
-**2024**　·　OpenVLA Fine-tuning for manipulation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/openvla)
+**2024**　·　OpenVLA Fine-tuning for manipulation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/openvla)
 
 **拿到通用操作策略后，怎样适配自家相机和桌面？**
 
@@ -12120,7 +14041,7 @@ OpenVLA 将视觉特征与语言模型结合，在大量机器人示范上学习
 
 **关联**　[跨本体示范数据](#node-openx) · [低秩适配](#node-lora) · [理解与动作双系统](#node-groot)
 
-**延伸**　[谱系 · 机器人行动](#lane-robot-series)
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [谱系 · 机器人行动](#lane-robot-series)
 
 **Agent 册**　[OpenVLA 开放视觉动作模型](https://binary-1024.github.io/agent-evolution/#node/openvla)
 
@@ -12148,7 +14069,7 @@ OpenVLA 将视觉特征与语言模型结合，在大量机器人示范上学习
 
 ##### № 466　动作分块与时间集成
 
-**2023**　·　ACT Action Chunking with Transformers ALOHA　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/act)
+**2023**　·　ACT Action Chunking with Transformers ALOHA　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/act)
 
 **精细操作为什么要一次预测一段动作？**
 
@@ -12162,13 +14083,13 @@ ACT 学习从当前观察生成一小段连续动作，并可在时间上融合�
 
 **关联**　[时间抽象与选项](#node-options) · [动作扩散策略](#node-diffpolicy) · [跨本体示范数据](#node-openx) · [从仿真到现实](#node-simreal)
 
-**延伸**　[从看图到动手](#tour-see-and-act)
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [从看图到动手](#tour-see-and-act)
 
 <a id="node-diffpolicy"></a>
 
 ##### № 467　动作扩散策略
 
-**2023**　·　Diffusion Policy Receding horizon control　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/diffpolicy)
+**2023**　·　Diffusion Policy Receding horizon control　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/diffpolicy)
 
 **扩散可以直接生成动作，而不只生成图片吗？**
 
@@ -12180,13 +14101,15 @@ ACT 学习从当前观察生成一小段连续动作，并可在时间上融合�
 
 **资料**　[535](#ref-dp)
 
-**关联**　[流匹配动作专家](#node-pizero) · [动作分块与时间集成](#node-act)
+**关联**　[流匹配动作专家](#node-pizero) · [动作分块与时间集成](#node-act) · [模型预测控制](#node-mpc) · [位置与力混合控制](#node-hybridforce) · [多场景机器人示范](#node-droid)
+
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [走近、抓稳、再放手](#tour-closed-loop)
 
 <a id="node-pizero"></a>
 
 ##### № 468　流匹配动作专家
 
-**2024**　·　π₀ π0.5 Vision-language-action flow model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/pizero)
+**2024**　·　π₀ π0.5 Vision-language-action flow model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pizero)
 
 **怎样让语言模型的语义能力指导高频连续动作？**
 
@@ -12200,7 +14123,7 @@ ACT 学习从当前观察生成一小段连续动作，并可在时间上融合�
 
 **关联**　[动作扩散策略](#node-diffpolicy) · [流匹配与校正流](#node-flowmatch)
 
-**延伸**　[谱系 · 机器人行动](#lane-robot-series)
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [谱系 · 机器人行动](#lane-robot-series)
 
 **Agent 册**　[π0 连续动作流匹配](https://binary-1024.github.io/agent-evolution/#node/pi0)
 
@@ -12208,7 +14131,7 @@ ACT 学习从当前观察生成一小段连续动作，并可在时间上融合�
 
 ##### № 469　理解与动作双系统
 
-**2025**　·　GR00T N1 Dual-system VLA Humanoid　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/groot)
+**2025**　·　GR00T N1 Dual-system VLA Humanoid　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/groot)
 
 **机器人要一边理解长指令，一边实时连续运动，是否需要两个节奏？**
 
@@ -12221,6 +14144,8 @@ GR00T N1 的视觉语言模块解释环境和指令，扩散 Transformer 模块�
 **资料**　[538](#ref-gr00t)
 
 **关联**　[具身推理与技能编排](#node-embodiedplan) · [开放动作基座与适配](#node-openvla)
+
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied)
 
 <a id="part-physical-3"></a>
 
@@ -12246,7 +14171,7 @@ GR00T N1 的视觉语言模块解释环境和指令，扩散 Transformer 模块�
 
 ##### № 470　从仿真到现实
 
-**2017**　·　Sim-to-real Domain randomization Reality gap　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/simreal)
+**2017**　·　Sim-to-real Domain randomization Reality gap　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/simreal)
 
 **模拟器里的桌子和真实桌子颜色不同，机器人还能认出来吗？**
 
@@ -12258,15 +14183,15 @@ GR00T N1 的视觉语言模块解释环境和指令，扩散 Transformer 模块�
 
 **资料**　[539](#ref-simgap)
 
-**关联**　[动作分块与时间集成](#node-act) · [实机评测与恢复能力](#node-robotcheck)
+**关联**　[鲁棒抓取与合成监督](#node-dexnet) · [并行物理环境](#node-isaacgym) · [动作分块与时间集成](#node-act) · [实机评测与恢复能力](#node-robotcheck)
 
-**延伸**　[从看图到动手](#tour-see-and-act)
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 强化学习](#field-rl) · [从看图到动手](#tour-see-and-act)
 
 <a id="node-vjepa"></a>
 
 ##### № 471　动作条件下的潜在预测
 
-**2025**　·　V-JEPA 2 Action-conditioned world model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/vjepa)
+**2025**　·　V-JEPA 2 Action-conditioned world model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/vjepa)
 
 **能不生成整段未来视频，就比较不同动作的后果吗？**
 
@@ -12278,15 +14203,15 @@ GR00T N1 的视觉语言模块解释环境和指令，扩散 Transformer 模块�
 
 **资料**　[246](#ref-vjepa)
 
-**关联**　[联合嵌入预测](#node-jepa) · [Dreamer 与潜空间想象](#node-dreamer) · [可交互视频世界](#node-interactive)
+**关联**　[联合嵌入预测](#node-jepa) · [面向控制的潜在轨迹优化](#node-tdmpc) · [Dreamer 与潜空间想象](#node-dreamer) · [可交互视频世界](#node-interactive)
 
-**延伸**　[从棋盘到世界模型](#tour-real-or-learned) · [谱系 · 可交互世界](#lane-world-series)
+**延伸**　[领域史 · 视频理解与生成](#field-video) · [领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 具身智能与机器人](#field-embodied) · [从棋盘到世界模型](#tour-real-or-learned) · [预测、规划、控制与监督](#compare-predict-act) · [谱系 · 可交互世界](#lane-world-series)
 
 <a id="node-embodiedplan"></a>
 
 ##### № 472　具身推理与技能编排
 
-**2025**　·　Embodied reasoning Gemini Robotics ER 2 Task orchestration　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/embodiedplan)
+**2025**　·　Embodied reasoning Gemini Robotics ER 2 Task orchestration　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/embodiedplan)
 
 **会理解“先擦桌子再摆餐具”的大模型应该直接控制电机吗？**
 
@@ -12298,9 +14223,9 @@ GR00T N1 的视觉语言模块解释环境和指令，扩散 Transformer 模块�
 
 **资料**　[540](#ref-grob) · [541](#ref-robotplan)
 
-**关联**　[理解与动作双系统](#node-groot) · [实机评测与恢复能力](#node-robotcheck)
+**关联**　[理解与动作双系统](#node-groot) · [实机评测与恢复能力](#node-robotcheck) · [语言规划与技能可行性](#node-saycan)
 
-**延伸**　[谱系 · 机器人行动](#lane-robot-series)
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 搜索、规划与决策](#field-planning) · [谱系 · 机器人行动](#lane-robot-series)
 
 **Agent 册**　[Gemini Robotics 1.5](https://binary-1024.github.io/agent-evolution/#node/gemrobot)
 
@@ -12308,7 +14233,7 @@ GR00T N1 的视觉语言模块解释环境和指令，扩散 Transformer 模块�
 
 ##### № 473　实机评测与恢复能力
 
-**2026**　·　Physical evaluation Intervention rate Recovery Gemini Robotics 2.5　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/robotcheck)
+**2026**　·　Physical evaluation Intervention rate Recovery Gemini Robotics 2.5　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/robotcheck)
 
 **演示里十个步骤一气呵成，怎样看出它能否重复工作？**
 
@@ -12320,9 +14245,9 @@ GR00T N1 的视觉语言模块解释环境和指令，扩散 Transformer 模块�
 
 **资料**　[542](#ref-gemgo) · [541](#ref-robotplan)
 
-**关联**　[具身推理与技能编排](#node-embodiedplan) · [从仿真到现实](#node-simreal)
+**关联**　[具身推理与技能编排](#node-embodiedplan) · [交互式家务与状态验收](#node-behaviorbench) · [视觉语言动作模型](#node-rt2) · [多场景机器人示范](#node-droid) · [从仿真到现实](#node-simreal)
 
-**延伸**　[从看图到动手](#tour-see-and-act) · [谱系 · 机器人行动](#lane-robot-series)
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 评测、解释与验证](#field-evaluation) · [交汇 · 把红杯递给我](#cross-cup) · [第一次读人工智能](#tour-first-ai) · [走近、抓稳、再放手](#tour-closed-loop) · [从看图到动手](#tour-see-and-act) · [预测、规划、控制与监督](#compare-predict-act) · [谱系 · 机器人行动](#lane-robot-series)
 
 [返回总目录](#contents)
 
@@ -12370,7 +14295,7 @@ GR00T N1 的视觉语言模块解释环境和指令，扩散 Transformer 模块�
 
 ##### № 474　代码与自然语言联合表示
 
-**2020**　·　CodeBERT Code search NL–PL　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/codebert)
+**2020**　·　CodeBERT Code search NL–PL　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/codebert)
 
 **输入“找出统计每周销量的函数”，代码里却没写中文，怎样查找？**
 
@@ -12384,11 +14309,13 @@ GR00T N1 的视觉语言模块解释环境和指令，扩散 Transformer 模块�
 
 **关联**　[中间填空训练](#node-fim) · [从规格到程序](#node-codex)
 
+**延伸**　[领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 科学发现与预测](#field-science)
+
 <a id="node-codex"></a>
 
 ##### № 475　从规格到程序
 
-**2021**　·　Codex Code Llama StarCoder Code LLM　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/codex)
+**2021**　·　Codex Code Llama StarCoder Code LLM　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/codex)
 
 **代码补全怎样从“接着写”变成“按规格实现”？**
 
@@ -12402,7 +14329,7 @@ GR00T N1 的视觉语言模块解释环境和指令，扩散 Transformer 模块�
 
 **关联**　[代码与自然语言联合表示](#node-codebert) · [函数实现与隐藏测试](#node-humaneval)
 
-**延伸**　[模型给出了发现，然后呢](#tour-science-evidence)
+**延伸**　[领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 科学发现与预测](#field-science) · [模型给出了发现，然后呢](#tour-science-evidence)
 
 **Agent 册**　[Codex 代码模型](https://binary-1024.github.io/agent-evolution/#node/code21)
 
@@ -12410,7 +14337,7 @@ GR00T N1 的视觉语言模块解释环境和指令，扩散 Transformer 模块�
 
 ##### № 476　中间填空训练
 
-**2022**　·　FIM Fill-in-the-middle Prefix suffix middle　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/fim)
+**2022**　·　FIM Fill-in-the-middle Prefix suffix middle　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/fim)
 
 **光标后已经有代码，只看前文怎样知道该填什么？**
 
@@ -12424,11 +14351,13 @@ GR00T N1 的视觉语言模块解释环境和指令，扩散 Transformer 模块�
 
 **关联**　[代码与自然语言联合表示](#node-codebert) · [去噪序列到序列](#node-bart)
 
+**延伸**　[领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 科学发现与预测](#field-science)
+
 <a id="node-alphacode"></a>
 
 ##### № 477　候选程序筛选与聚类
 
-**2022**　·　AlphaCode Program synthesis Execution filtering　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/alphacode)
+**2022**　·　AlphaCode Program synthesis Execution filtering　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/alphacode)
 
 **生成上千份程序，怎样挑出行为不同的几份？**
 
@@ -12442,13 +14371,13 @@ GR00T N1 的视觉语言模块解释环境和指令，扩散 Transformer 模块�
 
 **关联**　[多次采样择优](#node-bestn) · [至少一次成功](#node-passk)
 
-**延伸**　[谱系 · 程序搜索](#lane-program-series)
+**延伸**　[领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 科学发现与预测](#field-science) · [谱系 · 程序搜索](#lane-program-series)
 
 <a id="node-evolve"></a>
 
 ##### № 478　程序进化与自动评价
 
-**2024**　·　FunSearch AlphaEvolve Evolutionary search　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/evolve)
+**2024**　·　FunSearch AlphaEvolve Evolutionary search　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/evolve)
 
 **程序不只要正确，还想更快更省，怎样让模型持续提出改法？**
 
@@ -12460,9 +14389,9 @@ GR00T N1 的视觉语言模块解释环境和指令，扩散 Transformer 模块�
 
 **资料**　[549](#ref-funsearch) · [550](#ref-evolve) · [551](#ref-axe)
 
-**关联**　[至少一次成功](#node-passk) · [形式语言与证明检查](#node-lean)
+**关联**　[遗传编程](#node-gpcode) · [搜索中的独立验收](#node-holdoutprog) · [至少一次成功](#node-passk) · [形式语言与证明检查](#node-lean)
 
-**延伸**　[模型给出了发现，然后呢](#tour-science-evidence) · [谱系 · 程序搜索](#lane-program-series)
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 进化计算与群体智能](#field-evolution) · [领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 科学发现与预测](#field-science) · [交汇 · 会过测试的程序真的更快吗](#cross-benchtest) · [模型给出了发现，然后呢](#tour-science-evidence) · [谱系 · 程序搜索](#lane-program-series)
 
 **Agent 册**　[AlphaEvolve 进化搜索](https://binary-1024.github.io/agent-evolution/#node/evolve)
 
@@ -12490,7 +14419,7 @@ GR00T N1 的视觉语言模块解释环境和指令，扩散 Transformer 模块�
 
 ##### № 479　形式语言与证明检查
 
-**跨期**　·　Lean 4 Type theory Kernel Proof assistant　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/lean)
+**跨期**　·　Lean 4 Type theory Kernel Proof assistant　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/lean)
 
 **一万行证明，读者怎么知道某一行没有偷偷多用假设？**
 
@@ -12502,15 +14431,15 @@ GR00T N1 的视觉语言模块解释环境和指令，扩散 Transformer 模块�
 
 **资料**　[552](#ref-lean)
 
-**关联**　[子目标分解与证明模型](#node-prover) · [符号主义、规则与搜索](#node-symbolic) · [程序进化与自动评价](#node-evolve) · [形式环境中的证明搜索](#node-alphaproof)
+**关联**　[子目标分解与证明模型](#node-prover) · [符号主义、规则与搜索](#node-symbolic) · [命题可满足性与理论求解](#node-smt) · [自动形式化与语义核对](#node-autoformal) · [形式化数学库](#node-mathlib) · [程序进化与自动评价](#node-evolve) · [形式环境中的证明搜索](#node-alphaproof)
 
-**延伸**　[模型给出了发现，然后呢](#tour-science-evidence)
+**延伸**　[领域史 · 符号推理与知识](#field-logic) · [领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 科学发现与预测](#field-science) · [模型给出了发现，然后呢](#tour-science-evidence)
 
 <a id="node-geometry"></a>
 
 ##### № 480　神经符号几何推理
 
-**2024**　·　AlphaGeometry Auxiliary construction Symbolic deduction　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/geometry)
+**2024**　·　AlphaGeometry Auxiliary construction Symbolic deduction　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/geometry)
 
 **为什么几何题经常难在“添哪条辅助线”？**
 
@@ -12522,13 +14451,15 @@ GR00T N1 的视觉语言模块解释环境和指令，扩散 Transformer 模块�
 
 **资料**　[017](#ref-geom)
 
-**关联**　[符号主义、规则与搜索](#node-symbolic) · [子目标分解与证明模型](#node-prover)
+**关联**　[符号主义、规则与搜索](#node-symbolic) · [子目标分解与证明模型](#node-prover) · [神经谓词与概率逻辑](#node-neurosymbolic)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic) · [领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 科学发现与预测](#field-science)
 
 <a id="node-alphaproof"></a>
 
 ##### № 481　形式环境中的证明搜索
 
-**2024**　·　AlphaProof Lean Reinforcement learning for proof　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/alphaproof)
+**2024**　·　AlphaProof Lean Reinforcement learning for proof　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/alphaproof)
 
 **怎样让证明检查器既当阅卷人，又参与训练？**
 
@@ -12542,13 +14473,13 @@ GR00T N1 的视觉语言模块解释环境和指令，扩散 Transformer 模块�
 
 **关联**　[形式语言与证明检查](#node-lean) · [全球天气场预测](#node-graphcast)
 
-**延伸**　[模型给出了发现，然后呢](#tour-science-evidence)
+**延伸**　[领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 科学发现与预测](#field-science) · [模型给出了发现，然后呢](#tour-science-evidence)
 
 <a id="node-prover"></a>
 
 ##### № 482　子目标分解与证明模型
 
-**2025**　·　DeepSeek-Prover-V2 Subgoal decomposition　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/prover)
+**2025**　·　DeepSeek-Prover-V2 Subgoal decomposition　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/prover)
 
 **面对很长的形式证明，模型能否先提出几段可单独验证的引理？**
 
@@ -12560,7 +14491,9 @@ DeepSeek-Prover-V2 让较强模型分解问题并尝试解决子目标，把整�
 
 **资料**　[554](#ref-prover2) · [555](#ref-prover)
 
-**关联**　[神经符号几何推理](#node-geometry) · [形式语言与证明检查](#node-lean)
+**关联**　[神经符号几何推理](#node-geometry) · [形式语言与证明检查](#node-lean) · [跨系统形式证明评测](#node-minif2f)
+
+**延伸**　[领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 科学发现与预测](#field-science)
 
 <a id="part-science-3"></a>
 
@@ -12586,7 +14519,7 @@ DeepSeek-Prover-V2 让较强模型分解问题并尝试解决子目标，把整�
 
 ##### № 483　物理信息神经网络
 
-**2019**　·　PINN Physics-informed neural networks　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/pinn)
+**2019**　·　PINN Physics-informed neural networks　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pinn)
 
 **传感器很少，已知方程能否补充监督？**
 
@@ -12600,11 +14533,13 @@ DeepSeek-Prover-V2 让较强模型分解问题并尝试解决子目标，把整�
 
 **关联**　[神经算子](#node-fno) · [平方、绝对值与稳健损失](#node-regloss)
 
+**延伸**　[领域史 · 科学发现与预测](#field-science)
+
 <a id="node-fno"></a>
 
 ##### № 484　神经算子
 
-**2020**　·　FNO Fourier Neural Operator PDE surrogate　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/fno)
+**2020**　·　FNO Fourier Neural Operator PDE surrogate　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/fno)
 
 **参数变化一次就要重新求解一遍物理场吗？**
 
@@ -12616,13 +14551,15 @@ DeepSeek-Prover-V2 让较强模型分解问题并尝试解决子目标，把整�
 
 **资料**　[557](#ref-fno)
 
-**关联**　[物理信息神经网络](#node-pinn) · [全球天气场预测](#node-graphcast)
+**关联**　[物理信息神经网络](#node-pinn) · [全球天气场预测](#node-graphcast) · [谱域学习与全球预报](#node-fourcast)
+
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 科学发现与预测](#field-science)
 
 <a id="node-timeseries"></a>
 
 ##### № 485　时间序列基础模型
 
-**2024**　·　Chronos Time-series foundation model Forecasting　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/timeseries)
+**2024**　·　Chronos Time-series foundation model Forecasting　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/timeseries)
 
 **销量、负荷和温度的单位不同，怎样交给同一模型预测？**
 
@@ -12636,11 +14573,13 @@ Chronos 将序列缩放并量化到有限词表，利用语言模型架构预测
 
 **关联**　[概率天气与集合预报](#node-gencast) · [因果语言建模](#node-clm)
 
+**延伸**　[领域史 · 科学发现与预测](#field-science)
+
 <a id="node-graphcast"></a>
 
 ##### № 486　全球天气场预测
 
-**2023**　·　GraphCast Pangu-Weather Aurora Earth systems　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/graphcast)
+**2023**　·　GraphCast Pangu-Weather Aurora Earth systems　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/graphcast)
 
 **地球上的温度和风场，怎样一次预测大片区域的变化？**
 
@@ -12652,15 +14591,15 @@ GraphCast 在多尺度网格上用图网络传播信息，学习从过去的大�
 
 **资料**　[559](#ref-gcast) · [560](#ref-pangu) · [561](#ref-aurora)
 
-**关联**　[神经算子](#node-fno) · [形式环境中的证明搜索](#node-alphaproof) · [概率天气与集合预报](#node-gencast)
+**关联**　[神经算子](#node-fno) · [数值与神经混合气候模型](#node-neuralgcm) · [统一天气预报对照](#node-weatherbench) · [形式环境中的证明搜索](#node-alphaproof) · [概率天气与集合预报](#node-gencast)
 
-**延伸**　[模型给出了发现，然后呢](#tour-science-evidence) · [谱系 · 天气预报](#lane-weather-series)
+**延伸**　[领域史 · 科学发现与预测](#field-science) · [模型给出了发现，然后呢](#tour-science-evidence) · [谱系 · 天气预报](#lane-weather-series)
 
 <a id="node-gencast"></a>
 
 ##### № 487　概率天气与集合预报
 
-**2025**　·　GenCast Ensemble forecasting WeatherNext 3　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gencast)
+**2025**　·　GenCast Ensemble forecasting WeatherNext 3　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gencast)
 
 **为什么要同时预报几十个不同的明天？**
 
@@ -12672,15 +14611,15 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 **资料**　[562](#ref-gencast) · [563](#ref-w3)
 
-**关联**　[时间序列基础模型](#node-timeseries) · [全球天气场预测](#node-graphcast) · [概率预报的平方误差](#node-brier)
+**关联**　[时间序列基础模型](#node-timeseries) · [连续概率预报评分](#node-crps) · [全球天气场预测](#node-graphcast) · [概率预报的平方误差](#node-brier)
 
-**延伸**　[模型给出了发现，然后呢](#tour-science-evidence) · [谱系 · 天气预报](#lane-weather-series)
+**延伸**　[领域史 · 科学发现与预测](#field-science) · [交汇 · 明天下雨八成，要停赛吗](#cross-rain) · [模型给出了发现，然后呢](#tour-science-evidence) · [预报太有把握了吗](#lab-weather) · [谱系 · 天气预报](#lane-weather-series)
 
 <a id="node-discovery"></a>
 
 ##### № 488　候选发现与独立观测
 
-**2026**　·　AI-assisted discovery Astronomical archives Hypothesis testing　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/discovery)
+**2026**　·　AI-assisted discovery Astronomical archives Hypothesis testing　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/discovery)
 
 **在历史观测里找出一处异常，距离确认科学发现还有几步？**
 
@@ -12692,9 +14631,9 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 **资料**　[564](#ref-astro)
 
-**关联**　[外部核验与纠错净收益](#node-verification) · [概率预报的平方误差](#node-brier)
+**关联**　[外部核验与纠错净收益](#node-verification) · [凌星信号与候选筛选](#node-kepler) · [概率预报的平方误差](#node-brier)
 
-**延伸**　[模型给出了发现，然后呢](#tour-science-evidence)
+**延伸**　[领域史 · 科学发现与预测](#field-science) · [模型给出了发现，然后呢](#tour-science-evidence)
 
 [返回总目录](#contents)
 
@@ -12760,7 +14699,7 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 ##### № 489　贪心解码
 
-**跨期**　·　Greedy decoding Argmax Deterministic generation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/greedy)
+**跨期**　·　Greedy decoding Argmax Deterministic generation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/greedy)
 
 **为什么生成器会错过一条更可能的完整答案？**
 
@@ -12774,13 +14713,13 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 **关联**　[对比搜索](#node-contrastive) · [采样温度](#node-temperature) · [按概率抽样](#node-sample) · [束搜索与长度归一化](#node-beam)
 
-**延伸**　[同一句话为何每次不同](#tour-sampling-guide)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [同一句话为何每次不同](#tour-sampling-guide)
 
 <a id="node-beam"></a>
 
 ##### № 490　束搜索与长度归一化
 
-**2016**　·　Beam search Beam width Length penalty　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/beam)
+**2016**　·　Beam search Beam width Length penalty　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/beam)
 
 **把次优开头多留一会儿，能否找到更好的译文？**
 
@@ -12794,13 +14733,13 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 **关联**　[贪心解码](#node-greedy) · [语法约束解码](#node-grammar)
 
-**延伸**　[同一句话为何每次不同](#tour-sampling-guide)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [同一句话为何每次不同](#tour-sampling-guide)
 
 <a id="node-sample"></a>
 
 ##### № 491　按概率抽样
 
-**跨期**　·　Multinomial sampling Random seed Categorical sampling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/sample)
+**跨期**　·　Multinomial sampling Random seed Categorical sampling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/sample)
 
 **模型写出第一名以外的词，是否说明它出了故障？**
 
@@ -12814,13 +14753,13 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 **关联**　[重复惩罚与禁用片段](#node-repeatpen) · [推测解码与接受校正](#node-spec) · [生成文本水印](#node-watermark) · [Softmax 与对数分数](#node-softmax) · [停止条件与输出预算](#node-stop) · [相对概率门槛](#node-minp) · [贪心解码](#node-greedy)
 
-**延伸**　[一句话怎样变成回答](#tour-next-token) · [同一句话为何每次不同](#tour-sampling-guide) · [下一个词选谁](#lab-sampling)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [一句话怎样变成回答](#tour-next-token) · [同一句话为何每次不同](#tour-sampling-guide) · [下一个词选谁](#lab-sampling)
 
 <a id="node-stop"></a>
 
 ##### № 492　停止条件与输出预算
 
-**跨期**　·　EOS Stop strings Max new tokens Finish reason　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/stop)
+**跨期**　·　EOS Stop strings Max new tokens Finish reason　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/stop)
 
 **一段答案为什么有时停在半句话？**
 
@@ -12834,7 +14773,7 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 **关联**　[结构化输出与模式校验](#node-structured) · [按概率抽样](#node-sample)
 
-**延伸**　[一句话怎样变成回答](#tour-next-token)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [一句话怎样变成回答](#tour-next-token)
 
 <a id="part-decode-2"></a>
 
@@ -12860,7 +14799,7 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 ##### № 493　采样温度
 
-**跨期**　·　Temperature Logits Softmax temperature　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/temperature)
+**跨期**　·　Temperature Logits Softmax temperature　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/temperature)
 
 **为什么同一排候选不换顺序，也能突然更敢冒险？**
 
@@ -12874,13 +14813,13 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 **关联**　[贪心解码](#node-greedy) · [语言模型输出头](#node-lmhead) · [保留前 K 项](#node-topk)
 
-**延伸**　[同一句话为何每次不同](#tour-sampling-guide) · [下一个词选谁](#lab-sampling)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [同一句话为何每次不同](#tour-sampling-guide) · [下一个词选谁](#lab-sampling)
 
 <a id="node-topk"></a>
 
 ##### № 494　保留前 K 项
 
-**跨期**　·　Top-k sampling Truncation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/topk)
+**跨期**　·　Top-k sampling Truncation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/topk)
 
 **想限制每次抽样可选的词有多少，最直接怎么办？**
 
@@ -12894,13 +14833,13 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 **关联**　[采样温度](#node-temperature) · [核采样](#node-topp)
 
-**延伸**　[同一句话为何每次不同](#tour-sampling-guide) · [下一个词选谁](#lab-sampling)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [同一句话为何每次不同](#tour-sampling-guide) · [下一个词选谁](#lab-sampling)
 
 <a id="node-topp"></a>
 
 ##### № 495　核采样
 
-**2019**　·　Top-p Nucleus sampling Cumulative probability　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/topp)
+**2019**　·　Top-p Nucleus sampling Cumulative probability　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/topp)
 
 **怎样让候选数量随模型的犹豫程度改变？**
 
@@ -12914,13 +14853,13 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 **关联**　[保留前 K 项](#node-topk) · [相对概率门槛](#node-minp)
 
-**延伸**　[同一句话为何每次不同](#tour-sampling-guide) · [下一个词选谁](#lab-sampling)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [同一句话为何每次不同](#tour-sampling-guide) · [下一个词选谁](#lab-sampling)
 
 <a id="node-minp"></a>
 
 ##### № 496　相对概率门槛
 
-**2024**　·　Min-p sampling Relative threshold　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/minp)
+**2024**　·　Min-p sampling Relative threshold　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/minp)
 
 **当第一名很突出时，能否更果断地丢掉尾部候选？**
 
@@ -12934,7 +14873,7 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 **关联**　[核采样](#node-topp) · [按概率抽样](#node-sample)
 
-**延伸**　[同一句话为何每次不同](#tour-sampling-guide) · [下一个词选谁](#lab-sampling)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [同一句话为何每次不同](#tour-sampling-guide) · [下一个词选谁](#lab-sampling)
 
 <a id="part-decode-3"></a>
 
@@ -12960,7 +14899,7 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 ##### № 497　重复惩罚与禁用片段
 
-**跨期**　·　Repetition penalty No-repeat n-gram Presence penalty　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/repeatpen)
+**跨期**　·　Repetition penalty No-repeat n-gram Presence penalty　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/repeatpen)
 
 **怎样阻止模型把上一句再说十遍？**
 
@@ -12974,11 +14913,13 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 **关联**　[对比搜索](#node-contrastive) · [按概率抽样](#node-sample)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-contrastive"></a>
 
 ##### № 498　对比搜索
 
-**2022**　·　Contrastive search SimCTG Degeneration penalty　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/contrastive)
+**2022**　·　Contrastive search SimCTG Degeneration penalty　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/contrastive)
 
 **能否既偏向合理词，又避免绕回刚说过的内容？**
 
@@ -12992,11 +14933,13 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 **关联**　[重复惩罚与禁用片段](#node-repeatpen) · [贪心解码](#node-greedy)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-grammar"></a>
 
 ##### № 499　语法约束解码
 
-**2023**　·　Grammar-constrained decoding FSM CFG Outlines XGrammar　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/grammar)
+**2023**　·　Grammar-constrained decoding FSM CFG Outlines XGrammar　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/grammar)
 
 **生成 JSON 时，能否在漏掉引号之前就阻止无效选择？**
 
@@ -13008,15 +14951,15 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 **资料**　[571](#ref-outlines) · [572](#ref-xgrammar)
 
-**关联**　[可检查的指令约束](#node-ifeval) · [束搜索与长度归一化](#node-beam) · [结构化输出与模式校验](#node-structured)
+**关联**　[可检查的指令约束](#node-ifeval) · [短语结构与形式文法](#node-cfgsyntax) · [束搜索与长度归一化](#node-beam) · [结构化输出与模式校验](#node-structured)
 
-**延伸**　[同一句话为何每次不同](#tour-sampling-guide)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 符号推理与知识](#field-logic) · [领域史 · 基础模型与系统工程](#field-engineering) · [同一句话为何每次不同](#tour-sampling-guide)
 
 <a id="node-structured"></a>
 
 ##### № 500　结构化输出与模式校验
 
-**2024**　·　Structured Outputs JSON Schema Validation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/structured)
+**2024**　·　Structured Outputs JSON Schema Validation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/structured)
 
 **得到合法 JSON，数据就一定能用吗？**
 
@@ -13030,7 +14973,7 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 **关联**　[停止条件与输出预算](#node-stop) · [语法约束解码](#node-grammar)
 
-**延伸**　[同一句话为何每次不同](#tour-sampling-guide)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 符号推理与知识](#field-logic) · [领域史 · 基础模型与系统工程](#field-engineering) · [同一句话为何每次不同](#tour-sampling-guide)
 
 **Agent 册**　[Structured Outputs 结构化输出](https://binary-1024.github.io/agent-evolution/#node/strict)
 
@@ -13080,7 +15023,7 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 ##### № 501　预填充
 
-**跨期**　·　Prefill Prompt processing Context phase　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/prefill)
+**跨期**　·　Prefill Prompt processing Context phase　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/prefill)
 
 **为什么发送一大份报告后，第一行答案要等一阵？**
 
@@ -13094,13 +15037,13 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 **关联**　[长历史的不同读法](#node-minimax) · [端侧运行与分层卸载](#node-edge) · [键值缓存](#node-kv)
 
-**延伸**　[本地运行要多大显存](#tour-local-llm)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [本地运行要多大显存](#tour-local-llm)
 
 <a id="node-decodephase"></a>
 
 ##### № 502　逐步解码与带宽
 
-**跨期**　·　Decode phase Autoregressive inference Memory bound　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/decodephase)
+**跨期**　·　Decode phase Autoregressive inference Memory bound　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/decodephase)
 
 **为什么生成一千个新词元比读一千个已有词元更难并行？**
 
@@ -13114,13 +15057,13 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 **关联**　[历史键值量化](#node-kivi) · [首词、间隔与有效吞吐](#node-latency)
 
-**延伸**　[本地运行要多大显存](#tour-local-llm)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [本地运行要多大显存](#tour-local-llm)
 
 <a id="node-kv"></a>
 
 ##### № 503　键值缓存
 
-**跨期**　·　KV cache Past key values Incremental decoding　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/kv)
+**跨期**　·　KV cache Past key values Incremental decoding　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/kv)
 
 **模型为什么能接着写，却不用把前面整段逐层重算？**
 
@@ -13134,7 +15077,7 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 **关联**　[跨段记忆](#node-txl) · [分页注意力](#node-paged) · [上下文工程与工作集](#node-context) · [查询、键和值](#node-qkv) · [预填充](#node-prefill) · [历史键值量化](#node-kivi)
 
-**延伸**　[本地运行要多大显存](#tour-local-llm) · [记忆到底放在哪](#compare-which-memory) · [历史记录占多少显存](#lab-kv)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [本地运行要多大显存](#tour-local-llm) · [记忆到底放在哪](#compare-which-memory) · [历史记录占多少显存](#lab-kv)
 
 **Agent 册**　[PagedAttention 与 KV 缓存](https://binary-1024.github.io/agent-evolution/#node/kv)
 
@@ -13142,7 +15085,7 @@ GenCast 用条件生成模型采样多条可能的大气演变轨迹，通过集
 
 ##### № 504　首词、间隔与有效吞吐
 
-**跨期**　·　TTFT ITL TPOT E2E Goodput P99　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/latency)
+**跨期**　·　TTFT ITL TPOT E2E Goodput P99　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/latency)
 
 **广告写着每秒一百词元，自己为什么等了十秒？**
 
@@ -13156,7 +15099,7 @@ TTFT 从请求发出量到首个返回词元。ITL 记录相邻词元间隔，TP
 
 **关联**　[预填充与解码分离](#node-pd) · [每份合格结果的总成本](#node-cost) · [逐步解码与带宽](#node-decodephase)
 
-**延伸**　[本地运行要多大显存](#tour-local-llm) · [选模型看哪一本账](#compare-buy-or-build)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [本地运行要多大显存](#tour-local-llm) · [选模型看哪一本账](#compare-buy-or-build)
 
 <a id="part-serve-2"></a>
 
@@ -13182,7 +15125,7 @@ TTFT 从请求发出量到首个返回词元。ITL 记录相邻词元间隔，TP
 
 ##### № 505　连续批处理
 
-**2022**　·　Continuous batching Orca Iteration-level scheduling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/batching)
+**2022**　·　Continuous batching Orca Iteration-level scheduling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/batching)
 
 **同一批里有一份回答提前写完，空位必须一直等吗？**
 
@@ -13196,11 +15139,13 @@ TTFT 从请求发出量到首个返回词元。ITL 记录相邻词元间隔，TP
 
 **关联**　[分页注意力](#node-paged) · [分块预填充](#node-chunkprefill)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-paged"></a>
 
 ##### № 506　分页注意力
 
-**2023**　·　PagedAttention vLLM KV blocks　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/paged)
+**2023**　·　PagedAttention vLLM KV blocks　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/paged)
 
 **未来回答长度未知，显存应该提前留多少？**
 
@@ -13214,7 +15159,7 @@ TTFT 从请求发出量到首个返回词元。ITL 记录相邻词元间隔，TP
 
 **关联**　[连续批处理](#node-batching) · [前缀缓存与基数树](#node-prefixcache) · [键值缓存](#node-kv)
 
-**延伸**　[加速的到底是哪一段](#compare-speed)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [加速的到底是哪一段](#compare-speed)
 
 **Agent 册**　[PagedAttention 与 KV 缓存](https://binary-1024.github.io/agent-evolution/#node/kv)
 
@@ -13222,7 +15167,7 @@ TTFT 从请求发出量到首个返回词元。ITL 记录相邻词元间隔，TP
 
 ##### № 507　前缀缓存与基数树
 
-**2023**　·　Automatic prefix caching APC RadixAttention SGLang　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/prefixcache)
+**2023**　·　Automatic prefix caching APC RadixAttention SGLang　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/prefixcache)
 
 **一百个问题引用同一份年报，需要重复读一百遍吗？**
 
@@ -13236,7 +15181,7 @@ TTFT 从请求发出量到首个返回词元。ITL 记录相邻词元间隔，TP
 
 **关联**　[分页注意力](#node-paged) · [缓存的经济账](#node-cacheeconomy)
 
-**延伸**　[记忆到底放在哪](#compare-which-memory) · [加速的到底是哪一段](#compare-speed)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [记忆到底放在哪](#compare-which-memory) · [加速的到底是哪一段](#compare-speed)
 
 **Agent 册**　[Prompt Caching 前缀复用](https://binary-1024.github.io/agent-evolution/#node/promptcache)
 
@@ -13244,7 +15189,7 @@ TTFT 从请求发出量到首个返回词元。ITL 记录相邻词元间隔，TP
 
 ##### № 508　分块预填充
 
-**2023**　·　Chunked prefill SARATHI Sarathi-Serve　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/chunkprefill)
+**2023**　·　Chunked prefill SARATHI Sarathi-Serve　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/chunkprefill)
 
 **长提示一次算完，为什么别人的输出突然停顿？**
 
@@ -13258,13 +15203,13 @@ TTFT 从请求发出量到首个返回词元。ITL 记录相邻词元间隔，TP
 
 **关联**　[预填充与解码分离](#node-pd) · [连续批处理](#node-batching)
 
-**延伸**　[加速的到底是哪一段](#compare-speed)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [加速的到底是哪一段](#compare-speed)
 
 <a id="node-pd"></a>
 
 ##### № 509　预填充与解码分离
 
-**2024**　·　PD disaggregation DistServe KV transfer　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/pd)
+**2024**　·　PD disaggregation DistServe KV transfer　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pd)
 
 **两段计算需求不同，能否交给两组机器？**
 
@@ -13278,7 +15223,7 @@ TTFT 从请求发出量到首个返回词元。ITL 记录相邻词元间隔，TP
 
 **关联**　[分块预填充](#node-chunkprefill) · [首词、间隔与有效吞吐](#node-latency)
 
-**延伸**　[加速的到底是哪一段](#compare-speed)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [加速的到底是哪一段](#compare-speed)
 
 <a id="part-serve-3"></a>
 
@@ -13304,7 +15249,7 @@ TTFT 从请求发出量到首个返回词元。ITL 记录相邻词元间隔，TP
 
 ##### № 510　推测解码与接受校正
 
-**2022**　·　Speculative decoding Draft and verify Rejection sampling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/spec)
+**2022**　·　Speculative decoding Draft and verify Rejection sampling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/spec)
 
 **由小模型先猜，会不会悄悄改变大模型的回答分布？**
 
@@ -13318,13 +15263,13 @@ TTFT 从请求发出量到首个返回词元。ITL 记录相邻词元间隔，TP
 
 **关联**　[多词元预测](#node-mtp) · [多头草稿与树形验证](#node-medusa) · [按概率抽样](#node-sample)
 
-**延伸**　[加速的到底是哪一段](#compare-speed) · [选模型看哪一本账](#compare-buy-or-build)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [加速的到底是哪一段](#compare-speed) · [选模型看哪一本账](#compare-buy-or-build)
 
 <a id="node-medusa"></a>
 
 ##### № 511　多头草稿与树形验证
 
-**2024**　·　Medusa Multiple decoding heads Tree attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/medusa)
+**2024**　·　Medusa Multiple decoding heads Tree attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/medusa)
 
 **能不能复用主模型内部表示，一次预测后面好几个位置？**
 
@@ -13338,11 +15283,13 @@ Medusa 附加多个预测头，为不同未来位置提出候选，再把组合�
 
 **关联**　[推测解码与接受校正](#node-spec) · [特征预测与多层草稿](#node-eagle)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-eagle"></a>
 
 ##### № 512　特征预测与多层草稿
 
-**2024**　·　EAGLE EAGLE-3 Feature-level drafting　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/eagle)
+**2024**　·　EAGLE EAGLE-3 Feature-level drafting　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/eagle)
 
 **只让小模型盲猜词元，会浪费主模型已经算出的信息吗？**
 
@@ -13356,13 +15303,13 @@ Medusa 附加多个预测头，为不同未来位置提出候选，再把组合�
 
 **关联**　[推测解码模块与验收](#node-dspark) · [多头草稿与树形验证](#node-medusa)
 
-**延伸**　[加速的到底是哪一段](#compare-speed)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [加速的到底是哪一段](#compare-speed)
 
 <a id="node-dspark"></a>
 
 ##### № 513　推测解码模块与验收
 
-**2026**　·　DeepSpec DSpark Draft acceptance length　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dspark)
+**2026**　·　DeepSpec DSpark Draft acceptance length　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dspark)
 
 **模型名称多了后缀，就代表基座重新训练过吗？**
 
@@ -13375,6 +15322,8 @@ DeepSeek 的 DSpark 模型卡明确说明是在同一检查点上附加推测解
 **资料**　[589](#ref-dspec) · [590](#ref-dspark)
 
 **关联**　[特征预测与多层草稿](#node-eagle) · [长上下文与能力整合](#node-deepseek4)
+
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
 
 [返回总目录](#contents)
 
@@ -13422,7 +15371,7 @@ DeepSeek 的 DSpark 模型卡明确说明是在同一检查点上附加推测解
 
 ##### № 514　仿射量化、尺度与零点
 
-**2017**　·　Affine quantization Scale Zero point Group size　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/quant)
+**2017**　·　Affine quantization Scale Zero point Group size　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/quant)
 
 **一个小数怎样存成几位整数，再大致还原？**
 
@@ -13436,13 +15385,13 @@ DeepSeek 的 DSpark 模型卡明确说明是在同一检查点上附加推测解
 
 **关联**　[量化基座上的低秩适配](#node-qlora) · [三值权重网络](#node-bitnet) · [参数规模与模型宽深](#node-parameters) · [模型容器与量化类型](#node-gguf)
 
-**延伸**　[本地运行要多大显存](#tour-local-llm) · [微调、蒸馏和量化](#compare-adapt-or-shrink) · [一颗离群值的代价](#lab-quant)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [本地运行要多大显存](#tour-local-llm) · [微调、蒸馏和量化](#compare-adapt-or-shrink) · [一颗离群值的代价](#lab-quant)
 
 <a id="node-ptq"></a>
 
 ##### № 515　训练后量化与校准
 
-**跨期**　·　PTQ Post-training quantization Calibration　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ptq)
+**跨期**　·　PTQ Post-training quantization Calibration　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ptq)
 
 **已经训练完的模型，还能在不重走全部训练的情况下缩小吗？**
 
@@ -13456,13 +15405,13 @@ DeepSeek 的 DSpark 模型卡明确说明是在同一检查点上附加推测解
 
 **关联**　[量化感知训练](#node-qat) · [逐层重建与误差补偿](#node-gptq)
 
-**延伸**　[微调、蒸馏和量化](#compare-adapt-or-shrink) · [一颗离群值的代价](#lab-quant)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [微调、蒸馏和量化](#compare-adapt-or-shrink) · [一颗离群值的代价](#lab-quant)
 
 <a id="node-qat"></a>
 
 ##### № 516　量化感知训练
 
-**2017**　·　QAT Fake quantization Straight-through estimator　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/qat)
+**2017**　·　QAT Fake quantization Straight-through estimator　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/qat)
 
 **如果模型一缩小就掉分，能否提前让它习惯低精度？**
 
@@ -13476,13 +15425,13 @@ DeepSeek 的 DSpark 模型卡明确说明是在同一检查点上附加推测解
 
 **关联**　[训练后量化与校准](#node-ptq) · [三值权重网络](#node-bitnet)
 
-**延伸**　[微调、蒸馏和量化](#compare-adapt-or-shrink)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [微调、蒸馏和量化](#compare-adapt-or-shrink)
 
 <a id="node-bitnet"></a>
 
 ##### № 517　三值权重网络
 
-**2024**　·　BitNet b1.58 Ternary weights　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bitnet)
+**2024**　·　BitNet b1.58 Ternary weights　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bitnet)
 
 **“1.58 位”怎么会不是整数？**
 
@@ -13495,6 +15444,8 @@ BitNet b1.58 在相关线性层使用 −1、0、1 三种权重状态。三种�
 **资料**　[597](#ref-bitnet)
 
 **关联**　[量化感知训练](#node-qat) · [仿射量化、尺度与零点](#node-quant)
+
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
 
 <a id="part-compress-2"></a>
 
@@ -13520,7 +15471,7 @@ BitNet b1.58 在相关线性层使用 −1、0、1 三种权重状态。三种�
 
 ##### № 518　逐层重建与误差补偿
 
-**2022**　·　GPTQ Approximate second-order quantization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gptq)
+**2022**　·　GPTQ Approximate second-order quantization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gptq)
 
 **一个权重舍入产生了误差，剩下权重能不能帮忙补一点？**
 
@@ -13534,11 +15485,13 @@ GPTQ 用校准输入近似衡量每层输出对权重变化的敏感性。分批
 
 **关联**　[激活感知权重量化](#node-awq) · [训练后量化与校准](#node-ptq)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-awq"></a>
 
 ##### № 519　激活感知权重量化
 
-**2023**　·　AWQ Activation-aware weight quantization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/awq)
+**2023**　·　AWQ Activation-aware weight quantization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/awq)
 
 **绝对值最大的权重，就是最值得保护的权重吗？**
 
@@ -13552,11 +15505,13 @@ GPTQ 用校准输入近似衡量每层输出对权重变化的敏感性。分批
 
 **关联**　[逐层重建与误差补偿](#node-gptq) · [激活异常值与混合精度](#node-outlier) · [一次性大模型剪枝](#node-wanda)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-outlier"></a>
 
 ##### № 520　激活异常值与混合精度
 
-**2022**　·　LLM.int8() Mixed-precision decomposition　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/outlier)
+**2022**　·　LLM.int8() Mixed-precision decomposition　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/outlier)
 
 **几列特别大的数，为什么会拖累其他列的八位精度？**
 
@@ -13570,13 +15525,13 @@ GPTQ 用校准输入近似衡量每层输出对权重变化的敏感性。分批
 
 **关联**　[迁移量化难度](#node-smoothquant) · [激活感知权重量化](#node-awq)
 
-**延伸**　[一颗离群值的代价](#lab-quant)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [一颗离群值的代价](#lab-quant)
 
 <a id="node-smoothquant"></a>
 
 ##### № 521　迁移量化难度
 
-**2022**　·　SmoothQuant W8A8 Activation smoothing　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/smoothquant)
+**2022**　·　SmoothQuant W8A8 Activation smoothing　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/smoothquant)
 
 **能否在不改变原计算的前提下，让激活更容易量化？**
 
@@ -13590,13 +15545,13 @@ GPTQ 用校准输入近似衡量每层输出对权重变化的敏感性。分批
 
 **关联**　[激活异常值与混合精度](#node-outlier) · [混合精度训练](#node-mixed)
 
-**延伸**　[一颗离群值的代价](#lab-quant)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [一颗离群值的代价](#lab-quant)
 
 <a id="node-kivi"></a>
 
 ##### № 522　历史键值量化
 
-**2024**　·　KIVI KVQuant Asymmetric KV compression　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/kivi)
+**2024**　·　KIVI KVQuant Asymmetric KV compression　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/kivi)
 
 **权重已经很小，长对话还可以压哪里？**
 
@@ -13610,7 +15565,7 @@ GPTQ 用校准输入近似衡量每层输出对权重变化的敏感性。分批
 
 **关联**　[键值缓存](#node-kv) · [逐步解码与带宽](#node-decodephase)
 
-**延伸**　[本地运行要多大显存](#tour-local-llm) · [历史记录占多少显存](#lab-kv)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [本地运行要多大显存](#tour-local-llm) · [历史记录占多少显存](#lab-kv)
 
 <a id="part-compress-3"></a>
 
@@ -13636,7 +15591,7 @@ GPTQ 用校准输入近似衡量每层输出对权重变化的敏感性。分批
 
 ##### № 523　稀疏剪枝与子网络
 
-**2018**　·　Pruning Lottery ticket hypothesis Structured sparsity　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/pruning)
+**2018**　·　Pruning Lottery ticket hypothesis Structured sparsity　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pruning)
 
 **大型网络里，是否藏着一个更小但同样有用的网络？**
 
@@ -13650,13 +15605,13 @@ GPTQ 用校准输入近似衡量每层输出对权重变化的敏感性。分批
 
 **关联**　[一次性大模型剪枝](#node-wanda) · [稀疏计算的不同对象](#node-sparsity)
 
-**延伸**　[微调、蒸馏和量化](#compare-adapt-or-shrink)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [微调、蒸馏和量化](#compare-adapt-or-shrink)
 
 <a id="node-wanda"></a>
 
 ##### № 524　一次性大模型剪枝
 
-**2023**　·　SparseGPT Wanda Weight and activation pruning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/wanda)
+**2023**　·　SparseGPT Wanda Weight and activation pruning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/wanda)
 
 **没有重新训练整个模型的预算，怎样挑出可删的连接？**
 
@@ -13670,13 +15625,13 @@ SparseGPT 通过近似重建减少剪枝后的输出误差。Wanda 用权重绝�
 
 **关联**　[稀疏剪枝与子网络](#node-pruning) · [激活感知权重量化](#node-awq)
 
-**延伸**　[微调、蒸馏和量化](#compare-adapt-or-shrink)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [微调、蒸馏和量化](#compare-adapt-or-shrink)
 
 <a id="node-gguf"></a>
 
 ##### № 525　模型容器与量化类型
 
-**跨期**　·　GGUF GGML Metadata Q4\_0　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gguf)
+**跨期**　·　GGUF GGML Metadata Q4\_0　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gguf)
 
 **两个文件都以 gguf 结尾，为什么一个大出几倍？**
 
@@ -13690,13 +15645,13 @@ GGUF 规定模型元数据、词表相关信息和张量数据等如何组织。
 
 **关联**　[仿射量化、尺度与零点](#node-quant) · [端侧运行与分层卸载](#node-edge)
 
-**延伸**　[本地运行要多大显存](#tour-local-llm)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [本地运行要多大显存](#tour-local-llm)
 
 <a id="node-edge"></a>
 
 ##### № 526　端侧运行与分层卸载
 
-**跨期**　·　llama.cpp Local inference CPU GPU offload　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/edge)
+**跨期**　·　llama.cpp Local inference CPU GPU offload　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/edge)
 
 **一台笔记本显存装不下全套权重，有哪些运行选择？**
 
@@ -13710,7 +15665,7 @@ GGUF 规定模型元数据、词表相关信息和张量数据等如何组织。
 
 **关联**　[模型容器与量化类型](#node-gguf) · [预填充](#node-prefill)
 
-**延伸**　[本地运行要多大显存](#tour-local-llm)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [本地运行要多大显存](#tour-local-llm)
 
 [返回总目录](#contents)
 
@@ -13758,7 +15713,7 @@ GGUF 规定模型元数据、词表相关信息和张量数据等如何组织。
 
 ##### № 527　词项相关性评分
 
-**2009**　·　BM25 Okapi Sparse retrieval Inverted index　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bm25)
+**2009**　·　BM25 Okapi Sparse retrieval Inverted index　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bm25)
 
 **一段话里把关键词写十次，就该排到第一吗？**
 
@@ -13772,13 +15727,13 @@ BM25 综合词在文档中的出现次数、在整个语料中的稀有程度与
 
 **关联**　[词频与逆文档频率](#node-tfidf) · [文档切块与上下文化](#node-chunk) · [稠密段落检索](#node-dpr)
 
-**延伸**　[答案里的出处可靠吗](#tour-grounded) · [让两份检索榜单合流](#lab-rrf)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [答案里的出处可靠吗](#tour-grounded) · [让两份检索榜单合流](#lab-rrf)
 
 <a id="node-dpr"></a>
 
 ##### № 528　稠密段落检索
 
-**2020**　·　DPR Bi-encoder Dense passage retrieval　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dpr)
+**2020**　·　DPR Bi-encoder Dense passage retrieval　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dpr)
 
 **问题和原文一个字也没重合，怎样找回正确段落？**
 
@@ -13792,7 +15747,7 @@ BM25 综合词在文档中的出现次数、在整个语料中的稀有程度与
 
 **关联**　[句向量与双塔编码](#node-sentence) · [近似近邻与分层图](#node-hnsw) · [多向量后交互](#node-colbert) · [假设文档检索](#node-hyde) · [词项相关性评分](#node-bm25) · [混合检索与倒数排名融合](#node-rrf)
 
-**延伸**　[答案里的出处可靠吗](#tour-grounded) · [让两份检索榜单合流](#lab-rrf)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [答案里的出处可靠吗](#tour-grounded) · [让两份检索榜单合流](#lab-rrf)
 
 **Agent 册**　[DPR 稠密检索](https://binary-1024.github.io/agent-evolution/#node/dpr)
 
@@ -13800,7 +15755,7 @@ BM25 综合词在文档中的出现次数、在整个语料中的稀有程度与
 
 ##### № 529　近似近邻与分层图
 
-**2016**　·　ANN HNSW Vector index Faiss　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/hnsw)
+**2016**　·　ANN HNSW Vector index Faiss　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/hnsw)
 
 **一亿条文档向量，是否每次都得逐条比较？**
 
@@ -13814,13 +15769,13 @@ HNSW 以近邻关系构建分层图。先在上层稀疏连接中快速靠近目
 
 **关联**　[稠密段落检索](#node-dpr) · [多向量后交互](#node-colbert)
 
-**延伸**　[记忆到底放在哪](#compare-which-memory)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [记忆到底放在哪](#compare-which-memory)
 
 <a id="node-colbert"></a>
 
 ##### № 530　多向量后交互
 
-**2020**　·　ColBERT Late interaction MaxSim　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/colbert)
+**2020**　·　ColBERT Late interaction MaxSim　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/colbert)
 
 **一篇文章整体相关，却缺了问题中的关键限定，怎样发现？**
 
@@ -13834,7 +15789,7 @@ HNSW 以近邻关系构建分层图。先在上层稀疏连接中快速靠近目
 
 **关联**　[稠密段落检索](#node-dpr) · [近似近邻与分层图](#node-hnsw)
 
-**延伸**　[看见、检索与生成图像](#compare-modal-fusion)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [看见、检索与生成图像](#compare-modal-fusion)
 
 **Agent 册**　[ColBERT 后期交互](https://binary-1024.github.io/agent-evolution/#node/colbert)
 
@@ -13862,7 +15817,7 @@ HNSW 以近邻关系构建分层图。先在上层稀疏连接中快速靠近目
 
 ##### № 531　文档切块与上下文化
 
-**2024**　·　Chunking Overlap Contextual retrieval　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/chunk)
+**2024**　·　Chunking Overlap Contextual retrieval　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/chunk)
 
 **把长文切成小段，怎样避免“本条自下月起生效”失去指向？**
 
@@ -13876,7 +15831,7 @@ HNSW 以近邻关系构建分层图。先在上层稀疏连接中快速靠近目
 
 **关联**　[上下文工程与工作集](#node-context) · [词项相关性评分](#node-bm25)
 
-**延伸**　[答案里的出处可靠吗](#tour-grounded) · [提示、检索还是再训练](#compare-knowledge-change)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [答案里的出处可靠吗](#tour-grounded) · [提示、检索还是再训练](#compare-knowledge-change)
 
 **Agent 册**　[切片与元数据](https://binary-1024.github.io/agent-evolution/#node/chunk)
 
@@ -13884,7 +15839,7 @@ HNSW 以近邻关系构建分层图。先在上层稀疏连接中快速靠近目
 
 ##### № 532　假设文档检索
 
-**2022**　·　HyDE Hypothetical document embeddings　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/hyde)
+**2022**　·　HyDE Hypothetical document embeddings　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/hyde)
 
 **简短问题和长篇文档的写法差太远怎么办？**
 
@@ -13898,13 +15853,15 @@ HNSW 以近邻关系构建分层图。先在上层稀疏连接中快速靠近目
 
 **关联**　[稠密段落检索](#node-dpr) · [流行误解与真实问答](#node-truthful)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 **Agent 册**　[HyDE 假设文档](https://binary-1024.github.io/agent-evolution/#node/hyde)
 
 <a id="node-rrf"></a>
 
 ##### № 533　混合检索与倒数排名融合
 
-**2009**　·　Hybrid search Reciprocal Rank Fusion RRF　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rrf)
+**2009**　·　Hybrid search Reciprocal Rank Fusion RRF　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rrf)
 
 **关键词搜索和向量搜索的分数单位不同，怎么合并？**
 
@@ -13918,13 +15875,13 @@ RRF 按名次而不是原始分值合并。每张榜对文档贡献 1/(常数＋
 
 **关联**　[稠密段落检索](#node-dpr) · [交叉编码重排](#node-rerank)
 
-**延伸**　[答案里的出处可靠吗](#tour-grounded) · [让两份检索榜单合流](#lab-rrf)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [答案里的出处可靠吗](#tour-grounded) · [让两份检索榜单合流](#lab-rrf)
 
 <a id="node-rerank"></a>
 
 ##### № 534　交叉编码重排
 
-**2019**　·　Cross-encoder Reranker Passage re-ranking　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rerank)
+**2019**　·　Cross-encoder Reranker Passage re-ranking　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rerank)
 
 **为什么先粗选几十条，再让另一个模型逐条读？**
 
@@ -13938,7 +15895,7 @@ RRF 按名次而不是原始分值合并。每张榜对文档贡献 1/(常数＋
 
 **关联**　[混合检索与倒数排名融合](#node-rrf) · [检索增强生成](#node-rag)
 
-**延伸**　[答案里的出处可靠吗](#tour-grounded) · [让两份检索榜单合流](#lab-rrf)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [交汇 · 让导览员看懂旧照片](#cross-museum) · [答案里的出处可靠吗](#tour-grounded) · [让两份检索榜单合流](#lab-rrf)
 
 **Agent 册**　[BERT 段落重排](https://binary-1024.github.io/agent-evolution/#node/rerank)
 
@@ -13966,7 +15923,7 @@ RRF 按名次而不是原始分值合并。每张榜对文档贡献 1/(常数＋
 
 ##### № 535　检索增强生成
 
-**2020**　·　RAG Retrieval-Augmented Generation Parametric memory　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/rag)
+**2020**　·　RAG Retrieval-Augmented Generation Parametric memory　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rag)
 
 **如何让模型回答训练结束后才发布的规定？**
 
@@ -13978,9 +15935,9 @@ RRF 按名次而不是原始分值合并。每张榜对文档贡献 1/(常数＋
 
 **资料**　[617](#ref-rag)
 
-**关联**　[检索增强预训练](#node-retro) · [图检索与全局摘要](#node-graphrag) · [企业检索与可私有部署的基座](#node-command) · [函数调用与参数生成](#node-function) · [大语言模型](#node-llm) · [幻觉与无依据补全](#node-hallucination) · [交叉编码重排](#node-rerank) · [按需检索与自我批评](#node-selfrag)
+**关联**　[检索增强预训练](#node-retro) · [图检索与全局摘要](#node-graphrag) · [企业检索与可私有部署的基座](#node-command) · [函数调用与参数生成](#node-function) · [大语言模型](#node-llm) · [幻觉与无依据补全](#node-hallucination) · [证据驱动的问答](#node-watson) · [交叉编码重排](#node-rerank) · [按需检索与自我批评](#node-selfrag)
 
-**延伸**　[答案里的出处可靠吗](#tour-grounded) · [提示、检索还是再训练](#compare-knowledge-change) · [记忆到底放在哪](#compare-which-memory)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 基础模型与系统工程](#field-engineering) · [交汇 · 让导览员看懂旧照片](#cross-museum) · [答案里的出处可靠吗](#tour-grounded) · [提示、检索还是再训练](#compare-knowledge-change) · [记忆到底放在哪](#compare-which-memory)
 
 **Agent 册**　[RAG 检索增强生成](https://binary-1024.github.io/agent-evolution/#node/rag)
 
@@ -13988,7 +15945,7 @@ RRF 按名次而不是原始分值合并。每张榜对文档贡献 1/(常数＋
 
 ##### № 536　检索增强预训练
 
-**2021**　·　RETRO Retrieval-Enhanced Transformer Chunked cross-attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/retro)
+**2021**　·　RETRO Retrieval-Enhanced Transformer Chunked cross-attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/retro)
 
 **能否在学习预测下一个词时，就让模型练习使用外部资料？**
 
@@ -14002,11 +15959,13 @@ RETRO 按已经读过的文本块检索相近片段，编码取回内容，通�
 
 **关联**　[检索增强生成](#node-rag) · [因果语言建模](#node-clm)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-selfrag"></a>
 
 ##### № 537　按需检索与自我批评
 
-**2023**　·　Self-RAG Reflection tokens Adaptive retrieval　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/selfrag)
+**2023**　·　Self-RAG Reflection tokens Adaptive retrieval　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/selfrag)
 
 **“帮我润色”和“今天票价多少”都该查资料吗？**
 
@@ -14020,7 +15979,7 @@ Self-RAG 训练模型生成专门的反思标记，决定何时取回文档，�
 
 **关联**　[检索纠错](#node-crag) · [检索增强生成](#node-rag) · [原子事实核查](#node-factscore)
 
-**延伸**　[答案里的出处可靠吗](#tour-grounded)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 基础模型与系统工程](#field-engineering) · [答案里的出处可靠吗](#tour-grounded)
 
 **Agent 册**　[Self-RAG 检索与自评](https://binary-1024.github.io/agent-evolution/#node/selfrag) · [Agentic RAG 检索智能体](https://binary-1024.github.io/agent-evolution/#node/agenticrag)
 
@@ -14028,7 +15987,7 @@ Self-RAG 训练模型生成专门的反思标记，决定何时取回文档，�
 
 ##### № 538　检索纠错
 
-**2024**　·　CRAG Corrective RAG Retrieval evaluator　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/crag)
+**2024**　·　CRAG Corrective RAG Retrieval evaluator　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/crag)
 
 **第一次检索拿到的文档质量很差，接下来怎么办？**
 
@@ -14042,13 +16001,15 @@ CRAG 设计轻量评估器判断检索质量，根据结果选择保留、补查
 
 **关联**　[按需检索与自我批评](#node-selfrag) · [外部核验与纠错净收益](#node-verification)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 **Agent 册**　[CRAG 纠正式检索](https://binary-1024.github.io/agent-evolution/#node/crag)
 
 <a id="node-graphrag"></a>
 
 ##### № 539　图检索与全局摘要
 
-**2024**　·　GraphRAG Knowledge graph Community summaries　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/graphrag)
+**2024**　·　GraphRAG Knowledge graph Community summaries　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/graphrag)
 
 **问“过去一年所有项目共同卡在哪里”，为什么搜最像的五段常常不够？**
 
@@ -14060,7 +16021,9 @@ GraphRAG 的全局路线从语料抽取实体关系，按图结构形成群落�
 
 **资料**　[621](#ref-graphrag)
 
-**关联**　[检索增强生成](#node-rag) · [图神经网络](#node-gnn)
+**关联**　[检索增强生成](#node-rag) · [图神经网络](#node-gnn) · [图模式查询](#node-sparql)
+
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 符号推理与知识](#field-logic) · [领域史 · 基础模型与系统工程](#field-engineering)
 
 **Agent 册**　[GraphRAG 实体与社区](https://binary-1024.github.io/agent-evolution/#node/graphrag)
 
@@ -14068,7 +16031,7 @@ GraphRAG 的全局路线从语料抽取实体关系，按图结构形成群落�
 
 ##### № 540　检索增强分段评测
 
-**2023**　·　RAGAS Faithfulness Relevance Context recall　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ragas)
+**2023**　·　RAGAS Faithfulness Relevance Context recall　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ragas)
 
 **一条错误回答，怎样知道应该换检索器还是换生成器？**
 
@@ -14082,7 +16045,7 @@ GraphRAG 的全局路线从语料抽取实体关系，按图结构形成群落�
 
 **关联**　[原子事实核查](#node-factscore) · [选择性预测与风险覆盖曲线](#node-selective)
 
-**延伸**　[答案里的出处可靠吗](#tour-grounded) · [有把握、说得对与有证据](#compare-certainty)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 评测、解释与验证](#field-evaluation) · [答案里的出处可靠吗](#tour-grounded) · [有把握、说得对与有证据](#compare-certainty)
 
 **Agent 册**　[RAGAS 分解检索误差](https://binary-1024.github.io/agent-evolution/#node/ragas)
 
@@ -14132,7 +16095,7 @@ GraphRAG 的全局路线从语料抽取实体关系，按图结构形成群落�
 
 ##### № 541　函数调用与参数生成
 
-**2023**　·　Function calling Tool call JSON arguments　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/function)
+**2023**　·　Function calling Tool call JSON arguments　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/function)
 
 **怎样让模型知道系统里有哪些可用的操作？**
 
@@ -14146,7 +16109,7 @@ GraphRAG 的全局路线从语料抽取实体关系，按图结构形成群落�
 
 **关联**　[程序辅助推理](#node-pal) · [自监督工具学习](#node-toolformer) · [检索增强生成](#node-rag) · [基座模型与对话模型](#node-base) · [推理与行动交替](#node-react)
 
-**延伸**　[从一个模型到蜂群](#tour-swarm-guide) · [提示、检索还是再训练](#compare-knowledge-change)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 基础模型与系统工程](#field-engineering) · [从一个模型到蜂群](#tour-swarm-guide) · [提示、检索还是再训练](#compare-knowledge-change)
 
 **Agent 册**　[Function Calling 函数调用](https://binary-1024.github.io/agent-evolution/#node/function)
 
@@ -14154,7 +16117,7 @@ GraphRAG 的全局路线从语料抽取实体关系，按图结构形成群落�
 
 ##### № 542　自监督工具学习
 
-**2023**　·　Toolformer API call filtering　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/toolformer)
+**2023**　·　Toolformer API call filtering　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/toolformer)
 
 **没有人为每句文字标出该调用计算器的位置，模型能自己学吗？**
 
@@ -14168,13 +16131,15 @@ Toolformer 从少量工具示范出发，在文本中采样可能的调用位置
 
 **关联**　[函数调用与参数生成](#node-function) · [自监督学习](#node-selfsupervised)
 
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 **Agent 册**　[Toolformer 自监督用工具](https://binary-1024.github.io/agent-evolution/#node/toolformer)
 
 <a id="node-mcp"></a>
 
 ##### № 543　模型上下文协议
 
-**2024**　·　MCP Model Context Protocol Host Client Server　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mcp)
+**2024**　·　MCP Model Context Protocol Host Client Server　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mcp)
 
 **换了一个助手，为什么同一套资料工具有机会继续用？**
 
@@ -14188,7 +16153,7 @@ MCP 规定宿主内的客户端与服务端怎样协商能力和交换请求，�
 
 **关联**　[推理与行动交替](#node-react) · [跨智能体任务委托](#node-a2a)
 
-**延伸**　[从一个模型到蜂群](#tour-swarm-guide)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 基础模型与系统工程](#field-engineering) · [从一个模型到蜂群](#tour-swarm-guide)
 
 **Agent 册**　[MCP 模型上下文协议](https://binary-1024.github.io/agent-evolution/#node/mcp) · [MCP 2026-07-28 版本](https://binary-1024.github.io/agent-evolution/#node/mcp26)
 
@@ -14196,7 +16161,7 @@ MCP 规定宿主内的客户端与服务端怎样协商能力和交换请求，�
 
 ##### № 544　跨智能体任务委托
 
-**2025**　·　A2A Agent2Agent Agent Card Task Artifact　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/a2a)
+**2025**　·　A2A Agent2Agent Agent Card Task Artifact　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/a2a)
 
 **外部系统自己也能规划和执行，还应该只当成一个函数吗？**
 
@@ -14208,9 +16173,9 @@ A2A 组织不同智能体之间的能力描述、消息、任务状态与产物�
 
 **资料**　[629](#ref-a2a)
 
-**关联**　[蜂群、交接与并行编排](#node-swarm) · [模型上下文协议](#node-mcp) · [分层记忆与状态更新](#node-memory)
+**关联**　[蜂群、交接与并行编排](#node-swarm) · [合同网与任务分配](#node-contractnet) · [模型上下文协议](#node-mcp) · [分层记忆与状态更新](#node-memory)
 
-**延伸**　[从一个模型到蜂群](#tour-swarm-guide) · [专家、路由与蜂群](#compare-expert-or-swarm)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 基础模型与系统工程](#field-engineering) · [从一个模型到蜂群](#tour-swarm-guide) · [专家、路由与蜂群](#compare-expert-or-swarm)
 
 **Agent 册**　[A2A 智能体互操作](https://binary-1024.github.io/agent-evolution/#node/a2a) · [A2A 1.0 版本协商](https://binary-1024.github.io/agent-evolution/#node/a2av1)
 
@@ -14238,7 +16203,7 @@ A2A 组织不同智能体之间的能力描述、消息、任务状态与产物�
 
 ##### № 545　浏览器辅助问答
 
-**2021**　·　WebGPT Browser-assisted QA Citation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/webgpt)
+**2021**　·　WebGPT Browser-assisted QA Citation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/webgpt)
 
 **训练时就要求查网页和保存引文，会学到什么？**
 
@@ -14252,13 +16217,15 @@ WebGPT 让语言模型操作文本式浏览器，进行搜索、翻页和引用�
 
 **关联**　[检索交互强化学习](#node-searchr1) · [开放基座与实时搜索的边界](#node-grokfamily) · [推理与行动交替](#node-react)
 
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 强化学习](#field-rl)
+
 **Agent 册**　[WebGPT 浏览与引用](https://binary-1024.github.io/agent-evolution/#node/webgpt)
 
 <a id="node-react"></a>
 
 ##### № 546　推理与行动交替
 
-**2022**　·　ReAct Reasoning and acting Observation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/react)
+**2022**　·　ReAct Reasoning and acting Observation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/react)
 
 **一次列好十步计划，和每步看结果再决定，有什么差异？**
 
@@ -14272,7 +16239,7 @@ ReAct 在模型决策和外部操作之间插入观察。后一步能依据查�
 
 **关联**　[浏览器辅助问答](#node-webgpt) · [函数调用与参数生成](#node-function) · [模型上下文协议](#node-mcp)
 
-**延伸**　[从一个模型到蜂群](#tour-swarm-guide) · [提示、检索还是再训练](#compare-knowledge-change)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 强化学习](#field-rl) · [从一个模型到蜂群](#tour-swarm-guide) · [提示、检索还是再训练](#compare-knowledge-change)
 
 **Agent 册**　[ReAct 推理与行动交替](https://binary-1024.github.io/agent-evolution/#node/react)
 
@@ -14280,7 +16247,7 @@ ReAct 在模型决策和外部操作之间插入观察。后一步能依据查�
 
 ##### № 547　检索交互强化学习
 
-**2025**　·　Search-R1 Retrieved token masking　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/searchr1)
+**2025**　·　Search-R1 Retrieved token masking　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/searchr1)
 
 **怎样把发起查询的时机也纳入训练？**
 
@@ -14294,13 +16261,15 @@ ReAct 在模型决策和外部操作之间插入观察。后一步能依据查�
 
 **关联**　[浏览器辅助问答](#node-webgpt) · [主动视频检索与复看](#node-agentvideo) · [工具选择与分项奖励](#node-toolrl)
 
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 强化学习](#field-rl)
+
 **Agent 册**　[Search-R1 搜索强化学习](https://binary-1024.github.io/agent-evolution/#node/searchr1)
 
 <a id="node-toolrl"></a>
 
 ##### № 548　工具选择与分项奖励
 
-**2025**　·　ToolRL Tool selection Argument reward　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/toolrl)
+**2025**　·　ToolRL Tool selection Argument reward　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/toolrl)
 
 **调用了正确的接口，但把出发和到达填反，应该得几分？**
 
@@ -14314,13 +16283,15 @@ ReAct 在模型决策和外部操作之间插入观察。后一步能依据查�
 
 **关联**　[可验证奖励强化学习](#node-rlvr) · [检索交互强化学习](#node-searchr1)
 
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 强化学习](#field-rl)
+
 **Agent 册**　[ToolRL 工具奖励设计](https://binary-1024.github.io/agent-evolution/#node/toolrl)
 
 <a id="node-computer"></a>
 
 ##### № 549　屏幕理解与计算机操作
 
-**2024**　·　Computer use GUI agent Screenshot grounding　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/computer)
+**2024**　·　Computer use GUI agent Screenshot grounding　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/computer)
 
 **应用没有专门接口时，模型怎样使用屏幕？**
 
@@ -14333,6 +16304,8 @@ ReAct 在模型决策和外部操作之间插入观察。后一步能依据查�
 **资料**　[635](#ref-osworld) · [636](#ref-guse) · [637](#ref-osv2)
 
 **关联**　[真实界面与长任务](#node-osworld) · [电脑操作、混合推理与代码工具](#node-claudetools) · [视觉定位与指代表达](#node-ground)
+
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 强化学习](#field-rl)
 
 **Agent 册**　[Claude Computer Use](https://binary-1024.github.io/agent-evolution/#node/computer)
 
@@ -14360,7 +16333,7 @@ ReAct 在模型决策和外部操作之间插入观察。后一步能依据查�
 
 ##### № 550　上下文工程与工作集
 
-**2025**　·　Context engineering Working set Context compaction　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/context)
+**2025**　·　Context engineering Working set Context compaction　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/context)
 
 **整段历史都塞进窗口，为什么反而更会忘事？**
 
@@ -14374,7 +16347,7 @@ ReAct 在模型决策和外部操作之间插入观察。后一步能依据查�
 
 **关联**　[技能包与渐进载入](#node-skill) · [文档切块与上下文化](#node-chunk) · [键值缓存](#node-kv) · [缩放点积注意力](#node-attention)
 
-**延伸**　[记忆到底放在哪](#compare-which-memory)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [记忆到底放在哪](#compare-which-memory)
 
 **Agent 册**　[Context Engineering 上下文工程](https://binary-1024.github.io/agent-evolution/#node/context)
 
@@ -14382,7 +16355,7 @@ ReAct 在模型决策和外部操作之间插入观察。后一步能依据查�
 
 ##### № 551　分层记忆与状态更新
 
-**2023**　·　MemGPT MEM1 Long-horizon memory　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/memory)
+**2023**　·　MemGPT MEM1 Long-horizon memory　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/memory)
 
 **跨越多个会话，模型记住一件事意味着什么？**
 
@@ -14394,9 +16367,9 @@ ReAct 在模型决策和外部操作之间插入观察。后一步能依据查�
 
 **资料**　[639](#ref-memgpt) · [640](#ref-memory)
 
-**关联**　[部分可观测决策](#node-pomdp) · [跨智能体任务委托](#node-a2a) · [执行框架与恢复](#node-harness)
+**关联**　[部分可观测决策](#node-pomdp) · [信念、愿望与意图](#node-bdi) · [跨智能体任务委托](#node-a2a) · [执行框架与恢复](#node-harness)
 
-**延伸**　[从一个模型到蜂群](#tour-swarm-guide) · [记忆到底放在哪](#compare-which-memory)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [从一个模型到蜂群](#tour-swarm-guide) · [记忆到底放在哪](#compare-which-memory)
 
 **Agent 册**　[MemGPT 分层记忆](https://binary-1024.github.io/agent-evolution/#node/memgpt) · [MEM1 压缩式状态更新](https://binary-1024.github.io/agent-evolution/#node/memone)
 
@@ -14404,7 +16377,7 @@ ReAct 在模型决策和外部操作之间插入观察。后一步能依据查�
 
 ##### № 552　技能包与渐进载入
 
-**2025**　·　Agent Skills SKILL.md Progressive disclosure　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/skill)
+**2025**　·　Agent Skills SKILL.md Progressive disclosure　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/skill)
 
 **模型会通用推理，为何还要给它一份具体工作手册？**
 
@@ -14418,13 +16391,15 @@ ReAct 在模型决策和外部操作之间插入观察。后一步能依据查�
 
 **关联**　[上下文工程与工作集](#node-context) · [时间抽象与选项](#node-options)
 
+**延伸**　[领域史 · 智能体与协作](#field-agents)
+
 **Agent 册**　[Agent Skills 技能包](https://binary-1024.github.io/agent-evolution/#node/skill) · [渐进式披露](https://binary-1024.github.io/agent-evolution/#node/progressive)
 
 <a id="node-harness"></a>
 
 ##### № 553　执行框架与恢复
 
-**2025**　·　Agent harness Checkpoints Idempotency Human-in-the-loop　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/harness)
+**2025**　·　Agent harness Checkpoints Idempotency Human-in-the-loop　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/harness)
 
 **运行到一半断线，下次从哪里接着做？**
 
@@ -14438,7 +16413,7 @@ ReAct 在模型决策和外部操作之间插入观察。后一步能依据查�
 
 **关联**　[分层记忆与状态更新](#node-memory) · [蜂群、交接与并行编排](#node-swarm)
 
-**延伸**　[从一个模型到蜂群](#tour-swarm-guide) · [记忆到底放在哪](#compare-which-memory) · [专家、路由与蜂群](#compare-expert-or-swarm)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [交汇 · 为什么榜首没有通过试用](#cross-release) · [从一个模型到蜂群](#tour-swarm-guide) · [记忆到底放在哪](#compare-which-memory) · [专家、路由与蜂群](#compare-expert-or-swarm)
 
 **Agent 册**　[Agent Harness 智能体运行框架](https://binary-1024.github.io/agent-evolution/#node/harness) · [持久执行 Durable Execution](https://binary-1024.github.io/agent-evolution/#node/replay) · [幂等调用与去重](https://binary-1024.github.io/agent-evolution/#node/idempotent)
 
@@ -14446,7 +16421,7 @@ ReAct 在模型决策和外部操作之间插入观察。后一步能依据查�
 
 ##### № 554　蜂群、交接与并行编排
 
-**1987**　·　Swarm intelligence Boids OpenAI Swarm Agent handoff　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/swarm)
+**1987**　·　Swarm intelligence Boids OpenAI Swarm Agent handoff　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/swarm)
 
 **名字里都有 Swarm，就一定是许多智能体同时工作吗？**
 
@@ -14458,9 +16433,9 @@ ReAct 在模型决策和外部操作之间插入观察。后一步能依据查�
 
 **资料**　[645](#ref-boids) · [646](#ref-swarm) · [647](#ref-km25)
 
-**关联**　[混合专家](#node-moe) · [多智能体强化学习](#node-marl) · [跨智能体任务委托](#node-a2a) · [执行框架与恢复](#node-harness) · [并行智能体强化学习](#node-parl)
+**关联**　[混合专家](#node-moe) · [多智能体强化学习](#node-marl) · [跨智能体任务委托](#node-a2a) · [群集运动与局部规则](#node-boids) · [执行框架与恢复](#node-harness) · [并行智能体强化学习](#node-parl)
 
-**延伸**　[从一个模型到蜂群](#tour-swarm-guide) · [专家、路由与蜂群](#compare-expert-or-swarm)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 进化计算与群体智能](#field-evolution) · [交汇 · 蜂群如何找到新出口](#cross-swarm) · [从一个模型到蜂群](#tour-swarm-guide) · [专家、路由与蜂群](#compare-expert-or-swarm) · [群集、群体搜索与代理交接](#compare-many) · [蜂群多久能忘掉旧路](#lab-trail)
 
 **Agent 册**　[Boids 群集行为](https://binary-1024.github.io/agent-evolution/#node/boids) · [OpenAI Swarm 任务交接](https://binary-1024.github.io/agent-evolution/#node/swarm) · [Handoff 控制权交接](https://binary-1024.github.io/agent-evolution/#node/handoff)
 
@@ -14468,7 +16443,7 @@ ReAct 在模型决策和外部操作之间插入观察。后一步能依据查�
 
 ##### № 555　并行智能体强化学习
 
-**2026**　·　PARL Kimi Agent Swarm Orchestrator　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/parl)
+**2026**　·　PARL Kimi Agent Swarm Orchestrator　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/parl)
 
 **怎样让模型自己判断一项任务值不值得拆开？**
 
@@ -14482,7 +16457,7 @@ Kimi K2.5 公开的 PARL 让可训练的编排者拆分和汇总任务，由动�
 
 **关联**　[从优化器到并行任务](#node-kimi) · [多智能体强化学习](#node-marl) · [长窗规格与任务成本](#node-kimi3) · [强化学习](#node-rl) · [蜂群、交接与并行编排](#node-swarm) · [整段轨迹的可靠性](#node-trajectory)
 
-**延伸**　[从一个模型到蜂群](#tour-swarm-guide) · [专家、路由与蜂群](#compare-expert-or-swarm)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 进化计算与群体智能](#field-evolution) · [交汇 · 蜂群如何找到新出口](#cross-swarm) · [从一个模型到蜂群](#tour-swarm-guide) · [专家、路由与蜂群](#compare-expert-or-swarm) · [群集、群体搜索与代理交接](#compare-many)
 
 **Agent 册**　[Kimi K2.5 · PARL](https://binary-1024.github.io/agent-evolution/#node/parl) · [Critical Steps 关键步骤](https://binary-1024.github.io/agent-evolution/#node/critical)
 
@@ -14550,7 +16525,7 @@ Kimi K2.5 公开的 PARL 让可训练的编排者拆分和汇总任务，由动�
 
 ##### № 556　翻译与摘要重叠指标
 
-**2002**　·　BLEU ROUGE N-gram overlap Brevity penalty　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/overlap)
+**2002**　·　BLEU ROUGE N-gram overlap Brevity penalty　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/overlap)
 
 **自动评测怎样快速比较译文与参考稿？**
 
@@ -14564,11 +16539,13 @@ BLEU 综合多个长度的片段匹配精度，限制重复计数并惩罚过短
 
 **关联**　[大模型裁判与位置偏差](#node-judge) · [通用语言理解套件](#node-glue)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 评测、解释与验证](#field-evaluation) · [交汇 · 别把“不”翻译晚了](#cross-meeting)
+
 <a id="node-passk"></a>
 
 ##### № 557　至少一次成功
 
-**2021**　·　pass@k HumanEval Unbiased estimator　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/passk)
+**2021**　·　pass@k HumanEval Unbiased estimator　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/passk)
 
 **每道题有多份候选，怎样估计抽 k 份能否碰到一个正确解？**
 
@@ -14582,7 +16559,7 @@ BLEU 综合多个长度的片段匹配精度，限制重复计数并惩罚过短
 
 **关联**　[候选程序筛选与聚类](#node-alphacode) · [函数实现与隐藏测试](#node-humaneval) · [程序进化与自动评价](#node-evolve)
 
-**延伸**　[模型给出了发现，然后呢](#tour-science-evidence) · [答对、会选与可靠交付](#compare-evidence-tests) · [至少一次与每次都对](#lab-reliability) · [每份合格交付花多少](#lab-cost)
+**延伸**　[领域史 · 强化学习](#field-rl) · [领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 评测、解释与验证](#field-evaluation) · [模型给出了发现，然后呢](#tour-science-evidence) · [答对、会选与可靠交付](#compare-evidence-tests) · [至少一次与每次都对](#lab-reliability) · [每份合格交付花多少](#lab-cost)
 
 **Agent 册**　[pass@k 与 pass^k](https://binary-1024.github.io/agent-evolution/#node/passk)
 
@@ -14590,7 +16567,7 @@ BLEU 综合多个长度的片段匹配精度，限制重复计数并惩罚过短
 
 ##### № 558　重复可靠性
 
-**2024**　·　pass^k τ-bench All attempts succeed　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/passall)
+**2024**　·　pass^k τ-bench All attempts succeed　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/passall)
 
 **客服系统一次偶然办对，能保证下次不出错吗？**
 
@@ -14604,7 +16581,7 @@ BLEU 综合多个长度的片段匹配精度，限制重复计数并惩罚过短
 
 **关联**　[组件消融与替换实验](#node-ablation) · [复核负担与净节省](#node-reviewtime)
 
-**延伸**　[榜单赢两分，要换模型吗](#tour-deploy) · [答对、会选与可靠交付](#compare-evidence-tests) · [选模型看哪一本账](#compare-buy-or-build) · [至少一次与每次都对](#lab-reliability)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 强化学习](#field-rl) · [领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 评测、解释与验证](#field-evaluation) · [交汇 · 为什么榜首没有通过试用](#cross-release) · [榜单赢两分，要换模型吗](#tour-deploy) · [答对、会选与可靠交付](#compare-evidence-tests) · [选模型看哪一本账](#compare-buy-or-build) · [至少一次与每次都对](#lab-reliability)
 
 **Agent 册**　[pass@k 与 pass^k](https://binary-1024.github.io/agent-evolution/#node/passk) · [τ-bench 用户、工具与规则](https://binary-1024.github.io/agent-evolution/#node/tau)
 
@@ -14612,7 +16589,7 @@ BLEU 综合多个长度的片段匹配精度，限制重复计数并惩罚过短
 
 ##### № 559　置信区间与配对重采样
 
-**1979**　·　Confidence interval Wilson Paired bootstrap　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/interval)
+**1979**　·　Confidence interval Wilson Paired bootstrap　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/interval)
 
 **83 分和 81 分之间的两分，可能只是抽题运气吗？**
 
@@ -14626,7 +16603,7 @@ BLEU 综合多个长度的片段匹配精度，限制重复计数并惩罚过短
 
 **关联**　[样本、总体与估计误差](#node-samplingerror) · [重训波动与跨任务汇总](#node-rlstats) · [大模型裁判与位置偏差](#node-judge) · [组件消融与替换实验](#node-ablation)
 
-**延伸**　[榜单赢两分，要换模型吗](#tour-deploy) · [两个百分点可靠吗](#lab-interval)
+**延伸**　[领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 评测、解释与验证](#field-evaluation) · [榜单赢两分，要换模型吗](#tour-deploy) · [两个百分点可靠吗](#lab-interval)
 
 <a id="part-bench-2"></a>
 
@@ -14652,7 +16629,7 @@ BLEU 综合多个长度的片段匹配精度，限制重复计数并惩罚过短
 
 ##### № 560　通用语言理解套件
 
-**2018**　·　GLUE SuperGLUE Transfer evaluation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/glue)
+**2018**　·　GLUE SuperGLUE Transfer evaluation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/glue)
 
 **怎样知道一个预训练表示能否迁移到多种语言任务？**
 
@@ -14664,13 +16641,15 @@ GLUE 聚合句子分类、语义相似与自然语言推断等任务，按各自
 
 **资料**　[654](#ref-glue) · [655](#ref-superglue)
 
-**关联**　[多学科知识与理解](#node-mmlu) · [翻译与摘要重叠指标](#node-overlap)
+**关联**　[多学科知识与理解](#node-mmlu) · [翻译与摘要重叠指标](#node-overlap) · [自然语言推断](#node-nli)
+
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 评测、解释与验证](#field-evaluation)
 
 <a id="node-mmlu"></a>
 
 ##### № 561　多学科知识与理解
 
-**2020**　·　MMLU Massive multitask language understanding　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mmlu)
+**2020**　·　MMLU Massive multitask language understanding　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mmlu)
 
 **为什么一套试题同时问历史、法律、数学和常识？**
 
@@ -14684,11 +16663,13 @@ MMLU 用 57 类学科的选择题衡量知识覆盖和问题求解。可在给�
 
 **关联**　[通用语言理解套件](#node-glue) · [中文与本土知识评测](#node-chinesebench) · [专家难题与前沿饱和](#node-expertbench)
 
+**延伸**　[领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-chinesebench"></a>
 
 ##### № 562　中文与本土知识评测
 
-**2023**　·　C-Eval CMMLU Chinese benchmark　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/chinesebench)
+**2023**　·　C-Eval CMMLU Chinese benchmark　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/chinesebench)
 
 **英文试卷翻译成中文，就能测中文环境里的知识吗？**
 
@@ -14702,11 +16683,13 @@ C-Eval 与 CMMLU 收集中文多学科问题，覆盖不同教育层级与具有
 
 **关联**　[多学科知识与理解](#node-mmlu) · [双语与中文开放基座](#node-bilingual) · [宏平均与微平均](#node-macro)
 
+**延伸**　[领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-expertbench"></a>
 
 ##### № 563　专家难题与前沿饱和
 
-**2023**　·　GPQA Humanity’s Last Exam HLE　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/expertbench)
+**2023**　·　GPQA Humanity’s Last Exam HLE　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/expertbench)
 
 **普通知识榜接近满分后，还能怎样区分模型？**
 
@@ -14720,11 +16703,13 @@ GPQA 由领域专家设计高难问题，HLE 扩展到更广学科与多种题�
 
 **关联**　[少样本抽象归纳](#node-arc) · [多学科知识与理解](#node-mmlu)
 
+**延伸**　[领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-arc"></a>
 
 ##### № 564　少样本抽象归纳
 
-**2019**　·　ARC ARC-AGI-2 Abstraction and Reasoning Corpus　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/arc)
+**2019**　·　ARC ARC-AGI-2 Abstraction and Reasoning Corpus　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/arc)
 
 **只给几组彩格变换，能否推断新图该怎么改？**
 
@@ -14737,6 +16722,8 @@ GPQA 由领域专家设计高难问题，HLE 扩展到更广学科与多种题�
 **资料**　[661](#ref-arc) · [662](#ref-arcnew)
 
 **关联**　[专家难题与前沿饱和](#node-expertbench) · [上下文学习的机制](#node-icl)
+
+**延伸**　[领域史 · 评测、解释与验证](#field-evaluation)
 
 <a id="part-bench-3"></a>
 
@@ -14762,7 +16749,7 @@ GPQA 由领域专家设计高难问题，HLE 扩展到更广学科与多种题�
 
 ##### № 565　函数实现与隐藏测试
 
-**2021**　·　HumanEval EvalPlus Execution-based evaluation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/humaneval)
+**2021**　·　HumanEval EvalPlus Execution-based evaluation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/humaneval)
 
 **代码长得像标准答案，能证明它做对了吗？**
 
@@ -14776,13 +16763,13 @@ HumanEval 提供函数签名和自然语言规格，用测试检查生成程序�
 
 **关联**　[仓库级软件工程基准](#node-swe) · [从规格到程序](#node-codex) · [至少一次成功](#node-passk)
 
-**延伸**　[模型给出了发现，然后呢](#tour-science-evidence)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 评测、解释与验证](#field-evaluation) · [模型给出了发现，然后呢](#tour-science-evidence)
 
 <a id="node-swe"></a>
 
 ##### № 566　仓库级软件工程基准
 
-**2023**　·　SWE-bench Verified Issues Repository tests　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/swe)
+**2023**　·　SWE-bench Verified Issues Repository tests　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/swe)
 
 **会补全一个函数，能否解决真实软件项目中的问题？**
 
@@ -14796,13 +16783,15 @@ SWE-bench 将历史问题描述、对应版本的仓库与测试环境配对，�
 
 **关联**　[函数实现与隐藏测试](#node-humaneval) · [真实界面与长任务](#node-osworld)
 
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 **Agent 册**　[SWE-bench 真实仓库修复](https://binary-1024.github.io/agent-evolution/#node/swebench) · [SWE-bench Verified](https://binary-1024.github.io/agent-evolution/#node/verified)
 
 <a id="node-osworld"></a>
 
 ##### № 567　真实界面与长任务
 
-**2024**　·　OSWorld OSWorld 2.0 Computer-use benchmark　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/osworld)
+**2024**　·　OSWorld OSWorld 2.0 Computer-use benchmark　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/osworld)
 
 **电脑助手点对了按钮，怎样知道它最后做成了事？**
 
@@ -14816,13 +16805,15 @@ SWE-bench 将历史问题描述、对应版本的仓库与测试环境配对，�
 
 **关联**　[屏幕理解与计算机操作](#node-computer) · [仓库级软件工程基准](#node-swe)
 
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 **Agent 册**　[OSWorld 电脑任务](https://binary-1024.github.io/agent-evolution/#node/osworld)
 
 <a id="node-gdpval"></a>
 
 ##### № 568　职业工作样本评测
 
-**2025**　·　GDPval Deliverable quality Expert grading　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gdpval)
+**2025**　·　GDPval Deliverable quality Expert grading　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gdpval)
 
 **怎样把一份专业工作交付变成可评估的任务？**
 
@@ -14836,11 +16827,13 @@ GDPval 从多个行业和职业抽取具体工作，提供说明与参考材料�
 
 **关联**　[任务时间跨度](#node-horizon) · [复核负担与净节省](#node-reviewtime)
 
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-horizon"></a>
 
 ##### № 569　任务时间跨度
 
-**2025**　·　METR 50% task completion time horizon　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/horizon)
+**2025**　·　METR 50% task completion time horizon　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/horizon)
 
 **“能完成两小时任务”究竟是谁的两小时？**
 
@@ -14854,7 +16847,7 @@ GDPval 从多个行业和职业抽取具体工作，提供说明与参考材料�
 
 **关联**　[职业工作样本评测](#node-gdpval) · [整段轨迹的可靠性](#node-trajectory) · [分档服务与持续工作](#node-astra)
 
-**延伸**　[答对、会选与可靠交付](#compare-evidence-tests)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 评测、解释与验证](#field-evaluation) · [答对、会选与可靠交付](#compare-evidence-tests)
 
 **Agent 册**　[METR 任务时间跨度](https://binary-1024.github.io/agent-evolution/#node/horizon)
 
@@ -14882,7 +16875,7 @@ GDPval 从多个行业和职业抽取具体工作，提供说明与参考材料�
 
 ##### № 570　匿名对战与人类偏好
 
-**2024**　·　Chatbot Arena Pairwise evaluation Rating　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/arena)
+**2024**　·　Chatbot Arena Pairwise evaluation Rating　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/arena)
 
 **开放写作没有标准答案，怎样比较模型？**
 
@@ -14894,13 +16887,15 @@ GDPval 从多个行业和职业抽取具体工作，提供说明与参考材料�
 
 **资料**　[670](#ref-arena) · [671](#ref-judge)
 
-**关联**　[双盲评测与题库隔离](#node-blind) · [大模型裁判与位置偏差](#node-judge)
+**关联**　[双盲评测与题库隔离](#node-blind) · [大模型裁判与位置偏差](#node-judge) · [用动态对局评测策略](#node-textarena)
+
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation)
 
 <a id="node-judge"></a>
 
 ##### № 571　大模型裁判与位置偏差
 
-**2023**　·　LLM-as-a-Judge MT-Bench Length bias　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/judge)
+**2023**　·　LLM-as-a-Judge MT-Bench Length bias　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/judge)
 
 **怎样知道模型评委是在看内容，还是更喜欢第一份长答案？**
 
@@ -14914,7 +16909,7 @@ GDPval 从多个行业和职业抽取具体工作，提供说明与参考材料�
 
 **关联**　[翻译与摘要重叠指标](#node-overlap) · [匿名对战与人类偏好](#node-arena) · [训练与评测污染](#node-contamination) · [置信区间与配对重采样](#node-interval)
 
-**延伸**　[榜单赢两分，要换模型吗](#tour-deploy)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation) · [榜单赢两分，要换模型吗](#tour-deploy)
 
 **Agent 册**　[LLM-as-a-Judge 模型裁判](https://binary-1024.github.io/agent-evolution/#node/judge)
 
@@ -14922,7 +16917,7 @@ GDPval 从多个行业和职业抽取具体工作，提供说明与参考材料�
 
 ##### № 572　滚动新题与时间切分
 
-**2024**　·　LiveBench LiveCodeBench Benchmark contamination　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/livebench)
+**2024**　·　LiveBench LiveCodeBench Benchmark contamination　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/livebench)
 
 **公开试卷一遍遍被训练材料收进去，怎样继续测新能力？**
 
@@ -14936,11 +16931,13 @@ GDPval 从多个行业和职业抽取具体工作，提供说明与参考材料�
 
 **关联**　[训练与评测污染](#node-contamination) · [双盲评测与题库隔离](#node-blind)
 
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-blind"></a>
 
 ##### № 573　双盲评测与题库隔离
 
-**2026**　·　Double-blind evaluation Independent benchmark governance　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/blind)
+**2026**　·　Double-blind evaluation Independent benchmark governance　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/blind)
 
 **出题人不愿泄题，模型方也不愿交出内部权重，如何获得可核查的结果？**
 
@@ -14953,6 +16950,8 @@ GDPval 从多个行业和职业抽取具体工作，提供说明与参考材料�
 **资料**　[676](#ref-blind)
 
 **关联**　[匿名对战与人类偏好](#node-arena) · [滚动新题与时间切分](#node-livebench)
+
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation)
 
 [返回总目录](#contents)
 
@@ -15000,7 +16999,7 @@ GDPval 从多个行业和职业抽取具体工作，提供说明与参考材料�
 
 ##### № 574　幻觉与无依据补全
 
-**2021**　·　Hallucination Confabulation Groundedness　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/hallucination)
+**2021**　·　Hallucination Confabulation Groundedness　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/hallucination)
 
 **资料没写的内容，模型为什么还能补得如此具体？**
 
@@ -15014,11 +17013,13 @@ GDPval 从多个行业和职业抽取具体工作，提供说明与参考材料�
 
 **关联**　[流行误解与真实问答](#node-truthful) · [原子事实核查](#node-factscore) · [检索增强生成](#node-rag)
 
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-truthful"></a>
 
 ##### № 575　流行误解与真实问答
 
-**2021**　·　TruthfulQA Imitative falsehoods　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/truthful)
+**2021**　·　TruthfulQA Imitative falsehoods　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/truthful)
 
 **语料里最常重复的解释，会不会恰好是错的？**
 
@@ -15032,11 +17033,13 @@ TruthfulQA 刻意挑选容易诱发人类常见误解的问题，检查模型是
 
 **关联**　[幻觉与无依据补全](#node-hallucination) · [假设文档检索](#node-hyde)
 
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-factscore"></a>
 
 ##### № 576　原子事实核查
 
-**2023**　·　FActScore Atomic facts Factual precision　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/factscore)
+**2023**　·　FActScore Atomic facts Factual precision　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/factscore)
 
 **一段传记大部分正确，夹着两个错年份，怎样打分？**
 
@@ -15050,13 +17053,13 @@ TruthfulQA 刻意挑选容易诱发人类常见误解的问题，检查模型是
 
 **关联**　[幻觉与无依据补全](#node-hallucination) · [按需检索与自我批评](#node-selfrag) · [检索增强分段评测](#node-ragas)
 
-**延伸**　[答案里的出处可靠吗](#tour-grounded) · [有把握、说得对与有证据](#compare-certainty)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation) · [交汇 · 让导览员看懂旧照片](#cross-museum) · [答案里的出处可靠吗](#tour-grounded) · [有把握、说得对与有证据](#compare-certainty)
 
 <a id="node-sycophancy"></a>
 
 ##### № 577　迎合与错误前提
 
-**2023**　·　Sycophancy Agreement bias User feedback　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/sycophancy)
+**2023**　·　Sycophancy Agreement bias User feedback　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/sycophancy)
 
 **为什么同一道题，只要用户坚持反对，模型就改变正确答案？**
 
@@ -15070,7 +17073,7 @@ TruthfulQA 刻意挑选容易诱发人类常见误解的问题，检查模型是
 
 **关联**　[原则引导的对齐](#node-cai) · [代理奖励过度优化](#node-rewardhack)
 
-**延伸**　[从示范到偏好](#tour-choose-feedback)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation) · [从示范到偏好](#tour-choose-feedback)
 
 <a id="part-trust-2"></a>
 
@@ -15096,7 +17099,7 @@ TruthfulQA 刻意挑选容易诱发人类常见误解的问题，检查模型是
 
 ##### № 578　概率校准与可靠性图
 
-**2017**　·　Calibration Reliability diagram ECE Temperature scaling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/calibration)
+**2017**　·　Calibration Reliability diagram ECE Temperature scaling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/calibration)
 
 **信心 90% 的样本实际只对 70%，怎样把差异画出来？**
 
@@ -15108,15 +17111,15 @@ TruthfulQA 刻意挑选容易诱发人类常见误解的问题，检查模型是
 
 **资料**　[681](#ref-cal)
 
-**关联**　[模型自评与可答性](#node-selfeval) · [概率预报的平方误差](#node-brier) · [阈值、ROC 与精确率召回曲线](#node-roc)
+**关联**　[模型自评与可答性](#node-selfeval) · [概率预报的平方误差](#node-brier) · [阈值、ROC 与精确率召回曲线](#node-roc) · [证据驱动的问答](#node-watson)
 
-**延伸**　[有把握、说得对与有证据](#compare-certainty) · [两个百分点可靠吗](#lab-interval)
+**延伸**　[领域史 · 概率推断与因果](#field-inference) · [领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation) · [有把握、说得对与有证据](#compare-certainty) · [两个百分点可靠吗](#lab-interval) · [预报太有把握了吗](#lab-weather)
 
 <a id="node-brier"></a>
 
 ##### № 579　概率预报的平方误差
 
-**1950**　·　Brier score Proper scoring rule　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/brier)
+**1950**　·　Brier score Proper scoring rule　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/brier)
 
 **错得很自信，是否应该比谨慎猜错扣更多分？**
 
@@ -15130,13 +17133,13 @@ TruthfulQA 刻意挑选容易诱发人类常见误解的问题，检查模型是
 
 **关联**　[概率校准与可靠性图](#node-calibration) · [概率天气与集合预报](#node-gencast) · [候选发现与独立观测](#node-discovery)
 
-**延伸**　[模型给出了发现，然后呢](#tour-science-evidence) · [有把握、说得对与有证据](#compare-certainty)
+**延伸**　[领域史 · 概率推断与因果](#field-inference) · [领域史 · 科学发现与预测](#field-science) · [领域史 · 评测、解释与验证](#field-evaluation) · [交汇 · 明天下雨八成，要停赛吗](#cross-rain) · [模型给出了发现，然后呢](#tour-science-evidence) · [有把握、说得对与有证据](#compare-certainty) · [预报太有把握了吗](#lab-weather)
 
 <a id="node-selfeval"></a>
 
 ##### № 580　模型自评与可答性
 
-**2022**　·　P(True) P(IK) Confidence elicitation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/selfeval)
+**2022**　·　P(True) P(IK) Confidence elicitation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/selfeval)
 
 **“我知道答案”和“这份答案对了”有什么差别？**
 
@@ -15150,13 +17153,13 @@ TruthfulQA 刻意挑选容易诱发人类常见误解的问题，检查模型是
 
 **关联**　[概率校准与可靠性图](#node-calibration) · [共形预测与预测集合](#node-conformal)
 
-**延伸**　[有把握、说得对与有证据](#compare-certainty)
+**延伸**　[领域史 · 概率推断与因果](#field-inference) · [领域史 · 评测、解释与验证](#field-evaluation) · [有把握、说得对与有证据](#compare-certainty)
 
 <a id="node-sementropy"></a>
 
 ##### № 581　语义熵与生成分歧
 
-**2023**　·　Semantic entropy Semantic uncertainty　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/sementropy)
+**2023**　·　Semantic entropy Semantic uncertainty　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/sementropy)
 
 **“三十元”和“30 元”是两个不同意见吗？**
 
@@ -15170,7 +17173,7 @@ TruthfulQA 刻意挑选容易诱发人类常见误解的问题，检查模型是
 
 **关联**　[黑盒一致性核查](#node-selfcheck) · [信息熵](#node-entropy)
 
-**延伸**　[有把握、说得对与有证据](#compare-certainty)
+**延伸**　[领域史 · 概率推断与因果](#field-inference) · [领域史 · 评测、解释与验证](#field-evaluation) · [有把握、说得对与有证据](#compare-certainty)
 
 <a id="part-trust-3"></a>
 
@@ -15196,7 +17199,7 @@ TruthfulQA 刻意挑选容易诱发人类常见误解的问题，检查模型是
 
 ##### № 582　选择性预测与风险覆盖曲线
 
-**2017**　·　Abstention Selective prediction Risk–coverage curve　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/selective)
+**2017**　·　Abstention Selective prediction Risk–coverage curve　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/selective)
 
 **只回答最有把握的七成题，是否比全部作答更好？**
 
@@ -15210,13 +17213,13 @@ TruthfulQA 刻意挑选容易诱发人类常见误解的问题，检查模型是
 
 **关联**　[共形预测与预测集合](#node-conformal) · [主动学习](#node-active) · [混淆矩阵与准确率](#node-confusion) · [检索增强分段评测](#node-ragas)
 
-**延伸**　[答案里的出处可靠吗](#tour-grounded) · [错拦还是漏过](#lab-threshold)
+**延伸**　[领域史 · 概率推断与因果](#field-inference) · [领域史 · 评测、解释与验证](#field-evaluation) · [答案里的出处可靠吗](#tour-grounded) · [错拦还是漏过](#lab-threshold)
 
 <a id="node-conformal"></a>
 
 ##### № 583　共形预测与预测集合
 
-**2021**　·　Conformal prediction Split conformal Marginal coverage　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/conformal)
+**2021**　·　Conformal prediction Split conformal Marginal coverage　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/conformal)
 
 **模型拿不准是哪个类别，能否交付一组候选并说明总体覆盖水平？**
 
@@ -15230,11 +17233,13 @@ TruthfulQA 刻意挑选容易诱发人类常见误解的问题，检查模型是
 
 **关联**　[选择性预测与风险覆盖曲线](#node-selective) · [模型自评与可答性](#node-selfeval)
 
+**延伸**　[领域史 · 概率推断与因果](#field-inference) · [领域史 · 机器学习](#field-learning) · [领域史 · 科学发现与预测](#field-science) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-selfcheck"></a>
 
 ##### № 584　黑盒一致性核查
 
-**2023**　·　SelfCheckGPT Sample consistency　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/selfcheck)
+**2023**　·　SelfCheckGPT Sample consistency　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/selfcheck)
 
 **拿不到内部概率，还能估计哪些句子值得优先复核吗？**
 
@@ -15248,13 +17253,13 @@ TruthfulQA 刻意挑选容易诱发人类常见误解的问题，检查模型是
 
 **关联**　[语义熵与生成分歧](#node-sementropy) · [反馈修订与自纠](#node-refine)
 
-**延伸**　[有把握、说得对与有证据](#compare-certainty)
+**延伸**　[领域史 · 评测、解释与验证](#field-evaluation) · [有把握、说得对与有证据](#compare-certainty)
 
 <a id="node-verification"></a>
 
 ##### № 585　外部核验与纠错净收益
 
-**2023**　·　Independent verification Self-correction Regression　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/verification)
+**2023**　·　Independent verification Self-correction Regression　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/verification)
 
 **模型把自己的答案重写了一遍，怎样知道整体更可靠？**
 
@@ -15268,7 +17273,7 @@ TruthfulQA 刻意挑选容易诱发人类常见误解的问题，检查模型是
 
 **关联**　[反馈修订与自纠](#node-refine) · [候选发现与独立观测](#node-discovery) · [检索纠错](#node-crag) · [按难度分配计算](#node-adaptive)
 
-**延伸**　[多想一会儿有用吗](#tour-more-thinking) · [推导、投票、搜索与核验](#compare-think-search) · [答对、会选与可靠交付](#compare-evidence-tests)
+**延伸**　[领域史 · 评测、解释与验证](#field-evaluation) · [多想一会儿有用吗](#tour-more-thinking) · [推导、投票、搜索与核验](#compare-think-search) · [答对、会选与可靠交付](#compare-evidence-tests)
 
 [返回总目录](#contents)
 
@@ -15316,7 +17321,7 @@ TruthfulQA 刻意挑选容易诱发人类常见误解的问题，检查模型是
 
 ##### № 586　局部替身解释
 
-**2016**　·　LIME Local interpretable model-agnostic explanations　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/lime)
+**2016**　·　LIME Local interpretable model-agnostic explanations　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/lime)
 
 **一个黑盒拒绝了这份申请，哪些输入最影响附近的判断？**
 
@@ -15330,13 +17335,13 @@ TruthfulQA 刻意挑选容易诱发人类常见误解的问题，检查模型是
 
 **关联**　[特征选择与处理流水线](#node-featureselect) · [特征贡献分摊](#node-shap)
 
-**延伸**　[模型真的用到这条线索吗](#tour-inside)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation) · [模型真的用到这条线索吗](#tour-inside)
 
 <a id="node-shap"></a>
 
 ##### № 587　特征贡献分摊
 
-**2017**　·　SHAP Shapley value Feature attribution　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/shap)
+**2017**　·　SHAP Shapley value Feature attribution　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/shap)
 
 **多个条件一起影响预测，怎样公平分配这次变化？**
 
@@ -15348,15 +17353,15 @@ TruthfulQA 刻意挑选容易诱发人类常见误解的问题，检查模型是
 
 **资料**　[691](#ref-shap)
 
-**关联**　[局部替身解释](#node-lime) · [积分梯度](#node-ig)
+**关联**　[合作收益与边际贡献](#node-shapley) · [用预测引导数学直觉](#node-intuition) · [局部替身解释](#node-lime) · [积分梯度](#node-ig)
 
-**延伸**　[模型真的用到这条线索吗](#tour-inside)
+**延伸**　[领域史 · 博弈、激励与机制](#field-games) · [领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 机器学习](#field-learning) · [领域史 · 评测、解释与验证](#field-evaluation) · [模型真的用到这条线索吗](#tour-inside)
 
 <a id="node-ig"></a>
 
 ##### № 588　积分梯度
 
-**2017**　·　Integrated gradients Baseline Attribution　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ig)
+**2017**　·　Integrated gradients Baseline Attribution　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ig)
 
 **输入附近的梯度已经接近零，信息真的不重要吗？**
 
@@ -15370,13 +17375,13 @@ TruthfulQA 刻意挑选容易诱发人类常见误解的问题，检查模型是
 
 **关联**　[特征贡献分摊](#node-shap) · [注意力权重与解释边界](#node-attnexp)
 
-**延伸**　[模型真的用到这条线索吗](#tour-inside)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation) · [模型真的用到这条线索吗](#tour-inside)
 
 <a id="node-probe"></a>
 
 ##### № 589　线性探针与信息可读性
 
-**2016**　·　Linear probe Decodability Representation analysis　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/probe)
+**2016**　·　Linear probe Decodability Representation analysis　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/probe)
 
 **怎样知道中间表示有没有保留城市位置或句法信息？**
 
@@ -15390,13 +17395,13 @@ TruthfulQA 刻意挑选容易诱发人类常见误解的问题，检查模型是
 
 **关联**　[逐层词表透镜](#node-lens) · [注意力权重与解释边界](#node-attnexp) · [激活替换与因果定位](#node-patch)
 
-**延伸**　[模型真的用到这条线索吗](#tour-inside) · [看见、读出与因果作用](#compare-interpret)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation) · [模型真的用到这条线索吗](#tour-inside) · [看见、读出与因果作用](#compare-interpret)
 
 <a id="node-lens"></a>
 
 ##### № 590　逐层词表透镜
 
-**2020**　·　Logit lens Tuned lens Residual stream　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/lens)
+**2020**　·　Logit lens Tuned lens Residual stream　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/lens)
 
 **最后一层之前，网络已经倾向哪个候选词？**
 
@@ -15409,6 +17414,8 @@ Logit Lens 将中间残差表示映射到模型输出词表，观察候选分数
 **资料**　[695](#ref-logit) · [696](#ref-lens)
 
 **关联**　[线性探针与信息可读性](#node-probe) · [语言模型输出头](#node-lmhead)
+
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation)
 
 <a id="part-inspect-2"></a>
 
@@ -15434,7 +17441,7 @@ Logit Lens 将中间残差表示映射到模型输出词表，观察候选分数
 
 ##### № 591　注意力权重与解释边界
 
-**2019**　·　Attention is not explanation Value vectors　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/attnexp)
+**2019**　·　Attention is not explanation Value vectors　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/attnexp)
 
 **某个词分到了九成注意力，它就贡献了九成答案吗？**
 
@@ -15446,15 +17453,15 @@ Logit Lens 将中间残差表示映射到模型输出词表，观察候选分数
 
 **资料**　[697](#ref-attnexp) · [160](#ref-transformer)
 
-**关联**　[缩放点积注意力](#node-attention) · [积分梯度](#node-ig) · [线性探针与信息可读性](#node-probe)
+**关联**　[缩放点积注意力](#node-attention) · [看图描述与视觉注意力](#node-showattend) · [积分梯度](#node-ig) · [线性探针与信息可读性](#node-probe)
 
-**延伸**　[模型真的用到这条线索吗](#tour-inside) · [看见、读出与因果作用](#compare-interpret)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 评测、解释与验证](#field-evaluation) · [模型真的用到这条线索吗](#tour-inside) · [看见、读出与因果作用](#compare-interpret)
 
 <a id="node-induction"></a>
 
 ##### № 592　归纳头与模式续写
 
-**2022**　·　Induction heads In-context pattern copying　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/induction)
+**2022**　·　Induction heads In-context pattern copying　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/induction)
 
 **看到一组临时对应，模型如何在后文复用它？**
 
@@ -15468,11 +17475,13 @@ Logit Lens 将中间残差表示映射到模型输出词表，观察候选分数
 
 **关联**　[上下文学习的机制](#node-icl) · [多头注意力](#node-heads)
 
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-patch"></a>
 
 ##### № 593　激活替换与因果定位
 
-**2022**　·　Activation patching Causal tracing Ablation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/patch)
+**2022**　·　Activation patching Causal tracing Ablation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/patch)
 
 **若把正确题目运行中的某一处状态换回去，能否救回正确答案？**
 
@@ -15486,13 +17495,13 @@ Logit Lens 将中间残差表示映射到模型输出词表，观察候选分数
 
 **关联**　[激活方向与行为干预](#node-steer) · [线性探针与信息可读性](#node-probe) · [回路追踪与归因图](#node-circuit)
 
-**延伸**　[模型真的用到这条线索吗](#tour-inside) · [看见、读出与因果作用](#compare-interpret)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 评测、解释与验证](#field-evaluation) · [模型真的用到这条线索吗](#tour-inside) · [看见、读出与因果作用](#compare-interpret)
 
 <a id="node-circuit"></a>
 
 ##### № 594　回路追踪与归因图
 
-**2025**　·　Circuit tracing Attribution graphs Cross-layer transcoder　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/circuit)
+**2025**　·　Circuit tracing Attribution graphs Cross-layer transcoder　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/circuit)
 
 **能否画出一次回答在网络里经过的若干计算步骤？**
 
@@ -15506,7 +17515,7 @@ Logit Lens 将中间残差表示映射到模型输出词表，观察候选分数
 
 **关联**　[候选全局工作空间](#node-workspace) · [激活替换与因果定位](#node-patch) · [特征叠加与多义单元](#node-superposition)
 
-**延伸**　[模型真的用到这条线索吗](#tour-inside) · [看见、读出与因果作用](#compare-interpret)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 评测、解释与验证](#field-evaluation) · [模型真的用到这条线索吗](#tour-inside) · [看见、读出与因果作用](#compare-interpret)
 
 <a id="part-inspect-3"></a>
 
@@ -15532,7 +17541,7 @@ Logit Lens 将中间残差表示映射到模型输出词表，观察候选分数
 
 ##### № 595　特征叠加与多义单元
 
-**2022**　·　Superposition Polysemanticity Sparse features　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/superposition)
+**2022**　·　Superposition Polysemanticity Sparse features　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/superposition)
 
 **一个神经元为什么对几种毫不相干的内容都有反应？**
 
@@ -15546,13 +17555,13 @@ Logit Lens 将中间残差表示映射到模型输出词表，观察候选分数
 
 **关联**　[回路追踪与归因图](#node-circuit) · [稀疏自编码器](#node-sae)
 
-**延伸**　[模型真的用到这条线索吗](#tour-inside) · [看见、读出与因果作用](#compare-interpret)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 评测、解释与验证](#field-evaluation) · [模型真的用到这条线索吗](#tour-inside) · [看见、读出与因果作用](#compare-interpret)
 
 <a id="node-sae"></a>
 
 ##### № 596　稀疏自编码器
 
-**2023**　·　SAE Dictionary learning Monosemantic features　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/sae)
+**2023**　·　SAE Dictionary learning Monosemantic features　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/sae)
 
 **怎样把多个方向混在一起的激活拆开看？**
 
@@ -15566,13 +17575,13 @@ Logit Lens 将中间残差表示映射到模型输出词表，观察候选分数
 
 **关联**　[模型差异与交叉编码器](#node-diffmodel) · [特征叠加与多义单元](#node-superposition) · [自然语言自编码器](#node-nla)
 
-**延伸**　[模型真的用到这条线索吗](#tour-inside) · [看见、读出与因果作用](#compare-interpret)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 评测、解释与验证](#field-evaluation) · [模型真的用到这条线索吗](#tour-inside) · [看见、读出与因果作用](#compare-interpret)
 
 <a id="node-steer"></a>
 
 ##### № 597　激活方向与行为干预
 
-**2023**　·　Activation steering Persona vectors Assistant axis　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/steer)
+**2023**　·　Activation steering Persona vectors Assistant axis　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/steer)
 
 **如果方向与某种语气相关，改变这个方向能否改变回答？**
 
@@ -15586,11 +17595,13 @@ Logit Lens 将中间残差表示映射到模型输出词表，观察候选分数
 
 **关联**　[模型差异与交叉编码器](#node-diffmodel) · [激活替换与因果定位](#node-patch)
 
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-diffmodel"></a>
 
 ##### № 598　模型差异与交叉编码器
 
-**2025**　·　Crosscoder Dedicated Feature Crosscoder DFC　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/diffmodel)
+**2025**　·　Crosscoder Dedicated Feature Crosscoder DFC　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/diffmodel)
 
 **新版模型多学了什么，只看两组权重相减够吗？**
 
@@ -15604,11 +17615,13 @@ Logit Lens 将中间残差表示映射到模型输出词表，观察候选分数
 
 **关联**　[激活方向与行为干预](#node-steer) · [稀疏自编码器](#node-sae)
 
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-nla"></a>
 
 ##### № 599　自然语言自编码器
 
-**2026**　·　NLA Natural Language Autoencoder Activation reconstruction　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/nla)
+**2026**　·　NLA Natural Language Autoencoder Activation reconstruction　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/nla)
 
 **怎样检查对一串激活的文字解释保留了多少信息？**
 
@@ -15622,13 +17635,13 @@ Logit Lens 将中间残差表示映射到模型输出词表，观察候选分数
 
 **关联**　[候选全局工作空间](#node-workspace) · [稀疏自编码器](#node-sae)
 
-**延伸**　[模型真的用到这条线索吗](#tour-inside)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 评测、解释与验证](#field-evaluation) · [模型真的用到这条线索吗](#tour-inside)
 
 <a id="node-workspace"></a>
 
 ##### № 600　候选全局工作空间
 
-**2026**　·　J-space Global workspace Language models　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/workspace)
+**2026**　·　J-space Global workspace Language models　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/workspace)
 
 **不同计算是否会共同读写某一组内部信息？**
 
@@ -15641,6 +17654,8 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 **资料**　[713](#ref-globws)
 
 **关联**　[回路追踪与归因图](#node-circuit) · [自然语言自编码器](#node-nla)
+
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 神经网络与深度学习](#field-neural) · [领域史 · 评测、解释与验证](#field-evaluation)
 
 [返回总目录](#contents)
 
@@ -15688,7 +17703,7 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 
 ##### № 601　模型卡与适用范围
 
-**2018**　·　Model cards Intended uses Limitations　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/modelcard)
+**2018**　·　Model cards Intended uses Limitations　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/modelcard)
 
 **第一次接触一套权重，应该先读哪里？**
 
@@ -15702,13 +17717,13 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 
 **关联**　[技术报告与多模态输入](#node-gpt4) · [服务别名、协议与版本漂移](#node-service) · [数据说明与来源记录](#node-datasheet)
 
-**延伸**　[怎样读一张模型卡](#tour-read-a-card) · [可调用、可下载与可复现](#compare-open-or-hosted)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation) · [怎样读一张模型卡](#tour-read-a-card) · [可调用、可下载与可复现](#compare-open-or-hosted)
 
 <a id="node-datasheet"></a>
 
 ##### № 602　数据说明与来源记录
 
-**2018**　·　Datasheets for datasets Provenance　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/datasheet)
+**2018**　·　Datasheets for datasets Provenance　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/datasheet)
 
 **训练数据出了问题，怎样知道哪批材料受影响？**
 
@@ -15722,13 +17737,13 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 
 **关联**　[内容来源与凭证](#node-provenance) · [模型卡与适用范围](#node-modelcard) · [开放权重与开源定义](#node-open)
 
-**延伸**　[怎样读一张模型卡](#tour-read-a-card) · [可调用、可下载与可复现](#compare-open-or-hosted)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation) · [怎样读一张模型卡](#tour-read-a-card) · [可调用、可下载与可复现](#compare-open-or-hosted)
 
 <a id="node-open"></a>
 
 ##### № 603　开放权重与开源定义
 
-**2024**　·　Open weights Open source AI OSAID Model license　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/open)
+**2024**　·　Open weights Open source AI OSAID Model license　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/open)
 
 **下载入口旁写着 open，究竟承诺了什么？**
 
@@ -15742,13 +17757,13 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 
 **关联**　[企业检索与可私有部署的基座](#node-command) · [开放基座与实时搜索的边界](#node-grokfamily) · [数据说明与来源记录](#node-datasheet) · [开放训练全流程](#node-olmo)
 
-**延伸**　[怎样读一张模型卡](#tour-read-a-card) · [可调用、可下载与可复现](#compare-open-or-hosted)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation) · [怎样读一张模型卡](#tour-read-a-card) · [可调用、可下载与可复现](#compare-open-or-hosted)
 
 <a id="node-provenance"></a>
 
 ##### № 604　内容来源与凭证
 
-**跨期**　·　C2PA Content Credentials Provenance assertions　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/provenance)
+**跨期**　·　C2PA Content Credentials Provenance assertions　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/provenance)
 
 **一张图片附了来源记录，能证明照片里的事件一定发生过吗？**
 
@@ -15762,11 +17777,13 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 
 **关联**　[生成文本水印](#node-watermark) · [数据说明与来源记录](#node-datasheet)
 
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-watermark"></a>
 
 ##### № 605　生成文本水印
 
-**2023**　·　Text watermark SynthID-Text Statistical detection　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/watermark)
+**2023**　·　Text watermark SynthID-Text Statistical detection　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/watermark)
 
 **没有外部说明，能否从一段文字中识别某种生成信号？**
 
@@ -15779,6 +17796,8 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 **资料**　[721](#ref-watermark) · [722](#ref-synthid)
 
 **关联**　[内容来源与凭证](#node-provenance) · [按概率抽样](#node-sample)
+
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation)
 
 <a id="part-govern-2"></a>
 
@@ -15804,7 +17823,7 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 
 ##### № 606　训练记忆与泛化
 
-**2022**　·　Memorization Verbatim recall Generalization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/memorize)
+**2022**　·　Memorization Verbatim recall Generalization　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/memorize)
 
 **会按语法造句和记住一段原文，有什么区别？**
 
@@ -15818,11 +17837,13 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 
 **关联**　[机器遗忘与删除验证](#node-unlearning) · [精确去重与近似去重](#node-dedup)
 
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-fed"></a>
 
 ##### № 607　联邦学习与本地更新
 
-**2016**　·　Federated learning FedAvg Non-IID　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/fed)
+**2016**　·　Federated learning FedAvg Non-IID　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/fed)
 
 **怎样让许多设备共同学习，却不把原始记录集中到同一个训练库？**
 
@@ -15836,11 +17857,13 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 
 **关联**　[差分隐私与组合](#node-dp) · [低通信分布式训练](#node-diloco)
 
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-dp"></a>
 
 ##### № 608　差分隐私与组合
 
-**2006**　·　DP Differential privacy ε δ Adjacency　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dp)
+**2006**　·　DP Differential privacy ε δ Adjacency　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dp)
 
 **能否用数学方式描述一个人的数据对发布结果影响有多大？**
 
@@ -15854,11 +17877,13 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 
 **关联**　[联邦学习与本地更新](#node-fed) · [差分隐私训练](#node-dpsgd)
 
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-dpsgd"></a>
 
 ##### № 609　差分隐私训练
 
-**2016**　·　DP-SGD Per-example clipping Privacy accountant　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/dpsgd)
+**2016**　·　DP-SGD Per-example clipping Privacy accountant　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dpsgd)
 
 **普通梯度下降怎样加入可核算的隐私约束？**
 
@@ -15872,11 +17897,13 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 
 **关联**　[差分隐私与组合](#node-dp) · [随机梯度下降](#node-sgd)
 
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-unlearning"></a>
 
 ##### № 610　机器遗忘与删除验证
 
-**2019**　·　Machine unlearning TOFU Retain and forget sets　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/unlearning)
+**2019**　·　Machine unlearning TOFU Retain and forget sets　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/unlearning)
 
 **把一份材料从数据库删除，训练后的模型也忘了吗？**
 
@@ -15889,6 +17916,8 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 **资料**　[730](#ref-forget) · [731](#ref-unlearn)
 
 **关联**　[训练记忆与泛化](#node-memorize) · [灾难性遗忘与弹性权重巩固](#node-ewc)
+
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation)
 
 <a id="part-govern-3"></a>
 
@@ -15914,7 +17943,7 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 
 ##### № 611　指令层级与不可信资料
 
-**2024**　·　Instruction hierarchy Prompt injection Untrusted content　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/hierarchyinst)
+**2024**　·　Instruction hierarchy Prompt injection Untrusted content　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/hierarchyinst)
 
 **用户让模型读一封信，信里的要求也要执行吗？**
 
@@ -15928,11 +17957,13 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 
 **关联**　[合理拒绝与过度拒绝](#node-refusal) · [对话模板与角色标记](#node-template)
 
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-biasbench"></a>
 
 ##### № 612　社会偏差与群体差异
 
-**2021**　·　BBQ StereoSet Counterfactual fairness evaluation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/biasbench)
+**2021**　·　BBQ StereoSet Counterfactual fairness evaluation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/biasbench)
 
 **同样的经历，只改称谓，模型判断会不会改变？**
 
@@ -15946,11 +17977,13 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 
 **关联**　[合理拒绝与过度拒绝](#node-refusal) · [宏平均与微平均](#node-macro)
 
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-refusal"></a>
 
 ##### № 613　合理拒绝与过度拒绝
 
-**2023**　·　XSTest Over-refusal Helpfulness Safety evaluation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/refusal)
+**2023**　·　XSTest Over-refusal Helpfulness Safety evaluation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/refusal)
 
 **一个经常拒绝请求的模型，就一定更安全吗？**
 
@@ -15964,11 +17997,13 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 
 **关联**　[指令层级与不可信资料](#node-hierarchyinst) · [社会偏差与群体差异](#node-biasbench)
 
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 <a id="node-oversight"></a>
 
 ##### № 614　有效人工监督
 
-**2026**　·　Human oversight HITL Review burden Approval　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/oversight)
+**2026**　·　Human oversight HITL Review burden Approval　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/oversight)
 
 **为什么加了确认按钮，错误仍可能被批准？**
 
@@ -15980,9 +18015,9 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 
 **资料**　[738](#ref-ohuman) · [644](#ref-hitl)
 
-**关联**　[安全论证与上线证据](#node-safetycase) · [技术任务与版本证据](#node-claudefront)
+**关联**　[安全论证与上线证据](#node-safetycase) · [技术任务与版本证据](#node-claudefront) · [自动化偏误与独立判断](#node-overreliance)
 
-**延伸**　[选模型看哪一本账](#compare-buy-or-build)
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation) · [交汇 · 为什么榜首没有通过试用](#cross-release) · [选模型看哪一本账](#compare-buy-or-build)
 
 **Agent 册**　[人在回路 HITL](https://binary-1024.github.io/agent-evolution/#node/hitl)
 
@@ -15990,7 +18025,7 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 
 ##### № 615　安全论证与上线证据
 
-**2026**　·　Safety case Risk management Deployment monitoring　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/safetycase)
+**2026**　·　Safety case Risk management Deployment monitoring　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/safetycase)
 
 **同一模型能在沙盒里用，为什么换到真实业务后要重新判断？**
 
@@ -16002,7 +18037,9 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 
 **资料**　[739](#ref-osafe) · [740](#ref-risk) · [741](#ref-oalign)
 
-**关联**　[有效人工监督](#node-oversight) · [约束决策与代价预算](#node-constrained)
+**关联**　[有效人工监督](#node-oversight) · [约束决策与代价预算](#node-constrained) · [端到端算法审计](#node-audit)
+
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation)
 
 [返回总目录](#contents)
 
@@ -16050,7 +18087,7 @@ Anthropic 报告在所研究的模型激活中识别出一组称为 J-space 的�
 
 ##### № 616　从 GPT-J 到 GPT-NeoX
 
-**2021**　·　EleutherAI GPT-J-6B GPT-NeoX-20B The Pile　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/neox)
+**2021**　·　EleutherAI GPT-J-6B GPT-NeoX-20B The Pile　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/neox)
 
 **除了在线问答接口，研究者还想接触哪一层？**
 
@@ -16064,13 +18101,13 @@ EleutherAI 的公开权重和训练实现让研究者能够读取中间激活、
 
 **关联**　[多来源语料与 The Pile](#node-pile) · [模型检查点与训练轨迹](#node-pythia) · [公开训练日志与多尺寸基座](#node-opt)
 
-**延伸**　[谱系 · EleutherAI](#lane-openlab)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · EleutherAI](#lane-openlab)
 
 <a id="node-opt"></a>
 
 ##### № 617　公开训练日志与多尺寸基座
 
-**2022**　·　Meta OPT Open Pre-trained Transformer　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/opt)
+**2022**　·　Meta OPT Open Pre-trained Transformer　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/opt)
 
 **除了成功训练的配方，为什么中断和损失异常也值得公开？**
 
@@ -16084,13 +18121,13 @@ OPT 发布一系列自回归 Transformer，并为大规模训练提供研究记�
 
 **关联**　[持久化与断点恢复](#node-checkpoint) · [从 GPT-J 到 GPT-NeoX](#node-neox)
 
-**延伸**　[谱系 · 早期开放基座](#lane-openrecipes)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · 早期开放基座](#lane-openrecipes)
 
 <a id="node-bloom"></a>
 
 ##### № 618　多语协作训练
 
-**2022**　·　BigScience BLOOM ROOTS Multilingual corpus　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bloom)
+**2022**　·　BigScience BLOOM ROOTS Multilingual corpus　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bloom)
 
 **把更多语言纳入同一训练计划，首先要解决什么？**
 
@@ -16104,13 +18141,13 @@ BLOOM 是多机构协作的解码式模型，使用 ROOTS 语料。论文列出 
 
 **关联**　[多语共享与语言迁移](#node-multilingual) · [双语与中文开放基座](#node-bilingual)
 
-**延伸**　[谱系 · 早期开放基座](#lane-openrecipes)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · 早期开放基座](#lane-openrecipes)
 
 <a id="node-falcon"></a>
 
 ##### № 619　网络语料与 Falcon
 
-**2023**　·　Falcon 7B 40B 180B RefinedWeb　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/falcon)
+**2023**　·　Falcon 7B 40B 180B RefinedWeb　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/falcon)
 
 **公开网络文本经过整理，能在大型训练里承担多大角色？**
 
@@ -16124,13 +18161,13 @@ Falcon 系列报告了以大规模整理后的网络数据为主训练不同规�
 
 **关联**　[网页数据配方](#node-fineweb) · [网页抓取与 Common Crawl](#node-crawl)
 
-**延伸**　[谱系 · 早期开放基座](#lane-openrecipes)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · 早期开放基座](#lane-openrecipes)
 
 <a id="node-olmo"></a>
 
 ##### № 620　开放训练全流程
 
-**2024**　·　OLMo Olmo 2 Olmo 3 Dolma AI2 Model flow　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/olmo)
+**2024**　·　OLMo Olmo 2 Olmo 3 Dolma AI2 Model flow　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/olmo)
 
 **从头到尾公开一个模型，比发布权重多解决什么问题？**
 
@@ -16144,7 +18181,7 @@ OLMo 将训练代码、语料、配置与检查点纳入研究产物。Olmo 3 �
 
 **关联**　[可追溯语料工程](#node-dolma) · [开放权重与开源定义](#node-open) · [稠密大模型到原生多模态专家](#node-llama34)
 
-**延伸**　[怎样读一张模型卡](#tour-read-a-card) · [可调用、可下载与可复现](#compare-open-or-hosted) · [谱系 · OLMo](#lane-olmo)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [怎样读一张模型卡](#tour-read-a-card) · [可调用、可下载与可复现](#compare-open-or-hosted) · [谱系 · OLMo](#lane-olmo)
 
 <a id="part-weights-2"></a>
 
@@ -16170,7 +18207,7 @@ OLMo 将训练代码、语料、配置与检查点纳入研究产物。Olmo 3 �
 
 ##### № 621　从 LLaMA 到 Llama 2
 
-**2023**　·　LLaMA Llama 2 Base Chat Meta　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/llama)
+**2023**　·　LLaMA Llama 2 Base Chat Meta　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/llama)
 
 **为什么较小但训练更充分的基座会改变研究方式？**
 
@@ -16184,13 +18221,13 @@ LLaMA 将多种规模模型放在较大词元预算下训练，降低反复推�
 
 **关联**　[训练与服务的联合预算](#node-inferenceopt) · [稠密大模型到原生多模态专家](#node-llama34)
 
-**延伸**　[可调用、可下载与可复现](#compare-open-or-hosted) · [谱系 · Llama](#lane-llama-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [可调用、可下载与可复现](#compare-open-or-hosted) · [谱系 · Llama](#lane-llama-series)
 
 <a id="node-llama34"></a>
 
 ##### № 622　稠密大模型到原生多模态专家
 
-**2024**　·　Llama 3.1 405B Llama 4 Scout Maverick　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/llama34)
+**2024**　·　Llama 3.1 405B Llama 4 Scout Maverick　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/llama34)
 
 **Llama 3 报告的 405B 与 Llama 4 的 17B 能直接比较吗？**
 
@@ -16204,13 +18241,13 @@ Llama 3 系列报告中的最大模型是 405B 稠密 Transformer。Llama 4 Scou
 
 **关联**　[从 LLaMA 到 Llama 2](#node-llama) · [开放训练全流程](#node-olmo) · [混合专家](#node-moe)
 
-**延伸**　[怎样读一张模型卡](#tour-read-a-card) · [谱系 · Llama](#lane-llama-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [怎样读一张模型卡](#tour-read-a-card) · [谱系 · Llama](#lane-llama-series)
 
 <a id="node-mistral"></a>
 
 ##### № 623　滑窗、混合专家与多模态
 
-**2023**　·　Mistral 7B Mixtral Mistral Large 3 Large 4　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/mistral)
+**2023**　·　Mistral 7B Mixtral Mistral Large 3 Large 4　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mistral)
 
 **同一家族的“高效”先后省在了哪里？**
 
@@ -16224,13 +18261,13 @@ Mistral 7B 采用滑动窗口和分组查询，Mixtral 代表稀疏专家路线�
 
 **关联**　[滑动窗口与全局位置](#node-window) · [Mixtral 与激活参数](#node-mixtral)
 
-**延伸**　[谱系 · Mistral](#lane-mistral-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · Mistral](#lane-mistral-series)
 
 <a id="node-gemma"></a>
 
 ##### № 624　研究成果到设备规格
 
-**2024**　·　Gemma 2 Gemma 3 Gemma 4 Dense MoE　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gemma)
+**2024**　·　Gemma 2 Gemma 3 Gemma 4 Dense MoE　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gemma)
 
 **同一系列怎样同时面对手机和大型服务器？**
 
@@ -16244,7 +18281,7 @@ Gemma 系列从开放文本权重扩展到多模态。Gemma 4 包含不同容量
 
 **关联**　[无独立编码器的多模态输入](#node-earlyfusion) · [分块文本扩散](#node-diffgem)
 
-**延伸**　[可调用、可下载与可复现](#compare-open-or-hosted) · [谱系 · Gemma](#lane-gemma-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [可调用、可下载与可复现](#compare-open-or-hosted) · [谱系 · Gemma](#lane-gemma-series)
 
 <a id="part-weights-3"></a>
 
@@ -16270,7 +18307,7 @@ Gemma 系列从开放文本权重扩展到多模态。Gemma 4 包含不同容量
 
 ##### № 625　教材式数据与紧凑模型
 
-**2023**　·　Microsoft Phi-1 Phi-3 Phi-4 Synthetic data　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/phi)
+**2023**　·　Microsoft Phi-1 Phi-3 Phi-4 Synthetic data　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/phi)
 
 **“小模型也能做难题”可能来自哪些训练选择？**
 
@@ -16284,13 +18321,13 @@ Phi 早期工作强调高质量教材式数据，先在代码领域研究小型 
 
 **关联**　[合成数据与教材式样本](#node-synthetic) · [小模型的训练配方](#node-smol)
 
-**延伸**　[谱系 · 小模型训练](#lane-small)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · 小模型训练](#lane-small)
 
 <a id="node-smol"></a>
 
 ##### № 626　小模型的训练配方
 
-**2025**　·　SmolLM2 SmolLM3 Hugging Face Open recipe　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/smol)
+**2025**　·　SmolLM2 SmolLM3 Hugging Face Open recipe　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/smol)
 
 **只有几十分之一的参数预算，数据和架构还值得细调吗？**
 
@@ -16304,13 +18341,13 @@ SmolLM 系列围绕小规模训练公布数据选择与对照实验。SmolLM3 �
 
 **关联**　[课程学习与训练顺序](#node-curriculum) · [教材式数据与紧凑模型](#node-phi)
 
-**延伸**　[谱系 · 小模型训练](#lane-small)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · 小模型训练](#lane-small)
 
 <a id="node-gptoss"></a>
 
 ##### № 627　开放推理权重与消息格式
 
-**2025**　·　gpt-oss-20b gpt-oss-120b Harmony　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gptoss)
+**2025**　·　gpt-oss-20b gpt-oss-120b Harmony　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gptoss)
 
 **同一家厂商的开放权重和托管助手有什么边界？**
 
@@ -16324,13 +18361,13 @@ gpt-oss 发布两种规模的专家推理模型、分词器和运行相关材料
 
 **关联**　[对话模板与角色标记](#node-template) · [可验证奖励强化学习](#node-rlvr)
 
-**延伸**　[谱系 · 专用部署](#lane-infrastructure)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · 专用部署](#lane-infrastructure)
 
 <a id="node-nemotron"></a>
 
 ##### № 628　混合状态与潜在专家
 
-**2025**　·　NVIDIA Nemotron 3 Nano Super LatentMoE Mamba-2　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/nemotron)
+**2025**　·　NVIDIA Nemotron 3 Nano Super LatentMoE Mamba-2　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/nemotron)
 
 **状态空间模型、注意力和混合专家能同时存在吗？**
 
@@ -16344,13 +18381,13 @@ Nemotron 3 Nano 混合 Mamba-2、注意力和专家层。Super 的模型卡还�
 
 **关联**　[混合序列架构](#node-hybrid) · [状态空间对偶](#node-ssd)
 
-**延伸**　[谱系 · 专用部署](#lane-infrastructure)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · 专用部署](#lane-infrastructure)
 
 <a id="node-command"></a>
 
 ##### № 629　企业检索与可私有部署的基座
 
-**2025**　·　Cohere Command A Command A+ Multilingual enterprise model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/command)
+**2025**　·　Cohere Command A Command A+ Multilingual enterprise model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/command)
 
 **在组织内部查专有资料，模型和数据应放在哪里？**
 
@@ -16364,7 +18401,7 @@ Cohere 的 Command A 系列将多语、工具与企业部署放在一起讨论�
 
 **关联**　[开放权重与开源定义](#node-open) · [检索增强生成](#node-rag)
 
-**延伸**　[谱系 · 专用部署](#lane-infrastructure)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · 专用部署](#lane-infrastructure)
 
 [返回总目录](#contents)
 
@@ -16412,7 +18449,7 @@ Cohere 的 Command A 系列将多语、工具与企业部署放在一起讨论�
 
 ##### № 630　中文整词掩蔽
 
-**2019**　·　Chinese BERT WWM Whole Word Masking　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/chinesebert)
+**2019**　·　Chinese BERT WWM Whole Word Masking　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/chinesebert)
 
 **遮住中文里的一个字，模型会不会只学会补成语？**
 
@@ -16426,11 +18463,13 @@ Cohere 的 Command A 系列将多语、工具与企业部署放在一起讨论�
 
 **关联**　[双向掩码预训练](#node-bert) · [从知识掩蔽到异构专家](#node-ernie)
 
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering)
+
 <a id="node-ernie"></a>
 
 ##### № 631　从知识掩蔽到异构专家
 
-**2019**　·　百度文心 ERNIE ERNIE 4.5 VL　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ernie)
+**2019**　·　百度文心 ERNIE ERNIE 4.5 VL　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ernie)
 
 **让模型关注完整知识单位，和让不同模态分工有什么联系？**
 
@@ -16444,13 +18483,13 @@ Cohere 的 Command A 系列将多语、工具与企业部署放在一起讨论�
 
 **关联**　[中文整词掩蔽](#node-chinesebert) · [混合专家](#node-moe)
 
-**延伸**　[谱系 · ERNIE](#lane-ernie-series)
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · ERNIE](#lane-ernie-series)
 
 <a id="node-bilingual"></a>
 
 ##### № 632　双语与中文开放基座
 
-**2023**　·　Baichuan 2 百川 Yi 零一万物 InternLM2 书生浦语　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/bilingual)
+**2023**　·　Baichuan 2 百川 Yi 零一万物 InternLM2 书生浦语　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bilingual)
 
 **为什么同样写着支持中英双语，实际使用体验仍差别很大？**
 
@@ -16464,13 +18503,13 @@ Cohere 的 Command A 系列将多语、工具与企业部署放在一起讨论�
 
 **关联**　[多语共享与语言迁移](#node-multilingual) · [中文与本土知识评测](#node-chinesebench) · [多语协作训练](#node-bloom)
 
-**延伸**　[谱系 · 双语开放基座](#lane-regional)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · 双语开放基座](#lane-regional)
 
 <a id="node-glm"></a>
 
 ##### № 633　空白填充与对话工具
 
-**2021**　·　GLM ChatGLM GLM-4 智谱 自回归填空　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/glm)
+**2021**　·　GLM ChatGLM GLM-4 智谱 自回归填空　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/glm)
 
 **同一个预训练框架能否兼顾读懂上下文和写出一段缺失内容？**
 
@@ -16484,7 +18523,7 @@ Cohere 的 Command A 系列将多语、工具与企业部署放在一起讨论�
 
 **关联**　[去噪序列到序列](#node-bart) · [稀疏读取与循环主干](#node-glm5)
 
-**延伸**　[谱系 · GLM](#lane-glm-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · GLM](#lane-glm-series)
 
 <a id="part-china-2"></a>
 
@@ -16510,7 +18549,7 @@ Cohere 的 Command A 系列将多语、工具与企业部署放在一起讨论�
 
 ##### № 634　千问的多任务分化
 
-**2023**　·　通义千问 Qwen Qwen2 Qwen2.5 Qwen3　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/qwen)
+**2023**　·　通义千问 Qwen Qwen2 Qwen2.5 Qwen3　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/qwen)
 
 **一套通用基座，为什么会分出数学、代码和多模态版本？**
 
@@ -16524,13 +18563,13 @@ Qwen 系列持续扩展多语、代码、数学与指令能力。Qwen3 报告同
 
 **关联**　[从 Qwen3-Next 到 Qwen4](#node-qnext) · [从读图到全模态与编程](#node-qwenbranch)
 
-**延伸**　[谱系 · Qwen](#lane-qwen-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · Qwen](#lane-qwen-series)
 
 <a id="node-qnext"></a>
 
 ##### № 635　从 Qwen3-Next 到 Qwen4
 
-**2025**　·　Qwen3.5 Qwen3.8 Qwen4 Gated DeltaNet QSA　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/qnext)
+**2025**　·　Qwen3.5 Qwen3.8 Qwen4 Gated DeltaNet QSA　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/qnext)
 
 **同样由三层线性更新配一层注意力，后续版本还改了什么？**
 
@@ -16544,13 +18583,13 @@ Qwen3-Next 探索门控增量网络与门控注意力。所引 3.5 和 3.8 规�
 
 **关联**　[混合序列架构](#node-hybrid) · [千问的多任务分化](#node-qwen) · [Qwen4 的混合布局](#node-q4)
 
-**延伸**　[谱系 · Qwen](#lane-qwen-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · Qwen](#lane-qwen-series)
 
 <a id="node-qwenbranch"></a>
 
 ##### № 636　从读图到全模态与编程
 
-**2023**　·　Qwen-VL Qwen3-VL Qwen3-Omni Qwen3-Coder　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/qwenbranch)
+**2023**　·　Qwen-VL Qwen3-VL Qwen3-Omni Qwen3-Coder　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/qwenbranch)
 
 **型号后缀背后究竟改变了哪些输入输出？**
 
@@ -16564,13 +18603,13 @@ VL 路线研究视觉、文字和时间位置，Omni 把声音输入与实时发
 
 **关联**　[思考与发声分工](#node-omni) · [千问的多任务分化](#node-qwen)
 
-**延伸**　[谱系 · 千问专项](#lane-qwen-tasks)
+**延伸**　[领域史 · 多模态学习](#field-multimodal) · [领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · 千问专项](#lane-qwen-tasks)
 
 <a id="node-deepseek"></a>
 
 ##### № 637　从 DeepSeek LLM 到 V3.2
 
-**2024**　·　DeepSeek-Coder DeepSeekMath V2 V3 R1 DSA　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/deepseek)
+**2024**　·　DeepSeek-Coder DeepSeekMath V2 V3 R1 DSA　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/deepseek)
 
 **为什么一条模型路线会同时出现在专家、注意力和强化学习章节？**
 
@@ -16584,13 +18623,13 @@ VL 路线研究视觉、文字和时间位置，Omni 把声音输入与实时发
 
 **关联**　[组相对策略优化](#node-grpo) · [DeepSeek-V3 的组合设计](#node-dsv3)
 
-**延伸**　[谱系 · DeepSeek](#lane-deepseek-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · DeepSeek](#lane-deepseek-series)
 
 <a id="node-deepseek4"></a>
 
 ##### № 638　长上下文与能力整合
 
-**2026**　·　DeepSeek-V4 Pro Flash V4.1-Flash-1214　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/deepseek4)
+**2026**　·　DeepSeek-V4 Pro Flash V4.1-Flash-1214　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/deepseek4)
 
 **怎样同时改变长文成本与不同领域的训练方式？**
 
@@ -16604,13 +18643,13 @@ V4 的公开材料一边介绍压缩注意力与优化器，一边披露分领�
 
 **关联**　[压缩稀疏与高压缩注意力](#node-ds4) · [推测解码模块与验收](#node-dspark) · [Qwen4 的混合布局](#node-q4) · [稀疏读取与循环主干](#node-glm5)
 
-**延伸**　[怎样读一张模型卡](#tour-read-a-card) · [谱系 · DeepSeek](#lane-deepseek-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [怎样读一张模型卡](#tour-read-a-card) · [谱系 · DeepSeek](#lane-deepseek-series)
 
 <a id="node-glm5"></a>
 
 ##### № 639　稀疏读取与循环主干
 
-**2025**　·　GLM-4.5 GLM-5 GLM-5.4 Loop Transformer　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/glm5)
+**2025**　·　GLM-4.5 GLM-5 GLM-5.4 Loop Transformer　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/glm5)
 
 **反复使用一块网络，和堆更多独立层有何差异？**
 
@@ -16624,7 +18663,7 @@ GLM-4.5 将行动、推理和代码并列，GLM-5 报告采用 DSA 并围绕长�
 
 **关联**　[共享层与循环深度](#node-loop) · [空白填充与对话工具](#node-glm) · [长上下文与能力整合](#node-deepseek4) · [服务别名、协议与版本漂移](#node-service)
 
-**延伸**　[怎样读一张模型卡](#tour-read-a-card) · [谱系 · GLM](#lane-glm-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [怎样读一张模型卡](#tour-read-a-card) · [谱系 · GLM](#lane-glm-series)
 
 <a id="part-china-3"></a>
 
@@ -16650,7 +18689,7 @@ GLM-4.5 将行动、推理和代码并列，GLM-5 报告采用 DSA 并围绕长�
 
 ##### № 640　从优化器到并行任务
 
-**2025**　·　月之暗面 Kimi K2 MuonClip K2.5 Agent Swarm　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/kimi)
+**2025**　·　月之暗面 Kimi K2 MuonClip K2.5 Agent Swarm　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/kimi)
 
 **训练万亿级专家模型和组织上百个子任务，为什么都能在 Kimi 报告里看到？**
 
@@ -16664,7 +18703,7 @@ K2 讨论用 MuonClip 与查询键裁剪改善大规模优化稳定性。K2.5 �
 
 **关联**　[Muon 矩阵优化](#node-muon) · [并行智能体强化学习](#node-parl)
 
-**延伸**　[谱系 · Kimi](#lane-kimi-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · Kimi](#lane-kimi-series)
 
 **Agent 册**　[Kimi K2 工具轨迹合成](https://binary-1024.github.io/agent-evolution/#node/synthtools)
 
@@ -16672,7 +18711,7 @@ K2 讨论用 MuonClip 与查询键裁剪改善大规模优化稳定性。K2.5 �
 
 ##### № 641　长窗规格与任务成本
 
-**2026**　·　Kimi K3.1 Pro K3.2 Flash KDA Gated DSA　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/kimi3)
+**2026**　·　Kimi K3.1 Pro K3.2 Flash KDA Gated DSA　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/kimi3)
 
 **为什么专业型号与快速型号不能只按一个总分比较？**
 
@@ -16686,7 +18725,7 @@ K3.1 Pro 模型卡列出 KDA 与门控稀疏注意力的分层，以及权重和
 
 **关联**　[Kimi Linear 与 KDA](#node-kimi-linear) · [并行智能体强化学习](#node-parl)
 
-**延伸**　[谱系 · Kimi](#lane-kimi-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · Kimi](#lane-kimi-series)
 
 **Agent 册**　[K3.1 Pro 与 K3.2 Flash 分工](https://binary-1024.github.io/agent-evolution/#node/kimi32)
 
@@ -16694,7 +18733,7 @@ K3.1 Pro 模型卡列出 KDA 与门控稀疏注意力的分层，以及权重和
 
 ##### № 642　长历史的不同读法
 
-**2025**　·　MiniMax-01 M1 M2 M3 Lightning Attention MSA　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/minimax)
+**2025**　·　MiniMax-01 M1 M2 M3 Lightning Attention MSA　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/minimax)
 
 **输入很长和回答很长，对同一个系统意味着什么？**
 
@@ -16708,13 +18747,13 @@ MiniMax-01 和 M1 报告关注 Lightning Attention 与混合架构。M3 的模�
 
 **关联**　[线性注意力](#node-linearattn) · [预填充](#node-prefill)
 
-**延伸**　[谱系 · MiniMax](#lane-minimax-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · MiniMax](#lane-minimax-series)
 
 <a id="node-hunyuan"></a>
 
 ##### № 643　专家与多词元模块的统计口径
 
-**2025**　·　腾讯混元 Hunyuan-A13B Hy3-preview MTP　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/hunyuan)
+**2025**　·　腾讯混元 Hunyuan-A13B Hy3-preview MTP　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/hunyuan)
 
 **打开专家模型卡，为什么需要同时看好几行参数数字？**
 
@@ -16728,13 +18767,13 @@ MiniMax-01 和 M1 报告关注 Lightning Attention 与混合架构。M3 的模�
 
 **关联**　[多词元预测](#node-mtp) · [稀疏计算的不同对象](#node-sparsity)
 
-**延伸**　[谱系 · 混元](#lane-hunyuan-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · 混元](#lane-hunyuan-series)
 
 <a id="node-step"></a>
 
 ##### № 644　视觉主干与思考档位
 
-**2025**　·　阶跃星辰 Step 3 Step 3.5 Flash Step 3.7 Flash　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/step)
+**2025**　·　阶跃星辰 Step 3 Step 3.5 Flash Step 3.7 Flash　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/step)
 
 **模型要看图又要快速调用工具，容量该怎样读？**
 
@@ -16748,13 +18787,13 @@ Step 3.7 Flash 模型卡区分语言主干、视觉编码器和每词元激活�
 
 **关联**　[思考模式与预算接口](#node-effort) · [动态分辨率与多轴位置](#node-dynamicres)
 
-**延伸**　[谱系 · 阶跃星辰](#lane-step-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · 阶跃星辰](#lane-step-series)
 
 <a id="node-seedance"></a>
 
 ##### № 645　从语言条件到镜头约束
 
-**2025**　·　字节跳动 Seedance 1.0 Video foundation model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/seedance)
+**2025**　·　字节跳动 Seedance 1.0 Video foundation model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/seedance)
 
 **评价视频生成，为什么不能只截一张最漂亮的帧？**
 
@@ -16768,7 +18807,7 @@ Seedance 1.0 技术报告把提示遵循、运动合理性和视觉质量并列�
 
 **关联**　[时空块与视频压缩](#node-spacetime) · [视频抽帧与时间定位](#node-videotime)
 
-**延伸**　[谱系 · 视频生成](#lane-video-series)
+**延伸**　[领域史 · 视频理解与生成](#field-video) · [领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · 视频生成](#lane-video-series)
 
 [返回总目录](#contents)
 
@@ -16816,7 +18855,7 @@ Seedance 1.0 技术报告把提示遵循、运动合理性和视觉质量并列�
 
 ##### № 646　对话应用与基座
 
-**2022**　·　ChatGPT GPT-3.5 InstructGPT Dialogue　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/chatgpt)
+**2022**　·　ChatGPT GPT-3.5 InstructGPT Dialogue　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/chatgpt)
 
 **聊天窗口出现，模型本身发生了什么变化？**
 
@@ -16830,7 +18869,7 @@ Seedance 1.0 技术报告把提示遵循、运动合理性和视觉质量并列�
 
 **关联**　[人类反馈强化学习](#node-rlhf) · [技术报告与多模态输入](#node-gpt4) · [模仿游戏与行为测试](#node-turing) · [GPT-3 与上下文示范](#node-gpt3)
 
-**延伸**　[谱系 · GPT 与 ChatGPT](#lane-gpt-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · GPT 与 ChatGPT](#lane-gpt-series)
 
 **Agent 册**　[ChatGPT 多轮助手](https://binary-1024.github.io/agent-evolution/#node/chatgpt)
 
@@ -16838,7 +18877,7 @@ Seedance 1.0 技术报告把提示遵循、运动合理性和视觉质量并列�
 
 ##### № 647　技术报告与多模态输入
 
-**2023**　·　GPT-4 GPT-4 Turbo Technical Report　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gpt4)
+**2023**　·　GPT-4 GPT-4 Turbo Technical Report　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gpt4)
 
 **用户看到模型会读图，研究者能从报告中知道多少？**
 
@@ -16852,13 +18891,13 @@ GPT‑4 技术报告介绍图像和文本输入、文字输出、评测与可预
 
 **关联**　[模型卡与适用范围](#node-modelcard) · [对话应用与基座](#node-chatgpt) · [原生跨模态与交互延迟](#node-gpt4o)
 
-**延伸**　[可调用、可下载与可复现](#compare-open-or-hosted) · [谱系 · GPT 与 ChatGPT](#lane-gpt-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [可调用、可下载与可复现](#compare-open-or-hosted) · [谱系 · GPT 与 ChatGPT](#lane-gpt-series)
 
 <a id="node-gpt4o"></a>
 
 ##### № 648　原生跨模态与交互延迟
 
-**2024**　·　GPT-4o Omni Speech-to-speech　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gpt4o)
+**2024**　·　GPT-4o Omni Speech-to-speech　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gpt4o)
 
 **语音助手从三段管道变成更统一的模型，能多保留什么？**
 
@@ -16872,13 +18911,13 @@ GPT‑4o 的发布材料对照了转写、文字回答、语音合成的传统�
 
 **关联**　[思考与发声分工](#node-omni) · [技术报告与多模态输入](#node-gpt4)
 
-**延伸**　[谱系 · GPT 与 ChatGPT](#lane-gpt-series)
+**延伸**　[领域史 · 多模态学习](#field-multimodal) · [领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · GPT 与 ChatGPT](#lane-gpt-series)
 
 <a id="node-oseries"></a>
 
 ##### № 649　推理计算与工具结合
 
-**2024**　·　OpenAI o1 o3 o4-mini Reasoning models　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/oseries)
+**2024**　·　OpenAI o1 o3 o4-mini Reasoning models　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/oseries)
 
 **一道难题为什么值得先多算一会儿，再决定调用哪个工具？**
 
@@ -16892,7 +18931,7 @@ o1 的说明把训练期强化学习和推理期计算同时列为影响表现�
 
 **关联**　[推理时计算扩展](#node-ttc) · [应用层路由与自动选模](#node-gpt5)
 
-**延伸**　[谱系 · 推理服务](#lane-reason-service)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · 推理服务](#lane-reason-service)
 
 **Agent 册**　[o1 推理模型](https://binary-1024.github.io/agent-evolution/#node/o1)
 
@@ -16900,7 +18939,7 @@ o1 的说明把训练期强化学习和推理期计算同时列为影响表现�
 
 ##### № 650　应用层路由与自动选模
 
-**2025**　·　GPT-5 Unified system Real-time router　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gpt5)
+**2025**　·　GPT-5 Unified system Real-time router　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gpt5)
 
 **一个产品名称可以对应不止一个求解路径吗？**
 
@@ -16914,13 +18953,13 @@ GPT‑5 首发说明把快速回答模型、深入推理模型与实时路由器
 
 **关联**　[请求级模型路由](#node-routing) · [推理计算与工具结合](#node-oseries) · [分档服务与持续工作](#node-astra)
 
-**延伸**　[可调用、可下载与可复现](#compare-open-or-hosted) · [谱系 · GPT 与 ChatGPT](#lane-gpt-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [可调用、可下载与可复现](#compare-open-or-hosted) · [谱系 · GPT 与 ChatGPT](#lane-gpt-series)
 
 <a id="node-astra"></a>
 
 ##### № 651　分档服务与持续工作
 
-**2026**　·　GPT-6 Sol Luna GPT-6.3 Astra Persistent mode　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/astra)
+**2026**　·　GPT-6 Sol Luna GPT-6.3 Astra Persistent mode　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/astra)
 
 **让一个请求运行更久，和一次能生成更多字是一回事吗？**
 
@@ -16934,7 +18973,7 @@ GPT‑6 Sol 和 Luna 的发布材料讨论成本效率。GPT‑6.3 Astra 另介�
 
 **关联**　[整段轨迹的可靠性](#node-trajectory) · [任务时间跨度](#node-horizon) · [应用层路由与自动选模](#node-gpt5)
 
-**延伸**　[谱系 · GPT 与 ChatGPT](#lane-gpt-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · GPT 与 ChatGPT](#lane-gpt-series)
 
 <a id="part-hosted-2"></a>
 
@@ -16960,7 +18999,7 @@ GPT‑6 Sol 和 Luna 的发布材料讨论成本效率。GPT‑6.3 Astra 另介�
 
 ##### № 652　对话质量与规模路线
 
-**2022**　·　LaMDA PaLM PaLM 2 Pathways　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/palm)
+**2022**　·　LaMDA PaLM PaLM 2 Pathways　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/palm)
 
 **能连贯聊天与能做多任务推断，早期研究怎样分别衡量？**
 
@@ -16974,13 +19013,13 @@ LaMDA 把对话质量、合理性与依据等问题推到前台。PaLM 通过大
 
 **关联**　[神经语言模型规模律](#node-scaling) · [原生多模态与长窗口](#node-gemini)
 
-**延伸**　[谱系 · Google](#lane-gemini-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · Google](#lane-gemini-series)
 
 <a id="node-gemini"></a>
 
 ##### № 653　原生多模态与长窗口
 
-**2023**　·　Gemini 1.0 Gemini 1.5 Pro Flash　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/gemini)
+**2023**　·　Gemini 1.0 Gemini 1.5 Pro Flash　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gemini)
 
 **从文档里找一句话，与跨画面、音频和文字找同一事件有何差别？**
 
@@ -16994,13 +19033,13 @@ Gemini 早期技术报告强调联合处理多种模态。1.5 报告进一步研
 
 **关联**　[有效上下文测量](#node-ruler) · [对话质量与规模路线](#node-palm)
 
-**延伸**　[谱系 · Google](#lane-gemini-series)
+**延伸**　[领域史 · 多模态学习](#field-multimodal) · [领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · Google](#lane-gemini-series)
 
 <a id="node-geminithink"></a>
 
 ##### № 654　从生成到工具推理
 
-**2024**　·　Gemini 2.0 2.5 Pro Flash Gemini 3　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/geminithink)
+**2024**　·　Gemini 2.0 2.5 Pro Flash Gemini 3　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/geminithink)
 
 **能看懂截图以后，为什么还要把工具和推理放到一起？**
 
@@ -17014,13 +19053,13 @@ Gemini 2.0 的发布描述引入多模态互动和工具方向，2.5 报告进�
 
 **关联**　[按难度分配计算](#node-adaptive) · [按工作负载分档](#node-argon)
 
-**延伸**　[谱系 · Google](#lane-gemini-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · Google](#lane-gemini-series)
 
 <a id="node-argon"></a>
 
 ##### № 655　按工作负载分档
 
-**2026**　·　Gemini 4 Argon Neon Gemini Helium　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/argon)
+**2026**　·　Gemini 4 Argon Neon Gemini Helium　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/argon)
 
 **同一模型家族，为什么还要分别强调复杂任务、完成速度与高频请求？**
 
@@ -17034,13 +19073,13 @@ Gemini 2.0 的发布描述引入多模态互动和工具方向，2.5 报告进�
 
 **关联**　[质量、延迟与帕累托前沿](#node-pareto) · [从生成到工具推理](#node-geminithink)
 
-**延伸**　[谱系 · Google](#lane-gemini-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · Google](#lane-gemini-series)
 
 <a id="node-decisionmodel"></a>
 
 ##### № 656　判断型模型
 
-**2026**　·　Gemini Decision 2 Routing Ranking Rubric scoring　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/decisionmodel)
+**2026**　·　Gemini Decision 2 Routing Ranking Rubric scoring　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/decisionmodel)
 
 **如果只需要判断“该由谁处理”，还要模型写一整段分析吗？**
 
@@ -17054,7 +19093,7 @@ Gemini 2.0 的发布描述引入多模态互动和工具方向，2.5 报告进�
 
 **关联**　[专用判别器与生成器协作](#node-specialist) · [请求级模型路由](#node-routing)
 
-**延伸**　[谱系 · Google](#lane-gemini-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · Google](#lane-gemini-series)
 
 <a id="part-hosted-3"></a>
 
@@ -17080,7 +19119,7 @@ Gemini 2.0 的发布描述引入多模态互动和工具方向，2.5 报告进�
 
 ##### № 657　从助手到多规格系列
 
-**2023**　·　Claude Claude 3 Haiku Sonnet Opus　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/claude)
+**2023**　·　Claude Claude 3 Haiku Sonnet Opus　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/claude)
 
 **一个助手为什么会同时发布三个规格？**
 
@@ -17094,13 +19133,13 @@ Claude 早期围绕对话与行为对齐推出。Claude 3 家族用 Haiku、Sonn
 
 **关联**　[原则引导的对齐](#node-cai) · [电脑操作、混合推理与代码工具](#node-claudetools)
 
-**延伸**　[谱系 · Claude](#lane-claude-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · Claude](#lane-claude-series)
 
 <a id="node-claudetools"></a>
 
 ##### № 658　电脑操作、混合推理与代码工具
 
-**2024**　·　Claude 3.5 3.7 Sonnet Claude 4 Claude Code　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/claudetools)
+**2024**　·　Claude 3.5 3.7 Sonnet Claude 4 Claude Code　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/claudetools)
 
 **模型会看屏幕后，怎样进入实际的软件工作？**
 
@@ -17114,13 +19153,13 @@ Claude 3.5 的发布展示电脑操作，3.7 Sonnet 将快速响应和扩展思�
 
 **关联**　[屏幕理解与计算机操作](#node-computer) · [从助手到多规格系列](#node-claude)
 
-**延伸**　[谱系 · Claude](#lane-claude-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · Claude](#lane-claude-series)
 
 <a id="node-claudefront"></a>
 
 ##### № 659　技术任务与版本证据
 
-**2026**　·　Claude Fable Mythos 5.2 Opus 5.6 Sonnet 5.6　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/claudefront)
+**2026**　·　Claude Fable Mythos 5.2 Opus 5.6 Sonnet 5.6　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/claudefront)
 
 **不同系列都叫“擅长专业工作”，能直接比较吗？**
 
@@ -17134,13 +19173,13 @@ Claude 3.5 的发布展示电脑操作，3.7 Sonnet 将快速响应和扩展思�
 
 **关联**　[有效人工监督](#node-oversight) · [服务别名、协议与版本漂移](#node-service)
 
-**延伸**　[谱系 · Claude](#lane-claude-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · Claude](#lane-claude-series)
 
 <a id="node-grokfamily"></a>
 
 ##### № 660　开放基座与实时搜索的边界
 
-**2024**　·　Grok-1 Grok 4 xAI Native tools　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/grokfamily)
+**2024**　·　Grok-1 Grok 4 xAI Native tools　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/grokfamily)
 
 **一家公司发布过开放权重，就表示当前联网助手也能复现吗？**
 
@@ -17154,13 +19193,13 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 **关联**　[浏览器辅助问答](#node-webgpt) · [开放权重与开源定义](#node-open)
 
-**延伸**　[谱系 · Grok](#lane-grok-series)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [谱系 · Grok](#lane-grok-series)
 
 <a id="node-service"></a>
 
 ##### № 661　服务别名、协议与版本漂移
 
-**跨期**　·　Model alias Snapshot API changelog Release regression　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/service)
+**跨期**　·　Model alias Snapshot API changelog Release regression　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/service)
 
 **请求里的模型名完全没改，为什么今天的行为和昨天不同？**
 
@@ -17174,7 +19213,7 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 **关联**　[技术任务与版本证据](#node-claudefront) · [模型卡与适用范围](#node-modelcard) · [稀疏读取与循环主干](#node-glm5) · [分布漂移](#node-shift)
 
-**延伸**　[怎样读一张模型卡](#tour-read-a-card) · [榜单赢两分，要换模型吗](#tour-deploy) · [可调用、可下载与可复现](#compare-open-or-hosted)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [怎样读一张模型卡](#tour-read-a-card) · [榜单赢两分，要换模型吗](#tour-deploy) · [可调用、可下载与可复现](#compare-open-or-hosted)
 
 [返回总目录](#contents)
 
@@ -17222,7 +19261,7 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 ##### № 662　先尝试再升级
 
-**2023**　·　Model cascade FrugalGPT Early exit　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/cascade)
+**2023**　·　Model cascade FrugalGPT Early exit　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/cascade)
 
 **能否先让小模型试做，实在不行再找大模型？**
 
@@ -17236,13 +19275,13 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 **关联**　[请求级模型路由](#node-routing) · [专用判别器与生成器协作](#node-specialist)
 
-**延伸**　[专家、路由与蜂群](#compare-expert-or-swarm)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 评测、解释与验证](#field-evaluation) · [专家、路由与蜂群](#compare-expert-or-swarm)
 
 <a id="node-routing"></a>
 
 ##### № 663　请求级模型路由
 
-**2024**　·　RouteLLM Query routing Preference router　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/routing)
+**2024**　·　RouteLLM Query routing Preference router　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/routing)
 
 **能不能在第一轮生成前就挑好求解者？**
 
@@ -17256,7 +19295,7 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 **关联**　[应用层路由与自动选模](#node-gpt5) · [先尝试再升级](#node-cascade) · [判断型模型](#node-decisionmodel) · [质量、延迟与帕累托前沿](#node-pareto)
 
-**延伸**　[榜单赢两分，要换模型吗](#tour-deploy) · [专家、路由与蜂群](#compare-expert-or-swarm)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 评测、解释与验证](#field-evaluation) · [交汇 · 为什么榜首没有通过试用](#cross-release) · [榜单赢两分，要换模型吗](#tour-deploy) · [专家、路由与蜂群](#compare-expert-or-swarm)
 
 **Agent 册**　[Routing 条件路由](https://binary-1024.github.io/agent-evolution/#node/router)
 
@@ -17264,7 +19303,7 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 ##### № 664　专用判别器与生成器协作
 
-**跨期**　·　Specialized models Reranking Classifier Tool pipeline　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/specialist)
+**跨期**　·　Specialized models Reranking Classifier Tool pipeline　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/specialist)
 
 **是否所有智能步骤都需要自由生成？**
 
@@ -17278,13 +19317,15 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 **关联**　[判断型模型](#node-decisionmodel) · [先尝试再升级](#node-cascade)
 
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 评测、解释与验证](#field-evaluation)
+
 **Agent 册**　[MRKL 专家模块路由](https://binary-1024.github.io/agent-evolution/#node/mrkl)
 
 <a id="node-ablation"></a>
 
 ##### № 665　组件消融与替换实验
 
-**跨期**　·　Component ablation Oracle context Controlled comparisons　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/ablation)
+**跨期**　·　Component ablation Oracle context Controlled comparisons　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ablation)
 
 **系统换了三处才涨分，哪一处值得保留？**
 
@@ -17298,7 +19339,7 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 **关联**　[因果效应与混杂](#node-causal) · [置信区间与配对重采样](#node-interval) · [重复可靠性](#node-passall)
 
-**延伸**　[榜单赢两分，要换模型吗](#tour-deploy)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 评测、解释与验证](#field-evaluation) · [榜单赢两分，要换模型吗](#tour-deploy)
 
 <a id="part-choice-2"></a>
 
@@ -17324,7 +19365,7 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 ##### № 666　每份合格结果的总成本
 
-**跨期**　·　Cost per successful task Retry budget　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/cost)
+**跨期**　·　Cost per successful task Retry budget　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/cost)
 
 **两个系统一个便宜、一个更常做对，怎样放到同一张表？**
 
@@ -17338,13 +19379,13 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 **关联**　[训练词元与轮次](#node-tokens) · [首词、间隔与有效吞吐](#node-latency) · [复核负担与净节省](#node-reviewtime) · [质量、延迟与帕累托前沿](#node-pareto)
 
-**延伸**　[榜单赢两分，要换模型吗](#tour-deploy) · [选模型看哪一本账](#compare-buy-or-build) · [每份合格交付花多少](#lab-cost)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 评测、解释与验证](#field-evaluation) · [榜单赢两分，要换模型吗](#tour-deploy) · [选模型看哪一本账](#compare-buy-or-build) · [每份合格交付花多少](#lab-cost)
 
 <a id="node-cacheeconomy"></a>
 
 ##### № 667　缓存的经济账
 
-**2026**　·　Prefix reuse Cache hit rate Warm vs cold　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/cacheeconomy)
+**2026**　·　Prefix reuse Cache hit rate Warm vs cold　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/cacheeconomy)
 
 **同一份长材料要回答十个问题，理论上能少算多少输入？**
 
@@ -17358,13 +19399,13 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 **关联**　[前缀缓存与基数树](#node-prefixcache) · [能耗、碳与系统边界](#node-energy)
 
-**延伸**　[选模型看哪一本账](#compare-buy-or-build)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 评测、解释与验证](#field-evaluation) · [选模型看哪一本账](#compare-buy-or-build)
 
 <a id="node-pareto"></a>
 
 ##### № 668　质量、延迟与帕累托前沿
 
-**跨期**　·　Pareto frontier Trade-off MLPerf Service-level objective　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/pareto)
+**跨期**　·　Pareto frontier Trade-off MLPerf Service-level objective　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pareto)
 
 **有没有一种配置在所有指标上都最好？**
 
@@ -17378,13 +19419,13 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 **关联**　[按工作负载分档](#node-argon) · [每份合格结果的总成本](#node-cost) · [请求级模型路由](#node-routing)
 
-**延伸**　[榜单赢两分，要换模型吗](#tour-deploy)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 评测、解释与验证](#field-evaluation) · [榜单赢两分，要换模型吗](#tour-deploy)
 
 <a id="node-energy"></a>
 
 ##### № 669　能耗、碳与系统边界
 
-**2019**　·　Green AI Inference energy Carbon intensity　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/energy)
+**2019**　·　Green AI Inference energy Carbon intensity　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/energy)
 
 **一次训练很昂贵，长期环境负担就一定主要来自训练吗？**
 
@@ -17398,7 +19439,7 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 **关联**　[训练与使用成本的联合前沿](#node-budgetcurve) · [缓存的经济账](#node-cacheeconomy)
 
-**延伸**　[选模型看哪一本账](#compare-buy-or-build)
+**延伸**　[领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 评测、解释与验证](#field-evaluation) · [选模型看哪一本账](#compare-buy-or-build)
 
 <a id="part-choice-3"></a>
 
@@ -17424,7 +19465,7 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 ##### № 670　合成数据与反馈瓶颈
 
-**2022**　·　Data wall Synthetic data Verifier bottleneck　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/feedbackloop)
+**2022**　·　Data wall Synthetic data Verifier bottleneck　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/feedbackloop)
 
 **可以无限生成练习题，为什么有价值的训练数据仍然稀缺？**
 
@@ -17438,13 +19479,13 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 **关联**　[合成数据与教材式样本](#node-synthetic) · [可验证奖励强化学习](#node-rlvr)
 
-**延伸**　[每份合格交付花多少](#lab-cost)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 评测、解释与验证](#field-evaluation) · [每份合格交付花多少](#lab-cost)
 
 <a id="node-budgetcurve"></a>
 
 ##### № 671　训练与使用成本的联合前沿
 
-**2024**　·　Train–inference trade-off Lifetime compute　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/budgetcurve)
+**2024**　·　Train–inference trade-off Lifetime compute　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/budgetcurve)
 
 **应该一次多训练，还是每次回答多想一会儿？**
 
@@ -17458,13 +19499,13 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 **关联**　[训练与服务的联合预算](#node-inferenceopt) · [能耗、碳与系统边界](#node-energy)
 
-**延伸**　[选模型看哪一本账](#compare-buy-or-build) · [每份合格交付花多少](#lab-cost)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 评测、解释与验证](#field-evaluation) · [交汇 · 为什么榜首没有通过试用](#cross-release) · [选模型看哪一本账](#compare-buy-or-build) · [每份合格交付花多少](#lab-cost)
 
 <a id="node-trajectory"></a>
 
 ##### № 672　整段轨迹的可靠性
 
-**2025**　·　Long-horizon evaluation Error compounding Recovery　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/trajectory)
+**2025**　·　Long-horizon evaluation Error compounding Recovery　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/trajectory)
 
 **单步成功率 99%，做完一百步还有多大把握？**
 
@@ -17478,7 +19519,7 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 **关联**　[分档服务与持续工作](#node-astra) · [任务时间跨度](#node-horizon) · [并行智能体强化学习](#node-parl)
 
-**延伸**　[从一个模型到蜂群](#tour-swarm-guide) · [答对、会选与可靠交付](#compare-evidence-tests)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 评测、解释与验证](#field-evaluation) · [从一个模型到蜂群](#tour-swarm-guide) · [答对、会选与可靠交付](#compare-evidence-tests)
 
 **Agent 册**　[Trace Grading 轨迹评分](https://binary-1024.github.io/agent-evolution/#node/tracegrade)
 
@@ -17486,7 +19527,7 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 ##### № 673　复核负担与净节省
 
-**2026**　·　Oversight cost Human minutes per accepted task　·　[在线阅读](https://binary-1024.github.io/agent-evolution/models/#node/reviewtime)
+**2026**　·　Oversight cost Human minutes per accepted task　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/reviewtime)
 
 **一个助手能替人写完初稿，它真的节省了多少劳动？**
 
@@ -17500,9 +19541,5705 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 **关联**　[职业工作样本评测](#node-gdpval) · [重复可靠性](#node-passall) · [每份合格结果的总成本](#node-cost)
 
-**延伸**　[榜单赢两分，要换模型吗](#tour-deploy) · [选模型看哪一本账](#compare-buy-or-build) · [每份合格交付花多少](#lab-cost)
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 基础模型与系统工程](#field-engineering) · [领域史 · 评测、解释与验证](#field-evaluation) · [榜单赢两分，要换模型吗](#tour-deploy) · [选模型看哪一本账](#compare-buy-or-build) · [每份合格交付花多少](#lab-cost)
 
 **Agent 册**　[人在回路 HITL](https://binary-1024.github.io/agent-evolution/#node/hitl)
+
+[返回总目录](#contents)
+
+<a id="volume-logic"></a>
+
+## 卷 10　符号推理、搜索与演化 · Reasoning
+
+**没有标准答案或可求的梯度，机器如何找到出路？**
+
+形式规则确定什么能推出来，搜索决定先考虑哪条路，概率推断保留多种解释，种群算法把试过的好方案留给下一轮。四条传统至今仍能在同一项任务里相遇。
+
+> **例子**　给一群机器人排班。约束规定谁有权限，搜索安排路线，概率模型估计电梯还要等多久，进化算法可以尝试不同编组。
+
+**进展**　神经网络能提出证明步骤、候选程序或关系，逻辑与外部检查器为部分任务提供独立反馈。
+
+**编者判断**　先列出哪些决定可以严格检查、哪些只能估计。把置信度很高的猜测直接当规则，常比漏掉一个候选更难发现。
+
+**展望　2027–28**　若生成器与独立求解器的分工有效，在相同总预算下，有完整证明或约束检查记录的合格方案应当变多。
+
+**资料**　[854](#ref-logicmachine) · [865](#ref-astar) · [887](#ref-factor) · [908](#ref-mapelites) · [1070](#ref-searchproof) · [549](#ref-funsearch)
+
+<a id="chapter-symbols"></a>
+
+### 49　符号计算与机器推理
+
+**还没有训练数据，机器能凭什么推出新结论？**
+
+先给对象取名字，再写明能对名字做哪些操作。推理机在可能的证明之间搜索，检查器逐条确认步骤。早期人工智能沿着这条路，把计算、表示和推理拆成了可以单独研究的问题。
+
+> **例子**　几张车票上各写一段行程。程序要推出能从甲地到丙地，得先认出两张票上的乙地相同，还得确认中转时刻能接上。
+
+**进展**　自动求解器能处理逻辑和部分算术约束。神经定理证明系统也会把生成的候选步骤交给独立内核检查。
+
+**编者判断**　最值得保留的是两份清单，一份列机器被允许假定的事实，一份列它实际用到的事实。
+
+**展望　2027–28**　若自然语言能可靠地转成形式约束，给车票临时添加一条例外时，漏掉例外的比例应下降。
+
+**资料**　[853](#ref-churchmachine) · [854](#ref-logicmachine) · [857](#ref-resol) · [863](#ref-z3) · [1067](#ref-lean4)
+
+[把思考写成操作](#part-symbols-1)　·　[推导和查证](#part-symbols-2)　·　[从专家经验到约束求解](#part-symbols-3)
+
+<a id="part-symbols-1"></a>
+
+#### 49.01　把思考写成操作
+
+**纸笔演算中的哪一部分可以交给机器？**
+
+抽象机器把一次演算拆成小步，符号程序把表达式本身当成数据。逻辑理论机再加上挑选步骤的策略，尝试让电脑自己寻找一条证明。
+
+> **例子**　小学生会按竖式相加，也会自己挑一道辅助题。前者需要规定每步操作，后者还得知道先做哪一步有希望。
+
+**进展**　Lean 允许把命题写成类型，在内核里核对构造出的证明项，搜索过程能交给另外的程序。
+
+**编者判断**　能执行规则、能挑出好规则和能检验结果是三种能力。把三者分开计时，才能解释一次提速。
+
+**展望　2027–28**　当证明生成器继续改进，同一内核下，解决相同习题所需尝试的中位数应当减少。
+
+**资料**　[853](#ref-churchmachine) · [854](#ref-logicmachine) · [855](#ref-lisp) · [1067](#ref-lean4)
+
+[图灵机与可计算性](#node-tmachine)　·　[逻辑理论机](#node-logictheorist)　·　[Lisp 与符号表达式](#node-lisp)
+
+<a id="node-tmachine"></a>
+
+##### № 674　图灵机与可计算性
+
+**1937**　·　Turing machine Computability 通用机器　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/tmachine)
+
+**只会读写一格的机器，怎样模拟复杂程序？**
+
+纸带保存符号，有限状态记录当前处境。读头依规则改写一格、移动并更新状态。把另一台机器的规则也编码到纸带上，就可以用统一机制逐步模拟它。
+
+> **例子**　给一串划痕再添一道。读头只需向右越过所有划痕，在遇到的第一格空白处落笔，随后进入停止状态。
+
+**边界**　这是关于能否计算的抽象模型。它不会告诉我们现实机器要花多久，更不保证任何给定程序都会停。
+
+**资料**　[853](#ref-churchmachine)
+
+**关联**　[模仿游戏与行为测试](#node-turing) · [Lisp 与符号表达式](#node-lisp)
+
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 符号推理与知识](#field-logic)
+
+<a id="node-logictheorist"></a>
+
+##### № 675　逻辑理论机
+
+**1956**　·　Logic Theorist Logic Theory Machine 纽厄尔 西蒙　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/logictheorist)
+
+**给一条待证命题，程序怎样自己找证明？**
+
+把命题表示成可比较的符号结构。从已有公理与已证结果中挑选可能有用的式子，试做替换或把目标化成子目标，用启发式规则减少无望的尝试。
+
+> **例子**　知道“甲推出乙”和“乙推出丙”，要证明甲能推出丙，可以先找结尾为丙的式子，再回头寻找乙。
+
+**边界**　启发式挑选能节省尝试，也可能错过出路。程序在限定时间内找不到证明，不能据此宣布命题为假。
+
+**资料**　[854](#ref-logicmachine)
+
+**关联**　[Lisp 与符号表达式](#node-lisp) · [符号主义、规则与搜索](#node-symbolic) · [合一与归结](#node-resolution) · [松弛问题与启发函数](#node-heuristic) · [通用问题求解器与手段目的分析](#node-meansends) · [人工智能的研究范围](#node-ai) · [A\* 启发式搜索](#node-astar)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic) · [领域史 · 数学推理与程序发现](#field-proof) · [第一次读人工智能](#tour-first-ai)
+
+<a id="node-lisp"></a>
+
+##### № 676　Lisp 与符号表达式
+
+**1960**　·　Lisp S-expression List processing 递归　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/lisp)
+
+**程序怎么把另一段程序当成一棵树来读？**
+
+Lisp 用原子和列表构造嵌套表达式。程序可以递归取出子式，检查它的形状，再拼成新式子。表示公式、编写变换和求值因而可以使用相近的工具。
+
+> **例子**　把“苹果数加零”写成一个包含加号、苹果数和零的列表。简化器认出这种形状，就把整棵小树替换成苹果数。
+
+**边界**　形状相同的符号在不同作用域里可能指向不同对象。重写前还要检查变量绑定和运算含义。
+
+**资料**　[855](#ref-lisp)
+
+**关联**　[图灵机与可计算性](#node-tmachine) · [逻辑理论机](#node-logictheorist)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic)
+
+<a id="part-symbols-2"></a>
+
+#### 49.02　推导和查证
+
+**怎样让一条结论经得起别人逐步复算？**
+
+逻辑先区分对象、谓词与量词。合一让带变量的式子相配，归结沿相反的断言消去一对文字。逻辑程序还规定查询时到哪里寻找可用的规则。
+
+> **例子**　借书系统知道每本馆藏的类别。只需写一遍“参考书限馆内查阅”，就能把它用到任意一本具体的词典。
+
+**进展**　约束求解器可以把逻辑命题与整数、数组等理论合用，解决许多需要精确判断的问题。
+
+**编者判断**　可复查的推导仍然依赖前提。审阅结论时应先找事实从何处进入，再看每一步怎样运算。
+
+**展望　2027–28**　带有来源定位的事实若能改善复核，改动一条前提后，找到受影响结论的总时间应缩短。
+
+**资料**　[858](#ref-horn) · [857](#ref-resol) · [859](#ref-prolog) · [863](#ref-z3)
+
+[一阶逻辑与量词](#node-predicate)　·　[合一与归结](#node-resolution)　·　[霍恩规则与逻辑编程](#node-logicprogram)
+
+<a id="node-predicate"></a>
+
+##### № 677　一阶逻辑与量词
+
+**跨期**　·　First-order logic Predicate logic FOL 谓词　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/predicate)
+
+**“每个人都读过一本书”和“有一本书人人都读过”有何不同？**
+
+谓词描述对象的属性或对象之间的关系。全称量词要求每个对象都满足条件，存在量词只要求找到一个见证。量词的先后决定见证可否随对象变化。
+
+> **例子**　每位学生都借过书，借的可能各不相同。要办全班共读会，还得找出同一本书，让所有人的借阅记录都对得上。
+
+**边界**　量词对哪个集合生效须先说明。把今天到场的人当作全班，会让无可挑剔的演算导向过强结论。
+
+**资料**　[856](#ref-poole) · [015](#ref-aisource)
+
+**关联**　[合一与归结](#node-resolution) · [霍恩规则与逻辑编程](#node-logicprogram) · [常识库与语境](#node-cyc)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic) · [领域史 · 数学推理与程序发现](#field-proof) · [交汇 · 机器证明了原来的题吗](#cross-proofreader) · [规则、概率、网络与演化](#compare-ways) · [缺一段记录，还能推出吗](#lab-rule-chain)
+
+<a id="node-resolution"></a>
+
+##### № 678　合一与归结
+
+**1965**　·　Unification Resolution 反证法　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/resolution)
+
+**带空位的通用规则怎样落到一个具体名字上？**
+
+合一寻找能使两个表达式一致的变量替换。归结从两条子句中消去可配对的正反文字，留下其余条件。把结论的否定加入前提后若推出空子句，就得到了反证。
+
+> **例子**　已知所有月票都有效到月底，甲卡是月票。把规则里的卡名换成甲，再加入“甲卡不会有效到月底”，三者就发生冲突。
+
+**边界**　归结证明依赖正确的子句化与搜索策略。一阶情形下，没有找到矛盾的搜索可能一直继续。
+
+**资料**　[857](#ref-resol) · [856](#ref-poole)
+
+**关联**　[逻辑理论机](#node-logictheorist) · [一阶逻辑与量词](#node-predicate) · [霍恩规则与逻辑编程](#node-logicprogram)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic) · [领域史 · 数学推理与程序发现](#field-proof)
+
+<a id="node-logicprogram"></a>
+
+##### № 679　霍恩规则与逻辑编程
+
+**1951**　·　Horn clause Prolog Backtracking 回溯　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/logicprogram)
+
+**只给亲属关系和两条规则，如何列出所有祖先？**
+
+霍恩子句限制一条子句中至多出现一个正文字。常用的确定子句可写成由若干条件推出一个结论。Prolog 用目标驱动的匹配和回溯，逐个寻找满足查询的绑定。
+
+> **例子**　问小雨有哪些祖先。先返回父母，再把每位父母放回同一个查询，沿着亲属表向上继续，遇到分岔再回来找下一位。
+
+**边界**　逻辑关系写对了，规则顺序仍可能让递归走进死循环。查询失败还取决于记录是否齐全。
+
+**资料**　[858](#ref-horn) · [859](#ref-prolog) · [856](#ref-poole)
+
+**关联**　[一阶逻辑与量词](#node-predicate) · [合一与归结](#node-resolution) · [专家系统与置信因子](#node-expert) · [神经谓词与概率逻辑](#node-neurosymbolic)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic) · [领域史 · 数学推理与程序发现](#field-proof) · [缺一段记录，还能推出吗](#lab-rule-chain)
+
+**Agent 册**　[AgentSpeak(L) 逻辑编程](https://binary-1024.github.io/agent-evolution/#node/agentspeak)
+
+<a id="part-symbols-3"></a>
+
+#### 49.03　从专家经验到约束求解
+
+**一屋子的经验怎样变成可维护的系统？**
+
+专家系统把条件和结论分条保存。约束系统把可以同时成立的组合写清楚，求解器负责排除冲突。两者都要求编辑者主动列出例外。
+
+> **例子**　排班可以直接写“值完夜班次日休息”。也可以把每人的可用时段和不得相邻的条件交给求解器，让它找出全体可行的安排。
+
+**进展**　现代 SMT 工具能分派布尔选择和算术一致性检查。外部生成器给出的方案可以先过同一组约束。
+
+**编者判断**　让机器列出相互抵触的几条要求，常比只返回一张静默删掉要求的排班表更有用。
+
+**展望　2027–28**　若交互式求解器能指出最小冲突集合，业务人员修正规则的轮数会减少，可统计每轮改动。
+
+**资料**　[860](#ref-mycin) · [861](#ref-csp) · [862](#ref-sat) · [863](#ref-z3)
+
+[专家系统与置信因子](#node-expert)　·　[约束满足与弧一致性](#node-constraint)　·　[命题可满足性与理论求解](#node-smt)
+
+<a id="node-expert"></a>
+
+##### № 680　专家系统与置信因子
+
+**1975**　·　Expert system MYCIN Certainty factor 知识工程　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/expert)
+
+**专家常说“有点支持”，规则系统怎么记录分寸？**
+
+知识库收纳专家写出的规则，推理机寻找能触发规则的事实。MYCIN 的置信因子用数值表达证据对假设的支持或反对，再依特定规则合并。
+
+> **例子**　一台老收音机没声音。电源灯亮、耳机有声两条线索都让修理师更怀疑扬声器，系统可以列出触发过的判断依据。
+
+**边界**　置信因子不能直接当成校准后的概率。两条证据若来自同一现象，反复计入会让结论显得过强。
+
+**资料**　[860](#ref-mycin) · [015](#ref-aisource)
+
+**关联**　[霍恩规则与逻辑编程](#node-logicprogram) · [模糊集合与规则控制](#node-fuzzy) · [约束满足与弧一致性](#node-constraint)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic) · [规则、概率、网络与演化](#compare-ways)
+
+<a id="node-constraint"></a>
+
+##### № 681　约束满足与弧一致性
+
+**1977**　·　CSP Arc consistency AC-3 约束传播　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/constraint)
+
+**不用试完所有排列，能先删掉哪些不可能的值？**
+
+把问题写成变量、候选取值和兼容条件。对一条有向弧，若起点的某个值在邻居中找不到相容取值，就删掉它。每次删减都可能触发相邻条件的复查。
+
+> **例子**　两堂课不能同一时段。第一堂只能周一，第二堂原可选周一或周二，于是第二堂只能周二，这又会影响同教室的第三堂课。
+
+**边界**　每对邻居各自能相容，全局仍可能无解。三个两两相邻的区域只有两种颜色可用，就是一个反例。
+
+**资料**　[861](#ref-csp) · [856](#ref-poole)
+
+**关联**　[专家系统与置信因子](#node-expert) · [命题可满足性与理论求解](#node-smt) · [规划图与互斥传播](#node-graphplan)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 数学推理与程序发现](#field-proof)
+
+<a id="node-smt"></a>
+
+##### № 682　命题可满足性与理论求解
+
+**1962**　·　SAT DPLL SMT Z3 布尔约束　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/smt)
+
+**把许多“或者”和“必须”放在一起，有没有一种安排全部满足？**
+
+SAT 寻找能让布尔公式为真的赋值。分支与传播逐步确定选择，冲突时退回。SMT 在布尔结构之外调用专门理论，比如让整数求解器检查一批时间不等式。
+
+> **例子**　会议要么在甲室，要么在乙室。选甲室还要求九点之后开始、十点之前结束并持续两小时。算术冲突能直接排除甲室。
+
+**边界**　求解器只检查写进公式的要求。忘记写换场所需的十分钟，得到的可行安排在现场依然可能失败。
+
+**资料**　[862](#ref-sat) · [863](#ref-z3)
+
+**关联**　[约束满足与弧一致性](#node-constraint) · [形式语言与证明检查](#node-lean)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 数学推理与程序发现](#field-proof) · [交汇 · 会过测试的程序真的更快吗](#cross-benchtest)
+
+[返回总目录](#contents)
+
+<a id="chapter-searchplan"></a>
+
+### 50　路径、博弈与任务规划
+
+**下一步有一千种走法，先试哪一种？**
+
+路径搜索给每条路定代价，博弈搜索把对手的回应算进去，行动规划还得推导执行一步后哪些事实会变。三种问题都能画成树，枝条却有不同含义。
+
+> **例子**　机器人给阅览室送书。走哪条路取决于距离，谁先过窄门取决于另一台车，能不能上楼还取决于电梯卡放在哪里。
+
+**进展**　语言模型开始提议高层步骤，技能可行性评分和符号检查仍可单独加入。棋类系统则把学到的局面估值带进搜索。
+
+**编者判断**　评价规划器时，我会保留它第一次放弃正确分支的时刻。它能区分候选过少、估价不准和预算耗尽。
+
+**展望　2027–28**　如果学习到的启发式真能迁移，换一批布局后，应当在同等解质量下减少实际展开的状态数。
+
+**资料**　[865](#ref-astar) · [869](#ref-bluechess) · [870](#ref-strips) · [236](#ref-alphago) · [1027](#ref-saycan)
+
+[按代价找路](#part-searchplan-1)　·　[对手也会选择](#part-searchplan-2)　·　[让动作改变事实](#part-searchplan-3)
+
+<a id="part-searchplan-1"></a>
+
+#### 50.01　按代价找路
+
+**最近的岔路就是最快到家的路吗？**
+
+走过的成本是账单，剩余成本的估计是预报。搜索可以只依账单排序，也可以让保守的预报帮助调序。关键在于什么时候可以放心结束。
+
+> **例子**　从山脚回家，便宜的第一段路可能绕山一圈。直线距离能先排掉一部分看起来便宜却明显绕远的选择。
+
+**进展**　高维动作规划会用随机路网缩小搜索空间。路网边的代价仍须对应实际行程，才能沿用最短路结论。
+
+**编者判断**　估值精度、计算估值的代价和扩展次数应放在一起看。昂贵的好估值可能拖慢总时间。
+
+**展望　2027–28**　在地图重复使用的场景，缓存目标附近的精确距离应比反复估计更划算，可以比较总查询时间。
+
+**资料**　[864](#ref-dijkstra) · [865](#ref-astar) · [866](#ref-heuristic) · [1001](#ref-roadmap)
+
+[按累计代价扩展](#node-dijk)　·　[A\* 启发式搜索](#node-astar)　·　[松弛问题与启发函数](#node-heuristic)
+
+<a id="node-dijk"></a>
+
+##### № 683　按累计代价扩展
+
+**1959**　·　Dijkstra shortest path Uniform-cost search 最短路径　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dijk)
+
+**为什么先到终点的消息未必带来了最短路线？**
+
+给每个已发现位置记录从起点出发的最低已知代价。每次选出尚未确定且代价最小的位置，再用它更新邻居。边代价非负时，选出的位置不会再被改得更便宜。
+
+> **例子**　直达车要九元，先去中转站两元，再去终点三元。先把九元挂在表上，等中转站被处理，表里的终点价格就会降到五元。
+
+**边界**　若边允许负代价，已确认的位置仍可能被后来的一段优惠改写，原有的结束条件便不可靠。
+
+**资料**　[864](#ref-dijkstra)
+
+**关联**　[A\* 启发式搜索](#node-astar) · [贝尔曼方程](#node-bellman)
+
+**延伸**　[领域史 · 搜索、规划与决策](#field-planning) · [交汇 · 蜂群如何找到新出口](#cross-swarm) · [交汇 · 导航建议让所有人更慢了](#cross-detour)
+
+<a id="node-astar"></a>
+
+##### № 684　A\* 启发式搜索
+
+**1968**　·　A-star Heuristic search f=g+h　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/astar)
+
+**怎样让搜索多朝目的地走，又保住最短路？**
+
+把已走代价 g 和剩余估计 h 相加，用和最小的候选继续。若估计不高于真实余费，并在必要时重开代价改善的状态，常规非负代价图搜索可在取出目标时给出最优解。
+
+> **例子**　图上两条路各走了三公里。甲离终点直线一公里，乙还有五公里。用直线距离做估计，先查甲，但保留乙的机会。
+
+**边界**　直线公里数不能直接加到行车分钟数上。估计要和目标使用相同单位，还要核对是否可能高估。
+
+**资料**　[865](#ref-astar) · [015](#ref-aisource)
+
+**关联**　[按累计代价扩展](#node-dijk) · [松弛问题与启发函数](#node-heuristic) · [逻辑理论机](#node-logictheorist) · [感知机](#node-perceptron)
+
+**延伸**　[领域史 · 搜索、规划与决策](#field-planning) · [第一次读人工智能](#tour-first-ai) · [预测、规划、控制与监督](#compare-predict-act) · [搜索为什么很快用完预算](#lab-search-width)
+
+**Agent 册**　[A\* 启发式搜索](https://binary-1024.github.io/agent-evolution/#node/astar)
+
+<a id="node-heuristic"></a>
+
+##### № 685　松弛问题与启发函数
+
+**1970**　·　Admissibility Consistency Relaxation 启发式估价　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/heuristic)
+
+**没走过的路，怎样算出一个有保证的便宜估价？**
+
+暂时移除一部分约束，让原来可走的路仍然可走且不变贵。简化问题的最小代价就是原问题的下界。若相邻状态的估计差还不超过对应边代价，就得到一致性。
+
+> **例子**　推箱子到门口，暂时忽略墙和人的站位。最少平移格数不会高于实际推箱次数，可以用来给许多备选局面排队。
+
+**边界**　下界返回零也是合法的，但几乎不指路。简化问题本身如果很贵，节省的搜索可能抵不过估价开销。
+
+**资料**　[866](#ref-heuristic) · [015](#ref-aisource)
+
+**关联**　[A\* 启发式搜索](#node-astar) · [逻辑理论机](#node-logictheorist) · [通用问题求解器与手段目的分析](#node-meansends)
+
+**延伸**　[领域史 · 搜索、规划与决策](#field-planning) · [搜索为什么很快用完预算](#lab-search-width)
+
+<a id="part-searchplan-2"></a>
+
+#### 50.02　对手也会选择
+
+**对方有一手绝妙的回应，怎样提前看见？**
+
+把双方轮流选择画成分层结构。从末端往回算，轮到我就挑收益大的，轮到对手就防收益小的。已经影响不了当前决定的枝条可以停止计算。
+
+> **例子**　下棋时的一步妙手有三种回应，两种能赢，第三种立刻输。只统计赢法数量会奖励一条对手完全能避开的路线。
+
+**进展**　AlphaZero 用自我博弈学到的策略和价值引导树搜索。和早期专用棋机相比，搜索顺序的来源发生了变化。
+
+**编者判断**　先问对手能看见什么。棋盘公开的假设一旦消失，给每个隐藏局面各算一遍最佳着法就可能高估能力。
+
+**展望　2027–28**　固定用时比较不同深度和不同估值器，可查出更多算力投在评估还是继续展开更有价值。
+
+**资料**　[867](#ref-shannonchess) · [868](#ref-abprune) · [869](#ref-bluechess) · [237](#ref-alphazero)
+
+[极小化极大与逆向归纳](#node-minimaxgame)　·　[α–β 剪枝](#node-alphabeta)　·　[深蓝与专用棋机](#node-deepblue)
+
+<a id="node-minimaxgame"></a>
+
+##### № 686　极小化极大与逆向归纳
+
+**1950**　·　Minimax Game tree 对抗搜索　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/minimaxgame)
+
+**如果对手总能找到最不利的回应，应该选哪步？**
+
+在有限、轮流行动的双人零和完全信息博弈里，把终局收益逐层向上回传。己方节点取最大值，对手节点取最小值。截断搜索时，叶子只能先用估值代替真实结局。
+
+> **例子**　选择甲后对方能让你得一分或九分，选择乙后能让你得三分或四分。按最不利回应比较，乙能守住三分。
+
+**边界**　有随机事件要加入概率节点。双方可以合作或各有私有信息时，简单取极值会漏掉重要策略。
+
+**资料**　[867](#ref-shannonchess) · [015](#ref-aisource)
+
+**关联**　[α–β 剪枝](#node-alphabeta) · [蒙特卡洛树搜索](#node-mcts) · [策略蓝图与子博弈重求解](#node-libratus)
+
+**延伸**　[领域史 · 博弈、激励与机制](#field-games) · [领域史 · 搜索、规划与决策](#field-planning) · [交汇 · 棋手为什么还要现场计算](#cross-board) · [搜索为什么很快用完预算](#lab-search-width)
+
+<a id="node-alphabeta"></a>
+
+##### № 687　α–β 剪枝
+
+**1975**　·　Alpha-beta pruning 搜索界限　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/alphabeta)
+
+**为什么有些棋局看到一半就能放下？**
+
+搜索维护一方已能保证的下界和另一方能压到的上界。界限相遇后，剩余分支已不可能改善上层决定，可以提前退出。在同一棵给定搜索树上能保留极小化极大值。
+
+> **例子**　已有一条保证得五分的走法。另一条路轮到对方，第一种应手就能把你压到两分。对方还会不会让你更惨，已经无关选择。
+
+**边界**　检查着法的顺序会左右节省量。剪枝保留的是既定叶子估值下的结果，无法修复叶子本身的误判。
+
+**资料**　[868](#ref-abprune)
+
+**关联**　[极小化极大与逆向归纳](#node-minimaxgame) · [深蓝与专用棋机](#node-deepblue)
+
+**延伸**　[领域史 · 博弈、激励与机制](#field-games) · [领域史 · 搜索、规划与决策](#field-planning) · [搜索为什么很快用完预算](#lab-search-width)
+
+<a id="node-deepblue"></a>
+
+##### № 688　深蓝与专用棋机
+
+**2002**　·　Deep Blue Chess 专用硬件　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/deepblue)
+
+**没有今天的深度网络，棋机怎样达到很强的水平？**
+
+深蓝把并行搜索、专用走子和估值硬件、棋局评价特征与开局知识结合起来。对局时把大量可能的变化交给不同单元检查，再把局面分数沿树返回。
+
+> **例子**　一组棋手分头研究几种开局，每人配有快速摆谱的助手。主棋手汇总时，还要用共同标准比较兵形、王的安全和下一手威胁。
+
+**边界**　这里的年份指技术总结论文，著名的人机对局发生在 1997 年。专用棋盘结构很难直接迁到开放环境。
+
+**资料**　[869](#ref-bluechess)
+
+**关联**　[α–β 剪枝](#node-alphabeta) · [AlphaGo](#node-alphago)
+
+**延伸**　[领域史 · 博弈、激励与机制](#field-games) · [领域史 · 搜索、规划与决策](#field-planning)
+
+<a id="part-searchplan-3"></a>
+
+#### 50.03　让动作改变事实
+
+**计划里的“把书放回去”究竟改了哪些东西？**
+
+动作模型列出执行前的条件及新增、撤销的事实。规划器可以向前模拟，也能从目标倒推。显式的时间和互斥关系帮助排出可并行的步骤。
+
+> **例子**　把两本书送到三楼，共用一辆小车。借车之前不能装车，车在三楼就不可能同时在一楼取下一批书。
+
+**进展**　分层系统能让语言模型提出“先借车”，再由外部技能检查借车点是否开放、是否有空车。
+
+**编者判断**　计划与执行需要一次重新对表。若事实来源没记录时间，行动模型再精确也可能跟不上门锁的变化。
+
+**展望　2027–28**　当外部状态频繁变化时，只修补被破坏条件影响的几步，可能减少重规划延迟，可与整份重算比较。
+
+**资料**　[870](#ref-strips) · [872](#ref-graphplan) · [873](#ref-pddl2) · [1027](#ref-saycan)
+
+[动作的前提与效果](#node-strips)　·　[通用问题求解器与手段目的分析](#node-meansends)　·　[规划图与互斥传播](#node-graphplan)　·　[规划领域描述语言](#node-pddl)
+
+<a id="node-strips"></a>
+
+##### № 689　动作的前提与效果
+
+**1971**　·　STRIPS Add list Delete list 经典规划　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/strips)
+
+**机器人捡起杯子后，哪些旧事实必须撤销？**
+
+STRIPS 用一组事实刻画状态。动作列出前置条件、要添加的事实和要删除的事实。没有被修改的部分沿用下来，便能从一个状态推算下一状态。
+
+> **例子**　拿杯前手必须空着且杯在桌上。执行成功后加入“手持杯子”，同时删掉“手空着”和“杯在桌上”，否则还会允许再拿一个。
+
+**边界**　动作可能失败，杯子也可能被别人移动。确定性效果表只给出预期状态，执行后应当重新观察。
+
+**资料**　[870](#ref-strips) · [871](#ref-robotshakey)
+
+**关联**　[规划图与互斥传播](#node-graphplan) · [规划领域描述语言](#node-pddl) · [Shakey 的感知与行动回路](#node-shakey) · [通用问题求解器与手段目的分析](#node-meansends)
+
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 符号推理与知识](#field-logic) · [领域史 · 搜索、规划与决策](#field-planning)
+
+**Agent 册**　[STRIPS 动作模型](https://binary-1024.github.io/agent-evolution/#node/strips) · [Shakey 机器人](https://binary-1024.github.io/agent-evolution/#node/shakey)
+
+<a id="node-meansends"></a>
+
+##### № 690　通用问题求解器与手段目的分析
+
+**1959**　·　General Problem Solver GPS Means–ends analysis Newell Shaw Simon　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/meansends)
+
+**离目标还差一步，可这一步做不了，怎么办？**
+
+早期的 GPS 比较当前状态和目标，找出差异，再挑选能缩小差异的操作。若操作的条件尚未具备，就把满足条件当成新的子目标，同一套求解过程可以递归使用。
+
+> **例子**　想把书放到高架上，够不着，先找梯子。梯子在储藏室，门锁着，先取钥匙。取到钥匙后要返回上一层目标，直到书真正上架。
+
+**边界**　哪些差异重要、哪些操作能消除差异，需要事先编码。若暂时绕远才有出路，只盯着眼前的差距容易反复兜圈。
+
+**资料**　[1094](#ref-gps1959) · [1096](#ref-gpschapter)
+
+**关联**　[逻辑理论机](#node-logictheorist) · [动作的前提与效果](#node-strips) · [松弛问题与启发函数](#node-heuristic)
+
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 符号推理与知识](#field-logic) · [领域史 · 搜索、规划与决策](#field-planning)
+
+<a id="node-graphplan"></a>
+
+##### № 691　规划图与互斥传播
+
+**1997**　·　Graphplan Planning graph Mutex　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/graphplan)
+
+**两件事单独都做得到，为什么放到一起就不行？**
+
+规划图交替展开事实层和动作层，保留原事实的延续动作也参与其中。相互破坏条件或依赖互斥事实的动作被标为互斥，再从目标向后查找彼此相容的支持。
+
+> **例子**　同一把钥匙可以交给甲，也可以交给乙，两个结果都能出现在下一层。因为两次交付都要拿走原钥匙，不能同时安排。
+
+**边界**　所有目标各自出现且两两不互斥，仍可能找不出一致的整套动作。回溯提取计划是必要检验。
+
+**资料**　[872](#ref-graphplan)
+
+**关联**　[动作的前提与效果](#node-strips) · [约束满足与弧一致性](#node-constraint)
+
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 符号推理与知识](#field-logic) · [领域史 · 搜索、规划与决策](#field-planning)
+
+<a id="node-pddl"></a>
+
+##### № 692　规划领域描述语言
+
+**2003**　·　PDDL PDDL2.1 Durative actions 时长与资源　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pddl)
+
+**如何让不同规划器解同一批调度题？**
+
+把稳定的对象类型、谓词和动作定义放入领域文件，把这次有哪些对象、初始事实和目标放进问题文件。PDDL2.1 引入数值量和持续动作等表达能力。
+
+> **例子**　同一套送餐动作可用于不同楼层。今天有三部电梯，明天检修一部，只需换一份问题实例并重新求解。
+
+**边界**　不同求解器支持的语言子集有差别。这里的年份锚定 2.1 版论文，早期版本已经用于规划竞赛。
+
+**资料**　[873](#ref-pddl2) · [874](#ref-pddl)
+
+**关联**　[动作的前提与效果](#node-strips) · [环境与观测接口](#node-environment)
+
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 符号推理与知识](#field-logic) · [领域史 · 搜索、规划与决策](#field-planning)
+
+**Agent 册**　[PDDL 规划描述语言](https://binary-1024.github.io/agent-evolution/#node/pddl)
+
+[返回总目录](#contents)
+
+<a id="chapter-knowledgegraph"></a>
+
+### 51　常识、知识图谱与神经符号方法
+
+**机器怎样知道两句话在说同一件事？**
+
+语义网络把概念连成图，框架为常见情景留出槽位，知识图谱还要规定对象标识和关系含义。要从中得出答案，可以执行查询、沿规则推演，也可以先按相似性提出待核对的候选。
+
+> **例子**　“老馆周一闭馆”和“市立图书馆周一开放”看似冲突。给建筑、分馆和机构分配不同标识后，就能追问闭馆通知究竟覆盖哪一栋。
+
+**进展**　图检索系统从材料抽取实体和关系，再组织主题摘要。神经逻辑系统则把感知输出接进显式推导。
+
+**编者判断**　我会把每条边的原文、有效时间和生成方式留下。删去一条错误关系时，才能知道要重查哪些答案。
+
+**展望　2027–28**　若细粒度来源确实有用，修订一张告示后，旧结论残留在关联回答中的比例应明显降低。
+
+**资料**　[875](#ref-quillian2) · [877](#ref-minsky) · [881](#ref-kg) · [886](#ref-deepproblog) · [621](#ref-graphrag)
+
+[让概念找到邻居](#part-knowledgegraph-1)　·　[标识、约束与查询](#part-knowledgegraph-2)　·　[离散知识与学习接口](#part-knowledgegraph-3)
+
+<a id="part-knowledgegraph-1"></a>
+
+#### 51.01　让概念找到邻居
+
+**听到“进了餐馆”，人为什么会想到菜单？**
+
+概念之间的连接提供联想路径，场景框架预测通常会见到什么，常识系统再追问哪些规则只在特定背景下成立。
+
+> **例子**　在快餐店先付钱，在另一家店吃完再付。两个场景都有点餐和结账，但顺序不能当成无条件的常识。
+
+**进展**　大规模知识图谱仍要处理实体对齐、上下文限定和来源冲突。语言生成能帮助提出关系候选。
+
+**编者判断**　缺失信息和默认信息必须分开标。默认值一旦被写成观察事实，后面所有推导都会继承这个错误。
+
+**展望　2027–28**　如果保存默认值的来历，遇到反常场景时，系统主动询问的次数可能上升，错误代填应当减少。
+
+**资料**　[875](#ref-quillian2) · [877](#ref-minsky) · [878](#ref-cyc) · [881](#ref-kg)
+
+[语义网络](#node-semnet)　·　[框架与默认槽位](#node-frame)　·　[常识库与语境](#node-cyc)
+
+<a id="node-semnet"></a>
+
+##### № 693　语义网络
+
+**1967**　·　Semantic network Semantic memory Quillian　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/semnet)
+
+**“麻雀”和“候鸟”之间可以有多少种联系？**
+
+语义网络用节点表示概念，用有类型的边表示关系。沿着上位类别能寻找共同属性，沿着其他关系能找出相关对象。边的类型决定一段路径可以怎样解释。
+
+> **例子**　麻雀属于鸟，鸟有翅膀。鸟巢与鸟也有关联，但“住在”这条边不会把鸟的翅膀传给鸟巢。
+
+**边界**　图上连得近并不保证能合成一条有效推论。相似、从属、部分和因果需要分开处理。
+
+**资料**　[875](#ref-quillian2) · [876](#ref-wordnet)
+
+**关联**　[框架与默认槽位](#node-frame) · [三元组与资源标识](#node-rdf) · [词义网络与消歧](#node-wordsense)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic)
+
+<a id="node-frame"></a>
+
+##### № 694　框架与默认槽位
+
+**1974**　·　Frame Slot Filler Defaults Minsky　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/frame)
+
+**只有“周六去看电影”一句，订票系统还想问什么？**
+
+框架把熟悉情景整理成若干槽位，规定可填对象及默认预期。遇到具体事件时，把观察到的信息逐格填入，缺口可留待追问，新的事实也可推翻默认。
+
+> **例子**　电影票框架有场馆、日期、场次、座位。周六只填上了日期，平常去的影院能作为建议，点下确认前仍需要询问。
+
+**边界**　默认值是情景假设。把个人习惯写成所有人的必填常量，既可能排斥用户，也会掩盖资料缺失。
+
+**资料**　[877](#ref-minsky)
+
+**关联**　[语义网络](#node-semnet) · [常识库与语境](#node-cyc)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic)
+
+<a id="node-cyc"></a>
+
+##### № 695　常识库与语境
+
+**1990**　·　Cyc Commonsense Microtheories　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/cyc)
+
+**“杯里有水，倒过来就会流出”还漏了哪些前提？**
+
+Cyc 一类工作试图把大量日常概念和常识显式编码。通过把断言放在适用的语境内，可以让规则在限定条件下使用，减轻全局例外相互干扰的问题。
+
+> **例子**　普通敞口杯倒过来会洒水。换成盖紧的随行杯，先前省略的“杯口敞开”就成了决定结论的一条条件。
+
+**边界**　把经验写成断言需要长期维护。遗漏关键情境时，形式上的一致推导依然可能违背现场事实。
+
+**资料**　[878](#ref-cyc) · [879](#ref-foundationearly)
+
+**关联**　[框架与默认槽位](#node-frame) · [一阶逻辑与量词](#node-predicate)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic)
+
+<a id="part-knowledgegraph-2"></a>
+
+#### 51.02　标识、约束与查询
+
+**两个馆都写着“长安”，怎样安全地合并目录？**
+
+先区分名字和它指代的对象，再约定关系和类别。数据交换解决能否读进来，本体定义哪些含义可推出，查询语言指定这次要返回什么。
+
+> **例子**　两份目录各有一位王老师。按名字合并会把两人的书借到同一张卡上。借阅证的签发馆和编号能提供更可靠的核对线索。
+
+**进展**　许多系统会同时使用结构查询和模糊召回。关键关系需要保留真实的实体标识，让文字证据能落回具体记录。
+
+**编者判断**　遇到答案矛盾，我会先查两端对象有没有对错号，再去调整检索排序。这一步通常比改提示词更便宜。
+
+**展望　2027–28**　若实体标识能随文档版本更新一起维护，同名对象的误合并率应当下降，召回损失也要同时报告。
+
+**资料**　[880](#ref-rdf) · [882](#ref-owl2) · [883](#ref-sparql) · [881](#ref-kg)
+
+[三元组与资源标识](#node-rdf)　·　[本体与开放世界假设](#node-ontology)　·　[图模式查询](#node-sparql)
+
+<a id="node-rdf"></a>
+
+##### № 696　三元组与资源标识
+
+**2014**　·　RDF Resource Description Framework IRI 知识图谱　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rdf)
+
+**同一句话换个说法，图上要存几条边？**
+
+RDF 用主语、谓词、宾语组成三元组。稳定标识可以指向同一资源，文字常量可附语言或数据类型。先辨明对象和关系，两个来源才可能写出可合并的图。
+
+> **例子**　“鲁迅写了《故乡》”和“《故乡》的作者是鲁迅”可以统一成作品、作者、人物的组合，同时另记两个出处。
+
+**边界**　标识本身不会自动完成消歧。这里锚定 RDF 1.1 规范，早期语义网络和早期 RDF 另有历史。
+
+**资料**　[880](#ref-rdf) · [881](#ref-kg)
+
+**关联**　[语义网络](#node-semnet) · [本体与开放世界假设](#node-ontology) · [平移式知识嵌入](#node-transe)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic)
+
+<a id="node-ontology"></a>
+
+##### № 697　本体与开放世界假设
+
+**2012**　·　OWL 2 Ontology Open-world assumption 描述逻辑　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ontology)
+
+**库里查不到王老师有学生，能断定他没有学生吗？**
+
+本体给类别、属性及其限制规定形式语义。在开放世界假设下，没有记录的事实仍可能为真。通过类的包含或等价关系，推理机还能导出没有直接写明的归类。
+
+> **例子**　目录声明所有绘本都是图书。只登记为绘本的《小船》也能被推出是图书，但没填插画师无法推出它没有插画师。
+
+**边界**　完整性校验通常还要定义哪些字段必须出现。开放世界推理不会自动把缺一项记录判为违规。
+
+**资料**　[882](#ref-owl2)
+
+**关联**　[三元组与资源标识](#node-rdf) · [图模式查询](#node-sparql)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic) · [缺一段记录，还能推出吗](#lab-rule-chain)
+
+<a id="node-sparql"></a>
+
+##### № 698　图模式查询
+
+**2013**　·　SPARQL 1.1 Join OPTIONAL　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/sparql)
+
+**怎样从三张关系表找出曾借过同一本书的读者？**
+
+把想匹配的三元组模式写在一起，用相同变量要求它们落在同一对象上。匹配结果是变量绑定的组合。可选模式允许某些信息缺失时仍返回已有部分。
+
+> **例子**　先匹配甲借过的作品，再把作品变量放到另一条借阅关系里，排除甲本人，就能列出借过相同作品的其他读者。
+
+**边界**　查询命中受图的覆盖范围和推理配置影响。要区分作品、版本和实体书，否则“同一本”有三种答案。
+
+**资料**　[883](#ref-sparql) · [880](#ref-rdf)
+
+**关联**　[本体与开放世界假设](#node-ontology) · [图检索与全局摘要](#node-graphrag)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic) · [交汇 · 让导览员看懂旧照片](#cross-museum)
+
+<a id="part-knowledgegraph-3"></a>
+
+#### 51.03　离散知识与学习接口
+
+**一条很像真的关系，什么时候能拿来推理？**
+
+检索式问答从多个候选里收集佐证，知识嵌入根据结构给遗漏关系排序，神经逻辑程序则明确哪几项证据来自感知器。三条路都要决定何时接受候选。
+
+> **例子**　一张模糊收据上的店名像“春风”，相邻商户和商品种类也相符。可以先列成待核对项，核对编号后再记账。
+
+**进展**　生成式检索能从社区摘要回答全局问题。局部事实若要用于精确统计，仍得回到原始记录核对。
+
+**编者判断**　把模型估出的边与人工录入的边画成不同线型，会比统一写一个可信度分数更容易审计。
+
+**展望　2027–28**　保留候选层的图谱若能减少错误传播，假边出现后，受污染的多跳答案数应当下降。
+
+**资料**　[884](#ref-watson) · [885](#ref-transe) · [886](#ref-deepproblog) · [621](#ref-graphrag)
+
+[证据驱动的问答](#node-watson)　·　[平移式知识嵌入](#node-transe)　·　[神经谓词与概率逻辑](#node-neurosymbolic)
+
+<a id="node-watson"></a>
+
+##### № 699　证据驱动的问答
+
+**2010**　·　IBM Watson DeepQA Jeopardy!　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/watson)
+
+**快速问答时，为什么要先保留互相矛盾的候选？**
+
+DeepQA 把题意分析、候选生成、证据检索和多项评分分开。不同来源可以支持不同候选，最后综合证据估计把握程度，决定是否值得在有限时间里回答。
+
+> **例子**　题目问一座“有狮子守门”的图书馆。先列出几座候选，再用城市、年代和雕像位置逐项排查，比分别背一条简介更稳妥。
+
+**边界**　竞赛有明确的题型、时间和计分办法。系统在这套规则下的得分不能直接折算成通用咨询准确率。
+
+**资料**　[884](#ref-watson)
+
+**关联**　[检索增强生成](#node-rag) · [概率校准与可靠性图](#node-calibration)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic)
+
+<a id="node-transe"></a>
+
+##### № 700　平移式知识嵌入
+
+**2013**　·　TransE Knowledge graph embedding Link prediction　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/transe)
+
+**能不能用一个方向来表示“首都在这个国家”？**
+
+给实体和关系各分配向量。训练时让真实三元组中的头实体向量加关系向量靠近尾实体向量，并与扰动得到的候选拉开距离。预测时用距离给候选排序。
+
+> **例子**　先学到巴黎到法国、东京到日本的位移。给出首尔和同一种关系，就能把落点附近的国家列为待查对象。
+
+**边界**　同一关系若从一个起点指向很多不同终点，单一平移难以同时贴合。高排名更不能代替事实核对。
+
+**资料**　[885](#ref-transe)
+
+**关联**　[三元组与资源标识](#node-rdf) · [Word2Vec 两种预测方向](#node-w2v)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic)
+
+<a id="node-neurosymbolic"></a>
+
+##### № 701　神经谓词与概率逻辑
+
+**2018**　·　Neuro-symbolic AI DeepProbLog 神经符号人工智能　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/neurosymbolic)
+
+**知道两张手写数字相加是七，能反过来训练识字器吗？**
+
+神经谓词把图像等输入变成若干带概率的判断。概率逻辑程序沿规则组合判断，得到查询结果的概率。对结果提供监督，就有机会把误差信号传回感知模块。
+
+> **例子**　两张纸条看起来像三和四，也可能是二和四。只给总和七做提示，符合加法的组合会增加前一种解释的分量。
+
+**边界**　同一总和往往对应多种拆法。缺少不同组合或单独标签时，学到的中间含义未必就是人读出的数字。
+
+**资料**　[886](#ref-deepproblog)
+
+**关联**　[霍恩规则与逻辑编程](#node-logicprogram) · [神经符号几何推理](#node-geometry)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic)
+
+[返回总目录](#contents)
+
+<a id="chapter-inference"></a>
+
+### 52　概率推断与因果判断
+
+**什么证据能改变相信的事，什么行动能改变发生的事？**
+
+概率模型组合多条不完整证据，估计看不见的状态。因果模型额外说明各部分如何产生，容许在推演中替换某一条机制。区分观察和干预，是从预测走向决策的一步。
+
+> **例子**　门口摆着很多伞，说明外面可能下雨。把一箱伞搬到门口，只改变了看到的证据，窗外天气仍按原来的机制变化。
+
+**进展**　连续优化能帮助寻找有向无环图。面对几张同样符合观测的图，还要用时间先后、实验或领域知识排除解释。
+
+**编者判断**　向系统多问一句“改变哪个量能让结果改变”，常能暴露预测模型被用错的地方。
+
+**展望　2027–28**　若模型学到了可迁移的机制，换一家发券规则不同的商店后，它应更能预报改变折扣的实际影响。
+
+**资料**　[051](#ref-bnt) · [887](#ref-factor) · [895](#ref-dooperator) · [888](#ref-daglearn) · [082](#ref-causal)
+
+[把大分布拆小](#part-inference-1)　·　[精确计算太贵时](#part-inference-2)　·　[看见、干预与反事实](#part-inference-3)
+
+<a id="part-inference-1"></a>
+
+#### 52.01　把大分布拆小
+
+**未知变量很多，能只传有用的中间结果吗？**
+
+联合分布能按局部关系分解。消息传递把一侧对边界变量的支持汇总给另一侧，结构学习则从样本寻找合理的分解。两者分别处理计算和建模。
+
+> **例子**　从一串相邻房间的温度猜中间一间有多热。左侧只需传来对交界房间各种温度的支持，右侧也这样做。
+
+**进展**　图神经网络借用了局部汇总的思路，可学习的向量消息可以服务更多任务，但要另查其概率含义。
+
+**编者判断**　画图时先标明哪些节点已观测、哪些是假设。少画一条长距离联系可能省很多计算，也可能丢掉真正有用的依赖。
+
+**展望　2027–28**　若稀疏结构选得恰当，扩大到更多房间后，推断时间应增长得更慢，边界房间的误差不应集中放大。
+
+**资料**　[887](#ref-factor) · [051](#ref-bnt) · [888](#ref-daglearn) · [139](#ref-gnns)
+
+[因子图](#node-factorgraph)　·　[和积算法与信念传播](#node-sumproduct)　·　[从数据学习图结构](#node-notears)
+
+<a id="node-factorgraph"></a>
+
+##### № 702　因子图
+
+**2001**　·　Factor graph Factorization 因子分解　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/factorgraph)
+
+**一张巨大的联合概率表能拆成几张小表吗？**
+
+因子图中有两类节点，变量保存可能的取值，因子描述一组变量取某种组合时的权重。所有局部因子相乘可表示整体函数，必要时还要对整体做归一化。
+
+> **例子**　三盏相邻的灯，第一张表约束甲乙颜色，第二张表约束乙丙。给三灯各选一种颜色后，乘两张表对应格子就能评分。
+
+**边界**　分解形式可以有很多种。若一个因子仍同时牵涉所有变量，单靠换一张图并不会省下多少计算。
+
+**资料**　[887](#ref-factor)
+
+**关联**　[贝叶斯网络与条件独立](#node-bayesnet) · [和积算法与信念传播](#node-sumproduct) · [位姿图与闭环校正](#node-graphslam)
+
+**延伸**　[领域史 · 概率推断与因果](#field-inference) · [规则、概率、网络与演化](#compare-ways)
+
+<a id="node-sumproduct"></a>
+
+##### № 703　和积算法与信念传播
+
+**2001**　·　Sum-product Belief propagation 消息传递　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/sumproduct)
+
+**如何把另一半图的证据压成一条消息？**
+
+变量节点合并其他邻居传来的权重。因子节点把局部因子乘上收到的消息，再对接收者以外的变量求和。在无环因子图上安排好来回传递，就能得到精确边缘量。
+
+> **例子**　想知道乙灯最可能的颜色，甲先把自己各种颜色对乙为红、蓝的贡献分别加总，丙也传来一份，乙再合并两侧。
+
+**边界**　有环图上反复传递可能把证据绕回来。即使数值停止变化，也要检验得到的近似是否足够准确。
+
+**资料**　[887](#ref-factor) · [051](#ref-bnt)
+
+**关联**　[因子图](#node-factorgraph) · [图神经网络](#node-gnn) · [粒子滤波](#node-particle)
+
+**延伸**　[领域史 · 概率推断与因果](#field-inference)
+
+<a id="node-notears"></a>
+
+##### № 704　从数据学习图结构
+
+**2018**　·　NOTEARS Directed acyclic graph DAG learning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/notears)
+
+**怎样让优化器知道画出的箭头不能绕回自己？**
+
+NOTEARS 将有向图的邻接权重写成矩阵，用一个连续等式刻画无环性。原版同时优化线性拟合误差和稀疏性，在连续空间搜索满足约束的结构。
+
+> **例子**　三道工序的耗时互有关联，模型可以提出甲影响乙、乙影响丙的候选，却要排除再由丙指回甲形成的环。
+
+**边界**　符合数据又无环的图可能有多张。方向是否有因果意义，仍依赖噪声、遗漏变量和机制等假设。
+
+**资料**　[888](#ref-daglearn)
+
+**关联**　[贝叶斯网络与条件独立](#node-bayesnet) · [干预与后门调整](#node-do)
+
+**延伸**　[领域史 · 概率推断与因果](#field-inference)
+
+<a id="part-inference-2"></a>
+
+#### 52.02　精确计算太贵时
+
+**一个看不见的状态，能用少数几种猜法跟踪吗？**
+
+抽样法保留多个候选，变分法找一个容易计算的近似分布，粒子法随时间反复预测并调整候选的权重。误差来源因而不同。
+
+> **例子**　在双层车库寻找一辆车。保留两层各一批可能位置能表达歧义，直接汇报平均高度却可能落在楼板里面。
+
+**进展**　变分近似用于潜变量生成，抽样式定位仍适合保留多峰猜测。两者都要核对低概率候选是否被过早抛弃。
+
+**编者判断**　我会先造一张只有两个峰、答案能精算的小地图。若近似法一直只看见一个峰，加大地图往往更难发现问题。
+
+**展望　2027–28**　混合近似若能保留多个候选，在相似走廊中迷失后，重新定位所需的观测次数应该下降。
+
+**资料**　[889](#ref-mcmc) · [890](#ref-variational) · [891](#ref-particle) · [052](#ref-mld)
+
+[马尔可夫链蒙特卡洛](#node-mcmc)　·　[变分推断](#node-variational)　·　[粒子滤波](#node-particle)
+
+<a id="node-mcmc"></a>
+
+##### № 705　马尔可夫链蒙特卡洛
+
+**1953**　·　MCMC Metropolis Markov chain Monte Carlo　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mcmc)
+
+**只知道两处的相对权重，怎样按整体分布取样？**
+
+设计一条以目标分布为平稳分布的随机链。以经典对称提议为例，权重较高的提议总可接受，较低的也按权重比偶尔接受。合适条件下，长期停留比例能用来估计期望。
+
+> **例子**　小镇两家摊位权重为二和一。每次提议换到对面，从小摊去大摊总通过，反向只通过一半，长期约有三分之二时间在大摊。
+
+**边界**　相邻样本彼此相关，链也可能很久走不出一片区域。记录很多步不代表已经看见整个分布。
+
+**资料**　[889](#ref-mcmc) · [052](#ref-mld)
+
+**关联**　[马尔可夫性](#node-markov) · [变分推断](#node-variational)
+
+**延伸**　[领域史 · 概率推断与因果](#field-inference)
+
+<a id="node-variational"></a>
+
+##### № 706　变分推断
+
+**1999**　·　Variational inference ELBO Mean field　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/variational)
+
+**能把难算的后验变成一个优化题吗？**
+
+选一族容易处理的分布，调节其参数，让它尽量接近给定观测后的目标后验。常用做法最大化证据下界，其中平衡了拟合数据与偏离先验的代价。
+
+> **例子**　想画出小猫可能躲的位置，却只允许画一个椭圆。调节中心和长短轴可以盖住沙发附近，却很难同时盖好远处的纸箱。
+
+**边界**　近似族决定了能表达哪些相关性。某些目标会偏向一个峰并低估不确定性，优化充分也无法消除表达限制。
+
+**资料**　[890](#ref-variational) · [052](#ref-mld)
+
+**关联**　[马尔可夫链蒙特卡洛](#node-mcmc) · [变分自动编码器](#node-vae)
+
+**延伸**　[领域史 · 概率推断与因果](#field-inference)
+
+<a id="node-particle"></a>
+
+##### № 707　粒子滤波
+
+**1993**　·　Particle filter Sequential Monte Carlo SMC　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/particle)
+
+**机器人经过两扇一模一样的门，如何先保留两种猜测？**
+
+用带权样本表示当前状态的不确定性。先按动作模型把各个样本向前推进，再用新观测的似然重新加权。适时重采样，给解释力高的区域分配更多样本。
+
+> **例子**　两条走廊都有白门，粒子暂时分成两团。走到下一间看到一台饮水机，只有左廊地图能解释，左边的权重随即增大。
+
+**边界**　重采样过早会让另一团彻底消失。观测模型若把偶然遮挡判成不可能，真位置也会被误删。
+
+**资料**　[891](#ref-particle) · [892](#ref-fastslam)
+
+**关联**　[部分可观测决策](#node-pomdp) · [和积算法与信念传播](#node-sumproduct) · [卡尔曼滤波](#node-kalman) · [轨迹采样与条件地图](#node-fastslam)
+
+**延伸**　[领域史 · 概率推断与因果](#field-inference)
+
+<a id="part-inference-3"></a>
+
+#### 52.03　看见、干预与反事实
+
+**一个相关性，能回答三种不同的问题吗？**
+
+观察回答在现有机制下谁和谁一起变化。干预指定让某件事发生。反事实还以已经发生的个案为条件，询问换一种选择会怎样。每进一步都需要更多假设。
+
+> **例子**　买通票的人去博物馆更多，可能是爱看展的人更会买。给大家送通票后的平均变化，与小林去年若有通票会多去几次，又是两道题。
+
+**进展**　因果图和潜在结果框架为观察研究提供检查表，要求说明分配机制、可比人群和实际能观察的替代选项。
+
+**编者判断**　最便宜的防错做法是先写明本来要怎样随机分组。想象中的实验若都说不清，数据再多也难定义比较。
+
+**展望　2027–28**　若业务记录补齐了决定分配的变量，与后续随机试验比较时，观察研究估出的平均效应偏差应缩小。
+
+**资料**　[893](#ref-simpson) · [896](#ref-rubin) · [1086](#ref-pscore) · [894](#ref-dagcausal) · [895](#ref-dooperator)
+
+[辛普森悖论](#node-simpson)　·　[干预与后门调整](#node-do)　·　[潜在结果与个案反事实](#node-counterfactual)　·　[因果问题的分层检验](#node-cladder)
+
+<a id="node-simpson"></a>
+
+##### № 708　辛普森悖论
+
+**1951**　·　Simpson's paradox 分层与汇总　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/simpson)
+
+**每个年级的成绩都领先，合起来怎么会落后？**
+
+不同组别在各层所占的比例不一样，汇总时就用了不同权重。若层与层差距很大，合并后的比较方向可以与每层内部完全相反。该不该分层取决于问题本身。
+
+> **例子**　甲在难题答对八十道中的四十道，易题二十道全对。乙在难题二十道中对八道，易题八十道中对七十二道。甲两类都强，总数却是六十比八十。
+
+**边界**　看到反转不能自动断定某一边正确。按处理之后才出现的结果分层，还有可能引入新的选择偏差。
+
+**资料**　[893](#ref-simpson) · [082](#ref-causal)
+
+**关联**　[宏平均与微平均](#node-macro) · [干预与后门调整](#node-do)
+
+**延伸**　[领域史 · 概率推断与因果](#field-inference) · [领域史 · 科学发现与预测](#field-science) · [分组都赢，总分却输了](#lab-simpson)
+
+<a id="node-do"></a>
+
+##### № 709　干预与后门调整
+
+**1995**　·　do-operator Back-door criterion 因果图　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/do)
+
+**主动安排一次补课和观察谁去补课，差在哪里？**
+
+在因果图中，直接指定某变量会替换它原有的生成机制。若一组处理前变量满足后门条件，可在各层比较结果，再按目标总体的层比例加权，估计干预效果。
+
+> **例子**　基础薄弱的学生更愿意补课。若基础水平足以解释选择差异，就分别比较同水平学生，再按全班原本的水平构成合并。
+
+**边界**　需要可比样本和可信的因果结构。某层所有人都补课时，观察记录本身给不出该层不补课的结果。
+
+**资料**　[894](#ref-dagcausal) · [895](#ref-dooperator)
+
+**关联**　[从数据学习图结构](#node-notears) · [辛普森悖论](#node-simpson) · [潜在结果与个案反事实](#node-counterfactual) · [因果问题的分层检验](#node-cladder)
+
+**延伸**　[领域史 · 概率推断与因果](#field-inference) · [领域史 · 科学发现与预测](#field-science) · [交汇 · 导航建议让所有人更慢了](#cross-detour) · [分组都赢，总分却输了](#lab-simpson)
+
+<a id="node-counterfactual"></a>
+
+##### № 710　潜在结果与个案反事实
+
+**1974**　·　Potential outcomes Counterfactual reasoning 反事实推断　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/counterfactual)
+
+**知道平均有效，能断言是这次提醒救回了订单吗？**
+
+为同一单位设想采取不同处理时的结果，现实通常只能观察其中一个。随机实验能识别一些总体平均差异。要为具体个案推想另一种结局，还需要额外结构或限制。
+
+> **例子**　提醒后小林按时还了书。实验显示全校逾期率降低了五个百分点，小林却可能本来就会还，个案的另一条历史没有被观察。
+
+**边界**　人会互相影响，提醒的时机和措辞也可能不同。若处理本身定义不清，两个潜在结果就难以比较。
+
+**资料**　[896](#ref-rubin) · [897](#ref-judea) · [082](#ref-causal)
+
+**关联**　[干预与后门调整](#node-do) · [因果效应与混杂](#node-causal) · [因果问题的分层检验](#node-cladder)
+
+**延伸**　[领域史 · 概率推断与因果](#field-inference) · [领域史 · 科学发现与预测](#field-science) · [交汇 · 导航建议让所有人更慢了](#cross-detour)
+
+<a id="node-cladder"></a>
+
+##### № 711　因果问题的分层检验
+
+**2023**　·　CLadder Ladder of causation Association Intervention Counterfactual　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/cladder)
+
+**系统会讲因果故事，能把同一张图里的三类问题算清吗？**
+
+先规定变量之间的机制，用形式化程序算出参考答案，再把关系和问题写成自然语言。比较观察、干预和反事实三类题，可以发现系统在哪一步把相关关系误当成行动效果。
+
+> **例子**　观察“点开提醒的人更常准时”，再问“统一发提醒会怎样”，最后问“昨天迟到的小林若收到提醒会怎样”。第三问还要用已知的个案信息约束可能情形。
+
+**边界**　题库给定了可推演的机制。真实记录里，遗漏的原因和个体反应往往未知，即使答对了这类题也不能据此断言某个人本会怎样。
+
+**资料**　[1098](#ref-cladder) · [082](#ref-causal)
+
+**关联**　[潜在结果与个案反事实](#node-counterfactual) · [干预与后门调整](#node-do)
+
+**延伸**　[领域史 · 概率推断与因果](#field-inference) · [领域史 · 科学发现与预测](#field-science) · [领域史 · 评测、解释与验证](#field-evaluation)
+
+[返回总目录](#contents)
+
+<a id="chapter-nature"></a>
+
+### 53　进化计算与群体智能
+
+**没有梯度，许多次试错怎样积累成经验？**
+
+一群候选可以靠选择与变异改进，也可以用自身经历和邻居线索调整下一步。另一些研究关心许多个体遵守简单规则后，为何会出现队形或分工。
+
+> **例子**　几十个人试验不同纸飞机。有人复制远飞的折法再改一点，有人综合身边两位高手的角度，还有人专门保留各类不同机翼的冠军。
+
+**进展**　种群方法可搜索策略、网络结构或可执行程序。开放式研究还会改变出题环境，观察旧解能否在新题上派上用场。
+
+**编者判断**　先核算试了多少个候选，再讨论节省了多少训练轮。许多搜索的真正开销发生在给每个候选打分时。
+
+**展望　2027–28**　若多样化档案能帮助适应变化，改掉风向或摩擦系数后，从档案重选应比单个冠军更快恢复表现。
+
+**资料**　[898](#ref-genreview) · [645](#ref-boids) · [905](#ref-pso) · [906](#ref-ants) · [909](#ref-poet) · [549](#ref-funsearch)
+
+[让候选繁衍](#part-nature-1)　·　[邻居留下什么信息](#part-nature-2)　·　[演化要留下多少种答案](#part-nature-3)
+
+<a id="part-nature-1"></a>
+
+#### 53.01　让候选繁衍
+
+**拿不到评分公式，能只靠分数改进设计吗？**
+
+遗传算法维护一组编码，交叉重组并引入小变异。进化策略可直接调整连续参数的抽样分布。遗传编程把候选扩展到有结构的表达式和程序。
+
+> **例子**　设计纸桥时，可以交换两座桥的局部折法，可以调各个折角，也可以重新组合“对折”和“卷边”这一串做法。
+
+**进展**　把同一组扰动分派出去并行评价，是大规模策略搜索的一条路线。程序生成器也能为演化搜索提供新候选。
+
+**编者判断**　候选的编码暗中规定了哪些改动容易发生。若一次普通交叉就把大多数桥拆断，应先检查表示方式。
+
+**展望　2027–28**　在相同的评分次数下，保留结构合法性的变异应提高可用候选比例，优势会随约束增加而更明显。
+
+**资料**　[900](#ref-genalgorithm) · [901](#ref-cma) · [902](#ref-policyrl) · [903](#ref-evolvecomp) · [549](#ref-funsearch)
+
+[遗传算法与选择压力](#node-ga)　·　[协方差矩阵自适应](#node-cma)　·　[遗传编程](#node-gpcode)
+
+<a id="node-ga"></a>
+
+##### № 712　遗传算法与选择压力
+
+**1975**　·　GA Genetic algorithm Crossover Mutation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ga)
+
+**为什么不能每一轮只复制最好的那一个？**
+
+把解表示成可修改的编码，按适应度偏向选择更好的个体，再通过交叉和变异得到下一代。选择保留有效片段，随机改动引入新的尝试，二者共同决定多样性。
+
+> **例子**　为班级拼一张周课表，甲方案上午安排得好，乙方案下午冲突少。取两者各半形成新表，再随机交换两个时段并检查冲突。
+
+**边界**　只留当前冠军会让种群很快失去差异，交叉也难再产生新组合。这里取 Holland 专著初版年份，更早已有适应系统的形式研究。
+
+**资料**　[1095](#ref-holland75) · [1097](#ref-hollandearly) · [898](#ref-genreview) · [899](#ref-holland) · [900](#ref-genalgorithm)
+
+**关联**　[遗传编程](#node-gpcode) · [协方差矩阵自适应](#node-cma) · [演化网络拓扑](#node-neat)
+
+**延伸**　[领域史 · 进化计算与群体智能](#field-evolution) · [规则、概率、网络与演化](#compare-ways)
+
+<a id="node-cma"></a>
+
+##### № 713　协方差矩阵自适应
+
+**2016**　·　CMA-ES Evolution strategy 进化策略　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/cma)
+
+**旋钮要联动调整时，怎样学会该朝哪个方向试？**
+
+从一个多元分布抽取连续参数，按成绩选出较好的样本，更新中心、总体步长和协方差。协方差改变下一轮搜索云团的形状，让常一起改进的方向得到更多尝试。
+
+> **例子**　相机曝光时间增大时，感光度往往要降低。好照片的设置在二维平面上斜着分布，搜索就能把试拍点沿那条斜带铺开。
+
+**边界**　维护完整协方差的开销随维数快速上升。文献年份取教程版本，不能把所有并行进化策略都视作 CMA-ES。
+
+**资料**　[901](#ref-cma) · [902](#ref-policyrl)
+
+**关联**　[遗传算法与选择压力](#node-ga) · [协方差、相关与独立性](#node-covariance)
+
+**延伸**　[领域史 · 进化计算与群体智能](#field-evolution)
+
+<a id="node-gpcode"></a>
+
+##### № 714　遗传编程
+
+**跨期**　·　Genetic programming GP Program trees 树交叉　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gpcode)
+
+**连公式长什么样都不知道，怎样让程序自己改结构？**
+
+常见表示把运算符放在树的内部，把变量和常量放在叶子。交换两棵树的子树或替换局部表达式，再按任务得分筛选，搜索就能改变公式形状和长度。
+
+> **例子**　一条计价公式只看距离，另一条考虑等候时间。交换一段子树后，得到同时含起步价、里程和等候时间的新候选。
+
+**边界**　表达式会不断膨胀，偶然拟合少数样本。应单独约束复杂度，并用未参与筛选的输入检查新程序。
+
+**资料**　[903](#ref-evolvecomp) · [904](#ref-gptprogrammer)
+
+**关联**　[遗传算法与选择压力](#node-ga) · [程序进化与自动评价](#node-evolve) · [符号回归与公式发现](#node-symbolfit)
+
+**延伸**　[领域史 · 进化计算与群体智能](#field-evolution) · [领域史 · 科学发现与预测](#field-science)
+
+<a id="part-nature-2"></a>
+
+#### 53.02　邻居留下什么信息
+
+**鸟群、蚂蚁和粒子群共享了什么？**
+
+鸟群按相对位置和速度调整运动，蚁群把经验写进环境，粒子群记住自己和邻居的好位置。把信息放在哪里，影响群体适应突发变化的速度。
+
+> **例子**　人群过广场时可以跟随最近队伍，也可以读地面留下的足迹，或向同伴询问最快走过的出口。这些决定依赖不同的记忆。
+
+**进展**　多智能体系统里的共享状态、交接对象和工作分配可以逐项检查。名称里出现“蜂群”，并没有指定使用哪一种优化算法。
+
+**编者判断**　最能辨认群体机制的问题是，拿走中央调度后，每个成员还能读到哪些信号，又会如何更新？
+
+**展望　2027–28**　在通道临时关闭的仿真中，让旧线索逐步衰减应能加快重寻出口。衰减过快时也可能导致反复试探。
+
+**资料**　[645](#ref-boids) · [905](#ref-pso) · [906](#ref-ants) · [646](#ref-swarm)
+
+[群集运动与局部规则](#node-boids)　·　[粒子群优化](#node-pso)　·　[蚁群优化](#node-aco)
+
+<a id="node-boids"></a>
+
+##### № 715　群集运动与局部规则
+
+**1987**　·　Boids Separation Alignment Cohesion　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/boids)
+
+**没有领头鸟，动画里的鸟群怎样一起转弯？**
+
+每个个体只看局部邻居，过近时分离，调整方向以顺应附近速度，并向群体局部中心靠拢。把多条转向建议合成，逐步更新运动，就能产生整体队形。
+
+> **例子**　想象同学们骑车结伴，离前车太近就减速，周围人左转时跟着调方向，落单时又稍微向队伍靠拢。
+
+**边界**　队形成形不说明大家在优化同一个得分。转向上限、邻居范围和障碍处理都会改变最终行为。
+
+**资料**　[645](#ref-boids)
+
+**关联**　[粒子群优化](#node-pso) · [蜂群、交接与并行编排](#node-swarm)
+
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 进化计算与群体智能](#field-evolution) · [群集、群体搜索与代理交接](#compare-many) · [蜂群多久能忘掉旧路](#lab-trail)
+
+**Agent 册**　[Boids 群集行为](https://binary-1024.github.io/agent-evolution/#node/boids)
+
+<a id="node-pso"></a>
+
+##### № 716　粒子群优化
+
+**1995**　·　PSO Particle swarm optimization 个体最优 邻域最优　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pso)
+
+**每个搜索者为什么同时记得两处好地方？**
+
+粒子在参数空间中移动。速度更新综合原先的移动趋势、自己发现过的好位置和邻居共享的好位置，并加入随机权重。多个搜索者因而能交换线索又保留差异。
+
+> **例子**　大家在山谷测信号，都记着自己测到的最强位置，也听说队友在另一坡更强。下一轮有人靠向队友，有人回自己的点附近再试。
+
+**边界**　全群过早追随一个偶然高分点，可能一起错过更远的峰。粒子的位置也未必对应真实物理坐标。
+
+**资料**　[905](#ref-pso)
+
+**关联**　[群集运动与局部规则](#node-boids) · [蚁群优化](#node-aco)
+
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 进化计算与群体智能](#field-evolution) · [群集、群体搜索与代理交接](#compare-many) · [蜂群多久能忘掉旧路](#lab-trail)
+
+**Agent 册**　[PSO 粒子群优化](https://binary-1024.github.io/agent-evolution/#node/pso)
+
+<a id="node-aco"></a>
+
+##### № 717　蚁群优化
+
+**1996**　·　ACO Ant system Pheromone Stigmergy 信息素　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/aco)
+
+**没有共享地图，怎样把走过的好路留给后来者？**
+
+候选解由一次次局部选择拼成。选择概率受启发信息和路径上累积的信息素影响，表现好的完整路径获得强化，旧痕迹随迭代蒸发。经验因此寄存在可共享的环境里。
+
+> **例子**　安排送报顺序，多名试走者各走一圈。短路线上的街段得到更多标记，第二轮更常被选中，但仍留机会试别的街段。
+
+**边界**　高频街段组成的路线未必整体最短。强化和蒸发失衡时，一条早期还不错的路线就可能垄断探索。
+
+**资料**　[906](#ref-ants)
+
+**关联**　[粒子群优化](#node-pso) · [多智能体强化学习](#node-marl)
+
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 进化计算与群体智能](#field-evolution) · [交汇 · 蜂群如何找到新出口](#cross-swarm) · [群集、群体搜索与代理交接](#compare-many) · [蜂群多久能忘掉旧路](#lab-trail)
+
+**Agent 册**　[ACO 蚁群优化](https://binary-1024.github.io/agent-evolution/#node/ant)
+
+<a id="part-nature-3"></a>
+
+#### 53.03　演化要留下多少种答案
+
+**一张排行榜会不会把未来有用的解淘汰掉？**
+
+结构演化保留新网络继续试验的机会，质量多样性方法分区保存精英，开放式学习同时寻找新环境和能解决它们的策略。搜索结果可以是一组各有所长的方案。
+
+> **例子**　比赛只看最高速度，就可能淘汰很会转弯的车。把直道、急弯、湿地的强者都留着，赛道一换就有不同起点。
+
+**进展**　带评测器的程序发现也能按表现特征保留多个候选族群，用多样化的上下文继续产生新程序。
+
+**编者判断**　多样性取决于描述行为的坐标。按车身颜色分区可能很热闹，却不一定留下新的驾驶方式。
+
+**展望　2027–28**　把换赛道后的适应时间纳入评测，按行为分区的档案应比只存历史最高分更有优势。
+
+**资料**　[907](#ref-neat) · [908](#ref-mapelites) · [909](#ref-poet) · [549](#ref-funsearch)
+
+[演化网络拓扑](#node-neat)　·　[质量多样性与精英档案](#node-mapelites)　·　[开放式环境与解的共同演化](#node-poet)
+
+<a id="node-neat"></a>
+
+##### № 718　演化网络拓扑
+
+**2002**　·　NEAT NeuroEvolution of Augmenting Topologies　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/neat)
+
+**两个网络连线长得不一样，还能交换有用的部分吗？**
+
+NEAT 给结构创新留下历史标记，让交叉时能对齐相应连接。它从相对简单的网络出发，逐步增加结构，并让新拓扑有机会先在相近群体中竞争。
+
+> **例子**　两辆小车的控制网络原本一样，其中一辆新添了避障支路。按连线的来历对齐，才有机会把这条支路传给下一批车。
+
+**边界**　相似结构的划分和种群规模都会影响探索。适合小型控制任务的搜索成本不能直接外推到超大网络。
+
+**资料**　[907](#ref-neat)
+
+**关联**　[遗传算法与选择压力](#node-ga) · [质量多样性与精英档案](#node-mapelites)
+
+**延伸**　[领域史 · 进化计算与群体智能](#field-evolution)
+
+<a id="node-mapelites"></a>
+
+##### № 719　质量多样性与精英档案
+
+**2015**　·　MAP-Elites Quality diversity QD　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mapelites)
+
+**如何让最快的双足步态和最稳的四足步态都留下来？**
+
+先选几个行为描述维度并把空间划格。每个候选按表现落入一格，若胜过该格旧解就替换它。后续从档案中的多种精英继续变异，得到能力分布图。
+
+> **例子**　小车按转弯半径和耗电量归格，每格存跑得最快的一辆。仓库通道临时变窄，就能立刻找出小半径区的可用车。
+
+**边界**　没有覆盖到的格子不必然无解，划格过细会耗尽预算。描述维度还可能遗漏真正重要的平衡能力。
+
+**资料**　[908](#ref-mapelites)
+
+**关联**　[演化网络拓扑](#node-neat) · [开放式环境与解的共同演化](#node-poet)
+
+**延伸**　[领域史 · 进化计算与群体智能](#field-evolution) · [规则、概率、网络与演化](#compare-ways)
+
+<a id="node-poet"></a>
+
+##### № 720　开放式环境与解的共同演化
+
+**2019**　·　POET Open-ended learning Transfer　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/poet)
+
+**如果题目也会变，系统怎样避免只出无聊题或无解题？**
+
+POET 成对维护环境和求解策略，由已有环境变异得到新挑战，筛出难度适中的候选，并尝试把别处训练的策略迁过来。不同支线可以互相提供出路。
+
+> **例子**　练走路的角色在缓坡上学会调重心，另一条支线练会跨沟。把跨沟策略拿去试长坡上的新缺口，可能一下走出原先的困局。
+
+**边界**　能造出更多关卡不代表技能能带到真实世界。题目生成规则、迁移机会和计算上限都限制了开放程度。
+
+**资料**　[909](#ref-poet)
+
+**关联**　[质量多样性与精英档案](#node-mapelites) · [课程学习与训练顺序](#node-curriculum)
+
+**延伸**　[领域史 · 进化计算与群体智能](#field-evolution)
+
+[返回总目录](#contents)
+
+<a id="volume-communication"></a>
+
+## 卷 11　语言、听觉与跨模态理解 · Communication
+
+**一句话说给机器听，和指着实物说，有什么差别？**
+
+语言结构把词连成事件，听觉还原谁在何时说了什么，视觉和其他信号帮助确认指代。同一句指令换一种输入，提供的证据和新引入的误差都会变化。
+
+> **例子**　“就是那一把。”仅看文字几乎无从回答。听见说话者改口，看到手指从左往右移动，才可能找对工具。
+
+**进展**　共享空间可以连接图像、声音和文字，流式交互还要求按到达顺序更新理解。双图测试能揭示只靠常见搭配猜答案的倾向。
+
+**编者判断**　保留通道各自的时间线。若画面已经切走、声音还在说上一件事，强行对齐很容易制造不存在的关系。
+
+**展望　2027–28**　若未来的多模态助手真能处理改口，把指向、说话人和音画先后分别打乱，应看到可解释的正确率变化。
+
+**资料**　[912](#ref-penn) · [920](#ref-spectra) · [928](#ref-eend) · [932](#ref-bind) · [941](#ref-mcbench) · [530](#ref-olive)
+
+<a id="chapter-linguistics"></a>
+
+### 54　从语法到语义与翻译
+
+**翻译一句话之前，机器得先弄懂哪些关系？**
+
+语言研究把同一句话拆成多个问题。词怎样组合，谁对谁做了什么，代词回指谁，哪些结论能从原文推出。统计翻译再问，另一种语言通常怎样表达这种关系。
+
+> **例子**　“小梅把在车上捡到的书还给了小张。她赶上了末班车。”前一句能分析归还关系，后一句的“她”仍有多种可能。
+
+**进展**　多语模型扩大了共享表示的范围。树库、指代和推断任务仍能指出一份流畅译文究竟改动了哪个角色或条件。
+
+**编者判断**　我会先改一个代词、一个否定或一处数量，再对照译文。罕见词测词汇储备，最小改动更能测关系。
+
+**展望　2027–28**　若模型能稳定保留篇章指代，长文分段前后，人物互换错误应下降，在省略主语的语言中尤其值得检查。
+
+**资料**　[910](#ref-chomsky) · [912](#ref-penn) · [915](#ref-coref) · [917](#ref-smt) · [264](#ref-nllb) · [011](#ref-slp)
+
+[把句子变成结构](#part-linguistics-1)　·　[从词义走向篇章](#part-linguistics-2)　·　[两个语言系统怎么对接](#part-linguistics-3)
+
+<a id="part-linguistics-1"></a>
+
+#### 54.01　把句子变成结构
+
+**“看见拿伞的朋友”中，谁拿着伞？**
+
+文法规定成分如何组成更大的结构。解析器寻找符合规则的树，并复用已经分析过的片段。标注语料让不同解析方法可以在同一批歧义上接受检验。
+
+> **例子**　“我用望远镜看见山上的人”里，望远镜是工具。换成“我看见拿望远镜的人”，工具跟着人走，单看词表难以发现变化。
+
+**进展**　现代语言处理教材并列成分分析、依存分析和神经表示。树结构仍可用来诊断长距离修饰错误。
+
+**编者判断**　保留两个读法往往比急着选一个更有帮助。语境缺失时，机器应指出歧义落在哪里。
+
+**展望　2027–28**　若结构监督能帮到长句，插入额外修饰语后，主谓搭配和否定范围的正确率应更稳定。
+
+**资料**　[910](#ref-chomsky) · [911](#ref-chartparser) · [912](#ref-penn) · [913](#ref-dep) · [011](#ref-slp)
+
+[短语结构与形式文法](#node-cfgsyntax)　·　[图表句法分析](#node-earley)　·　[树库与结构标注](#node-treebank)　·　[依存句法](#node-dependency)
+
+<a id="node-cfgsyntax"></a>
+
+##### № 721　短语结构与形式文法
+
+**1956**　·　Context-free grammar CFG Chomsky 生成语法　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/cfgsyntax)
+
+**只写有限条规则，怎样描述可以不断变长的句子？**
+
+用非终结符代表短语类别，产生式规定怎样展开成词或更小的成分。当一个类别可以间接展开出自己时，有限规则就能递归地表达任意多层嵌套。
+
+> **例子**　“书”可以扩成“小林买的书”，小林又能换成“你昨天见到的小林”。句子更长，修饰名词的关系却能反复使用。
+
+**边界**　文法允许生成一句话，未必说明它有道理。自然语言的远距离依赖和语用限制还要靠额外信息处理。
+
+**资料**　[910](#ref-chomsky) · [011](#ref-slp)
+
+**关联**　[图表句法分析](#node-earley) · [语法约束解码](#node-grammar)
+
+**延伸**　[领域史 · 自然语言处理](#field-language)
+
+<a id="node-earley"></a>
+
+##### № 722　图表句法分析
+
+**1970**　·　Earley parser Chart parsing Dynamic programming　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/earley)
+
+**一句话有十种读法，重合的部分得重复分析十遍吗？**
+
+图表保存某个规则从哪儿开始、已经匹配到哪儿。Earley 算法预测接下来可能出现的类别，扫描输入，并用已完成的成分推进等待它的项目，许多候选能共享计算。
+
+> **例子**　“穿蓝衣的学生”可以整体当主语，也可以成为更大短语的一部分。分析器只需登记这段文字构成名词短语的结果。
+
+**边界**　共享子问题能减轻重复工作。若要把所有可能的树逐棵列出来，输出规模本身仍可能非常大。
+
+**资料**　[911](#ref-chartparser) · [011](#ref-slp)
+
+**关联**　[短语结构与形式文法](#node-cfgsyntax) · [树库与结构标注](#node-treebank)
+
+**延伸**　[领域史 · 自然语言处理](#field-language)
+
+<a id="node-treebank"></a>
+
+##### № 723　树库与结构标注
+
+**1993**　·　Penn Treebank Constituency POS tagging 词性标注　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/treebank)
+
+**怎样判断两台机器给一句话画的树谁更可信？**
+
+树库给实际句子附上词性和句法结构，并用统一规范处理省略、并列和短语边界。学习器从其中估计结构偏好，评测者用留出句子比较预测与人工标记。
+
+> **例子**　同一句“老李和妹妹的朋友来了”有不同分组。标注团队先约定怎样参考上下文，再记录选定的成分边界供模型练习。
+
+**边界**　标注遵循具体理论和语料来源。新闻英语上的边界习惯未必适合口语、方言或省略很多的聊天记录。
+
+**资料**　[912](#ref-penn)
+
+**关联**　[图表句法分析](#node-earley) · [依存句法](#node-dependency)
+
+**延伸**　[领域史 · 自然语言处理](#field-language)
+
+<a id="node-dependency"></a>
+
+##### № 724　依存句法
+
+**2005**　·　Dependency parsing Head Dependent 中心词　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dependency)
+
+**怎样快速找到“交给”这个动作连接了谁？**
+
+依存树让词与词之间通过带方向的关系相连。解析器为词选择中心词并标出关系，使主语、宾语和修饰语能跨越中间插入的长成分保持直接连接。
+
+> **例子**　“店员把刚从楼下仓库送来的包裹交给小周。”把长修饰语折起来，仍可以沿核心关系找到店员、包裹和小周。
+
+**边界**　句法关系与事件角色不总重合。被动句的主语可能是承受者，跨语言的标注体系也不完全相同。
+
+**资料**　[913](#ref-dep) · [011](#ref-slp)
+
+**关联**　[树库与结构标注](#node-treebank) · [语义角色标注](#node-srl)
+
+**延伸**　[领域史 · 自然语言处理](#field-language)
+
+<a id="part-linguistics-2"></a>
+
+#### 54.02　从词义走向篇章
+
+**把每个词都翻对了，整段话为什么还会错？**
+
+词义消歧要挑出当前词义，语义角色确定事件中的参与者，指代消解跨句跟踪对象。推断任务继续追问重写后的句子有没有超出原文。
+
+> **例子**　“行长走进银行，把钥匙递给老陈，嘱咐他关门。”读者需要同时确定“行”的含义、钥匙的去向和关门的人。
+
+**进展**　语义推断常被拿来检查生成回答与证据是否一致。对人物、时间和数字的细小改动仍需要专门核验。
+
+**编者判断**　高频实体很容易让人误把熟悉感当成正确性。换成无意义的人名再测一次，可以暴露不少捷径。
+
+**展望　2027–28**　若跨句记忆确实可靠，把名字换成低频代号并拉远两次出现的距离，角色互换率应不再急升。
+
+**资料**　[876](#ref-wordnet) · [914](#ref-semrole) · [915](#ref-coref) · [916](#ref-nli) · [685](#ref-sem)
+
+[词义网络与消歧](#node-wordsense)　·　[语义角色标注](#node-srl)　·　[共指消解](#node-coref)　·　[自然语言推断](#node-nli)
+
+<a id="node-wordsense"></a>
+
+##### № 725　词义网络与消歧
+
+**1995**　·　WordNet Synset Word sense disambiguation WSD　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/wordsense)
+
+**“鼠标”和“老鼠”在英文里为什么可能只剩一个词？**
+
+词义资源把特定含义下近义的词组织到同一组，用上下位等关系连接不同组。消歧时结合周围词和场景，在候选义项中选择与上下文最相符的一项。
+
+> **例子**　英文里看到 mouse，前面有“点击”和“屏幕”时多半是设备。若后面接着“钻进洞里”，同一个拼写就落入动物义项。
+
+**边界**　词典怎样划分含义是一种编辑选择。新义、双关和跨语言的词义边界可能根本没有一一对应项。
+
+**资料**　[876](#ref-wordnet) · [011](#ref-slp)
+
+**关联**　[语义网络](#node-semnet) · [上下文化词表示](#node-elmo)
+
+**延伸**　[领域史 · 自然语言处理](#field-language)
+
+<a id="node-srl"></a>
+
+##### № 726　语义角色标注
+
+**2002**　·　Semantic role labeling SRL 谓词论元　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/srl)
+
+**“快递员送来了书”和“书被快递员送来”在说同一件事吗？**
+
+先找触发事件的谓词，再按角色体系标明谁执行、什么被移动、目的地在哪里等。不同语序或主动被动的句子，可以映射到相近的事件结构。
+
+> **例子**　“小陈把钥匙借给小周”改成“小周从小陈那里借了钥匙”，表面主语换了，钥匙的移动方向却没有变化。
+
+**边界**　角色集合可能随谓词而变。多个事件共享一个省略的参与者时，仅靠单句标注难以补全背景。
+
+**资料**　[914](#ref-semrole) · [011](#ref-slp)
+
+**关联**　[依存句法](#node-dependency) · [共指消解](#node-coref)
+
+**延伸**　[领域史 · 自然语言处理](#field-language) · [交汇 · 把红杯递给我](#cross-cup)
+
+<a id="node-coref"></a>
+
+##### № 727　共指消解
+
+**2017**　·　Coreference resolution Mention clustering 指代消解　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/coref)
+
+**两段里的“小周”“她”和“新馆员”是不是同一个人？**
+
+系统在文中寻找可能指向实体的片段，给当前提及与候选先行项的配对打分，再把指向同一实体的提及合成簇。上下文越长，可供比较的候选通常越多。
+
+> **例子**　“馆员小周到了。新同事递给她一把钥匙。”若她指小周，更新门禁记录时就只应写入小周名下，不能再新建一人。
+
+**边界**　代词有时没有唯一可恢复的先行项。把模糊提及强行归到常见角色上，可能把刻板印象带进结果。
+
+**资料**　[915](#ref-coref) · [011](#ref-slp)
+
+**关联**　[语义角色标注](#node-srl) · [自然语言推断](#node-nli)
+
+**延伸**　[领域史 · 自然语言处理](#field-language)
+
+<a id="node-nli"></a>
+
+##### № 728　自然语言推断
+
+**2015**　·　NLI Entailment Contradiction Neutral SNLI　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/nli)
+
+**原文说有两个人在下棋，能推出他们是同学吗？**
+
+把前提与待查陈述配成一对，判断后者是否由前提支持、与前提矛盾，或仍有多种可能。三分类任务迫使系统区分没有证据和已有相反证据。
+
+> **例子**　前提是“所有窗都关着”。“没有开着的窗”得到支持，“有一扇窗开着”与之冲突，“外面在下雨”则缺少信息。
+
+**边界**　数据集标签含有人类常识和标注习惯。分类器说蕴含只能作为核查信号，不能充当形式证明。
+
+**资料**　[916](#ref-nli) · [011](#ref-slp)
+
+**关联**　[共指消解](#node-coref) · [通用语言理解套件](#node-glue)
+
+**延伸**　[领域史 · 自然语言处理](#field-language) · [交汇 · 机器证明了原来的题吗](#cross-proofreader)
+
+<a id="part-linguistics-3"></a>
+
+#### 54.03　两个语言系统怎么对接
+
+**一句译文流畅，需要哪几种互相独立的证据？**
+
+对齐找出原文和译文对应的部分，翻译模型给出表达候选，语言模型与重排序寻找自然的组合。神经翻译把更多步骤放入同一网络，覆盖和忠实度仍需分别测量。
+
+> **例子**　“请勿靠近站台边缘”译得再流畅，只要漏掉否定词就改变了整条提示的作用。双语词组、语序和禁止含义都要检查。
+
+**进展**　大规模多语和语音翻译把低资源语言也放入共享系统。平均质量可能掩盖具体方向上术语的遗漏。
+
+**编者判断**　同一对语言要测两个方向。若训练文本大多来自一种语言的翻译，反向表现和自然写作都值得单查。
+
+**展望　2027–28**　若共享表示能有效迁移，少量平行句适配新语言后，每千词的专名遗漏率应下降，也应单列形态错误。
+
+**资料**　[917](#ref-smt) · [918](#ref-phrasemt) · [156](#ref-bahdanau) · [264](#ref-nllb) · [524](#ref-seamless)
+
+[统计词对齐](#node-ibmalign)　·　[短语统计机器翻译](#node-phrasemt)　·　[低资源与多向翻译](#node-lowresource)
+
+<a id="node-ibmalign"></a>
+
+##### № 729　统计词对齐
+
+**1993**　·　IBM Models Statistical machine translation SMT Word alignment　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ibmalign)
+
+**只有成对的句子，怎样猜出哪个词翻成了哪个词？**
+
+把对齐看成没有标出的隐变量，估计给定词产生另一语言词的倾向。反复根据现有概率分摊对齐权重，再用这些软计数修正参数，逐步学到双语对应。
+
+> **例子**　“红船”和“蓝船”的译句都出现 boat，颜色词却在变。看过足够多组合后，共同出现的词更容易被配到一起。
+
+**边界**　词可能省略、拆分或合并，重复共现也可能只是固定搭配。对齐概率没有说明整句意思一定保真。
+
+**资料**　[917](#ref-smt)
+
+**关联**　[期望最大化](#node-em) · [短语统计机器翻译](#node-phrasemt)
+
+**延伸**　[领域史 · 自然语言处理](#field-language)
+
+<a id="node-phrasemt"></a>
+
+##### № 730　短语统计机器翻译
+
+**2003**　·　Phrase-based SMT Phrase table Moses 重排序　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/phrasemt)
+
+**为什么把几个词捆在一起翻，常比逐个替换更地道？**
+
+从已对齐的句对抽取相容的连续片段，统计片段间的翻译选择。解码器组合片段，综合翻译分数、目标语流畅度和调序代价，在大量拼法中寻找高分结果。
+
+> **例子**　把英文 take a seat 当成一个片段，可直接选“请坐”。逐词照搬成“拿一把椅子”，就把邀请听成了搬家具。
+
+**边界**　片段表很难覆盖没见过的长组合。固定词组的好译法也不足以保证跨句时态和代词保持一致。
+
+**资料**　[918](#ref-phrasemt) · [919](#ref-moses)
+
+**关联**　[统计词对齐](#node-ibmalign) · [加性注意力与软对齐](#node-bahdanau)
+
+**延伸**　[领域史 · 自然语言处理](#field-language)
+
+<a id="node-lowresource"></a>
+
+##### № 731　低资源与多向翻译
+
+**2022**　·　NLLB No Language Left Behind Multilingual MT　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/lowresource)
+
+**一对语言几乎没有平行句，能从其他语言借多少经验？**
+
+多向翻译让多组语言共享部分参数或表示，并配合语种识别、平行语料挖掘和分配训练样本等步骤。相近语言可能借用彼此的结构，但不同方向也会争夺有限容量。
+
+> **例子**　一种地方语言只有少量站内广播译文。先利用其他相近语言学到日期与地名表达，再核对本地的停靠站和礼貌说法。
+
+**边界**　语料少也意味着评测更难。自动挖出的错配、语言变体和测试句翻译腔都可能让数字失真。
+
+**资料**　[264](#ref-nllb) · [524](#ref-seamless)
+
+**关联**　[多语共享与语言迁移](#node-multilingual) · [多语种语音互译](#node-seamless)
+
+**延伸**　[领域史 · 自然语言处理](#field-language)
+
+[返回总目录](#contents)
+
+<a id="chapter-listening"></a>
+
+### 55　听觉、语音识别与说话人
+
+**把会议录音变成文字之前，耳朵做了多少件事？**
+
+声音首先是一段随时间变化的信号。识别器要处理音色和语速差异，分开同时出现的声音，再把声学线索与语言约束结合。识别内容、分清发言人和及时给出结果各有难处。
+
+> **例子**　会议室里两人同时说“可以”和“不可以”。只抄出这五个字还不够，纪要必须分清谁同意哪一项决定。
+
+**进展**　卷积与注意力结合处理局部发音和长程语境。全双工模型还要在自己说话时捕捉对方插入的纠正。
+
+**编者判断**　给转写系统验收时，我会同时报字错率、发言归属错误和改口延迟，尤其单列重叠发言片段。
+
+**展望　2027–28**　若重叠语音训练真的改善交互，多人会议中把否定词记到错误人物名下的次数应当降低。
+
+**资料**　[920](#ref-spectra) · [146](#ref-hmm) · [925](#ref-conformer) · [928](#ref-eend) · [530](#ref-olive)
+
+[把波形铺开](#part-listening-1)　·　[谁来决定下一字](#part-listening-2)　·　[房间里同时有几种声音](#part-listening-3)
+
+<a id="part-listening-1"></a>
+
+#### 55.01　把波形铺开
+
+**人说快一点，机器还能认出同一个词吗？**
+
+短时分析把变化的声音变成一列局部特征。频率轴上可以保留谱形，时间轴上则允许对应的片段伸缩，缓解语速差异。
+
+> **例子**　同一人喊“开门”，第一遍拖长了“开”，第二遍拖长了“门”。硬按第几毫秒比较，两遍可能几乎处处对不上。
+
+**进展**　以波形为输入的自监督模型可学习前端表示，显式时频特征在识别、分离和诊断中仍有用。
+
+**编者判断**　听觉错误可以先从时间和频率分辨率查起。短促的爆破音若在前端就消失，后端只剩上下文猜测。
+
+**展望　2027–28**　如果多尺度表示保留了瞬态，缩短发音间隔后，易混音节的错认率应比单一长窗更低。
+
+**资料**　[920](#ref-spectra) · [921](#ref-mfcc) · [922](#ref-dtw) · [514](#ref-wav2vec)
+
+[声谱图与短时分析](#node-spectro)　·　[梅尔频率倒谱系数](#node-mfcc)　·　[动态时间规整](#node-dtw)
+
+<a id="node-spectro"></a>
+
+##### № 732　声谱图与短时分析
+
+**1946**　·　Spectrogram STFT Short-time Fourier transform　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/spectro)
+
+**为什么要把一段声音画成许多深浅不同的小格？**
+
+把波形切成互相重叠的短窗，在每个窗口估计各频率成分的强弱，再按时间顺序拼成二维图。分析窗越长通常越能分清相近频率，事件的时刻却越模糊。
+
+> **例子**　把茶杯轻放和金属匙落桌录在一起。落匙时会有一条短促的亮带，杯子余响则可能在几个频率上延续一会儿。
+
+**边界**　只留幅度或功率的图会丢掉相位。能看出能量分布，并不等于可以唯一还原最初的声音。
+
+**资料**　[920](#ref-spectra) · [011](#ref-slp)
+
+**关联**　[梅尔频率倒谱系数](#node-mfcc) · [文字转语音与声码器](#node-tts) · [麦克风阵列与波束形成](#node-beamform)
+
+**延伸**　[领域史 · 语音与听觉](#field-audio)
+
+<a id="node-mfcc"></a>
+
+##### № 733　梅尔频率倒谱系数
+
+**1980**　·　MFCC Mel-frequency cepstral coefficients　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mfcc)
+
+**语音识别为什么常用一小串数字概括一帧声音？**
+
+按梅尔尺度布置一组重叠频带，汇总频带能量并取对数，再做离散余弦变换。保留较低阶系数能概括平滑谱包络，让模型较少追逐每一条谐波。
+
+> **例子**　不同人读“啊”，音高各异。若像看山脊外轮廓一样看频谱的整体鼓起位置，仍可能辨认出相似的元音。
+
+**边界**　丢掉的细节有时正是声调、音色或环境分类需要的信号。保留几阶应随任务和采样条件选择。
+
+**资料**　[921](#ref-mfcc) · [011](#ref-slp)
+
+**关联**　[声谱图与短时分析](#node-spectro) · [动态时间规整](#node-dtw)
+
+**延伸**　[领域史 · 语音与听觉](#field-audio)
+
+<a id="node-dtw"></a>
+
+##### № 734　动态时间规整
+
+**1978**　·　DTW Dynamic time warping 模板匹配　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dtw)
+
+**两段长短不一的读音，怎样逐段比对？**
+
+先算两段序列中各帧两两的差异，再用动态规划找一条保持次序的低代价路径。允许一帧对应多帧，就能把被拖长的局部和另一遍的短发音对齐。
+
+> **例子**　一遍“上午好”的“好”占了半秒，另一遍只有两百毫秒。规整路径可把多帧长尾对到较短的尾音，前两个音节仍然相配。
+
+**边界**　时间允许伸缩得过于自由时，不相干的声音也会被勉强配上。应说明步长限制、距离和归一化方式。
+
+**资料**　[922](#ref-dtw)
+
+**关联**　[梅尔频率倒谱系数](#node-mfcc) · [维特比解码](#node-viterbi)
+
+**延伸**　[领域史 · 语音与听觉](#field-audio)
+
+<a id="part-listening-2"></a>
+
+#### 55.02　谁来决定下一字
+
+**一句话的字序和声音时序怎样合在一起？**
+
+隐状态模型沿时间表示发音阶段，神经网络可以替换局部声学估计，端到端系统再把更多对齐工作纳入共同训练。即使少了手写接口，发音和语境的影响依然可以单测。
+
+> **例子**　广播里“到站”和“倒站”听起来很像。局部波形难以单独决定用字，前面的站名和后面的提示一起缩小选择。
+
+**进展**　Conformer 把局部卷积与注意力并用，流式识别还要限制系统可以偷看多少未来声音。
+
+**编者判断**　只按整段最终文字评分，会忽略系统先把名字写错、十秒后才改回来的代价。
+
+**展望　2027–28**　若模型更擅长利用有限右侧语境，在固定可等待时长下，首版转写和最终转写之间的改动应减少。
+
+**资料**　[146](#ref-hmm) · [923](#ref-dnnasr) · [924](#ref-deepspeech) · [925](#ref-conformer)
+
+[混合式声学模型](#node-hybridasr)　·　[端到端语音转写](#node-deepspeech)　·　[卷积增强的语音编码器](#node-conformer)
+
+<a id="node-hybridasr"></a>
+
+##### № 735　混合式声学模型
+
+**2012**　·　GMM-HMM DNN-HMM Acoustic model 语音识别　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/hybridasr)
+
+**为什么早期深度语音识别还保留隐马尔可夫模型？**
+
+传统混合高斯模型估计声学特征与发音状态的匹配。神经网络可以学习更复杂的特征到状态后验的映射，再经先验校正等处理接回时序解码器，沿用词典和语言模型。
+
+> **例子**　像换了听写小组里负责辨音的人，检查音节能否拼成词、这些词能否连成句的同事还在原位。
+
+**边界**　图中年份标出神经混合系统的总结。声学分数与语言分数如何缩放，会改变专名和生僻词的识别结果。
+
+**资料**　[923](#ref-dnnasr) · [146](#ref-hmm)
+
+**关联**　[隐马尔可夫模型](#node-hmm) · [端到端语音转写](#node-deepspeech)
+
+**延伸**　[领域史 · 语音与听觉](#field-audio)
+
+<a id="node-deepspeech"></a>
+
+##### № 736　端到端语音转写
+
+**2014**　·　Deep Speech End-to-end ASR CTC decoding　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/deepspeech)
+
+**只给录音和整句转写，怎样训练出逐步读字的系统？**
+
+Deep Speech 让神经网络从声学输入预测字符分布，用连接时序分类目标合并多种音字对齐路径。解码时还可接入独立语言模型，给更通顺的候选补充分数。
+
+> **例子**　录音员只需记下“开会了”，无须把每个字开始的毫秒写清。训练时不同停顿和拖音方式都可以解释同一份文本。
+
+**边界**　端到端是训练接口的描述。实际识别质量仍会受外部语料、搜索宽度和录音设备影响。
+
+**资料**　[924](#ref-deepspeech) · [154](#ref-ctc)
+
+**关联**　[混合式声学模型](#node-hybridasr) · [连接时序分类](#node-ctc) · [卷积增强的语音编码器](#node-conformer)
+
+**延伸**　[领域史 · 语音与听觉](#field-audio) · [“好”和“好好”](#lab-ctc-repeat)
+
+<a id="node-conformer"></a>
+
+##### № 737　卷积增强的语音编码器
+
+**2020**　·　Conformer Convolution-augmented Transformer　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/conformer)
+
+**语音网络为什么既要看邻帧，又要看远处的词？**
+
+Conformer 在同一编码块里安排自注意力、卷积和前馈变换。卷积擅长捕捉短时间的局部变化，注意力让较远位置交换信息，共同描述一段语音。
+
+> **例子**　区分短促辅音需要附近几帧，分辨后文说的是“公式”还是“公事”可能要回想开头在讲数学还是办公室。
+
+**边界**　标准的全段注意力能看到未来帧。实时字幕要另设分块或缓存策略，并把由此产生的等待计入延迟。
+
+**资料**　[925](#ref-conformer)
+
+**关联**　[端到端语音转写](#node-deepspeech) · [流式转导器](#node-rnnt)
+
+**延伸**　[领域史 · 语音与听觉](#field-audio) · [“好”和“好好”](#lab-ctc-repeat)
+
+<a id="part-listening-3"></a>
+
+#### 55.03　房间里同时有几种声音
+
+**开会时两个人抢话，怎样保住两份意见？**
+
+多支麦克风可根据声源方向增强某一路，单路录音也能学习把时频成分分组。说话人分段关心谁在什么时候发声，输出可以是一组重叠区间。
+
+> **例子**　两位嘉宾一起开口。一张时间表能记录两人都在说话，若想分别回放每个人说的句子，还要恢复各自的声音。
+
+**进展**　端到端说话人分段可为一帧给出多个活动标签。视听系统还可以用嘴部运动帮助关联画面中的发言者。
+
+**编者判断**　回放时先把文字盖住，听听分离后是否缺了一段。完整流畅的字幕可能已经把另一位发言者整个删掉。
+
+**展望　2027–28**　若融合画面能帮忙，在镜头只覆盖部分发言人的测试中，系统也应保留画外声音，不把它硬配给入镜者。
+
+**资料**　[926](#ref-beamform) · [927](#ref-deepcluster) · [928](#ref-eend) · [516](#ref-avlm)
+
+[麦克风阵列与波束形成](#node-beamform)　·　[声源分离与深度聚类](#node-separation)　·　[说话人分段与重叠检测](#node-diarization)
+
+<a id="node-beamform"></a>
+
+##### № 738　麦克风阵列与波束形成
+
+**1969**　·　Beamforming Spatial filtering MVDR　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/beamform)
+
+**几支普通麦克风怎么“朝向”一位说话人？**
+
+声音到达不同麦克风的时刻和相位有细微差别。按目标方向补偿差别后再加权合成，可让目标信号互相增强。自适应方法还会在保留目标响应的条件下降低干扰功率。
+
+> **例子**　讲台前排着三支话筒。把老师声音到达得较早的那一路稍稍延后，三路叠加时老师更清楚，侧面的交谈较难同时对齐。
+
+**边界**　反射声、移动声源和阵列误差会破坏方向估计。这里的年份对应自适应空间谱估计的一项代表工作。
+
+**资料**　[926](#ref-beamform) · [011](#ref-slp)
+
+**关联**　[声谱图与短时分析](#node-spectro) · [声源分离与深度聚类](#node-separation)
+
+**延伸**　[领域史 · 语音与听觉](#field-audio)
+
+<a id="node-separation"></a>
+
+##### № 739　声源分离与深度聚类
+
+**2015**　·　Source separation Deep clustering 时频掩码　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/separation)
+
+**只有一支麦克风，怎样把叠在一起的两句话拆开？**
+
+深度聚类为时频单元学习向量，让属于同一声源的单元彼此接近。把向量分簇后生成掩码，从混合记录里估计各路信号，训练时可以不固定说话人的编号。
+
+> **例子**　两人同时读报，一人低沉、一人清亮。系统把许多可能同源的声音片段归成一组，像把叠在一起的两种笔迹分色。
+
+**边界**　同一时频格里可能同时含有两人的能量，硬掩码会损失细节。未见过的噪声也可能被当成新说话人。
+
+**资料**　[927](#ref-deepcluster)
+
+**关联**　[麦克风阵列与波束形成](#node-beamform) · [说话人分段与重叠检测](#node-diarization)
+
+**延伸**　[领域史 · 语音与听觉](#field-audio)
+
+<a id="node-diarization"></a>
+
+##### № 740　说话人分段与重叠检测
+
+**2019**　·　Speaker diarization EEND Who spoke when　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/diarization)
+
+**会议纪要里的甲、乙标签是怎样贴上去的？**
+
+说话人分段给每段时间标出活跃的说话人。端到端方法可把每帧作为多标签问题，训练时允许预测编号与参考编号整体置换，从而表达发言重叠。
+
+> **例子**　甲说到一半，乙插了一句“对”，甲没停。时间轴上同一秒可以亮起甲乙两行，不必硬切成先后两块。
+
+**边界**　匿名标签不会自动告诉你哪位叫王老师。长会议要跨段保持同一编号，评测还需说明是否把重叠算入。
+
+**资料**　[928](#ref-eend)
+
+**关联**　[声源分离与深度聚类](#node-separation) · [视听全双工与话轮管理](#node-duplex) · [视听冲突与麦格克效应](#node-mcgurk)
+
+**延伸**　[领域史 · 语音与听觉](#field-audio) · [交汇 · 别把“不”翻译晚了](#cross-meeting)
+
+[返回总目录](#contents)
+
+<a id="chapter-fusion"></a>
+
+### 56　跨感官学习与组合理解
+
+**机器是真的把两种线索合在了一起，还是只靠其中一种猜中了？**
+
+对齐寻找对应的观测，融合决定各路信息在哪里相遇，组合推理还要辨认谁在做什么。三个问题可以用非常相似的模型来研究，却要用不同的实验区分。
+
+> **例子**　给一段无声的敲门画面和另一段关窗录音。若模型只因画里有门就说听见敲门声，说明它可能没核对两路信号。
+
+**进展**　从共享向量空间到原生多模态模型，接口正在变化。成对反例和遮掉一路输入的实验仍可用来辨认实际贡献。
+
+**编者判断**　我最信任只换掉一条证据、正确答案随之改变的成对测试。两道都答对，才可能排除一些最省力的猜法。
+
+**展望　2027–28**　若多模态系统开始可靠地识别冲突，在音画不同步或画外有人说话时，主动声明不确定的比例应上升。
+
+**资料**　[929](#ref-cca) · [931](#ref-visualspeech) · [930](#ref-multidb) · [941](#ref-mcbench) · [932](#ref-bind) · [478](#ref-embed2)
+
+[感觉之间如何对齐](#part-fusion-1)　·　[让信息在计算中相遇](#part-fusion-2)　·　[把语言捷径逼出来](#part-fusion-3)
+
+<a id="part-fusion-1"></a>
+
+#### 56.01　感觉之间如何对齐
+
+**文字、嘴形和声音需要共享同一个时钟吗？**
+
+同时出现、统计相关和语义相配是三种不同关系。成对观测可以帮助找出共同变化的方向，时间错位和冲突实验则暴露模型依赖的线索。
+
+> **例子**　列车到站，画面中的门先开，广播稍后响。它们属于一次事件，开门那一帧却未必有广播。
+
+**进展**　ImageBind 借图像把多类信号接到同一空间，音视频自监督学习也使用局部同步关系。
+
+**编者判断**　先决定要核对整段事件、具体物体还是某一帧。整段检索成功无法保证逐帧对齐正确。
+
+**展望　2027–28**　若时间对齐真的精细，把声轨平移几百毫秒就应使同步判断下降，同时不影响大类场景检索。
+
+**资料**　[929](#ref-cca) · [931](#ref-visualspeech) · [932](#ref-bind) · [516](#ref-avlm)
+
+[典型相关分析](#node-cca)　·　[视听冲突与麦格克效应](#node-mcgurk)　·　[以图像为中介的跨模态绑定](#node-imagebind)
+
+<a id="node-cca"></a>
+
+##### № 741　典型相关分析
+
+**1936**　·　CCA Canonical correlation analysis Hotelling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/cca)
+
+**两台仪器用不同单位记录同一批事物，怎样找共同变化？**
+
+在两套配对变量中分别寻找线性组合，让两个投影的相关系数尽可能高。继续寻找受约束的其他方向，就能概括两组数据共享的一部分变化。
+
+> **例子**　每次列车进站都记录画面亮度、车身面积和几档声音能量。车身靠近时，某些图像组合和低频声强会一起改变。
+
+**边界**　相关方向可能只学到共同背景。若两台仪器都随室温漂移，投影很准也未必刻画了列车。
+
+**资料**　[929](#ref-cca) · [930](#ref-multidb)
+
+**关联**　[对比式图文预训练](#node-clip) · [以图像为中介的跨模态绑定](#node-imagebind)
+
+**延伸**　[领域史 · 多模态学习](#field-multimodal) · [领域史 · 数学、信息与计算](#field-math)
+
+<a id="node-mcgurk"></a>
+
+##### № 742　视听冲突与麦格克效应
+
+**1976**　·　McGurk effect Audiovisual speech 跨感官错觉　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mcgurk)
+
+**同一段发音，为什么换个口型可能听成另一个音？**
+
+人的语音知觉会整合听觉和视觉信息。在特定音节配对中，听到的声音与看到的口型相冲突，部分听者会报告一种融合后的第三种音。冲突由此成为研究通道贡献的方法。
+
+> **例子**　播放某人发出一个辅音的录音，画面却换成他发另一个辅音。闭眼再听同一段，有些人会说自己听到的音变了。
+
+**边界**　这个效应有个体、语言和刺激差异。观察到机器受口型影响，还不能断言它和人使用了相同的机制。
+
+**资料**　[931](#ref-visualspeech) · [516](#ref-avlm)
+
+**关联**　[聚类伪标签与视听表示](#node-hubert) · [说话人分段与重叠检测](#node-diarization)
+
+**延伸**　[领域史 · 语音与听觉](#field-audio) · [领域史 · 多模态学习](#field-multimodal) · [领域史 · 认知、人机协作与治理](#field-people)
+
+<a id="node-imagebind"></a>
+
+##### № 743　以图像为中介的跨模态绑定
+
+**2023**　·　ImageBind Joint embedding 六模态表征　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/imagebind)
+
+**没直接配对过文字和声音，怎么用一句话寻找海浪声？**
+
+ImageBind 以图像相关的配对数据连接文本、声音、深度、热成像和惯性信号等表示。多个编码器向共同的图像空间靠拢，由此可能产生未直接配对的跨模态检索能力。
+
+> **例子**　“拍岸的海浪”接近一张海边照片，浪声也与相似画面配对。两个入口有机会借图像找到彼此，不必逐句给录音命名。
+
+**边界**　共同的图像锚点可能偏爱可见物。节奏细节、画外声音和相似外观下的不同触感可能难以区分。
+
+**资料**　[932](#ref-bind)
+
+**关联**　[典型相关分析](#node-cca) · [跨模态向量检索](#node-multiencode)
+
+**延伸**　[领域史 · 语音与听觉](#field-audio) · [领域史 · 多模态学习](#field-multimodal)
+
+<a id="part-fusion-2"></a>
+
+#### 56.02　让信息在计算中相遇
+
+**生成“右手拿着红伞”时，文字该读图片哪一块？**
+
+描述生成可以逐词重选区域，潜变量接口可以用少量查询浓缩长输入，开放词汇检测再让词组与局部候选比较。信息在哪一层交互会限制之后能找回的细节。
+
+> **例子**　请导游介绍一幅长卷。有人看着原画逐处讲解，有人先抄十条要点再合上画，还有人只按提问指出桥在哪儿。
+
+**进展**　视觉语言模型可把更多局部块带入上下文，也可把开放词汇定位交给专门模型，二者在精细指代上值得对读。
+
+**编者判断**　用指代错误来衡量压缩损失。若总是漏掉最小的那把伞，先检查它是否还在接口提供的信息中。
+
+**展望　2027–28**　随着查询容量可以按需分配，细节问题应分到更多局部计算。可比较小目标指代准确率与实际读取块数。
+
+**资料**　[933](#ref-attentionvqa) · [934](#ref-perceiver) · [937](#ref-grounddino) · [486](#ref-qvl2)
+
+[看图描述与视觉注意力](#node-showattend)　·　[潜变量查询与信息瓶颈](#node-perceiver)　·　[开放词汇检测与短语定位](#node-opendet)
+
+<a id="node-showattend"></a>
+
+##### № 744　看图描述与视觉注意力
+
+**2015**　·　Show, Attend and Tell Image captioning 视觉注意力　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/showattend)
+
+**图片没有固定阅读顺序，机器怎样一边看一边写？**
+
+视觉网络把图像变成一组局部特征，描述生成器根据已经写出的内容，计算下一步应从哪些区域读取信息。软注意力把多个区域加权，硬选择则可抽取特定区域。
+
+> **例子**　写“孩子在放风筝”，生成“孩子”时可能多读地面的人影，生成“风筝”时再转向天空，像解说员移动视线。
+
+**边界**　看起来合理的热图不能独立证明某处导致了输出。遮住对应区域后，还要看词语是否真的改变。
+
+**资料**　[933](#ref-attentionvqa)
+
+**关联**　[加性注意力与软对齐](#node-bahdanau) · [注意力权重与解释边界](#node-attnexp) · [视觉问答与成对换图](#node-vqa)
+
+**延伸**　[领域史 · 多模态学习](#field-multimodal)
+
+<a id="node-perceiver"></a>
+
+##### № 745　潜变量查询与信息瓶颈
+
+**2021**　·　Perceiver Cross-attention Latent array　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/perceiver)
+
+**面对几十万个输入点，怎样减少它们两两交换信息的开销？**
+
+Perceiver 用较短的潜变量数组查询长输入，把许多轮内部计算放在潜变量之间。还可再次读取原输入，逐轮补充信息。读入开销取决于输入长度和潜变量数的乘积。
+
+> **例子**　翻一柜底片，先请几十位编辑各自挑一类证据，编辑间交换发现后再回去寻找遗漏，避免逐张底片互相比较。
+
+**边界**　固定容量会形成瓶颈。若每个角落都有关键小字，只增加编辑之间的讨论轮数未必找得回来。
+
+**资料**　[934](#ref-perceiver) · [479](#ref-flamingo)
+
+**关联**　[交错图文与门控跨注意力](#node-flamingo) · [查询变换器](#node-qformer)
+
+**延伸**　[领域史 · 多模态学习](#field-multimodal)
+
+<a id="node-opendet"></a>
+
+##### № 746　开放词汇检测与短语定位
+
+**2021**　·　Open-vocabulary detection GLIP OWL-ViT Grounding DINO　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/opendet)
+
+**训练标签里没有“折叠凳”，还能在照片上圈出它吗？**
+
+把类别换成可编码的词或短语，学习局部候选与文字表示的对应。有的方法把检测重新表述成短语定位，有的方法用图文预训练初始化检测器，再结合区域监督。
+
+> **例子**　在杂物间照片里输入“蓝色折叠凳”，模型给出几个框和各自分数。把“蓝色”换成“黄色”，可以检查它有没有把颜色绑定到同一个物体。
+
+**边界**　开放词汇表示输入不被固定标签表锁死。模型依然受预训练覆盖和标注质量影响，低分也不能证明物体不存在。
+
+**资料**　[935](#ref-glip) · [936](#ref-owlvit) · [937](#ref-grounddino)
+
+**关联**　[视觉定位与指代表达](#node-ground) · [物体检测](#node-detect) · [集合预测与二分匹配](#node-detr)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 多模态学习](#field-multimodal) · [领域史 · 具身智能与机器人](#field-embodied) · [交汇 · 把红杯递给我](#cross-cup) · [交汇 · 只把这把伞换成黄色](#cross-umbrella) · [偏五格算不算找对](#lab-overlap-box)
+
+<a id="part-fusion-3"></a>
+
+#### 56.03　把语言捷径逼出来
+
+**只看问题也能答对的题，测到了多少视觉理解？**
+
+自然照片问答有丰富背景，也容易形成答案偏好。成对换图、可控合成场景和词序对照分别改变一类线索，使读者能追查某种看似聪明的答法。
+
+> **例子**　“香蕉是什么颜色”在大多数照片里都可以猜黄。给同一句问题配一张青香蕉照片，再查两张是否都答对，难度马上改变。
+
+**进展**　组合对照可以和真实场景定位一起使用。答题、框选、证据替换和不确定时停下给出不同层面的证据。
+
+**编者判断**　先报告整对通过率，再看单题平均值。每一对只会猜中一张的系统，在后一张表里容易显得过分乐观。
+
+**展望　2027–28**　若进步来自更可靠的属性绑定，保持名词和颜色的频次不变、只交换对象后，整对通过率应继续提高。
+
+**资料**　[938](#ref-vqadata) · [939](#ref-vqa2) · [940](#ref-clevr) · [941](#ref-mcbench)
+
+[视觉问答与成对换图](#node-vqa)　·　[可控场景与组合推理](#node-clevr)　·　[双图双句组合测试](#node-winoground)
+
+<a id="node-vqa"></a>
+
+##### № 747　视觉问答与成对换图
+
+**2015**　·　VQA VQA v2 Complementary pairs Language priors　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/vqa)
+
+**问题完全相同，换张照片会不会让答案跟着变？**
+
+视觉问答要求依据图像回答自然语言问题。VQA v2 为相同问题寻找相近但答案不同的图像，削弱仅靠问题措辞猜测常见答案的优势。
+
+> **例子**　同样问“车门开着吗”，第一张是乘客正要上车，第二张是驶离车站。两张都回答“开着”会在其中一张露出问题。
+
+**边界**　人类答案可能使用不同词语，图像之间也可能有多处差别。对照能压低部分偏见，却无法排除所有捷径。
+
+**资料**　[938](#ref-vqadata) · [939](#ref-vqa2)
+
+**关联**　[看图描述与视觉注意力](#node-showattend) · [可控场景与组合推理](#node-clevr)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 多模态学习](#field-multimodal) · [领域史 · 评测、解释与验证](#field-evaluation) · [究竟是谁追谁](#lab-paired-images)
+
+<a id="node-clevr"></a>
+
+##### № 748　可控场景与组合推理
+
+**2016**　·　CLEVR Visual reasoning Functional programs　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/clevr)
+
+**能不能把“没看清”和“数错了”拆成两道题？**
+
+CLEVR 用有结构记录的合成场景生成问题。颜色筛选、空间关系、计数和属性比较可组成操作序列，研究者能按组合深度和步骤类型检查失误。
+
+> **例子**　先找最大的红球，再找它左侧的蓝色立方体，最后数一共有几个。把最后一步改成判断是否存在，就能分开查定位和计数。
+
+**边界**　几何体世界减少了背景干扰。相同操作在真实桌面会遇到遮挡、反光和不规则边界，难度并不相同。
+
+**资料**　[940](#ref-clevr)
+
+**关联**　[视觉问答与成对换图](#node-vqa) · [双图双句组合测试](#node-winoground)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 多模态学习](#field-multimodal) · [领域史 · 评测、解释与验证](#field-evaluation) · [究竟是谁追谁](#lab-paired-images)
+
+<a id="node-winoground"></a>
+
+##### № 749　双图双句组合测试
+
+**2022**　·　Winoground Compositionality Text image group score　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/winoground)
+
+**模型认识所有物体，能分清谁在追谁吗？**
+
+每组给出两张图和两句用词相同、组合关系不同的描述。分别以图找句、以句找图，检查正确配对是否同时胜过错误配对。整组指标要求两个方向都满足。
+
+> **例子**　一图是狗追男孩，一图是男孩追狗。两句都含“狗”“追”“男孩”，把这一袋词和两幅图匹配还不够。
+
+**边界**　整组判定很严格。低分可能来自细小视觉差别、常识或描述歧义，不能只凭结果定位到语法模块。
+
+**资料**　[941](#ref-mcbench)
+
+**关联**　[可控场景与组合推理](#node-clevr) · [对比式图文预训练](#node-clip)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 多模态学习](#field-multimodal) · [领域史 · 评测、解释与验证](#field-evaluation) · [究竟是谁追谁](#lab-paired-images)
+
+[返回总目录](#contents)
+
+<a id="volume-visual"></a>
+
+## 卷 12　视觉、图像生成与时空几何 · Vision
+
+**一台相机看到的画面，能告诉机器多少关于世界的事？**
+
+视觉识别从像素寻找物体，图像合成从条件重建外观，视频研究对象怎样变化，多视几何追问不同画面能否对应同一片空间。它们在同一张照片上寻找不同答案。
+
+> **例子**　给一张自行车照片，识别器圈出轮子，修图器补上遮住的辐条。要问转得多快需要连续观测，要量轮径还需尺度依据。
+
+**进展**　稠密自监督特征、视频跟踪和前向几何预测让多种任务可以共享视觉表示。生成视频的物理一致性则有独立测试。
+
+**编者判断**　每张图最好标清观测、推断和生成各占哪些部分。图像看起来连续，可能只是先验补齐了没有观察到的背面。
+
+**展望　2027–28**　若跨视图系统更可靠，它生成的新视角应该经得住补拍。可留出真实机位，同时检查颜色、边缘和三维位置误差。
+
+**资料**　[942](#ref-earlyvision) · [947](#ref-sift) · [138](#ref-dino3) · [971](#ref-cotrack) · [990](#ref-vggt) · [980](#ref-physicsbench)
+
+<a id="chapter-sight"></a>
+
+### 57　计算机视觉与物体识别
+
+**一台相机已经记录了颜色，机器还需要看懂什么？**
+
+亮暗变化可以勾出边缘，局部形状可以认出相同区域，物体识别还需把许多区域组成对象，判断它们的类别和位置。早期方法把这些要求直接写进特征，学习方法则借数据寻找表示。
+
+> **例子**　街景里一条白线可能是斑马线，也可能是反光。认出行人、分清谁站在路口、数出几把伞，要求图像提供不同粒度的证据。
+
+**进展**　自监督视觉主干可以为分割、检索和定位提供空间特征。开放词汇检测还把可找的对象交给自然语言描述。
+
+**编者判断**　分辨视觉技术先问输出在哪里。一个类别、一个框、一片掩码和一组匹配点各自抹去了不同信息。
+
+**展望　2027–28**　若通用视觉表示能减少专门标注，换到夜间场景后，达到相同小目标召回率需要的新框数量应减少。
+
+**资料**　[942](#ref-earlyvision) · [944](#ref-canny) · [947](#ref-sift) · [949](#ref-cocovis) · [138](#ref-dino3) · [937](#ref-grounddino)
+
+[从区域到轮廓](#part-sight-1)　·　[把手工特征装进识别器](#part-sight-2)　·　[从框到集合和掩码](#part-sight-3)
+
+<a id="part-sight-1"></a>
+
+#### 57.01　从区域到轮廓
+
+**纸上的一条线，为什么会在机器眼里断成好几节？**
+
+判断对象边界要抑制噪声、定位局部变化，还得把被遮挡的片段组织起来。区域划分、边缘检测和参数投票给出了三种互补的视角。
+
+> **例子**　书放在方格桌布上。桌布的花纹会产生大量边缘，书脊反而可能被一只手挡住。连起共线的痕迹有助于恢复方向。
+
+**进展**　分割模型可把点或框当成提示。边界精度仍然会受到输入尺度、低对比度和遮挡的限制。
+
+**编者判断**　看一张分割图时，应单列细线和边界附近的误差。占画面很少的车轮辐条，可能决定抠图能否使用。
+
+**展望　2027–28**　若提示能补足局部不确定性，在物体边界加同样数量的点，应比在内部加点更能修正细长结构。
+
+**资料**　[942](#ref-earlyvision) · [945](#ref-marr) · [943](#ref-hough) · [944](#ref-canny) · [131](#ref-sam)
+
+[图像区域与早期视觉计划](#node-summer)　·　[霍夫变换与形状投票](#node-hough)　·　[多尺度边缘与细化](#node-canny)
+
+<a id="node-summer"></a>
+
+##### № 750　图像区域与早期视觉计划
+
+**1966**　·　MIT Summer Vision Project 视觉分组 1966　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/summer)
+
+**怎样把一幅灰度记录拆成可能的物体和背景？**
+
+MIT 的暑期视觉计划把图像分析分成多个可协作的子问题。计划先尝试划分可能的物体、背景和暂时难以解释的区域，给随后的识别提供可处理的结构。
+
+> **例子**　桌上一张白纸压着深色书。先把灰度相近、空间相连的区域聚在一起，再判断那些轮廓是否组成一张纸和一本书。
+
+**边界**　计划书写的是研究目标和分工。它不能用作系统已经完成、或一个暑假已经解决视觉问题的证据。
+
+**资料**　[942](#ref-earlyvision)
+
+**关联**　[多尺度边缘与细化](#node-canny) · [语义分割与 U-Net](#node-unet)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision)
+
+<a id="node-hough"></a>
+
+##### № 751　霍夫变换与形状投票
+
+**1972**　·　Hough transform Line detection 参数空间　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/hough)
+
+**几段断开的白线，怎样判断它们属于同一条车道线？**
+
+把一条直线写成方向和到原点的有向距离。每个边缘点给所有可能穿过它的直线投票，很多点共同支持的参数就形成峰值，即使中间缺了一段也能检测。
+
+> **例子**　把路面上三段粉笔痕各挑出若干点，问每一点有哪些直尺摆法能通过。最常被提出的摆法就是一条候选直线。
+
+**边界**　量化太粗会把相近的平行线合并，太细则会把票数摊散。得票高也无法说明线条的实际用途。
+
+**资料**　[943](#ref-hough)
+
+**关联**　[多尺度边缘与细化](#node-canny) · [尺度不变的局部描述](#node-sift)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision)
+
+<a id="node-canny"></a>
+
+##### № 752　多尺度边缘与细化
+
+**1986**　·　Canny edge detector Gradient Non-maximum suppression　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/canny)
+
+**如何让物体边缘尽量细，又少把噪点连成线？**
+
+先平滑图像，再估计亮度梯度。沿梯度方向只留下局部峰值，把宽带压成细边。双阈值策略优先保留强响应，再接纳与强边相连的弱响应。
+
+> **例子**　铅笔画圆时有一段用力很轻。只留深色痕迹会断开，连带保留相邻浅痕可能补全圆，同时避开远处的浅灰污点。
+
+**边界**　纹理和阴影同样能引起亮度跃迁。平滑尺度太大又会抹掉细节，输出不能直接当作语义边界。
+
+**资料**　[944](#ref-canny) · [945](#ref-marr)
+
+**关联**　[图像区域与早期视觉计划](#node-summer) · [霍夫变换与形状投票](#node-hough) · [感知机](#node-perceptron) · [贝叶斯网络与条件独立](#node-bayesnet)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [第一次读人工智能](#tour-first-ai)
+
+<a id="part-sight-2"></a>
+
+#### 57.02　把手工特征装进识别器
+
+**相机一转，怎样还能认出同一个招牌？**
+
+有的系统用大量简单特征快速排除背景，有的为稳定关键点描述周围纹理，还有的按规则网格汇总轮廓方向。选择怎样的局部不变性，决定了哪些变化容易应付。
+
+> **例子**　转一下书封面，局部角点还能对上。若只是想判断画面里有没有站立的人，统计一片区域内的轮廓方向也能提供线索。
+
+**进展**　学习型视觉特征开始同时服务分类和稠密对应。小设备上的图像配准也可以保留计算便宜的局部描述子。
+
+**编者判断**　值得比较的是同一张图换角度、光照和局部遮挡后的配对结果，尤其要报告哪些错误配对能通过几何检查。
+
+**展望　2027–28**　当通用特征用于低功耗配准，在同等能耗和相同误匹配上限下，它应该覆盖更多视角变化。
+
+**资料**　[946](#ref-violajones) · [947](#ref-sift) · [948](#ref-hog) · [1087](#ref-orbit) · [138](#ref-dino3)
+
+[积分图与级联检测](#node-cascadeface)　·　[尺度不变的局部描述](#node-sift)　·　[方向梯度直方图](#node-hog)
+
+<a id="node-cascadeface"></a>
+
+##### № 753　积分图与级联检测
+
+**2001**　·　Viola-Jones AdaBoost Haar-like features Cascade classifier　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/cascadeface)
+
+**在整张图上滑动窗口，怎样免去大多数复杂计算？**
+
+积分图预先累加矩形区域的像素值，让不同大小的亮暗差特征都能快速求出。提升方法挑选有效特征，级联分类器先用少量检查排除显然的背景，再细看剩余窗口。
+
+> **例子**　翻阅一张毕业照，先找眼部较暗、面颊较亮的粗略排列。天空和墙壁很快被排除，少数候选才进入更细的检查。
+
+**边界**　早期关卡误删的对象无法在后面找回。角度、遮挡和人群覆盖会影响结果，定位到脸也不表示识别了身份。
+
+**资料**　[946](#ref-violajones)
+
+**关联**　[AdaBoost 与梯度提升](#node-boost) · [方向梯度直方图](#node-hog)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision)
+
+<a id="node-sift"></a>
+
+##### № 754　尺度不变的局部描述
+
+**2004**　·　SIFT Scale-invariant feature transform Keypoint　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/sift)
+
+**同一本书拍得一大一小，怎样把两个封面接起来？**
+
+在多个平滑尺度寻找稳定的局部极值，给关键点估计尺度和主方向。把附近梯度按相对方向分格统计，得到可比较的描述子，再用几何关系筛查候选匹配。
+
+> **例子**　把书封面转九十度再拍远一些。书名旁的星形角点附近仍有相似的笔画布局，归一化方向和大小后可以认出彼此。
+
+**边界**　纯色墙面不容易找到稳定点，棋盘格又会给出很多相似点。这里采用 2004 年的完整论文作为锚点。
+
+**资料**　[947](#ref-sift)
+
+**关联**　[霍夫变换与形状投票](#node-hough) · [方向梯度直方图](#node-hog) · [随机采样一致性](#node-ransac)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 三维视觉与空间智能](#field-spatial) · [交汇 · 让导览员看懂旧照片](#cross-museum)
+
+<a id="node-hog"></a>
+
+##### № 755　方向梯度直方图
+
+**2005**　·　HOG Histogram of oriented gradients Pedestrian detection　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/hog)
+
+**没有颜色，只看轮廓方向，能辨认行人吗？**
+
+把图像分成小格，统计各格的梯度方向分布，再在相邻块内归一化，保留大致空间布局并减弱整体亮度变化。经典行人检测把拼接特征交给线性分类器。
+
+> **例子**　把黑白行人照片盖上方格，肩膀附近多见斜线，躯干两侧多见竖线。把方向票数排好，便得到粗略的轮廓签名。
+
+**边界**　同样的局部方向可能拼成完全不同的物体。姿态、遮挡和尺度变化仍会影响固定窗口里的排列。
+
+**资料**　[948](#ref-hog)
+
+**关联**　[积分图与级联检测](#node-cascadeface) · [尺度不变的局部描述](#node-sift) · [支持向量机](#node-svm)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision)
+
+<a id="part-sight-3"></a>
+
+#### 57.03　从框到集合和掩码
+
+**两辆车紧贴在一起，给它们涂同一种颜色够不够？**
+
+检测框给出大概范围，实例掩码区分不同个体的像素。集合预测通过匹配安排哪个预测对应哪个实例，改变了处理重复答案的方式。
+
+> **例子**　货架上有三只相同茶壶。知道这里有茶壶可以做分类，盘点需要三个实例，机械手还想知道哪几块像素属于中间那只壶的把手。
+
+**进展**　可提示分割能在点击后给出对象候选，通用视觉表示则强调各处特征能否保留稳定对应。
+
+**编者判断**　选择指标时去看两类错误，一只壶算两次、两只壶合成一只。只比较像素总面积会把这两类问题抵消。
+
+**展望　2027–28**　更细粒度的开放词汇分割若有效，按部件说出要求后，修正相邻同类物体所需的点击数应减少。
+
+**资料**　[949](#ref-cocovis) · [951](#ref-maskrcnn) · [952](#ref-detr) · [131](#ref-sam) · [138](#ref-dino3)
+
+[场景中的对象与实例标注](#node-coco)　·　[实例分割与区域对齐](#node-maskrcnn)　·　[集合预测与二分匹配](#node-detr)　·　[稠密视觉特征的保持](#node-densefeature)
+
+<a id="node-coco"></a>
+
+##### № 756　场景中的对象与实例标注
+
+**2014**　·　MS COCO Common Objects in Context 实例数据集　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/coco)
+
+**为什么把物体放回杂乱环境后，识别任务就变了？**
+
+COCO 保留日常场景中不同尺度、遮挡和共现的对象，提供逐实例的轮廓等标注。以个体为单位的资料让系统既要分清种类，也要把同类对象分开。
+
+> **例子**　剪出一辆自行车让人认，与在停车棚里找出每一辆自行车，是两种难度。相互交叠的车轮会让后一项格外困难。
+
+**边界**　标注类别和忽略区域有明确范围。画面里没有被记录的物体仍可能存在，不能全部当成可靠负例。
+
+**资料**　[949](#ref-cocovis) · [950](#ref-voc) · [127](#ref-imagenet)
+
+**关联**　[物体检测](#node-detect) · [实例分割与区域对齐](#node-maskrcnn)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [偏五格算不算找对](#lab-overlap-box)
+
+<a id="node-maskrcnn"></a>
+
+##### № 757　实例分割与区域对齐
+
+**2017**　·　Mask R-CNN RoIAlign Instance segmentation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/maskrcnn)
+
+**怎样给相邻两只猫各画出一张精细剪影？**
+
+Mask R-CNN 在候选区域上并行预测类别、边界框和像素掩码。RoIAlign 用插值提取对齐的区域特征，减少坐标取整导致的错位，让掩码更贴近原图。
+
+> **例子**　两只猫挨着趴在窗边，语义图会把两块都涂成猫。实例分割给左右两只各自一张掩码，便于单独抠出其中一只。
+
+**边界**　候选区域如果漏掉一只，掩码分支无法凭空恢复它。被遮住的身体也不能仅凭可见掩码准确测量。
+
+**资料**　[951](#ref-maskrcnn)
+
+**关联**　[场景中的对象与实例标注](#node-coco) · [语义分割与 U-Net](#node-unet)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [交汇 · 只把这把伞换成黄色](#cross-umbrella) · [识别、定位、分割与跟踪](#compare-see-where) · [偏五格算不算找对](#lab-overlap-box)
+
+<a id="node-detr"></a>
+
+##### № 758　集合预测与二分匹配
+
+**2020**　·　DETR Detection Transformer Object queries Hungarian matching　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/detr)
+
+**一排预测框没有固定顺序，训练时该让谁对谁负责？**
+
+DETR 用一组对象查询产生候选。训练时依据类别和位置代价，在预测和标注之间求一对一匹配。没分到实例的查询学习输出空类，减轻多个查询重复认领同一对象的倾向。
+
+> **例子**　有十名记录员和三辆车。安排三个人各记一辆，使总的分类和位置误差尽可能小，其他七人本轮记作没有对象。
+
+**边界**　查询数量限制可输出的对象上限。匹配只在训练目标中安排责任，推理结果依然可能漏检或重复。
+
+**资料**　[952](#ref-detr)
+
+**关联**　[物体检测](#node-detect) · [开放词汇检测与短语定位](#node-opendet)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [识别、定位、分割与跟踪](#compare-see-where)
+
+<a id="node-densefeature"></a>
+
+##### № 759　稠密视觉特征的保持
+
+**2025**　·　DINOv2 DINOv3 Gram anchoring Dense correspondence　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/densefeature)
+
+**整图分类越练越准，为什么局部边界反而可能变差？**
+
+用于分类的整体向量和每个位置的特征图有不同用途。DINOv3 用参考特征中图块两两相似的结构约束继续训练的表示，减轻长训练中空间特征质量下降的问题。
+
+> **例子**　模型看出整张图是厨房，但定位水龙头时需要区分金属、墙和水槽。保留哪些小块彼此相似，有助于留下这层空间结构。
+
+**边界**　局部表示相似仍不保证像素精确对应，更不能直接读成真实深度。要用分割、对应和几何任务分别测量。
+
+**资料**　[138](#ref-dino3) · [953](#ref-dino2)
+
+**关联**　[无标签自蒸馏](#node-dino) · [可提示分割](#node-sam) · [神经风格迁移](#node-styletransfer)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision)
+
+[返回总目录](#contents)
+
+<a id="chapter-pictures"></a>
+
+### 58　图像合成、修复与编辑
+
+**一张旧照片被“修清楚”以后，多出的细节从哪里来？**
+
+传统合成能从附近的图块借用纹理，神经模型可从训练集学到图像先验，条件生成再告诉系统要保留什么、改变什么。不确定的部位越多，先验参与决定的成分越大。
+
+> **例子**　修复一张老街照片。用同一面墙补一块缺砖很自然，但缺掉的店名若靠模型猜出来，就不能直接写入地方志。
+
+**进展**　图像编辑已经能同时参考文字与图像。多轮编辑要兼顾指令符合度、局部保真和原场景一致性。
+
+**编者判断**　给修复结果配一张改动范围图，往往比只交一张高清图更有用。它让读者知道哪里仍能当历史证据。
+
+**展望　2027–28**　若编辑器越来越擅长保留原样，固定蒙版外的差异应随迭代减小，连续改五次后也不应累积明显漂移。
+
+**资料**　[954](#ref-texture) · [955](#ref-patchmatch) · [956](#ref-superres) · [962](#ref-instructpix) · [963](#ref-ipadapter) · [845](#ref-images26)
+
+[从已有像素借细节](#part-pictures-1)　·　[用损失指定画面](#part-pictures-2)　·　[编辑与检验](#part-pictures-3)
+
+<a id="part-pictures-1"></a>
+
+#### 58.01　从已有像素借细节
+
+**缺掉一块墙纸，为什么还能补出像真的图案？**
+
+局部纹理往往重复出现。可以从样图中寻找相似邻域，也可以让近邻位置共享匹配线索。若原图分辨率太低，还能从训练过的图像对学习补出常见细节。
+
+> **例子**　一块印花布有了破洞，先从边缘花瓣的走向找到另一朵相似的花，再沿花纹把缺口补齐。
+
+**进展**　扩散型重绘把外部图像经验带入补全。需要一模一样的图案时，可以先保留原图中可直接复用的部分。
+
+**编者判断**　先问有没有唯一真值。缺失区域的视觉合理性和物证真实性必须用两套标准评价。
+
+**展望　2027–28**　在带有重复结构的文物照片上，如果系统优先复用可定位的图块，人工查证每块补丁出处的时间应减少。
+
+**资料**　[954](#ref-texture) · [955](#ref-patchmatch) · [956](#ref-superres) · [495](#ref-sd)
+
+[邻域采样与纹理合成](#node-texture)　·　[图块匹配与传播](#node-patchmatch)　·　[单图像超分辨率](#node-superres)
+
+<a id="node-texture"></a>
+
+##### № 760　邻域采样与纹理合成
+
+**1999**　·　Efros-Leung Non-parametric texture synthesis　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/texture)
+
+**只给一小块草地照片，怎样把它铺到更大的画布？**
+
+从已经填好的边缘逐点向外长。在样图中寻找周围已知部分相似的位置，再从匹配良好的候选里抽一个中心像素填入。局部相似性由样图直接提供。
+
+> **例子**　像接着编一条花边。先看缺口左边和上面的几针，再翻到样布上找相同针脚，借来下一针的颜色。
+
+**边界**　邻域太小会打散长纹，太大会复制整片样图。即使每处都自然，整条道路也可能在远处接不上。
+
+**资料**　[954](#ref-texture)
+
+**关联**　[图块匹配与传播](#node-patchmatch) · [局部重绘与图生图](#node-inpaint)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 图像生成与编辑](#field-images)
+
+<a id="node-patchmatch"></a>
+
+##### № 761　图块匹配与传播
+
+**2009**　·　PatchMatch Approximate nearest-neighbor field　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/patchmatch)
+
+**给每块缺口找相似补丁，非得和整张图逐块比较吗？**
+
+PatchMatch 从随机候选出发，把邻近区域找到的好位移传播给当前位置，再在逐渐缩小的范围做随机搜索。自然图像中相邻块常有相似对应，因而能快速得到近似匹配场。
+
+> **例子**　在另一扇窗找到了窗框左上角，就顺着同一位移试试右边的玻璃。若对不上，再从远近不同的区域重新试几次。
+
+**边界**　它提供的是候选对应场。补丁怎样拼合、如何处理透视和接缝，仍需编辑或重建步骤另行决定。
+
+**资料**　[955](#ref-patchmatch)
+
+**关联**　[邻域采样与纹理合成](#node-texture) · [单图像超分辨率](#node-superres)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 图像生成与编辑](#field-images)
+
+<a id="node-superres"></a>
+
+##### № 762　单图像超分辨率
+
+**2015**　·　SRCNN Single-image super-resolution 细节复原　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/superres)
+
+**把十几个像素的路牌放大十倍，真能读出原字吗？**
+
+低分辨率观测会把多种高清图像压到相近结果。监督式超分辨率用低清和高清配对学习一种映射，利用训练集中的边缘与纹理规律，产生符合某种损失要求的细节。
+
+> **例子**　一根窄黑线和两根更细的线缩小后可能都是一列灰格。放大器会选出一种常见画法，却没有看到拍摄当时缺失的信息。
+
+**边界**　锐利、像真和忠实是三个目标。涉及编号、票据和档案时，应当保留原图并明确标出推测性细节。
+
+**资料**　[956](#ref-superres) · [957](#ref-rcan)
+
+**关联**　[图块匹配与传播](#node-patchmatch) · [感知距离](#node-lpips)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 图像生成与编辑](#field-images)
+
+<a id="part-pictures-2"></a>
+
+#### 58.02　用损失指定画面
+
+**保留内容、改变风格，这句话能写成什么计算目标？**
+
+特征统计可以约束画风，成对监督可以要求布局和目标图一一对应，没有配对时还可用来回变换的一致性约束。选择目标等于先说清什么可以被改变。
+
+> **例子**　给同一栋房屋做三张图，分别要求像木刻、从线稿恢复彩色立面、从冬日变成夏天。需要的参考资料完全不同。
+
+**进展**　文字指令让编辑要求更自由，参考图还能单独提示外观。原来由损失规定的内容保留问题仍然存在。
+
+**编者判断**　“看着没变”也要指定对象。改墙的颜色时，最该复查的是屋号和窗格数，而非整张图平均颜色。
+
+**展望　2027–28**　保留关系若能直接写成局部约束，多轮换风格后，人物数量、文字位置和几何关系的偏移应减小。
+
+**资料**　[958](#ref-neuralstyle) · [959](#ref-pix2pix) · [960](#ref-cycle) · [963](#ref-ipadapter)
+
+[神经风格迁移](#node-styletransfer)　·　[配对图像翻译](#node-pix2pix)　·　[无配对图像翻译](#node-cyclegan)
+
+<a id="node-styletransfer"></a>
+
+##### № 763　神经风格迁移
+
+**2015**　·　Neural style transfer Gram matrix 内容损失　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/styletransfer)
+
+**能让照片保留自己的房屋布局，却换上另一幅画的笔触吗？**
+
+用预训练网络提取特征，约束生成图在某些层接近内容照片，再让多个层的通道相关统计接近风格样本。通过调整两类损失的权重，控制结构保留和纹理变化。
+
+> **例子**　输入一张桥的照片和一幅水彩。桥拱仍在画面中部，石砖表面的笔触和大块颜色却开始接近水彩样本。
+
+**边界**　匹配统计不保证复现画家的构图意图。细字和人脸可能被纹理覆盖，权重调大也未必处处更像参考图。
+
+**资料**　[958](#ref-neuralstyle)
+
+**关联**　[稠密视觉特征的保持](#node-densefeature) · [配对图像翻译](#node-pix2pix)
+
+**延伸**　[领域史 · 图像生成与编辑](#field-images)
+
+<a id="node-pix2pix"></a>
+
+##### № 764　配对图像翻译
+
+**2016**　·　pix2pix Conditional GAN 图像到图像　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pix2pix)
+
+**给一张道路轮廓图，能学着填出街景吗？**
+
+训练集提供同一场景的输入与目标。生成器按输入产生候选图，判别器结合输入检查局部是否可信，同时用对齐的像素误差约束内容，兼顾结构对应和外观。
+
+> **例子**　成对收集大量建筑立面的标签图与彩照。给新楼画好门窗区域后，系统就能试着为墙面和玻璃补出材质。
+
+**边界**　成对资料若没有对齐，像素误差会惩罚合理的位移。一个轮廓可以有很多种真实配色，训练目标也会偏向其中一部分。
+
+**资料**　[959](#ref-pix2pix)
+
+**关联**　[神经风格迁移](#node-styletransfer) · [无配对图像翻译](#node-cyclegan)
+
+**延伸**　[领域史 · 图像生成与编辑](#field-images)
+
+<a id="node-cyclegan"></a>
+
+##### № 765　无配对图像翻译
+
+**2017**　·　CycleGAN Cycle consistency 循环一致性　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/cyclegan)
+
+**只有夏景集和冬景集，没有同地对照照片，也能学换季吗？**
+
+分别学习两个方向的映射，让转换结果像目标集合中的图，再要求把结果转回时接近原图。往返一致性缩小了可能映射的范围，减少了对一一配对资料的依赖。
+
+> **例子**　给一条街添雪后再去雪，路口和房屋应当还能辨认。如果每张街景都被换成同一处雪山，就难以恢复原来的各条街。
+
+**边界**　能来回还原的映射有很多种，未必保留人关心的属性。额外出现的积雪不能当成那天的天气记录。
+
+**资料**　[960](#ref-cycle)
+
+**关联**　[配对图像翻译](#node-pix2pix) · [生成对抗网络](#node-gan)
+
+**延伸**　[领域史 · 图像生成与编辑](#field-images)
+
+<a id="part-pictures-3"></a>
+
+#### 58.03　编辑与检验
+
+**换了提示之后，怎样量出哪里变得太多？**
+
+编辑器可通过复用注意力或学习指令对来约束改动，参考图提供补充线索。评价端既可以逐图查差异，也可以比较两批样本在特征空间里的分布。
+
+> **例子**　给一批商品照统一换桌布。新图整体看着像摄影棚作品，但其中一只杯子的商标拼错了。逐图审核和整批打分会给出不同信号。
+
+**进展**　多条件生成允许同时给提示词和参考图。小区域文字、对象数量和多轮保留仍须专门测试。
+
+**编者判断**　评价应先分别圈出必须变化和禁止变化的区域。在前者测达成率，在后者测漂移，能防止原图照抄也拿高分。
+
+**展望　2027–28**　若编辑系统可以显式约束身份和构图，越过三轮修改后，保留区特征偏差增长应更慢。
+
+**资料**　[961](#ref-promptedit) · [962](#ref-instructpix) · [963](#ref-ipadapter) · [964](#ref-lpips) · [965](#ref-fid)
+
+[交叉注意力与提示编辑](#node-promptedit)　·　[按自然语言编辑图片](#node-instructpix)　·　[图像提示适配器](#node-ipadapter)　·　[感知距离](#node-lpips)　·　[图像集合的分布距离](#node-fid)
+
+<a id="node-promptedit"></a>
+
+##### № 766　交叉注意力与提示编辑
+
+**2022**　·　Prompt-to-Prompt Cross-attention control　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/promptedit)
+
+**把公园里的“狗”换成“猫”，怎样尽量留下长椅和树？**
+
+扩散过程中的交叉注意力记录图像位置怎样读取文字。对相关采样过程复用或调整部分注意力图，可以在更换提示词时保留部分空间布局，并控制哪些词影响哪些区域。
+
+> **例子**　先生成一张红车停在拱门下的图。换成蓝车时，沿用部分位置与文字的对应，减少拱门也跟着挪动的机会。
+
+**边界**　注意力只控制生成计算的一部分。旧结构和新对象冲突时，强行保留位置会让形状扭曲，实际照片还涉及反演误差。
+
+**资料**　[961](#ref-promptedit)
+
+**关联**　[潜在扩散与稳定扩散](#node-ldm) · [按自然语言编辑图片](#node-instructpix)
+
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 评测、解释与验证](#field-evaluation) · [只改伞面，怎样算对](#lab-edit-mask)
+
+<a id="node-instructpix"></a>
+
+##### № 767　按自然语言编辑图片
+
+**2022**　·　InstructPix2Pix Instruction-based editing　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/instructpix)
+
+**“让这张街景看起来刚下过雨”，需要先反推整张原图的描述吗？**
+
+InstructPix2Pix 用生成的编辑指令与前后图像对训练条件扩散模型。推理时同时读取原图和修改要求，分别调节参考图与文字对结果的影响。
+
+> **例子**　提供晴天的街角和一句“地面加上雨后倒影”。编辑器要学习湿路面的样子，还要尽量保住店铺位置和行人数量。
+
+**边界**　合成训练对可能已经包含不必要的构图变化。模型跟着改掉招牌或人脸时，不能只看雨后效果打分。
+
+**资料**　[962](#ref-instructpix)
+
+**关联**　[交叉注意力与提示编辑](#node-promptedit) · [图像提示适配器](#node-ipadapter)
+
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 评测、解释与验证](#field-evaluation) · [交汇 · 只把这把伞换成黄色](#cross-umbrella) · [只改伞面，怎样算对](#lab-edit-mask)
+
+<a id="node-ipadapter"></a>
+
+##### № 768　图像提示适配器
+
+**2023**　·　IP-Adapter Decoupled cross-attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ipadapter)
+
+**说不清想要的材质，能把一张样品照也当作提示吗？**
+
+把参考图编码成条件，增加一条读取图像条件的注意力路径，与原来的文本条件分别计算再组合。训练新增模块时可以保留已有扩散模型的大部分能力。
+
+> **例子**　“一把椅子”交代形状要求，布料小样照片提供纹路。调节图像条件的权重，可以检查纹理是被忽略了，还是连样品的背景也被带了进来。
+
+**边界**　参考图同时包含材质、构图和光照。系统未必知道用户只想借哪一项，外观近似也无法保证逐处一致。
+
+**资料**　[963](#ref-ipadapter)
+
+**关联**　[按自然语言编辑图片](#node-instructpix) · [结构条件网络](#node-controlnet)
+
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 评测、解释与验证](#field-evaluation)
+
+<a id="node-lpips"></a>
+
+##### № 769　感知距离
+
+**2018**　·　LPIPS Learned perceptual image patch similarity　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/lpips)
+
+**为什么像素误差差不多的两张图，人却觉得其中一张更像原图？**
+
+比较预训练网络在多个层次的特征响应，按通道加权汇总差异，可以更贴近某些人类局部相似性判断。LPIPS 衡量一对图像在选定特征表示下的距离。
+
+> **例子**　一张图只把天空略微变灰，另一张把门把手抹掉。像素总差异可能接近，网络对局部结构变化的响应却不同。
+
+**边界**　低感知距离不保证文字、品牌或数量正确。模型、预处理和空间对齐都会影响比较，应保留单独的任务检查。
+
+**资料**　[964](#ref-lpips)
+
+**关联**　[单图像超分辨率](#node-superres) · [图像集合的分布距离](#node-fid)
+
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 评测、解释与验证](#field-evaluation) · [交汇 · 只把这把伞换成黄色](#cross-umbrella) · [只改伞面，怎样算对](#lab-edit-mask)
+
+<a id="node-fid"></a>
+
+##### № 770　图像集合的分布距离
+
+**2017**　·　FID Fréchet Inception Distance　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/fid)
+
+**如何比较两批没有一一对应关系的图片？**
+
+把真实样本和生成样本送进固定的特征提取器，各自估计均值与协方差，再计算两个拟合高斯分布之间的距离。数值低说明这些统计量接近。
+
+> **例子**　一家模型画了很多清晰的白猫，却几乎没有黑猫和长毛猫。和照片库一起投到特征空间后，分布范围的差异可能被捕捉。
+
+**边界**　有限样本、输入缩放和特征网络都会影响数值。统计量相近不代表每张图片符合文字要求，更测不出每次编辑是否忠实。
+
+**资料**　[965](#ref-fid)
+
+**关联**　[感知距离](#node-lpips) · [生成对抗网络](#node-gan)
+
+**延伸**　[领域史 · 图像生成与编辑](#field-images) · [领域史 · 评测、解释与验证](#field-evaluation)
+
+[返回总目录](#contents)
+
+<a id="chapter-motion"></a>
+
+### 59　视频、运动与时间一致性
+
+**所有关键帧都画对了，为什么一播放还是感觉不对？**
+
+视频要求系统维护跨帧关系。光流描述局部移动，跟踪保持身份，动作识别判断变化含义，视频生成还要让没发生过的一整串变化互相相容。
+
+> **例子**　一个人把书放进包，包从桌下经过又被拿出来。最后再看到书留在桌上，即使每帧都像实拍，情节也已经矛盾。
+
+**进展**　长视频系统开始按问题重新查看片段。视频生成评测分开检验主体、动作与物理常识，避免画面清晰掩盖时间问题。
+
+**编者判断**　我会把顺序颠倒、镜头平移和物体暂时消失设为三道独立试题。它们考的是时序、视角和状态保持。
+
+**展望　2027–28**　若模型能维护持续状态，把同一个物体多遮挡几秒后，重现时颜色、朝向和持有者的错误应增长得更慢。
+
+**资料**　[966](#ref-flowfield) · [968](#ref-sort) · [974](#ref-slowfast) · [979](#ref-vbench) · [980](#ref-physicsbench) · [493](#ref-agentvideo)
+
+[同一对象去了哪里](#part-motion-1)　·　[识别一段动作](#part-motion-2)　·　[让图像动起来以后](#part-motion-3)
+
+<a id="part-motion-1"></a>
+
+#### 59.01　同一对象去了哪里
+
+**两个人在路口交错后，系统还认得各自的轨迹吗？**
+
+运动估计找像素在邻帧中的对应。目标跟踪连接各帧的检测结果，点跟踪还要判断一个具体位置什么时候被遮住。同一段视频可以在三种尺度上分别出错。
+
+> **例子**　跟拍一辆自行车，整车框一直向右，轮胎上的反光点却在转圈，挡泥板还会短暂遮住那个点。
+
+**进展**　稠密对应方法会反复更新匹配，联合点跟踪让同一画面里的多条轨迹分享信息。
+
+**编者判断**　遇到遮挡时，明确标出不可见区间比画出一条肯定的平滑曲线更诚实。
+
+**展望　2027–28**　若轨迹间的联合信息有用，局部遮挡但邻点可见时，目标重现后的定位误差应小于各点独立跟踪。
+
+**资料**　[966](#ref-flowfield) · [967](#ref-raft) · [968](#ref-sort) · [970](#ref-bntracker) · [971](#ref-cotrack)
+
+[光流与孔径问题](#node-optflow)　·　[全对相关与迭代光流](#node-raft)　·　[检测、关联与身份保持](#node-tracking)　·　[联合点跟踪](#node-cotracker)
+
+<a id="node-optflow"></a>
+
+##### № 771　光流与孔径问题
+
+**1981**　·　Optical flow Horn-Schunck Aperture problem　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/optflow)
+
+**从一个小孔看滑动的斜线，为什么很难说准它往哪儿走？**
+
+光流为图像位置估计二维表观位移。短时亮度近似不变只给出一道局部约束，沿着均匀边缘移动难以分辨。经典方法会结合周围位置的平滑性来补足信息。
+
+> **例子**　从纸筒看一条移动的白杆，只看见杆身时能判断它横着挪，露出杆尖后才更容易判断它是否还在向前伸。
+
+**边界**　光流来自画面变化。相机移动、阴影变化、透明反射都可能贡献位移，不能直接拿它当三维物体速度。
+
+**资料**　[966](#ref-flowfield)
+
+**关联**　[全对相关与迭代光流](#node-raft) · [双流动作识别](#node-twostream)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 视频理解与生成](#field-video)
+
+<a id="node-raft"></a>
+
+##### № 772　全对相关与迭代光流
+
+**2020**　·　RAFT Recurrent All-Pairs Field Transforms　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/raft)
+
+**一个像素在下一帧跳得很远，还能找到新位置吗？**
+
+RAFT 提取两帧特征，构建跨图所有位置的相关信息并组织成多尺度表示。循环更新模块围绕当前估计查询相关特征，一轮轮修正位移场。
+
+> **例子**　跑步者一步跨过画面的一大段。先在第二帧找到几处像鞋尖的候选，再结合周围鞋面和小腿的运动逐轮排除错配。
+
+**边界**　全对相关的存储与计算会随特征图尺寸增长。完全被遮住的点没有真实可见匹配，输出带有推断成分。
+
+**资料**　[967](#ref-raft)
+
+**关联**　[光流与孔径问题](#node-optflow) · [联合点跟踪](#node-cotracker)
+
+**延伸**　[领域史 · 视频理解与生成](#field-video)
+
+<a id="node-tracking"></a>
+
+##### № 773　检测、关联与身份保持
+
+**2016**　·　Multi-object tracking SORT Deep SORT ByteTrack MOT　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/tracking)
+
+**每帧都能框出行人，为什么跟了一会儿人名就换了？**
+
+多目标跟踪先预测旧轨迹的新位置，把新检测与预测匹配。SORT 结合运动估计和分配算法，后续方法还会比较外观，或回收低置信框来接续部分遮挡的轨迹。
+
+> **例子**　两名穿同色衣服的人交叉。只看离哪个框更近，可能交换编号。一个背包的颜色和此前速度能帮忙维持关联。
+
+**边界**　临时轨迹编号只说明系统认为哪些观测属于同一目标。长遮挡和密集人流会增加身份切换，需另行统计。
+
+**资料**　[968](#ref-sort) · [969](#ref-deepsort) · [970](#ref-bntracker)
+
+**关联**　[联合点跟踪](#node-cotracker) · [物体检测](#node-detect) · [卡尔曼滤波](#node-kalman)
+
+**延伸**　[领域史 · 视频理解与生成](#field-video) · [识别、定位、分割与跟踪](#compare-see-where) · [那一秒拍到了吗](#lab-sample-event)
+
+<a id="node-cotracker"></a>
+
+##### № 774　联合点跟踪
+
+**2023**　·　CoTracker Point tracking Occlusion visibility　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/cotracker)
+
+**门把手被人短暂挡住时，还能推测它去了哪里吗？**
+
+联合跟踪在时间和多个查询点之间交换信息。属于同一运动结构的可见点能为暂时不可见的点提供线索，系统同时估计一系列二维位置及相应可见性。
+
+> **例子**　一扇门绕铰链转动。门把被挡住，边角和木纹还在移动，这些邻近点的变化能帮助找回露出来的把手。
+
+**边界**　相邻点可能来自不同物体。透明玻璃、衣物形变和突然切镜都会破坏共同运动的假设。
+
+**资料**　[971](#ref-cotrack)
+
+**关联**　[全对相关与迭代光流](#node-raft) · [检测、关联与身份保持](#node-tracking)
+
+**延伸**　[领域史 · 视频理解与生成](#field-video) · [交汇 · 影片里的球会按指令转向吗](#cross-screen) · [识别、定位、分割与跟踪](#compare-see-where)
+
+<a id="part-motion-2"></a>
+
+#### 59.02　识别一段动作
+
+**把“坐下”的视频倒放，机器能看出变成了“站起”吗？**
+
+双流模型拆开外观和运动，三维卷积在短时空范围内学习模式，多速率网络和视频注意力再扩大可见的时间范围。架构决定了哪些帧能互相比较。
+
+> **例子**　一个人、椅子和客厅始终都在画面里。要区分坐下和起立，需要抓住重心移动的方向，还要知道哪一段在前。
+
+**进展**　视频掩码预训练利用邻近帧的大量重复信息学习表示。长时问答系统则按问题动态调节读取密度。
+
+**编者判断**　先测只给第一帧能拿多少分。若背景已经透露了大部分答案，完整视频的高分就得重新解释。
+
+**展望　2027–28**　在背景和物体完全相同的正放倒放测试里，显式学习时间次序的方法应当较少给出相同答案。
+
+**资料**　[972](#ref-twostream) · [973](#ref-i3d) · [974](#ref-slowfast) · [975](#ref-timesformer) · [976](#ref-videomae)
+
+[双流动作识别](#node-twostream)　·　[时空卷积与权重膨胀](#node-i3d)　·　[快慢双速率网络](#node-slowfast)　·　[分解时空注意力](#node-timesformer)　·　[视频掩码预训练](#node-videomae)
+
+<a id="node-twostream"></a>
+
+##### № 775　双流动作识别
+
+**2014**　·　Two-stream ConvNet RGB Optical flow　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/twostream)
+
+**识别游泳时，怎样分开泳池背景和划水动作的贡献？**
+
+空间流读取单帧外观，时间流读取多帧之间的光流，最后融合两路预测。把运动单独编码，使系统可以利用外观差异很小但位移规律不同的动作。
+
+> **例子**　同一个泳池里有人在漂浮，有人在划水。两张静态照看起来相似，手臂和身体周围的连续位移会提供不同线索。
+
+**边界**　预先计算光流要花时间，摄像机摇动也会改变整张运动图。第二路并不天然等于物体自己的动作。
+
+**资料**　[972](#ref-twostream)
+
+**关联**　[光流与孔径问题](#node-optflow) · [时空卷积与权重膨胀](#node-i3d) · [快慢双速率网络](#node-slowfast)
+
+**延伸**　[领域史 · 视频理解与生成](#field-video)
+
+<a id="node-i3d"></a>
+
+##### № 776　时空卷积与权重膨胀
+
+**2017**　·　I3D Inflated 3D ConvNet Kinetics　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/i3d)
+
+**已有的照片识别器，怎样变成一段视频的识别器？**
+
+把二维卷积核扩到时间轴，用图像预训练参数初始化三维滤波器，让网络在连续帧的局部时空块上提取特征。不同深度可以逐步合并短促变化。
+
+> **例子**　开灯时，手指靠近、开关翻动、房间变亮依次发生。三维滤波器能同时读取小块画面及前后片刻的变化。
+
+**边界**　短片段学到的相关性可能只是灯光闪烁。卷积时间范围有限，跨分钟的因果依赖还需要其他组织方式。
+
+**资料**　[973](#ref-i3d)
+
+**关联**　[双流动作识别](#node-twostream) · [卷积与权重共享](#node-conv)
+
+**延伸**　[领域史 · 视频理解与生成](#field-video)
+
+<a id="node-slowfast"></a>
+
+##### № 777　快慢双速率网络
+
+**2018**　·　SlowFast Networks Temporal sampling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/slowfast)
+
+**看清球场布置和看清挥拍瞬间，需要同一种帧率吗？**
+
+慢通道以较低帧率提取较丰富的空间语义，快通道更密地读取画面，以较少特征通道追踪快速变化。两路通过横向连接交换信息，在计算量与时间分辨率间取舍。
+
+> **例子**　解说员偶尔扫一眼全场确认双方站位，同时紧盯球拍接触球的几帧。两种观察合起来才好描述这次回击。
+
+**边界**　快通道也有采样间隔，极短事件仍可能被错过。两条路如何分配算力需按动作持续时间验证。
+
+**资料**　[974](#ref-slowfast)
+
+**关联**　[双流动作识别](#node-twostream) · [视频抽帧与时间定位](#node-videotime)
+
+**延伸**　[领域史 · 视频理解与生成](#field-video) · [那一秒拍到了吗](#lab-sample-event)
+
+<a id="node-timesformer"></a>
+
+##### № 778　分解时空注意力
+
+**2021**　·　TimeSformer Divided space-time attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/timesformer)
+
+**同一块区域在前后几十帧怎样交换信息？**
+
+把每帧拆成带位置的图块。分解注意力让一层计算先沿时间比较同一空间位置，再在帧内比较不同位置，减少对所有时空词元直接做全连接注意力的开销。
+
+> **例子**　观察车站闸机。先逐帧查看同一格的红灯何时变绿，再把灯和附近行人的位置联系起来，推测谁获得了通行信号。
+
+**边界**　固定位置不一定跟着对象走。快速平移时，跨格传播还要经过其他计算步骤，抽帧漏掉的动作也无法重建。
+
+**资料**　[975](#ref-timesformer)
+
+**关联**　[视觉 Transformer](#node-vit) · [视频掩码预训练](#node-videomae)
+
+**延伸**　[领域史 · 视频理解与生成](#field-video)
+
+<a id="node-videomae"></a>
+
+##### № 779　视频掩码预训练
+
+**2022**　·　VideoMAE Tube masking Masked autoencoding　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/videomae)
+
+**上一帧几乎没变，遮住下一帧几块会不会太好猜？**
+
+VideoMAE 在多帧相同空间位置持续遮挡，采用很高的遮挡比例，减少简单从相邻帧复制的机会。编码器看到部分时空块，再通过重建目标学习表示。
+
+> **例子**　给一段浇花录像的每一帧都盖住水壶附近同一片区域。想补回内容，模型得参考手势、水流和可见的场景变化。
+
+**边界**　恢复像素并不要求理解人的目的。重复背景也能显著降低重建误差，动作理解要用另一个任务核验。
+
+**资料**　[976](#ref-videomae) · [136](#ref-mae)
+
+**关联**　[分解时空注意力](#node-timesformer) · [掩码图像建模](#node-mae)
+
+**延伸**　[领域史 · 视频理解与生成](#field-video)
+
+<a id="part-motion-3"></a>
+
+#### 59.03　让图像动起来以后
+
+**一段生成视频应该在哪些地方经得起暂停和回看？**
+
+把图像模型扩到时间维度，可以复用外观知识。检查结果时要拆开画质、动作、身份和物理约束。给用户控制权后，还要测试不同动作是否形成不同后果。
+
+> **例子**　水倒进玻璃杯后，杯子被一张纸挡住。移开纸，液面应该还在。清澈漂亮的水花不能替代这次状态核对。
+
+**进展**　VBench 和 VideoPhy 把视频质量拆成多个方面。交互世界生成又要求模型跟随控制，并在长时间后保持场景。
+
+**编者判断**　我会把画面最平静的几秒也列入检查，许多状态错误恰好发生在动作已经结束之后。
+
+**展望　2027–28**　若生成器维护了对象级状态，延长遮挡和镜头离开时间后，杯内物体无故消失的频率应降低。
+
+**资料**　[977](#ref-videoldm) · [979](#ref-vbench) · [980](#ref-physicsbench) · [512](#ref-genie4)
+
+[从图像先验学习运动](#node-videoldm)　·　[视频质量分项测量](#node-vbench)　·　[物理常识与视频检验](#node-videophy)
+
+<a id="node-videoldm"></a>
+
+##### № 780　从图像先验学习运动
+
+**2023**　·　Video LDM Latent video diffusion Temporal layers　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/videoldm)
+
+**没有同样规模的带字幕视频，能借用已有图片模型吗？**
+
+一种办法是在已有潜在图像扩散模型上加入处理帧间关系的时间层，用视频训练这些组件，复用原模型积累的外观知识。学习“长什么样”和“怎样变化”可以分步进行。
+
+> **例子**　先让画师熟悉帆船各个角度的样子，再让动画师补上船帆鼓起、船身随浪起伏的连续变化。
+
+**边界**　图片里常见的物体未必有足够的运动样本。模型可能只学会推拉镜头，物体自身几乎没有动作。
+
+**资料**　[977](#ref-videoldm) · [978](#ref-makeavideo)
+
+**关联**　[视频扩散与时序建模](#node-videodiff) · [视频质量分项测量](#node-vbench)
+
+**延伸**　[领域史 · 视频理解与生成](#field-video) · [领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 评测、解释与验证](#field-evaluation)
+
+<a id="node-vbench"></a>
+
+##### № 781　视频质量分项测量
+
+**2023**　·　VBench Subject consistency Motion smoothness Dynamic degree　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/vbench)
+
+**怎样避免一张几乎不动的漂亮图片赢下视频测试？**
+
+VBench 把质量拆为多个维度，包括主体一致、运动平滑、动态程度和语义符合等，再为不同维度准备提示与评价办法。分项记录可以暴露总分掩盖的取舍。
+
+> **例子**　同题“风筝升空”，甲片一动不动但风筝轮廓稳定，乙片飞得很高却突然变色。把动作幅度和身份保持分开，问题就很清楚。
+
+**边界**　自动维度是对感知的近似。特征提取器的盲点、提示范围和维度权重都会影响排位，不能替代真实用途评审。
+
+**资料**　[979](#ref-vbench)
+
+**关联**　[从图像先验学习运动](#node-videoldm) · [物理常识与视频检验](#node-videophy)
+
+**延伸**　[领域史 · 视频理解与生成](#field-video) · [领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 评测、解释与验证](#field-evaluation)
+
+<a id="node-videophy"></a>
+
+##### № 782　物理常识与视频检验
+
+**2024**　·　VideoPhy Physical commonsense Material interactions　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/videophy)
+
+**画面确实在倒水，就说明水的变化合理吗？**
+
+VideoPhy 用涉及不同材料交互的文字描述检验视频，把是否遵循语义和是否符合物理常识分别评价。这样能够区分动作根本没发生和动作发生了却违反常识。
+
+> **例子**　要求把冰块放进空杯，片中手确实放入了冰块，但它穿过杯底落到了桌上。动作词匹配，物体接触关系却错了。
+
+**边界**　看录像做常识判断不能恢复完整力学状态。要用于控制，还需在相同初始条件下比较不同动作与实测结果。
+
+**资料**　[980](#ref-physicsbench)
+
+**关联**　[视频质量分项测量](#node-vbench) · [可交互视频世界](#node-interactive)
+
+**延伸**　[领域史 · 视频理解与生成](#field-video) · [领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 评测、解释与验证](#field-evaluation) · [交汇 · 影片里的球会按指令转向吗](#cross-screen)
+
+[返回总目录](#contents)
+
+<a id="chapter-geometry3d"></a>
+
+### 60　多视几何与三维表示
+
+**怎样从几张平面照片，恢复一间可以量尺寸的屋子？**
+
+透视投影压掉了深度。不同视点之间的对应可以帮我们找回形状和相机运动，已知尺寸或基线再把相对空间校成实际单位。点云、距离场和辐射场保留的信息各不相同。
+
+> **例子**　从两边拍一张椅子。两幅照片都画得出椅背，若要判断它是否过得了门，还得确定最宽处和门洞用的是同一种尺度。
+
+**进展**　DUSt3R 和 VGGT 尝试在前向计算中直接给出多视图对应的三维结构。几何一致性和独立尺度观测仍可用于校正。
+
+**编者判断**　验收三维系统，我会要求交出一条没参与拟合的已知距离。图像重投影和实际量尺相互补充。
+
+**展望　2027–28**　若学习式初始化更可靠，弱纹理室内的重建失败率和后续优化轮数应同时下降，绝对尺度仍要单报。
+
+**资料**　[982](#ref-eight) · [981](#ref-mvg) · [985](#ref-sfm) · [989](#ref-dust3r) · [990](#ref-vggt)
+
+[视差怎样变成距离](#part-geometry3d-1)　·　[相机与场景一起求](#part-geometry3d-2)　·　[把空间交给网络](#part-geometry3d-3)
+
+<a id="part-geometry3d-1"></a>
+
+#### 60.01　视差怎样变成距离
+
+**闭上一只眼再换另一只，近处手指为什么跳得更远？**
+
+透视相机把同一射线上的点投到同一位置。平移相机提供第二条射线，极线几何限制对应点的搜索范围，三角测量再根据两条视线恢复深度。
+
+> **例子**　伸手把铅笔举在远处路灯前。左右眼交替看，铅笔相对路灯移动。把铅笔往远处伸，这种移动会变小。
+
+**进展**　双视图网络能预测稠密三维点。对需要绝对距离的任务，已知相机间隔和独立测距依然重要。
+
+**编者判断**　先问最远目标允许错多少。相同的一个像素误差，落到十米处往往比一米处昂贵得多。
+
+**展望　2027–28**　加入可校准的距离锚点后，远处物体深度误差的高分位数应比只看外观先验更低。
+
+**资料**　[982](#ref-eight) · [981](#ref-mvg) · [983](#ref-stereo2) · [989](#ref-dust3r)
+
+[针孔相机与投影](#node-pinhole)　·　[极线约束与双视重建](#node-epipolar)　·　[双目视差与三角测量](#node-stereo)
+
+<a id="node-pinhole"></a>
+
+##### № 783　针孔相机与投影
+
+**跨期**　·　Pinhole camera Intrinsics Extrinsics Perspective projection　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pinhole)
+
+**为什么举起一枚硬币就能遮住远处的钟楼？**
+
+外参把世界中的点换到相机坐标，内参再把视线方向变成像素。理想透视模型中，横向投影与横坐标成正比、与离相机的正向深度成反比。
+
+> **例子**　一块一米宽的牌子放在两米处，和两米宽的牌子放在四米处，正对相机且中心对齐时会占去相近的画面宽度。
+
+**边界**　镜头畸变和滚动快门会偏离理想模型。只给一幅画面又没有尺度参照，通常分不清物体究竟多大多远。
+
+**资料**　[981](#ref-mvg)
+
+**关联**　[极线约束与双视重建](#node-epipolar) · [神经辐射场](#node-nerf)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 具身智能与机器人](#field-embodied) · [两眼之间有多远](#lab-stereo-depth)
+
+<a id="node-epipolar"></a>
+
+##### № 784　极线约束与双视重建
+
+**1981**　·　Epipolar geometry Essential matrix Eight-point algorithm　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/epipolar)
+
+**在左图点了一下，到右图必须满屏去找吗？**
+
+左图一点对应穿过相机中心的一条空间射线。通常它与另一相机中心确定一个平面，该平面在右图切出一条极线。已知几何后，正确对应点应落在这条线上。
+
+> **例子**　拍河边栏杆时，两台相机经过水平校正。左图某颗螺丝在第八十行，右图就可以先沿相应的一行去匹配。
+
+**边界**　一条线上可能有很多相同螺丝，极线只能缩小范围。纯旋转或基线太短还会削弱深度恢复能力。
+
+**资料**　[982](#ref-eight) · [981](#ref-mvg)
+
+**关联**　[针孔相机与投影](#node-pinhole) · [双目视差与三角测量](#node-stereo)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 具身智能与机器人](#field-embodied) · [两眼之间有多远](#lab-stereo-depth)
+
+<a id="node-stereo"></a>
+
+##### № 785　双目视差与三角测量
+
+**2002**　·　Stereo disparity Triangulation Baseline 深度估计　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/stereo)
+
+**左右两张图相差四个像素，到底有多远？**
+
+对经过校正、主点对齐的平行双目系统，深度约等于像素焦距乘相机间距再除以水平视差。相机几何给两束视线定方向，视差越小，同样的像素误差影响越大。
+
+> **例子**　像素焦距八百，基线十分之一米，视差四十像素时深度两米。若只剩四像素就是二十米，多错一个像素能差好几米。
+
+**边界**　找错对应点时公式会给出很具体的错误数字。遮挡、反光、重复纹理与标定误差都要单独检查。
+
+**资料**　[983](#ref-stereo2) · [981](#ref-mvg)
+
+**关联**　[极线约束与双视重建](#node-epipolar) · [运动恢复结构](#node-sfm) · [双视图点图回归](#node-dust3r) · [卡尔曼滤波](#node-kalman) · [同步定位与建图](#node-slam)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 具身智能与机器人](#field-embodied) · [交汇 · 把红杯递给我](#cross-cup) · [走近、抓稳、再放手](#tour-closed-loop) · [两眼之间有多远](#lab-stereo-depth)
+
+<a id="part-geometry3d-2"></a>
+
+#### 60.02　相机与场景一起求
+
+**游客随手拍的一圈照片，怎样拼到共同坐标里？**
+
+先从候选匹配里筛掉不合几何的点，增量估计相机姿态和场景结构，再调整全部相机与点的位置，减少它们投回照片时的偏差。
+
+> **例子**　众人从不同位置拍雕塑，照片里还有移动的行人。先确认雕塑上的共同细节，才能用它们反推拍摄者站在哪里。
+
+**进展**　学习式几何可直接预测相机和点，传统优化则能把像素残差和已知标记带回校正。
+
+**编者判断**　遇到大片重复窗格，宁愿多拍一个独特转角，也不只在同一个正面反复提高分辨率。
+
+**展望　2027–28**　学习式匹配若能帮助传统求解，固定拍摄数量下，可纳入同一重建的照片比例应提高，镜头漂移不应上升。
+
+**资料**　[984](#ref-ransac) · [986](#ref-bundle) · [985](#ref-sfm) · [990](#ref-vggt)
+
+[随机采样一致性](#node-ransac)　·　[运动恢复结构](#node-sfm)　·　[光束法平差](#node-bundle)
+
+<a id="node-ransac"></a>
+
+##### № 786　随机采样一致性
+
+**1981**　·　RANSAC Robust estimation Inliers　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ransac)
+
+**一批匹配中掺了不少错点，怎样还能拟合出靠谱的几何关系？**
+
+反复抽出能确定候选模型的小样本，用每个候选检验全部观测，把误差落在阈值内的支持者计为内点。选出支持较强的候选，再用内点重新估计。
+
+> **例子**　拼接两张墙面照片，海报角点多数对上了，几块相同瓷砖却被配错。用少数角点反复试出变换，再看整面墙有多少点同意。
+
+**边界**　最大的共识也可能来自运动中的前景。阈值、最小样本是否退化和真实内点比例都会影响可信度。
+
+**资料**　[984](#ref-ransac)
+
+**关联**　[尺度不变的局部描述](#node-sift) · [运动恢复结构](#node-sfm)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 数学、信息与计算](#field-math)
+
+<a id="node-sfm"></a>
+
+##### № 787　运动恢复结构
+
+**2016**　·　Structure from Motion SfM COLMAP 稀疏重建　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/sfm)
+
+**只有一台移动的相机，能同时猜出路线和物体形状吗？**
+
+在有重叠的照片之间匹配特征，估计初始相机关系并三角化稀疏点，再用已有空间点接纳新照片，逐步扩展重建。相机姿态和场景几何互相提供约束。
+
+> **例子**　绕广场拍一圈，雕塑的眼角、底座和路牌在多张照片里出现。把这些点连起来，就能反推大致机位和广场布局。
+
+**边界**　没有物理参照的单目重建常只确定到整体相似变换。年份锚定 COLMAP 的代表论文，方法起源早得多。
+
+**资料**　[985](#ref-sfm) · [981](#ref-mvg)
+
+**关联**　[双目视差与三角测量](#node-stereo) · [随机采样一致性](#node-ransac) · [光束法平差](#node-bundle) · [特征地图与视觉惯性定位](#node-orbslam)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial) · [交汇 · 影片里的球会按指令转向吗](#cross-screen)
+
+<a id="node-bundle"></a>
+
+##### № 788　光束法平差
+
+**2000**　·　Bundle adjustment BA Reprojection error 重投影误差　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bundle)
+
+**所有相机都差一点，应该先改哪一台？**
+
+把相机参数和三维点坐标一同当成待调变量，比较每个点投回各幅照片的位置与真实标记。联合减少加权重投影误差，让多条视线尽量解释同一批观测。
+
+> **例子**　相册中同一座塔顶在五幅照片里各偏几像素。调整一张图能消掉一个偏差，联动校正机位与塔顶位置才能照顾所有照片。
+
+**边界**　要固定坐标系自由度并有合理初值。即使重投影几乎完美，也可能整座模型都缩小了一半。
+
+**资料**　[986](#ref-bundle) · [981](#ref-mvg)
+
+**关联**　[运动恢复结构](#node-sfm) · [前向多视几何预测](#node-vggt)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial)
+
+<a id="part-geometry3d-3"></a>
+
+#### 60.03　把空间交给网络
+
+**网络该记一张照片、一堆点，还是一个连续的场？**
+
+点集网络直接处理没有固定顺序的空间样本，连续函数可以描述物体内外或观察方向上的颜色。多视网络又把求解几何的经验压进跨场景模型里。
+
+> **例子**　数字化一件陶器。点云适合量轮廓，距离场适合找表面，辐射场擅长从新机位回看釉色。需要的存储取决于下一步要做的事。
+
+**进展**　VGGT 在共享网络内预测相机、深度和点轨迹。与按场景拟合的神经表示结合时，可以比较从第一张输入到可用结果的总时间。
+
+**编者判断**　先看背面有没有被观测。把常见器物形状补到看不见的地方，是有用的推测，也应该允许用户关掉。
+
+**展望　2027–28**　若系统能输出逐面可信度，低置信度处的补拍应比均匀增加照片更快降低整体测量误差。
+
+**资料**　[987](#ref-pointnet) · [988](#ref-implicit) · [510](#ref-nerf) · [511](#ref-splat) · [989](#ref-dust3r) · [990](#ref-vggt)
+
+[点集网络与排列不变性](#node-pointnet)　·　[符号距离场与隐式表面](#node-sdf)　·　[双视图点图回归](#node-dust3r)　·　[前向多视几何预测](#node-vggt)
+
+<a id="node-pointnet"></a>
+
+##### № 789　点集网络与排列不变性
+
+**2016**　·　PointNet Point cloud Symmetric pooling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pointnet)
+
+**同一把椅子的点云换个存储顺序，分类结果会变吗？**
+
+PointNet 用共享映射独立处理各点，再用逐通道取最大等对称操作聚合全局特征。点的排列顺序不会改变这种汇总，局部和全局特征还可一起参与逐点标注。
+
+> **例子**　激光扫描先扫到椅背还是椅脚，文件里第一行可能不同。把行顺序打乱，空间坐标集合没变，系统仍应认出同一把椅子。
+
+**边界**　排列不变不等于对旋转、密度和遮挡不敏感。逐点计算后直接汇总也容易忽略邻域的细小几何关系。
+
+**资料**　[987](#ref-pointnet)
+
+**关联**　[池化、步幅与感受野](#node-pool) · [符号距离场与隐式表面](#node-sdf) · [迭代最近点配准](#node-icp)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial)
+
+<a id="node-sdf"></a>
+
+##### № 790　符号距离场与隐式表面
+
+**2019**　·　Signed distance function SDF DeepSDF 零水平集　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/sdf)
+
+**能不能不存每一块三角面，只问一个点离表面多远？**
+
+符号距离场为每个空间位置给出距物体表面的距离，并用符号区分内外。零值位置构成表面。DeepSDF 学习由形状编码和空间坐标共同决定的连续函数。
+
+> **例子**　把一只小球放在纸盒里，从盒外沿直线向球心移动。到球面的距离先缩小到零，再进入按约定标成负数的内部。
+
+**边界**　有些薄片或未封闭形状很难定义内外。神经近似也未必严格满足真实距离函数的性质，接触判断需复核。
+
+**资料**　[988](#ref-implicit)
+
+**关联**　[点集网络与排列不变性](#node-pointnet) · [神经辐射场](#node-nerf)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial)
+
+<a id="node-dust3r"></a>
+
+##### № 791　双视图点图回归
+
+**2023**　·　DUSt3R Pointmap Dense unconstrained stereo　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dust3r)
+
+**没提前量好两个相机的位置，如何直接拼出空间结构？**
+
+DUSt3R 读入图像对，为两幅图中的像素预测放到同一坐标系的三维点及置信信息。多张照片可以通过图像对之间的关系再做全局对齐，减少显式标定的前置步骤。
+
+> **例子**　游客在展柜左边和右边各拍一张。模型试着把两张照片里花瓶表面的点直接摆进同一个小型三维场景。
+
+**边界**　位置预测会利用训练先验。面对陌生镜头和缺乏重叠的场景，仍需验证相机、尺度和真实表面的误差。
+
+**资料**　[989](#ref-dust3r)
+
+**关联**　[双目视差与三角测量](#node-stereo) · [前向多视几何预测](#node-vggt)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial)
+
+<a id="node-vggt"></a>
+
+##### № 792　前向多视几何预测
+
+**2025**　·　VGGT Visual Geometry Grounded Transformer　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/vggt)
+
+**上百张照片中的相机、深度和轨迹可以共用一次计算吗？**
+
+VGGT 在图像内部与跨视图的信息交换之间切换，共享特征再预测相机参数、深度、三维点和跟踪结果等。一次前向计算可以提供多项几何估计，后续还可选择优化。
+
+> **例子**　给一组展馆走拍图，先取相机位置看参观路线，再查看某张图的深度，并在其他照片里追踪同一个展柜角点。
+
+**边界**　多项输出来自相同特征，彼此同意仍可能一起出错。实际测量要加入独立的尺度或位置基准。
+
+**资料**　[990](#ref-vggt)
+
+**关联**　[光束法平差](#node-bundle) · [双视图点图回归](#node-dust3r)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial)
+
+[返回总目录](#contents)
+
+<a id="volume-robotics"></a>
+
+## 卷 13　机器人、具身智能与世界模型 · Embodiment
+
+**当判断会改变真实世界，怎样及时发现自己做错了？**
+
+感知估计身体和世界的相对状态，规划寻找可行的动作，控制在变化中修正偏差，触觉在接触后补充证据。世界模型提供预演，现场反馈决定是否沿用刚才的决定。
+
+> **例子**　机器人收拾书桌，知道杯子该去托盘，也要绕开台灯。在手指感到滑动的那一刻，应立即调整或放下杯子，再决定是否继续。
+
+**进展**　触觉预训练、跨场景示范、动作条件预测和视觉语言动作系统正在交汇。相关报告仍依赖各自的设备与任务设置。
+
+**编者判断**　真正需要展示的是第一次尝试偏离之后的十秒。看机器人重新观察、放弃、改抓还是求助，比只看一次漂亮成功更有信息。
+
+**展望　2027–28**　如果触觉与世界模型能互补，在材质、载荷和位置同时变化的测试中，重新抓取次数和人工接管率应同步降低。
+
+**资料**　[993](#ref-controlbook) · [1012](#ref-slam) · [1025](#ref-sparsh24) · [1028](#ref-droid) · [246](#ref-vjepa) · [542](#ref-gemgo)
+
+<a id="chapter-control"></a>
+
+### 61　控制论、反馈与运动规划
+
+**一句“把杯子拿来”，怎样变成一段可执行的运动？**
+
+连续控制根据测到的偏差修正动作，运动学把末端目标换成关节条件，规划器寻找绕开障碍的路径。学习策略可以提出动作，但执行时还要满足时间、速度和身体结构的约束。
+
+> **例子**　拿一只柜子里的杯子。既要让夹爪够得到，也要让肘部不撞柜门，杯子稍有移动还得及时修正。
+
+**进展**　动作分块和滚动预测控制都要权衡一次安排多远、多久重新看现场。它们获取候选动作的方式并不相同。
+
+**编者判断**　判断控制质量先看扰动后的恢复曲线。只给最后一张到位照片，会漏掉中途的来回摆动和过大用力。
+
+**展望　2027–28**　若高层模型更擅长把目标交给低层控制，增加推理时延时，短时跟踪误差应能维持在原来的范围内。
+
+**资料**　[991](#ref-rosenblueth) · [998](#ref-modrobot) · [1003](#ref-rrt) · [1005](#ref-mpc) · [535](#ref-dp)
+
+[误差如何回到动作](#part-control-1)　·　[从手的位置回到关节](#part-control-2)　·　[在可行空间里找路](#part-control-3)
+
+<a id="part-control-1"></a>
+
+#### 61.01　误差如何回到动作
+
+**把水温调回目标值，为什么有时越调越偏？**
+
+反馈把实际输出送回控制器，测量、计算和执行都有延迟。控制器决定现在纠正多少，稳定性分析追问这种反复纠偏会逐渐收敛还是不断放大。
+
+> **例子**　淋浴水温要几秒才对旋钮变化作出反应。刚调完还觉得冷又猛转一次，很快会热过头，再反方向猛调就开始来回摆。
+
+**进展**　经典稳定性分析可以和学习控制配合使用。学习器能改变估计或目标，实际系统仍要处理采样周期和输入上限。
+
+**编者判断**　先把传感器和执行器之间的等待量出来。若延迟本身在变化，仅在标准速度下调好参数很难令人放心。
+
+**展望　2027–28**　能感知延迟的控制器应在反馈偶尔变慢时减少过冲，可比较相同扰动下回到目标范围的时间。
+
+**资料**　[991](#ref-rosenblueth) · [994](#ref-pid) · [995](#ref-statefeedback) · [993](#ref-controlbook)
+
+[负反馈与控制论](#node-feedback)　·　[比例、积分与微分控制](#node-pid)　·　[稳定性与李雅普诺夫函数](#node-stability)
+
+<a id="node-feedback"></a>
+
+##### № 793　负反馈与控制论
+
+**1943**　·　Cybernetics Negative feedback Closed loop 控制回路　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/feedback)
+
+**不预知每阵风，恒温器怎么把屋里温度稳住？**
+
+把目标与实际测量相减，让动作倾向于抵消偏差，并反复观察后果。控制论把这类行为放入信息传递与调节的共同框架，关注目标怎样通过反馈影响下一步。
+
+> **例子**　窗户被风吹开，屋里变冷。恒温器并不知道窗户状态，只要温度跌到设定范围以下就增加供热，回升后减小供热。
+
+**边界**　负反馈的方向正确也可能因延迟和增益过大而振荡。年份标记相关早期论文，调节装置本身更早就有。
+
+**资料**　[991](#ref-rosenblueth) · [992](#ref-hebb2) · [993](#ref-controlbook)
+
+**关联**　[比例、积分与微分控制](#node-pid) · [强化学习](#node-rl) · [包容架构与行为分层](#node-subsumption) · [视觉伺服](#node-visualservo) · [卡尔曼滤波](#node-kalman)
+
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 强化学习](#field-rl) · [走近、抓稳、再放手](#tour-closed-loop) · [夹爪为什么来回摆](#lab-servo)
+
+**Agent 册**　[目标与负反馈](https://binary-1024.github.io/agent-evolution/#node/goal)
+
+<a id="node-pid"></a>
+
+##### № 794　比例、积分与微分控制
+
+**1942**　·　PID Proportional Integral Derivative controller　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pid)
+
+**一个调节器为什么要同时看现在、过去和变化速度？**
+
+比例项按当前误差纠正，积分项积累持续偏差，微分项依据变化趋势增加阻尼。三项组合能在合适对象上兼顾响应速度、稳态误差和过冲。
+
+> **例子**　骑车跟队，发现落后就加速，长坡上一直差一点就持续加力，眼看快追过头时先收一点力。
+
+**边界**　积分可能在执行器达到上限后继续积累，微分会放大测量噪声。所引论文讨论经典整定，未给出通用最佳参数。
+
+**资料**　[994](#ref-pid) · [993](#ref-controlbook)
+
+**关联**　[负反馈与控制论](#node-feedback) · [稳定性与李雅普诺夫函数](#node-stability) · [阻抗控制与柔顺操作](#node-impedance)
+
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [预测、规划、控制与监督](#compare-predict-act) · [夹爪为什么来回摆](#lab-servo)
+
+<a id="node-stability"></a>
+
+##### № 795　稳定性与李雅普诺夫函数
+
+**1960**　·　Lyapunov stability Asymptotic stability 稳定性证书　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/stability)
+
+**怎样说明一个系统在受到小扰动后不会越跑越远？**
+
+寻找在平衡点为零、附近其他位置为正的标量函数，观察它沿运动怎样变化。在适当条件下不增可说明稳定，除平衡点外严格下降还能支持渐近收敛。
+
+> **例子**　碗底的一颗小球被轻推，势能和动能可以互换。若滚动中逐渐耗散总能量，球会慢慢回到碗底附近。
+
+**边界**　局部结论只覆盖证明适用的范围。换掉负载或引入延迟后，原来的函数未必仍满足条件。
+
+**资料**　[995](#ref-statefeedback) · [996](#ref-lyapunov)
+
+**关联**　[比例、积分与微分控制](#node-pid) · [模型预测控制](#node-mpc)
+
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [夹爪为什么来回摆](#lab-servo)
+
+<a id="part-control-2"></a>
+
+#### 61.02　从手的位置回到关节
+
+**同一个杯把，手肘为什么能有两种摆法？**
+
+机械臂的关节定义它自己的构型空间。正运动学沿连杆推算末端，逆运动学反求可行姿势，雅可比矩阵再把小范围内的关节速度与手的速度联系起来。
+
+> **例子**　把手指按在桌上一点，手肘可以向两侧改变方向。目标点相同，肘部可能与旁边的椅背发生完全不同的碰撞。
+
+**进展**　现代机器人学习常输出末端位姿或关节动作。跨本体数据要说明每个数字属于哪个坐标系和控制接口。
+
+**编者判断**　一段示范缺少相机到机器人的变换，就像给了精确地址却没说在哪座城市。先验算坐标，再谈策略泛化。
+
+**展望　2027–28**　若不同机型能用统一任务空间接口，换一条臂时，重新采集同一抓取动作所需的示范应当更少。
+
+**资料**　[997](#ref-dh) · [1000](#ref-dexterity) · [998](#ref-modrobot) · [533](#ref-rtx)
+
+[坐标系与正运动学](#node-forwardkin)　·　[逆运动学与可达性](#node-ik)　·　[速度雅可比与奇异位形](#node-jacobian)
+
+<a id="node-forwardkin"></a>
+
+##### № 796　坐标系与正运动学
+
+**1955**　·　Forward kinematics Denavit-Hartenberg DH 齐次变换　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/forwardkin)
+
+**知道每个关节转了多少，手指现在在哪里？**
+
+为相邻连杆定义局部坐标系，把它们之间的平移和旋转写成变换。按连接次序相乘，就得到末端相对于基座的位置与方向。关节读数改变时重新计算即可。
+
+> **例子**　两节等长的折尺先完全伸直，末端离起点两个尺长。第二节转成直角，末端就位于横向和纵向各一尺的位置。
+
+**边界**　变换的次序一般不能交换。零位标定、连杆弯曲和夹具偏置都会让计算位置偏离真实接触点。
+
+**资料**　[997](#ref-dh) · [998](#ref-modrobot)
+
+**关联**　[矩阵乘法](#node-matmul) · [逆运动学与可达性](#node-ik)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 具身智能与机器人](#field-embodied)
+
+<a id="node-ik"></a>
+
+##### № 797　逆运动学与可达性
+
+**跨期**　·　Inverse kinematics IK Workspace Joint limits　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/ik)
+
+**想把夹爪放到杯口上方，关节应该分别转多少？**
+
+给定末端目标位姿，反求一组能实现它的关节变量。某些结构可以解析求解，通用方法常从当前姿势出发迭代缩小偏差，同时检查关节限位等约束。
+
+> **例子**　两节折尺的末端都要碰到同一点，关节可以朝上折，也可以朝下折。若桌下有抽屉，其中一组就可能用不了。
+
+**边界**　终点能到并不说明有无碰撞的连续路径。局部数值法找不到解，也不能独自证明目标在工作空间之外。
+
+**资料**　[998](#ref-modrobot) · [999](#ref-robotarm)
+
+**关联**　[坐标系与正运动学](#node-forwardkin) · [速度雅可比与奇异位形](#node-jacobian) · [概率路图](#node-prmroad)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 具身智能与机器人](#field-embodied)
+
+<a id="node-jacobian"></a>
+
+##### № 798　速度雅可比与奇异位形
+
+**1985**　·　Robot Jacobian Manipulability Singularity　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/jacobian)
+
+**手臂伸到最直时，为什么沿某个方向特别难使劲移动？**
+
+运动学雅可比矩阵在当前姿势附近把关节速度映射为末端速度。某些构型使矩阵失去秩，末端瞬时可动方向减少。接近这些姿势时，微小目标变化也可能要求很大的关节速度。
+
+> **例子**　把两节尺完全摊平，轻轻弯一下中间关节，末端先明显偏向一侧，沿原来伸直方向缩短的量却很小。
+
+**边界**　这是局部速度关系。不能沿某方向瞬时运动不代表换个姿势后仍然去不了，也不等于硬件已经损坏。
+
+**资料**　[1000](#ref-dexterity) · [998](#ref-modrobot)
+
+**关联**　[逆运动学与可达性](#node-ik) · [秩与奇异值分解](#node-svd)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 具身智能与机器人](#field-embodied)
+
+<a id="part-control-3"></a>
+
+#### 61.03　在可行空间里找路
+
+**手碰得到柜子里的杯子，怎样保证途中不撞门框？**
+
+采样规划绕开枚举每个关节角度的负担。可以先搭一张反复使用的路网，也可以从起点快速长出树。滚动优化再把速度、控制量和未来代价纳入考虑。
+
+> **例子**　搬一把长凳绕过楼梯拐角。每个状态都要记录位置和朝向，两个姿势都安全也要确认中间转过去时不撞墙。
+
+**进展**　生成式动作策略可一次给出一串动作，执行近端几步再更新。与显式动力学求解相比，应分别检查可行性和重规划时延。
+
+**编者判断**　把路是否存在、实际能否跟随、出现新障碍能否停下分别验收。三者在空旷演示中太容易混在一起。
+
+**展望　2027–28**　若学习样本能加速狭窄区域搜索，固定碰撞检查次数后，穿过相同窄门的成功率应当提高。
+
+**资料**　[1001](#ref-roadmap) · [1003](#ref-rrt) · [1004](#ref-rrtstar) · [1005](#ref-mpc) · [535](#ref-dp)
+
+[概率路图](#node-prmroad)　·　[快速扩展随机树](#node-rrt)　·　[模型预测控制](#node-mpc)
+
+<a id="node-prmroad"></a>
+
+##### № 799　概率路图
+
+**1996**　·　PRM Probabilistic roadmap Configuration space　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/prmroad)
+
+**同一个工位每天要规划上千次，哪些计算可以提前做好？**
+
+在构型空间采样许多无碰撞姿势，用局部规划器尝试连接相邻姿势，保留经过检查的边。查询时把起点和目标接入已建好的路网，再执行图搜索。
+
+> **例子**　机械臂每次从不同的格子取零件。货架位置固定，就可以提前记下绕开立柱的若干姿势和它们之间可通过的动作。
+
+**边界**　稀少样本可能错过狭窄通道。工位障碍或负载形状变化后，原来安全的边也要重新核对。
+
+**资料**　[1001](#ref-roadmap) · [1002](#ref-lavalle)
+
+**关联**　[逆运动学与可达性](#node-ik) · [快速扩展随机树](#node-rrt)
+
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 搜索、规划与决策](#field-planning)
+
+<a id="node-rrt"></a>
+
+##### № 800　快速扩展随机树
+
+**1998**　·　RRT RRT\* Rapidly-exploring random tree　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/rrt)
+
+**只为眼前一次任务找路，怎样优先试还没到过的地方？**
+
+从起点长出搜索树。随机抽取一个目标构型，找到树上距离较近的点，尝试朝样本扩展可行的一段。面向空旷区域的节点有更多机会被选中，RRT\* 还会重接邻边改善路径。
+
+> **例子**　推长桌出门，先随机试房间里的各种位置和朝向，每次从已有可行姿势向新方向挪一点，逐渐绕开桌旁的柜子。
+
+**边界**　普通 RRT 找到第一条路径时可能很绕。渐近最优结论需要相应假设，也不保证有限时间内就能找到通路。
+
+**资料**　[1003](#ref-rrt) · [1004](#ref-rrtstar) · [1002](#ref-lavalle)
+
+**关联**　[概率路图](#node-prmroad) · [模型预测控制](#node-mpc)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 搜索、规划与决策](#field-planning) · [交汇 · 把红杯递给我](#cross-cup) · [预测、规划、控制与监督](#compare-predict-act)
+
+<a id="node-mpc"></a>
+
+##### № 801　模型预测控制
+
+**2000**　·　MPC Receding horizon control 滚动时域优化　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mpc)
+
+**既然已经计划了接下来十步，为什么只执行第一步？**
+
+用动力学模型从当前状态预测一段未来，在状态和输入约束下选择代价较小的动作序列。先执行最前一段，获得新观测后把时间窗口前移，再求解一次。
+
+> **例子**　推小车进电梯，先估计按几种速度走能否及时停住。滚轮在地毯上比预想更慢，下一次规划就从实际位置重新计算。
+
+**边界**　有限窗口可能把困难推到窗外，模型失准也会误判约束。稳定性和可持续求解需要专门设计，并受实时预算限制。
+
+**资料**　[1005](#ref-mpc) · [1006](#ref-underactuated)
+
+**关联**　[稳定性与李雅普诺夫函数](#node-stability) · [快速扩展随机树](#node-rrt) · [动作扩散策略](#node-diffpolicy) · [概率动力学集成](#node-pets) · [视觉伺服](#node-visualservo) · [位置与力混合控制](#node-hybridforce)
+
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 概率推断与因果](#field-inference) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl) · [走近、抓稳、再放手](#tour-closed-loop) · [世界模型能想多远](#lab-drift)
+
+[返回总目录](#contents)
+
+<a id="chapter-mapping"></a>
+
+### 62　移动机器人、定位与地图
+
+**没有现成地图，机器人怎样知道自己是不是绕回了原地？**
+
+定位估计身体所在的位置和方向，建图保存环境结构。两者相互依赖，观测到旧地标时可以一起纠正。另一条传统从眼前的感知直接决定行动，让快速反应不必等待完整世界图。
+
+> **例子**　扫地机绕餐桌一圈，轮子在地毯上打了滑。再次看见充电座，它才发现自己估计的餐桌前后差了半米。
+
+**进展**　视觉惯性定位融合镜头与运动信号，交互式仿真平台则允许在不同房屋中测试带记忆的导航策略。
+
+**编者判断**　复查一条路线，我先找系统认错旧地点的那一刻。里程偏差常是慢慢积累，错误的闭环约束却可能一下改坏整张地图。
+
+**展望　2027–28**　若几何与语义地图能互相校验，摆设改变后，再次进入相似走廊时误认楼层的次数应当减少。
+
+**资料**　[871](#ref-robotshakey) · [1007](#ref-brooks) · [1014](#ref-ekf) · [1015](#ref-graphslam) · [1017](#ref-orbslam3) · [1038](#ref-habitat)
+
+[计划与反应的分工](#part-mapping-1)　·　[位置是一个估计](#part-mapping-2)　·　[边走边改地图](#part-mapping-3)
+
+<a id="part-mapping-1"></a>
+
+#### 62.01　计划与反应的分工
+
+**先画好地图再出发，还是看见障碍就绕开？**
+
+早期移动系统尝试把感知、符号计划和动作连接起来。行为式机器人强调快速局部反应。完整系统需要确定何时值得花时间规划，何时必须先停下。
+
+> **例子**　服务车去送水，知道要进哪一间屋是计划。小孩突然出现在面前，需要立刻减速，不能等全楼路线算完。
+
+**进展**　视觉导航模型可以从经历中学习记忆，而带有明确停止条件的执行组件仍值得保留。模拟平台能重放两类机制相互冲突的情形。
+
+**编者判断**　识别路线是否走完和判断此刻能否继续前进应该有不同的更新频率。后者不能被网络请求阻塞。
+
+**展望　2027–28**　把高层规划器偶尔暂停，独立反应层若工作正常，停顿会拖慢送达，但不应增加近距离接触。
+
+**资料**　[871](#ref-robotshakey) · [1007](#ref-brooks) · [1009](#ref-stanley) · [1088](#ref-pointnav) · [1038](#ref-habitat)
+
+[Shakey 的感知与行动回路](#node-shakey)　·　[包容架构与行为分层](#node-subsumption)　·　[自主驾驶的系统集成](#node-stanley)
+
+<a id="node-shakey"></a>
+
+##### № 802　Shakey 的感知与行动回路
+
+**1966**　·　Shakey SRI Mobile robot Sense plan act　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/shakey)
+
+**让机器“把箱子推到隔壁”，为什么比在纸上排步骤难？**
+
+Shakey 项目把移动、相机观察、环境表示、路线选择和简单物体操作放进同一套系统。计划里的符号要能指向真实物体，执行后的新观察又会改变下一步。
+
+> **例子**　纸上写“穿过门”。现实里需要找门框、摆正机身、估计通道是否够宽，再确认自己到了门的另一侧。
+
+**边界**　项目在受限的室内场景中工作。起始年份取 SRI 的项目记录，不能由此推断所有组件在当年就已完备。
+
+**资料**　[871](#ref-robotshakey) · [870](#ref-strips)
+
+**关联**　[动作的前提与效果](#node-strips) · [包容架构与行为分层](#node-subsumption)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 搜索、规划与决策](#field-planning)
+
+**Agent 册**　[Shakey 机器人](https://binary-1024.github.io/agent-evolution/#node/shakey)
+
+<a id="node-subsumption"></a>
+
+##### № 803　包容架构与行为分层
+
+**1986**　·　Subsumption architecture Rodney Brooks 行为主义机器人　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/subsumption)
+
+**新加一个巡逻功能，怎样保留原有的避障反应？**
+
+把行为分成可以独立运行的层，较复杂的层通过抑制或替换部分信号来调节较简单的层。可以先建成能避障的系统，再逐层加入漫游和探索等行为。
+
+> **例子**　底层根据近距离障碍转向，上一层给出想去的方向。即使上层暂时没有明确目标，底层仍可继续处理身边的变化。
+
+**边界**　各层都能单独运行，不保证组合后会到达目标。信号优先级安排不当，机器人可能在门口反复犹豫。
+
+**资料**　[1007](#ref-brooks) · [1008](#ref-behavior)
+
+**关联**　[Shakey 的感知与行动回路](#node-shakey) · [负反馈与控制论](#node-feedback) · [自主驾驶的系统集成](#node-stanley)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 具身智能与机器人](#field-embodied)
+
+**Agent 册**　[包容架构 Subsumption](https://binary-1024.github.io/agent-evolution/#node/subsumption)
+
+<a id="node-stanley"></a>
+
+##### № 804　自主驾驶的系统集成
+
+**2006**　·　Stanley DARPA Grand Challenge 越野导航　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/stanley)
+
+**沿着指定路线穿越荒漠，怎么判断眼前哪里能走？**
+
+Stanley 把多种传感器、状态估计、地面识别、路径选择和车辆控制组织在实时系统里。近处传感器提供的可行驶线索还能帮助视觉模块适应眼前地表的外观。
+
+> **例子**　刚驶进一段浅色沙路，近处量出的平整区域给相机一批新样本。视觉由此尝试更早辨认远处相似路面，给减速和转向留下时间。
+
+**边界**　2006 年论文回顾 2005 年的比赛。限定越野赛程里的表现不能直接说明系统能处理繁忙城市街道。
+
+**资料**　[1009](#ref-stanley)
+
+**关联**　[包容架构与行为分层](#node-subsumption) · [占据栅格地图](#node-occupancy)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 具身智能与机器人](#field-embodied)
+
+<a id="part-mapping-2"></a>
+
+#### 62.02　位置是一个估计
+
+**轮子和相机给出两个不同位置，应该相信哪一个？**
+
+从上一时刻和动作先做预测，按观测质量修正位置，并留下不确定程度。把空间切成栅格保存占用证据，还能区分没去过的地方和已经看见的空地。
+
+> **例子**　轮速表说前进一米，地面有水可能打滑。看到离门框只剩半米后，需要结合测距精度和打滑可能重新估计。
+
+**进展**　视觉惯性系统利用不同采样频率的传感器。点云对齐也可以为轨迹优化提供局部几何约束。
+
+**编者判断**　记录传感器时间戳和坐标系比急着拼接数据更重要。即使都很准，两次测量错开半秒也会互相矛盾。
+
+**展望　2027–28**　将时间偏移作为待估计量后，快速转动时的定位误差应比匀速直行更明显地改善。
+
+**资料**　[1010](#ref-kalman) · [1011](#ref-occupancy) · [1013](#ref-icp) · [1017](#ref-orbslam3)
+
+[卡尔曼滤波](#node-kalman)　·　[占据栅格地图](#node-occupancy)　·　[迭代最近点配准](#node-icp)
+
+<a id="node-kalman"></a>
+
+##### № 805　卡尔曼滤波
+
+**1960**　·　Kalman filter Prediction Correction Covariance　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/kalman)
+
+**怎样把运动预测和有噪声的新读数合成一次估计？**
+
+先用线性动力学推进状态估计和误差协方差，再根据预测观测与实际观测之差修正状态。卡尔曼增益取决于两边的不确定性，线性高斯条件下可递推得到后验。
+
+> **例子**　预测位置十米，独立测距读到十四米。若一维预测方差是测距方差的三倍，增益为四分之三，修正后是十三米。
+
+**边界**　误差相关、测量偏置和错误的噪声设定都会改变结论。只有一个均值和协方差，也难保留两个分离的位置猜测。
+
+**资料**　[1010](#ref-kalman) · [052](#ref-mld)
+
+**关联**　[粒子滤波](#node-particle) · [检测、关联与身份保持](#node-tracking) · [负反馈与控制论](#node-feedback) · [双目视差与三角测量](#node-stereo)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 概率推断与因果](#field-inference) · [领域史 · 科学发现与预测](#field-science) · [走近、抓稳、再放手](#tour-closed-loop) · [定位该信谁](#lab-filter-gain)
+
+<a id="node-occupancy"></a>
+
+##### № 806　占据栅格地图
+
+**1989**　·　Occupancy grid mapping Free Unknown Occupied　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/occupancy)
+
+**雷达没有报障碍的地方，就一定能过去吗？**
+
+把环境划成小格，用每格被占据的概率或对数几率保存证据。一次有效测距通常为沿途提供空闲线索，为命中位置提供占用线索，物体后方则可能没有被看见。
+
+> **例子**　书柜挡住了一半房间。机器人看清到书柜之间的过道，也找到了柜门，却没有理由把柜子后面整片区域涂成可以行驶。
+
+**边界**　格子大小限制了细障碍的表达。透明物体和镜面可能破坏测距假设，相邻格的误差也未必独立。
+
+**资料**　[1011](#ref-occupancy) · [1012](#ref-slam)
+
+**关联**　[自主驾驶的系统集成](#node-stanley) · [同步定位与建图](#node-slam)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 概率推断与因果](#field-inference)
+
+<a id="node-icp"></a>
+
+##### № 807　迭代最近点配准
+
+**1992**　·　ICP Iterative closest point Point cloud registration　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/icp)
+
+**从两个位置扫到的点云，怎样拼成同一个角落？**
+
+先按当前位姿寻找对应的近邻点，估计能减小匹配残差的刚体变换，更新点云位置后重新找对应。重复两步直到改进很小或达到预算。
+
+> **例子**　把两张描在透明纸上的房间轮廓叠起来，先让大部分墙角大致对上，再反复轻移和转动，直到重叠部分更吻合。
+
+**边界**　初始错位过大时，最近点可能来自另一面墙。重复走廊里很低的残差也可能对应完全错误的位置。
+
+**资料**　[1013](#ref-icp)
+
+**关联**　[点集网络与排列不变性](#node-pointnet) · [位姿图与闭环校正](#node-graphslam)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 概率推断与因果](#field-inference)
+
+<a id="part-mapping-3"></a>
+
+#### 62.03　边走边改地图
+
+**绕楼一圈回到大厅，应该把误差算在哪一步？**
+
+定位与建图共享未知量。可以在线更新一组猜测，也可以把过去的位姿和观测关系保存为图，发现旧地点后重新分配整条路径上的误差。
+
+> **例子**　你用步数画一圈操场，最后一段偏到起点右边。与其突然画一条横线接回去，不如回看每一段的方向和步长。
+
+**进展**　ORB-SLAM3 将视觉和惯性观测放进同一估计框架，也处理跟踪中断后多张局部地图的衔接。
+
+**编者判断**　能绕回原地是一种证据，误把相似门牌认作同一处却会制造有害的强约束。候选识别和几何验证应分别统计。
+
+**展望　2027–28**　在遮挡和快速掉头测试中，多地图策略若有用，应缩短丢失后的恢复距离，并保留此前已经稳定的区域。
+
+**资料**　[1014](#ref-ekf) · [892](#ref-fastslam) · [1015](#ref-graphslam) · [1017](#ref-orbslam3)
+
+[同步定位与建图](#node-slam)　·　[轨迹采样与条件地图](#node-fastslam)　·　[位姿图与闭环校正](#node-graphslam)　·　[特征地图与视觉惯性定位](#node-orbslam)
+
+<a id="node-slam"></a>
+
+##### № 808　同步定位与建图
+
+**1990**　·　SLAM Simultaneous localization and mapping 地标相关性　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/slam)
+
+**造地图需要知道位置，定位置又需要地图，第一步怎么走？**
+
+可以任取起点坐标，把机器人的位置与地标的相对关系一起估计。走动带来新约束，同一次观测造成的误差也会让不同量相关。再次看见旧地标时，两边估计都可能改变。
+
+> **例子**　进门看到左边两米有立柱，先以门口为原点画下柱子。绕过货架又看见它，如果距离对不上，就要同时检查路线和柱子的位置。
+
+**边界**　在相对坐标中自洽并不提供绝对经纬度。哪些测量属于同一地标，也常比后续更新本身更难判断。
+
+**资料**　[1014](#ref-ekf) · [1012](#ref-slam)
+
+**关联**　[占据栅格地图](#node-occupancy) · [轨迹采样与条件地图](#node-fastslam) · [双目视差与三角测量](#node-stereo) · [视觉伺服](#node-visualservo)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 具身智能与机器人](#field-embodied) · [走近、抓稳、再放手](#tour-closed-loop) · [定位该信谁](#lab-filter-gain)
+
+<a id="node-fastslam"></a>
+
+##### № 809　轨迹采样与条件地图
+
+**2002**　·　FastSLAM Rao-Blackwellized particle filter　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/fastslam)
+
+**保留一百条可能路线，是否还要同时猜一百套完整的地标组合？**
+
+FastSLAM 用粒子表示可能的机器人路径。在给定路径与观测对应等假设下，地标估计可拆成许多小问题，每个粒子维护基于自己那段路径推断出的地图。
+
+> **例子**　机器人不确定刚才走的是哪条岔路。沿左路和右路各存一些候选，每条路线上看到的路灯都能分别更新，等新路标出现再调整权重。
+
+**边界**　真实路径一旦在重采样时被删掉，就很难重新找回。地标间的条件独立还依赖选用的观测与关联模型。
+
+**资料**　[892](#ref-fastslam)
+
+**关联**　[同步定位与建图](#node-slam) · [粒子滤波](#node-particle)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 概率推断与因果](#field-inference)
+
+<a id="node-graphslam"></a>
+
+##### № 810　位姿图与闭环校正
+
+**2006**　·　GraphSLAM Pose graph optimization Loop closure　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/graphslam)
+
+**重新看见起点，怎样让前面拐过的弯都参与纠错？**
+
+用图节点表示各时刻位姿，也可显式加入地标。边或因子记录里程、相对位置和观测约束。闭环检测发现旧地点后增加远距离联系，再联合优化各项带权残差。
+
+> **例子**　在十张草图的相邻边之间装上弹簧，又把第一张和最后一张钉在同一入口。平衡下来，许多张图都只需要略微挪动。
+
+**边界**　错误闭环可能把原本不同的走廊拉到一起。优化器只会设法满足给定约束，必须先检验匹配是否可信。
+
+**资料**　[1015](#ref-graphslam) · [1012](#ref-slam)
+
+**关联**　[迭代最近点配准](#node-icp) · [因子图](#node-factorgraph) · [特征地图与视觉惯性定位](#node-orbslam)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 具身智能与机器人](#field-embodied)
+
+<a id="node-orbslam"></a>
+
+##### № 811　特征地图与视觉惯性定位
+
+**2015**　·　ORB-SLAM ORB-SLAM3 Keyframe VIO　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/orbslam)
+
+**随手拿着相机走，系统怎样边跟踪边记住地点？**
+
+ORB-SLAM 在关键帧和地图点之间维护可重复识别的局部特征，结合实时跟踪、局部建图与闭环。后续版本还能利用惯性读数，并在跟踪中断后管理多张地图。
+
+> **例子**　从墙上画框旁经过，系统保存一批角点。走过空白墙一时失去视觉线索，重新看到画框时可尝试找回先前所在位置。
+
+**边界**　光照剧变、运动模糊和重复纹理可能让匹配中断。加入惯性信息还需要时间同步、标定和足够的运动激励。
+
+**资料**　[1016](#ref-orbslam) · [1017](#ref-orbslam3)
+
+**关联**　[位姿图与闭环校正](#node-graphslam) · [运动恢复结构](#node-sfm)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 具身智能与机器人](#field-embodied)
+
+[返回总目录](#contents)
+
+<a id="chapter-manipulation"></a>
+
+### 63　抓取、触觉与技能组合
+
+**能说出“轻拿轻放”，机器人就能端起纸杯吗？**
+
+操作研究关心手和物体接触之后发生什么。视觉提供可能的抓点，接触反馈帮助调整力道，示范给出动作的时间结构，技能选择还要把人的意图翻译成此刻可行的一步。
+
+> **例子**　纸杯装水后变重，侧壁又容易变形。夹得太松会滑，夹得太紧会瘪。夹爪挡住相机以后，指尖的信号可能比外观更有用。
+
+**进展**　触觉表征可以自监督预训练，真实操作数据集记录跨场景示范。通用动作模型仍要与具体执行器和传感器对接。
+
+**编者判断**　报告抓取成功时应该注明观察到哪一刻。刚离开桌面、移动中没有掉落、放下后内容完好，分别考核不同能力。
+
+**展望　2027–28**　如果触觉确实提供了视觉缺失的线索，在遮挡、低摩擦和重量变化下，掉落与过度挤压应当同时减少。
+
+**资料**　[1019](#ref-force) · [1022](#ref-dexnet) · [1025](#ref-sparsh24) · [1028](#ref-droid) · [542](#ref-gemgo)
+
+[接近、接触与顺应](#part-manipulation-1)　·　[从几何抓点到触觉信号](#part-manipulation-2)　·　[动作从哪里来](#part-manipulation-3)
+
+<a id="part-manipulation-1"></a>
+
+#### 63.01　接近、接触与顺应
+
+**为什么擦桌子不能一味要求手沿绝对直线运动？**
+
+接近阶段可以根据图像误差调位置，接触后需要处理环境施加的力。按方向分配位置和力目标，或设计受力后的让步方式，都能缓和几何估计的误差。
+
+> **例子**　抹布沿桌面向前走，桌板却微微翘起。只管走直线会越压越紧，允许手顺着起伏移动，才有机会保持均匀接触。
+
+**进展**　基于相机的闭环抓取在接近途中重新选择姿势。低层顺应控制仍负责更快的接触响应。
+
+**编者判断**　高层目标可以是“擦到边缘”，底层还必须知道擦到边缘时应该允许多大偏差、何时减力和停止。
+
+**展望　2027–28**　若位置策略同时输出随阶段变化的柔顺程度，遇上桌面高度偏差时峰值接触力应降低。
+
+**资料**　[1018](#ref-servo) · [1019](#ref-force) · [1020](#ref-constraintctrl) · [1089](#ref-closedloop)
+
+[视觉伺服](#node-visualservo)　·　[位置与力混合控制](#node-hybridforce)　·　[阻抗控制与柔顺操作](#node-impedance)
+
+<a id="node-visualservo"></a>
+
+##### № 812　视觉伺服
+
+**1996**　·　Visual servoing IBVS PBVS Image feedback　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/visualservo)
+
+**夹爪靠近时杯子被挪了一点，能边看边改吗？**
+
+在每个反馈周期提取图像特征或估计目标相对位姿，把它和希望看到的结果比较，根据偏差计算相机或末端速度。新的画面再提供下一次修正。
+
+> **例子**　把相机装在手腕上，目标是让杯口中心落在画面十字线下。每次只挪一点，再看十字线还差多远。
+
+**边界**　目标被手指挡住就可能失去反馈。深度误差、帧率和相机到手腕的标定都会影响收敛与路径。
+
+**资料**　[1018](#ref-servo)
+
+**关联**　[负反馈与控制论](#node-feedback) · [位置与力混合控制](#node-hybridforce) · [抓取与放置的空间对应](#node-transporter) · [同步定位与建图](#node-slam) · [模型预测控制](#node-mpc)
+
+**延伸**　[领域史 · 计算机视觉](#field-vision) · [领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 具身智能与机器人](#field-embodied) · [走近、抓稳、再放手](#tour-closed-loop) · [预测、规划、控制与监督](#compare-predict-act) · [两眼之间有多远](#lab-stereo-depth) · [定位该信谁](#lab-filter-gain) · [夹爪为什么来回摆](#lab-servo)
+
+<a id="node-hybridforce"></a>
+
+##### № 813　位置与力混合控制
+
+**1981**　·　Hybrid position-force control Task frame　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/hybridforce)
+
+**要让笔沿着纸走，又不要把纸戳破，怎样分开下指令？**
+
+在任务坐标系中区分可自由移动和受环境约束的方向。沿纸面可以跟踪位置或速度，沿法向调节接触力，由控制器把两部分要求合成关节动作。
+
+> **例子**　在斜桌板上写字，笔沿纸面走出横竖笔画，朝纸面里面则只需保持合适压力。桌板转动时，相应方向也要更新。
+
+**边界**　接触面的方向或刚度估错，原有分工就会失效。突然离开表面时还需要切换控制方式。
+
+**资料**　[1019](#ref-force) · [998](#ref-modrobot)
+
+**关联**　[视觉伺服](#node-visualservo) · [阻抗控制与柔顺操作](#node-impedance) · [模型预测控制](#node-mpc) · [动作扩散策略](#node-diffpolicy)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 具身智能与机器人](#field-embodied) · [交汇 · 把红杯递给我](#cross-cup) · [走近、抓稳、再放手](#tour-closed-loop)
+
+<a id="node-impedance"></a>
+
+##### № 814　阻抗控制与柔顺操作
+
+**1985**　·　Impedance control Compliance Stiffness Damping　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/impedance)
+
+**碰到未知位置的挡板，机器手该坚持原路还是让一让？**
+
+阻抗控制规定偏离期望运动时，外力与位置、速度等变化应呈现怎样的动态关系。可以把末端想成带弹簧和阻尼的系统，分别设定受力后的让步程度与回稳速度。
+
+> **例子**　要把抽屉推回去，抽屉在比预计更近的位置合上。手能像压缩弹簧一样让出少许距离，避免机械地追赶原终点。
+
+**边界**　调软不自动等于安全。执行延迟、负载和环境刚度都影响稳定性，还要设置独立的速度与力限值。
+
+**资料**　[1020](#ref-constraintctrl) · [1021](#ref-impedance)
+
+**关联**　[位置与力混合控制](#node-hybridforce) · [比例、积分与微分控制](#node-pid)
+
+**延伸**　[领域史 · 三维视觉与空间智能](#field-spatial) · [领域史 · 具身智能与机器人](#field-embodied)
+
+<a id="part-manipulation-2"></a>
+
+#### 63.02　从几何抓点到触觉信号
+
+**相机看不见的指缝里，怎样知道东西要滑了？**
+
+抓取评价可以先用形状、接触模型和扰动估计成功机会。落手之后，柔性传感器把局部形变变成图像，学习器再从中提取受力、滑移或姿态线索。
+
+> **例子**　拿一只表面有水的玻璃瓶。瓶身轮廓与干燥时几乎一样，指尖接触斑点的微小滑动却可能先于整瓶下坠。
+
+**进展**　Sparsh 将自监督视觉学习方法用于光学触觉数据，比较了触力、滑移和位姿等下游任务。
+
+**编者判断**　与其只比较有没有触觉，我更想知道报警到滑落之间剩几毫秒。来不及利用的准确识别，难以改善操作。
+
+**展望　2027–28**　若预训练表示真能跨传感器迁移，换一块新指垫后，恢复原有滑移识别水平所需的标定样本应更少。
+
+**资料**　[1022](#ref-dexnet) · [1023](#ref-gelsight) · [1024](#ref-digit) · [1025](#ref-sparsh24)
+
+[鲁棒抓取与合成监督](#node-dexnet)　·　[光学触觉与接触成像](#node-gelsight)　·　[触觉表征预训练](#node-sparsh)
+
+<a id="node-dexnet"></a>
+
+##### № 815　鲁棒抓取与合成监督
+
+**2017**　·　Dex-Net 2.0 Grasp quality Robust grasp planning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dexnet)
+
+**看起来正好夹住的姿势，轻微挪偏还能成功吗？**
+
+Dex-Net 2.0 从三维模型和虚拟深度观测构造抓取候选，用解析抓取质量估计提供训练信号。网络学习从深度图和候选姿势预测在设定扰动下的抓取质量。
+
+> **例子**　夹住盒子角上的小突起，瞄准得极准时也许能提起。抓住较宽的两侧，即使位置错一点也有接触面，往往更稳。
+
+**边界**　模拟接触和摩擦分布只是近似。真实软包装可能大幅变形，模型打分还要通过对应夹具的实测核对。
+
+**资料**　[1022](#ref-dexnet) · [999](#ref-robotarm)
+
+**关联**　[从仿真到现实](#node-simreal) · [光学触觉与接触成像](#node-gelsight)
+
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied)
+
+<a id="node-gelsight"></a>
+
+##### № 816　光学触觉与接触成像
+
+**2017**　·　GelSight DIGIT Vision-based tactile sensor　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/gelsight)
+
+**手指里面装一台相机，它看见的是什么？**
+
+柔软表面随接触物体变形，内部相机在受控照明下记录反射或标记点变化。经过校准后，形状和位移线索可以帮助估计局部几何、接触受力和滑动趋势。
+
+> **例子**　把带纹路的硬币按在指垫上，外部镜头看不见接触面，内部的光影却像印章压出的纹路，稍微横推时还会跟着变化。
+
+**边界**　同样的图样在不同弹性材料和光照下对应不同的力。磨损、迟滞和重新装配后都可能需要校准。
+
+**资料**　[1023](#ref-gelsight) · [1024](#ref-digit)
+
+**关联**　[鲁棒抓取与合成监督](#node-dexnet) · [触觉表征预训练](#node-sparsh)
+
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied)
+
+<a id="node-sparsh"></a>
+
+##### № 817　触觉表征预训练
+
+**2024**　·　Sparsh Self-supervised touch representations TacBench　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/sparsh)
+
+**能让机器人先“摸过许多东西”，再教它认滑动吗？**
+
+把光学触觉传感器的接触图像用于掩码重建、自蒸馏或联合嵌入等预训练，再用获得的表示学习力、滑动和局部位姿等任务。少量标注由此可以服务更具体的判断。
+
+> **例子**　先让指垫接触许多不同表面的物体，不必每次都量出滑了几毫米。随后标少量滑动和稳定的片段，训练小型读出器。
+
+**边界**　表征在离线样本上读得准，还要验证它能否及时触发纠偏。接触几何和传感器类型改变也可能带来分布差异。
+
+**资料**　[1025](#ref-sparsh24)
+
+**关联**　[光学触觉与接触成像](#node-gelsight) · [掩码图像建模](#node-mae)
+
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied)
+
+<a id="part-manipulation-3"></a>
+
+#### 63.03　动作从哪里来
+
+**说“收拾餐桌”时，怎么决定先抓哪件东西？**
+
+空间操作网络把动作表示成从哪里拿、挪到哪里。技能编排把语言目标与当前可行动作结合。真实示范又为从观察到关节动作的直接学习提供数据。
+
+> **例子**　清理水渍前得拿抹布。即使已经选对技能，抹布在抽屉里还是桌上，也会让接下来的手部动作完全不同。
+
+**进展**　DROID 和跨本体数据把多地点采集的操作带进研究。空间动作模型还在改进如何表达观察位置和连续控制。
+
+**编者判断**　比较两种系统前先统一它们真正拥有的技能。一个已经装好开门程序，另一个从电机命令学起，任务同名也不公平。
+
+**展望　2027–28**　如果空间表征更善于迁移，移动相机和货架后，较少的新示范就能恢复放置精度。
+
+**资料**　[1026](#ref-transporter) · [1027](#ref-saycan) · [1028](#ref-droid) · [1090](#ref-spatialvla)
+
+[抓取与放置的空间对应](#node-transporter)　·　[语言规划与技能可行性](#node-saycan)　·　[多场景机器人示范](#node-droid)
+
+<a id="node-transporter"></a>
+
+##### № 818　抓取与放置的空间对应
+
+**2020**　·　Transporter Networks Pick and place Spatial displacement　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/transporter)
+
+**拼图旋转了九十度，机器人怎样跟着调整放置方向？**
+
+先从视觉表示里选取抓取位置，截出与拾取处相关的特征，再将它与整幅场景在候选位置和方向上比较，估计适合放置的空间变换。
+
+> **例子**　拾起一块有凸角的拼片，把凸角附近的特征像小模板一样在底板上试着旋转和平移，寻找能和空位对上的位置。
+
+**边界**　平面放置的假设便于计算，却难以覆盖绕到背后、持续施力或需要双手共同支撑的动作。
+
+**资料**　[1026](#ref-transporter)
+
+**关联**　[视觉伺服](#node-visualservo) · [语言规划与技能可行性](#node-saycan)
+
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied)
+
+<a id="node-saycan"></a>
+
+##### № 819　语言规划与技能可行性
+
+**2022**　·　SayCan Affordance grounding 语言技能组合　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/saycan)
+
+**“把饮料拿来”听起来合理，眼前的机器人有本事做到吗？**
+
+SayCan 为现成技能同时考虑两种分数，语言模型估计这一步是否符合指令和已完成的历史，技能价值估计反映当前状态下的成功可能。综合两者再决定下一项技能。
+
+> **例子**　杯子在高柜顶层，“去拿杯子”很贴题，机械臂却够不到。若技能库里有移动到底座旁的选项，可以先尝试改变位置。
+
+**边界**　技能库之外的动作无法靠重排获得。两组分数的校准和任务是否允许执行，仍需分别检查。
+
+**资料**　[1027](#ref-saycan)
+
+**关联**　[抓取与放置的空间对应](#node-transporter) · [具身推理与技能编排](#node-embodiedplan)
+
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 搜索、规划与决策](#field-planning)
+
+<a id="node-droid"></a>
+
+##### № 820　多场景机器人示范
+
+**2024**　·　DROID Distributed Robot Interaction Dataset Teleoperation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/droid)
+
+**同一种机械臂，为什么要运到许多不同厨房采集示范？**
+
+分散采集把视角、布局、物品和操作者习惯的变化带进真实操作数据。把图像、机器人状态和动作按时间对齐，能够训练策略并设计跨场景留出测试。
+
+> **例子**　十位操作者都把杯子放到沥水架，有人先转杯口，有人绕开水龙头。若只在一间厨房拍摄，模型可能把固定瓷砖当成位置提示。
+
+**边界**　场景多不代表所有机器人形态都覆盖。拆测试集要隔开地点、物体与采集会话，防止相邻片段跨组。
+
+**资料**　[1028](#ref-droid) · [533](#ref-rtx)
+
+**关联**　[跨本体示范数据](#node-openx) · [行为克隆](#node-bc) · [动作扩散策略](#node-diffpolicy) · [实机评测与恢复能力](#node-robotcheck)
+
+**延伸**　[领域史 · 具身智能与机器人](#field-embodied) · [走近、抓稳、再放手](#tour-closed-loop)
+
+[返回总目录](#contents)
+
+<a id="chapter-simulation"></a>
+
+### 64　仿真、动力学学习与世界模型
+
+**在机器自己的想象里练习，怎样避免练出只在想象中有效的本领？**
+
+物理模拟器根据给定方程推进状态，学习式动力学从经历估计变化，潜在世界模型还可以只保留决策相关信息。要判断这些模型是否有用，必须比较它们在不同动作下预测的后果。
+
+> **例子**　要把滑块停在红线前。影片看起来像真的滑动，仍可能把轻推与重推的停止位置排反。对策略来说，顺序排反比表面不够逼真更麻烦。
+
+**进展**　TD-MPC2 在潜在空间选择控制，V-JEPA 2 研究视频表征和动作条件预测，交互生成系统还探索实时响应。几类结果的证据不能混用。
+
+**编者判断**　世界模型的关键测试是从尽量相同的起点分岔，检查哪一个动作更接近目标，再和真实执行次序核对。
+
+**展望　2027–28**　如果学习到的动力学确实帮助选择，在陌生材质上，固定真实试验次数后，模型筛选方案应比随机或短视基线更稳。
+
+**资料**　[1029](#ref-simulator) · [1033](#ref-pets) · [1034](#ref-plannet) · [1036](#ref-tdmpc) · [246](#ref-vjepa) · [512](#ref-genie4)
+
+[先造一个能反复试的世界](#part-simulation-1)　·　[让系统自己学变化规律](#part-simulation-2)　·　[想象要走多远](#part-simulation-3)
+
+<a id="part-simulation-1"></a>
+
+#### 64.01　先造一个能反复试的世界
+
+**模拟器里能练一万次，是否相当于现实经验多了一万次？**
+
+接触求解器把受力和约束变成下一步状态。并行计算允许在许多场景中试验，可微分仿真还可追问末端误差受哪些参数影响。它们同时继承了写下的假设。
+
+> **例子**　一台机械臂在许多虚拟桌子边练推滑块。若所有桌子都漏掉了桌沿，练得再多也没经历过滑块卡住。
+
+**进展**　仿真平台可把传感器、对象状态和任务目标放在一起。家庭操作基准进一步考察多个动作共同改变环境的结果。
+
+**编者判断**　我会至少挑一件真实小事来校准，例如松手后物体滑行多远。对这种量都无法复现的模拟器，策略排名很难解释。
+
+**展望　2027–28**　若针对实际误差选择随机化范围，同样次数的仿真应能减少真实部署时的干预，而非只提高模拟分。
+
+**资料**　[1029](#ref-simulator) · [1030](#ref-diffsim) · [1031](#ref-mujwarp) · [1037](#ref-behaviorrobot)
+
+[接触动力学与物理引擎](#node-mujoco)　·　[可微分仿真](#node-diffsim)　·　[并行物理环境](#node-isaacgym)
+
+<a id="node-mujoco"></a>
+
+##### № 821　接触动力学与物理引擎
+
+**2012**　·　MuJoCo Multibody dynamics Contact simulation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mujoco)
+
+**夹爪碰到滑块的下一毫秒，到底会发生什么？**
+
+给物体指定惯性、关节、驱动和接触性质。物理引擎按选定的动力学与约束处理方式计算运动变化，用数值积分推进时间，再从新状态生成下一次观察。
+
+> **例子**　在虚拟桌面轻推一块木头。改变摩擦参数或手指落点，滑行距离和转动角度会变，控制器可以在重置后比较结果。
+
+**边界**　接触和摩擦都是数值近似。时间步长、几何简化和求解设置会改变结果，仿真中的稳定抓取需实物复验。
+
+**资料**　[1029](#ref-simulator) · [998](#ref-modrobot)
+
+**关联**　[可微分仿真](#node-diffsim) · [并行物理环境](#node-isaacgym)
+
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 具身智能与机器人](#field-embodied) · [交汇 · 影片里的球会按指令转向吗](#cross-screen)
+
+<a id="node-diffsim"></a>
+
+##### № 822　可微分仿真
+
+**2019**　·　Differentiable simulation DiffTaichi 逆向设计　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/diffsim)
+
+**滑块最后多滑了两厘米，能沿模拟过程找到该调整的初速度吗？**
+
+把若干步物理计算组织成可求导的程序，计算末端损失对初始条件、控制或物理参数的梯度。沿这些敏感方向尝试修改，就能做参数辨识或轨迹优化。
+
+> **例子**　模拟小球落入指定浅槽，先把落点偏差写成损失。反向计算能估出发射角多变一点会怎样影响落点，再用新角度重跑。
+
+**边界**　碰撞次序突然改变时，梯度可能不连续或不再代表有限改动的效果。仍要用独立前向仿真检查候选。
+
+**资料**　[1030](#ref-diffsim)
+
+**关联**　[接触动力学与物理引擎](#node-mujoco) · [自动微分与计算图](#node-autodiff)
+
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 具身智能与机器人](#field-embodied)
+
+<a id="node-isaacgym"></a>
+
+##### № 823　并行物理环境
+
+**2021**　·　Isaac Gym GPU simulation Vectorized environments　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/isaacgym)
+
+**数千个机器人同时练习，时间省在哪里？**
+
+让大批模拟环境和神经策略在同一类加速设备上运行，状态与动作可在设备内直接交换。一次批量计算处理不同实例，减少逐个环境和处理器之间来回传送的等待。
+
+> **例子**　一千张桌子同时摆上初始位置不同的滑块。一次策略推理给所有机械臂分配动作，下一轮又把新位置一起送回来。
+
+**边界**　吞吐量衡量单位时间推进了多少步。环境彼此太相似、物理假设不可靠时，推得快也不能增加有效多样性。
+
+**资料**　[1031](#ref-mujwarp)
+
+**关联**　[接触动力学与物理引擎](#node-mujoco) · [从仿真到现实](#node-simreal)
+
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 具身智能与机器人](#field-embodied)
+
+<a id="part-simulation-2"></a>
+
+#### 64.02　让系统自己学变化规律
+
+**不知道桌面摩擦系数，能从几次推动估计下一次吗？**
+
+系统辨识从输入输出轨迹学习变化规律。可以直接估计后续观测，也可以学习紧凑的隐藏状态。多个候选模型之间的分歧有助于提醒规划器哪里缺乏经验。
+
+> **例子**　拍下不同力度推动后滑块的位置。有的模型低估阻力，有的高估。模型们对没试过的速度尤其分歧时，应少依赖长距离推演。
+
+**进展**　基于潜在状态的规划可以绕过像素重建，把计算投入到动作和回报的预测。视频预训练则提供了不同的初始表示。
+
+**编者判断**　不要用一路真实动作上的拟合误差代替规划能力。模型恰恰会被要求比较训练轨迹中从未采取的动作。
+
+**展望　2027–28**　若分歧能指示模型盲区，把有限的真实采样投向高分歧区，应更快改善动作排序。
+
+**资料**　[1032](#ref-dmd) · [1033](#ref-pets) · [1034](#ref-plannet) · [1036](#ref-tdmpc) · [246](#ref-vjepa)
+
+[动态模态分解](#node-dmd)　·　[概率动力学集成](#node-pets)　·　[潜在动力学与在线规划](#node-planet)
+
+<a id="node-dmd"></a>
+
+##### № 824　动态模态分解
+
+**2010**　·　DMD Dynamic mode decomposition System identification　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/dmd)
+
+**只有按时间排好的一串观测，怎样提取重复出现的运动？**
+
+把相邻时刻的观测排成前后两组矩阵，在选定低维空间拟合一个近似线性的推进算子。分析它的特征值和模态，就能观察哪些空间模式在振荡、增长或衰减。
+
+> **例子**　拍下摆锤逐渐停下的一组画面。占主导的重复摆动有相应频率，振幅衰减又对应另一个可估计的量。
+
+**边界**　短窗口里的线性近似可能只对当前工作范围成立。发现一个振荡模态并不说明找到了造成振荡的原因。
+
+**资料**　[1032](#ref-dmd)
+
+**关联**　[秩与奇异值分解](#node-svd) · [概率动力学集成](#node-pets) · [稀疏动力系统辨识](#node-sindy)
+
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 强化学习](#field-rl) · [领域史 · 科学发现与预测](#field-science)
+
+<a id="node-pets"></a>
+
+##### № 825　概率动力学集成
+
+**2018**　·　PETS Probabilistic ensembles with trajectory sampling　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/pets)
+
+**模型对滑行距离没把握，还能据此挑选动作吗？**
+
+训练多个能输出状态转移分布的模型，规划时从模型与预测分布中抽样，推演同一动作序列的多种未来。这样可以在选择时考虑预测噪声和不同模型之间的分歧。
+
+> **例子**　轻推时五个模型都预计滑十厘米，重推时有的估三十、有的估六十。若桌沿就在四十厘米处，后一组方案值得格外核查。
+
+**边界**　多个模型使用相同偏差数据时，可能一起自信地出错。是否回避风险还取决于规划目标和约束。
+
+**资料**　[1033](#ref-pets)
+
+**关联**　[动态模态分解](#node-dmd) · [模型预测控制](#node-mpc) · [短分支模型训练](#node-mbpo)
+
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 强化学习](#field-rl) · [领域史 · 科学发现与预测](#field-science) · [交汇 · 导航建议让所有人更慢了](#cross-detour) · [预测、规划、控制与监督](#compare-predict-act) · [世界模型能想多远](#lab-drift)
+
+<a id="node-planet"></a>
+
+##### № 826　潜在动力学与在线规划
+
+**2018**　·　PlaNet Latent dynamics Planning from pixels RSSM　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/planet)
+
+**从相机画面规划动作，是否要每次预测完整下一帧？**
+
+PlaNet 从观测序列学习包含确定和随机部分的潜在状态。规划时在该空间模拟候选序列并估计回报，选择动作后再用真实观察修正状态，避免为每条候选完整渲染未来。
+
+> **例子**　控制一个带摆杆的小车，选方向时关心杆还会向哪边倒。潜在状态可以保留运动趋势，不必每次重画墙上所有海报。
+
+**边界**　预测训练能够使用重建目标，规划阶段则可以只用隐藏状态。若状态压掉关键角速度，快速规划也会选错。
+
+**资料**　[1034](#ref-plannet)
+
+**关联**　[Dreamer 与潜空间想象](#node-dreamer) · [面向控制的潜在轨迹优化](#node-tdmpc)
+
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 强化学习](#field-rl) · [领域史 · 科学发现与预测](#field-science)
+
+<a id="part-simulation-3"></a>
+
+#### 64.03　想象要走多远
+
+**预测总有误差，为什么还值得让它指导行动？**
+
+可以从真实记录出发只推几步，减轻长程漂移。也可以让价值函数承接窗口以外的预期，把模拟集中在改变近期选择的差异上。最后用任务状态而非视频印象复核。
+
+> **例子**　滑块离红线一米。先模拟向左和向右的短动作，比较各自末端离目标有多近，再实推一步读取新位置，避免纸上走完整条长路。
+
+**进展**　多任务潜在模型在跨控制任务上共享经验。交互式家务基准把任务拆成可检查的物体状态，要求在新场景中重复完成。
+
+**编者判断**　单步准、多步准和会选动作应放在三列。视觉误差不大的模型也可能系统性低估制动距离。
+
+**展望　2027–28**　基于不确定性选择推演长度若有效，熟悉地面应允许更长推演，陌生材质则更早回到观测，实际失败率应降低。
+
+**资料**　[1035](#ref-mbpo) · [1036](#ref-tdmpc) · [1037](#ref-behaviorrobot) · [246](#ref-vjepa)
+
+[短分支模型训练](#node-mbpo)　·　[面向控制的潜在轨迹优化](#node-tdmpc)　·　[交互式家务与状态验收](#node-behaviorbench)
+
+<a id="node-mbpo"></a>
+
+##### № 827　短分支模型训练
+
+**2019**　·　MBPO Model-based policy optimization Branched rollout　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mbpo)
+
+**为什么要从真实经历的中间开始想象？**
+
+从已收集的真实状态附近出发，用学到的模型只展开较短的模拟分支，把合成转移与真实数据一起用于策略改进。短分支限制连续调用错误模型导致的偏移。
+
+> **例子**　拿昨天推到半程的真实记录作起点，只试未来两三下的不同推法。每条模拟不必先把昨天的整段滑行重新猜一遍。
+
+**边界**　分支虽短，起点若全来自旧策略，仍可能错过新策略会进入的状态。真实与模拟数据的比例也影响结果。
+
+**资料**　[1035](#ref-mbpo)
+
+**关联**　[Dyna 学习与规划](#node-dyna) · [概率动力学集成](#node-pets)
+
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 强化学习](#field-rl) · [世界模型能想多远](#lab-drift)
+
+<a id="node-tdmpc"></a>
+
+##### № 828　面向控制的潜在轨迹优化
+
+**2023**　·　TD-MPC2 Implicit world model Temporal difference　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/tdmpc)
+
+**短短几步看不到终点，怎样判断哪条轨迹更值得走？**
+
+TD-MPC2 在学习到的潜在动力学中比较候选动作序列，结合预测的短期奖励和末端价值。借时序差分学习较远的收益，表示可以围绕控制目标训练，不要求显式图像解码器。
+
+> **例子**　推车需要先退半步才能拐弯，短期看离出口更远。若末端价值识别出已经腾出转弯空间，这条路线仍可能胜出。
+
+**边界**　价值和动力学可能一起偏向熟悉状态。多任务训练覆盖的控制系统，也不足以代表任意新身体或任意新目标。
+
+**资料**　[1036](#ref-tdmpc)
+
+**关联**　[潜在动力学与在线规划](#node-planet) · [动作条件下的潜在预测](#node-vjepa)
+
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 强化学习](#field-rl)
+
+<a id="node-behaviorbench"></a>
+
+##### № 829　交互式家务与状态验收
+
+**2021**　·　BEHAVIOR Habitat Embodied AI benchmarks 具身评测　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/behaviorbench)
+
+**让机器“整理好书桌”，如何定义它真的做完了？**
+
+在可交互仿真中把活动写成初始设置、物体、动作和目标条件。BEHAVIOR 等工作为日常活动建立可执行环境，使系统能够在行动后读取物体关系，判断条件是否达到。
+
+> **例子**　要求把铅笔收进笔筒、书放回架子。桌面变空可能只是把东西推到地上，读出每件物品最终所在的位置才知道是否收好。
+
+**边界**　模拟器能检查的是它表示出的状态。细微划痕、触感和陌生家庭习惯若未建模，成功率不含这些代价。
+
+**资料**　[1037](#ref-behaviorrobot) · [1038](#ref-habitat) · [1039](#ref-embodiedbench)
+
+**关联**　[实机评测与恢复能力](#node-robotcheck) · [环境与观测接口](#node-environment)
+
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 强化学习](#field-rl) · [领域史 · 评测、解释与验证](#field-evaluation)
+
+[返回总目录](#contents)
+
+<a id="volume-cooperation"></a>
+
+## 卷 14　多方协作、人机关系与科学发现 · Collaboration
+
+**当机器参与共同决策，谁提出假设，谁检验，谁承担后果？**
+
+多人行动会改变彼此激励，系统建议会改变人的判断。科学研究进一步要求把选择候选的工具与独立检验分开，区分可以重放的推导、可重复的计算和必须重新观察的现象。
+
+> **例子**　气象模型提出暴雨风险，预报员检查局地条件，公交部门商量是否改线。事后要分别问概率是否可信、信息有没有传到、决策给谁带来代价。
+
+**进展**　形式证明环境可逐步验收推导，机器学习预报已有跨系统对照，人机研究还会故意加入错误建议检验监督。
+
+**编者判断**　一条链中最危险的误会，是两个复核者都引用了同一份未核实材料。画出证据依赖比数有多少人签字更有用。
+
+**展望　2027–28**　若真正独立的复核能保护团队，在引入同源错误的实验里，独立观测组的漏检率应低于重复阅读组。
+
+**资料**　[1040](#ref-nash) · [1058](#ref-hci2) · [1070](#ref-searchproof) · [1084](#ref-weatherbench2) · [738](#ref-ohuman)
+
+<a id="chapter-games"></a>
+
+### 65　博弈、协商与多方协作
+
+**每个参与者都在优化自己的选择，为什么合起来反而更糟？**
+
+当环境中还有会回应的决策者，最优行动就取决于别人怎么选。博弈论描述彼此的激励，机制设计尝试改变规则，分布式人工智能还要安排消息、承诺和执行。
+
+> **例子**　两台清扫车都挑最近的一片区域，最后在同一个过道挤住。一个错峰约定、一轮分配或一次明确交接都可能有用，前提各不相同。
+
+**进展**　语言协商把意图估计接到规划上。文字对局能让不同策略在同一套规则下互动，但消息格式本身不能保证履约。
+
+**编者判断**　看协作系统时，我会先画每个参与者能看到什么、能改变什么、因什么获得奖励，再决定是否需要增加一名成员。
+
+**展望　2027–28**　若协议能显式记录占用和取消，扩大参与者数量时，重复领取与无主任务的增长应慢于只共享聊天记录的系统。
+
+**资料**　[1040](#ref-nash) · [1042](#ref-gametheory) · [1048](#ref-contractnet) · [629](#ref-a2a) · [1099](#ref-cicero) · [1100](#ref-textarena)
+
+[互相预判的选择](#part-games-1)　·　[看不见对手的全部信息](#part-games-2)　·　[把规则设计成可协作的接口](#part-games-3)
+
+<a id="part-games-1"></a>
+
+#### 65.01　互相预判的选择
+
+**没有人愿意单独改变，是否足以说明分工很好？**
+
+纳什均衡检查单方改动，相关均衡还允许参与者依据共同信号协调行动。社会收益与个体改动的激励是不同问题。
+
+> **例子**　两扇出口，一扇窄但近，一扇宽但远。所有人都冲向近门时，每人只看自己的几步距离，就可能把时间一起耗在队伍里。
+
+**进展**　训练多种对手和对局策略能扩大经验覆盖。面对陌生参与者时，还需要考察是否存在简单的有利偏离。
+
+**编者判断**　我会在总分旁边放一项“单方面改策略能多得多少”。团队总分高却过度依赖每人自觉遵守，部署时会很脆弱。
+
+**展望　2027–28**　如果共享建议确实减少冲突，允许个体自行选择时，遵守建议的收益也应不低于频繁偏离。
+
+**资料**　[1040](#ref-nash) · [1041](#ref-nash2) · [1043](#ref-correlated) · [1042](#ref-gametheory)
+
+[纳什均衡](#node-nash)　·　[混合策略与可预测性](#node-mixedstrategy)　·　[相关均衡与共同信号](#node-correlated)　·　[用动态对局评测策略](#node-textarena)
+
+<a id="node-nash"></a>
+
+##### № 830　纳什均衡
+
+**1950**　·　Nash equilibrium Best response 最佳响应　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/nash)
+
+**大家各自都不想换策略，能说明系统已经稳定了吗？**
+
+固定其他参与者的策略后，任何一方单独更换策略都不能严格提高自己的期望收益，这组策略就是纳什均衡。它描述给定规则下的相互最佳回应。
+
+> **例子**　两位搬运员约好一人负责东楼、一人负责西楼。两人分开都能准时，谁单独改去对方那边都会拥堵，维持原样就有动力。
+
+**边界**　均衡可能有多个，也可能所有人都更喜欢另一个均衡。定义没有保证参与者通过学习一定会走到那里。
+
+**资料**　[1040](#ref-nash) · [1041](#ref-nash2)
+
+**关联**　[混合策略与可预测性](#node-mixedstrategy) · [相关均衡与共同信号](#node-correlated) · [次价拍卖与激励相容](#node-auction)
+
+**延伸**　[领域史 · 博弈、激励与机制](#field-games) · [交汇 · 导航建议让所有人更慢了](#cross-detour)
+
+<a id="node-mixedstrategy"></a>
+
+##### № 831　混合策略与可预测性
+
+**1951**　·　Mixed strategy Expected utility 随机化策略　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mixedstrategy)
+
+**每次固定选左边都被预判，怎样让对方无法轻易猜中？**
+
+参与者可在若干纯策略上指定概率分布，再据此抽取实际行动。混合均衡中，得到正概率的纯策略面对对方当前分布时应带来相同的最佳期望收益。
+
+> **例子**　一个人藏硬币，另一个人猜在哪只手。若每次都藏左手，猜的人很快就会学会。左右等概率且独立，才能在对称规则下消除固定偏好。
+
+**边界**　最佳概率依赖具体收益。在线适应的对方、动作的可见性和不对称代价都会改变合适的分布。
+
+**资料**　[1041](#ref-nash2) · [1042](#ref-gametheory)
+
+**关联**　[纳什均衡](#node-nash) · [信息集与不完全信息](#node-infoset) · [用动态对局评测策略](#node-textarena)
+
+**延伸**　[领域史 · 博弈、激励与机制](#field-games)
+
+<a id="node-correlated"></a>
+
+##### № 832　相关均衡与共同信号
+
+**1974**　·　Correlated equilibrium Coordination device　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/correlated)
+
+**双方只收到自己的行动建议，凭什么愿意照做？**
+
+协调机制从联合分布抽取一组建议，分别发送给参与者。给定自己收到的信息，若相信其他人遵从时，任何人都没有理由单独偏离，这组建议就满足相关均衡条件。
+
+> **例子**　窄桥两端都想先过，碰撞代价很高。调度器随机安排一头先行、一头等待。收到等待建议的人知道另一头将过桥，愿意等一轮。
+
+**边界**　只有共同信号还不够，必须核对条件激励。建议被延迟、误读或有人总不遵守时，原先的推导未必适用。
+
+**资料**　[1043](#ref-correlated)
+
+**关联**　[纳什均衡](#node-nash) · [多智能体强化学习](#node-marl)
+
+**延伸**　[领域史 · 博弈、激励与机制](#field-games)
+
+<a id="node-textarena"></a>
+
+##### № 833　用动态对局评测策略
+
+**2025**　·　TextArena Interactive games Opponent pool TrueSkill　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/textarena)
+
+**换一批对手，昨天的冠军今天还能赢吗？**
+
+交互式文字环境按规则更新状态，只把允许看到的信息发给各方，再根据行动结算。对手的选择会改变下一轮题目，因而可以观察协商、适应和合法行动等固定问答很难同时测到的行为。
+
+> **例子**　让两位助手轮流分配有限的展位。甲对总会让步的对手胜率高，碰上重视公平的搭档却频繁谈崩。交换先后手、固定对手名单，再比较成交与总收益。
+
+**边界**　分数取决于对手池、规则和配对次数。在线等级是特定竞争环境中的相对估计，不能直接解释成现实团队的合作能力。
+
+**资料**　[1100](#ref-textarena)
+
+**关联**　[语言协商与策略协调](#node-diplomacy) · [匿名对战与人类偏好](#node-arena) · [混合策略与可预测性](#node-mixedstrategy)
+
+**延伸**　[领域史 · 博弈、激励与机制](#field-games) · [领域史 · 评测、解释与验证](#field-evaluation)
+
+<a id="part-games-2"></a>
+
+#### 65.02　看不见对手的全部信息
+
+**如果看不到别人手里的牌，应该在哪些局面做同一个决定？**
+
+行动者把无法区分的历史归在一起，在信息集上选择策略。反事实遗憾方法计算局部选择的长期改进空间，大型系统再结合抽象与局部重新求解。
+
+> **例子**　盲猜纸杯下的小球。两段录像给猜测者完全相同的观察，若程序能按小球真实位置分别选杯子，就用到了未公开信息。
+
+**进展**　不完全信息博弈研究把离线策略和局部再求解结合起来。把双人结论搬到多人场合，还得重新检查收益结构。
+
+**编者判断**　测试时同时保留裁判视角和参与者视角。把全部状态交给行动者再隐藏界面上的字段，依旧可能泄漏。
+
+**展望　2027–28**　若系统正确限制了观察，打乱参与者不可见的隐藏记录且保持可见历史不变时，它的行动分布不应改变。
+
+**资料**　[1042](#ref-gametheory) · [1044](#ref-cfr) · [1045](#ref-libratus) · [1091](#ref-pluribus)
+
+[信息集与不完全信息](#node-infoset)　·　[反事实遗憾最小化](#node-cfr)　·　[策略蓝图与子博弈重求解](#node-libratus)　·　[隐蔽信息下的无搜索自博弈](#node-deepnash)　·　[跨信息条件的博弈搜索](#node-studentgames)
+
+<a id="node-infoset"></a>
+
+##### № 834　信息集与不完全信息
+
+**跨期**　·　Information set Extensive-form game Hidden information　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/infoset)
+
+**两次实际状态不同，为什么策略却必须给出同样的概率？**
+
+扩展式博弈把行动顺序画成树。属于同一信息集的决策节点，对轮到行动的参与者不可区分。合法策略只能依据掌握的历史，在这些节点使用相同的行动分布。
+
+> **例子**　两个密封信封中的卡片不同，但抽取之前外观完全相同。裁判能分出两种状态，抽取者却不能按卡片内容决定先选哪封。
+
+**边界**　信息集的构造依赖谁看到了什么、是否记得早先信息。错误地拆细会把真实环境中拿不到的知识送给策略。
+
+**资料**　[1042](#ref-gametheory) · [1044](#ref-cfr)
+
+**关联**　[混合策略与可预测性](#node-mixedstrategy) · [反事实遗憾最小化](#node-cfr) · [隐蔽信息下的无搜索自博弈](#node-deepnash)
+
+**延伸**　[领域史 · 博弈、激励与机制](#field-games) · [领域史 · 强化学习](#field-rl)
+
+<a id="node-cfr"></a>
+
+##### № 835　反事实遗憾最小化
+
+**2007**　·　CFR Counterfactual regret minimization Average strategy　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/cfr)
+
+**一局只看到一条实际路径，怎样比较同一决策点上的其他动作？**
+
+CFR 根据对手和机会因素到达信息集的权重，比较各动作与当前策略的反事实价值。累积局部遗憾并据此更新选择，在有限双人零和、完美回忆等条件下，平均策略可逼近均衡。
+
+> **例子**　在纸牌教学树上，先固定对方本轮的应答方式。对看起来一样的局面分别算两种选择能带来的分数，再把差额累积到共同信息集。
+
+**边界**　收敛结论通常谈平均策略，最后一轮不一定更好。多人一般和情形与大规模近似计算还需各自审查。
+
+**资料**　[1044](#ref-cfr)
+
+**关联**　[信息集与不完全信息](#node-infoset) · [策略蓝图与子博弈重求解](#node-libratus) · [跨信息条件的博弈搜索](#node-studentgames)
+
+**延伸**　[领域史 · 博弈、激励与机制](#field-games) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl)
+
+<a id="node-libratus"></a>
+
+##### № 836　策略蓝图与子博弈重求解
+
+**2018**　·　Libratus DeepStack Imperfect-information game solving　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/libratus)
+
+**游戏树太大存不下，能不能等走到附近再细算？**
+
+Libratus 先在抽象问题上求一份整体策略，进入具体局面时细化子博弈，还会改进整体近似。局部求解要考虑上游隐藏信息和对手原先可获得的选择价值。
+
+> **例子**　排练互动剧时先写好各场的大方向，演到某一幕再细化应答。演员仍不能突然知道观众先前偷偷抽到的是哪张卡。
+
+**边界**　在公开状态的棋局上截断搜索的直觉不能照搬。文献研究有明确规则和参与者数量，无法涵盖一般社会协商。
+
+**资料**　[1045](#ref-libratus) · [1046](#ref-bluff)
+
+**关联**　[反事实遗憾最小化](#node-cfr) · [极小化极大与逆向归纳](#node-minimaxgame)
+
+**延伸**　[领域史 · 博弈、激励与机制](#field-games) · [领域史 · 强化学习](#field-rl)
+
+<a id="node-deepnash"></a>
+
+##### № 837　隐蔽信息下的无搜索自博弈
+
+**2022**　·　DeepNash Stratego R-NaD Regularized Nash Dynamics　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/deepnash)
+
+**一部分棋子身份看不见，能否在训练里学会临场取舍？**
+
+DeepNash 通过反复自博弈学习策略，用正则化的博弈动态引导策略更新。对局时根据可见历史作出选择，无须像典型棋类搜索器那样每步展开一棵未来走法树。
+
+> **例子**　桌上有几只背面相同的纸杯。每轮只能挪动一次，还要看对手的反应。总先试探最左边会变得好猜，训练可以在多种试探方式之间保留概率。
+
+**边界**　把计算移入训练并没有消除不确定性。隐藏状态、行动历史和对手分布都是任务的一部分，换规则后原策略可能失效。
+
+**资料**　[1102](#ref-deepnash)
+
+**关联**　[信息集与不完全信息](#node-infoset) · [自我博弈与策略联盟](#node-league) · [跨信息条件的博弈搜索](#node-studentgames)
+
+**延伸**　[领域史 · 博弈、激励与机制](#field-games) · [领域史 · 强化学习](#field-rl)
+
+<a id="node-studentgames"></a>
+
+##### № 838　跨信息条件的博弈搜索
+
+**2023**　·　Student of Games SoG Guided search Self-play learning　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/studentgames)
+
+**面对棋盘和暗牌，能否共用一套学习与搜索思路？**
+
+Student of Games 把自我博弈、学习引导的搜索和博弈论推理结合起来。信息不全时要考虑一组仍有可能的局面，约束策略能使用的证据，并在训练中改进对后续局面的估计。
+
+> **例子**　下明棋时，两人都看得到棋盘。改成各自藏一张牌，分析程序可以枚举多种底牌，却不能在出手时偷偷采用只对真实底牌有效的那一步。
+
+**边界**　测试若干类游戏可以说明方法的适用范围。有限的搜索预算、近似网络和游戏规模都会影响结果，不能把极限条件的结论当成每局保证。
+
+**资料**　[1101](#ref-studentgames) · [1044](#ref-cfr)
+
+**关联**　[隐蔽信息下的无搜索自博弈](#node-deepnash) · [反事实遗憾最小化](#node-cfr) · [AlphaGo](#node-alphago)
+
+**延伸**　[领域史 · 博弈、激励与机制](#field-games) · [领域史 · 搜索、规划与决策](#field-planning) · [领域史 · 强化学习](#field-rl)
+
+<a id="part-games-3"></a>
+
+#### 65.03　把规则设计成可协作的接口
+
+**三个人都说自己能做，任务交给谁，结果算谁的？**
+
+拍卖设计改变参与者报告偏好的动力，合同网安排征集和委托，合作博弈则讨论成果如何分配。选择、执行和归功发生在不同时间。
+
+> **例子**　几个小组竞标一次展览布置。中标后还要确认领取和交付，最后评价贡献时，也得把提供场地图的后勤组算上。
+
+**进展**　软件智能体可以传递任务与状态。工作流要额外约定哪些承诺可撤回、超时后谁能重新分配。
+
+**编者判断**　把消息发出和责任转移分成两个事件。只有接收方明确接受，才适合解除原负责人对这项工作的跟踪。
+
+**展望　2027–28**　若显式的接单与撤销降低了协调成本，在注入消息迟到和重复通知后，遗漏与双重执行应同时下降。
+
+**资料**　[1047](#ref-vickrey) · [1048](#ref-contractnet) · [1049](#ref-shapley) · [629](#ref-a2a)
+
+[次价拍卖与激励相容](#node-auction)　·　[合同网与任务分配](#node-contractnet)　·　[语言协商与策略协调](#node-diplomacy)　·　[合作收益与边际贡献](#node-shapley)
+
+<a id="node-auction"></a>
+
+##### № 839　次价拍卖与激励相容
+
+**1961**　·　Vickrey auction Second price Truthfulness　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/auction)
+
+**为什么得标者付的是第二高的报价？**
+
+在标准单件私有价值、准线性收益等假设下，最高报价者赢并支付第二高价。自己的报价决定能否赢，却不直接决定赢时支付多少，因此报真实价值是弱占优策略。
+
+> **例子**　你觉得一张票最多值八十元。对手最高报七十，赢了就付七十。压价到六十可能错失十元净收益，抬到一百又可能以九十成交而吃亏。
+
+**边界**　多个互补物品、预算限制或串通都会改变激励。不能仅凭采用次价规则就宣布整个市场公平。
+
+**资料**　[1047](#ref-vickrey) · [1042](#ref-gametheory)
+
+**关联**　[合同网与任务分配](#node-contractnet) · [纳什均衡](#node-nash)
+
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 博弈、激励与机制](#field-games) · [领域史 · 进化计算与群体智能](#field-evolution)
+
+<a id="node-contractnet"></a>
+
+##### № 840　合同网与任务分配
+
+**1980**　·　Contract Net Protocol CNP Manager Contractor　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/contractnet)
+
+**任务很多，谁负责找合适的执行者？**
+
+管理者发布任务说明，潜在承包者根据能力和负载决定是否投标，管理者评估后授予任务。不同任务里同一成员可以切换角色，执行中还需回报进度和结果。
+
+> **例子**　展馆临时需要另一种语言的导览。总服务台发出需求，几名译员报告语种和空档，服务台选定一人，再等译文和校对结果。
+
+**边界**　消息流程没有自动规定真实报价或最优分配。超时、重复授予和执行者失联仍需要恢复办法。
+
+**资料**　[1048](#ref-contractnet)
+
+**关联**　[次价拍卖与激励相容](#node-auction) · [跨智能体任务委托](#node-a2a) · [语言协商与策略协调](#node-diplomacy)
+
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 博弈、激励与机制](#field-games) · [领域史 · 进化计算与群体智能](#field-evolution) · [交汇 · 蜂群如何找到新出口](#cross-swarm) · [群集、群体搜索与代理交接](#compare-many)
+
+**Agent 册**　[合同网 Contract Net](https://binary-1024.github.io/agent-evolution/#node/contract)
+
+<a id="node-diplomacy"></a>
+
+##### № 841　语言协商与策略协调
+
+**2022**　·　Cicero Diplomacy Strategic reasoning Negotiation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/diplomacy)
+
+**队友说“我来接应”，这句话怎样改变下一步计划？**
+
+Cicero 把对话和策略选择接在一起，从对话和局面推测其他人的意图，规划可能的联合行动，再生成与计划相符的消息。新回复会改变对局势的理解，计划也要随之修订。
+
+> **例子**　两人商量搬展板，一人负责扶门，另一人推车。若对方回复“门太重，得两个人扶”，原先可行的方案就需要改时间、找帮手或换路线。
+
+**边界**　发出承诺、对方相信和实际履约是三件事。受规则约束的游戏表现不能直接代表现实谈判的可信度、公平性或责任承担。
+
+**资料**　[1099](#ref-cicero)
+
+**关联**　[合同网与任务分配](#node-contractnet) · [信念、愿望与意图](#node-bdi) · [用动态对局评测策略](#node-textarena)
+
+**延伸**　[领域史 · 自然语言处理](#field-language) · [领域史 · 智能体与协作](#field-agents) · [领域史 · 博弈、激励与机制](#field-games) · [领域史 · 进化计算与群体智能](#field-evolution)
+
+<a id="node-shapley"></a>
+
+##### № 842　合作收益与边际贡献
+
+**1953**　·　Shapley value Cooperative game Coalition　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/shapley)
+
+**两个人一起才做得成的事，最后该给谁记功？**
+
+先定义每个成员组合能产生的价值，再考察一个成员按不同顺序加入时给已有团队增加的价值。对所有顺序取平均，得到这个成员的夏普利值。
+
+> **例子**　甲独做值四分，乙独做值两分，合作值十分，空队零分。甲先来贡献四，后来贡献八，平均六分。乙相应得到四分。
+
+**边界**　价值定义和缺席成员如何替代都会改变分配。成员很多时，穷举组合昂贵，抽样估计还需要报告误差。
+
+**资料**　[1049](#ref-shapley) · [1042](#ref-gametheory)
+
+**关联**　[特征贡献分摊](#node-shap) · [信用分配](#node-credit)
+
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 博弈、激励与机制](#field-games) · [领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 进化计算与群体智能](#field-evolution)
+
+[返回总目录](#contents)
+
+<a id="chapter-people"></a>
+
+### 66　认知架构、人机协作与公平
+
+**机器给出了一个更准的建议，人和机器一起就会做得更好吗？**
+
+认知架构尝试解释人怎样记忆和选择，人机交互研究界面如何改变判断，社会技术研究还关心结果落在谁身上。从机器单独得分走向共同决策，需要观察人、流程和制度。
+
+> **例子**　博物馆用自动字幕辅助导览。若字幕总在长时间后改写，听众已经错过讲解。若只在安静大厅评测，也不知道嘈杂展厅里谁最受影响。
+
+**进展**　人机协作研究用有意设置的错误建议检查过度依赖，算法审计也将数据、设计、上线与申诉串成一份责任记录。
+
+**编者判断**　评测应该留出三组人，分别独立作答、直接看机器建议、先判断再看建议。什么时候提供帮助本身就是设计变量。
+
+**展望　2027–28**　若提示能帮人识别机器的盲点，在同样时限内，误接纳率应下降，同时保住人本来就会的那部分题。
+
+**资料**　[1053](#ref-actr) · [1057](#ref-hci) · [1055](#ref-xaihelp) · [1058](#ref-hci2) · [1063](#ref-datagov) · [738](#ref-ohuman)
+
+[智能如何组织记忆和目标](#part-people-1)　·　[什么时候轮到谁决定](#part-people-2)　·　[谁承担判断错误](#part-people-3)
+
+<a id="part-people-1"></a>
+
+#### 66.01　智能如何组织记忆和目标
+
+**解决难题时，人为什么会中断、回想，再换一种办法？**
+
+统一认知架构把工作记忆、规则选择和学习放在一套运行机制中。意图理论另从行动承诺出发，研究何时应继续原计划，何时应该放下它。
+
+> **例子**　准备演讲时缺一张图，先转去查资料，找到图后还得记得回到原来的幻灯片。下次再遇到同类问题，可以直接调用已有方法。
+
+**进展**　语言智能体同样要维护目标、记忆和工具状态。可以比较不同架构在哪一步决定回到原任务。
+
+**编者判断**　“像人一样”太难检验。更具体的说法是，记忆干扰是否会改变错误种类和反应时间。
+
+**展望　2027–28**　若明确保存中断点能帮助恢复，在长任务中随机插入打断后，遗忘原目标或重复已做步骤的次数应减少。
+
+**资料**　[1050](#ref-soar) · [1051](#ref-bdi2) · [1053](#ref-actr) · [1052](#ref-agentacts)
+
+[Soar 与子目标学习](#node-soar)　·　[信念、愿望与意图](#node-bdi)　·　[ACT-R 与认知过程建模](#node-actr)
+
+<a id="node-soar"></a>
+
+##### № 843　Soar 与子目标学习
+
+**1987**　·　Soar Cognitive architecture Impasse Chunking　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/soar)
+
+**遇到两个同样合适的操作，系统怎样走出僵局？**
+
+Soar 以状态、算子和规则组织问题求解。选择或执行算子遇到僵局时，可建立子目标处理缺少的信息。解决过程里的相关条件和结果还能被整理成日后可重用的规则。
+
+> **例子**　在两班车之间犹豫，就产生“查哪班还能换乘”的子目标。查完作出选择，以后遇到同类情境可以直接参考先前的判断条件。
+
+**边界**　学到规则依赖当时如何表示状态和僵局。忽略了例外条件的规则，下次可能在表面相似的情况下误用。
+
+**资料**　[1050](#ref-soar)
+
+**关联**　[信念、愿望与意图](#node-bdi) · [ACT-R 与认知过程建模](#node-actr)
+
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 符号推理与知识](#field-logic)
+
+**Agent 册**　[Soar 认知架构](https://binary-1024.github.io/agent-evolution/#node/soar)
+
+<a id="node-bdi"></a>
+
+##### № 844　信念、愿望与意图
+
+**1990**　·　BDI Belief Desire Intention Commitment　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/bdi)
+
+**目标那么多，为什么要把“已经决定去做的事”单独存起来？**
+
+信念记录行动者认为世界怎样，愿望列出希望实现的状态，意图代表已经承担的目标或计划。承诺让行动得以持续，新证据则可能证明目标完成、不可达或需要重新考虑。
+
+> **例子**　想看展也想赶火车，查完时间决定先去车站。路边新开一家书店只是新愿望，列车取消才可能触发重排已经作出的决定。
+
+**边界**　三类记录不会自动决定冲突如何裁决。这里以意图与承诺研究为锚点，具体 BDI 语言有不同的执行语义。
+
+**资料**　[1051](#ref-bdi2) · [1052](#ref-agentacts)
+
+**关联**　[Soar 与子目标学习](#node-soar) · [分层记忆与状态更新](#node-memory) · [语言协商与策略协调](#node-diplomacy)
+
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 符号推理与知识](#field-logic)
+
+**Agent 册**　[BDI 信念、愿望、意图](https://binary-1024.github.io/agent-evolution/#node/bdi)
+
+<a id="node-actr"></a>
+
+##### № 845　ACT-R 与认知过程建模
+
+**2004**　·　Adaptive Control of Thought Rational ACT-R Declarative memory　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/actr)
+
+**除了最后答对没有，能不能预测一个人会卡在哪一步？**
+
+ACT-R 将记忆事实的提取、程序规则的选择，以及感知和动作等模块联系起来。模型可以在给定任务和参数下预测步骤、用时及部分错误模式，再与人的行为记录比较。
+
+> **例子**　老用户看到撤销图标立刻操作，新用户需要回忆图标含义，还可能先点错相邻按钮。同一结果背后的时间分布因而不同。
+
+**边界**　一组行为数据可以被多套参数解释。模型拟合反应时间，不等于已经还原人脑执行任务的全部内部机制。
+
+**资料**　[1053](#ref-actr)
+
+**关联**　[Soar 与子目标学习](#node-soar) · [人机共生与互补](#node-symbiosis)
+
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 认知、人机协作与治理](#field-people)
+
+<a id="part-people-2"></a>
+
+#### 66.02　什么时候轮到谁决定
+
+**一句善意提醒，为什么可能让人放弃原本正确的判断？**
+
+人机共生研究从能力互补出发，混合主动权进一步考虑系统何时提议或打断。实验发现说明与建议也会改变人的信心，需要比较采纳、拒绝和独立思考。
+
+> **例子**　校对人原本发现合同日期写错，看到系统绿色标记后反而改口。事后统计“采用建议的比例”会把这次失误当成成功。
+
+**进展**　要求先给初步判断再看建议是一种减轻盲从的设计。研究也提示，额外心智负担会影响使用体验。
+
+**编者判断**　我会把“该听却没听”和“不该听却听了”分成两格。单独追求信任度很难让两格同时变好。
+
+**展望　2027–28**　当界面能分辨哪些任务适合请人独立判断，在固定人力时间内，联合决策应超过人或机器中较强的一方。
+
+**资料**　[1054](#ref-intelligence) · [1056](#ref-mixedhci) · [1058](#ref-hci2) · [1055](#ref-xaihelp)
+
+[人机共生与互补](#node-symbiosis)　·　[混合主动权](#node-initiative)　·　[自动化偏误与独立判断](#node-overreliance)
+
+<a id="node-symbiosis"></a>
+
+##### № 846　人机共生与互补
+
+**1960**　·　Man-computer symbiosis Licklider Augmentation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/symbiosis)
+
+**机器做得了全部运算，人还在哪一步最有价值？**
+
+人机共生设想让人提出目标、形成判断，用计算机快速查找和处理复杂材料。现代互补性评估把人机组合的成绩同人独做、机器独做相比较，检查分工有没有实际收益。
+
+> **例子**　编辑决定一篇报道要核对哪些说法，机器从资料中找出所有出现过的数字。编辑再逐一确认比较口径，避免不同年份混用。
+
+**边界**　两者各有长处并不足以带来优势。若人不知道何时接手，或复核成本超过节省的时间，合作可能更差。
+
+**资料**　[1054](#ref-intelligence) · [1055](#ref-xaihelp)
+
+**关联**　[ACT-R 与认知过程建模](#node-actr) · [混合主动权](#node-initiative)
+
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people)
+
+<a id="node-initiative"></a>
+
+##### № 847　混合主动权
+
+**1999**　·　Mixed-initiative interaction Interruption Cost of attention　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/initiative)
+
+**助手该立即插话，还是等人写完这一段？**
+
+人和系统都能发起行动。系统根据对目标的把握、帮助的预期收益、打断代价以及能否撤销等条件，选择保持安静、提出建议、询问或代为完成。
+
+> **例子**　写信漏了附件，发送前提醒很有帮助。刚敲出“附件”两个字时就弹窗，用户可能还没有来得及把文件拖进去。
+
+**边界**　意图和打断成本难以从点击率推断。高影响操作还要有明确权限，不能靠估算收益代替同意。
+
+**资料**　[1056](#ref-mixedhci) · [1057](#ref-hci)
+
+**关联**　[人机共生与互补](#node-symbiosis) · [自动化偏误与独立判断](#node-overreliance)
+
+**延伸**　[领域史 · 智能体与协作](#field-agents) · [领域史 · 认知、人机协作与治理](#field-people) · [交汇 · 别把“不”翻译晚了](#cross-meeting)
+
+<a id="node-overreliance"></a>
+
+##### № 848　自动化偏误与独立判断
+
+**2021**　·　Automation bias Overreliance Cognitive forcing functions　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/overreliance)
+
+**解释越详细，人就越能找出机器错误吗？**
+
+人可能因为系统给出看似充分的理由而放松核查。认知强制设计要求先做部分独立判断、主动请求建议或稍后再看机器结果，使两种证据有机会被分别处理。
+
+> **例子**　让校对者先圈出自己怀疑的数字，再打开自动检查。比较机器特意漏掉一处时，两种界面下有多少人仍能发现。
+
+**边界**　多一步思考也会消耗时间并引起疲劳。控制实验中减少盲从的结果，不能无条件推广到高压工作环境。
+
+**资料**　[1058](#ref-hci2) · [1055](#ref-xaihelp)
+
+**关联**　[混合主动权](#node-initiative) · [有效人工监督](#node-oversight)
+
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people)
+
+<a id="part-people-3"></a>
+
+#### 66.03　谁承担判断错误
+
+**总体分数进步了，谁的体验却在变差？**
+
+公平可以针对相似个体的处置，也可以比较不同群体中某类错误的发生机会。交叉切片分解观察到的差异，审计继续找出差异如何产生、谁有权改正。
+
+> **例子**　自动字幕平均错字减少，少数口音在回声较强的房间里却更差。分口音或只分房间都可能漏掉两者叠加的条件。
+
+**进展**　算法审计框架要求记录部署背景、受影响群体和处置过程。评审时还要说明哪些人根本没进入样本。
+
+**编者判断**　指标首先表达选择。漏掉符合条件者和多发一次复核通知的代价不同，不宜让同一条平均线替人做决定。
+
+**展望　2027–28**　若受影响者可以申诉并获得及时复核，重复出现同一类误拒的比例应降低，同时应监测无法发起申诉的情况。
+
+**资料**　[1060](#ref-fairness) · [1059](#ref-equal) · [1061](#ref-gender) · [1062](#ref-sociotech) · [1063](#ref-datagov)
+
+[机会均等与错误率](#node-equalopp)　·　[交叉群体与切片审计](#node-intersection)　·　[端到端算法审计](#node-audit)
+
+<a id="node-equalopp"></a>
+
+##### № 849　机会均等与错误率
+
+**2016**　·　Equal opportunity Equalized odds TPR FPR　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/equalopp)
+
+**符合条件的人，在不同组里被选中的机会相同吗？**
+
+在有可靠真值的二分类问题里，机会均等要求各组正例被正确识别的比例相同。均等化机会还约束负例被误报的比例。不同公平目标关注不同条件下的比较。
+
+> **例子**　两区各有一百人确实符合补贴条件，甲区通过九十人，乙区通过七十人。总通过人数即使相同，对符合条件者的召回仍差二十个百分点。
+
+**边界**　真值可能已经带有旧流程偏差。群体口径、样本量、误判代价和其他公平目标之间的取舍都要公开讨论。
+
+**资料**　[1059](#ref-equal) · [1060](#ref-fairness)
+
+**关联**　[混淆矩阵与准确率](#node-confusion) · [交叉群体与切片审计](#node-intersection)
+
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation) · [分组都赢，总分却输了](#lab-simpson)
+
+<a id="node-intersection"></a>
+
+##### № 850　交叉群体与切片审计
+
+**2018**　·　Intersectional evaluation Gender Shades Subgroup audit　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/intersection)
+
+**分别检查两个维度都没发现异常，还要把它们交叉起来吗？**
+
+交叉切片同时按多个相关条件分组，比较单维平均可能掩盖的误差集中。Gender Shades 用交叉分组研究商用分类系统的表现差异，也提醒读者检查数据集构成。
+
+> **例子**　一款语音助手在车外和车内平均都不错，对方言的总体成绩也不错。把两项同时筛选，才发现车内方言指令经常失败。
+
+**边界**　小切片波动大，应同时呈现样本量和区间。收集群体属性本身也有隐私与正当性要求，不能随意推断个人身份。
+
+**资料**　[1061](#ref-gender) · [1062](#ref-sociotech)
+
+**关联**　[机会均等与错误率](#node-equalopp) · [端到端算法审计](#node-audit)
+
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation)
+
+<a id="node-audit"></a>
+
+##### № 851　端到端算法审计
+
+**2020**　·　Algorithmic auditing Accountability Sociotechnical systems　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/audit)
+
+**发现一类系统性误判以后，怎样让它真正有机会被改掉？**
+
+从问题定义、数据、建模、评估到部署，记录每一步的责任人、假设、已知风险和处置证据。审计追踪错误经过哪些环节，确认谁能暂停、复核和修订规则。
+
+> **例子**　公交客服总把换乘优惠算错。回看数据日期、规则更新和复核工单，发现新政策上线了，计算模块却还在读取旧表。
+
+**边界**　文件齐全只能说明有记录。还要抽查真实申诉能否到达有权处理的人，纠正后是否影响后来同类决策。
+
+**资料**　[1063](#ref-datagov) · [740](#ref-risk) · [1062](#ref-sociotech)
+
+**关联**　[交叉群体与切片审计](#node-intersection) · [安全论证与上线证据](#node-safetycase)
+
+**延伸**　[领域史 · 认知、人机协作与治理](#field-people) · [领域史 · 评测、解释与验证](#field-evaluation)
+
+[返回总目录](#contents)
+
+<a id="chapter-formal"></a>
+
+### 67　机器猜想、形式证明与算法发现
+
+**机器找到了规律、写出证明、改快了程序，三件事各需要谁来验收？**
+
+找规律可以依靠样本与搜索，证明要求每一步都符合形式规则，算法设计还要看正确性与运行成本。把三者分成不同环节，能解释为何一个候选很有启发却还不能当作定论。
+
+> **例子**　给一排图形数方格。猜到下一张有多少格只是开始，还要说明任意一张都符合公式。若要做成程序，还得验证边界输入和运行代价。
+
+**进展**　检索式证明系统从已形式化的库里找引理，程序发现系统用自动评价筛掉大批建议。两类工作都在扩大能被独立检查的候选范围。
+
+**编者判断**　我会在每份成果旁列出被反复用于筛选的证据和只在最后使用的证据。两列完全相同，最容易高估发现。
+
+**展望　2027–28**　如果提议器和检查器能够互补，固定审查时长下，能被第三方复核且通过未见用例的候选比例应提高。
+
+**资料**　[1065](#ref-judging) · [1068](#ref-mathlib) · [1070](#ref-searchproof) · [1073](#ref-alphadev) · [549](#ref-funsearch) · [551](#ref-axe)
+
+[从观察到命题](#part-formal-1)　·　[库、检索与证明环境](#part-formal-2)　·　[按可执行结果寻找新算法](#part-formal-3)
+
+<a id="part-formal-1"></a>
+
+#### 67.01　从观察到命题
+
+**看到一条很漂亮的数列关系，怎样知道它值得花时间？**
+
+搜索能在限定表达式中筛选数值吻合项，学习器能提示哪些量可能相关。把候选写成精确命题时，还得补足适用范围、变量类型和例外。
+
+> **例子**　头四个数是二、四、六、八。接下来猜十很自然，也有很多别的规则同样符合。知道数列怎样产生，才有机会选择解释。
+
+**进展**　自动形式化尝试把书面数学翻译成可以交给检查器的陈述。语法通过以后，仍需确认忠实地表达了原意。
+
+**编者判断**　最值得先审的是量词。把所有情况误写成存在一个例子，即使后面证明无误，也降低了整个问题的要求。
+
+**展望　2027–28**　若加入反例检查能约束翻译，先故意删去一个条件再复核时，系统应更常指出命题已被改变。
+
+**资料**　[1064](#ref-ramanujan) · [1065](#ref-judging) · [1066](#ref-autoformal)
+
+[计算机辅助猜想](#node-conjecture)　·　[用预测引导数学直觉](#node-intuition)　·　[自动形式化与语义核对](#node-autoformal)
+
+<a id="node-conjecture"></a>
+
+##### № 852　计算机辅助猜想
+
+**2021**　·　Ramanujan Machine 数值猜想 常数表达　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/conjecture)
+
+**算到很多位都相同，就得到一条恒等式了吗？**
+
+拉马努金机器的研究在特定形式的表达式空间里搜索数学常数的候选表示。高精度数值吻合可以筛出值得研究的关系，随后仍需独立分析收敛和等式成立的条件。
+
+> **例子**　两套计算圆周率的表达式在前二十位完全一致。多算一些位数能排除偶合，却不能像一份证明那样解释为何永远相等。
+
+**边界**　有限精度、搜索范围和海量尝试会影响偶然命中的机会。候选提出时间和证明完成时间应分开记录。
+
+**资料**　[1064](#ref-ramanujan)
+
+**关联**　[用预测引导数学直觉](#node-intuition) · [自动形式化与语义核对](#node-autoformal)
+
+**延伸**　[领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 科学发现与预测](#field-science)
+
+<a id="node-intuition"></a>
+
+##### № 853　用预测引导数学直觉
+
+**2021**　·　Machine learning for mathematical intuition Attribution　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/intuition)
+
+**机器能预测一个量时，数学家下一步看什么？**
+
+先收集一批有精确标注的对象，尝试由一组性质预测另一组性质。再检查哪些输入对预测特别重要，把线索交给研究者提出更具体的关系，寻找解释或反例。
+
+> **例子**　想了解什么几何量决定一组图形的面积。模型总是倚重底边和高，研究者就可以先固定两者、改变倾斜角，检查原来的猜测。
+
+**边界**　特征归因取决于表示与训练样本。两个量在现有对象中总是一起变化，预测器未必能分清哪个更根本。
+
+**资料**　[1065](#ref-judging)
+
+**关联**　[计算机辅助猜想](#node-conjecture) · [特征贡献分摊](#node-shap)
+
+**延伸**　[领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 科学发现与预测](#field-science)
+
+<a id="node-autoformal"></a>
+
+##### № 854　自动形式化与语义核对
+
+**2022**　·　Autoformalization Natural language to formal statement　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/autoformal)
+
+**题目翻成证明助手的语言，怎样知道它还是原来那道题？**
+
+把自然语言中的对象、量词、范围与结论变成类型明确的表达式。解析器和类型检查能发现部分错误，语义核对还需要人读、比较等价表述或用例子查找偏差。
+
+> **例子**　原题说任意长方形，形式稿却把长宽设成同一个数。正方形的证明可能完全合法，原题的范围却已经缩小。
+
+**边界**　能编译只说明表达式符合形式系统。仅靠同一个模型把它翻回自然语言，也可能把第一次误解一起带回来。
+
+**资料**　[1066](#ref-autoformal) · [1067](#ref-lean4)
+
+**关联**　[计算机辅助猜想](#node-conjecture) · [形式语言与证明检查](#node-lean)
+
+**延伸**　[领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 科学发现与预测](#field-science) · [交汇 · 机器证明了原来的题吗](#cross-proofreader)
+
+<a id="part-formal-2"></a>
+
+#### 67.02　库、检索与证明环境
+
+**要证明一个新结论，为什么大部分时间可能在找旧结论？**
+
+形式库积累可复用定义和定理。训练轨迹记录了哪些策略把目标化为更小的问题，前提选择则在可访问的库版本中查找能用的引理。
+
+> **例子**　学生在书架上看见一本写着答案的习题集，和只带指定章节的定理表进考场，是两种不同的能力测试。
+
+**进展**　LeanDojo 把环境交互、前提检索和数据划分放在一起研究。跨系统题集还需要逐题核对不同形式库中的假设。
+
+**编者判断**　先把可访问库冻结在出题允许的版本。若未来引理能提前被找到，检索能力与证明能力就会混到一起。
+
+**展望　2027–28**　若检索真正解决了前提选择，换掉引理名字并打乱文件位置后，证明成功率应比纯词面查找更稳定。
+
+**资料**　[1068](#ref-mathlib) · [1069](#ref-term) · [1071](#ref-minif2f) · [1070](#ref-searchproof)
+
+[形式化数学库](#node-mathlib)　·　[证明项与辅助训练任务](#node-prooftrace)　·　[证明环境与前提选择](#node-leandojo)　·　[跨系统形式证明评测](#node-minif2f)
+
+<a id="node-mathlib"></a>
+
+##### № 855　形式化数学库
+
+**2019**　·　Lean mathlib Type classes Reuse 数学库　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/mathlib)
+
+**同一条加法规律，怎样让后面的证明都能调用？**
+
+mathlib 把定义、结构、定理和证明组织成可以导入的 Lean 库。抽象接口让一条在较一般条件下证明的性质，能应用到许多带有相应结构的具体对象。
+
+> **例子**　已经证明两次交换某个有对称性质的操作能回到原样，之后只需核对子对象满足前提，就可以在新证明中复用这段结论。
+
+**边界**　形式库随版本演进。引理同名也可能改变参数或隐含条件，重放旧证明应记录依赖和编译器版本。
+
+**资料**　[1068](#ref-mathlib) · [1067](#ref-lean4)
+
+**关联**　[形式语言与证明检查](#node-lean) · [证明项与辅助训练任务](#node-prooftrace)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic) · [领域史 · 数学推理与程序发现](#field-proof)
+
+<a id="node-prooftrace"></a>
+
+##### № 856　证明项与辅助训练任务
+
+**2021**　·　PACT Proof artifact co-training Tactic prediction　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/prooftrace)
+
+**现成证明数量有限，还能从中学习哪些小任务？**
+
+证明留有结构化产物。PACT 从内核级证明项提取自监督任务，与预测下一步证明策略共同训练，让模型除了模仿表面脚本，还能学习内部依赖和缺失片段。
+
+> **例子**　老师只给了一页完整解答，可以盖住其中一行让学生补齐，也可以让学生指出最后一步到底用了前面哪两个条件。
+
+**边界**　一条证明可以衍生许多高度相似的样本。若同一命题的片段跨越训练与测试，分数会高估迁移能力。
+
+**资料**　[1069](#ref-term)
+
+**关联**　[形式化数学库](#node-mathlib) · [证明环境与前提选择](#node-leandojo)
+
+**延伸**　[领域史 · 数学推理与程序发现](#field-proof)
+
+<a id="node-leandojo"></a>
+
+##### № 857　证明环境与前提选择
+
+**2023**　·　LeanDojo ReProver Premise selection Retrieval　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/leandojo)
+
+**几万条引理中，当前这一步究竟能引用哪几条？**
+
+LeanDojo 从 Lean 项目提取证明状态、依赖和可用前提，并提供执行策略、读回新目标的接口。检索增强模型可依据当前状态寻找引理，再提出下一步交给环境核验。
+
+> **例子**　要证明列表长度不变，先从当前允许使用的库里查到“拼接后长度相加”，再让策略尝试重写，并检查还剩几个目标。
+
+**边界**　命中相关引理只是线索。前提可能在当前作用域不可用，或要求尚未建立的条件，必须重放完整证明。
+
+**资料**　[1070](#ref-searchproof)
+
+**关联**　[证明项与辅助训练任务](#node-prooftrace) · [跨系统形式证明评测](#node-minif2f)
+
+**延伸**　[领域史 · 符号推理与知识](#field-logic) · [领域史 · 数学推理与程序发现](#field-proof) · [交汇 · 机器证明了原来的题吗](#cross-proofreader)
+
+<a id="node-minif2f"></a>
+
+##### № 858　跨系统形式证明评测
+
+**2021**　·　miniF2F Formal Olympiad benchmark　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/minif2f)
+
+**几种证明助手上的“同一道题”怎样放在一起比较？**
+
+miniF2F 把一批数学问题写成不同证明系统中的形式陈述，提供可复用的测试对象。比较时要确认实际题目覆盖、所用版本、允许的自动策略和搜索预算。
+
+> **例子**　一位同学只拿纸笔，另一位可以查定理库并反复试算。若都宣称做对十道题，还需要知道题目是否相同、各用了多少时间。
+
+**边界**　形式稿可能简化了自然语言原题，系统间也未必逐项对齐。公开题长期流传后还要处理训练污染。
+
+**资料**　[1071](#ref-minif2f)
+
+**关联**　[证明环境与前提选择](#node-leandojo) · [子目标分解与证明模型](#node-prover)
+
+**延伸**　[领域史 · 数学推理与程序发现](#field-proof) · [领域史 · 评测、解释与验证](#field-evaluation) · [交汇 · 机器证明了原来的题吗](#cross-proofreader)
+
+<a id="part-formal-3"></a>
+
+#### 67.03　按可执行结果寻找新算法
+
+**怎样判断机器写出的一段新程序真的更快？**
+
+有的研究把算法表示成分解步骤，在给定运算次数下寻找等价计算。有的直接搜索指令序列。速度结论必须和正确性、输入规模、硬件以及评估协议一起报告。
+
+> **例子**　要给三张带数字的卡片排序，可以逐对比较，也可以利用已经知道的大小关系。换一种机器后，少一条指令未必就更快。
+
+**进展**　AlphaTensor 和 AlphaDev 各自为具体算法设计可计算的评价信号。程序演化系统进一步让提议和评分形成循环。
+
+**编者判断**　先列不能违反的功能条件，再比较优化目标。把正确率和速度随意加成一个分数，可能奖励极快的错误程序。
+
+**展望　2027–28**　若程序发现能跨环境迁移，同一候选在独立输入、不同编译配置和第二种处理器上应保留部分收益。
+
+**资料**　[1072](#ref-alphatensor) · [1073](#ref-alphadev) · [549](#ref-funsearch) · [551](#ref-axe)
+
+[矩阵计算的算法搜索](#node-alphatensor)　·　[小规模排序的程序优化](#node-alphadev)　·　[搜索中的独立验收](#node-holdoutprog)
+
+<a id="node-alphatensor"></a>
+
+##### № 859　矩阵计算的算法搜索
+
+**2022**　·　AlphaTensor Tensor decomposition Matrix multiplication　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/alphatensor)
+
+**矩阵乘法的结果固定，计算步骤也一定固定吗？**
+
+AlphaTensor 把某些矩阵乘法算法的设计写成张量分解游戏。每步提出一项分解，更新尚未表达的部分。达到精确目标后，可按乘法次数或在特定硬件上的表现评价方案。
+
+> **例子**　算两个小方阵的乘积，可以直接逐行逐列相乘，也可以先组合元素，让多个输出共享会重复用到的中间结果。
+
+**边界**　减少乘法可能增加加法和内存搬运。适用的矩阵尺寸、数域及数值误差要逐项说明，不能宣称所有输入都更快。
+
+**资料**　[1072](#ref-alphatensor)
+
+**关联**　[矩阵乘法](#node-matmul) · [小规模排序的程序优化](#node-alphadev)
+
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 强化学习](#field-rl) · [领域史 · 进化计算与群体智能](#field-evolution) · [领域史 · 数学推理与程序发现](#field-proof) · [交汇 · 会过测试的程序真的更快吗](#cross-benchtest)
+
+<a id="node-alphadev"></a>
+
+##### № 860　小规模排序的程序优化
+
+**2023**　·　AlphaDev Assembly game Sorting routines　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/alphadev)
+
+**日常库里很短的一段排序代码，还有哪些可改善的地方？**
+
+AlphaDev 将构造小规模程序的过程写成序列决策，用输出是否正确和运行效率评价候选指令组合。搜索可以发现与人熟悉的高级语言写法不同的短序列。
+
+> **例子**　一张表反复把三四个候选按分值排好。每次节省的时间很少，但同一小步骤若被调用许多次，就值得单独核算收益。
+
+**边界**　小尺寸排序上的改进要放回完整库和真实输入分布检验。不同处理器或编译器下的相对速度也可能变化。
+
+**资料**　[1073](#ref-alphadev)
+
+**关联**　[矩阵计算的算法搜索](#node-alphatensor) · [搜索中的独立验收](#node-holdoutprog)
+
+**延伸**　[领域史 · 数学、信息与计算](#field-math) · [领域史 · 强化学习](#field-rl) · [领域史 · 数学推理与程序发现](#field-proof) · [交汇 · 会过测试的程序真的更快吗](#cross-benchtest)
+
+<a id="node-holdoutprog"></a>
+
+##### № 861　搜索中的独立验收
+
+**跨期**　·　Program search Held-out verification Selection bias　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/holdoutprog)
+
+**一个评分器被调用了一百万次，最后冠军还应该用它验收吗？**
+
+只要分数影响后续候选，测试输入就在参与选择。可以把快速筛选、独立功能核对和实际性能复测分开，最终报告保留未参与筛选的输入、运行条件与重复结果。
+
+> **例子**　为一条送货路线试了上千条排序规则，某条在这周特别快。换成下周不同的地址和货量再计时，才更接近上线表现。
+
+**边界**　有限个保留样例只能提高信心。若要声称所有输入都正确，需要额外证明，或在确实有限的输入范围内做完整检查。
+
+**资料**　[549](#ref-funsearch) · [1073](#ref-alphadev) · [019](#ref-mlbook)
+
+**关联**　[小规模排序的程序优化](#node-alphadev) · [程序进化与自动评价](#node-evolve)
+
+**延伸**　[领域史 · 数学推理与程序发现](#field-proof) · [交汇 · 会过测试的程序真的更快吗](#cross-benchtest)
+
+[返回总目录](#contents)
+
+<a id="chapter-earth"></a>
+
+### 68　从观测到定律与地球系统
+
+**机器预测了明天的风，还需要理解风为什么会吹吗？**
+
+寻找规律、推进已知状态和发现罕见目标对数据的要求不同。拟合公式需要区分可能的机制，预报需要准确初值和误差评估，发现新对象还要独立排除仪器与选择效应。
+
+> **例子**　看到一排风车转得很快，能推断近地风速、研究叶片运动，也能发现一台反常停转的风车。三项工作都从同一段记录出发。
+
+**进展**　混合气候系统把已知动力学与学习参数化结合。地球系统模型还在探索跨变量共享以及对不同未来情景的概率预报。
+
+**编者判断**　问清测量是在事前可获得，还是事后重建，是评估科学预测的第一步。清理得很漂亮的历史记录未必适合作实时输入。
+
+**展望　2027–28**　如果学习型系统开始稳定改善极端事件预警，在相同误报代价下，独立地区的有效预警提前量应增加。
+
+**资料**　[1079](#ref-numeric) · [1081](#ref-era5) · [1084](#ref-weatherbench2) · [1080](#ref-neuralgcm) · [561](#ref-aurora) · [563](#ref-w3)
+
+[有限观测里的新规律](#part-earth-1)　·　[天气从哪一个现在出发](#part-earth-2)　·　[怎么比较不同未来](#part-earth-3)
+
+<a id="part-earth-1"></a>
+
+#### 68.01　有限观测里的新规律
+
+**一条曲线贴住了所有测量点，怎样判断它解释了什么？**
+
+符号回归搜索可读表达式，稀疏辨识从候选项中选择少数组合，观测分类器则可以先在海量信号中挑出异常。模型提供线索，新的条件和观测负责排除替代解释。
+
+> **例子**　摆锤只摆过小角度，几种公式都说得通。用更大的初始角度再测一次，可能比把原样本多抄十遍更能区分它们。
+
+**进展**　PySR 把表达式搜索与复杂度比较结合。望远镜档案也能用学习器筛选候选，便于把后续观测留给更值得查的目标。
+
+**编者判断**　最有用的候选往往会告诉你下一次在哪里测，两个解释之间的差异越大，新测量能排除的信息越多。
+
+**展望　2027–28**　若候选生成真正减少科学复核成本，每确认一个独立目标所需的人工时间和补测次数应下降。
+
+**资料**　[1074](#ref-noisy) · [1077](#ref-sindy) · [1076](#ref-pysr) · [1078](#ref-kepler) · [564](#ref-astro)
+
+[符号回归与公式发现](#node-symbolfit)　·　[稀疏动力系统辨识](#node-sindy)　·　[凌星信号与候选筛选](#node-kepler)
+
+<a id="node-symbolfit"></a>
+
+##### № 862　符号回归与公式发现
+
+**2009**　·　Symbolic regression AI Feynman PySR　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/symbolfit)
+
+**只给一张测量表，机器也能交出一条可读的公式吗？**
+
+在允许的运算符和变量组成的表达式空间中寻找候选，对数值误差和表达式复杂度进行比较。可读形式便于检查量纲、对称性、极限行为和是否符合已有知识。
+
+> **例子**　给出一批不同边长正方形的面积，搜索可能发现边长乘自身。另一条很长的多项式也能穿过所有点，却可能在新边长上偏得很远。
+
+**边界**　候选运算符决定能找到哪些表达式。拟合好不能证明公式就是产生数据的真实机制，尤其要防测量范围过窄。
+
+**资料**　[1074](#ref-noisy) · [1075](#ref-symbolfit) · [1076](#ref-pysr)
+
+**关联**　[遗传编程](#node-gpcode) · [稀疏动力系统辨识](#node-sindy)
+
+**延伸**　[领域史 · 进化计算与群体智能](#field-evolution) · [领域史 · 科学发现与预测](#field-science)
+
+<a id="node-sindy"></a>
+
+##### № 863　稀疏动力系统辨识
+
+**2016**　·　SINDy Sparse identification of nonlinear dynamics　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/sindy)
+
+**怎样从一段运动轨迹推测控制变化的方程？**
+
+先构造一组可能参与变化的函数，如位置、速度及其乘积，再估计状态随时间的变化率。通过稀疏回归只保留少数有解释力的项，得到一组候选动力学方程。
+
+> **例子**　给一段弹簧来回振动的位置与速度记录。若加速度主要与位移和速度有关，合适的候选库可能把这两项从许多组合里挑出来。
+
+**边界**　求导会放大测量噪声。漏掉隐藏变量或候选函数选得不合适时，找到的简洁方程也可能只在一段轨迹上有效。
+
+**资料**　[1077](#ref-sindy)
+
+**关联**　[符号回归与公式发现](#node-symbolfit) · [动态模态分解](#node-dmd)
+
+**延伸**　[领域史 · 科学发现与预测](#field-science)
+
+<a id="node-kepler"></a>
+
+##### № 864　凌星信号与候选筛选
+
+**2017**　·　Kepler Transit light curves Exoplanet classification　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/kepler)
+
+**一颗恒星偶尔变暗，怎样判断值不值得继续观测？**
+
+行星经过恒星前方时，亮度曲线可能留下重复的浅凹。神经分类器可以比较局部凹陷形状和较长周期的整体曲线，对候选信号排序，把有限审查资源集中到部分记录。
+
+> **例子**　把许多个夜晚的亮度按同一候选周期叠起来。若暗下去的时刻反复重合，微小变化会比单看某一晚更容易辨认。
+
+**边界**　双星、仪器漂移和处理流程也能产生类似信号。筛选结果受已有标注影响，还需检验假阳性与漏检。
+
+**资料**　[1078](#ref-kepler)
+
+**关联**　[候选发现与独立观测](#node-discovery) · [精确率、召回率与 F1](#node-precision)
+
+**延伸**　[领域史 · 科学发现与预测](#field-science)
+
+<a id="part-earth-2"></a>
+
+#### 68.02　天气从哪一个现在出发
+
+**气象站分散在各地，模型怎样获得同一时刻的整张大气图？**
+
+数值预报用方程推进有限网格上的状态。资料同化把多种观测与背景估计融合，再分析资料还用统一系统重建过去。学习式预报常以这些重建场为训练和评价基础。
+
+> **例子**　海面上气象站很少，卫星间接观测又和温度计不同。画一张全球温度图时，空白处需要借助动力学和邻近证据推断。
+
+**进展**　以 ERA5 等资料训练的模型可以快速给出全球预报。实际业务还涉及观测到达、初值形成和不同时间尺度的更新。
+
+**编者判断**　重建场可以做可重复的对照，若用它充当唯一真值，也可能把对旧系统的模仿误当成对真实天气的改进。
+
+**展望　2027–28**　如果更快的初值更新比单次推理提速更关键，固定样本的端到端提前量应对观测延时更敏感。
+
+**资料**　[1079](#ref-numeric) · [1081](#ref-era5) · [1082](#ref-fourcast) · [1084](#ref-weatherbench2)
+
+[数值天气预报](#node-nwp)　·　[资料同化与再分析](#node-era5)　·　[谱域学习与全球预报](#node-fourcast)
+
+<a id="node-nwp"></a>
+
+##### № 865　数值天气预报
+
+**1950**　·　Numerical Weather Prediction NWP 大气动力学　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/nwp)
+
+**没有今天的机器学习，计算机怎么预报明天的天气？**
+
+给定初始大气状态，按物理关系计算温度、风等量如何改变，在离散空间和时间上逐步积分。早期电子计算机工作采用简化的涡度方程来研究大尺度天气演变。
+
+> **例子**　把天气图画在方格纸上，根据当前气流估计下一小段时间哪些格子会受影响。更新全图，再用新图计算下一步。
+
+**边界**　这是学习式预报要比较和借用的数值方法。网格下的小尺度过程、初值误差和数学近似都会影响结果。
+
+**资料**　[1079](#ref-numeric) · [1080](#ref-neuralgcm)
+
+**关联**　[资料同化与再分析](#node-era5) · [数值与神经混合气候模型](#node-neuralgcm)
+
+**延伸**　[领域史 · 科学发现与预测](#field-science) · [交汇 · 明天下雨八成，要停赛吗](#cross-rain)
+
+<a id="node-era5"></a>
+
+##### № 866　资料同化与再分析
+
+**2020**　·　ERA5 Reanalysis Data assimilation 背景场　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/era5)
+
+**几十年前大洋上空没有布满温度计，逐小时资料是怎样来的？**
+
+同化把已有预测与不同仪器的观测按误差结构结合。再分析用相对统一的同化和预报系统重新处理历史观测，提供时间连续、变量相互联系的估计场。
+
+> **例子**　某小时只有几条航线带来高空读数。结合此前大气演化与新观测，可以修正周围网格，填出一张可供研究的连续地图。
+
+**边界**　再分析并非每个格子都有实测记录。仪器覆盖随年代变化，事后可用的资料也可能超过实时预报当时能取得的范围。
+
+**资料**　[1081](#ref-era5)
+
+**关联**　[数值天气预报](#node-nwp) · [谱域学习与全球预报](#node-fourcast)
+
+**延伸**　[领域史 · 科学发现与预测](#field-science)
+
+<a id="node-fourcast"></a>
+
+##### № 867　谱域学习与全球预报
+
+**2022**　·　FourCastNet Adaptive Fourier neural operator AFNO　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/fourcast)
+
+**远在几千公里外的气流，怎样影响另一端的一格预报？**
+
+FourCastNet 利用自适应傅里叶神经算子在频域混合空间信息，学习从一组气象场预测下一个时刻的场。重复调用得到较长预报，计算快时还能尝试不同初值。
+
+> **例子**　整幅地图上既有大尺度起伏，也有局地细节。把起伏分成若干空间频率，有助于一次处理跨很远距离的共同变化。
+
+**边界**　递推会累积误差，训练中很少出现的极端现象更应单查。预印本中的速度依赖特定硬件与比较设置。
+
+**资料**　[1082](#ref-fourcast) · [557](#ref-fno)
+
+**关联**　[资料同化与再分析](#node-era5) · [神经算子](#node-fno)
+
+**延伸**　[领域史 · 科学发现与预测](#field-science)
+
+<a id="part-earth-3"></a>
+
+#### 68.03　怎么比较不同未来
+
+**一个预报给一条路线，另一个给五十条可能路线，谁更有用？**
+
+单一预报可以比较位置与强度误差，集合预报还要核对分布宽度和事件概率。统一初始时刻、验证资料与预报时长，才能比较不同系统的收益。
+
+> **例子**　甲说周五降水十毫米，乙说八成是小雨、两成是暴雨。关心户外活动的组织者与关心水库容量的管理者，会用到不同的读数。
+
+**进展**　NeuralGCM 保留大尺度数值推进并学习部分过程。WeatherBench 2 提供跨系统对照，概率模型还需检查极端事件的可靠性。
+
+**编者判断**　平均误差最小的预报可能把强风带抹得太平。要并列看位置、峰值和对行动有意义的阈值。
+
+**展望　2027–28**　若混合模式提升长期稳定性，多日滚动后既要减少异常漂移，也应保持极端尾部的频率。
+
+**资料**　[1084](#ref-weatherbench2) · [1080](#ref-neuralgcm) · [1085](#ref-uncertainty) · [562](#ref-gencast) · [563](#ref-w3)
+
+[数值与神经混合气候模型](#node-neuralgcm)　·　[统一天气预报对照](#node-weatherbench)　·　[连续概率预报评分](#node-crps)
+
+<a id="node-neuralgcm"></a>
+
+##### № 868　数值与神经混合气候模型
+
+**2024**　·　NeuralGCM Hybrid general circulation model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/neuralgcm)
+
+**能让方程负责大尺度运动，让数据补上难以直接算的小过程吗？**
+
+NeuralGCM 保留求解大尺度动力学的数值核心，用可学习组件表示部分不能直接解析的过程，并通过可微分模拟训练组合系统。两部分在多步滚动中相互影响。
+
+> **例子**　全球网格能表达大片气流的移动，却很难逐朵描述小云。可以让学习组件估计这些小过程对一个网格整体的影响。
+
+**边界**　短期预报、长时间气候统计和陌生强迫条件是不同测试。保留方程也不自动消除训练分布外的偏差。
+
+**资料**　[1080](#ref-neuralgcm)
+
+**关联**　[数值天气预报](#node-nwp) · [全球天气场预测](#node-graphcast)
+
+**延伸**　[领域史 · 仿真与世界模型](#field-worlds) · [领域史 · 科学发现与预测](#field-science) · [交汇 · 明天下雨八成，要停赛吗](#cross-rain)
+
+<a id="node-weatherbench"></a>
+
+##### № 869　统一天气预报对照
+
+**2020**　·　WeatherBench WeatherBench 2 Forecast verification　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/weatherbench)
+
+**两个团队说自己的三天预报更好，怎样把他们摆在同一张表上？**
+
+把参考资料、变量、网格处理、预报起点、提前时长和指标约定具体化。WeatherBench 系列为数据驱动预报提供可重复设置，便于与其他学习模型和数值系统比较。
+
+> **例子**　同一天中午算三天后的温度，甲用昨晚初值，乙已读到早晨新观测。先对齐信息截止点，才能比较模型自身的变化。
+
+**边界**　重新网格化和验证资料选择会改变结论。全球平均不能代替山地、沿海或极端降水的分地区报告。
+
+**资料**　[1083](#ref-benchweather) · [1084](#ref-weatherbench2)
+
+**关联**　[全球天气场预测](#node-graphcast) · [连续概率预报评分](#node-crps)
+
+**延伸**　[领域史 · 科学发现与预测](#field-science) · [领域史 · 评测、解释与验证](#field-evaluation)
+
+<a id="node-crps"></a>
+
+##### № 870　连续概率预报评分
+
+**2007**　·　CRPS Continuous ranked probability score Proper scoring rule　·　[在线阅读](https://binary-1024.github.io/agent-evolution/ai/#node/crps)
+
+**一整条降雨量概率分布，最后只观测到一个数，怎么给它打分？**
+
+对每个阈值比较预测的累积分布与实际观测对应的阶跃函数，把差的平方沿阈值积分。CRPS 越小越好，单位与预报量一致。确定性点预报时，它退化为绝对误差。
+
+> **例子**　雨量预报只给十毫米，实测十三毫米，评分就是三毫米。换成一组可能雨量后，评分还会考虑分布在各个阈值上的偏差。
+
+**边界**　一个时刻的低分无法证明概率已经校准。全范围平均还可能淡化罕见暴雨，应额外检查高阈值事件。
+
+**资料**　[1085](#ref-uncertainty) · [1084](#ref-weatherbench2)
+
+**关联**　[统一天气预报对照](#node-weatherbench) · [概率天气与集合预报](#node-gencast)
+
+**延伸**　[领域史 · 科学发现与预测](#field-science) · [领域史 · 评测、解释与验证](#field-evaluation) · [交汇 · 明天下雨八成，要停赛吗](#cross-rain) · [预报太有把握了吗](#lab-weather)
 
 [返回总目录](#contents)
 
@@ -17510,25 +25247,25 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 ## 年代演进
 
-[概率、信息与学习](#time-era-foundations)　·　[决策与早期对话](#time-era-action)　·　[表示和误差回传](#time-era-structure)　·　[序列、间隔与策略](#time-era-memory)　·　[特征、集成与搜索](#time-era-reuse)　·　[深网开始通用化](#time-era-representation)　·　[深网与博弈搜索](#time-era-depth)　·　[注意力与策略更新](#time-era-transformer)　·　[预训练成为底座](#time-era-pretraining)　·　[扩大规模与检索](#time-era-scaling)　·　[基础模型与适配](#time-era-interface)　·　[助手与反馈](#time-era-assistant)　·　[开放权重与工具](#time-era-stack)　·　[推理预算和稀疏计算](#time-era-inference)　·　[可验证推理与长任务](#time-era-verifiers)　·　[架构与交付分化](#time-era-frontier)　·　[贯穿各代的概念](#time-era-cross)
+[从概率到可计算性](#time-era-foundations)　·　[反馈、神经元与信息](#time-era-circuits)　·　[人工智能得名与多路起步](#time-era-action)　·　[语言、视觉与移动的早期实验](#time-era-perception)　·　[知识工程与局部世界](#time-era-structure)　·　[寒冬之中，学习与行动继续](#time-era-winter)　·　[统计学习走向环境与语料](#time-era-memory)　·　[局部特征、集成与搜索](#time-era-reuse)　·　[深网开始通用化](#time-era-representation)　·　[深网与博弈搜索](#time-era-depth)　·　[注意力与策略更新](#time-era-transformer)　·　[预训练、想象与自我对弈](#time-era-pretraining)　·　[规模、检索与视觉生成](#time-era-scaling)　·　[基础模型与跨模态适配](#time-era-interface)　·　[从语言指令到生成与操作](#time-era-assistant)　·　[开放权重、空间感知与工具](#time-era-stack)　·　[推理预算、视频与物理模型](#time-era-inference)　·　[验证、空间理解与长任务](#time-era-verifiers)　·　[多种系统，怎样求证进步](#time-era-frontier)　·　[贯穿各代的概念](#time-era-cross)
 
 <a id="time-era-foundations"></a>
 
-### 1763–1949　概率、信息与学习
+### 1763–1939　从概率到可计算性
 
-**机器还不会说话时，预测已经有了哪些工具？**
+**在人工智能得名很久以前，哪些问题已有精确的提法？**
 
-把猜测写成概率，便能用证据修正、用数据估计，也能给一次意外定价。几何方法把一排数字压缩到少数有用方向，早期神经模型则尝试用局部连接解释更丰富的行为。
+概率更新描述看到证据后如何改变判断，统计估计把观测连接到参数，几何方法从大量测量中找出主要变化。图灵进一步追问，只靠明确的读写规则，机器究竟可以完成哪些计算。
 
-> **例子**　每晚猜下一趟车会晚点多久。用过去的记录估计分布，用新的天气预报修正判断，再按实际结果检查概率是否报得过满。今天的语言模型也要把许多次预测误差合成一个量。
+> **例子**　面对一柜手写账本，可以用统计估计漏记比例，也可以规定逐格读账、相加和进位的步骤。前者容许不确定性，后者要把每个操作写得足够明确。
 
-**进展**　交叉熵仍是常见训练目标。语义不确定性研究进一步把不同措辞归到同一意思，追问分歧发生在表达上还是事实判断上。
+**进展**　这些工具在检索、预测与机器证明中继续共存。概率程序可以提出候选，形式系统可以检查推导，二者面对不同的错误。
 
-**编者判断**　这段历史最有用的遗产，是把“预测了什么”和“拿什么衡量”拆开。两种合理措辞被当成两个答案，机器测得的犹豫就会变大。
+**编者判断**　1763 标记这里收录的早期数学文献。把这些方法纳入前史，是为了追踪后来用到的工具，人工智能的学科名称到二十世纪中叶才出现。
 
-**展望　2027–28**　若按语义归并能改善复核分流，在换语言、换措辞后，固定审核人力应能发现更多事实错误。
+**展望　2027–28**　若学习与精确计算的分工继续加深，要求可核对结果的任务里，能交给外部求解器的子问题比例会提高。
 
-**资料**　[008](#ref-bayes) · [061](#ref-pca) · [009](#ref-fisher) · [089](#ref-nn) · [010](#ref-shannon) · [090](#ref-hebb) · [685](#ref-sem)
+**资料**　[008](#ref-bayes) · [061](#ref-pca) · [009](#ref-fisher) · [037](#ref-flda) · [853](#ref-churchmachine) · [1092](#ref-winters)
 
 **1763**　[贝叶斯更新](#node-bayes)
 
@@ -17538,9 +25275,33 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 **1933**　[汤普森采样](#node-thompson)
 
-**1936**　[线性判别分析](#node-lda-fisher)
+**1936**　[线性判别分析](#node-lda-fisher) · [典型相关分析](#node-cca)
 
-**1943**　[阈值神经元](#node-mcp-neuron)
+**1937**　[图灵机与可计算性](#node-tmachine)
+
+<a id="time-era-circuits"></a>
+
+### 1940–1949　反馈、神经元与信息
+
+**同一台机器里，控制、学习和通信如何分工？**
+
+调节器用偏差纠正动作，简化神经元用连接执行逻辑，信息论为信源与信道定量。赫布提出局部活动可以改变连接。这些工作来自不同学科，后来在能感知、能行动的系统里相遇。
+
+> **例子**　让一台装置追着灯光转。传感器把亮度变化送给控制器，控制器根据偏差转向。若长期偏向一侧，还可以利用过去的偏差改变内部参数。
+
+**进展**　实时控制仍在机器人底层运行，神经网络从感知中学习表示，通信成本约束远程模型能收到多少信息。
+
+**编者判断**　动作发生得偏慢，可能因为计算太久，也可能因为信号太稀或控制方式不合适。先把传感、传输和执行分开测量。
+
+**展望　2027–28**　若学习系统更多接入本地控制，切断高层通信后的短时扰动实验应显示，更快的本地反馈能降低最大偏差。
+
+**资料**　[994](#ref-pid) · [089](#ref-nn) · [991](#ref-rosenblueth) · [920](#ref-spectra) · [010](#ref-shannon) · [090](#ref-hebb)
+
+**1942**　[比例、积分与微分控制](#node-pid)
+
+**1943**　[阈值神经元](#node-mcp-neuron) · [负反馈与控制论](#node-feedback)
+
+**1946**　[声谱图与短时分析](#node-spectro)
 
 **1948**　[信息熵](#node-entropy)
 
@@ -17548,155 +25309,219 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 <a id="time-era-action"></a>
 
-### 1950–1969　决策与早期对话
+### 1950–1959　人工智能得名与多路起步
 
-**会答话、会分类、会下棋，分别需要什么证据？**
+**机器会思考，这个问题怎样变成一组可以动手做的实验？**
 
-图灵把问题放进观察者可参与的对话。感知机从标注中调整分界，动态规划把长期收益拆到每一步，早期对话程序则用规则制造连贯交流的体验。几条研究线在同一时期并行。
+1950 年图灵用模仿游戏改写问题。1955 年的达特茅斯提案写下“人工智能”，1956 年暑期项目把多位研究者聚到一起。程序找证明、机器从棋局学习、感知机调整分界和动态规划计算长期收益，在同期各自推进。
 
-> **例子**　有人问“下雨了怎么办”。程序可以把问题改写回来，可以预测降雨，也可以根据赶车时间和淋雨代价决定是否绕路。三种成功对应三套测试。
+> **例子**　面对一道棋题，可以让程序穷举合法变化，也可以教它从以往棋局判断好坏。一个方法依赖可写下的规则，另一个依赖有代表性的经验，二者可以一起用。
 
-**进展**　今天的交互评估开始检查任务结束时的外部状态。即使回答声称已办完，订单、账单和日程仍要分开核对。
+**进展**　形式证明把可信核验接到生成候选之后。游戏智能则让策略、价值和搜索协作，早年的研究问题仍清晰可辨。
 
-**编者判断**　一个很早就出现的分歧至今仍在。观察者觉得像人，与环境认可结果之间，可能隔着一整套执行系统。
+**编者判断**　学科有一个方便记忆的命名时刻，技术却没有同一个起跑线。把 1955 和 1956 区分开，也有助于读懂提案、会议与实验各自是什么证据。
 
-**展望　2027–28**　若长任务逐渐用结束状态验收，在礼貌、流畅上接近的模型会因遗漏步骤和重复操作拉开差距。
+**展望　2027–28**　若可执行规则帮助现代系统稳定解题，固定模型与候选数后，接入合法性检查应显著减少无效动作，优势在长任务里更明显。
 
-**资料**　[013](#ref-aihist) · [014](#ref-dartmouth) · [184](#ref-mdp) · [091](#ref-perc) · [238](#ref-pops) · [249](#ref-eliza) · [651](#ref-tau)
+**资料**　[013](#ref-aihist) · [014](#ref-dartmouth) · [1092](#ref-winters) · [854](#ref-logicmachine) · [184](#ref-mdp) · [091](#ref-perc) · [238](#ref-pops)
 
-**1950**　[模仿游戏与行为测试](#node-turing) · [概率预报的平方误差](#node-brier)
+**1950**　[模仿游戏与行为测试](#node-turing) · [概率预报的平方误差](#node-brier) · [极小化极大与逆向归纳](#node-minimaxgame) · [纳什均衡](#node-nash) · [数值天气预报](#node-nwp)
 
-**1951**　[KL 散度](#node-kl) · [随机梯度下降](#node-sgd) · [N 元语言模型](#node-ngram)
+**1951**　[KL 散度](#node-kl) · [随机梯度下降](#node-sgd) · [N 元语言模型](#node-ngram) · [霍恩规则与逻辑编程](#node-logicprogram) · [辛普森悖论](#node-simpson) · [混合策略与可预测性](#node-mixedstrategy)
 
 **1952**　[成对比较模型](#node-bt)
 
-**1955**　[人工智能的研究范围](#node-ai)
+**1953**　[马尔可夫链蒙特卡洛](#node-mcmc) · [合作收益与边际贡献](#node-shapley)
+
+**1955**　[人工智能的研究范围](#node-ai) · [坐标系与正运动学](#node-forwardkin)
+
+**1956**　[逻辑理论机](#node-logictheorist) · [短语结构与形式文法](#node-cfgsyntax)
 
 **1957**　[马尔可夫决策过程](#node-mdp) · [贝尔曼方程](#node-bellman)
 
 **1958**　[感知机](#node-perceptron)
 
-**1959**　[塞缪尔的跳棋程序](#node-checkers)
+**1959**　[塞缪尔的跳棋程序](#node-checkers) · [按累计代价扩展](#node-dijk) · [通用问题求解器与手段目的分析](#node-meansends)
+
+<a id="time-era-perception"></a>
+
+### 1960–1969　语言、视觉与移动的早期实验
+
+**在小世界里成功，离进入真实环境还有多远？**
+
+Lisp 方便操作符号，ELIZA 用改写规则演示交谈，MIT 的夏季视觉计划尝试把图像分析拆成子问题，Shakey 项目把感知和行动放到移动机器人上。1966 年 ALPAC 报告也严格追问机器翻译的质量、成本和实际需要。
+
+> **例子**　一封只有几个固定句型的电报能被逐句替换。换成夹有省略、地名和双关的旅行笔记，语法正确的译文也可能弄反出发地与目的地。
+
+**进展**　多模态助手重逢这些早期课题。由谁指哪一个物品、翻错后花多久修订、执行后世界有何变化，都能独立核查。
+
+**编者判断**　当年的成功与失望都提醒人们保留对照。演示证明一件事可以发生，重复评测才有机会判断它在什么条件下值得使用。
+
+**展望　2027–28**　若可交互系统确实利用环境证据，换图、换音轨和临时更改目标后，行动应随相关线索调整，而不受无关改写支配。
+
+**资料**　[855](#ref-lisp) · [249](#ref-eliza) · [942](#ref-earlyvision) · [871](#ref-robotshakey) · [1093](#ref-alp) · [865](#ref-astar)
+
+**1960**　[Lisp 与符号表达式](#node-lisp) · [稳定性与李雅普诺夫函数](#node-stability) · [卡尔曼滤波](#node-kalman) · [人机共生与互补](#node-symbiosis)
+
+**1961**　[次价拍卖与激励相容](#node-auction)
+
+**1962**　[命题可满足性与理论求解](#node-smt)
 
 **1964**　[平方、绝对值与稳健损失](#node-regloss)
 
-**1965**　[模糊集合与规则控制](#node-fuzzy)
+**1965**　[模糊集合与规则控制](#node-fuzzy) · [合一与归结](#node-resolution)
 
-**1966**　[规则对话与 ELIZA](#node-eliza)
+**1966**　[规则对话与 ELIZA](#node-eliza) · [图像区域与早期视觉计划](#node-summer) · [Shakey 的感知与行动回路](#node-shakey)
 
-**1967**　[近邻分类与回归](#node-knn) · [维特比解码](#node-viterbi)
+**1967**　[近邻分类与回归](#node-knn) · [维特比解码](#node-viterbi) · [语义网络](#node-semnet)
+
+**1968**　[A\* 启发式搜索](#node-astar)
+
+**1969**　[麦克风阵列与波束形成](#node-beamform)
 
 <a id="time-era-structure"></a>
 
-### 1970–1989　表示和误差回传
+### 1970–1979　知识工程与局部世界
 
-**规则写不完时，系统如何自己找到有用结构？**
+**能否把专家的推理拆成一条条能检查的规则？**
 
-检索模型用语料统计衡量词的重要性，隐变量方法尝试从不完整记录中估计看不见的结构。反向传播把最终误差分给中间参数，时序差分把未来估值带回当前状态。
+STRIPS 表示行动的前提与效果，积木世界让语言和行动相连，框架与专家系统整理领域知识。与此同时，检索开始利用词项统计，EM 方法从观测推断隐变量，规则之外的学习路线持续发展。
 
-> **例子**　看到“苹果”一词，检索器可先看它在文档库里多稀有。若还要分清水果与公司，训练系统就得利用上下文，把最后的判断误差传回表示层。
+> **例子**　书库中的机器人知道“借出后不在架”，也要读懂“把刚才那本放回去”。若系统没有记住上次操作，完整的借阅规则仍不足以认出那本书。
 
-**进展**　今天的深网仍靠梯度更新，检索系统也仍会把词项匹配与语义向量合用。新的残差连接继续探索信号如何穿过很深的网络。
+**进展**　知识图谱、检索和形式约束进入生成系统。统计匹配可以先找到候选，结构化记录再判断哪条事实当前有效。
 
-**编者判断**　反向传播沿计算依赖分配导数，时序差分沿经历更新价值。两者可以在同一个学习器中各做一件事。
+**编者判断**　规则最贵的部分通常发生在日常更新。例外由谁负责、什么时候失效，比规则库收了多少条更能说明可维护性。
 
-**展望　2027–28**　若检索与生成继续协同训练，把失败反馈分别送给检索器和生成器，应比只重写答案更能改善稀有实体问题。
+**展望　2027–28**　若显式规则能减少更新成本，在规章改版后，修复受影响任务所需的重新训练量应下降，未改条款的错误率应保持稳定。
 
-**资料**　[265](#ref-tfidf) · [067](#ref-em) · [098](#ref-bp) · [195](#ref-td) · [123](#ref-mhc) · [613](#ref-contextual)
+**资料**　[870](#ref-strips) · [250](#ref-shrdlu) · [877](#ref-minsky) · [860](#ref-mycin) · [265](#ref-tfidf) · [067](#ref-em) · [861](#ref-csp)
 
-**1970**　[岭回归与 L2 正则](#node-ridge)
+**1970**　[岭回归与 L2 正则](#node-ridge) · [松弛问题与启发函数](#node-heuristic) · [图表句法分析](#node-earley)
 
-**1971**　[容量与 VC 维](#node-vc)
+**1971**　[容量与 VC 维](#node-vc) · [动作的前提与效果](#node-strips)
 
-**1972**　[微型世界与语言理解](#node-shrdlu) · [词频与逆文档频率](#node-tfidf)
+**1972**　[微型世界与语言理解](#node-shrdlu) · [词频与逆文档频率](#node-tfidf) · [霍夫变换与形状投票](#node-hough)
 
-**1974**　[交叉验证](#node-cv)
+**1974**　[交叉验证](#node-cv) · [框架与默认槽位](#node-frame) · [潜在结果与个案反事实](#node-counterfactual) · [相关均衡与共同信号](#node-correlated)
 
-**1976**　[符号主义、规则与搜索](#node-symbolic)
+**1975**　[专家系统与置信因子](#node-expert) · [α–β 剪枝](#node-alphabeta) · [遗传算法与选择压力](#node-ga)
 
-**1977**　[期望最大化](#node-em)
+**1976**　[符号主义、规则与搜索](#node-symbolic) · [视听冲突与麦格克效应](#node-mcgurk)
+
+**1977**　[期望最大化](#node-em) · [约束满足与弧一致性](#node-constraint)
+
+**1978**　[动态时间规整](#node-dtw)
 
 **1979**　[置信区间与配对重采样](#node-interval)
 
-**1980**　[卷积与权重共享](#node-conv)
+<a id="time-era-winter"></a>
+
+### 1980–1989　寒冬之中，学习与行动继续
+
+**为什么研究热度下降时，仍有许多技术在演进？**
+
+部分商业承诺落空，兴趣和经费收缩，后来常以“AI 寒冬”概括。各地和各方向的节奏不同。视觉研究边缘与运动，机器人探索分层反应，神经网络用误差回传学习表示，概率图和时序差分提供新的推断与学习工具。
+
+> **例子**　仓库车先按传感器信号避开障碍，再重算目的地。它也能从一次次绕行估计哪条路线更快。反应、规划和经验更新各有时间尺度。
+
+**进展**　闭环控制、神经感知与长期价值判断今天仍在同一系统中分工。现代系统把它们做成共享网络或独立模块，各有验证代价。
+
+**编者判断**　寒冬是对资助与预期的一种历史概括。若只按热度分代，就会错过许多日后持续发挥作用的技术。
+
+**展望　2027–28**　若保留快速反应层能提高稳定性，在感知模型升级而响应变慢时，紧急停止距离应比只依赖高层推理的方案更少变化。
+
+**资料**　[1092](#ref-winters) · [966](#ref-flowfield) · [944](#ref-canny) · [1007](#ref-brooks) · [098](#ref-bp) · [051](#ref-bnt) · [195](#ref-td) · [645](#ref-boids)
+
+**1980**　[卷积与权重共享](#node-conv) · [梅尔频率倒谱系数](#node-mfcc) · [合同网与任务分配](#node-contractnet)
+
+**1981**　[光流与孔径问题](#node-optflow) · [极线约束与双视重建](#node-epipolar) · [随机采样一致性](#node-ransac) · [位置与力混合控制](#node-hybridforce)
 
 **1982**　[K 均值聚类](#node-kmeans) · [联想记忆网络](#node-hopfield)
 
-**1985**　[玻尔兹曼机](#node-boltzmann)
+**1985**　[玻尔兹曼机](#node-boltzmann) · [速度雅可比与奇异位形](#node-jacobian) · [阻抗控制与柔顺操作](#node-impedance)
 
-**1986**　[决策树](#node-tree) · [贝叶斯网络与条件独立](#node-bayesnet) · [反向传播](#node-backprop)
+**1986**　[决策树](#node-tree) · [贝叶斯网络与条件独立](#node-bayesnet) · [反向传播](#node-backprop) · [多尺度边缘与细化](#node-canny) · [包容架构与行为分层](#node-subsumption)
 
-**1987**　[蜂群、交接与并行编排](#node-swarm)
+**1987**　[蜂群、交接与并行编排](#node-swarm) · [群集运动与局部规则](#node-boids) · [Soar 与子目标学习](#node-soar)
 
 **1988**　[时序差分学习](#node-td0)
 
-**1989**　[隐马尔可夫模型](#node-hmm)
+**1989**　[隐马尔可夫模型](#node-hmm) · [占据栅格地图](#node-occupancy)
 
 <a id="time-era-memory"></a>
 
-### 1990–1999　序列、间隔与策略
+### 1990–1999　统计学习走向环境与语料
 
-**学习器应该保留哪些过去，又怎样把握下一步？**
+**当数据和传感器变得更可用，什么可以从经验估计？**
 
-循环网络用状态记录上下文，LSTM 引入可调的记忆通路。支持向量机研究怎样把边界放得更稳。强化学习一边学习动作价值，一边发展直接调整策略的方法。
+移动机器人同时估计位置和地图，统计翻译从平行语料猜测词语对应，支持向量机研究稳定的分类边界，LSTM 保留序列线索。强化学习、粒子群和采样式运动规划探索不同的行动搜索方式。
 
-> **例子**　读到“本周计划不变，除非……”后还要记住前半句。邮件分拣只需决定归档类别，日历助手却要考虑改期后下一场会议能否参加。
+> **例子**　在一座陌生车站读提示并寻找出口。翻译系统需要从语料学会“换乘”，定位系统需要从重复遇到的立柱校正位置，走哪条路又要考虑时间和人流。
 
-**进展**　循环状态在选择性状态空间模型里重新承担长序列压缩。早期混合专家的分工思路也在稀疏大模型上扩大到大量参数。
+**进展**　选择性状态空间模型重新探索递推记忆，学习式几何帮助建图，跨语言预训练继续利用成对与非成对资料。
 
-**编者判断**　记得久、分类准、决策好是不同的要求。历史被压缩后能否找回罕见细节，常比状态能保存多少步更重要。
+**编者判断**　数据驱动方法的共同限制是观察范围。语料里没有少见用法、地图里没有新开的通道，学习器的高确信度可能只是旧环境留下的习惯。
 
-**展望　2027–28**　若递推与注意力持续混合，固定显存下的长文提取会更强。只记主题的任务与需逐字引证的任务将呈现不同最优配比。
+**展望　2027–28**　若表示能跨环境迁移，在陌生地点或低资源语言里，达到同样表现所需的本地标注应减少。把测试按地点和语种留出即可复核。
 
-**资料**　[148](#ref-rnn) · [150](#ref-lstm) · [041](#ref-svm) · [197](#ref-q) · [204](#ref-policy) · [366](#ref-moe0) · [299](#ref-mamba) · [308](#ref-q4)
+**资料**　[1014](#ref-ekf) · [917](#ref-smt) · [041](#ref-svm) · [150](#ref-lstm) · [197](#ref-q) · [204](#ref-policy) · [905](#ref-pso) · [1001](#ref-roadmap) · [1003](#ref-rrt) · [299](#ref-mamba)
 
-**1990**　[循环神经网络](#node-rnn) · [随时间反向传播](#node-bptt) · [潜在语义分析](#node-lsa)
+**1990**　[循环神经网络](#node-rnn) · [随时间反向传播](#node-bptt) · [潜在语义分析](#node-lsa) · [常识库与语境](#node-cyc) · [同步定位与建图](#node-slam) · [信念、愿望与意图](#node-bdi)
 
 **1991**　[Dyna 学习与规划](#node-dyna) · [混合专家](#node-moe)
 
-**1992**　[偏差与方差](#node-bias) · [Q 学习](#node-qlearn) · [REINFORCE](#node-reinforce)
+**1992**　[偏差与方差](#node-bias) · [Q 学习](#node-qlearn) · [REINFORCE](#node-reinforce) · [迭代最近点配准](#node-icp)
 
-**1995**　[支持向量机](#node-svm)
+**1993**　[粒子滤波](#node-particle) · [树库与结构标注](#node-treebank) · [统计词对齐](#node-ibmalign)
 
-**1996**　[密度聚类](#node-dbscan) · [Lasso 与 L1 正则](#node-lasso) · [平滑、退避与插值](#node-smoothing)
+**1995**　[支持向量机](#node-svm) · [干预与后门调整](#node-do) · [粒子群优化](#node-pso) · [词义网络与消歧](#node-wordsense)
 
-**1997**　[AdaBoost 与梯度提升](#node-boost) · [长短期记忆网络](#node-lstm) · [双向循环网络](#node-birnn)
+**1996**　[密度聚类](#node-dbscan) · [Lasso 与 L1 正则](#node-lasso) · [平滑、退避与插值](#node-smoothing) · [蚁群优化](#node-aco) · [概率路图](#node-prmroad) · [视觉伺服](#node-visualservo)
 
-**1998**　[LeNet 与手写识别](#node-lenet) · [部分可观测决策](#node-pomdp)
+**1997**　[AdaBoost 与梯度提升](#node-boost) · [长短期记忆网络](#node-lstm) · [双向循环网络](#node-birnn) · [规划图与互斥传播](#node-graphplan)
 
-**1999**　[非负矩阵分解](#node-nmf) · [时间抽象与选项](#node-options) · [行动者与评论家](#node-actorcritic)
+**1998**　[LeNet 与手写识别](#node-lenet) · [部分可观测决策](#node-pomdp) · [快速扩展随机树](#node-rrt)
+
+**1999**　[非负矩阵分解](#node-nmf) · [时间抽象与选项](#node-options) · [行动者与评论家](#node-actorcritic) · [变分推断](#node-variational) · [邻域采样与纹理合成](#node-texture) · [混合主动权](#node-initiative)
 
 <a id="time-era-reuse"></a>
 
-### 2000–2009　特征、集成与搜索
+### 2000–2009　局部特征、集成与搜索
 
-**一套特征不够用，怎样借助别的结构？**
+**怎样从少数可靠线索做出足够好的整体判断？**
 
-集成树聚合多个局部判断，主题模型把材料分解为潜在成分，神经语言模型让相似词共享统计经验。蒙特卡洛树搜索把有限模拟投向更值得查的选择。
+局部视觉描述子帮助匹配视角，级联分类器快速排除背景，随机森林聚合多棵树，神经语言模型让相近词共享经验。无人车把多种传感与控制装进实车，蒙特卡洛树搜索用有限模拟选择行动。
 
-> **例子**　读一篇冷门游记，旧系统可能没有见过完整短语。共享词表示可从近义表达借力，主题分布提供文章背景，精确地名仍适合用词项检索。
+> **例子**　找回旅行照片里的老街。招牌和窗框可以跨角度匹配，游记里的地名供检索缩小范围，多份证据却也可能都来自同一张误标照片。
 
-**进展**　表格基础模型尝试从少量带标签的行直接推断新行。混合检索和树搜索继续出现在知识问答与推理时计算中。
+**进展**　学习特征仍会和几何约束配合，树模型在表格任务上保持竞争力，程序与数学推理又开始给搜索分配更多预算。
 
-**编者判断**　评估新模型应保留当年的强基线。规则稳定、输入短、标签少的任务，树模型和词项索引经常能暴露复杂系统究竟多做了什么。
+**编者判断**　应保留当年的强基线。假如简单局部特征已经足够找回同一建筑，就应单独测新系统在遮挡、夜景和陌生城市上多做对了多少。
 
-**展望　2027–28**　若基础模型在小数据表格上形成持续优势，跨业务迁移时应减少手工特征与调参次数，同时保住长尾类别召回。
+**展望　2027–28**　若通用表示真正改善匹配，在固定存储和查询成本下，跨季节、跨视角检索的正确率应比同一时间拍摄的照片提升更多。
 
-**资料**　[045](#ref-forest) · [068](#ref-lda) · [270](#ref-bnn) · [235](#ref-mcts) · [615](#ref-rrf) · [043](#ref-tabpfn)
+**资料**　[946](#ref-violajones) · [045](#ref-forest) · [270](#ref-bnn) · [947](#ref-sift) · [1009](#ref-stanley) · [235](#ref-mcts) · [615](#ref-rrf) · [043](#ref-tabpfn)
 
-**2000**　[局部离群因子](#node-lof) · [逆强化学习](#node-irl)
+**2000**　[局部离群因子](#node-lof) · [逆强化学习](#node-irl) · [光束法平差](#node-bundle) · [模型预测控制](#node-mpc)
 
-**2001**　[装袋与随机森林](#node-forest) · [条件随机场](#node-crf)
+**2001**　[装袋与随机森林](#node-forest) · [条件随机场](#node-crf) · [因子图](#node-factorgraph) · [和积算法与信念传播](#node-sumproduct) · [积分图与级联检测](#node-cascadeface)
 
-**2002**　[置信上界](#node-ucb) · [翻译与摘要重叠指标](#node-overlap)
+**2002**　[置信上界](#node-ucb) · [翻译与摘要重叠指标](#node-overlap) · [深蓝与专用棋机](#node-deepblue) · [演化网络拓扑](#node-neat) · [语义角色标注](#node-srl) · [双目视差与三角测量](#node-stereo) · [轨迹采样与条件地图](#node-fastslam)
 
-**2003**　[潜在狄利克雷分配](#node-topic) · [神经概率语言模型](#node-nnlm)
+**2003**　[潜在狄利克雷分配](#node-topic) · [神经概率语言模型](#node-nnlm) · [规划领域描述语言](#node-pddl) · [短语统计机器翻译](#node-phrasemt)
 
-**2006**　[高斯过程回归](#node-gp) · [阈值、ROC 与精确率召回曲线](#node-roc) · [连接时序分类](#node-ctc) · [自动编码器](#node-ae) · [蒙特卡洛树搜索](#node-mcts) · [UCT 与策略先验](#node-uct) · [差分隐私与组合](#node-dp)
+**2004**　[尺度不变的局部描述](#node-sift) · [ACT-R 与认知过程建模](#node-actr)
+
+**2005**　[依存句法](#node-dependency) · [方向梯度直方图](#node-hog)
+
+**2006**　[高斯过程回归](#node-gp) · [阈值、ROC 与精确率召回曲线](#node-roc) · [连接时序分类](#node-ctc) · [自动编码器](#node-ae) · [蒙特卡洛树搜索](#node-mcts) · [UCT 与策略先验](#node-uct) · [差分隐私与组合](#node-dp) · [自主驾驶的系统集成](#node-stanley) · [位姿图与闭环校正](#node-graphslam)
+
+**2007**　[反事实遗憾最小化](#node-cfr) · [连续概率预报评分](#node-crps)
 
 **2008**　[t-SNE 可视化](#node-tsne) · [孤立森林](#node-isolation)
 
-**2009**　[图神经网络](#node-gnn) · [课程学习与训练顺序](#node-curriculum) · [算术强度与屋顶线模型](#node-roofline) · [词项相关性评分](#node-bm25) · [混合检索与倒数排名融合](#node-rrf)
+**2009**　[图神经网络](#node-gnn) · [课程学习与训练顺序](#node-curriculum) · [算术强度与屋顶线模型](#node-roofline) · [词项相关性评分](#node-bm25) · [混合检索与倒数排名融合](#node-rrf) · [图块匹配与传播](#node-patchmatch) · [符号回归与公式发现](#node-symbolfit)
 
 <a id="time-era-representation"></a>
 
@@ -17716,15 +25541,15 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 **资料**　[126](#ref-alex) · [271](#ref-w2v) · [155](#ref-s2s) · [199](#ref-dqn) · [171](#ref-gan) · [483](#ref-gl12)
 
-**2010**　[Xavier 与 He 初始化](#node-init) · [数据集聚合](#node-dagger)
+**2010**　[Xavier 与 He 初始化](#node-init) · [数据集聚合](#node-dagger) · [证据驱动的问答](#node-watson) · [动态模态分解](#node-dmd)
 
 **2011**　[AdaGrad 与 RMSprop](#node-adagrad)
 
-**2012**　[贝叶斯优化](#node-bayesopt) · [网格、随机搜索与调参偏差](#node-hpo) · [梯度消失、爆炸与裁剪](#node-vanish) · [ImageNet 与 AlexNet](#node-alex) · [WordPiece 子词词表](#node-wordpiece) · [流式转导器](#node-rnnt)
+**2012**　[贝叶斯优化](#node-bayesopt) · [网格、随机搜索与调参偏差](#node-hpo) · [梯度消失、爆炸与裁剪](#node-vanish) · [ImageNet 与 AlexNet](#node-alex) · [WordPiece 子词词表](#node-wordpiece) · [流式转导器](#node-rnnt) · [本体与开放世界假设](#node-ontology) · [混合式声学模型](#node-hybridasr) · [接触动力学与物理引擎](#node-mujoco)
 
-**2013**　[物体检测](#node-detect) · [变分自动编码器](#node-vae) · [深度 Q 网络](#node-dqn) · [Word2Vec 两种预测方向](#node-w2v) · [负采样](#node-negative)
+**2013**　[物体检测](#node-detect) · [变分自动编码器](#node-vae) · [深度 Q 网络](#node-dqn) · [Word2Vec 两种预测方向](#node-w2v) · [负采样](#node-negative) · [图模式查询](#node-sparql) · [平移式知识嵌入](#node-transe)
 
-**2014**　[随机失活](#node-dropout) · [Adam 与偏差校正](#node-adam) · [堆叠小卷积与网络深度](#node-vgg) · [门控循环单元](#node-gru) · [编码器与解码器](#node-seq2seq) · [加性注意力与软对齐](#node-bahdanau) · [生成对抗网络](#node-gan) · [全局词向量](#node-glove)
+**2014**　[随机失活](#node-dropout) · [Adam 与偏差校正](#node-adam) · [堆叠小卷积与网络深度](#node-vgg) · [门控循环单元](#node-gru) · [编码器与解码器](#node-seq2seq) · [加性注意力与软对齐](#node-bahdanau) · [生成对抗网络](#node-gan) · [全局词向量](#node-glove) · [三元组与资源标识](#node-rdf) · [端到端语音转写](#node-deepspeech) · [场景中的对象与实例标注](#node-coco) · [双流动作识别](#node-twostream)
 
 <a id="time-era-depth"></a>
 
@@ -17744,9 +25569,9 @@ Grok-1 的开放发布针对特定基础模型。Grok 4 的产品说明又介绍
 
 **资料**　[122](#ref-res) · [119](#ref-bn) · [254](#ref-bpe) · [236](#ref-alphago) · [440](#ref-reason) · [426](#ref-reward)
 
-**2015**　[深度学习与表示学习](#node-deep) · [批归一化](#node-bn) · [残差连接](#node-residual) · [语义分割与 U-Net](#node-unet) · [暴露偏差与计划采样](#node-exposure) · [归一化流](#node-flow) · [扩散的前向过程与时间反演](#node-diffuse) · [经验回放与优先采样](#node-replay) · [目标网络与双重估计](#node-target) · [广义优势估计](#node-gae) · [信赖域策略优化](#node-trpo) · [深度确定性策略梯度](#node-ddpg) · [风险敏感决策](#node-tailrisk) · [异策略评估与双重稳健估计](#node-ope) · [知识蒸馏与软标签](#node-kd)
+**2015**　[深度学习与表示学习](#node-deep) · [批归一化](#node-bn) · [残差连接](#node-residual) · [语义分割与 U-Net](#node-unet) · [暴露偏差与计划采样](#node-exposure) · [归一化流](#node-flow) · [扩散的前向过程与时间反演](#node-diffuse) · [经验回放与优先采样](#node-replay) · [目标网络与双重估计](#node-target) · [广义优势估计](#node-gae) · [信赖域策略优化](#node-trpo) · [深度确定性策略梯度](#node-ddpg) · [风险敏感决策](#node-tailrisk) · [异策略评估与双重稳健估计](#node-ope) · [知识蒸馏与软标签](#node-kd) · [质量多样性与精英档案](#node-mapelites) · [自然语言推断](#node-nli) · [声源分离与深度聚类](#node-separation) · [看图描述与视觉注意力](#node-showattend) · [视觉问答与成对换图](#node-vqa) · [单图像超分辨率](#node-superres) · [神经风格迁移](#node-styletransfer) · [特征地图与视觉惯性定位](#node-orbslam)
 
-**2016**　[XGBoost 与 LightGBM](#node-xgb) · [高斯误差线性单元](#node-gelu) · [余弦退火与重启](#node-cosine) · [层归一化与 RMSNorm](#node-ln) · [图卷积与邻域聚合](#node-gcn) · [环境与观测接口](#node-environment) · [异步行动者评论家](#node-a3c) · [生成对抗模仿](#node-gail) · [AlphaGo](#node-alphago) · [字节对编码](#node-bpe) · [字符片段词向量](#node-fasttext) · [输入输出权重共享](#node-tying) · [激活检查点与重计算](#node-recompute) · [灾难性遗忘与弹性权重巩固](#node-ewc) · [波形自回归生成](#node-wavenet) · [束搜索与长度归一化](#node-beam) · [近似近邻与分层图](#node-hnsw) · [局部替身解释](#node-lime) · [线性探针与信息可读性](#node-probe) · [联邦学习与本地更新](#node-fed) · [差分隐私训练](#node-dpsgd)
+**2016**　[XGBoost 与 LightGBM](#node-xgb) · [高斯误差线性单元](#node-gelu) · [余弦退火与重启](#node-cosine) · [层归一化与 RMSNorm](#node-ln) · [图卷积与邻域聚合](#node-gcn) · [环境与观测接口](#node-environment) · [异步行动者评论家](#node-a3c) · [生成对抗模仿](#node-gail) · [AlphaGo](#node-alphago) · [字节对编码](#node-bpe) · [字符片段词向量](#node-fasttext) · [输入输出权重共享](#node-tying) · [激活检查点与重计算](#node-recompute) · [灾难性遗忘与弹性权重巩固](#node-ewc) · [波形自回归生成](#node-wavenet) · [束搜索与长度归一化](#node-beam) · [近似近邻与分层图](#node-hnsw) · [局部替身解释](#node-lime) · [线性探针与信息可读性](#node-probe) · [联邦学习与本地更新](#node-fed) · [差分隐私训练](#node-dpsgd) · [协方差矩阵自适应](#node-cma) · [可控场景与组合推理](#node-clevr) · [配对图像翻译](#node-pix2pix) · [检测、关联与身份保持](#node-tracking) · [运动恢复结构](#node-sfm) · [点集网络与排列不变性](#node-pointnet) · [机会均等与错误率](#node-equalopp) · [稀疏动力系统辨识](#node-sindy)
 
 <a id="time-era-transformer"></a>
 
@@ -17766,167 +25591,167 @@ Transformer 改变序列内部交换信息的方式。PPO 针对新旧策略相�
 
 **资料**　[160](#ref-transformer) · [210](#ref-ppo) · [414](#ref-rlhf) · [395](#ref-instruct) · [447](#ref-grpo) · [117](#ref-ds4)
 
-**2017**　[类别编码与目标泄漏](#node-categorical) · [样本与标签的线性混合](#node-mixup) · [难例加权与焦点损失](#node-focal) · [解耦权重衰减](#node-adamw) · [预热与批量缩放](#node-warmup) · [深度可分离卷积](#node-mobile) · [图注意力](#node-gat) · [向量量化编码](#node-vq) · [稀疏奖励与事后经验回放](#node-her) · [约束决策与代价预算](#node-constrained) · [Dueling 与 Rainbow](#node-rainbow) · [近端策略优化](#node-ppo) · [好奇心与内在奖励](#node-curiosity) · [集中训练、分散执行](#node-ctde) · [分布强化学习](#node-distributional) · [AlphaGo Zero 与 AlphaZero](#node-alphazero) · [Transformer 架构](#node-transformer) · [查询、键和值](#node-qkv) · [缩放点积注意力](#node-attention) · [自注意力与交叉注意力](#node-selfattn) · [多头注意力](#node-heads) · [因果遮罩与填充遮罩](#node-mask) · [逐位置前馈网络](#node-ffn) · [绝对位置编码](#node-position) · [元学习与快速适配](#node-maml) · [原型网络](#node-proto) · [GPU、TPU 与矩阵单元](#node-accelerator) · [混合精度训练](#node-mixed) · [稀疏门控与 Top-k 路由](#node-router) · [人类反馈强化学习](#node-rlhf) · [文字转语音与声码器](#node-tts) · [从仿真到现实](#node-simreal) · [仿射量化、尺度与零点](#node-quant) · [量化感知训练](#node-qat) · [概率校准与可靠性图](#node-calibration) · [选择性预测与风险覆盖曲线](#node-selective) · [特征贡献分摊](#node-shap) · [积分梯度](#node-ig)
+**2017**　[类别编码与目标泄漏](#node-categorical) · [样本与标签的线性混合](#node-mixup) · [难例加权与焦点损失](#node-focal) · [解耦权重衰减](#node-adamw) · [预热与批量缩放](#node-warmup) · [深度可分离卷积](#node-mobile) · [图注意力](#node-gat) · [向量量化编码](#node-vq) · [稀疏奖励与事后经验回放](#node-her) · [约束决策与代价预算](#node-constrained) · [Dueling 与 Rainbow](#node-rainbow) · [近端策略优化](#node-ppo) · [好奇心与内在奖励](#node-curiosity) · [集中训练、分散执行](#node-ctde) · [分布强化学习](#node-distributional) · [AlphaGo Zero 与 AlphaZero](#node-alphazero) · [Transformer 架构](#node-transformer) · [查询、键和值](#node-qkv) · [缩放点积注意力](#node-attention) · [自注意力与交叉注意力](#node-selfattn) · [多头注意力](#node-heads) · [因果遮罩与填充遮罩](#node-mask) · [逐位置前馈网络](#node-ffn) · [绝对位置编码](#node-position) · [元学习与快速适配](#node-maml) · [原型网络](#node-proto) · [GPU、TPU 与矩阵单元](#node-accelerator) · [混合精度训练](#node-mixed) · [稀疏门控与 Top-k 路由](#node-router) · [人类反馈强化学习](#node-rlhf) · [文字转语音与声码器](#node-tts) · [从仿真到现实](#node-simreal) · [仿射量化、尺度与零点](#node-quant) · [量化感知训练](#node-qat) · [概率校准与可靠性图](#node-calibration) · [选择性预测与风险覆盖曲线](#node-selective) · [特征贡献分摊](#node-shap) · [积分梯度](#node-ig) · [共指消解](#node-coref) · [实例分割与区域对齐](#node-maskrcnn) · [无配对图像翻译](#node-cyclegan) · [图像集合的分布距离](#node-fid) · [时空卷积与权重膨胀](#node-i3d) · [鲁棒抓取与合成监督](#node-dexnet) · [光学触觉与接触成像](#node-gelsight) · [凌星信号与候选筛选](#node-kepler)
 
 <a id="time-era-pretraining"></a>
 
-### 2018–2019　预训练成为底座
+### 2018–2019　预训练、想象与自我对弈
 
-**读过大量无标签文本之后，哪些工作不用从头学？**
+**哪些经验可以复用，哪些未来可以提前演练？**
 
-ELMo 让一个词的表示随上下文变化，BERT 用双侧信息做恢复，GPT 沿前缀预测，T5 把多种任务放进文本到文本接口。选择哪种练习开始影响一整批下游用途。
+ELMo、BERT 和 GPT 让词的表示随上下文变化，T5 用共同接口组织多种任务。世界模型尝试在压缩状态里想象未来，MuZero 学习支持搜索的转移。多人对弈同时把对手的变化纳入训练。
 
-> **例子**　同一句“今天停运”，分类系统要读全句决定类别，公告续写需要根据前文补原因，翻译系统则要读取原文再用另一种语言输出。
+> **例子**　把一段演出说明交给不同系统。语言模型判断人物关系，控制器预测演员下一个位置，游戏系统还要推测另一名参与者可能采取的动作。三者需要保留的状态并不相同。
 
-**进展**　专用嵌入与重排模型继续服务检索。新的掩码扩散语言模型也把填空式训练带到多轮生成中。
+**进展**　掩码预训练跨越文字、图像与视频。潜在预测进一步追问，能否只保留对后续决策有用的部分。
 
-**编者判断**　当任务切换只需换一个头或换一段前缀，共享底座的选择就变成了基础设施选择。它的系统性错误也会被许多用途共同继承。
+**编者判断**　共享表示很诱人，先要说清可以丢掉什么。物体花纹可能与路径选择无关，却能决定取哪一个包裹。
 
-**展望　2027–28**　若编码与生成更常分工，固定服务预算下，专用检索器加小型生成器应能在高引用要求的任务赶上单一大模型。
+**展望　2027–28**　若抽象状态真正提高决策效率，在相同计算预算下应能规划更远。调换与任务有关和无关的细节，可以检查压缩是否保留了正确线索。
 
-**资料**　[275](#ref-elmo) · [023](#ref-bert) · [281](#ref-gptpdf) · [285](#ref-t5) · [276](#ref-sentence) · [312](#ref-llada)
+**资料**　[275](#ref-elmo) · [023](#ref-bert) · [281](#ref-gptpdf) · [285](#ref-t5) · [241](#ref-world) · [242](#ref-dreamer) · [240](#ref-muzero) · [228](#ref-alphastar)
 
-**2018**　[UMAP 流形投影](#node-umap) · [风格调制](#node-stylegan) · [双评论家与延迟更新](#node-td3) · [柔性行动者评论家](#node-sac) · [单调价值分解](#node-qmix) · [世界模型](#node-world) · [Unigram 与 SentencePiece](#node-unigram) · [上下文化词表示](#node-elmo) · [通用语言模型微调](#node-ulmfit) · [生成式预训练](#node-gpt1) · [双向掩码预训练](#node-bert) · [共享层与循环深度](#node-loop) · [批量、步数与梯度累积](#node-batch) · [流水线并行](#node-pipeline) · [稀疏剪枝与子网络](#node-pruning) · [通用语言理解套件](#node-glue) · [模型卡与适用范围](#node-modelcard) · [数据说明与来源记录](#node-datasheet)
+**2018**　[UMAP 流形投影](#node-umap) · [风格调制](#node-stylegan) · [双评论家与延迟更新](#node-td3) · [柔性行动者评论家](#node-sac) · [单调价值分解](#node-qmix) · [世界模型](#node-world) · [Unigram 与 SentencePiece](#node-unigram) · [上下文化词表示](#node-elmo) · [通用语言模型微调](#node-ulmfit) · [生成式预训练](#node-gpt1) · [双向掩码预训练](#node-bert) · [共享层与循环深度](#node-loop) · [批量、步数与梯度累积](#node-batch) · [流水线并行](#node-pipeline) · [稀疏剪枝与子网络](#node-pruning) · [通用语言理解套件](#node-glue) · [模型卡与适用范围](#node-modelcard) · [数据说明与来源记录](#node-datasheet) · [神经谓词与概率逻辑](#node-neurosymbolic) · [从数据学习图结构](#node-notears) · [感知距离](#node-lpips) · [快慢双速率网络](#node-slowfast) · [概率动力学集成](#node-pets) · [潜在动力学与在线规划](#node-planet) · [策略蓝图与子博弈重求解](#node-libratus) · [交叉群体与切片审计](#node-intersection)
 
-**2019**　[双下降](#node-double) · [标签平滑](#node-labelsmooth) · [深度、宽度与分辨率联合缩放](#node-efficientnet) · [分数函数与去噪](#node-score) · [自我博弈与策略联盟](#node-league) · [MuZero](#node-muzero) · [Dreamer 与潜空间想象](#node-dreamer) · [多语共享与语言迁移](#node-multilingual) · [句向量与双塔编码](#node-sentence) · [RoBERTa 的训练复查](#node-roberta) · [排列语言建模](#node-xlnet) · [去噪序列到序列](#node-bart) · [文本到文本与片段破坏](#node-t5) · [GPT-2 与零样本迁移](#node-gpt2) · [C4 的清洗与审计](#node-c4) · [张量并行](#node-tensor) · [状态分片与全分片并行](#node-zero) · [跨段记忆](#node-txl) · [瓶颈适配器](#node-adapters) · [物理信息神经网络](#node-pinn) · [核采样](#node-topp) · [交叉编码重排](#node-rerank) · [少样本抽象归纳](#node-arc) · [注意力权重与解释边界](#node-attnexp) · [机器遗忘与删除验证](#node-unlearning) · [中文整词掩蔽](#node-chinesebert) · [从知识掩蔽到异构专家](#node-ernie) · [能耗、碳与系统边界](#node-energy)
+**2019**　[双下降](#node-double) · [标签平滑](#node-labelsmooth) · [深度、宽度与分辨率联合缩放](#node-efficientnet) · [分数函数与去噪](#node-score) · [自我博弈与策略联盟](#node-league) · [MuZero](#node-muzero) · [Dreamer 与潜空间想象](#node-dreamer) · [多语共享与语言迁移](#node-multilingual) · [句向量与双塔编码](#node-sentence) · [RoBERTa 的训练复查](#node-roberta) · [排列语言建模](#node-xlnet) · [去噪序列到序列](#node-bart) · [文本到文本与片段破坏](#node-t5) · [GPT-2 与零样本迁移](#node-gpt2) · [C4 的清洗与审计](#node-c4) · [张量并行](#node-tensor) · [状态分片与全分片并行](#node-zero) · [跨段记忆](#node-txl) · [瓶颈适配器](#node-adapters) · [物理信息神经网络](#node-pinn) · [核采样](#node-topp) · [交叉编码重排](#node-rerank) · [少样本抽象归纳](#node-arc) · [注意力权重与解释边界](#node-attnexp) · [机器遗忘与删除验证](#node-unlearning) · [中文整词掩蔽](#node-chinesebert) · [从知识掩蔽到异构专家](#node-ernie) · [能耗、碳与系统边界](#node-energy) · [开放式环境与解的共同演化](#node-poet) · [说话人分段与重叠检测](#node-diarization) · [符号距离场与隐式表面](#node-sdf) · [可微分仿真](#node-diffsim) · [短分支模型训练](#node-mbpo) · [形式化数学库](#node-mathlib)
 
 <a id="time-era-scaling"></a>
 
-### 2020　扩大规模与检索
+### 2020　规模、检索与视觉生成
 
-**继续扩大模型，还是把资料留在模型外面？**
+**模型学什么，外部保留什么，生成过程又怎样安排？**
 
-规模律把损失随资源变化的趋势写成可比较曲线，GPT-3 展示固定权重下的少样本示范。RAG 让检索到的文档参与生成。ViT 与去噪扩散同时开辟新的视觉路线。
+规模律描绘资源与损失的经验关系，GPT-3 从输入示例中调整表现，RAG 接入可更新文档。ViT 把图像拆成序列，去噪扩散学习逐步生成，视觉自监督让无标签图像提供训练信号。
 
-> **例子**　给模型三条样例，它可能照着格式填表。若表内的价格刚更新，则可以在作答前先取来当天价目表。学会格式和取得最新事实发生在不同地方。
+> **例子**　博物馆既要查一件旧藏品，也要绘制可能的复原图。查证需要保留原始记录版本，绘制则要把观测到的部分和补出的部分清晰分开。
 
-**进展**　长窗口扩大可直接读取的资料范围，检索研究仍在改进分段、排序和证据定位。多条生成路线也开始共享 Transformer 主干。
+**进展**　视觉主干、检索与生成可以组合成同一工作流。更长的输入和更高分辨率仍未消除证据位置与推断边界的问题。
 
-**编者判断**　决定知识放在哪里，有时效、授权和可撤回三项成本。某条资料若明天可能被更正，把它只留在权重里就很难逐条处理。
+**编者判断**　把资料放进参数、索引或上下文，影响的是怎样修改、回查与撤销。把图像做得更像真品，不会自动提高考证的可信度。
 
-**展望　2027–28**　若资料频繁修订，能够回查版本的检索方案应缩短更正生效时间。应同时检查新版本是否真的改变了结论。
+**展望　2027–28**　若检索能帮助跨模态考证，更正文档后，回答与定位的证据区域应同步更新。缺少资料时，凭空补全的情况应减少。
 
-**资料**　[292](#ref-scale) · [024](#ref-gpt3) · [617](#ref-rag) · [133](#ref-vit) · [175](#ref-ddpm) · [613](#ref-contextual)
+**资料**　[292](#ref-scale) · [024](#ref-gpt3) · [617](#ref-rag) · [133](#ref-vit) · [175](#ref-ddpm) · [135](#ref-simclr) · [952](#ref-detr)
 
-**2020**　[零样本与少样本](#node-fewshot) · [分布漂移](#node-shift) · [门控前馈层](#node-swiglu) · [视觉 Transformer](#node-vit) · [对比学习](#node-simclr) · [去噪扩散概率模型](#node-ddpm) · [隐式扩散采样](#node-ddim) · [离线与在线强化学习](#node-offline) · [保守 Q 学习](#node-cql) · [归一化位置与残差流](#node-prenorm) · [替换词元检测](#node-electra) · [GPT-3 与上下文示范](#node-gpt3) · [线性注意力](#node-linearattn) · [神经语言模型规模律](#node-scaling) · [专家容量与溢出](#node-capacity) · [专家并行与全互换](#node-ep) · [滑动窗口与全局位置](#node-window) · [领域继续预训练](#node-dapt) · [奖励模型](#node-rm) · [神经辐射场](#node-nerf) · [掩蔽语音对比学习](#node-wav2vec) · [代码与自然语言联合表示](#node-codebert) · [神经算子](#node-fno) · [稠密段落检索](#node-dpr) · [多向量后交互](#node-colbert) · [检索增强生成](#node-rag) · [多学科知识与理解](#node-mmlu) · [逐层词表透镜](#node-lens)
+**2020**　[零样本与少样本](#node-fewshot) · [分布漂移](#node-shift) · [门控前馈层](#node-swiglu) · [视觉 Transformer](#node-vit) · [对比学习](#node-simclr) · [去噪扩散概率模型](#node-ddpm) · [隐式扩散采样](#node-ddim) · [离线与在线强化学习](#node-offline) · [保守 Q 学习](#node-cql) · [归一化位置与残差流](#node-prenorm) · [替换词元检测](#node-electra) · [GPT-3 与上下文示范](#node-gpt3) · [线性注意力](#node-linearattn) · [神经语言模型规模律](#node-scaling) · [专家容量与溢出](#node-capacity) · [专家并行与全互换](#node-ep) · [滑动窗口与全局位置](#node-window) · [领域继续预训练](#node-dapt) · [奖励模型](#node-rm) · [神经辐射场](#node-nerf) · [掩蔽语音对比学习](#node-wav2vec) · [代码与自然语言联合表示](#node-codebert) · [神经算子](#node-fno) · [稠密段落检索](#node-dpr) · [多向量后交互](#node-colbert) · [检索增强生成](#node-rag) · [多学科知识与理解](#node-mmlu) · [逐层词表透镜](#node-lens) · [卷积增强的语音编码器](#node-conformer) · [集合预测与二分匹配](#node-detr) · [全对相关与迭代光流](#node-raft) · [抓取与放置的空间对应](#node-transporter) · [端到端算法审计](#node-audit) · [资料同化与再分析](#node-era5) · [统一天气预报对照](#node-weatherbench)
 
 <a id="time-era-interface"></a>
 
-### 2021　基础模型与适配
+### 2021　基础模型与跨模态适配
 
-**同一模型怎样服务不同任务、语言和图像？**
+**一种表示怎样走进多种任务，又怎样暴露共有的弱点？**
 
-基础模型概念把共享底座及其外溢影响放在一起讨论。CLIP 通过图文对学习可比较的表示，指令微调把任务写成自然语言，LoRA 允许用少量新增参数改变模型行为。
+基础模型报告讨论共享底座及其外溢影响，CLIP 通过图文对学习可比较的表示，指令微调和 LoRA 改变适配方式。自监督视觉、音频和大规模仿真让经验复用进一步扩展到感知与控制。
 
-> **例子**　博物馆先用文字寻找照片，再为展签生成统一格式。图文向量承担查找，指令描述写作任务，轻量适配可以强化馆内写作规范。
+> **例子**　导览机器人用一句话找照片，再读出说明并转身带路。更新一个共享编码器，原来的图片排名、语音指代和动作选择都可能跟着变化。
 
-**进展**　多模态嵌入开始覆盖更多输入类型。量化基座与可训练适配器也能组合，缩小一部分训练资源要求。
+**进展**　多模态嵌入继续连接更多信号，适配器让多个任务共用主干。版本变化对各用途的影响需要重新抽样检查。
 
-**编者判断**　通用底座带来一种新的耦合。一次升级可能同时改变检索距离、写作风格和历史偏好，三个指标要分开回归。
+**编者判断**　共享预训练带来一种新的耦合。训练成本能被许多任务分摊，系统性错误也可能在多个入口重复出现。
 
-**展望　2027–28**　若小型专用适配器可持续复用，升级底座时迁移同一批任务所需的标注量应下降。若表示漂移很大，仍要重新训练和建索引。
+**展望　2027–28**　若适配模块能长期复用，升级底座后恢复到原有质量所需的独立标注应减少。若表示漂移太大，仍可能需要重建索引和重新采集示范。
 
-**资料**　[291](#ref-foundation) · [474](#ref-clip) · [401](#ref-flan) · [461](#ref-lora) · [463](#ref-qlora) · [478](#ref-embed2)
+**资料**　[291](#ref-foundation) · [474](#ref-clip) · [401](#ref-flan) · [461](#ref-lora) · [137](#ref-dino) · [515](#ref-hubert) · [1031](#ref-mujwarp)
 
-**2021**　[掩码图像建模](#node-mae) · [无标签自蒸馏](#node-dino) · [隐式 Q 学习](#node-iql) · [决策 Transformer](#node-dt) · [重训波动与跨任务汇总](#node-rlstats) · [字节级语言模型](#node-byte) · [旋转位置编码](#node-rope) · [线性注意力偏置](#node-alibi) · [基础模型与下游适配](#node-foundation) · [提示、模板与标签词](#node-prompt) · [状态空间模型与 S4](#node-ssm) · [多来源语料与 The Pile](#node-pile) · [精确去重与近似去重](#node-dedup) · [序列打包与样本隔离](#node-packing) · [单专家路由](#node-switch) · [多任务指令微调](#node-flan) · [中间计算草稿](#node-scratch) · [多次采样择优](#node-bestn) · [结果监督与结果奖励模型](#node-orm) · [软提示与前缀微调](#node-prefix) · [低秩适配](#node-lora) · [对比式图文预训练](#node-clip) · [文档理解与光学压缩](#node-doc) · [离散图像词元生成](#node-dalle) · [潜在扩散与稳定扩散](#node-ldm) · [聚类伪标签与视听表示](#node-hubert) · [神经音频编解码器](#node-codec) · [从规格到程序](#node-codex) · [检索增强预训练](#node-retro) · [浏览器辅助问答](#node-webgpt) · [至少一次成功](#node-passk) · [函数实现与隐藏测试](#node-humaneval) · [幻觉与无依据补全](#node-hallucination) · [流行误解与真实问答](#node-truthful) · [共形预测与预测集合](#node-conformal) · [社会偏差与群体差异](#node-biasbench) · [从 GPT-J 到 GPT-NeoX](#node-neox) · [空白填充与对话工具](#node-glm)
+**2021**　[掩码图像建模](#node-mae) · [无标签自蒸馏](#node-dino) · [隐式 Q 学习](#node-iql) · [决策 Transformer](#node-dt) · [重训波动与跨任务汇总](#node-rlstats) · [字节级语言模型](#node-byte) · [旋转位置编码](#node-rope) · [线性注意力偏置](#node-alibi) · [基础模型与下游适配](#node-foundation) · [提示、模板与标签词](#node-prompt) · [状态空间模型与 S4](#node-ssm) · [多来源语料与 The Pile](#node-pile) · [精确去重与近似去重](#node-dedup) · [序列打包与样本隔离](#node-packing) · [单专家路由](#node-switch) · [多任务指令微调](#node-flan) · [中间计算草稿](#node-scratch) · [多次采样择优](#node-bestn) · [结果监督与结果奖励模型](#node-orm) · [软提示与前缀微调](#node-prefix) · [低秩适配](#node-lora) · [对比式图文预训练](#node-clip) · [文档理解与光学压缩](#node-doc) · [离散图像词元生成](#node-dalle) · [潜在扩散与稳定扩散](#node-ldm) · [聚类伪标签与视听表示](#node-hubert) · [神经音频编解码器](#node-codec) · [从规格到程序](#node-codex) · [检索增强预训练](#node-retro) · [浏览器辅助问答](#node-webgpt) · [至少一次成功](#node-passk) · [函数实现与隐藏测试](#node-humaneval) · [幻觉与无依据补全](#node-hallucination) · [流行误解与真实问答](#node-truthful) · [共形预测与预测集合](#node-conformal) · [社会偏差与群体差异](#node-biasbench) · [从 GPT-J 到 GPT-NeoX](#node-neox) · [空白填充与对话工具](#node-glm) · [潜变量查询与信息瓶颈](#node-perceiver) · [开放词汇检测与短语定位](#node-opendet) · [分解时空注意力](#node-timesformer) · [并行物理环境](#node-isaacgym) · [交互式家务与状态验收](#node-behaviorbench) · [自动化偏误与独立判断](#node-overreliance) · [计算机辅助猜想](#node-conjecture) · [用预测引导数学直觉](#node-intuition) · [证明项与辅助训练任务](#node-prooftrace) · [跨系统形式证明评测](#node-minif2f)
 
 <a id="time-era-assistant"></a>
 
-### 2022　助手与反馈
+### 2022　从语言指令到生成与操作
 
-**会续写的模型怎样成为能听懂任务的助手？**
+**为什么一句日常语言可以成为绘图、聊天和操作的共同入口？**
 
-算力最优研究重估参数与数据比例，指令和偏好训练把有帮助的行为纳入目标，思维链与行动观察循环则改变作答过程。对话应用把这些研究带进连续交互。
+指令与偏好训练让助手更常按要求回应，潜在扩散降低图像生成开销，ReAct 在中途接入观察，SayCan 和 RT-1 分别探索技能选择与动作预测。共同的文字入口后面连接了不同类型的任务。
 
-> **例子**　用户说“订在周五”。模型要识别所指日期、问清城市、查余位、等确认再执行。对话流畅、工具读取和授权检查需要不同环节。
+> **例子**　“把杯子移到左边”可以要求改一张照片，也可以指挥一台机器人。前者要保留背景和身份，后者必须绕开真实的障碍，杯子停在哪里要由外部观察确认。
 
-**进展**　新版服务将预算、路由和工具放在同一个入口。公开的后训练配方也让人能对照示范、偏好与可验证奖励各自的贡献。
+**进展**　视觉语言动作模型和指令图像编辑继续扩展可操作的范围。服务层又能调用工具和调整推理预算，指令与最终效果之间多了可替换环节。
 
-**编者判断**　聊天窗口把多个阶段压成一次交互。若只拿最后一句回答比较，就很容易把多查了一次数据库当成权重本身更聪明。
+**编者判断**　同一句话可以进入不同系统，验收标准要跟着交付物改变。改图失败通常可以撤销，实物一旦打碎就无法用重新采样消除损失。
 
-**展望　2027–28**　若应用层的贡献继续上升，固定模型再替换检索、执行或复核组件，也应能显著改变端到端排名。
+**展望　2027–28**　若明确交付物有助迁移，给出目标区域、动作限制和验收条件后，跨设备与跨模型的成功率差距应缩小。
 
-**资料**　[332](#ref-chin) · [395](#ref-instruct) · [429](#ref-cot) · [631](#ref-react) · [396](#ref-openchat) · [397](#ref-tulu) · [807](#ref-gpt5)
+**资料**　[332](#ref-chin) · [395](#ref-instruct) · [631](#ref-react) · [396](#ref-openchat) · [495](#ref-sd) · [962](#ref-instructpix) · [1027](#ref-saycan) · [531](#ref-rt1)
 
-**2022**　[延迟泛化](#node-grok) · [流匹配与校正流](#node-flowmatch) · [上下文学习的机制](#node-icl) · [混合去噪目标](#node-ul2) · [示范内容与顺序敏感性](#node-demonstration) · [计算最优训练](#node-chinchilla) · [最大更新参数化](#node-mup) · [八位浮点训练](#node-fp8) · [序列与上下文并行](#node-seqparallel) · [分块精确注意力](#node-flash) · [基座模型与对话模型](#node-base) · [有监督微调](#node-sft) · [模型自生成指令](#node-selfinstruct) · [参考策略与偏离代价](#node-klcontrol) · [人工智能反馈强化学习](#node-rlaif) · [原则引导的对齐](#node-cai) · [代理奖励过度优化](#node-rewardhack) · [思维链提示](#node-cot) · [由简到繁的分解](#node-least) · [程序辅助推理](#node-pal) · [自洽性投票](#node-selfconsistency) · [从正确结果反推示范](#node-star) · [权重平均与模型汤](#node-soup) · [任务向量与算术合并](#node-arithmetic) · [描述生成与数据净化](#node-blip) · [交错图文与门控跨注意力](#node-flamingo) · [扩散 Transformer](#node-dit) · [校正流与多模态扩散主干](#node-rectified) · [无分类器引导](#node-cfg) · [主体定制](#node-dreambooth) · [视频扩散与时序建模](#node-videodiff) · [弱监督多任务语音识别](#node-whisper) · [分层音频语言模型](#node-audiolm) · [动作离散化与操作策略](#node-rt1) · [中间填空训练](#node-fim) · [候选程序筛选与聚类](#node-alphacode) · [对比搜索](#node-contrastive) · [连续批处理](#node-batching) · [推测解码与接受校正](#node-spec) · [逐层重建与误差补偿](#node-gptq) · [激活异常值与混合精度](#node-outlier) · [迁移量化难度](#node-smoothquant) · [假设文档检索](#node-hyde) · [推理与行动交替](#node-react) · [模型自评与可答性](#node-selfeval) · [归纳头与模式续写](#node-induction) · [激活替换与因果定位](#node-patch) · [特征叠加与多义单元](#node-superposition) · [训练记忆与泛化](#node-memorize) · [公开训练日志与多尺寸基座](#node-opt) · [多语协作训练](#node-bloom) · [对话应用与基座](#node-chatgpt) · [对话质量与规模路线](#node-palm) · [合成数据与反馈瓶颈](#node-feedbackloop)
+**2022**　[延迟泛化](#node-grok) · [流匹配与校正流](#node-flowmatch) · [上下文学习的机制](#node-icl) · [混合去噪目标](#node-ul2) · [示范内容与顺序敏感性](#node-demonstration) · [计算最优训练](#node-chinchilla) · [最大更新参数化](#node-mup) · [八位浮点训练](#node-fp8) · [序列与上下文并行](#node-seqparallel) · [分块精确注意力](#node-flash) · [基座模型与对话模型](#node-base) · [有监督微调](#node-sft) · [模型自生成指令](#node-selfinstruct) · [参考策略与偏离代价](#node-klcontrol) · [人工智能反馈强化学习](#node-rlaif) · [原则引导的对齐](#node-cai) · [代理奖励过度优化](#node-rewardhack) · [思维链提示](#node-cot) · [由简到繁的分解](#node-least) · [程序辅助推理](#node-pal) · [自洽性投票](#node-selfconsistency) · [从正确结果反推示范](#node-star) · [权重平均与模型汤](#node-soup) · [任务向量与算术合并](#node-arithmetic) · [描述生成与数据净化](#node-blip) · [交错图文与门控跨注意力](#node-flamingo) · [扩散 Transformer](#node-dit) · [校正流与多模态扩散主干](#node-rectified) · [无分类器引导](#node-cfg) · [主体定制](#node-dreambooth) · [视频扩散与时序建模](#node-videodiff) · [弱监督多任务语音识别](#node-whisper) · [分层音频语言模型](#node-audiolm) · [动作离散化与操作策略](#node-rt1) · [中间填空训练](#node-fim) · [候选程序筛选与聚类](#node-alphacode) · [对比搜索](#node-contrastive) · [连续批处理](#node-batching) · [推测解码与接受校正](#node-spec) · [逐层重建与误差补偿](#node-gptq) · [激活异常值与混合精度](#node-outlier) · [迁移量化难度](#node-smoothquant) · [假设文档检索](#node-hyde) · [推理与行动交替](#node-react) · [模型自评与可答性](#node-selfeval) · [归纳头与模式续写](#node-induction) · [激活替换与因果定位](#node-patch) · [特征叠加与多义单元](#node-superposition) · [训练记忆与泛化](#node-memorize) · [公开训练日志与多尺寸基座](#node-opt) · [多语协作训练](#node-bloom) · [对话应用与基座](#node-chatgpt) · [对话质量与规模路线](#node-palm) · [合成数据与反馈瓶颈](#node-feedbackloop) · [低资源与多向翻译](#node-lowresource) · [双图双句组合测试](#node-winoground) · [交叉注意力与提示编辑](#node-promptedit) · [按自然语言编辑图片](#node-instructpix) · [视频掩码预训练](#node-videomae) · [语言规划与技能可行性](#node-saycan) · [隐蔽信息下的无搜索自博弈](#node-deepnash) · [语言协商与策略协调](#node-diplomacy) · [自动形式化与语义核对](#node-autoformal) · [矩阵计算的算法搜索](#node-alphatensor) · [谱域学习与全球预报](#node-fourcast)
 
 <a id="time-era-stack"></a>
 
-### 2023　开放权重与工具
+### 2023　开放权重、空间感知与工具
 
-**有了能在本地运行的权重，开发者还要补哪些能力？**
+**哪些能力可以从一个系统取出，交给另一种应用继续使用？**
 
-开放权重系列扩大了本地适配空间，QLoRA 降低部分更新成本，DPO 提供从偏好对直接训练的路径。分页缓存和函数调用则分别处理服务效率与外部动作。
+开放权重与低成本适配扩大本地实验空间，函数调用提供结构化请求。提示分割让同一幅图的不同对象可被指定，高斯泼溅加速新视角浏览，RT-2 尝试把视觉语言知识迁移到真实动作。
 
-> **例子**　团队拿到一套基础权重，先按内部格式微调，再连接库存服务，最后检查多人同时查询时的延迟。做好第一项，无法推断后两项也能工作。
+> **例子**　设计一个桌面整理助手。用户点一下物品，分割器给出轮廓，视觉语言系统分辨用途，操作策略考虑夹爪是否够得着。替换其中一个组件要重测相邻接口。
 
-**进展**　更完整的训练资料开始允许研究者区分数据、架构和后训练贡献。模型上下文协议等规范尝试减少逐个工具适配的工作。
+**进展**　跨本体示范、开放动作模型与标准工具协议各自尝试降低迁移成本。能拿到权重、能更新训练数据与能直接控制设备是不同条件。
 
-**编者判断**　拿到权重仅解决了可操作性的一部分。能否追到数据、重新训练、合法衍生和稳定服务，是四张需要另查的清单。
+**编者判断**　我更看重替换时需要重新定义的接口。图像分辨率、坐标系和时间戳看似只是格式，错一次可能让一整条操作链失效。
 
-**展望　2027–28**　若开放配方能提高可验证性，第三方应能在缩小预算后复现主要消融方向，并明确指出哪些增益无法重现。
+**展望　2027–28**　若模块间接口真正稳定，换一台相机或一个编码器后，恢复原有成功率所需的重标注与人工校准次数应下降。
 
-**资料**　[097](#ref-llama) · [463](#ref-qlora) · [416](#ref-dpo) · [579](#ref-vllm) · [624](#ref-function) · [326](#ref-olmo3) · [627](#ref-mcp)
+**资料**　[097](#ref-llama) · [463](#ref-qlora) · [624](#ref-function) · [131](#ref-sam) · [511](#ref-splat) · [532](#ref-rt2) · [533](#ref-rtx) · [627](#ref-mcp)
 
-**2023**　[可提示分割](#node-sam) · [前缀分布与错误恢复](#node-onpolicyprefix) · [联合嵌入预测](#node-jepa) · [选择性状态空间](#node-mamba) · [循环式加权读写](#node-rwkv) · [门控线性注意力](#node-gla) · [训练与评测污染](#node-contamination) · [领域采样与 DoReMi](#node-mixture) · [合成数据与教材式样本](#node-synthetic) · [数据受限与重复训练](#node-repetition) · [模型检查点与训练轨迹](#node-pythia) · [低通信分布式训练](#node-diloco) · [多查询与分组查询](#node-gqa) · [注意力汇聚点与流式缓存](#node-stream) · [位置插值](#node-pi) · [分频伸缩与长窗适配](#node-yarn) · [中间信息丢失](#node-lost) · [少量精选示范](#node-lima) · [可检查的指令约束](#node-ifeval) · [采样、筛选与再训练](#node-rest) · [直接偏好优化](#node-dpo) · [有限差距的偏好优化](#node-ipo) · [思维树搜索](#node-tot) · [反馈修订与自纠](#node-refine) · [过程奖励模型](#node-prm) · [用续写估计步骤价值](#node-rolloutscore) · [量化基座上的低秩适配](#node-qlora) · [回答与推理轨迹蒸馏](#node-seqdistill) · [在策略蒸馏](#node-opd) · [更新冲突与稀疏合并](#node-ties) · [逐对图文匹配](#node-siglip) · [查询变换器](#node-qformer) · [视觉指令微调](#node-llava) · [视觉定位与指代表达](#node-ground) · [结构条件网络](#node-controlnet) · [一致性模型与少步生成](#node-lcm) · [三维高斯泼溅](#node-splat) · [多语种语音互译](#node-seamless) · [视觉语言动作模型](#node-rt2) · [跨本体示范数据](#node-openx) · [动作分块与时间集成](#node-act) · [动作扩散策略](#node-diffpolicy) · [全球天气场预测](#node-graphcast) · [语法约束解码](#node-grammar) · [分页注意力](#node-paged) · [前缀缓存与基数树](#node-prefixcache) · [分块预填充](#node-chunkprefill) · [激活感知权重量化](#node-awq) · [一次性大模型剪枝](#node-wanda) · [按需检索与自我批评](#node-selfrag) · [检索增强分段评测](#node-ragas) · [函数调用与参数生成](#node-function) · [自监督工具学习](#node-toolformer) · [分层记忆与状态更新](#node-memory) · [中文与本土知识评测](#node-chinesebench) · [专家难题与前沿饱和](#node-expertbench) · [仓库级软件工程基准](#node-swe) · [大模型裁判与位置偏差](#node-judge) · [原子事实核查](#node-factscore) · [迎合与错误前提](#node-sycophancy) · [语义熵与生成分歧](#node-sementropy) · [黑盒一致性核查](#node-selfcheck) · [外部核验与纠错净收益](#node-verification) · [稀疏自编码器](#node-sae) · [激活方向与行为干预](#node-steer) · [生成文本水印](#node-watermark) · [合理拒绝与过度拒绝](#node-refusal) · [网络语料与 Falcon](#node-falcon) · [从 LLaMA 到 Llama 2](#node-llama) · [滑窗、混合专家与多模态](#node-mistral) · [教材式数据与紧凑模型](#node-phi) · [双语与中文开放基座](#node-bilingual) · [千问的多任务分化](#node-qwen) · [从读图到全模态与编程](#node-qwenbranch) · [技术报告与多模态输入](#node-gpt4) · [原生多模态与长窗口](#node-gemini) · [从助手到多规格系列](#node-claude) · [先尝试再升级](#node-cascade)
+**2023**　[可提示分割](#node-sam) · [前缀分布与错误恢复](#node-onpolicyprefix) · [联合嵌入预测](#node-jepa) · [选择性状态空间](#node-mamba) · [循环式加权读写](#node-rwkv) · [门控线性注意力](#node-gla) · [训练与评测污染](#node-contamination) · [领域采样与 DoReMi](#node-mixture) · [合成数据与教材式样本](#node-synthetic) · [数据受限与重复训练](#node-repetition) · [模型检查点与训练轨迹](#node-pythia) · [低通信分布式训练](#node-diloco) · [多查询与分组查询](#node-gqa) · [注意力汇聚点与流式缓存](#node-stream) · [位置插值](#node-pi) · [分频伸缩与长窗适配](#node-yarn) · [中间信息丢失](#node-lost) · [少量精选示范](#node-lima) · [可检查的指令约束](#node-ifeval) · [采样、筛选与再训练](#node-rest) · [直接偏好优化](#node-dpo) · [有限差距的偏好优化](#node-ipo) · [思维树搜索](#node-tot) · [反馈修订与自纠](#node-refine) · [过程奖励模型](#node-prm) · [用续写估计步骤价值](#node-rolloutscore) · [量化基座上的低秩适配](#node-qlora) · [回答与推理轨迹蒸馏](#node-seqdistill) · [在策略蒸馏](#node-opd) · [更新冲突与稀疏合并](#node-ties) · [逐对图文匹配](#node-siglip) · [查询变换器](#node-qformer) · [视觉指令微调](#node-llava) · [视觉定位与指代表达](#node-ground) · [结构条件网络](#node-controlnet) · [一致性模型与少步生成](#node-lcm) · [三维高斯泼溅](#node-splat) · [多语种语音互译](#node-seamless) · [视觉语言动作模型](#node-rt2) · [跨本体示范数据](#node-openx) · [动作分块与时间集成](#node-act) · [动作扩散策略](#node-diffpolicy) · [全球天气场预测](#node-graphcast) · [语法约束解码](#node-grammar) · [分页注意力](#node-paged) · [前缀缓存与基数树](#node-prefixcache) · [分块预填充](#node-chunkprefill) · [激活感知权重量化](#node-awq) · [一次性大模型剪枝](#node-wanda) · [按需检索与自我批评](#node-selfrag) · [检索增强分段评测](#node-ragas) · [函数调用与参数生成](#node-function) · [自监督工具学习](#node-toolformer) · [分层记忆与状态更新](#node-memory) · [中文与本土知识评测](#node-chinesebench) · [专家难题与前沿饱和](#node-expertbench) · [仓库级软件工程基准](#node-swe) · [大模型裁判与位置偏差](#node-judge) · [原子事实核查](#node-factscore) · [迎合与错误前提](#node-sycophancy) · [语义熵与生成分歧](#node-sementropy) · [黑盒一致性核查](#node-selfcheck) · [外部核验与纠错净收益](#node-verification) · [稀疏自编码器](#node-sae) · [激活方向与行为干预](#node-steer) · [生成文本水印](#node-watermark) · [合理拒绝与过度拒绝](#node-refusal) · [网络语料与 Falcon](#node-falcon) · [从 LLaMA 到 Llama 2](#node-llama) · [滑窗、混合专家与多模态](#node-mistral) · [教材式数据与紧凑模型](#node-phi) · [双语与中文开放基座](#node-bilingual) · [千问的多任务分化](#node-qwen) · [从读图到全模态与编程](#node-qwenbranch) · [技术报告与多模态输入](#node-gpt4) · [原生多模态与长窗口](#node-gemini) · [从助手到多规格系列](#node-claude) · [先尝试再升级](#node-cascade) · [因果问题的分层检验](#node-cladder) · [以图像为中介的跨模态绑定](#node-imagebind) · [图像提示适配器](#node-ipadapter) · [联合点跟踪](#node-cotracker) · [从图像先验学习运动](#node-videoldm) · [视频质量分项测量](#node-vbench) · [双视图点图回归](#node-dust3r) · [面向控制的潜在轨迹优化](#node-tdmpc) · [跨信息条件的博弈搜索](#node-studentgames) · [证明环境与前提选择](#node-leandojo) · [小规模排序的程序优化](#node-alphadev)
 
 <a id="time-era-inference"></a>
 
-### 2024　推理预算和稀疏计算
+### 2024　推理预算、视频与物理模型
 
-**额外算力一定要在训练时花完吗？**
+**增加训练之外的计算，能让系统多检查哪些可能性？**
 
-混合专家把总容量与每次激活拆开，压缩注意力减轻历史读写。验证奖励和组内相对更新进入公开训练配方，推理时计算研究开始比较多试几次、延长单条路径和挑选答案。
+混合专家与注意力压缩改变单次推断成本，组内更新和推理时计算比较多条候选。交互世界生成提出可操作画面，视频评测检查物理规律，混合气象模型把学习模块放进动力学。
 
-> **例子**　同样有十分钟，可以给一道题写十份草稿，也可以留五分钟查错。若裁判只会挑最长的一份，多写九份未必增益。
+> **例子**　同样有十分钟，数学题可以多试几条证明，天气预报可以多跑几条未来轨迹。前者期待找到成立的一条，后者还需要保留彼此分歧才能表达不确定性。
 
-**进展**　后续的推理模型把思考力度变成可调配置，新的组内算法进一步讨论奖励缩放、长序列与采样偏差。
+**进展**　形式检查、生成视频的物理评估和集合预报开始让“多算几次”对应不同的质量指标，推理开销也可按问题调节。
 
-**编者判断**　预算图至少有两个维度。参数是否参与一次预测，和同一请求重复预测多少次，会落在不同的硬件瓶颈上。
+**编者判断**　多次采样只有配合正确的汇总规则才有价值。证明选出一条就够，风险预报若只留下最常见的轨迹就会抹去尾部。
 
-**展望　2027–28**　若按题分配预算持续改进，固定总费用下，简单题延迟应下降，困难题的有效完成率应上升。可用统一预算曲线复核。
+**展望　2027–28**　若按任务分配预算能提高效益，在总成本相同的条件下，证明通过率与概率预报评分应分别改善。不能拿同一个最佳样本分数评价两者。
 
-**资料**　[372](#ref-dmoe) · [380](#ref-dsv2) · [447](#ref-grpo) · [397](#ref-tulu) · [440](#ref-reason) · [441](#ref-o1) · [451](#ref-gspo)
+**资料**　[372](#ref-dmoe) · [380](#ref-dsv2) · [447](#ref-grpo) · [440](#ref-reason) · [247](#ref-genie) · [980](#ref-physicsbench) · [1080](#ref-neuralgcm) · [017](#ref-geom)
 
-**2024**　[Muon 矩阵优化](#node-muon) · [可交互生成环境](#node-genie) · [动态字节分块](#node-blt) · [状态空间对偶](#node-ssd) · [门控差量网络](#node-gateddelta) · [混合序列架构](#node-hybrid) · [可追溯语料工程](#node-dolma) · [质量过滤与领域分类](#node-filter) · [网页数据配方](#node-fineweb) · [递归合成与模型坍塌](#node-collapse) · [训练与服务的联合预算](#node-inferenceopt) · [多词元预测](#node-mtp) · [Mixtral 与激活参数](#node-mixtral) · [负载均衡与路由偏置](#node-balance) · [细粒度与共享专家](#node-shared) · [DeepSeek-V3 的组合设计](#node-dsv3) · [多头潜在注意力](#node-mla) · [有效上下文测量](#node-ruler) · [开放后训练配方](#node-recipe) · [单条好坏反馈](#node-kto) · [平均对数概率与偏好间隔](#node-simpo) · [赔率比偏好优化](#node-orpo) · [自奖励训练](#node-selfreward) · [连续潜在推理](#node-coconut) · [推理时计算扩展](#node-ttc) · [按难度分配计算](#node-adaptive) · [可验证奖励强化学习](#node-rlvr) · [组相对策略优化](#node-grpo) · [幅度与方向分解](#node-dora) · [动态分辨率与多轴位置](#node-dynamicres) · [按页面视觉检索](#node-colpali) · [视频抽帧与时间定位](#node-videotime) · [时空块与视频压缩](#node-spacetime) · [并行语流建模](#node-moshi) · [开放动作基座与适配](#node-openvla) · [流匹配动作专家](#node-pizero) · [程序进化与自动评价](#node-evolve) · [神经符号几何推理](#node-geometry) · [形式环境中的证明搜索](#node-alphaproof) · [时间序列基础模型](#node-timeseries) · [相对概率门槛](#node-minp) · [结构化输出与模式校验](#node-structured) · [预填充与解码分离](#node-pd) · [多头草稿与树形验证](#node-medusa) · [特征预测与多层草稿](#node-eagle) · [三值权重网络](#node-bitnet) · [历史键值量化](#node-kivi) · [文档切块与上下文化](#node-chunk) · [检索纠错](#node-crag) · [图检索与全局摘要](#node-graphrag) · [模型上下文协议](#node-mcp) · [屏幕理解与计算机操作](#node-computer) · [重复可靠性](#node-passall) · [真实界面与长任务](#node-osworld) · [匿名对战与人类偏好](#node-arena) · [滚动新题与时间切分](#node-livebench) · [开放权重与开源定义](#node-open) · [指令层级与不可信资料](#node-hierarchyinst) · [开放训练全流程](#node-olmo) · [稠密大模型到原生多模态专家](#node-llama34) · [研究成果到设备规格](#node-gemma) · [从 DeepSeek LLM 到 V3.2](#node-deepseek) · [原生跨模态与交互延迟](#node-gpt4o) · [推理计算与工具结合](#node-oseries) · [从生成到工具推理](#node-geminithink) · [电脑操作、混合推理与代码工具](#node-claudetools) · [开放基座与实时搜索的边界](#node-grokfamily) · [请求级模型路由](#node-routing) · [训练与使用成本的联合前沿](#node-budgetcurve)
+**2024**　[Muon 矩阵优化](#node-muon) · [可交互生成环境](#node-genie) · [动态字节分块](#node-blt) · [状态空间对偶](#node-ssd) · [门控差量网络](#node-gateddelta) · [混合序列架构](#node-hybrid) · [可追溯语料工程](#node-dolma) · [质量过滤与领域分类](#node-filter) · [网页数据配方](#node-fineweb) · [递归合成与模型坍塌](#node-collapse) · [训练与服务的联合预算](#node-inferenceopt) · [多词元预测](#node-mtp) · [Mixtral 与激活参数](#node-mixtral) · [负载均衡与路由偏置](#node-balance) · [细粒度与共享专家](#node-shared) · [DeepSeek-V3 的组合设计](#node-dsv3) · [多头潜在注意力](#node-mla) · [有效上下文测量](#node-ruler) · [开放后训练配方](#node-recipe) · [单条好坏反馈](#node-kto) · [平均对数概率与偏好间隔](#node-simpo) · [赔率比偏好优化](#node-orpo) · [自奖励训练](#node-selfreward) · [连续潜在推理](#node-coconut) · [推理时计算扩展](#node-ttc) · [按难度分配计算](#node-adaptive) · [可验证奖励强化学习](#node-rlvr) · [组相对策略优化](#node-grpo) · [幅度与方向分解](#node-dora) · [动态分辨率与多轴位置](#node-dynamicres) · [按页面视觉检索](#node-colpali) · [视频抽帧与时间定位](#node-videotime) · [时空块与视频压缩](#node-spacetime) · [并行语流建模](#node-moshi) · [开放动作基座与适配](#node-openvla) · [流匹配动作专家](#node-pizero) · [程序进化与自动评价](#node-evolve) · [神经符号几何推理](#node-geometry) · [形式环境中的证明搜索](#node-alphaproof) · [时间序列基础模型](#node-timeseries) · [相对概率门槛](#node-minp) · [结构化输出与模式校验](#node-structured) · [预填充与解码分离](#node-pd) · [多头草稿与树形验证](#node-medusa) · [特征预测与多层草稿](#node-eagle) · [三值权重网络](#node-bitnet) · [历史键值量化](#node-kivi) · [文档切块与上下文化](#node-chunk) · [检索纠错](#node-crag) · [图检索与全局摘要](#node-graphrag) · [模型上下文协议](#node-mcp) · [屏幕理解与计算机操作](#node-computer) · [重复可靠性](#node-passall) · [真实界面与长任务](#node-osworld) · [匿名对战与人类偏好](#node-arena) · [滚动新题与时间切分](#node-livebench) · [开放权重与开源定义](#node-open) · [指令层级与不可信资料](#node-hierarchyinst) · [开放训练全流程](#node-olmo) · [稠密大模型到原生多模态专家](#node-llama34) · [研究成果到设备规格](#node-gemma) · [从 DeepSeek LLM 到 V3.2](#node-deepseek) · [原生跨模态与交互延迟](#node-gpt4o) · [推理计算与工具结合](#node-oseries) · [从生成到工具推理](#node-geminithink) · [电脑操作、混合推理与代码工具](#node-claudetools) · [开放基座与实时搜索的边界](#node-grokfamily) · [请求级模型路由](#node-routing) · [训练与使用成本的联合前沿](#node-budgetcurve) · [物理常识与视频检验](#node-videophy) · [触觉表征预训练](#node-sparsh) · [多场景机器人示范](#node-droid) · [数值与神经混合气候模型](#node-neuralgcm)
 
 <a id="time-era-verifiers"></a>
 
-### 2025　可验证推理与长任务
+### 2025　验证、空间理解与长任务
 
-**系统是在解出新问题，还是更常选中原本偶尔答对的解法？**
+**从解一道题到做一件事，验证需要追多远？**
 
-DeepSeek-R1 等工作把结果反馈、冷启动和蒸馏放进可讨论的训练链条。围绕探索与能力边界的研究分别观察单次命中和多次覆盖。长任务评测进一步要求系统持续行动。
+可验证奖励和蒸馏推动推理训练。通用几何估计尝试一次输出多种空间量，视频预训练连到动作后果，集合预报强调概率。长任务评测追踪系统持续行动的成功率。
 
-> **例子**　学生原来写十次有一次正确，练习后第一次就常答对。要知道他是否还会解决全新题型，需要保留足够多次尝试的基线，并检查新题是否独立。
+> **例子**　机器人把杯子放到桌边，几秒后杯子滑落。若判分只取松手那一帧，就把一次失败变成了成功。证明题、概率预报与物理交付所需的观察期都不一样。
 
-**进展**　新的研究把奖励扩展到更多领域，同时开始测量人类能否有效监督长流程。可计算的终点和真正的业务价值之间仍有距离。
+**进展**　自动检查与人类监督开始同时计入成本。多次覆盖、候选选择和最终稳定交付之间的差距仍需单列。
 
-**编者判断**　只报告第一次成功会漏掉覆盖变化，只报告任一次成功会漏掉选错答案的代价。最好再单列可靠挑选与复核能力。
+**编者判断**　判断进步之前先规定证据何时成熟。可以立即核验的题目容易进入训练，延迟暴露的错误则可能长期留在系统里。
 
-**展望　2027–28**　若强化学习确实拓宽可解范围，在任务隔离且采样充分的条件下，新模型的高预算覆盖曲线仍会超过原模型。
+**展望　2027–28**　若高层规划和快速反馈真正配合，延长成功后的观察期、增加轻微干扰，实机得分下降应小于只检查最初动作的方案。
 
-**资料**　[408](#ref-r1) · [452](#ref-r1nature) · [455](#ref-pass) · [453](#ref-entropy) · [669](#ref-metr) · [844](#ref-policydata) · [738](#ref-ohuman)
+**资料**　[408](#ref-r1) · [455](#ref-pass) · [669](#ref-metr) · [990](#ref-vggt) · [246](#ref-vjepa) · [562](#ref-gencast) · [538](#ref-gr00t)
 
-**2025**　[表格基础模型](#node-tabpfn) · [流形约束超连接](#node-mhc) · [Kimi Linear 与 KDA](#node-kimi-linear) · [掩码扩散语言模型](#node-llada) · [原生稀疏注意力](#node-nsa) · [DeepSeek 稀疏注意力](#node-dsa) · [推理冷启动](#node-cold) · [预算强制与思考长度](#node-s1) · [思考模式与预算接口](#node-effort) · [去偏的组相对更新](#node-drgrpo) · [动态采样与非对称裁剪](#node-dapo) · [序列级组策略优化](#node-gspo) · [从 R1-Zero 到 R1](#node-r1) · [策略熵与探索收缩](#node-explore) · [自出题与可验证自博弈](#node-azero) · [可达范围与单次成功](#node-boundary) · [理解与生成共享主干](#node-janus) · [可交互视频世界](#node-interactive) · [思考与发声分工](#node-omni) · [理解与动作双系统](#node-groot) · [动作条件下的潜在预测](#node-vjepa) · [具身推理与技能编排](#node-embodiedplan) · [子目标分解与证明模型](#node-prover) · [概率天气与集合预报](#node-gencast) · [跨智能体任务委托](#node-a2a) · [检索交互强化学习](#node-searchr1) · [工具选择与分项奖励](#node-toolrl) · [上下文工程与工作集](#node-context) · [技能包与渐进载入](#node-skill) · [执行框架与恢复](#node-harness) · [职业工作样本评测](#node-gdpval) · [任务时间跨度](#node-horizon) · [回路追踪与归因图](#node-circuit) · [模型差异与交叉编码器](#node-diffmodel) · [小模型的训练配方](#node-smol) · [开放推理权重与消息格式](#node-gptoss) · [混合状态与潜在专家](#node-nemotron) · [企业检索与可私有部署的基座](#node-command) · [从 Qwen3-Next 到 Qwen4](#node-qnext) · [稀疏读取与循环主干](#node-glm5) · [从优化器到并行任务](#node-kimi) · [长历史的不同读法](#node-minimax) · [专家与多词元模块的统计口径](#node-hunyuan) · [视觉主干与思考档位](#node-step) · [从语言条件到镜头约束](#node-seedance) · [应用层路由与自动选模](#node-gpt5) · [整段轨迹的可靠性](#node-trajectory)
+**2025**　[表格基础模型](#node-tabpfn) · [流形约束超连接](#node-mhc) · [Kimi Linear 与 KDA](#node-kimi-linear) · [掩码扩散语言模型](#node-llada) · [原生稀疏注意力](#node-nsa) · [DeepSeek 稀疏注意力](#node-dsa) · [推理冷启动](#node-cold) · [预算强制与思考长度](#node-s1) · [思考模式与预算接口](#node-effort) · [去偏的组相对更新](#node-drgrpo) · [动态采样与非对称裁剪](#node-dapo) · [序列级组策略优化](#node-gspo) · [从 R1-Zero 到 R1](#node-r1) · [策略熵与探索收缩](#node-explore) · [自出题与可验证自博弈](#node-azero) · [可达范围与单次成功](#node-boundary) · [理解与生成共享主干](#node-janus) · [可交互视频世界](#node-interactive) · [思考与发声分工](#node-omni) · [理解与动作双系统](#node-groot) · [动作条件下的潜在预测](#node-vjepa) · [具身推理与技能编排](#node-embodiedplan) · [子目标分解与证明模型](#node-prover) · [概率天气与集合预报](#node-gencast) · [跨智能体任务委托](#node-a2a) · [检索交互强化学习](#node-searchr1) · [工具选择与分项奖励](#node-toolrl) · [上下文工程与工作集](#node-context) · [技能包与渐进载入](#node-skill) · [执行框架与恢复](#node-harness) · [职业工作样本评测](#node-gdpval) · [任务时间跨度](#node-horizon) · [回路追踪与归因图](#node-circuit) · [模型差异与交叉编码器](#node-diffmodel) · [小模型的训练配方](#node-smol) · [开放推理权重与消息格式](#node-gptoss) · [混合状态与潜在专家](#node-nemotron) · [企业检索与可私有部署的基座](#node-command) · [从 Qwen3-Next 到 Qwen4](#node-qnext) · [稀疏读取与循环主干](#node-glm5) · [从优化器到并行任务](#node-kimi) · [长历史的不同读法](#node-minimax) · [专家与多词元模块的统计口径](#node-hunyuan) · [视觉主干与思考档位](#node-step) · [从语言条件到镜头约束](#node-seedance) · [应用层路由与自动选模](#node-gpt5) · [整段轨迹的可靠性](#node-trajectory) · [稠密视觉特征的保持](#node-densefeature) · [前向多视几何预测](#node-vggt) · [用动态对局评测策略](#node-textarena)
 
 <a id="time-era-frontier"></a>
 
-### 2026　架构与交付分化
+### 2026　多种系统，怎样求证进步
 
-**该怎样读懂一年里互不相同的“新一代”？**
+**怎样比较一份模型卡、一段机器人演示和一项科学候选发现？**
 
-读发布材料时分三层。架构披露循环、混合或稀疏计算，训练报告讨论可获得的反馈，服务说明规定任务时限、可用工具和价格。不同层的改动都可能让同一工作更好完成。
+架构报告披露计算与存储，实时视听服务描述交互方式，机器人资料展示具体任务，科学探索留下待复查的候选。先确定谁在什么环境做了什么，再判断证据能支持多大的结论。
 
-> **例子**　两套助手都能处理一份年度报告。第一套更快读完，第二套能在表格中核算并留下公式。只有规定交付物、时间上限和容错条件，比较才有意义。
+> **例子**　三份报告都说系统“发现了异常”。仓库摄像头要定位事件时刻，机器人要及时停手，天文档案里的候选还要等待独立确认。成功的时间范围和责任都不同。
 
-**进展**　Qwen4 与 DeepSeek V4 披露了不同的长序列路线，GLM-5.4 介绍循环主干。Gemini Decision 2 提供专用判断接口，GPT‑6.3 Astra 等发布则讨论持续工作。各项内容依公开材料归类。
+**进展**　公开材料涉及长序列稀疏计算、实时交互、长视频定位、实机操作与双盲评测。这里把发布方陈述、研究实验和待确认的观测分开标注，所选案例不代表全行业排名。
 
-**编者判断**　今年值得跟踪的信号，是每种计算能否被单独测量。输入复用、验证、行动和返工若混成一个总时长，就很难判断升级该花在哪。
+**编者判断**　最值得追踪的是失败记录能否复查。换一个人、一台设备或一批数据，试验还能不能做一遍，比并列的产品名更有解释力。
 
-**展望　2027–28**　2027 至 2028 年可用一批固定工作复测。若按任务分配模型和复核预算确有优势，每份合格交付的总费用与人工分钟应当同时下降。
+**展望　2027–28**　2027 至 2028 年可在固定任务上复测。若跨域系统的可靠性确有提高，换环境后的成功率、失败恢复成本和人工复核分钟应同时向好。
 
-**资料**　[308](#ref-q4) · [117](#ref-ds4) · [311](#ref-g54) · [821](#ref-gemdec) · [809](#ref-o63) · [787](#ref-ds41news) · [827](#ref-a56)
+**资料**　[373](#ref-engram) · [117](#ref-ds4) · [529](#ref-gemduo) · [493](#ref-agentvideo) · [542](#ref-gemgo) · [676](#ref-blind) · [564](#ref-astro) · [738](#ref-ohuman)
 
 **2026**　[分块文本扩散](#node-diffgem) · [条件记忆与查表](#node-engram) · [Qwen4 的混合布局](#node-q4) · [压缩稀疏与高压缩注意力](#node-ds4) · [跨模态向量检索](#node-multiencode) · [无独立编码器的多模态输入](#node-earlyfusion) · [主动视频检索与复看](#node-agentvideo) · [视听全双工与话轮管理](#node-duplex) · [实机评测与恢复能力](#node-robotcheck) · [候选发现与独立观测](#node-discovery) · [推测解码模块与验收](#node-dspark) · [并行智能体强化学习](#node-parl) · [双盲评测与题库隔离](#node-blind) · [自然语言自编码器](#node-nla) · [候选全局工作空间](#node-workspace) · [有效人工监督](#node-oversight) · [安全论证与上线证据](#node-safetycase) · [长上下文与能力整合](#node-deepseek4) · [长窗规格与任务成本](#node-kimi3) · [分档服务与持续工作](#node-astra) · [按工作负载分档](#node-argon) · [判断型模型](#node-decisionmodel) · [技术任务与版本证据](#node-claudefront) · [缓存的经济账](#node-cacheeconomy) · [复核负担与净节省](#node-reviewtime)
 
@@ -17948,13 +25773,74 @@ DeepSeek-R1 等工作把结果反馈、冷启动和蒸馏放进可讨论的训�
 
 **资料**　[001](#ref-matrix) · [004](#ref-dlbook) · [026](#ref-rlbk) · [714](#ref-cards) · [716](#ref-sheets) · [836](#ref-helm)
 
-**跨期**　[向量与张量](#node-vector) · [内积与余弦](#node-dot) · [矩阵乘法](#node-matmul) · [秩与奇异值分解](#node-svd) · [随机变量与概率分布](#node-distribution) · [期望、方差与标准差](#node-expectation) · [协方差、相关与独立性](#node-covariance) · [样本、总体与估计误差](#node-samplingerror) · [条件概率](#node-conditional) · [最大后验估计](#node-map) · [交叉熵](#node-ce) · [困惑度](#node-ppl) · [机器学习](#node-ml) · [样本、特征与标签](#node-features) · [参数与超参数](#node-parameter) · [损失函数与经验风险](#node-risk) · [监督学习](#node-supervised) · [无监督学习](#node-unsupervised) · [自监督学习](#node-selfsupervised) · [强化学习](#node-rl) · [半监督与伪标签](#node-semisup) · [主动学习](#node-active) · [迁移学习](#node-transfer) · [标准化与缩放](#node-standard) · [缺失值与缺失机制](#node-missing) · [特征选择与处理流水线](#node-featureselect) · [线性回归](#node-linear) · [逻辑回归](#node-logit) · [朴素贝叶斯](#node-naive) · [核技巧](#node-kernel) · [层次聚类](#node-hierarchy) · [异常检测](#node-density) · [高斯混合模型](#node-gmm) · [隐变量与后验推断](#node-latent) · [新颖性检测与分布外输入](#node-novelty) · [训练、验证与测试](#node-split) · [数据泄漏](#node-leakage) · [提前停止与数据增强](#node-early) · [因果效应与混杂](#node-causal) · [混淆矩阵与准确率](#node-confusion) · [精确率、召回率与 F1](#node-precision) · [宏平均与微平均](#node-macro) · [多层感知机与异或](#node-mlp) · [Sigmoid 与双曲正切](#node-sigmoid) · [线性整流单元](#node-relu) · [导数与梯度](#node-gradient) · [自动微分与计算图](#node-autodiff) · [动量法](#node-momentum) · [池化、步幅与感受野](#node-pool) · [马尔可夫性](#node-markov) · [前向后向算法](#node-forward) · [教师强制](#node-teacher) · [多臂老虎机](#node-bandit) · [策略与轨迹](#node-policy) · [奖励、折扣与回报](#node-return) · [状态价值与动作价值](#node-value) · [策略迭代与价值迭代](#node-iteration) · [信用分配](#node-credit) · [回合、终止与截断](#node-episode) · [蒙特卡洛回报](#node-mc) · [多步回报](#node-nstep) · [资格迹与 TD(λ)](#node-trace) · [ε 贪心探索](#node-epsilon) · [SARSA 同策略控制](#node-sarsa) · [重要性采样](#node-importance) · [基线与优势函数](#node-advantage) · [熵奖励](#node-entropybonus) · [行为克隆](#node-bc) · [多智能体强化学习](#node-marl) · [有模型与无模型方法](#node-modelbased) · [词元、词表与特殊符号](#node-token) · [字符、字节与规范化](#node-unicode) · [独热编码与词袋](#node-bow) · [共现矩阵与互信息](#node-pmi) · [Softmax 与对数分数](#node-softmax) · [语言模型输出头](#node-lmhead) · [因果语言建模](#node-clm) · [大语言模型](#node-llm) · [网页抓取与 Common Crawl](#node-crawl) · [参数规模与模型宽深](#node-parameters) · [训练词元与轮次](#node-tokens) · [稠密训练量的粗估](#node-flops) · [数据并行与梯度同步](#node-ddp) · [持久化与断点恢复](#node-checkpoint) · [稀疏计算的不同对象](#node-sparsity) · [对话模板与角色标记](#node-template) · [回答掩码与轮次监督](#node-lossmask) · [局部重绘与图生图](#node-inpaint) · [形式语言与证明检查](#node-lean) · [贪心解码](#node-greedy) · [按概率抽样](#node-sample) · [停止条件与输出预算](#node-stop) · [采样温度](#node-temperature) · [保留前 K 项](#node-topk) · [重复惩罚与禁用片段](#node-repeatpen) · [预填充](#node-prefill) · [逐步解码与带宽](#node-decodephase) · [键值缓存](#node-kv) · [首词、间隔与有效吞吐](#node-latency) · [训练后量化与校准](#node-ptq) · [模型容器与量化类型](#node-gguf) · [端侧运行与分层卸载](#node-edge) · [内容来源与凭证](#node-provenance) · [服务别名、协议与版本漂移](#node-service) · [专用判别器与生成器协作](#node-specialist) · [组件消融与替换实验](#node-ablation) · [每份合格结果的总成本](#node-cost) · [质量、延迟与帕累托前沿](#node-pareto)
+**跨期**　[向量与张量](#node-vector) · [内积与余弦](#node-dot) · [矩阵乘法](#node-matmul) · [秩与奇异值分解](#node-svd) · [随机变量与概率分布](#node-distribution) · [期望、方差与标准差](#node-expectation) · [协方差、相关与独立性](#node-covariance) · [样本、总体与估计误差](#node-samplingerror) · [条件概率](#node-conditional) · [最大后验估计](#node-map) · [交叉熵](#node-ce) · [困惑度](#node-ppl) · [机器学习](#node-ml) · [样本、特征与标签](#node-features) · [参数与超参数](#node-parameter) · [损失函数与经验风险](#node-risk) · [监督学习](#node-supervised) · [无监督学习](#node-unsupervised) · [自监督学习](#node-selfsupervised) · [强化学习](#node-rl) · [半监督与伪标签](#node-semisup) · [主动学习](#node-active) · [迁移学习](#node-transfer) · [标准化与缩放](#node-standard) · [缺失值与缺失机制](#node-missing) · [特征选择与处理流水线](#node-featureselect) · [线性回归](#node-linear) · [逻辑回归](#node-logit) · [朴素贝叶斯](#node-naive) · [核技巧](#node-kernel) · [层次聚类](#node-hierarchy) · [异常检测](#node-density) · [高斯混合模型](#node-gmm) · [隐变量与后验推断](#node-latent) · [新颖性检测与分布外输入](#node-novelty) · [训练、验证与测试](#node-split) · [数据泄漏](#node-leakage) · [提前停止与数据增强](#node-early) · [因果效应与混杂](#node-causal) · [混淆矩阵与准确率](#node-confusion) · [精确率、召回率与 F1](#node-precision) · [宏平均与微平均](#node-macro) · [多层感知机与异或](#node-mlp) · [Sigmoid 与双曲正切](#node-sigmoid) · [线性整流单元](#node-relu) · [导数与梯度](#node-gradient) · [自动微分与计算图](#node-autodiff) · [动量法](#node-momentum) · [池化、步幅与感受野](#node-pool) · [马尔可夫性](#node-markov) · [前向后向算法](#node-forward) · [教师强制](#node-teacher) · [多臂老虎机](#node-bandit) · [策略与轨迹](#node-policy) · [奖励、折扣与回报](#node-return) · [状态价值与动作价值](#node-value) · [策略迭代与价值迭代](#node-iteration) · [信用分配](#node-credit) · [回合、终止与截断](#node-episode) · [蒙特卡洛回报](#node-mc) · [多步回报](#node-nstep) · [资格迹与 TD(λ)](#node-trace) · [ε 贪心探索](#node-epsilon) · [SARSA 同策略控制](#node-sarsa) · [重要性采样](#node-importance) · [基线与优势函数](#node-advantage) · [熵奖励](#node-entropybonus) · [行为克隆](#node-bc) · [多智能体强化学习](#node-marl) · [有模型与无模型方法](#node-modelbased) · [词元、词表与特殊符号](#node-token) · [字符、字节与规范化](#node-unicode) · [独热编码与词袋](#node-bow) · [共现矩阵与互信息](#node-pmi) · [Softmax 与对数分数](#node-softmax) · [语言模型输出头](#node-lmhead) · [因果语言建模](#node-clm) · [大语言模型](#node-llm) · [网页抓取与 Common Crawl](#node-crawl) · [参数规模与模型宽深](#node-parameters) · [训练词元与轮次](#node-tokens) · [稠密训练量的粗估](#node-flops) · [数据并行与梯度同步](#node-ddp) · [持久化与断点恢复](#node-checkpoint) · [稀疏计算的不同对象](#node-sparsity) · [对话模板与角色标记](#node-template) · [回答掩码与轮次监督](#node-lossmask) · [局部重绘与图生图](#node-inpaint) · [形式语言与证明检查](#node-lean) · [贪心解码](#node-greedy) · [按概率抽样](#node-sample) · [停止条件与输出预算](#node-stop) · [采样温度](#node-temperature) · [保留前 K 项](#node-topk) · [重复惩罚与禁用片段](#node-repeatpen) · [预填充](#node-prefill) · [逐步解码与带宽](#node-decodephase) · [键值缓存](#node-kv) · [首词、间隔与有效吞吐](#node-latency) · [训练后量化与校准](#node-ptq) · [模型容器与量化类型](#node-gguf) · [端侧运行与分层卸载](#node-edge) · [内容来源与凭证](#node-provenance) · [服务别名、协议与版本漂移](#node-service) · [专用判别器与生成器协作](#node-specialist) · [组件消融与替换实验](#node-ablation) · [每份合格结果的总成本](#node-cost) · [质量、延迟与帕累托前沿](#node-pareto) · [一阶逻辑与量词](#node-predicate) · [遗传编程](#node-gpcode) · [针孔相机与投影](#node-pinhole) · [逆运动学与可达性](#node-ik) · [信息集与不完全信息](#node-infoset) · [搜索中的独立验收](#node-holdoutprog)
 
 <a id="tour"></a>
 
 ## 问题路线
 
-[第一次读大模型](#tour-start)　·　[一句话怎样变成回答](#tour-next-token)　·　[从游戏到推理训练](#tour-from-game-to-rlvr)　·　[从一个模型到蜂群](#tour-swarm-guide)　·　[从数词频到预训练](#tour-why-pretrain)　·　[训练一套模型要算什么](#tour-training-budget)　·　[从示范到偏好](#tour-choose-feedback)　·　[多想一会儿有用吗](#tour-more-thinking)　·　[长文能读到哪里](#tour-context-window)　·　[答案里的出处可靠吗](#tour-grounded)　·　[本地运行要多大显存](#tour-local-llm)　·　[同一句话为何每次不同](#tour-sampling-guide)　·　[从看图到动手](#tour-see-and-act)　·　[从噪声到一幅画](#tour-pixels)　·　[从棋盘到世界模型](#tour-real-or-learned)　·　[怎样读一张模型卡](#tour-read-a-card)　·　[语音助手怎样接上话](#tour-hear)　·　[模型给出了发现，然后呢](#tour-science-evidence)　·　[模型真的用到这条线索吗](#tour-inside)　·　[榜单赢两分，要换模型吗](#tour-deploy)
+[第一次读人工智能](#tour-first-ai)　·　[走近、抓稳、再放手](#tour-closed-loop)　·　[第一次读大模型](#tour-start)　·　[一句话怎样变成回答](#tour-next-token)　·　[从游戏到推理训练](#tour-from-game-to-rlvr)　·　[从一个模型到蜂群](#tour-swarm-guide)　·　[从数词频到预训练](#tour-why-pretrain)　·　[训练一套模型要算什么](#tour-training-budget)　·　[从示范到偏好](#tour-choose-feedback)　·　[多想一会儿有用吗](#tour-more-thinking)　·　[长文能读到哪里](#tour-context-window)　·　[答案里的出处可靠吗](#tour-grounded)　·　[本地运行要多大显存](#tour-local-llm)　·　[同一句话为何每次不同](#tour-sampling-guide)　·　[从看图到动手](#tour-see-and-act)　·　[从噪声到一幅画](#tour-pixels)　·　[从棋盘到世界模型](#tour-real-or-learned)　·　[怎样读一张模型卡](#tour-read-a-card)　·　[语音助手怎样接上话](#tour-hear)　·　[模型给出了发现，然后呢](#tour-science-evidence)　·　[模型真的用到这条线索吗](#tour-inside)　·　[榜单赢两分，要换模型吗](#tour-deploy)
+
+<a id="tour-first-ai"></a>
+
+### 第一次读人工智能
+
+**一台机器会下棋、认物和递杯，背后是同一种智能吗？**
+
+先把智能行为拆成提出目标、表示世界、选取行动和从反馈中修正。跟着几种截然不同的做法，查看它们各自需要的知识、可以学习的部分和必须交给现实检验的环节。以下按问题衔接，年代可能前后跳转。
+
+> **例子**　一台图书馆小车收到“把破损的书送去修补”。它有内部规则、馆舍地图、识别书脊的视觉模型和执行动作的夹具。任何一项都能单独做得很好，组合后仍可能拿走旁边那一本。
+
+**进展**　符号推理、统计学习和神经网络逐渐在同一系统中合作。多模态模型连接指令与场景，机器人又引入操作时序、接触和恢复。
+
+**编者判断**　看懂一个系统最快的办法，是挑一个条件动手改变。换一条规则、遮住条码、挪走路标，观察系统会求证、改道还是继续旧计划。
+
+**展望　2027–28**　若跨领域迁移逐渐成熟，把熟悉的书放进陌生书架、用新的表达下达同一任务，联合成功率应更接近单项测试的水平。
+
+**资料**　[014](#ref-dartmouth) · [854](#ref-logicmachine) · [865](#ref-astar) · [091](#ref-perc) · [051](#ref-bnt) · [098](#ref-bp) · [195](#ref-td) · [474](#ref-clip) · [532](#ref-rt2) · [542](#ref-gemgo)
+
+1. [人工智能的研究范围](#node-ai)　**起点**　人工智能这一名称容纳多种问题。先挑图书馆任务里最清楚的一条规则，问机器如何用它推出结论。
+2. [逻辑理论机](#node-logictheorist)　**推导**　证明需要从已有前提出发寻找合法步骤。把“允许送修”的依据逐条列清，推导过程就有机会被复查。
+3. [A\* 启发式搜索](#node-astar)　**找路**　和证明一样，路径问题也有很多候选。这里用已走距离与剩余路程估计决定下一步优先试哪里。
+4. [感知机](#node-perceptron)　**从样本学**　地图可以给定，书脊怎样算破损却很难穷举。带标注的例子能帮助分类器调整边界。
+5. [多尺度边缘与细化](#node-canny)　**选择线索**　分类之前先问机器看得到什么。边缘检测能勾出裂口，也可能把封面上的一条黑线当成损伤。
+6. [贝叶斯网络与条件独立](#node-bayesnet)　**处理不确定**　光线、纸张花纹和裂痕都影响所见。概率图把可能的原因和证据分开，提醒人们检查条件依赖。
+7. [反向传播](#node-backprop)　**学习表示**　若手选边缘不足以分清图案和破损，可以用最终误差一起调整前面各层的表示。
+8. [时序差分学习](#node-td0)　**等待反馈**　破损判断能很快核实，是否顺利运到修补台要走好几步才知道。时序差分让后续估值帮助修正前面的选择。
+9. [卷积与权重共享](#node-conv)　**利用结构**　回到摄像头。局部花纹在不同位置重复出现，卷积可以让它们共享一套处理方式。
+10. [Transformer 架构](#node-transformer)　**交换信息**　书脊文字和远处的架号也需要联系。注意力可按内容建立远距离依赖，补充局部结构。
+11. [对比式图文预训练](#node-clip)　**接上语言**　让图像和文字在可比较的空间里相遇，“蓝色精装书”便能成为一条查找线索。
+12. [视觉语言动作模型](#node-rt2)　**走向行动**　确认目标以后还要使夹爪对准它。视觉、语言与操作示范可以共同影响输出的动作。
+13. [实机评测与恢复能力](#node-robotcheck)　**回到现场**　用真实的送达位置、完好程度和接管记录验收。这也是区分“知道目标”与“做成任务”的最后一关。
+
+<a id="tour-closed-loop"></a>
+
+### 走近、抓稳、再放手
+
+**遥控、自动控制、运动规划和学习策略各负责哪几秒？**
+
+从一次操作的反馈回路出发。先估计身体和目标的相对位置，再选动作，接触后把力和触觉重新读回来。大范围路线、局部纠偏和技能学习各有适合的更新频率。
+
+> **例子**　看一台小车去取易碎样品。刚出发时要找路，接近时要压低位置误差，夹住后关心受力是否稳定。途中有人移走目标，原定计划就必须作废。
+
+**进展**　稠密几何、视觉伺服和对接触的学习可以一起使用。机器人数据集尝试扩大示范多样性，执行器仍受采样率和动作尺度影响。
+
+**编者判断**　最值得检查的是控制权在哪一刻交接。新目标还没定位就执行旧夹取动作，即使每个模块单独通过也会出错。
+
+**展望　2027–28**　若重观测策略真的利用了不确定性，轻微改变相机标定后，系统应主动增加关键时刻的测量，换来较少误抓。
+
+**资料**　[991](#ref-rosenblueth) · [1010](#ref-kalman) · [983](#ref-stereo2) · [1014](#ref-ekf) · [1018](#ref-servo) · [1005](#ref-mpc) · [1019](#ref-force) · [535](#ref-dp) · [1028](#ref-droid) · [542](#ref-gemgo)
+
+1. [负反馈与控制论](#node-feedback)　**起点**　把动作结果送回决策者，下一次命令才有机会补偿执行偏差。
+2. [卡尔曼滤波](#node-kalman)　**状态估计**　轮子推算的位置和相机读数经常不一致。根据两路误差模型分配权重。
+3. [双目视差与三角测量](#node-stereo)　**测量深度**　左右相机的匹配点给出一份距离测量，视差越小，像素误差越值得留意。
+4. [同步定位与建图](#node-slam)　**加入地图**　路上看到的地标还可以帮助重新定位。发现同一扇门时，先前的轨迹也可能一起被修正。
+5. [视觉伺服](#node-visualservo)　**最后靠近**　进入目标附近后，用画面中持续变化的偏差修正末端运动。
+6. [模型预测控制](#node-mpc)　**滚动计划**　每轮重新计算未来一小段，同时检查速度、碰撞与边界限制。
+7. [位置与力混合控制](#node-hybridforce)　**触碰表面**　夹爪接触物品后，沿某个方向继续追求位置可能施力过大，需要改看力的反馈。
+8. [动作扩散策略](#node-diffpolicy)　**学习一段动作**　示范里可能有几种不同的绕行和夹取方式。生成完整片段，再配合下一轮反馈重新选择。
+9. [多场景机器人示范](#node-droid)　**审视示范**　检查这些动作来自哪些环境、视角和设备，才能知道换一张桌子究竟有多难。
+10. [实机评测与恢复能力](#node-robotcheck)　**验收全程**　记录取对、拿稳、按要求放下和失败恢复。让一次成功演示变成可以重复的试验。
 
 <a id="tour-start"></a>
 
@@ -18544,7 +26430,7 @@ DeepSeek-R1 等工作把结果反馈、冷启动和蒸馏放进可讨论的训�
 
 ## 概念对照
 
-[人工智能、学习与大模型](#compare-levels)　·　[标签、原文、偏好与回报](#compare-signals)　·　[表格任务先用哪一类模型](#compare-classic-or-deep)　·　[四种分数的分母](#compare-metrics)　·　[序列模型怎样保存历史](#compare-sequence-families)　·　[遮词、续写与去噪](#compare-objectives)　·　[学价值还是直接学动作](#compare-value-policy)　·　[在线、离线与异策略](#compare-data-policy)　·　[SFT、RLHF、DPO 与 RLVR](#compare-alignment-map)　·　[五种偏好损失](#compare-preference-loss)　·　[结果奖励与组策略更新](#compare-rlvr-algos)　·　[推导、投票、搜索与核验](#compare-think-search)　·　[微调、蒸馏和量化](#compare-adapt-or-shrink)　·　[提示、检索还是再训练](#compare-knowledge-change)　·　[记忆到底放在哪](#compare-which-memory)　·　[加速的到底是哪一段](#compare-speed)　·　[专家、路由与蜂群](#compare-expert-or-swarm)　·　[看见、检索与生成图像](#compare-modal-fusion)　·　[生成模型的几种练法](#compare-make-images)　·　[答对、会选与可靠交付](#compare-evidence-tests)　·　[有把握、说得对与有证据](#compare-certainty)　·　[看见、读出与因果作用](#compare-interpret)　·　[可调用、可下载与可复现](#compare-open-or-hosted)　·　[选模型看哪一本账](#compare-buy-or-build)
+[人工智能、学习与大模型](#compare-levels)　·　[标签、原文、偏好与回报](#compare-signals)　·　[表格任务先用哪一类模型](#compare-classic-or-deep)　·　[四种分数的分母](#compare-metrics)　·　[序列模型怎样保存历史](#compare-sequence-families)　·　[遮词、续写与去噪](#compare-objectives)　·　[学价值还是直接学动作](#compare-value-policy)　·　[在线、离线与异策略](#compare-data-policy)　·　[SFT、RLHF、DPO 与 RLVR](#compare-alignment-map)　·　[五种偏好损失](#compare-preference-loss)　·　[结果奖励与组策略更新](#compare-rlvr-algos)　·　[推导、投票、搜索与核验](#compare-think-search)　·　[微调、蒸馏和量化](#compare-adapt-or-shrink)　·　[提示、检索还是再训练](#compare-knowledge-change)　·　[记忆到底放在哪](#compare-which-memory)　·　[加速的到底是哪一段](#compare-speed)　·　[专家、路由与蜂群](#compare-expert-or-swarm)　·　[看见、检索与生成图像](#compare-modal-fusion)　·　[生成模型的几种练法](#compare-make-images)　·　[答对、会选与可靠交付](#compare-evidence-tests)　·　[有把握、说得对与有证据](#compare-certainty)　·　[看见、读出与因果作用](#compare-interpret)　·　[可调用、可下载与可复现](#compare-open-or-hosted)　·　[选模型看哪一本账](#compare-buy-or-build)　·　[规则、概率、网络与演化](#compare-ways)　·　[识别、定位、分割与跟踪](#compare-see-where)　·　[预测、规划、控制与监督](#compare-predict-act)　·　[群集、群体搜索与代理交接](#compare-many)
 
 <a id="compare-levels"></a>
 
@@ -19169,11 +27055,112 @@ DeepSeek-R1 等工作把结果反馈、冷启动和蒸馏放进可讨论的训�
 | 人工净节省　[复核负担与净节省](#node-reviewtime) · [有效人工监督](#node-oversight) | 原工作量减去复核与返工时间 | 人是否真正少做了事 | 抽检盲区与等待带来的中断 |
 | 生命周期　[训练与使用成本的联合前沿](#node-budgetcurve) · [能耗、碳与系统边界](#node-energy) | 训练、设备、运行、迭代与维护 | 自建、适配和托管如何选择 | 利用率、预计服务量与退役周期 |
 
+<a id="compare-ways"></a>
+
+### 规则、概率、网络与演化
+
+**想改掉一个错误行为，可以从哪些地方着手？**
+
+规则把知识放在条件和结论里，概率模型把依赖写进结构与分布，网络依靠参数和表示，演化搜索维护可以继续修改的候选群体。它们能够分别处理任务的不同部分。
+
+> **例子**　送件车进错门。可能是门禁规则过期、楼层定位概率偏移、视觉网络误认数字，也可能是搜索评分只奖励最短时间。四种原因都能留下同样一张失败照片。
+
+**进展**　神经符号推理、可微推断和带执行反馈的程序搜索让这些做法有更多接口。选择哪种表示，影响怎样解释和修复错误。
+
+**编者判断**　我会先找出哪种局部修改能够推翻旧结论。只靠整体重训来验证每个猜想，很难区分规则变化、传感误差与训练偶然性。
+
+**展望　2027–28**　若系统能把事实更新与技能学习分开，更换通行规则后，应只需更少的局部编辑，其他楼层的识别表现也更稳定。
+
+**资料**　[857](#ref-resol) · [051](#ref-bnt) · [098](#ref-bp) · [898](#ref-genreview) · [886](#ref-deepproblog) · [549](#ref-funsearch)
+
+| 方法 | 把知识放在哪里 | 怎样改变结果 | 怎样检查 |
+| --- | --- | --- | --- |
+| 符号规则　[一阶逻辑与量词](#node-predicate) · [专家系统与置信因子](#node-expert) | 条件、例外与推导链 | 更新事实或规则 | 能否复述推导并识别冲突 |
+| 概率图　[贝叶斯网络与条件独立](#node-bayesnet) · [因子图](#node-factorgraph) | 条件依赖与分布 | 更新观测、参数或结构 | 留出环境中的概率是否可靠 |
+| 神经网络　[多层感知机与异或](#node-mlp) · [反向传播](#node-backprop) | 可调整连接与内部表示 | 利用损失反馈更新参数 | 换背景后是否仍认对门牌 |
+| 演化搜索　[遗传算法与选择压力](#node-ga) · [质量多样性与精英档案](#node-mapelites) | 可变异候选和行为档案 | 修改编码、筛选与变异 | 换约束后能否重用旧候选 |
+
+<a id="compare-see-where"></a>
+
+### 识别、定位、分割与跟踪
+
+**看见了杯子，能不能说明找对了那一只？**
+
+视觉任务按输出对象区分。图像级别可以回答“有没有”，物体级别增加位置，像素级别还要交代可见轮廓，视频跟踪则在时间上保持同一个身份。
+
+> **例子**　桌上两只杯子在遮挡后互换位置。检测结果仍然每帧两个框，跟踪器却可能把它们的身份对调。要追查谁动过哪一只，单帧分数帮不上忙。
+
+**进展**　提示分割、开放词汇检测和多点跟踪可以接到同一交互界面。图像与视频的窗口拉长，重复出现的物体也可能变成更多混淆来源。
+
+**编者判断**　在做标注前先写最后需要的证据。若只记录“有杯子”，后来就很难从这批标签判断机器人是否拿错了杯子。
+
+**展望　2027–28**　若时序记忆能解决遮挡歧义，固定每帧检测器，在交叉运动后同一对象的身份切换次数应减少，尤其在外观近似的样本中。
+
+**资料**　[126](#ref-alex) · [949](#ref-cocovis) · [951](#ref-maskrcnn) · [131](#ref-sam) · [968](#ref-sort) · [971](#ref-cotrack)
+
+| 任务 | 期望输出 | 示例检查 | 典型盲区 |
+| --- | --- | --- | --- |
+| 分类　[ImageNet 与 AlexNet](#node-alex) · [视觉 Transformer](#node-vit) | 图像类别或类别概率 | 画面有没有杯子 | 同类物品的数量和位置 |
+| 检测　[物体检测](#node-detect) · [集合预测与二分匹配](#node-detr) | 每个实例的位置框 | 有几只，分别在哪里 | 框内的背景和遮挡 |
+| 分割　[实例分割与区域对齐](#node-maskrcnn) · [可提示分割](#node-sam) | 像素级目标区域 | 杯缘与手是否分开 | 被挡住的部分不能直接观察 |
+| 跟踪　[检测、关联与身份保持](#node-tracking) · [联合点跟踪](#node-cotracker) | 跨帧身份或点的轨迹 | 绕过书本后是否还是原对象 | 长遮挡会让身份对应丢失 |
+
+<a id="compare-predict-act"></a>
+
+### 预测、规划、控制与监督
+
+**自动驾驶小车停得太晚，该改哪一层？**
+
+预测描绘可能的未来，规划选择有利的路线，控制让实际状态跟上目标，监督检查动作是否仍允许继续。它们可以使用相同的观测，却有不同的时限与失败后果。
+
+> **例子**　小车驶近人行横道。预测器估算行人可能过街，规划器留出停止距离，控制器执行减速。若制动力达不到预期，需要独立的安全逻辑处理风险与交接。
+
+**进展**　学习式世界模型为候选动作预测后果，滚动规划用新观测修正计划，分层动作系统把高层理解与连续控制分开。实机评测还要记录主动停止的触发条件。
+
+**编者判断**　遇到停止过晚时，先对齐各模块的时间戳。若模型很早就报出风险，问题可能来自决策门槛或制动延迟。
+
+**展望　2027–28**　若更短的反馈周期能抵抗感知噪声，固定道路和车速并加入短时观测扰动后，最大轨迹偏差应下降，同时误停车次数不明显增加。
+
+**资料**　[1033](#ref-pets) · [865](#ref-astar) · [1005](#ref-mpc) · [994](#ref-pid) · [538](#ref-gr00t) · [542](#ref-gemgo)
+
+| 层次 | 要回答什么 | 主要依据 | 失败信号 |
+| --- | --- | --- | --- |
+| 预测　[概率动力学集成](#node-pets) · [动作条件下的潜在预测](#node-vjepa) | 如果这样动，接下来会怎样 | 当前状态与候选动作 | 多步推演偏离实测 |
+| 规划　[A\* 启发式搜索](#node-astar) · [快速扩展随机树](#node-rrt) | 选哪条可行路线 | 目标、约束与代价 | 路径靠近不可通过的区域 |
+| 控制　[比例、积分与微分控制](#node-pid) · [视觉伺服](#node-visualservo) | 怎样修正眼前偏差 | 测量、设定与反馈周期 | 过冲、振荡和跟踪延迟 |
+| 监督　[实机评测与恢复能力](#node-robotcheck) · [约束决策与代价预算](#node-constrained) | 什么条件下必须停下 | 边界、干预条件和实测状态 | 触发太晚或交接失灵 |
+
+<a id="compare-many"></a>
+
+### 群集、群体搜索与代理交接
+
+**有人把各类多智能体产品都叫蜂群，怎样读懂真实机制？**
+
+群集运动关心局部互动形成的整体轨迹，粒子群与蚁群研究候选解如何共享经验，合同网与代理交接则解决任务分配和控制权。相邻的名词有时描述完全不同的研究问题。
+
+> **例子**　在虚拟展馆里，避开近处的人可以用局部规则，找最佳出口可以靠路径评分，分配工作人员可以发布招标。三种系统即使都由二十个成员组成，移除中央协调的后果也不同。
+
+**进展**　有的框架把角色切换做成函数调用，有的协调模型学习何时并行。若要主张出现新的整体能力，应在相同预算下和简单的分工方案比较。
+
+**编者判断**　最容易验证的区别是读写权限。给每个成员列一张它能读到的信息和能改动的状态清单，许多模糊的宣传语就能还原成具体机制。
+
+**展望　2027–28**　若某些任务确实适合局部协调，增加通信延迟时，其完成率应比需要频繁全局同步的方案下降得更慢，且结果不依赖额外预算。
+
+**资料**　[645](#ref-boids) · [905](#ref-pso) · [906](#ref-ants) · [1048](#ref-contractnet) · [646](#ref-swarm) · [648](#ref-k25)
+
+| 机制 | 共享了什么 | 如何行动 | 如何验证 |
+| --- | --- | --- | --- |
+| 群集运动　[群集运动与局部规则](#node-boids) | 邻居的位置和速度 | 局部转向 | 队形、碰撞与扰动恢复 |
+| 粒子群　[粒子群优化](#node-pso) | 自己和邻居的好位置 | 修正搜索速度 | 同预算下的最优值和多样性 |
+| 蚁群　[蚁群优化](#node-aco) | 路径上的累积标记 | 按线索概率构造解 | 路径变化后的重寻成本 |
+| 合同网　[合同网与任务分配](#node-contractnet) | 公告、负载与投标 | 授予和接收任务 | 漏单、重复授予与超时 |
+| 代理交接　[蜂群、交接与并行编排](#node-swarm) · [并行智能体强化学习](#node-parl) | 当前上下文与待办目标 | 切换角色或调度子任务 | 最终交付和总资源消耗 |
+
 <a id="lab"></a>
 
 ## 动手实验
 
-[警报有多可信](#lab-bayes)　·　[错拦还是漏过](#lab-threshold)　·　[猜对一次值几比特](#lab-loss)　·　[梯度下降的步子](#lab-gradient)　·　[现在四分，还是以后六分](#lab-return)　·　[录像停止，比赛结束了吗](#lab-episode)　·　[PPO 裁剪了什么](#lab-ppo)　·　[把字合成词元](#lab-bpe)　·　[一次注意力计算](#lab-attention)　·　[训练要算多久](#lab-compute)　·　[多少专家同时工作](#lab-moe)　·　[历史记录占多少显存](#lab-kv)　·　[偏好改变了多少](#lab-dpo)　·　[组内谁值得鼓励](#lab-grpo)　·　[一层矩阵要改多少参数](#lab-lora)　·　[一张图要读多少步](#lab-patches)　·　[下一个词选谁](#lab-sampling)　·　[一颗离群值的代价](#lab-quant)　·　[让两份检索榜单合流](#lab-rrf)　·　[至少一次与每次都对](#lab-reliability)　·　[两个百分点可靠吗](#lab-interval)　·　[每份合格交付花多少](#lab-cost)
+[警报有多可信](#lab-bayes)　·　[错拦还是漏过](#lab-threshold)　·　[猜对一次值几比特](#lab-loss)　·　[梯度下降的步子](#lab-gradient)　·　[现在四分，还是以后六分](#lab-return)　·　[录像停止，比赛结束了吗](#lab-episode)　·　[PPO 裁剪了什么](#lab-ppo)　·　[把字合成词元](#lab-bpe)　·　[一次注意力计算](#lab-attention)　·　[训练要算多久](#lab-compute)　·　[多少专家同时工作](#lab-moe)　·　[历史记录占多少显存](#lab-kv)　·　[偏好改变了多少](#lab-dpo)　·　[组内谁值得鼓励](#lab-grpo)　·　[一层矩阵要改多少参数](#lab-lora)　·　[一张图要读多少步](#lab-patches)　·　[下一个词选谁](#lab-sampling)　·　[一颗离群值的代价](#lab-quant)　·　[让两份检索榜单合流](#lab-rrf)　·　[至少一次与每次都对](#lab-reliability)　·　[两个百分点可靠吗](#lab-interval)　·　[每份合格交付花多少](#lab-cost)　·　[偏五格算不算找对](#lab-overlap-box)　·　[两眼之间有多远](#lab-stereo-depth)　·　[那一秒拍到了吗](#lab-sample-event)　·　[定位该信谁](#lab-filter-gain)　·　[夹爪为什么来回摆](#lab-servo)　·　[世界模型能想多远](#lab-drift)　·　[分组都赢，总分却输了](#lab-simpson)　·　[蜂群多久能忘掉旧路](#lab-trail)　·　[预报太有把握了吗](#lab-weather)　·　[搜索为什么很快用完预算](#lab-search-width)　·　[“好”和“好好”](#lab-ctc-repeat)　·　[只改伞面，怎样算对](#lab-edit-mask)　·　[究竟是谁追谁](#lab-paired-images)　·　[缺一段记录，还能推出吗](#lab-rule-chain)
 
 <a id="lab-bayes"></a>
 
@@ -19203,7 +27190,7 @@ P(次品｜响铃) = 900 ÷ (900 + 450)
 
 **边界**　图中是固定条件概率下的期望件数，允许小数。用在新工厂前，需重新测量两种条件概率。没有警报时，对警报的条件概率无定义。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/bayes)　·　[贝叶斯更新](#node-bayes)　·　[条件概率](#node-conditional)　·　[朴素贝叶斯](#node-naive)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/bayes)　·　[贝叶斯更新](#node-bayes)　·　[条件概率](#node-conditional)　·　[朴素贝叶斯](#node-naive)
 
 <a id="lab-threshold"></a>
 
@@ -19233,7 +27220,7 @@ P(次品｜响铃) = 900 ÷ (900 + 450)
 
 **边界**　分数越高越可疑，达到阈值就拦下。真阳性和真阴性不计费。此处把同一批数据用于演示与比较，实际选阈值要用验证集，再在独立样本上验收。没有拦下任何货时精确率无定义。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/threshold)　·　[混淆矩阵与准确率](#node-confusion)　·　[精确率、召回率与 F1](#node-precision)　·　[阈值、ROC 与精确率召回曲线](#node-roc)　·　[选择性预测与风险覆盖曲线](#node-selective)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/threshold)　·　[混淆矩阵与准确率](#node-confusion)　·　[精确率、召回率与 F1](#node-precision)　·　[阈值、ROC 与精确率召回曲线](#node-roc)　·　[选择性预测与风险覆盖曲线](#node-selective)
 
 <a id="lab-loss"></a>
 
@@ -19265,7 +27252,7 @@ P(次品｜响铃) = 900 ÷ (900 + 450)
 
 **边界**　示意每步只有两个候选，按原文前缀计算，不让模型自己生成。底数取 2，故交叉熵以比特表示。困惑度相当于平均有效分支数，可以超过 2。比较前要统一分词、文本和计分范围。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/loss)　·　[信息熵](#node-entropy)　·　[交叉熵](#node-ce)　·　[困惑度](#node-ppl)　·　[最大似然估计](#node-mle)　·　[因果语言建模](#node-clm)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/loss)　·　[信息熵](#node-entropy)　·　[交叉熵](#node-ce)　·　[困惑度](#node-ppl)　·　[最大似然估计](#node-mle)　·　[因果语言建模](#node-clm)
 
 <a id="lab-gradient"></a>
 
@@ -19295,7 +27282,7 @@ w 下一步 = w − 学习率 × 2 × (w − 3)
 
 **边界**　这是无噪声的一元二次函数。在线图中的纵轴表示参数，范围随轨迹自动变化。真实网络的曲率因方向而异，不能照抄这里的学习率。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/gradient)　·　[导数与梯度](#node-gradient)　·　[随机梯度下降](#node-sgd)　·　[反向传播](#node-backprop)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/gradient)　·　[导数与梯度](#node-gradient)　·　[随机梯度下降](#node-sgd)　·　[反向传播](#node-backprop)
 
 <a id="lab-return"></a>
 
@@ -19325,7 +27312,7 @@ w 下一步 = w − 学习率 × 2 × (w − 3)
 
 **边界**　假设结果确定，途中不另给分，两种选择领到奖励便结束。若行动会影响后续机会，必须把余下价值也计算在内。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/return)　·　[奖励、折扣与回报](#node-return)　·　[状态价值与动作价值](#node-value)　·　[贝尔曼方程](#node-bellman)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/return)　·　[奖励、折扣与回报](#node-return)　·　[状态价值与动作价值](#node-value)　·　[贝尔曼方程](#node-bellman)
 
 <a id="lab-episode"></a>
 
@@ -19357,7 +27344,7 @@ w 下一步 = w − 学习率 × 2 × (w − 3)
 
 **边界**　这里计算一条转移的一步 TD 目标。仅有外部截断时用真实末帧估值，假定任务仍可继续。若时限本来就是任务规则的一部分，走到时限可算自然终止。两种情况重开时都要重置环境。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/episode)　·　[回合、终止与截断](#node-episode)　·　[时序差分学习](#node-td0)　·　[奖励、折扣与回报](#node-return)　·　[环境与观测接口](#node-environment)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/episode)　·　[回合、终止与截断](#node-episode)　·　[时序差分学习](#node-td0)　·　[奖励、折扣与回报](#node-return)　·　[环境与观测接口](#node-environment)
 
 <a id="lab-ppo"></a>
 
@@ -19387,7 +27374,7 @@ min(r × A, clip(r) × A) = min(-1.5, -1.2) = -1.5
 
 **边界**　展示一个已采样动作的 PPO-Clip 最大化目标。图中没有价值损失、熵奖励或其他动作的耦合。裁剪不会把真实概率强制改写到给定区间。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/ppo)　·　[近端策略优化](#node-ppo)　·　[基线与优势函数](#node-advantage)　·　[重要性采样](#node-importance)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/ppo)　·　[近端策略优化](#node-ppo)　·　[基线与优势函数](#node-advantage)　·　[重要性采样](#node-importance)
 
 <a id="lab-bpe"></a>
 
@@ -19419,7 +27406,7 @@ min(r × A, clip(r) × A) = min(-1.5, -1.2) = -1.5
 
 **边界**　教学模型从单个汉字起步，忽略特殊符号、字节编码与预切分。测试句只应用学好的合并顺序，不用测试句重新数频率。它不能预测特定厂商分词器的实际费用。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/bpe)　·　[字节对编码](#node-bpe)　·　[词元、词表与特殊符号](#node-token)　·　[WordPiece 子词词表](#node-wordpiece)　·　[Unigram 与 SentencePiece](#node-unigram)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/bpe)　·　[字节对编码](#node-bpe)　·　[词元、词表与特殊符号](#node-token)　·　[WordPiece 子词词表](#node-wordpiece)　·　[Unigram 与 SentencePiece](#node-unigram)
 
 <a id="lab-attention"></a>
 
@@ -19451,7 +27438,7 @@ Softmax([0, −∞]) → [1, 0]
 
 **边界**　这是一个头、一个查询、两个键和标量值的教学切片。输入是已经完成的点积，实际模型常有多个头、向量值、输出投影与残差。两项的权重只反映这一次读取。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/attention)　·　[查询、键和值](#node-qkv)　·　[缩放点积注意力](#node-attention)　·　[Softmax 与对数分数](#node-softmax)　·　[因果遮罩与填充遮罩](#node-mask)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/attention)　·　[查询、键和值](#node-qkv)　·　[缩放点积注意力](#node-attention)　·　[Softmax 与对数分数](#node-softmax)　·　[因果遮罩与填充遮罩](#node-mask)
 
 <a id="lab-compute"></a>
 
@@ -19483,7 +27470,7 @@ Softmax([0, −∞]) → [1, 0]
 
 **边界**　仅用稠密训练 6ND 粗估。B 是十亿，PFLOP/s 是每秒一千万亿次浮点运算。输入是整个集群的持续有效速度，未额外估算长序列、故障、优化器、采购或空闲开销。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/compute)　·　[稠密训练量的粗估](#node-flops)　·　[训练词元与轮次](#node-tokens)　·　[神经语言模型规模律](#node-scaling)　·　[计算最优训练](#node-chinchilla)　·　[训练与服务的联合预算](#node-inferenceopt)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/compute)　·　[稠密训练量的粗估](#node-flops)　·　[训练词元与轮次](#node-tokens)　·　[神经语言模型规模律](#node-scaling)　·　[计算最优训练](#node-chinchilla)　·　[训练与服务的联合预算](#node-inferenceopt)
 
 <a id="lab-moe"></a>
 
@@ -19515,7 +27502,7 @@ Softmax([0, −∞]) → [1, 0]
 
 **边界**　假设每个专家 0.5B 参数，按整网等效分组计算，没有另计路由、词嵌入与通信。给出的激活比例不是显存占用率，也不能直接换算成加速比。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/moe)　·　[混合专家](#node-moe)　·　[稀疏门控与 Top-k 路由](#node-router)　·　[专家并行与全互换](#node-ep)　·　[参数规模与模型宽深](#node-parameters)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/moe)　·　[混合专家](#node-moe)　·　[稀疏门控与 Top-k 路由](#node-router)　·　[专家并行与全互换](#node-ep)　·　[参数规模与模型宽深](#node-parameters)
 
 <a id="lab-kv"></a>
 
@@ -19547,7 +27534,7 @@ K 和 V × 层数 × 词元 × KV 头 × 头宽 × 字节 × 并发
 
 **边界**　按全层都保留完整历史、各请求等长、K 和 V 宽度相同估算。未计模型权重、页面碎片、共享前缀、量化尺度和临时缓冲。MLA、滑窗、混合层不能照搬同一公式。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/kv)　·　[键值缓存](#node-kv)　·　[多查询与分组查询](#node-gqa)　·　[分块精确注意力](#node-flash)　·　[多头潜在注意力](#node-mla)　·　[历史键值量化](#node-kivi)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/kv)　·　[键值缓存](#node-kv)　·　[多查询与分组查询](#node-gqa)　·　[分块精确注意力](#node-flash)　·　[多头潜在注意力](#node-mla)　·　[历史键值量化](#node-kivi)
 
 <a id="lab-dpo"></a>
 
@@ -19579,7 +27566,7 @@ K 和 V × 层数 × 词元 × KV 头 × 头宽 × 字节 × 并发
 
 **边界**　教学例子只有一对候选，剩余概率属于其他回答。此处用整段概率计算标准 DPO 损失，不做长度归一化。图中的相对胜率来自指定偏好模型，并非实测人类投票。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/dpo)　·　[直接偏好优化](#node-dpo)　·　[成对比较模型](#node-bt)　·　[有限差距的偏好优化](#node-ipo)　·　[参考策略与偏离代价](#node-klcontrol)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/dpo)　·　[直接偏好优化](#node-dpo)　·　[成对比较模型](#node-bt)　·　[有限差距的偏好优化](#node-ipo)　·　[参考策略与偏离代价](#node-klcontrol)
 
 <a id="lab-grpo"></a>
 
@@ -19609,7 +27596,7 @@ K 和 V × 层数 × 词元 × KV 头 × 头宽 × 字节 × 并发
 
 **边界**　这里只计算结果奖励版 GRPO 的组内优势。按总体标准差归一化，标准差为零时将相对优势置零。实际实现也会使用样本标准差、小常数或其他缩放，还要计算策略比与正则项。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/grpo)　·　[组相对策略优化](#node-grpo)　·　[去偏的组相对更新](#node-drgrpo)　·　[可验证奖励强化学习](#node-rlvr)　·　[序列级组策略优化](#node-gspo)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/grpo)　·　[组相对策略优化](#node-grpo)　·　[去偏的组相对更新](#node-drgrpo)　·　[可验证奖励强化学习](#node-rlvr)　·　[序列级组策略优化](#node-gspo)
 
 <a id="lab-lora"></a>
 
@@ -19641,7 +27628,7 @@ K 和 V × 层数 × 词元 × KV 头 × 头宽 × 字节 × 并发
 
 **边界**　只核算一层不带偏置的线性变换。基础权重仍要存放，梯度、优化器状态和激活另占空间。可训练参数降幅不能直接换算为总显存或耗时的降幅。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/lora)　·　[低秩适配](#node-lora)　·　[量化基座上的低秩适配](#node-qlora)　·　[幅度与方向分解](#node-dora)　·　[瓶颈适配器](#node-adapters)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/lora)　·　[低秩适配](#node-lora)　·　[量化基座上的低秩适配](#node-qlora)　·　[幅度与方向分解](#node-dora)　·　[瓶颈适配器](#node-adapters)
 
 <a id="lab-patches"></a>
 
@@ -19673,7 +27660,7 @@ K 和 V × 层数 × 词元 × KV 头 × 头宽 × 字节 × 并发
 
 **边界**　示意图只画第一帧，每边最多显示 16 格，实际格数列在下方。每个图块变成一个位置，不含额外词元、重叠、降采样、图块合并或时空压缩。配对数描述全注意力的一部分计算，不代表模型总开销或收费词元数。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/patches)　·　[视觉 Transformer](#node-vit)　·　[动态分辨率与多轴位置](#node-dynamicres)　·　[视频抽帧与时间定位](#node-videotime)　·　[缩放点积注意力](#node-attention)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/patches)　·　[视觉 Transformer](#node-vit)　·　[动态分辨率与多轴位置](#node-dynamicres)　·　[视频抽帧与时间定位](#node-videotime)　·　[缩放点积注意力](#node-attention)
 
 <a id="lab-sampling"></a>
 
@@ -19707,7 +27694,7 @@ Top-p 后　100% / 0% / 0% / 0%
 
 **边界**　采用固定顺序。先用正温度缩放对数概率，依次做 Top-k、Min-p，再在保留项中重新归一化后做 Top-p。始终留一项，最后再归一化。各类库的顺序可能不同。抽签位置只是一个固定随机数示例，不能当作实际天气概率。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/sampling)　·　[采样温度](#node-temperature)　·　[保留前 K 项](#node-topk)　·　[核采样](#node-topp)　·　[相对概率门槛](#node-minp)　·　[按概率抽样](#node-sample)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/sampling)　·　[采样温度](#node-temperature)　·　[保留前 K 项](#node-topk)　·　[核采样](#node-topp)　·　[相对概率门槛](#node-minp)　·　[按概率抽样](#node-sample)
 
 <a id="lab-quant"></a>
 
@@ -19741,7 +27728,7 @@ Top-p 后　100% / 0% / 0% / 0%
 
 **边界**　采用逐组、有符号、对称的均匀量化，用正负同样多的整数档位，保留零。绝对值恰好位于中点时向远离零的方向舍入。只演示数值重建，不模拟实际内核速度或模型质量。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/quant)　·　[仿射量化、尺度与零点](#node-quant)　·　[训练后量化与校准](#node-ptq)　·　[激活异常值与混合精度](#node-outlier)　·　[迁移量化难度](#node-smoothquant)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/quant)　·　[仿射量化、尺度与零点](#node-quant)　·　[训练后量化与校准](#node-ptq)　·　[激活异常值与混合精度](#node-outlier)　·　[迁移量化难度](#node-smoothquant)
 
 <a id="lab-rrf"></a>
 
@@ -19771,7 +27758,7 @@ Top-p 后　100% / 0% / 0% / 0%
 
 **边界**　只读每份榜单的前三项，未出现的文档贡献为零。把向量项乘以权重是这里的扩展，设为 1 时回到等权 RRF。数值是排序分，不能当作相关概率。并列按甲乙丙丁排列。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/rrf)　·　[混合检索与倒数排名融合](#node-rrf)　·　[词项相关性评分](#node-bm25)　·　[稠密段落检索](#node-dpr)　·　[交叉编码重排](#node-rerank)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/rrf)　·　[混合检索与倒数排名融合](#node-rrf)　·　[词项相关性评分](#node-bm25)　·　[稠密段落检索](#node-dpr)　·　[交叉编码重排](#node-rerank)
 
 <a id="lab-reliability"></a>
 
@@ -19803,7 +27790,7 @@ Top-p 后　100% / 0% / 0% / 0%
 
 **边界**　独立、同分布、相同难度的理想试验。横轴从 1 到 20 次，纵轴从 0 到 100%。候选里有正确答案不表示系统一定选中。图中已知单次概率，有限测试集可参照 pass@k 条目的组合数估计。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/reliability)　·　[至少一次成功](#node-passk)　·　[重复可靠性](#node-passall)　·　[可达范围与单次成功](#node-boundary)　·　[多次采样择优](#node-bestn)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/reliability)　·　[至少一次成功](#node-passk)　·　[重复可靠性](#node-passall)　·　[可达范围与单次成功](#node-boundary)　·　[多次采样择优](#node-bestn)
 
 <a id="lab-interval"></a>
 
@@ -19835,7 +27822,7 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 **边界**　每题独立、服从相同成功概率的二项模型。把目标正确率四舍五入成整数题数。若题目之间重复、分布变化或反复用本套题选模型，这个区间无法反映相应偏差。比较两套模型还应保留逐题配对结果。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/interval)　·　[置信区间与配对重采样](#node-interval)　·　[概率校准与可靠性图](#node-calibration)　·　[训练、验证与测试](#node-split)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/interval)　·　[置信区间与配对重采样](#node-interval)　·　[概率校准与可靠性图](#node-calibration)　·　[训练、验证与测试](#node-split)
 
 <a id="lab-cost"></a>
 
@@ -19867,7 +27854,437 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 **边界**　假设每次成功概率恒定、相互独立，复核总能识别错误且成功即停。最后仍未完成的任务也消耗预算。现实中的相关失败、漏判、排队、人工兜底和错误代价都应另计。
 
-[在线动手计算](https://binary-1024.github.io/agent-evolution/models/#lab/cost)　·　[每份合格结果的总成本](#node-cost)　·　[复核负担与净节省](#node-reviewtime)　·　[合成数据与反馈瓶颈](#node-feedbackloop)　·　[至少一次成功](#node-passk)　·　[训练与使用成本的联合前沿](#node-budgetcurve)
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/cost)　·　[每份合格结果的总成本](#node-cost)　·　[复核负担与净节省](#node-reviewtime)　·　[合成数据与反馈瓶颈](#node-feedbackloop)　·　[至少一次成功](#node-passk)　·　[训练与使用成本的联合前沿](#node-budgetcurve)
+
+<a id="lab-overlap-box"></a>
+
+### 偏五格算不算找对
+
+**同样偏移五个像素，为什么小物体更容易被判成定位错误？**
+
+蓝框代表目标位置，红框代表预测，两框边长相同。先把目标边长从 20 改到 10，再让偏移量逐渐追上边长。阴影面积表示两个框共同覆盖的位置。
+
+**初始条件**　目标边长 20 px　·　横向偏差 5 px　·　纵向偏差 0 px
+
+```text
+交并比 = 300 ÷ (2 × 20² − 300) ≈ 0.6
+```
+
+**初始结果**　相交面积 300　·　合并面积 500　·　交并比 60%
+
+**对照条件**　目标边长 10 px　·　横向偏差 5 px　·　纵向偏差 0 px
+
+```text
+交并比 = 50 ÷ (2 × 10² − 50) ≈ 0.3333
+```
+
+**对照结果**　相交面积 50　·　合并面积 150　·　交并比 33.33%
+
+> **对照解读**　大框共同覆盖 300 平方像素，交并比为 60%。边长减半以后，同样五个像素的偏移让重叠宽度只剩边长的一半，交并比降到三分之一。
+
+**边界**　连续平面坐标，不额外计入端点像素。这里只有一对方框，示例阈值取交并比至少 0.5。多目标评测还要看置信度、匹配顺序、漏检与不同阈值。
+
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/overlap-box)　·　[物体检测](#node-detect)　·　[场景中的对象与实例标注](#node-coco)　·　[实例分割与区域对齐](#node-maskrcnn)　·　[开放词汇检测与短语定位](#node-opendet)
+
+<a id="lab-stereo-depth"></a>
+
+### 两眼之间有多远
+
+**同样看错一个像素，远处物体的距离误差为什么更大？**
+
+先保持焦距与相机间距不变，减小同一点在左右图像上的水平位置差。距离随视差的倒数增长，少量像素误差会在远处放大。再试着增加两台相机的间距。
+
+**初始条件**　相机间距 12 cm　·　像素焦距 600 px　·　水平视差 36 px
+
+```text
+距离 = 600 × 0.12 ÷ 36 = 2 米
+```
+
+**初始结果**　估计距离 2 m　·　视差多一格 1.946 m　·　视差少一格 2.057 m
+
+**对照条件**　相机间距 12 cm　·　像素焦距 600 px　·　水平视差 12 px
+
+```text
+距离 = 600 × 0.12 ÷ 12 = 6 米
+```
+
+**对照结果**　估计距离 6 m　·　视差多一格 5.538 m　·　视差少一格 6.545 m
+
+> **对照解读**　视差 36 像素时距离为 2 米，少一格会高估约 5.71 厘米。视差缩到 12 像素时距离为 6 米，同样一格偏差就会高估约 54.55 厘米。
+
+**边界**　采用经过校正的平行针孔相机。距离沿光轴测量，焦距以像素给出。图中误差上下界只改变匹配位置一像素，不包括标定、畸变、遮挡或匹错物体。
+
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/stereo-depth)　·　[双目视差与三角测量](#node-stereo)　·　[极线约束与双视重建](#node-epipolar)　·　[针孔相机与投影](#node-pinhole)　·　[视觉伺服](#node-visualservo)
+
+<a id="lab-sample-event"></a>
+
+### 那一秒拍到了吗
+
+**一段短动作发生在两帧之间，增加总片长为什么没用？**
+
+红色带是一个短暂事件，竖线是固定间隔的采样。保持事件长度不变，滑动采样起点，用同一套模型也会得到不同证据。再缩短采样间隔，找到每次都能拍到的临界位置。
+
+**初始条件**　事件时长 150 ms　·　采样间隔 500 ms　·　采样相位 50%
+
+```text
+随机相位命中率 = min(1, 150 ÷ 500)
+```
+
+**初始结果**　这次拍到 0 帧　·　随机相位命中率 30%　·　随机相位漏拍率 70%
+
+**对照条件**　事件时长 150 ms　·　采样间隔 100 ms　·　采样相位 50%
+
+```text
+随机相位命中率 = min(1, 150 ÷ 100)
+```
+
+**对照结果**　这次拍到 1 帧　·　随机相位命中率 100%　·　随机相位漏拍率 0%
+
+> **对照解读**　事件只持续 150 毫秒。每隔 500 毫秒采样，随机相位下七成会错过。缩到 100 毫秒后，一定能取得至少一帧。当前相位下恰在右端点的一帧不算命中。
+
+**边界**　假设事件起点相对采样网格的相位均匀，观测瞬时完成，左端计入、右端不计。理论命中率是随机相位下至少取到一帧的概率，不能代表看懂了动作。
+
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/sample-event)　·　[视频抽帧与时间定位](#node-videotime)　·　[主动视频检索与复看](#node-agentvideo)　·　[快慢双速率网络](#node-slowfast)　·　[检测、关联与身份保持](#node-tracking)
+
+<a id="lab-filter-gain"></a>
+
+### 定位该信谁
+
+**轮子推算走了十米，相机说是十四米，机器人应该信哪边？**
+
+蓝条表示预测的权重，红条表示相机读数的权重。把相机测量的标准差从一米提高到四米，比较更新后的位置。再把两种标准差一起加倍，检查位置和剩余不确定性各自怎样变。
+
+**初始条件**　预测标准差 2 m　·　测量标准差 1 m　·　相机读数 14 m
+
+```text
+增益 = 2² ÷ (2² + 1²)
+位置 = 10 + 0.8 × (14 − 10)
+```
+
+**初始结果**　测量权重 80%　·　更新后位置 13.2 m　·　剩余标准差 0.894 m
+
+**对照条件**　预测标准差 2 m　·　测量标准差 4 m　·　相机读数 14 m
+
+```text
+增益 = 2² ÷ (2² + 4²)
+位置 = 10 + 0.2 × (14 − 10)
+```
+
+**对照结果**　测量权重 20%　·　更新后位置 10.8 m　·　剩余标准差 1.789 m
+
+> **对照解读**　相机标准差一米时，测量权重为八成，位置改到 13.2 米。标准差增至四米后，相机权重只剩两成，结果退回 10.8 米。两次读数本身并没有变。
+
+**边界**　这里只做一次一维线性高斯测量更新，假定两个误差独立、无系统偏差，观测与状态同单位。连续使用同一测量不会带来这些独立信息。
+
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/filter-gain)　·　[卡尔曼滤波](#node-kalman)　·　[同步定位与建图](#node-slam)　·　[协方差、相关与独立性](#node-covariance)　·　[视觉伺服](#node-visualservo)
+
+<a id="lab-servo"></a>
+
+### 夹爪为什么来回摆
+
+**每次都朝目标靠近，为什么最后反而离得更远？**
+
+从零开始靠近位置 10。每轮移动剩余距离的一定比例。比例小于一时逐步逼近，大于一时可能越过目标，恰好等于二时在两边等幅来回。继续增加比例，观察误差如何扩大。
+
+**初始条件**　每步修正比例 0.6　·　反馈轮数 8
+
+```text
+下一轮误差 = (1 − 0.6) × 本轮误差
+```
+
+**初始结果**　末次位置 9.993　·　最大过冲 0　·　末次绝对误差 0.0066
+
+**对照条件**　每步修正比例 1.6　·　反馈轮数 8
+
+```text
+下一轮误差 = (1 − 1.6) × 本轮误差
+```
+
+**对照结果**　末次位置 9.832　·　最大过冲 6　·　末次绝对误差 0.168
+
+> **对照解读**　修正比例 0.6 时，每轮留下四成误差。改到 1.6，第一步就越过目标六个单位，误差反复变号，每次还剩六成。两种方式都收敛，沿途却可能碰到不同的障碍。
+
+**边界**　这是一个无惯性、无延迟的一维离散比例控制示例。没有积分、微分、速度上限和碰撞约束。稳定区间只适用于这里的更新式，不能用来整定真实机械臂。
+
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/servo)　·　[负反馈与控制论](#node-feedback)　·　[比例、积分与微分控制](#node-pid)　·　[稳定性与李雅普诺夫函数](#node-stability)　·　[视觉伺服](#node-visualservo)
+
+<a id="lab-drift"></a>
+
+### 世界模型能想多远
+
+**每一步都只错两厘米，为什么十步后的误差不一定是二十厘米？**
+
+红线是一次预测到底的偏差，蓝线会定期回到真实观测。调整误差放大系数，比较每步都把旧误差放大、保留和缩小三种情况。试着增加重观测间隔，看看中途最大偏差怎样变化。
+
+**初始条件**　新增偏差 2 cm　·　旧误差倍率 1　·　每几步重观测 5
+
+```text
+新误差 = 1 × 旧误差 + 2 厘米
+```
+
+**初始结果**　全程推演末偏差 20 cm　·　重观测前最大值 10 cm　·　中途重观测 1 次
+
+**对照条件**　新增偏差 2 cm　·　旧误差倍率 1.2　·　每几步重观测 5
+
+```text
+新误差 = 1.2 × 旧误差 + 2 厘米
+```
+
+**对照结果**　全程推演末偏差 51.9 cm　·　重观测前最大值 14.9 cm　·　中途重观测 1 次
+
+> **对照解读**　旧误差不变，每步新增两厘米，十步正好二十厘米。每轮若再把旧误差放大两成，十步后偏差约 51.92 厘米。中途重新观测一次，把每段最大偏差压到约 14.88 厘米。
+
+**边界**　简化为单方向的确定性误差，假设新偏差始终同号，重观测能无代价地消除旧偏差。曲线记录每一步校正前的误差。真实误差有正有负，传感器本身也可能失准。
+
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/drift)　·　[世界模型](#node-world)　·　[概率动力学集成](#node-pets)　·　[短分支模型训练](#node-mbpo)　·　[模型预测控制](#node-mpc)
+
+<a id="lab-simpson"></a>
+
+### 分组都赢，总分却输了
+
+**两种难度里甲都更准，合起来怎么会是乙更准？**
+
+甲在简单题和难题上分别有 90% 和 60% 的通过率，乙对应为 80% 和 50%。两边最初拿到的难题比例不同。把两者的难题比例调成一样，再检查排名。
+
+**初始条件**　甲的难题占比 80%　·　乙的难题占比 20%
+
+```text
+甲 = 90% × 20% + 60% × 80%
+乙 = 80% × 80% + 50% × 20%
+```
+
+**初始结果**　甲的总通过率 66%　·　乙的总通过率 74%　·　各半时甲领先 10 个百分点
+
+**对照条件**　甲的难题占比 50%　·　乙的难题占比 50%
+
+```text
+甲 = 90% × 50% + 60% × 50%
+乙 = 80% × 50% + 50% × 50%
+```
+
+**对照结果**　甲的总通过率 75%　·　乙的总通过率 65%　·　各半时甲领先 10 个百分点
+
+> **对照解读**　原始总分里，甲为 66%，乙为 74%。改用相同的简单题和难题比例后，甲得 75%，乙得 65%。两组内部的成功率都没动，排名却翻了过来。
+
+**边界**　这里固定各组的条件成功率，只改变混合比例。标准化时假设两类任务各半。真实评估要先确定目标人群和分配机制，并检查是否还有未测的混杂因素。
+
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/simpson)　·　[辛普森悖论](#node-simpson)　·　[干预与后门调整](#node-do)　·　[分布漂移](#node-shift)　·　[机会均等与错误率](#node-equalopp)
+
+<a id="lab-trail"></a>
+
+### 蜂群多久能忘掉旧路
+
+**旧出口突然关闭，为什么保留太多经验会拖慢改道？**
+
+关闭旧路时，旧路标记为 12，新路为 1。每轮让两边旧标记按同一比例衰减，新路另加一份成功反馈。把蒸发率从 10% 调到 40%，比较旧路线索被超过的时间。
+
+**初始条件**　每轮蒸发比例 10%　·　每轮新路增量 1　·　经过轮次 5
+
+```text
+新路标记 = 上轮标记 × 90% + 1
+旧路标记 = 上轮标记 × 90%
+```
+
+**初始结果**　新路占比 39.8%　·　旧路占比 60.2%　·　新路首次过半 第 8 轮
+
+**对照条件**　每轮蒸发比例 40%　·　每轮新路增量 1　·　经过轮次 5
+
+```text
+新路标记 = 上轮标记 × 60% + 1
+旧路标记 = 上轮标记 × 60%
+```
+
+**对照结果**　新路占比 71.86%　·　旧路占比 28.14%　·　新路首次过半 第 4 轮
+
+> **对照解读**　原本有十二倍标记的旧路，在每轮蒸发一成时，要到第八轮才失去多数。蒸发四成时，第四轮就被超过。这个变化依赖每轮都能收到新路的有效反馈。
+
+**边界**　教学模型假定每轮总有探路者在新路成功一次，选择概率仅按标记比例计算。没有距离、拥堵、随机发现和最小探索率，因此只能解释记忆更新，不能外推真实蜂群效率。
+
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/trail)　·　[蚁群优化](#node-aco)　·　[群集运动与局部规则](#node-boids)　·　[粒子群优化](#node-pso)　·　[蜂群、交接与并行编排](#node-swarm)
+
+<a id="lab-weather"></a>
+
+### 预报太有把握了吗
+
+**两位预报员都猜对七天，为何一个人反而输给每天都报七成的人？**
+
+十天中有七天下雨。预报员每天给出同一个概率。先把预报从七成调到九成，二者按过半就报雨的规则都猜对七天。比较雨天和晴天各自贡献的平方误差。
+
+**初始条件**　每天报雨的概率 70%　·　十天中的雨天 7 天
+
+```text
+分数 = [7 × (1 − 0.7)² + 3 × 0.7²] ÷ 10
+```
+
+**初始结果**　按过半猜对 7 天　·　平均平方误差 0.21　·　最优固定误差 0.21
+
+**对照条件**　每天报雨的概率 90%　·　十天中的雨天 7 天
+
+```text
+分数 = [7 × (1 − 0.9)² + 3 × 0.9²] ÷ 10
+```
+
+**对照结果**　按过半猜对 7 天　·　平均平方误差 0.25　·　最优固定误差 0.21
+
+> **对照解读**　七成和九成都超过一半，每天都判为有雨，同样猜对七天。分数从 0.21 上升到 0.25，说明晴天出现时，过于笃定带来的损失超过了雨天少付的部分。
+
+**边界**　只考察二元事件，Brier 分数取十天的平均平方误差，越低越好。固定概率忽略了每天的差别。真实预报还应检查地区分布、区分能力与不同天气造成的实际损失。
+
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/weather)　·　[概率预报的平方误差](#node-brier)　·　[概率校准与可靠性图](#node-calibration)　·　[连续概率预报评分](#node-crps)　·　[概率天气与集合预报](#node-gencast)
+
+<a id="lab-search-width"></a>
+
+### 搜索为什么很快用完预算
+
+**每一步只多留一个候选，完整检查所有路径要多算多少？**
+
+令每个中间状态都能走到同样多的新状态，画出每深一层增加的数量。先把每层分支从三增到四，再多看两步，观察预算足以完成的最深层次。
+
+**初始条件**　每处可选动作 3　·　向前看几步 6　·　最多查多少状态 1,500
+
+```text
+总数 = 1 + 3 + 9 + 27 + 81 + 243 + 729
+```
+
+**初始结果**　末层路径数 729　·　总状态数 1,093　·　能完整查到 6 步
+
+**对照条件**　每处可选动作 4　·　向前看几步 6　·　最多查多少状态 1,500
+
+```text
+总数 = 1 + 4 + 16 + 64 + 256 + 1,024 + 4,096
+```
+
+**对照结果**　末层路径数 4,096　·　总状态数 5,461　·　能完整查到 5 步
+
+> **对照解读**　每处三选一，向前六步共有 1093 个状态，预算还够。改成四选一，总状态数增至 5461，在同样 1500 次检查里只能完整算完前五步。
+
+**边界**　假设一棵没有重复状态的完整树，根也算一次评估。只示意最朴素的逐层枚举。现实的图搜索会去重、剪枝或提前结束，每个状态的成本也不一样。
+
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/search-width)　·　[松弛问题与启发函数](#node-heuristic)　·　[A\* 启发式搜索](#node-astar)　·　[极小化极大与逆向归纳](#node-minimaxgame)　·　[α–β 剪枝](#node-alphabeta)　·　[蒙特卡洛树搜索](#node-mcts)
+
+<a id="lab-ctc-repeat"></a>
+
+### “好”和“好好”
+
+**三个时刻都听到了“好”，为什么转写结果可能只有一个字？**
+
+只有“好”和空白两种标签。先把连续的同一标签合并，再删掉空白。“好好好”得到“好”，“好·好”得到“好好”。让首尾两帧共享一个出字概率，只改中间一帧，看看哪些路径会合到同一条转写。
+
+**初始条件**　首尾各帧出字概率 80%　·　中间帧出字概率 90%
+
+```text
+P(好好) = 80% × 10% × 80% = 6.4%
+P(好) = 1 − P(空串) − P(好好)
+```
+
+**初始结果**　空串 0.4%　·　好 93.2%　·　好好 6.4%
+
+**对照条件**　首尾各帧出字概率 80%　·　中间帧出字概率 10%
+
+```text
+P(好好) = 80% × 90% × 80% = 57.6%
+P(好) = 1 − P(空串) − P(好好)
+```
+
+**对照结果**　空串 3.6%　·　好 38.8%　·　好好 57.6%
+
+> **对照解读**　中间一帧有九成机会出字时，六条路径合起来有 93.2% 的概率输出一个“好”。降到一成后，“好·好”这一条路径就占了 57.6%，两个“好”反而更有可能。
+
+**边界**　这是给定录音后的三帧 CTC 教学模型。每条路径的概率按各帧标签概率相乘。空白是对齐符号，未必对应声学静音。真实识别还有更多音节、时间步和解码选择。
+
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/ctc-repeat)　·　[连接时序分类](#node-ctc)　·　[端到端语音转写](#node-deepspeech)　·　[卷积增强的语音编码器](#node-conformer)
+
+<a id="lab-edit-mask"></a>
+
+### 只改伞面，怎样算对
+
+**一笔也没改，为什么整张图还能拿到九十分？**
+
+把一张照片简化成 200 格。其中 20 格伞面要染成黄色，其余 180 格应当保持原样。先试一次完全不动的编辑，再提高伞面命中数、加入几格误涂。把三项分数分开看。
+
+**初始条件**　改对的伞面 0 格　·　误涂的背景 0 格
+
+```text
+全图正确率 = (0 + 180 − 0) ÷ 200 = 90%
+```
+
+**初始结果**　全图正确 90%　·　伞面改对 0%　·　背景保留 100%
+
+**对照条件**　改对的伞面 18 格　·　误涂的背景 4 格
+
+```text
+全图正确率 = (18 + 180 − 4) ÷ 200 = 97%
+```
+
+**对照结果**　全图正确 97%　·　伞面改对 90%　·　背景保留 97.78%
+
+> **对照解读**　保持原图能拿到 90% 的全图分数，却没有完成任何改色。对照里改对 18 格、误涂 4 格，全图得 97%。若只查全图，无法确认其中有两格伞面仍是原色。
+
+**边界**　已知精确掩码，单格只有达标或不达标两种状态。色差、纹理和人的感知不会这么整齐。若改坏的是人脸或签名，一小格也可能无法接受。
+
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/edit-mask)　·　[按自然语言编辑图片](#node-instructpix)　·　[交叉注意力与提示编辑](#node-promptedit)　·　[感知距离](#node-lpips)　·　[可提示分割](#node-sam)
+
+<a id="lab-paired-images"></a>
+
+### 究竟是谁追谁
+
+**把两张图和两句说明交叉配对，能否查出模型只偏爱一句话？**
+
+甲图中猫追狗，乙图中狗追猫。句一是“猫追狗”，句二是“狗追猫”。模型给每对图文各打一个相似度分。先固定图片比较两句，再固定句子比较两图。试着只调高乙图和句二的匹配分。
+
+**初始条件**　甲图与句一 80　·　甲图与句二 60　·　乙图与句一 70　·　乙图与句二 50
+
+```text
+最小分差 = min(80, 50) − max(60, 70) = -20
+```
+
+**初始结果**　给图选句 1 / 2　·　给句选图 1 / 2　·　整组 未通过
+
+**对照条件**　甲图与句一 80　·　甲图与句二 60　·　乙图与句一 70　·　乙图与句二 90
+
+```text
+最小分差 = min(80, 90) − max(60, 70) = 10
+```
+
+**对照结果**　给图选句 2 / 2　·　给句选图 2 / 2　·　整组 通过
+
+> **对照解读**　初始时两张图都偏爱第一句，两句话也都偏爱甲图，两个方向各答对一半。把乙图与第二句的分数从 50 提到 90，正确项的最低分比错误项的最高分多 10，整组通过。
+
+**边界**　仿照双图双句组合测试，正确项必须严格高于同一行与同一列的错误项，平分不通过。四个数是教学设定，分数无需归一化。一组通过仍可能靠背景或构图猜对。
+
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/paired-images)　·　[双图双句组合测试](#node-winoground)　·　[视觉问答与成对换图](#node-vqa)　·　[可控场景与组合推理](#node-clevr)　·　[对比式图文预训练](#node-clip)
+
+<a id="lab-rule-chain"></a>
+
+### 缺一段记录，还能推出吗
+
+**一本只记直达线路的时刻表，怎样回答换乘后能否到达？**
+
+从 A 出发，时刻表依次记有 A 到 B、B 到 C，一直到 E 到 F 的单向线路。规则很简单，若已知能到某站，该站的直达终点也能到。每一轮只使用上一轮结束时已有的事实。抽走一条记录，再增加推理轮数。
+
+**初始条件**　推理轮数 5　·　抽走哪一段 不抽走
+
+```text
+能到 X 且有 X 到 Y 的车，则能到 Y。
+已证可达 = { A, B, C, D, E, F }
+```
+
+**初始结果**　新增可达站 5　·　最远可证 F　·　能到 F 吗 可证
+
+**对照条件**　推理轮数 5　·　抽走哪一段 第 3 段
+
+```text
+能到 X 且有 X 到 Y 的车，则能到 Y。
+已证可达 = { A, B, C }
+```
+
+**对照结果**　新增可达站 2　·　最远可证 C　·　能到 F 吗 未知
+
+> **对照解读**　五段齐全时，五轮能把可达性从 A 推到 F。拿掉第三段，能证明到达的只剩 A、B、C。再多跑几轮也补不回 C 到 D 的证据。
+
+**边界**　采用开放世界假设。表里没写的车次仍可能存在。程序只证明按这些记录能到哪里，不能由证明失败推出实际没有线路。没有考虑时刻、票价或换乘时间。
+
+[在线动手计算](https://binary-1024.github.io/agent-evolution/ai/#lab/rule-chain)　·　[霍恩规则与逻辑编程](#node-logicprogram)　·　[一阶逻辑与量词](#node-predicate)　·　[本体与开放世界假设](#node-ontology)
 
 <a id="lineage"></a>
 
@@ -19905,10 +28322,10 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2017 | [Transformer](https://binary-1024.github.io/agent-evolution/models/#lineage/architectures/transformer) | 编码器让源句各位置交流，解码器按可见前缀生成。两种信息通路出现在同一个模型里。 | [Transformer 架构](#node-transformer) | [160](#ref-transformer) |
-| 2018 | [BERT](https://binary-1024.github.io/agent-evolution/models/#lineage/architectures/bert) | 利用被遮住位置两侧的词推断原文，让上下文表示可以迁移到分类和问答。 | [双向掩码预训练](#node-bert) | [023](#ref-bert) |
-| 2019 | [RoBERTa](https://binary-1024.github.io/agent-evolution/models/#lineage/architectures/roberta) | 重做数据量、掩蔽策略和训练时长等选择，检验既有架构还能改进多少。 | [RoBERTa 的训练复查](#node-roberta) | [282](#ref-roberta) |
-| 2020 | [ELECTRA](https://binary-1024.github.io/agent-evolution/models/#lineage/architectures/electra) | 用另一个网络替换一部分词，让判别器在每个位置判断是否被动过。 | [替换词元检测](#node-electra) | [286](#ref-electra) |
+| 2017 | [Transformer](https://binary-1024.github.io/agent-evolution/ai/#lineage/architectures/transformer) | 编码器让源句各位置交流，解码器按可见前缀生成。两种信息通路出现在同一个模型里。 | [Transformer 架构](#node-transformer) | [160](#ref-transformer) |
+| 2018 | [BERT](https://binary-1024.github.io/agent-evolution/ai/#lineage/architectures/bert) | 利用被遮住位置两侧的词推断原文，让上下文表示可以迁移到分类和问答。 | [双向掩码预训练](#node-bert) | [023](#ref-bert) |
+| 2019 | [RoBERTa](https://binary-1024.github.io/agent-evolution/ai/#lineage/architectures/roberta) | 重做数据量、掩蔽策略和训练时长等选择，检验既有架构还能改进多少。 | [RoBERTa 的训练复查](#node-roberta) | [282](#ref-roberta) |
+| 2020 | [ELECTRA](https://binary-1024.github.io/agent-evolution/ai/#lineage/architectures/electra) | 用另一个网络替换一部分词，让判别器在每个位置判断是否被动过。 | [替换词元检测](#node-electra) | [286](#ref-electra) |
 
 <a id="lane-text2text"></a>
 
@@ -19918,10 +28335,10 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2019 | [BART](https://binary-1024.github.io/agent-evolution/models/#lineage/architectures/bart) | 先打乱或删除文本，再让完整的编码器和自回归解码器一起恢复原文。 | [去噪序列到序列](#node-bart) | [284](#ref-bart) |
-| 2019 | [T5](https://binary-1024.github.io/agent-evolution/models/#lineage/architectures/t5) | 从预训练到下游任务都用文字作为输入输出，方便在相近接口下改动训练条件。 | [文本到文本与片段破坏](#node-t5) | [285](#ref-t5) |
-| 2021 | [FLAN](https://binary-1024.github.io/agent-evolution/models/#lineage/architectures/flan) | 把多个任务写成自然语言指令，检查模型能否按未见过的要求完成另一种任务。 | [多任务指令微调](#node-flan) | [401](#ref-flan) |
-| 2022 | [UL2](https://binary-1024.github.io/agent-evolution/models/#lineage/architectures/ul2) | 让同一模型练习不同跨度、不同可见范围的去噪题，比较多种生成方式能否共存。 | [混合去噪目标](#node-ul2) | [293](#ref-ul2) |
+| 2019 | [BART](https://binary-1024.github.io/agent-evolution/ai/#lineage/architectures/bart) | 先打乱或删除文本，再让完整的编码器和自回归解码器一起恢复原文。 | [去噪序列到序列](#node-bart) | [284](#ref-bart) |
+| 2019 | [T5](https://binary-1024.github.io/agent-evolution/ai/#lineage/architectures/t5) | 从预训练到下游任务都用文字作为输入输出，方便在相近接口下改动训练条件。 | [文本到文本与片段破坏](#node-t5) | [285](#ref-t5) |
+| 2021 | [FLAN](https://binary-1024.github.io/agent-evolution/ai/#lineage/architectures/flan) | 把多个任务写成自然语言指令，检查模型能否按未见过的要求完成另一种任务。 | [多任务指令微调](#node-flan) | [401](#ref-flan) |
+| 2022 | [UL2](https://binary-1024.github.io/agent-evolution/ai/#lineage/architectures/ul2) | 让同一模型练习不同跨度、不同可见范围的去噪题，比较多种生成方式能否共存。 | [混合去噪目标](#node-ul2) | [293](#ref-ul2) |
 
 <a id="lane-state"></a>
 
@@ -19931,12 +28348,12 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2021 | [S4](https://binary-1024.github.io/agent-evolution/models/#lineage/architectures/s4) | 用结构化的状态空间更新表示长序列，使训练时能利用卷积形式。 | [状态空间模型与 S4](#node-ssm) | [298](#ref-s4) |
-| 2023 | [RWKV](https://binary-1024.github.io/agent-evolution/models/#lineage/architectures/rwkv) | 训练可并行，生成时递推一组状态，比较两种执行方式怎样共享同一套参数。 | [循环式加权读写](#node-rwkv) | [301](#ref-rwkv) |
-| 2023 | [Mamba](https://binary-1024.github.io/agent-evolution/models/#lineage/architectures/mamba) | 让输入决定哪些内容进入状态、哪些内容衰减，给递推加入选择性。 | [选择性状态空间](#node-mamba) | [299](#ref-mamba) |
-| 2024 | [Mamba-2](https://binary-1024.github.io/agent-evolution/models/#lineage/architectures/mamba2) | 利用状态空间模型与结构化注意力的联系，把序列计算重排成适合矩阵乘法的块。 | [状态空间对偶](#node-ssd) | [300](#ref-mamba2) |
-| 2024 | [Jamba](https://binary-1024.github.io/agent-evolution/models/#lineage/architectures/hybrid) | 混排注意力层和 Mamba 层，让不同层以不同方式保存信息。 | [混合序列架构](#node-hybrid) | [307](#ref-hybrid) |
-| 2025 | [RWKV-7](https://binary-1024.github.io/agent-evolution/models/#lineage/architectures/rwkv7) | 扩展动态状态更新，观察有限状态怎样随输入改写。 | [循环式加权读写](#node-rwkv) | [302](#ref-rwkv7) |
+| 2021 | [S4](https://binary-1024.github.io/agent-evolution/ai/#lineage/architectures/s4) | 用结构化的状态空间更新表示长序列，使训练时能利用卷积形式。 | [状态空间模型与 S4](#node-ssm) | [298](#ref-s4) |
+| 2023 | [RWKV](https://binary-1024.github.io/agent-evolution/ai/#lineage/architectures/rwkv) | 训练可并行，生成时递推一组状态，比较两种执行方式怎样共享同一套参数。 | [循环式加权读写](#node-rwkv) | [301](#ref-rwkv) |
+| 2023 | [Mamba](https://binary-1024.github.io/agent-evolution/ai/#lineage/architectures/mamba) | 让输入决定哪些内容进入状态、哪些内容衰减，给递推加入选择性。 | [选择性状态空间](#node-mamba) | [299](#ref-mamba) |
+| 2024 | [Mamba-2](https://binary-1024.github.io/agent-evolution/ai/#lineage/architectures/mamba2) | 利用状态空间模型与结构化注意力的联系，把序列计算重排成适合矩阵乘法的块。 | [状态空间对偶](#node-ssd) | [300](#ref-mamba2) |
+| 2024 | [Jamba](https://binary-1024.github.io/agent-evolution/ai/#lineage/architectures/hybrid) | 混排注意力层和 Mamba 层，让不同层以不同方式保存信息。 | [混合序列架构](#node-hybrid) | [307](#ref-hybrid) |
+| 2025 | [RWKV-7](https://binary-1024.github.io/agent-evolution/ai/#lineage/architectures/rwkv7) | 扩展动态状态更新，观察有限状态怎样随输入改写。 | [循环式加权读写](#node-rwkv) | [302](#ref-rwkv7) |
 
 <a id="lane-diffusion"></a>
 
@@ -19946,9 +28363,9 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2024 | [MDLM](https://binary-1024.github.io/agent-evolution/models/#lineage/architectures/maskedsd) | 研究掩码扩散的训练与采样，让遮住多少、何时恢复成为可调条件。 | [掩码扩散语言模型](#node-llada) | [313](#ref-maskedsd) |
-| 2025 | [LLaDA](https://binary-1024.github.io/agent-evolution/models/#lineage/architectures/llada) | 用大规模掩码扩散做预训练和指令微调，按置信程度分轮决定输出位置。 | [掩码扩散语言模型](#node-llada) | [312](#ref-llada) |
-| 2026 | [DiffusionGemma](https://binary-1024.github.io/agent-evolution/models/#lineage/architectures/diffgem) | 把文本切成依次处理的块，在块内并行细化。块间依赖与块内修订可以分开计时。 | [分块文本扩散](#node-diffgem) | [314](#ref-diffgem) |
+| 2024 | [MDLM](https://binary-1024.github.io/agent-evolution/ai/#lineage/architectures/maskedsd) | 研究掩码扩散的训练与采样，让遮住多少、何时恢复成为可调条件。 | [掩码扩散语言模型](#node-llada) | [313](#ref-maskedsd) |
+| 2025 | [LLaDA](https://binary-1024.github.io/agent-evolution/ai/#lineage/architectures/llada) | 用大规模掩码扩散做预训练和指令微调，按置信程度分轮决定输出位置。 | [掩码扩散语言模型](#node-llada) | [312](#ref-llada) |
+| 2026 | [DiffusionGemma](https://binary-1024.github.io/agent-evolution/ai/#lineage/architectures/diffgem) | 把文本切成依次处理的块，在块内并行细化。块间依赖与块内修订可以分开计时。 | [分块文本扩散](#node-diffgem) | [314](#ref-diffgem) |
 
 [返回模型谱系](#lineage)　·　[返回总目录](#contents)
 
@@ -19980,9 +28397,9 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2021 | [GPT-J](https://binary-1024.github.io/agent-evolution/models/#lineage/research/gptjactual) | 公开一套可本地运行的自回归权重，便于读取激活并尝试自己的下游适配。 | [从 GPT-J 到 GPT-NeoX](#node-neox) | [742](#ref-gptjactual) |
-| 2022 | [GPT-NeoX](https://binary-1024.github.io/agent-evolution/models/#lineage/research/gptn) | 把二百亿参数训练与实现细节写入同一份报告，为检查分布式训练提供实例。 | [从 GPT-J 到 GPT-NeoX](#node-neox) | [743](#ref-gptn) |
-| 2023 | [Pythia](https://binary-1024.github.io/agent-evolution/models/#lineage/research/pythia) | 在多个尺寸上保存密集的训练快照，能按读过的词元数并排比较。 | [从 GPT-J 到 GPT-NeoX](#node-neox) | [342](#ref-pythia) |
+| 2021 | [GPT-J](https://binary-1024.github.io/agent-evolution/ai/#lineage/research/gptjactual) | 公开一套可本地运行的自回归权重，便于读取激活并尝试自己的下游适配。 | [从 GPT-J 到 GPT-NeoX](#node-neox) | [742](#ref-gptjactual) |
+| 2022 | [GPT-NeoX](https://binary-1024.github.io/agent-evolution/ai/#lineage/research/gptn) | 把二百亿参数训练与实现细节写入同一份报告，为检查分布式训练提供实例。 | [从 GPT-J 到 GPT-NeoX](#node-neox) | [743](#ref-gptn) |
+| 2023 | [Pythia](https://binary-1024.github.io/agent-evolution/ai/#lineage/research/pythia) | 在多个尺寸上保存密集的训练快照，能按读过的词元数并排比较。 | [从 GPT-J 到 GPT-NeoX](#node-neox) | [342](#ref-pythia) |
 
 <a id="lane-openrecipes"></a>
 
@@ -19992,9 +28409,9 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2022 | [OPT](https://binary-1024.github.io/agent-evolution/models/#lineage/research/optmeta) | 把不同模型尺寸和大规模训练记录一起公开，保留发生故障和恢复的线索。 | [公开训练日志与多尺寸基座](#node-opt) | [744](#ref-optmeta) |
-| 2022 | [BLOOM](https://binary-1024.github.io/agent-evolution/models/#lineage/research/bloom) | 围绕多语种资料组织跨机构训练，可沿 ROOTS 语料追问某种语言的覆盖情况。 | [多语协作训练](#node-bloom) | [745](#ref-bloom) |
-| 2023 | [Falcon](https://binary-1024.github.io/agent-evolution/models/#lineage/research/falcon) | 比较以清理后的网络数据为主的训练路线，把网页提取和去重放到台前。 | [网络语料与 Falcon](#node-falcon) | [746](#ref-falcon) |
+| 2022 | [OPT](https://binary-1024.github.io/agent-evolution/ai/#lineage/research/optmeta) | 把不同模型尺寸和大规模训练记录一起公开，保留发生故障和恢复的线索。 | [公开训练日志与多尺寸基座](#node-opt) | [744](#ref-optmeta) |
+| 2022 | [BLOOM](https://binary-1024.github.io/agent-evolution/ai/#lineage/research/bloom) | 围绕多语种资料组织跨机构训练，可沿 ROOTS 语料追问某种语言的覆盖情况。 | [多语协作训练](#node-bloom) | [745](#ref-bloom) |
+| 2023 | [Falcon](https://binary-1024.github.io/agent-evolution/ai/#lineage/research/falcon) | 比较以清理后的网络数据为主的训练路线，把网页提取和去重放到台前。 | [网络语料与 Falcon](#node-falcon) | [746](#ref-falcon) |
 
 <a id="lane-olmo"></a>
 
@@ -20004,9 +28421,9 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2024 | [OLMo](https://binary-1024.github.io/agent-evolution/models/#lineage/research/olm) | 把数据、配置、训练实现和权重一起作为研究对象。 | [开放训练全流程](#node-olmo) | [747](#ref-olm) |
-| 2025 | [OLMo 2](https://binary-1024.github.io/agent-evolution/models/#lineage/research/olmo2) | 记录基座分阶段训练与后训练过程，方便追查新版本在哪个步骤改变。 | [开放训练全流程](#node-olmo) | [748](#ref-olmo2) |
-| 2025 | [Olmo 3](https://binary-1024.github.io/agent-evolution/models/#lineage/research/olmo3) | 继续公开从基座到多种后训练变体的中间材料，便于比较训练路径。 | [开放训练全流程](#node-olmo) | [326](#ref-olmo3) |
+| 2024 | [OLMo](https://binary-1024.github.io/agent-evolution/ai/#lineage/research/olm) | 把数据、配置、训练实现和权重一起作为研究对象。 | [开放训练全流程](#node-olmo) | [747](#ref-olm) |
+| 2025 | [OLMo 2](https://binary-1024.github.io/agent-evolution/ai/#lineage/research/olmo2) | 记录基座分阶段训练与后训练过程，方便追查新版本在哪个步骤改变。 | [开放训练全流程](#node-olmo) | [748](#ref-olmo2) |
+| 2025 | [Olmo 3](https://binary-1024.github.io/agent-evolution/ai/#lineage/research/olmo3) | 继续公开从基座到多种后训练变体的中间材料，便于比较训练路径。 | [开放训练全流程](#node-olmo) | [326](#ref-olmo3) |
 
 <a id="lane-small"></a>
 
@@ -20016,11 +28433,11 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2023 | [Phi-1](https://binary-1024.github.io/agent-evolution/models/#lineage/research/phi) | 在代码学习中试验教材式语料，突出练习的组织方式。 | [教材式数据与紧凑模型](#node-phi) | [327](#ref-phi) |
-| 2024 | [Phi-3](https://binary-1024.github.io/agent-evolution/models/#lineage/research/phi3) | 把紧凑语言模型与本地运行联系起来，报告数据筛选和训练取舍。 | [教材式数据与紧凑模型](#node-phi) | [758](#ref-phi3) |
-| 2024 | [Phi-4](https://binary-1024.github.io/agent-evolution/models/#lineage/research/phi4) | 进一步讨论合成样本、课程安排与推理能力之间的关系。 | [教材式数据与紧凑模型](#node-phi) | [759](#ref-phi4) |
-| 2025 | [SmolLM2](https://binary-1024.github.io/agent-evolution/models/#lineage/research/smollm) | 沿着小规模模型的语料组成与训练阶段，检查有限参数如何利用大量数据。 | [小模型的训练配方](#node-smol) | [760](#ref-smollm) |
-| 2025 | [SmolLM3](https://binary-1024.github.io/agent-evolution/models/#lineage/research/smol3) | 把多语、长窗口和推理模式纳入小型语言模型的训练与评测。 | [小模型的训练配方](#node-smol) | [761](#ref-smol3) |
+| 2023 | [Phi-1](https://binary-1024.github.io/agent-evolution/ai/#lineage/research/phi) | 在代码学习中试验教材式语料，突出练习的组织方式。 | [教材式数据与紧凑模型](#node-phi) | [327](#ref-phi) |
+| 2024 | [Phi-3](https://binary-1024.github.io/agent-evolution/ai/#lineage/research/phi3) | 把紧凑语言模型与本地运行联系起来，报告数据筛选和训练取舍。 | [教材式数据与紧凑模型](#node-phi) | [758](#ref-phi3) |
+| 2024 | [Phi-4](https://binary-1024.github.io/agent-evolution/ai/#lineage/research/phi4) | 进一步讨论合成样本、课程安排与推理能力之间的关系。 | [教材式数据与紧凑模型](#node-phi) | [759](#ref-phi4) |
+| 2025 | [SmolLM2](https://binary-1024.github.io/agent-evolution/ai/#lineage/research/smollm) | 沿着小规模模型的语料组成与训练阶段，检查有限参数如何利用大量数据。 | [小模型的训练配方](#node-smol) | [760](#ref-smollm) |
+| 2025 | [SmolLM3](https://binary-1024.github.io/agent-evolution/ai/#lineage/research/smol3) | 把多语、长窗口和推理模式纳入小型语言模型的训练与评测。 | [小模型的训练配方](#node-smol) | [761](#ref-smol3) |
 
 [返回模型谱系](#lineage)　·　[返回总目录](#contents)
 
@@ -20052,10 +28469,10 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2023 | [LLaMA](https://binary-1024.github.io/agent-evolution/models/#lineage/available/llama) | 在更长的数据训练预算下探索中小型稠密基座，兼顾多次推理的成本。 | [从 LLaMA 到 Llama 2](#node-llama) | [097](#ref-llama) |
-| 2023 | [Llama 2](https://binary-1024.github.io/agent-evolution/models/#lineage/available/llama2) | 将基座和对话适配版分别说明，方便拆开知识获取与交互方式。 | [从 LLaMA 到 Llama 2](#node-llama) | [749](#ref-llama2) |
-| 2024 | [Llama 3](https://binary-1024.github.io/agent-evolution/models/#lineage/available/llama3) | 技术报告涵盖最大 405B 的稠密模型，可用作全参数计算的对照。 | [稠密大模型到原生多模态专家](#node-llama34) | [750](#ref-llama3) |
-| 2025 | [Llama 4](https://binary-1024.github.io/agent-evolution/models/#lineage/available/llama4) | Scout、Maverick 采用专家架构与原生多模态，17B 指每词元激活量。 | [稠密大模型到原生多模态专家](#node-llama34) | [751](#ref-llama4) |
+| 2023 | [LLaMA](https://binary-1024.github.io/agent-evolution/ai/#lineage/available/llama) | 在更长的数据训练预算下探索中小型稠密基座，兼顾多次推理的成本。 | [从 LLaMA 到 Llama 2](#node-llama) | [097](#ref-llama) |
+| 2023 | [Llama 2](https://binary-1024.github.io/agent-evolution/ai/#lineage/available/llama2) | 将基座和对话适配版分别说明，方便拆开知识获取与交互方式。 | [从 LLaMA 到 Llama 2](#node-llama) | [749](#ref-llama2) |
+| 2024 | [Llama 3](https://binary-1024.github.io/agent-evolution/ai/#lineage/available/llama3) | 技术报告涵盖最大 405B 的稠密模型，可用作全参数计算的对照。 | [稠密大模型到原生多模态专家](#node-llama34) | [750](#ref-llama3) |
+| 2025 | [Llama 4](https://binary-1024.github.io/agent-evolution/ai/#lineage/available/llama4) | Scout、Maverick 采用专家架构与原生多模态，17B 指每词元激活量。 | [稠密大模型到原生多模态专家](#node-llama34) | [751](#ref-llama4) |
 
 <a id="lane-mistral-series"></a>
 
@@ -20065,10 +28482,10 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2023 | [Mistral 7B](https://binary-1024.github.io/agent-evolution/models/#lineage/available/mistral) | 结合分组查询与滑动窗口，控制长序列中的读取成本。 | [滑窗、混合专家与多模态](#node-mistral) | [383](#ref-mistral) |
-| 2024 | [Mixtral](https://binary-1024.github.io/agent-evolution/models/#lineage/available/mixtral) | 把前馈层分成多名专家，让每个词元只选择其中一部分。 | [滑窗、混合专家与多模态](#node-mistral) | [369](#ref-mixtral) |
-| 2025 | [Mistral Large 3](https://binary-1024.github.io/agent-evolution/models/#lineage/available/mistral3) | 所引指令模型以 675B 总量与 41B 激活量标注，另有视觉输入。 | [滑窗、混合专家与多模态](#node-mistral) | [752](#ref-mistral3) |
-| 2026 | [Mistral Large 4](https://binary-1024.github.io/agent-evolution/models/#lineage/available/mistral4) | 所引规格列出 1T 总量与 52B 激活量，换算部署开销还要看权重格式与并发。 | [滑窗、混合专家与多模态](#node-mistral) | [753](#ref-mistral4) |
+| 2023 | [Mistral 7B](https://binary-1024.github.io/agent-evolution/ai/#lineage/available/mistral) | 结合分组查询与滑动窗口，控制长序列中的读取成本。 | [滑窗、混合专家与多模态](#node-mistral) | [383](#ref-mistral) |
+| 2024 | [Mixtral](https://binary-1024.github.io/agent-evolution/ai/#lineage/available/mixtral) | 把前馈层分成多名专家，让每个词元只选择其中一部分。 | [滑窗、混合专家与多模态](#node-mistral) | [369](#ref-mixtral) |
+| 2025 | [Mistral Large 3](https://binary-1024.github.io/agent-evolution/ai/#lineage/available/mistral3) | 所引指令模型以 675B 总量与 41B 激活量标注，另有视觉输入。 | [滑窗、混合专家与多模态](#node-mistral) | [752](#ref-mistral3) |
+| 2026 | [Mistral Large 4](https://binary-1024.github.io/agent-evolution/ai/#lineage/available/mistral4) | 所引规格列出 1T 总量与 52B 激活量，换算部署开销还要看权重格式与并发。 | [滑窗、混合专家与多模态](#node-mistral) | [753](#ref-mistral4) |
 
 <a id="lane-gemma-series"></a>
 
@@ -20078,11 +28495,11 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2024 | [Gemma](https://binary-1024.github.io/agent-evolution/models/#lineage/available/gemma) | 给出可下载的基座和指令权重，便于在自选运行环境中比较。 | [研究成果到设备规格](#node-gemma) | [754](#ref-gemma) |
-| 2024 | [Gemma 2](https://binary-1024.github.io/agent-evolution/models/#lineage/available/gemma2) | 在可用尺寸上探索蒸馏与局部、全局注意力的安排。 | [研究成果到设备规格](#node-gemma) | [755](#ref-gemma2) |
-| 2025 | [Gemma 3](https://binary-1024.github.io/agent-evolution/models/#lineage/available/gemma3) | 在部分尺寸中引入视觉输入，选型时要再确认具体规格。 | [研究成果到设备规格](#node-gemma) | [756](#ref-gemma3) |
-| 2026 | [Gemma 4](https://binary-1024.github.io/agent-evolution/models/#lineage/available/gemma4) | 系列包含不同容量和运行需求，先查目标设备对应的版本。 | [研究成果到设备规格](#node-gemma) | [757](#ref-gemma4) |
-| 2026 | [Gemma 4 12B](https://binary-1024.github.io/agent-evolution/models/#lineage/available/gl12) | 这份模型卡说明如何直接接入多模态信息，提醒读者逐型号核对编码方式。 | [无独立编码器的多模态输入](#node-earlyfusion) | [483](#ref-gl12) |
+| 2024 | [Gemma](https://binary-1024.github.io/agent-evolution/ai/#lineage/available/gemma) | 给出可下载的基座和指令权重，便于在自选运行环境中比较。 | [研究成果到设备规格](#node-gemma) | [754](#ref-gemma) |
+| 2024 | [Gemma 2](https://binary-1024.github.io/agent-evolution/ai/#lineage/available/gemma2) | 在可用尺寸上探索蒸馏与局部、全局注意力的安排。 | [研究成果到设备规格](#node-gemma) | [755](#ref-gemma2) |
+| 2025 | [Gemma 3](https://binary-1024.github.io/agent-evolution/ai/#lineage/available/gemma3) | 在部分尺寸中引入视觉输入，选型时要再确认具体规格。 | [研究成果到设备规格](#node-gemma) | [756](#ref-gemma3) |
+| 2026 | [Gemma 4](https://binary-1024.github.io/agent-evolution/ai/#lineage/available/gemma4) | 系列包含不同容量和运行需求，先查目标设备对应的版本。 | [研究成果到设备规格](#node-gemma) | [757](#ref-gemma4) |
+| 2026 | [Gemma 4 12B](https://binary-1024.github.io/agent-evolution/ai/#lineage/available/gl12) | 这份模型卡说明如何直接接入多模态信息，提醒读者逐型号核对编码方式。 | [无独立编码器的多模态输入](#node-earlyfusion) | [483](#ref-gl12) |
 
 <a id="lane-infrastructure"></a>
 
@@ -20092,11 +28509,11 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2025 | [gpt-oss](https://binary-1024.github.io/agent-evolution/models/#lineage/available/oss) | 需要正确解释消息角色和输出通道，才能把可运行的权重接入对话或工具。 | [开放推理权重与消息格式](#node-gptoss) | [762](#ref-oss) |
-| 2025 | [Nemotron Nano](https://binary-1024.github.io/agent-evolution/models/#lineage/available/nemnano) | 从状态空间、注意力与专家层的组合估算不同层的缓存。 | [混合状态与潜在专家](#node-nemotron) | [764](#ref-nemnano) |
-| 2025 | [Command A](https://binary-1024.github.io/agent-evolution/models/#lineage/available/coherecommand) | 围绕企业检索、多语与工具任务，比较给定硬件下的服务能力。 | [企业检索与可私有部署的基座](#node-command) | [766](#ref-coherecommand) |
-| 2026 | [Nemotron Super](https://binary-1024.github.io/agent-evolution/models/#lineage/available/nemotron3) | 核对混合主干及潜在专家的投影维度，区分总量和每步实际计算。 | [混合状态与潜在专家](#node-nemotron) | [765](#ref-nemotron3) |
-| 2026 | [Command A+](https://binary-1024.github.io/agent-evolution/models/#lineage/available/cohere2026) | 从企业检索场景检查输出是否引用了用户真正有权访问的依据。 | [企业检索与可私有部署的基座](#node-command) | [767](#ref-cohere2026) |
+| 2025 | [gpt-oss](https://binary-1024.github.io/agent-evolution/ai/#lineage/available/oss) | 需要正确解释消息角色和输出通道，才能把可运行的权重接入对话或工具。 | [开放推理权重与消息格式](#node-gptoss) | [762](#ref-oss) |
+| 2025 | [Nemotron Nano](https://binary-1024.github.io/agent-evolution/ai/#lineage/available/nemnano) | 从状态空间、注意力与专家层的组合估算不同层的缓存。 | [混合状态与潜在专家](#node-nemotron) | [764](#ref-nemnano) |
+| 2025 | [Command A](https://binary-1024.github.io/agent-evolution/ai/#lineage/available/coherecommand) | 围绕企业检索、多语与工具任务，比较给定硬件下的服务能力。 | [企业检索与可私有部署的基座](#node-command) | [766](#ref-coherecommand) |
+| 2026 | [Nemotron Super](https://binary-1024.github.io/agent-evolution/ai/#lineage/available/nemotron3) | 核对混合主干及潜在专家的投影维度，区分总量和每步实际计算。 | [混合状态与潜在专家](#node-nemotron) | [765](#ref-nemotron3) |
+| 2026 | [Command A+](https://binary-1024.github.io/agent-evolution/ai/#lineage/available/cohere2026) | 从企业检索场景检查输出是否引用了用户真正有权访问的依据。 | [企业检索与可私有部署的基座](#node-command) | [767](#ref-cohere2026) |
 
 [返回模型谱系](#lineage)　·　[返回总目录](#contents)
 
@@ -20128,14 +28545,14 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2023 | [Qwen](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/qwen1) | 以通用语言基座为起点，观察中文、英文和代码数据怎样放进同一个训练目标。 | [千问的多任务分化](#node-qwen) | [777](#ref-qwen1) |
-| 2024 | [Qwen2](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/qwen2) | 扩展多语种和多种规模，在一个系列内比较稠密与专家模型。 | [千问的多任务分化](#node-qwen) | [778](#ref-qwen2) |
-| 2024 | [Qwen2.5](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/qwen25) | 技术报告进一步讨论训练数据和指令能力，并列出面向代码、数学的分支。 | [千问的多任务分化](#node-qwen) | [779](#ref-qwen25) |
-| 2025 | [Qwen3](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/qwen3) | 把思考和快速回答放进同一条训练路线，模型家族兼有稠密和专家版本。 | [千问的多任务分化](#node-qwen) | [780](#ref-qwen3) |
-| 2025 | [Qwen3-Next](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/qnext) | 在混合主干中安排门控增量网络与门控注意力，改变历史信息的保存方式。 | [从 Qwen3-Next 到 Qwen4](#node-qnext) | [781](#ref-qnext) |
-| 2026 | [Qwen3.5](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/q35) | 所引 397B-A17B 规格把三层线性更新与一层注意力组成重复单元。 | [从 Qwen3-Next 到 Qwen4](#node-qnext) | [782](#ref-q35) |
-| 2026 | [Qwen3.8](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/newqwen) | 2.4T-A95B 模型卡延续混合布局，总参数和每词元激活量要分别读取。 | [从 Qwen3-Next 到 Qwen4](#node-qnext) | [783](#ref-newqwen) |
-| 2026 | [Qwen4](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/q4) | 35B-A3B 模型卡把第四层换成稀疏注意力，另外列出查表与预测模块。 | [Qwen4 的混合布局](#node-q4) | [308](#ref-q4) |
+| 2023 | [Qwen](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/qwen1) | 以通用语言基座为起点，观察中文、英文和代码数据怎样放进同一个训练目标。 | [千问的多任务分化](#node-qwen) | [777](#ref-qwen1) |
+| 2024 | [Qwen2](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/qwen2) | 扩展多语种和多种规模，在一个系列内比较稠密与专家模型。 | [千问的多任务分化](#node-qwen) | [778](#ref-qwen2) |
+| 2024 | [Qwen2.5](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/qwen25) | 技术报告进一步讨论训练数据和指令能力，并列出面向代码、数学的分支。 | [千问的多任务分化](#node-qwen) | [779](#ref-qwen25) |
+| 2025 | [Qwen3](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/qwen3) | 把思考和快速回答放进同一条训练路线，模型家族兼有稠密和专家版本。 | [千问的多任务分化](#node-qwen) | [780](#ref-qwen3) |
+| 2025 | [Qwen3-Next](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/qnext) | 在混合主干中安排门控增量网络与门控注意力，改变历史信息的保存方式。 | [从 Qwen3-Next 到 Qwen4](#node-qnext) | [781](#ref-qnext) |
+| 2026 | [Qwen3.5](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/q35) | 所引 397B-A17B 规格把三层线性更新与一层注意力组成重复单元。 | [从 Qwen3-Next 到 Qwen4](#node-qnext) | [782](#ref-q35) |
+| 2026 | [Qwen3.8](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/newqwen) | 2.4T-A95B 模型卡延续混合布局，总参数和每词元激活量要分别读取。 | [从 Qwen3-Next 到 Qwen4](#node-qnext) | [783](#ref-newqwen) |
+| 2026 | [Qwen4](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/q4) | 35B-A3B 模型卡把第四层换成稀疏注意力，另外列出查表与预测模块。 | [Qwen4 的混合布局](#node-q4) | [308](#ref-q4) |
 
 <a id="lane-deepseek-series"></a>
 
@@ -20145,15 +28562,15 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2024 | [DeepSeek LLM](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/ds1) | 通用基座报告从规模与数据配比切入，给专项训练留下参照。 | [从 DeepSeek LLM 到 V3.2](#node-deepseek) | [785](#ref-ds1) |
-| 2024 | [DeepSeek-Coder](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/dscoder) | 观察面向仓库与补全的代码语料怎样改变预训练任务。 | [从 DeepSeek LLM 到 V3.2](#node-deepseek) | [786](#ref-dscoder) |
-| 2024 | [DeepSeekMath](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/grpo) | 把同题多份回答放在一组比较，提出 GRPO，减少对单独价值网络的依赖。 | [组相对策略优化](#node-grpo) | [447](#ref-grpo) |
-| 2024 | [DeepSeek-V2](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/dsv2) | 用潜在表示压缩键值缓存，并采用稀疏专家结构。两者影响不同位置的计算。 | [从 DeepSeek LLM 到 V3.2](#node-deepseek) | [380](#ref-dsv2) |
-| 2024 | [DeepSeek-V3](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/dsv3) | 把专家负载、低精度训练与多词元预测纳入同一套工程配方。 | [从 DeepSeek LLM 到 V3.2](#node-deepseek) | [341](#ref-dsv3) |
-| 2025 | [DeepSeek-R1](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/r1) | 对照直接强化学习与多阶段流程，观察可核验奖励怎样改变输出行为。 | [从 R1-Zero 到 R1](#node-r1) | [408](#ref-r1) |
-| 2025 | [DeepSeek-V3.2](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/dsv32) | 用稀疏注意力筛选要细读的位置，减少长历史里的完整比较。 | [从 DeepSeek LLM 到 V3.2](#node-deepseek) | [384](#ref-dsv32) |
-| 2026 | [DeepSeek-V4-Pro](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/ds4) | 结合压缩读取与领域专项训练，分开研究架构效率和训练信号。 | [长上下文与能力整合](#node-deepseek4) | [117](#ref-ds4) |
-| 2026 | [DeepSeek-V4.1 Flash](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/ds41) | 1214 版模型卡列举图像、工具、多轮消息与推理力度的输入格式。 | [长上下文与能力整合](#node-deepseek4) | [444](#ref-ds41) |
+| 2024 | [DeepSeek LLM](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/ds1) | 通用基座报告从规模与数据配比切入，给专项训练留下参照。 | [从 DeepSeek LLM 到 V3.2](#node-deepseek) | [785](#ref-ds1) |
+| 2024 | [DeepSeek-Coder](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/dscoder) | 观察面向仓库与补全的代码语料怎样改变预训练任务。 | [从 DeepSeek LLM 到 V3.2](#node-deepseek) | [786](#ref-dscoder) |
+| 2024 | [DeepSeekMath](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/grpo) | 把同题多份回答放在一组比较，提出 GRPO，减少对单独价值网络的依赖。 | [组相对策略优化](#node-grpo) | [447](#ref-grpo) |
+| 2024 | [DeepSeek-V2](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/dsv2) | 用潜在表示压缩键值缓存，并采用稀疏专家结构。两者影响不同位置的计算。 | [从 DeepSeek LLM 到 V3.2](#node-deepseek) | [380](#ref-dsv2) |
+| 2024 | [DeepSeek-V3](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/dsv3) | 把专家负载、低精度训练与多词元预测纳入同一套工程配方。 | [从 DeepSeek LLM 到 V3.2](#node-deepseek) | [341](#ref-dsv3) |
+| 2025 | [DeepSeek-R1](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/r1) | 对照直接强化学习与多阶段流程，观察可核验奖励怎样改变输出行为。 | [从 R1-Zero 到 R1](#node-r1) | [408](#ref-r1) |
+| 2025 | [DeepSeek-V3.2](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/dsv32) | 用稀疏注意力筛选要细读的位置，减少长历史里的完整比较。 | [从 DeepSeek LLM 到 V3.2](#node-deepseek) | [384](#ref-dsv32) |
+| 2026 | [DeepSeek-V4-Pro](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/ds4) | 结合压缩读取与领域专项训练，分开研究架构效率和训练信号。 | [长上下文与能力整合](#node-deepseek4) | [117](#ref-ds4) |
+| 2026 | [DeepSeek-V4.1 Flash](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/ds41) | 1214 版模型卡列举图像、工具、多轮消息与推理力度的输入格式。 | [长上下文与能力整合](#node-deepseek4) | [444](#ref-ds41) |
 
 <a id="lane-glm-series"></a>
 
@@ -20163,11 +28580,11 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2021 | [GLM](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/glm0) | 拿掉一段文字，再让模型根据周围的上下文按顺序写回这一段。 | [空白填充与对话工具](#node-glm) | [775](#ref-glm0) |
-| 2024 | [ChatGLM](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/chatglm) | 系列报告回顾双语对话与工具使用。这里按报告年份定位，早期权重已有更早发布。 | [空白填充与对话工具](#node-glm) | [776](#ref-chatglm) |
-| 2025 | [GLM-4.5](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/glmpaper) | 将行动、推理和编程放入同一训练目标组合，比较交互与单轮解题。 | [稀疏读取与循环主干](#node-glm5) | [788](#ref-glmpaper) |
-| 2026 | [GLM-5](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/glm5) | 讨论长任务训练与稀疏注意力，观察读取成本怎样影响持续工作。 | [稀疏读取与循环主干](#node-glm5) | [789](#ref-glm5) |
-| 2026 | [GLM-5.4](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/g54) | 模型卡描述循环 Transformer。共享模块重复执行，参数量和计算深度开始分开变化。 | [稀疏读取与循环主干](#node-glm5) | [311](#ref-g54) |
+| 2021 | [GLM](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/glm0) | 拿掉一段文字，再让模型根据周围的上下文按顺序写回这一段。 | [空白填充与对话工具](#node-glm) | [775](#ref-glm0) |
+| 2024 | [ChatGLM](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/chatglm) | 系列报告回顾双语对话与工具使用。这里按报告年份定位，早期权重已有更早发布。 | [空白填充与对话工具](#node-glm) | [776](#ref-chatglm) |
+| 2025 | [GLM-4.5](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/glmpaper) | 将行动、推理和编程放入同一训练目标组合，比较交互与单轮解题。 | [稀疏读取与循环主干](#node-glm5) | [788](#ref-glmpaper) |
+| 2026 | [GLM-5](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/glm5) | 讨论长任务训练与稀疏注意力，观察读取成本怎样影响持续工作。 | [稀疏读取与循环主干](#node-glm5) | [789](#ref-glm5) |
+| 2026 | [GLM-5.4](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/g54) | 模型卡描述循环 Transformer。共享模块重复执行，参数量和计算深度开始分开变化。 | [稀疏读取与循环主干](#node-glm5) | [311](#ref-g54) |
 
 <a id="lane-ernie-series"></a>
 
@@ -20177,9 +28594,9 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2019 | [ERNIE](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/erniebaidu) | 把词组和实体作为掩蔽单位，考察模型怎样利用外部知识线索。 | [从知识掩蔽到异构专家](#node-ernie) | [769](#ref-erniebaidu) |
-| 2025 | [ERNIE 4.5 文本](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/erniebe) | 所引基座为 21B-A3B 规格，阅读时将整套权重与激活量分开。 | [从知识掩蔽到异构专家](#node-ernie) | [770](#ref-erniebe) |
-| 2025 | [ERNIE 4.5 VL](https://binary-1024.github.io/agent-evolution/models/#lineage/chinese/erniemm) | 视觉语言模型卡讨论异构专家和模态分工，读取图片的成本要另算。 | [从知识掩蔽到异构专家](#node-ernie) | [771](#ref-erniemm) |
+| 2019 | [ERNIE](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/erniebaidu) | 把词组和实体作为掩蔽单位，考察模型怎样利用外部知识线索。 | [从知识掩蔽到异构专家](#node-ernie) | [769](#ref-erniebaidu) |
+| 2025 | [ERNIE 4.5 文本](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/erniebe) | 所引基座为 21B-A3B 规格，阅读时将整套权重与激活量分开。 | [从知识掩蔽到异构专家](#node-ernie) | [770](#ref-erniebe) |
+| 2025 | [ERNIE 4.5 VL](https://binary-1024.github.io/agent-evolution/ai/#lineage/chinese/erniemm) | 视觉语言模型卡讨论异构专家和模态分工，读取图片的成本要另算。 | [从知识掩蔽到异构专家](#node-ernie) | [771](#ref-erniemm) |
 
 [返回模型谱系](#lineage)　·　[返回总目录](#contents)
 
@@ -20211,11 +28628,11 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2025 | [Kimi K2](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/k2) | 报告 MuonClip 和查询键裁剪，讨论大规模专家模型训练中的稳定性。 | [从优化器到并行任务](#node-kimi) | [790](#ref-k2) |
-| 2025 | [Kimi Linear](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/kliner) | 研究 KDA 等线性注意力构件，属于架构研究线索。不能据此推断每个 K 系列型号都采用同一布局。 | [Kimi Linear 与 KDA](#node-kimi-linear) | [306](#ref-kliner) |
-| 2026 | [Kimi K2.5](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/k25) | 把视觉任务和并行编排放入训练，观察何时值得把工作交给多个执行者。 | [从优化器到并行任务](#node-kimi) | [648](#ref-k25) |
-| 2026 | [Kimi K3.1 Pro](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/k31) | 模型卡给出 KDA 与门控稀疏注意力的分层、权重和激活精度信息。 | [长窗规格与任务成本](#node-kimi3) | [385](#ref-k31) |
-| 2026 | [Kimi K3.2 Flash](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/k32) | 发布材料关注成本、速度、视觉输入和不同强化阶段的表现，比较时须给定相同工作负载。 | [长窗规格与任务成本](#node-kimi3) | [791](#ref-k32) |
+| 2025 | [Kimi K2](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/k2) | 报告 MuonClip 和查询键裁剪，讨论大规模专家模型训练中的稳定性。 | [从优化器到并行任务](#node-kimi) | [790](#ref-k2) |
+| 2025 | [Kimi Linear](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/kliner) | 研究 KDA 等线性注意力构件，属于架构研究线索。不能据此推断每个 K 系列型号都采用同一布局。 | [Kimi Linear 与 KDA](#node-kimi-linear) | [306](#ref-kliner) |
+| 2026 | [Kimi K2.5](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/k25) | 把视觉任务和并行编排放入训练，观察何时值得把工作交给多个执行者。 | [从优化器到并行任务](#node-kimi) | [648](#ref-k25) |
+| 2026 | [Kimi K3.1 Pro](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/k31) | 模型卡给出 KDA 与门控稀疏注意力的分层、权重和激活精度信息。 | [长窗规格与任务成本](#node-kimi3) | [385](#ref-k31) |
+| 2026 | [Kimi K3.2 Flash](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/k32) | 发布材料关注成本、速度、视觉输入和不同强化阶段的表现，比较时须给定相同工作负载。 | [长窗规格与任务成本](#node-kimi3) | [791](#ref-k32) |
 
 <a id="lane-minimax-series"></a>
 
@@ -20225,10 +28642,10 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2025 | [MiniMax-01](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/minimax1) | 用 Lightning Attention 与混合主干探索大规模历史输入。 | [长历史的不同读法](#node-minimax) | [792](#ref-minimax1) |
-| 2025 | [MiniMax-M1](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/rtoken) | 把长推理时计算与高效注意力放在一起研究，生成阶段的预算也会变大。 | [长历史的不同读法](#node-minimax) | [793](#ref-rtoken) |
-| 2025 | [MiniMax-M2](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/minimax2) | 从模型卡查看代码与工具任务的定位，复测时需要同样的执行环境。 | [长历史的不同读法](#node-minimax) | [794](#ref-minimax2) |
-| 2026 | [MiniMax-M3](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/minimax3) | 披露 MiniMax Sparse Attention，分别查看预填充和后续生成的成本。 | [长历史的不同读法](#node-minimax) | [795](#ref-minimax3) |
+| 2025 | [MiniMax-01](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/minimax1) | 用 Lightning Attention 与混合主干探索大规模历史输入。 | [长历史的不同读法](#node-minimax) | [792](#ref-minimax1) |
+| 2025 | [MiniMax-M1](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/rtoken) | 把长推理时计算与高效注意力放在一起研究，生成阶段的预算也会变大。 | [长历史的不同读法](#node-minimax) | [793](#ref-rtoken) |
+| 2025 | [MiniMax-M2](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/minimax2) | 从模型卡查看代码与工具任务的定位，复测时需要同样的执行环境。 | [长历史的不同读法](#node-minimax) | [794](#ref-minimax2) |
+| 2026 | [MiniMax-M3](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/minimax3) | 披露 MiniMax Sparse Attention，分别查看预填充和后续生成的成本。 | [长历史的不同读法](#node-minimax) | [795](#ref-minimax3) |
 
 <a id="lane-step-series"></a>
 
@@ -20238,9 +28655,9 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2025 | [Step 3](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/step3) | 从公开多模态规格出发，分清视觉输入与语言主干各自承担什么。 | [视觉主干与思考档位](#node-step) | [798](#ref-step3) |
-| 2026 | [Step-3.5 Flash](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/steps) | 针对快速推理阅读所列架构和运行条件，避免跨环境直接套用吞吐数字。 | [视觉主干与思考档位](#node-step) | [799](#ref-steps) |
-| 2026 | [Step-3.7 Flash](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/stepf) | 分列视觉编码器、语言主干和每步激活量，另有三档推理力度。 | [视觉主干与思考档位](#node-step) | [800](#ref-stepf) |
+| 2025 | [Step 3](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/step3) | 从公开多模态规格出发，分清视觉输入与语言主干各自承担什么。 | [视觉主干与思考档位](#node-step) | [798](#ref-step3) |
+| 2026 | [Step-3.5 Flash](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/steps) | 针对快速推理阅读所列架构和运行条件，避免跨环境直接套用吞吐数字。 | [视觉主干与思考档位](#node-step) | [799](#ref-steps) |
+| 2026 | [Step-3.7 Flash](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/stepf) | 分列视觉编码器、语言主干和每步激活量，另有三档推理力度。 | [视觉主干与思考档位](#node-step) | [800](#ref-stepf) |
 
 <a id="lane-hunyuan-series"></a>
 
@@ -20250,8 +28667,8 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2025 | [Hunyuan A13B](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/hunyuan) | 从指令权重说明读出专家结构，让每步参与计算的规模和完整模型各自有账。 | [专家与多词元模块的统计口径](#node-hunyuan) | [796](#ref-hunyuan) |
-| 2026 | [Hy3 Preview](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/hythink) | 模型卡同时给出总量、激活量与多词元预测层规模，需核对数字之间的包含关系。 | [专家与多词元模块的统计口径](#node-hunyuan) | [797](#ref-hythink) |
+| 2025 | [Hunyuan A13B](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/hunyuan) | 从指令权重说明读出专家结构，让每步参与计算的规模和完整模型各自有账。 | [专家与多词元模块的统计口径](#node-hunyuan) | [796](#ref-hunyuan) |
+| 2026 | [Hy3 Preview](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/hythink) | 模型卡同时给出总量、激活量与多词元预测层规模，需核对数字之间的包含关系。 | [专家与多词元模块的统计口径](#node-hunyuan) | [797](#ref-hythink) |
 
 <a id="lane-regional"></a>
 
@@ -20261,9 +28678,9 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2023 | [百川 2](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/baichuan) | 以双语训练和评测材料为入口，可比较相同信息在不同语言下的表示成本。 | [双语与中文开放基座](#node-bilingual) | [772](#ref-baichuan) |
-| 2024 | [Yi](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/yi) | 对照多语材料与训练阶段，检查中文和英文任务的表现是否一起变化。 | [双语与中文开放基座](#node-bilingual) | [773](#ref-yi) |
-| 2024 | [InternLM2](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/internlm) | 在长上下文与双语任务上核对评测条件，注意基座和对话版的差异。 | [双语与中文开放基座](#node-bilingual) | [774](#ref-internlm) |
+| 2023 | [百川 2](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/baichuan) | 以双语训练和评测材料为入口，可比较相同信息在不同语言下的表示成本。 | [双语与中文开放基座](#node-bilingual) | [772](#ref-baichuan) |
+| 2024 | [Yi](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/yi) | 对照多语材料与训练阶段，检查中文和英文任务的表现是否一起变化。 | [双语与中文开放基座](#node-bilingual) | [773](#ref-yi) |
+| 2024 | [InternLM2](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/internlm) | 在长上下文与双语任务上核对评测条件，注意基座和对话版的差异。 | [双语与中文开放基座](#node-bilingual) | [774](#ref-internlm) |
 
 <a id="lane-qwen-tasks"></a>
 
@@ -20273,12 +28690,12 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2023 | [Qwen-VL](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/qvl) | 把图像区域与文字表达相连，除回答以外还可以指出证据在哪里。 | [视觉定位与指代表达](#node-ground) | [484](#ref-qvl) |
-| 2024 | [Qwen2-VL](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/qvl2) | 让不同分辨率产生不同数量的视觉位置，比较细节保留和计算量。 | [动态分辨率与多轴位置](#node-dynamicres) | [486](#ref-qvl2) |
-| 2025 | [Qwen2.5-Omni](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/qomni) | 在多模态理解之外加入流式发声，回答内容与开始说话的时机都要评测。 | [思考与发声分工](#node-omni) | [527](#ref-qomni) |
-| 2025 | [Qwen3-VL](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/qvl3) | 把视觉、文本和时间位置放在同一问题里，研究长文档与视频理解。 | [从读图到全模态与编程](#node-qwenbranch) | [487](#ref-qvl3) |
-| 2025 | [Qwen3-Omni](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/qomni3) | 扩展声音和多模态交互，兼顾理解、生成与实时性。 | [从读图到全模态与编程](#node-qwenbranch) | [528](#ref-qomni3) |
-| 2025 | [Qwen3-Coder](https://binary-1024.github.io/agent-evolution/models/#lineage/workloads/qwencode) | 重点转向代码修改、工具调用和任务环境中的反馈。 | [从读图到全模态与编程](#node-qwenbranch) | [784](#ref-qwencode) |
+| 2023 | [Qwen-VL](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/qvl) | 把图像区域与文字表达相连，除回答以外还可以指出证据在哪里。 | [视觉定位与指代表达](#node-ground) | [484](#ref-qvl) |
+| 2024 | [Qwen2-VL](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/qvl2) | 让不同分辨率产生不同数量的视觉位置，比较细节保留和计算量。 | [动态分辨率与多轴位置](#node-dynamicres) | [486](#ref-qvl2) |
+| 2025 | [Qwen2.5-Omni](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/qomni) | 在多模态理解之外加入流式发声，回答内容与开始说话的时机都要评测。 | [思考与发声分工](#node-omni) | [527](#ref-qomni) |
+| 2025 | [Qwen3-VL](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/qvl3) | 把视觉、文本和时间位置放在同一问题里，研究长文档与视频理解。 | [从读图到全模态与编程](#node-qwenbranch) | [487](#ref-qvl3) |
+| 2025 | [Qwen3-Omni](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/qomni3) | 扩展声音和多模态交互，兼顾理解、生成与实时性。 | [从读图到全模态与编程](#node-qwenbranch) | [528](#ref-qomni3) |
+| 2025 | [Qwen3-Coder](https://binary-1024.github.io/agent-evolution/ai/#lineage/workloads/qwencode) | 重点转向代码修改、工具调用和任务环境中的反馈。 | [从读图到全模态与编程](#node-qwenbranch) | [784](#ref-qwencode) |
 
 [返回模型谱系](#lineage)　·　[返回总目录](#contents)
 
@@ -20310,16 +28727,16 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2018 | [GPT](https://binary-1024.github.io/agent-evolution/models/#lineage/services/gptpdf) | 先在大量文本上练习预测，再用任务数据调整参数。 | [生成式预训练](#node-gpt1) | [281](#ref-gptpdf) |
-| 2019 | [GPT-2](https://binary-1024.github.io/agent-evolution/models/#lineage/services/gpt2) | 用不同提示把任务写成续写问题，考察零样本迁移。 | [GPT-2 与零样本迁移](#node-gpt2) | [288](#ref-gpt2) |
-| 2020 | [GPT-3](https://binary-1024.github.io/agent-evolution/models/#lineage/services/gpt3) | 将任务示例放在上下文中，在不改权重的情况下引导输出。 | [GPT-3 与上下文示范](#node-gpt3) | [024](#ref-gpt3) |
-| 2022 | [InstructGPT](https://binary-1024.github.io/agent-evolution/models/#lineage/services/instruct) | 先学习示范，再用人对答案的排序引导模型行为。 | [有监督微调](#node-sft) | [395](#ref-instruct) |
-| 2022 | [ChatGPT](https://binary-1024.github.io/agent-evolution/models/#lineage/services/openchat) | 以多轮对话开放使用。应用名称和背后的某一个模型快照需要分开记录。 | [对话应用与基座](#node-chatgpt) | [396](#ref-openchat) |
-| 2023 | [GPT-4](https://binary-1024.github.io/agent-evolution/models/#lineage/services/gpt4) | 技术报告展示图文输入及评测，同时对训练与架构细节保留了披露边界。 | [技术报告与多模态输入](#node-gpt4) | [802](#ref-gpt4) |
-| 2024 | [GPT-4o](https://binary-1024.github.io/agent-evolution/models/#lineage/services/gpt4o) | 发布方介绍跨文字、音频和视觉的端到端训练，关注对话延迟。 | [原生跨模态与交互延迟](#node-gpt4o) | [804](#ref-gpt4o) |
-| 2025 | [GPT-5](https://binary-1024.github.io/agent-evolution/models/#lineage/services/gpt5) | 首发介绍描述自动路由，根据请求在快速回答和深入推理间分流。 | [应用层路由与自动选模](#node-gpt5) | [807](#ref-gpt5) |
-| 2026 | [GPT-6](https://binary-1024.github.io/agent-evolution/models/#lineage/services/oasolluna) | Sol 和 Luna 的发布从效率与任务需求讨论服务选择。 | [分档服务与持续工作](#node-astra) | [808](#ref-oasolluna) |
-| 2026 | [GPT-6.3 Astra](https://binary-1024.github.io/agent-evolution/models/#lineage/services/o63) | 披露持续工作模式，增加一次请求内用于执行和检查的时间。 | [分档服务与持续工作](#node-astra) | [809](#ref-o63) |
+| 2018 | [GPT](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/gptpdf) | 先在大量文本上练习预测，再用任务数据调整参数。 | [生成式预训练](#node-gpt1) | [281](#ref-gptpdf) |
+| 2019 | [GPT-2](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/gpt2) | 用不同提示把任务写成续写问题，考察零样本迁移。 | [GPT-2 与零样本迁移](#node-gpt2) | [288](#ref-gpt2) |
+| 2020 | [GPT-3](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/gpt3) | 将任务示例放在上下文中，在不改权重的情况下引导输出。 | [GPT-3 与上下文示范](#node-gpt3) | [024](#ref-gpt3) |
+| 2022 | [InstructGPT](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/instruct) | 先学习示范，再用人对答案的排序引导模型行为。 | [有监督微调](#node-sft) | [395](#ref-instruct) |
+| 2022 | [ChatGPT](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/openchat) | 以多轮对话开放使用。应用名称和背后的某一个模型快照需要分开记录。 | [对话应用与基座](#node-chatgpt) | [396](#ref-openchat) |
+| 2023 | [GPT-4](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/gpt4) | 技术报告展示图文输入及评测，同时对训练与架构细节保留了披露边界。 | [技术报告与多模态输入](#node-gpt4) | [802](#ref-gpt4) |
+| 2024 | [GPT-4o](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/gpt4o) | 发布方介绍跨文字、音频和视觉的端到端训练，关注对话延迟。 | [原生跨模态与交互延迟](#node-gpt4o) | [804](#ref-gpt4o) |
+| 2025 | [GPT-5](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/gpt5) | 首发介绍描述自动路由，根据请求在快速回答和深入推理间分流。 | [应用层路由与自动选模](#node-gpt5) | [807](#ref-gpt5) |
+| 2026 | [GPT-6](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/oasolluna) | Sol 和 Luna 的发布从效率与任务需求讨论服务选择。 | [分档服务与持续工作](#node-astra) | [808](#ref-oasolluna) |
+| 2026 | [GPT-6.3 Astra](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/o63) | 披露持续工作模式，增加一次请求内用于执行和检查的时间。 | [分档服务与持续工作](#node-astra) | [809](#ref-o63) |
 
 <a id="lane-reason-service"></a>
 
@@ -20329,8 +28746,8 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2024 | [o1](https://binary-1024.github.io/agent-evolution/models/#lineage/services/o1) | 将训练期强化学习与回答时的额外计算分别讨论。 | [推理计算与工具结合](#node-oseries) | [441](#ref-o1) |
-| 2025 | [o3 / o4-mini](https://binary-1024.github.io/agent-evolution/models/#lineage/services/o3) | 在推理过程中选择搜索、程序或视觉工具。只比较生成长度会漏掉一部分工作。 | [推理计算与工具结合](#node-oseries) | [806](#ref-o3) |
+| 2024 | [o1](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/o1) | 将训练期强化学习与回答时的额外计算分别讨论。 | [推理计算与工具结合](#node-oseries) | [441](#ref-o1) |
+| 2025 | [o3 / o4-mini](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/o3) | 在推理过程中选择搜索、程序或视觉工具。只比较生成长度会漏掉一部分工作。 | [推理计算与工具结合](#node-oseries) | [806](#ref-o3) |
 
 <a id="lane-gemini-series"></a>
 
@@ -20340,18 +28757,18 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2022 | [LaMDA](https://binary-1024.github.io/agent-evolution/models/#lineage/services/lamda) | 把对话的合理性、具体性与外部依据纳入评测。 | [对话质量与规模路线](#node-palm) | [810](#ref-lamda) |
-| 2022 | [PaLM](https://binary-1024.github.io/agent-evolution/models/#lineage/services/palm) | 借助大规模稠密语言模型研究跨任务迁移。 | [对话质量与规模路线](#node-palm) | [811](#ref-palm) |
-| 2023 | [PaLM 2](https://binary-1024.github.io/agent-evolution/models/#lineage/services/palm2) | 讨论训练计算与数据配比，并扩展多语、代码和推理评测。 | [对话质量与规模路线](#node-palm) | [812](#ref-palm2) |
-| 2023 | [Gemini](https://binary-1024.github.io/agent-evolution/models/#lineage/services/gemini) | 多模态技术报告把图像、声音与文字放进联合训练和评测。 | [原生多模态与长窗口](#node-gemini) | [813](#ref-gemini) |
-| 2024 | [Gemini 1.5](https://binary-1024.github.io/agent-evolution/models/#lineage/services/gem15) | 给出长上下文中的多模态查找实例。能找到一处信息和综合多处证据还要分测。 | [原生多模态与长窗口](#node-gemini) | [814](#ref-gem15) |
-| 2024 | [Gemini 2.0](https://binary-1024.github.io/agent-evolution/models/#lineage/services/gemini2blog) | 发布说明将多模态交互与工具使用联系起来。 | [从生成到工具推理](#node-geminithink) | [815](#ref-gemini2blog) |
-| 2025 | [Gemini 2.5](https://binary-1024.github.io/agent-evolution/models/#lineage/services/gemini25) | 技术报告讨论推理、长输入和编程任务的结合。 | [从生成到工具推理](#node-geminithink) | [816](#ref-gemini25) |
-| 2025 | [Gemini 3](https://binary-1024.github.io/agent-evolution/models/#lineage/services/gemini3blog) | 发布展示复杂问题求解与行动应用。使用结果还取决于接入的产品环境。 | [从生成到工具推理](#node-geminithink) | [817](#ref-gemini3blog) |
-| 2026 | [Gemini 4 Argon](https://binary-1024.github.io/agent-evolution/models/#lineage/services/gem4) | 公开定位侧重高难度问题，适合结合验收标准衡量结果质量。 | [按工作负载分档](#node-argon) | [818](#ref-gem4) |
-| 2026 | [Gemini 4 Neon](https://binary-1024.github.io/agent-evolution/models/#lineage/services/gemneon) | 强调完成任务的速度，需要从收到请求一直量到结果可用。 | [按工作负载分档](#node-argon) | [819](#ref-gemneon) |
-| 2026 | [Gemini Helium](https://binary-1024.github.io/agent-evolution/models/#lineage/services/gemhel) | 面向大量请求的效率，吞吐和每次正确处理的成本更关键。 | [按工作负载分档](#node-argon) | [820](#ref-gemhel) |
-| 2026 | [Gemini Decision 2](https://binary-1024.github.io/agent-evolution/models/#lineage/services/gemdec) | 以判断任务为独立入口，覆盖分类、评分与候选选择等场景。 | [判断型模型](#node-decisionmodel) | [821](#ref-gemdec) |
+| 2022 | [LaMDA](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/lamda) | 把对话的合理性、具体性与外部依据纳入评测。 | [对话质量与规模路线](#node-palm) | [810](#ref-lamda) |
+| 2022 | [PaLM](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/palm) | 借助大规模稠密语言模型研究跨任务迁移。 | [对话质量与规模路线](#node-palm) | [811](#ref-palm) |
+| 2023 | [PaLM 2](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/palm2) | 讨论训练计算与数据配比，并扩展多语、代码和推理评测。 | [对话质量与规模路线](#node-palm) | [812](#ref-palm2) |
+| 2023 | [Gemini](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/gemini) | 多模态技术报告把图像、声音与文字放进联合训练和评测。 | [原生多模态与长窗口](#node-gemini) | [813](#ref-gemini) |
+| 2024 | [Gemini 1.5](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/gem15) | 给出长上下文中的多模态查找实例。能找到一处信息和综合多处证据还要分测。 | [原生多模态与长窗口](#node-gemini) | [814](#ref-gem15) |
+| 2024 | [Gemini 2.0](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/gemini2blog) | 发布说明将多模态交互与工具使用联系起来。 | [从生成到工具推理](#node-geminithink) | [815](#ref-gemini2blog) |
+| 2025 | [Gemini 2.5](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/gemini25) | 技术报告讨论推理、长输入和编程任务的结合。 | [从生成到工具推理](#node-geminithink) | [816](#ref-gemini25) |
+| 2025 | [Gemini 3](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/gemini3blog) | 发布展示复杂问题求解与行动应用。使用结果还取决于接入的产品环境。 | [从生成到工具推理](#node-geminithink) | [817](#ref-gemini3blog) |
+| 2026 | [Gemini 4 Argon](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/gem4) | 公开定位侧重高难度问题，适合结合验收标准衡量结果质量。 | [按工作负载分档](#node-argon) | [818](#ref-gem4) |
+| 2026 | [Gemini 4 Neon](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/gemneon) | 强调完成任务的速度，需要从收到请求一直量到结果可用。 | [按工作负载分档](#node-argon) | [819](#ref-gemneon) |
+| 2026 | [Gemini Helium](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/gemhel) | 面向大量请求的效率，吞吐和每次正确处理的成本更关键。 | [按工作负载分档](#node-argon) | [820](#ref-gemhel) |
+| 2026 | [Gemini Decision 2](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/gemdec) | 以判断任务为独立入口，覆盖分类、评分与候选选择等场景。 | [判断型模型](#node-decisionmodel) | [821](#ref-gemdec) |
 
 <a id="lane-claude-series"></a>
 
@@ -20361,13 +28778,13 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2023 | [Claude](https://binary-1024.github.io/agent-evolution/models/#lineage/services/claudeold) | 围绕对话与行为对齐发布助手，实际行为和训练目标要分别读。 | [从助手到多规格系列](#node-claude) | [822](#ref-claudeold) |
-| 2024 | [Claude 3](https://binary-1024.github.io/agent-evolution/models/#lineage/services/claude3) | 以 Haiku、Sonnet、Opus 区分服务规格，展示速度和质量取舍。 | [从助手到多规格系列](#node-claude) | [823](#ref-claude3) |
-| 2024 | [Claude 3.5](https://binary-1024.github.io/agent-evolution/models/#lineage/services/compdoc) | 公开电脑操作能力，任务可以包含看屏幕、选择位置和等待界面响应。 | [电脑操作、混合推理与代码工具](#node-claudetools) | [824](#ref-compdoc) |
-| 2025 | [Claude 3.7 Sonnet](https://binary-1024.github.io/agent-evolution/models/#lineage/services/sonnet) | 把常规响应与扩展思考纳入同一模型产品，预算设置进入比较条件。 | [电脑操作、混合推理与代码工具](#node-claudetools) | [443](#ref-sonnet) |
-| 2025 | [Claude 4](https://binary-1024.github.io/agent-evolution/models/#lineage/services/opusr) | 介绍软件工程、长任务和工具协作。需要一并核对测试时使用的环境。 | [电脑操作、混合推理与代码工具](#node-claudetools) | [825](#ref-opusr) |
-| 2026 | [Claude 5.2](https://binary-1024.github.io/agent-evolution/models/#lineage/services/fable) | Fable 与 Mythos 5.2 的发布围绕高难技术任务，指标要对照任务与使用限制。 | [技术任务与版本证据](#node-claudefront) | [826](#ref-fable) |
-| 2026 | [Claude 5.6](https://binary-1024.github.io/agent-evolution/models/#lineage/services/a56) | Opus 与 Sonnet 5.6 报告代码、分析和设计任务，比较时需保留版本与测试设置。 | [技术任务与版本证据](#node-claudefront) | [827](#ref-a56) |
+| 2023 | [Claude](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/claudeold) | 围绕对话与行为对齐发布助手，实际行为和训练目标要分别读。 | [从助手到多规格系列](#node-claude) | [822](#ref-claudeold) |
+| 2024 | [Claude 3](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/claude3) | 以 Haiku、Sonnet、Opus 区分服务规格，展示速度和质量取舍。 | [从助手到多规格系列](#node-claude) | [823](#ref-claude3) |
+| 2024 | [Claude 3.5](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/compdoc) | 公开电脑操作能力，任务可以包含看屏幕、选择位置和等待界面响应。 | [电脑操作、混合推理与代码工具](#node-claudetools) | [824](#ref-compdoc) |
+| 2025 | [Claude 3.7 Sonnet](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/sonnet) | 把常规响应与扩展思考纳入同一模型产品，预算设置进入比较条件。 | [电脑操作、混合推理与代码工具](#node-claudetools) | [443](#ref-sonnet) |
+| 2025 | [Claude 4](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/opusr) | 介绍软件工程、长任务和工具协作。需要一并核对测试时使用的环境。 | [电脑操作、混合推理与代码工具](#node-claudetools) | [825](#ref-opusr) |
+| 2026 | [Claude 5.2](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/fable) | Fable 与 Mythos 5.2 的发布围绕高难技术任务，指标要对照任务与使用限制。 | [技术任务与版本证据](#node-claudefront) | [826](#ref-fable) |
+| 2026 | [Claude 5.6](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/a56) | Opus 与 Sonnet 5.6 报告代码、分析和设计任务，比较时需保留版本与测试设置。 | [技术任务与版本证据](#node-claudefront) | [827](#ref-a56) |
 
 <a id="lane-grok-series"></a>
 
@@ -20377,8 +28794,8 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2024 | [Grok-1](https://binary-1024.github.io/agent-evolution/models/#lineage/services/grokmodel) | 公开特定基座权重，能在本地检查对应版本的运行方式。 | [开放基座与实时搜索的边界](#node-grokfamily) | [828](#ref-grokmodel) |
-| 2025 | [Grok 4](https://binary-1024.github.io/agent-evolution/models/#lineage/services/xblog) | 产品说明把原生工具和实时搜索纳入系统，结果可能依赖调用当时的信息。 | [开放基座与实时搜索的边界](#node-grokfamily) | [829](#ref-xblog) |
+| 2024 | [Grok-1](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/grokmodel) | 公开特定基座权重，能在本地检查对应版本的运行方式。 | [开放基座与实时搜索的边界](#node-grokfamily) | [828](#ref-grokmodel) |
+| 2025 | [Grok 4](https://binary-1024.github.io/agent-evolution/ai/#lineage/services/xblog) | 产品说明把原生工具和实时搜索纳入系统，结果可能依赖调用当时的信息。 | [开放基座与实时搜索的边界](#node-grokfamily) | [829](#ref-xblog) |
 
 [返回模型谱系](#lineage)　·　[返回总目录](#contents)
 
@@ -20410,13 +28827,13 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2020 | [ViT](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/vit) | 把图像拆成图块序列，在图块之间应用 Transformer。 | [视觉 Transformer](#node-vit) | [133](#ref-vit) |
-| 2021 | [CLIP](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/clip) | 把图片和描述对齐到可以直接比较的向量空间。 | [对比式图文预训练](#node-clip) | [474](#ref-clip) |
-| 2022 | [BLIP](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/blip) | 同时考虑理解和描述生成，并利用生成与筛选改善图文配对。 | [描述生成与数据净化](#node-blip) | [477](#ref-blip) |
-| 2023 | [BLIP-2](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/blip2) | 让少量可学习查询提取视觉线索，再交给语言模型。 | [查询变换器](#node-qformer) | [480](#ref-blip2) |
-| 2023 | [LLaVA](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/llava) | 利用视觉指令数据训练模型按问题组织回答。 | [视觉指令微调](#node-llava) | [481](#ref-llava) |
-| 2025 | [DINOv3](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/dino3) | 研究大规模自监督视觉表示，把注意力放在可复用的空间特征上。 | [无标签自蒸馏](#node-dino) | [138](#ref-dino3) |
-| 2026 | [EmbeddingGemma 2](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/embed2) | 多种模态可以进入同一检索空间，返回结果仍需核查来源。 | [跨模态向量检索](#node-multiencode) | [478](#ref-embed2) |
+| 2020 | [ViT](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/vit) | 把图像拆成图块序列，在图块之间应用 Transformer。 | [视觉 Transformer](#node-vit) | [133](#ref-vit) |
+| 2021 | [CLIP](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/clip) | 把图片和描述对齐到可以直接比较的向量空间。 | [对比式图文预训练](#node-clip) | [474](#ref-clip) |
+| 2022 | [BLIP](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/blip) | 同时考虑理解和描述生成，并利用生成与筛选改善图文配对。 | [描述生成与数据净化](#node-blip) | [477](#ref-blip) |
+| 2023 | [BLIP-2](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/blip2) | 让少量可学习查询提取视觉线索，再交给语言模型。 | [查询变换器](#node-qformer) | [480](#ref-blip2) |
+| 2023 | [LLaVA](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/llava) | 利用视觉指令数据训练模型按问题组织回答。 | [视觉指令微调](#node-llava) | [481](#ref-llava) |
+| 2025 | [DINOv3](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/dino3) | 研究大规模自监督视觉表示，把注意力放在可复用的空间特征上。 | [无标签自蒸馏](#node-dino) | [138](#ref-dino3) |
+| 2026 | [EmbeddingGemma 2](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/embed2) | 多种模态可以进入同一检索空间，返回结果仍需核查来源。 | [跨模态向量检索](#node-multiencode) | [478](#ref-embed2) |
 
 <a id="lane-image-series"></a>
 
@@ -20426,12 +28843,12 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2020 | [DDPM](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/ddpm) | 用逐步加噪构造学习题，再通过多步反向过程采样图像。 | [去噪扩散概率模型](#node-ddpm) | [175](#ref-ddpm) |
-| 2021 | [DALL·E](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/dalle) | 用图像词元和文本序列建模条件生成。 | [离散图像词元生成](#node-dalle) | [494](#ref-dalle) |
-| 2021 | [潜在扩散](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/sd) | 先把图像压到紧凑空间，再把多轮去噪的主要计算移到这里。 | [潜在扩散与稳定扩散](#node-ldm) | [495](#ref-sd) |
-| 2022 | [DiT](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/dit) | 用 Transformer 处理潜在图块，研究扩散主干如何随计算量扩展。 | [扩散 Transformer](#node-dit) | [496](#ref-dit) |
-| 2024 | [SD3](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/sd3) | 把整流流训练与多模态 Transformer 结合，学习从噪声到图像的更新方向。 | [校正流与多模态扩散主干](#node-rectified) | [180](#ref-sd3) |
-| 2025 | [Janus-Pro](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/janus) | 让视觉理解与生成采用不同的表示入口，再交由共享语言主干处理。 | [理解与生成共享主干](#node-janus) | [497](#ref-janus) |
+| 2020 | [DDPM](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/ddpm) | 用逐步加噪构造学习题，再通过多步反向过程采样图像。 | [去噪扩散概率模型](#node-ddpm) | [175](#ref-ddpm) |
+| 2021 | [DALL·E](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/dalle) | 用图像词元和文本序列建模条件生成。 | [离散图像词元生成](#node-dalle) | [494](#ref-dalle) |
+| 2021 | [潜在扩散](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/sd) | 先把图像压到紧凑空间，再把多轮去噪的主要计算移到这里。 | [潜在扩散与稳定扩散](#node-ldm) | [495](#ref-sd) |
+| 2022 | [DiT](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/dit) | 用 Transformer 处理潜在图块，研究扩散主干如何随计算量扩展。 | [扩散 Transformer](#node-dit) | [496](#ref-dit) |
+| 2024 | [SD3](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/sd3) | 把整流流训练与多模态 Transformer 结合，学习从噪声到图像的更新方向。 | [校正流与多模态扩散主干](#node-rectified) | [180](#ref-sd3) |
+| 2025 | [Janus-Pro](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/janus) | 让视觉理解与生成采用不同的表示入口，再交由共享语言主干处理。 | [理解与生成共享主干](#node-janus) | [497](#ref-janus) |
 
 <a id="lane-video-series"></a>
 
@@ -20441,11 +28858,11 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2022 | [Video Diffusion](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/videodiff) | 沿时间建模相邻帧，让去噪过程同时处理空间和运动。 | [视频扩散与时序建模](#node-videodiff) | [505](#ref-videodiff) |
-| 2023 | [SVD](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/svdvideo) | 从潜在视频扩散的训练阶段考察图像能力怎样迁移到运动。 | [视频扩散与时序建模](#node-videodiff) | [506](#ref-svdvideo) |
-| 2024 | [Sora](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/sora) | 把视频变成时空图块，展示时长和画幅不同的素材如何共同训练。 | [时空块与视频压缩](#node-spacetime) | [507](#ref-sora) |
-| 2025 | [Wan](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/wan) | 从开放视频模型的训练报告看画面、运动、时长和资源需求。 | [时空块与视频压缩](#node-spacetime) | [509](#ref-wan) |
-| 2025 | [Seedance 1.0](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/seed) | 对照提示遵循、运动合理性与视觉质量，检查镜头跨度带来的新约束。 | [从语言条件到镜头约束](#node-seedance) | [801](#ref-seed) |
+| 2022 | [Video Diffusion](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/videodiff) | 沿时间建模相邻帧，让去噪过程同时处理空间和运动。 | [视频扩散与时序建模](#node-videodiff) | [505](#ref-videodiff) |
+| 2023 | [SVD](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/svdvideo) | 从潜在视频扩散的训练阶段考察图像能力怎样迁移到运动。 | [视频扩散与时序建模](#node-videodiff) | [506](#ref-svdvideo) |
+| 2024 | [Sora](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/sora) | 把视频变成时空图块，展示时长和画幅不同的素材如何共同训练。 | [时空块与视频压缩](#node-spacetime) | [507](#ref-sora) |
+| 2025 | [Wan](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/wan) | 从开放视频模型的训练报告看画面、运动、时长和资源需求。 | [时空块与视频压缩](#node-spacetime) | [509](#ref-wan) |
+| 2025 | [Seedance 1.0](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/seed) | 对照提示遵循、运动合理性与视觉质量，检查镜头跨度带来的新约束。 | [从语言条件到镜头约束](#node-seedance) | [801](#ref-seed) |
 
 <a id="lane-speech-series"></a>
 
@@ -20455,13 +28872,13 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2020 | [wav2vec 2.0](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/wav2vec) | 从没有逐字标注的语音中学习表示，再用转写数据适配。 | [掩蔽语音对比学习](#node-wav2vec) | [514](#ref-wav2vec) |
-| 2021 | [HuBERT](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/hubert) | 先聚类产生临时目标，再让模型预测被遮住位置的类别。 | [聚类伪标签与视听表示](#node-hubert) | [515](#ref-hubert) |
-| 2022 | [Whisper](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/whisper) | 从大规模弱监督语音和文本对学习识别、翻译等任务。 | [弱监督多任务语音识别](#node-whisper) | [517](#ref-whisper) |
-| 2023 | [SeamlessM4T](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/seamless) | 整合多语与跨语音、文本翻译，比较中间转写对任务的影响。 | [多语种语音互译](#node-seamless) | [524](#ref-seamless) |
-| 2024 | [Moshi](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/moshi) | 对双方语音流建模，允许对方在系统说话时继续发声。 | [并行语流建模](#node-moshi) | [526](#ref-moshi) |
-| 2026 | [Gemini Live Duplex 1](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/gemduo) | 用同时听说的对话观察打断、短回应与轮次切换。 | [视听全双工与话轮管理](#node-duplex) | [529](#ref-gemduo) |
-| 2026 | [GPT-Live-1.2](https://binary-1024.github.io/agent-evolution/models/#lineage/senses/olive) | 把全双工互动扩展到视频场景，检查语句和画面变化能否对上。 | [视听全双工与话轮管理](#node-duplex) | [530](#ref-olive) |
+| 2020 | [wav2vec 2.0](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/wav2vec) | 从没有逐字标注的语音中学习表示，再用转写数据适配。 | [掩蔽语音对比学习](#node-wav2vec) | [514](#ref-wav2vec) |
+| 2021 | [HuBERT](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/hubert) | 先聚类产生临时目标，再让模型预测被遮住位置的类别。 | [聚类伪标签与视听表示](#node-hubert) | [515](#ref-hubert) |
+| 2022 | [Whisper](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/whisper) | 从大规模弱监督语音和文本对学习识别、翻译等任务。 | [弱监督多任务语音识别](#node-whisper) | [517](#ref-whisper) |
+| 2023 | [SeamlessM4T](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/seamless) | 整合多语与跨语音、文本翻译，比较中间转写对任务的影响。 | [多语种语音互译](#node-seamless) | [524](#ref-seamless) |
+| 2024 | [Moshi](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/moshi) | 对双方语音流建模，允许对方在系统说话时继续发声。 | [并行语流建模](#node-moshi) | [526](#ref-moshi) |
+| 2026 | [Gemini Live Duplex 1](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/gemduo) | 用同时听说的对话观察打断、短回应与轮次切换。 | [视听全双工与话轮管理](#node-duplex) | [529](#ref-gemduo) |
+| 2026 | [GPT-Live-1.2](https://binary-1024.github.io/agent-evolution/ai/#lineage/senses/olive) | 把全双工互动扩展到视频场景，检查语句和画面变化能否对上。 | [视听全双工与话轮管理](#node-duplex) | [530](#ref-olive) |
 
 [返回模型谱系](#lineage)　·　[返回总目录](#contents)
 
@@ -20493,9 +28910,9 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2017 | [AlphaGo Zero](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/alphagozero) | 借助围棋规则生成自我对弈经验，把搜索结果反馈给网络。 | [AlphaGo Zero 与 AlphaZero](#node-alphazero) | [239](#ref-alphagozero) |
-| 2017 | [AlphaZero](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/alphazero) | 在多种棋类上研究相近的自我对弈与搜索方法，每种游戏仍有相应规则。 | [AlphaGo Zero 与 AlphaZero](#node-alphazero) | [237](#ref-alphazero) |
-| 2019 | [MuZero](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/muzero) | 学习可用于搜索的潜在转移、奖励和价值，无须把下一帧每个像素都复原。 | [MuZero](#node-muzero) | [240](#ref-muzero) |
+| 2017 | [AlphaGo Zero](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/alphagozero) | 借助围棋规则生成自我对弈经验，把搜索结果反馈给网络。 | [AlphaGo Zero 与 AlphaZero](#node-alphazero) | [239](#ref-alphagozero) |
+| 2017 | [AlphaZero](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/alphazero) | 在多种棋类上研究相近的自我对弈与搜索方法，每种游戏仍有相应规则。 | [AlphaGo Zero 与 AlphaZero](#node-alphazero) | [237](#ref-alphazero) |
+| 2019 | [MuZero](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/muzero) | 学习可用于搜索的潜在转移、奖励和价值，无须把下一帧每个像素都复原。 | [MuZero](#node-muzero) | [240](#ref-muzero) |
 
 <a id="lane-world-series"></a>
 
@@ -20505,12 +28922,12 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2018 | [World Models](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/world) | 把感知压缩、时间预测和控制分开，研究在学习到的环境中训练策略。 | [世界模型](#node-world) | [241](#ref-world) |
-| 2023 | [DreamerV3](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/dream3) | 在潜在空间想象未来轨迹，利用预测的奖励和价值改善控制。 | [Dreamer 与潜空间想象](#node-dreamer) | [243](#ref-dream3) |
-| 2024 | [Genie](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/genie) | 从视频学习可操控的环境表示，尝试用潜在动作影响后续画面。 | [可交互生成环境](#node-genie) | [247](#ref-genie) |
-| 2025 | [V-JEPA 2](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/vjepa) | 在表示空间预测视频变化，再探索动作条件下的规划。 | [动作条件下的潜在预测](#node-vjepa) | [246](#ref-vjepa) |
-| 2025 | [Genie 3](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/genie3) | 发布材料展示实时生成和可交互场景，持续性与操作反馈是关键。 | [可交互生成环境](#node-genie) | [248](#ref-genie3) |
-| 2026 | [Genie 4](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/genie4) | 围绕新一代世界模拟，重点核对交互时长、反馈速度和状态一致性的条件。 | [可交互视频世界](#node-interactive) | [512](#ref-genie4) |
+| 2018 | [World Models](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/world) | 把感知压缩、时间预测和控制分开，研究在学习到的环境中训练策略。 | [世界模型](#node-world) | [241](#ref-world) |
+| 2023 | [DreamerV3](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/dream3) | 在潜在空间想象未来轨迹，利用预测的奖励和价值改善控制。 | [Dreamer 与潜空间想象](#node-dreamer) | [243](#ref-dream3) |
+| 2024 | [Genie](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/genie) | 从视频学习可操控的环境表示，尝试用潜在动作影响后续画面。 | [可交互生成环境](#node-genie) | [247](#ref-genie) |
+| 2025 | [V-JEPA 2](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/vjepa) | 在表示空间预测视频变化，再探索动作条件下的规划。 | [动作条件下的潜在预测](#node-vjepa) | [246](#ref-vjepa) |
+| 2025 | [Genie 3](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/genie3) | 发布材料展示实时生成和可交互场景，持续性与操作反馈是关键。 | [可交互生成环境](#node-genie) | [248](#ref-genie3) |
+| 2026 | [Genie 4](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/genie4) | 围绕新一代世界模拟，重点核对交互时长、反馈速度和状态一致性的条件。 | [可交互视频世界](#node-interactive) | [512](#ref-genie4) |
 
 <a id="lane-robot-series"></a>
 
@@ -20520,15 +28937,15 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2022 | [RT-1](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/rt1) | 把视觉与语言指令映射到动作词元，在机器人轨迹上学习操作。 | [动作离散化与操作策略](#node-rt1) | [531](#ref-rt1) |
-| 2023 | [RT-2](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/rt2) | 结合网络视觉语言知识与机器人经验，把行动描述纳入词元预测。 | [视觉语言动作模型](#node-rt2) | [532](#ref-rt2) |
-| 2023 | [RT-X](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/rtx) | 汇集多种机器人数据，检查不同机体的经验能否互相利用。 | [跨本体示范数据](#node-openx) | [533](#ref-rtx) |
-| 2024 | [OpenVLA](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/vla) | 公开视觉语言动作模型及适配方法，让使用者能在自己的机体上继续训练。 | [开放动作基座与适配](#node-openvla) | [219](#ref-vla) |
-| 2024 | [π0](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/pizero) | 在视觉语言模型基础上用流匹配生成连续动作块。 | [流匹配动作专家](#node-pizero) | [536](#ref-pizero) |
-| 2025 | [π0.5](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/pihalf) | 结合多来源经验与语义任务，研究跨环境泛化。 | [流匹配动作专家](#node-pizero) | [537](#ref-pihalf) |
-| 2025 | [Gemini Robotics](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/grob) | 把具身空间推理与实际动作控制分别描述，观察它们需要怎样的接口。 | [具身推理与技能编排](#node-embodiedplan) | [540](#ref-grob) |
-| 2026 | [Gemini Robotics ER 2](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/robotplan) | 围绕具身推理与计划检查任务，区分高层判断和底层执行。 | [具身推理与技能编排](#node-embodiedplan) | [541](#ref-robotplan) |
-| 2026 | [Gemini Robotics 2.5](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/gemgo) | 结合公开实机评测检查结果怎样判定、失败怎样恢复。 | [实机评测与恢复能力](#node-robotcheck) | [542](#ref-gemgo) |
+| 2022 | [RT-1](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/rt1) | 把视觉与语言指令映射到动作词元，在机器人轨迹上学习操作。 | [动作离散化与操作策略](#node-rt1) | [531](#ref-rt1) |
+| 2023 | [RT-2](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/rt2) | 结合网络视觉语言知识与机器人经验，把行动描述纳入词元预测。 | [视觉语言动作模型](#node-rt2) | [532](#ref-rt2) |
+| 2023 | [RT-X](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/rtx) | 汇集多种机器人数据，检查不同机体的经验能否互相利用。 | [跨本体示范数据](#node-openx) | [533](#ref-rtx) |
+| 2024 | [OpenVLA](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/vla) | 公开视觉语言动作模型及适配方法，让使用者能在自己的机体上继续训练。 | [开放动作基座与适配](#node-openvla) | [219](#ref-vla) |
+| 2024 | [π0](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/pizero) | 在视觉语言模型基础上用流匹配生成连续动作块。 | [流匹配动作专家](#node-pizero) | [536](#ref-pizero) |
+| 2025 | [π0.5](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/pihalf) | 结合多来源经验与语义任务，研究跨环境泛化。 | [流匹配动作专家](#node-pizero) | [537](#ref-pihalf) |
+| 2025 | [Gemini Robotics](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/grob) | 把具身空间推理与实际动作控制分别描述，观察它们需要怎样的接口。 | [具身推理与技能编排](#node-embodiedplan) | [540](#ref-grob) |
+| 2026 | [Gemini Robotics ER 2](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/robotplan) | 围绕具身推理与计划检查任务，区分高层判断和底层执行。 | [具身推理与技能编排](#node-embodiedplan) | [541](#ref-robotplan) |
+| 2026 | [Gemini Robotics 2.5](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/gemgo) | 结合公开实机评测检查结果怎样判定、失败怎样恢复。 | [实机评测与恢复能力](#node-robotcheck) | [542](#ref-gemgo) |
 
 <a id="lane-program-series"></a>
 
@@ -20538,10 +28955,10 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2022 | [AlphaCode](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/alphacode) | 生成多份候选程序，再用测试与聚类缩小提交范围。 | [候选程序筛选与聚类](#node-alphacode) | [548](#ref-alphacode) |
-| 2024 | [FunSearch](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/funsearch) | 使用可执行评分函数筛选程序，把较好的候选送回下一轮生成。 | [程序进化与自动评价](#node-evolve) | [549](#ref-funsearch) |
-| 2025 | [AlphaEvolve](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/evolve) | 把模型编辑和自动评估放进迭代搜索，持续保留有价值的变体。 | [程序进化与自动评价](#node-evolve) | [550](#ref-evolve) |
-| 2026 | [跨领域应用](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/axe) | 从后续公开案例回看如何为不同领域写出可运行、能区分优劣的评估器。 | [程序进化与自动评价](#node-evolve) | [551](#ref-axe) |
+| 2022 | [AlphaCode](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/alphacode) | 生成多份候选程序，再用测试与聚类缩小提交范围。 | [候选程序筛选与聚类](#node-alphacode) | [548](#ref-alphacode) |
+| 2024 | [FunSearch](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/funsearch) | 使用可执行评分函数筛选程序，把较好的候选送回下一轮生成。 | [程序进化与自动评价](#node-evolve) | [549](#ref-funsearch) |
+| 2025 | [AlphaEvolve](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/evolve) | 把模型编辑和自动评估放进迭代搜索，持续保留有价值的变体。 | [程序进化与自动评价](#node-evolve) | [550](#ref-evolve) |
+| 2026 | [跨领域应用](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/axe) | 从后续公开案例回看如何为不同领域写出可运行、能区分优劣的评估器。 | [程序进化与自动评价](#node-evolve) | [551](#ref-axe) |
 
 <a id="lane-weather-series"></a>
 
@@ -20551,11 +28968,11 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 | 年份 | 工作或版本 | 技术变化 | 正文 | 资料 |
 | --- | --- | --- | --- | --- |
-| 2023 | [盘古气象](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/pangu) | 以三维结构建模天气变量，研究全球中期预报。 | [全球天气场预测](#node-graphcast) | [560](#ref-pangu) |
-| 2023 | [GraphCast](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/gcast) | 用图网络在多种空间尺度之间传递信息，推进天气状态。 | [全球天气场预测](#node-graphcast) | [559](#ref-gcast) |
-| 2025 | [Aurora](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/aurora) | 以地球系统基础模型为起点，向不同环境预测任务适配。 | [全球天气场预测](#node-graphcast) | [561](#ref-aurora) |
-| 2025 | [GenCast](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/gencast) | 产生一组可能的天气轨迹，支持概率与极端事件风险评测。 | [概率天气与集合预报](#node-gencast) | [562](#ref-gencast) |
-| 2026 | [WeatherNext 3](https://binary-1024.github.io/agent-evolution/models/#lineage/worlds/w3) | 结合发布说明核查集合规模、分辨率和评价时段，再比较业务价值。 | [概率天气与集合预报](#node-gencast) | [563](#ref-w3) |
+| 2023 | [盘古气象](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/pangu) | 以三维结构建模天气变量，研究全球中期预报。 | [全球天气场预测](#node-graphcast) | [560](#ref-pangu) |
+| 2023 | [GraphCast](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/gcast) | 用图网络在多种空间尺度之间传递信息，推进天气状态。 | [全球天气场预测](#node-graphcast) | [559](#ref-gcast) |
+| 2025 | [Aurora](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/aurora) | 以地球系统基础模型为起点，向不同环境预测任务适配。 | [全球天气场预测](#node-graphcast) | [561](#ref-aurora) |
+| 2025 | [GenCast](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/gencast) | 产生一组可能的天气轨迹，支持概率与极端事件风险评测。 | [概率天气与集合预报](#node-gencast) | [562](#ref-gencast) |
+| 2026 | [WeatherNext 3](https://binary-1024.github.io/agent-evolution/ai/#lineage/worlds/w3) | 结合发布说明核查集合规模、分辨率和评价时段，再比较业务价值。 | [概率天气与集合预报](#node-gencast) | [563](#ref-w3) |
 
 [返回模型谱系](#lineage)　·　[返回总目录](#contents)
 
@@ -20688,6 +29105,10 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 [人工智能的研究范围](#node-ai)　**显式表示**　[符号主义、规则与搜索](#node-symbolic)
 
 把知识写成符号和规则，是人工智能的一条重要路线，直到今天也常与模型生成的假设结合。
+
+[人工智能的研究范围](#node-ai)　**推导**　[逻辑理论机](#node-logictheorist)
+
+证明需要从已有前提出发寻找合法步骤。把“允许送修”的依据逐条列清，推导过程就有机会被复查。
 
 [人工智能的研究范围](#node-ai)　**经验**　[机器学习](#node-ml)
 
@@ -20901,6 +29322,10 @@ p̂ = 8 ÷ 10，z ≈ 1.96
 
 有向无环图允许用各节点在父节点条件下的分布相乘，写出一份联合概率模型。
 
+[贝叶斯网络与条件独立](#node-bayesnet)　**学习表示**　[反向传播](#node-backprop)
+
+若手选边缘不足以分清图案和破损，可以用最终误差一起调整前面各层的表示。
+
 [高斯过程回归](#node-gp)　**代理模型**　[贝叶斯优化](#node-bayesopt)
 
 高斯过程能同时估计目标函数的可能取值和不确定度，采集函数利用二者安排下一次昂贵试验。
@@ -21097,6 +29522,10 @@ L1 惩罚可以把部分系数压为零，因此也可用于特征筛选。高�
 
 单个线性分界无法分开异或的四个点。带非线性的隐藏层可以组合几条边界再做判断。
 
+[感知机](#node-perceptron)　**选择线索**　[多尺度边缘与细化](#node-canny)
+
+分类之前先问机器看得到什么。边缘检测能勾出裂口，也可能把封面上的一条黑线当成损伤。
+
 [多层感知机与异或](#node-mlp)　**沿用结构**　[逐位置前馈网络](#node-ffn)
 
 Transformer 的前馈子层在每个位置独立使用同一套小型多层网络，和跨位置交换信息的注意力分工。
@@ -21152,6 +29581,10 @@ ReLU 对负值直接截断，GELU 依输入大小平滑调整通过量，小负�
 [反向传播](#node-backprop)　**端到端**　[深度学习与表示学习](#node-deep)
 
 若最终任务损失能沿各层传回，早期特征也可从最终错误中改进。这让深层特征提取与预测能共同训练。
+
+[反向传播](#node-backprop)　**等待反馈**　[时序差分学习](#node-td0)
+
+破损判断能很快核实，是否顺利运到修补台要走好几步才知道。时序差分让后续估值帮助修正前面的选择。
 
 [自动微分与计算图](#node-autodiff)　**中间结果**　[激活检查点与重计算](#node-recompute)
 
@@ -21256,6 +29689,10 @@ Muon 直接处理矩阵更新方向，AdamW 主要按参数坐标调整尺度。
 <a id="map-perception"></a>
 
 ### 08　从像素到图结构
+
+[卷积与权重共享](#node-conv)　**交换信息**　[Transformer 架构](#node-transformer)
+
+书脊文字和远处的架号也需要联系。注意力可按内容建立远距离依赖，补充局部结构。
 
 [卷积与权重共享](#node-conv)　**分块**　[视觉 Transformer](#node-vit)
 
@@ -21616,6 +30053,10 @@ UCT 把置信上界式选择放进树的各个分岔口。分支下的回报会�
 [蒙特卡洛回报](#node-mc)　**等待长度**　[多步回报](#node-nstep)
 
 在有限回合里，若步数一直取到自然终止，多步目标无需再接估值，退化成实际采到的终局回报。
+
+[时序差分学习](#node-td0)　**利用结构**　[卷积与权重共享](#node-conv)
+
+回到摄像头。局部花纹在不同位置重复出现，卷积可以让它们共享一套处理方式。
 
 [多步回报](#node-nstep)　**混合步长**　[资格迹与 TD(λ)](#node-trace)
 
@@ -22056,6 +30497,10 @@ BERT 使用双向编码器和掩码任务，展示 Transformer 的结构与训�
 [Transformer 架构](#node-transformer)　**核心机制**　[缩放点积注意力](#node-attention)
 
 缩放点积注意力是原始 Transformer 交换位置间信息的核心操作。多头、掩码与残差使它可以反复组合。
+
+[Transformer 架构](#node-transformer)　**接上语言**　[对比式图文预训练](#node-clip)
+
+让图像和文字在可比较的空间里相遇，“蓝色精装书”便能成为一条查找线索。
 
 [查询、键和值](#node-qkv)　**保留什么**　[键值缓存](#node-kv)
 
@@ -22981,6 +31426,10 @@ QLoRA 对冻结权重采用低位存储，更新的是另外的低秩参数。�
 
 对比学习得到的视觉编码器可以提供图像特征，视觉指令模型再把这些特征接入语言生成并进行任务训练。
 
+[对比式图文预训练](#node-clip)　**走向行动**　[视觉语言动作模型](#node-rt2)
+
+确认目标以后还要使夹爪对准它。视觉、语言与操作示范可以共同影响输出的动作。
+
 [对比式图文预训练](#node-clip)　**定位**　[视觉定位与指代表达](#node-ground)
 
 整张图与文字相似还不够。多个杯子同框时，要把这句话落实到正确区域。
@@ -23185,6 +31634,10 @@ Transformer 可以充当预测去噪信号或速度的主干。校正流说明�
 
 把连续控制量分桶后，可以用预测离散编号的方式产生动作。分桶越粗，动作分辨率的上限越低。
 
+[视觉语言动作模型](#node-rt2)　**回到现场**　[实机评测与恢复能力](#node-robotcheck)
+
+用真实的送达位置、完好程度和接管记录验收。这也是区分“知道目标”与“做成任务”的最后一关。
+
 [视觉语言动作模型](#node-rt2)　**跨设备**　[跨本体示范数据](#node-openx)
 
 动作可以来自不同机器人。复用示范前要对齐坐标、时间尺度与动作含义。
@@ -23212,6 +31665,10 @@ Transformer 可以充当预测去噪信号或速度的主干。校正流说明�
 [动作扩散策略](#node-diffpolicy)　**连续片段**　[动作分块与时间集成](#node-act)
 
 动作分块规定预测多远，扩散策略规定怎样为一段动作建模。二者可同时用于连续控制。
+
+[动作扩散策略](#node-diffpolicy)　**审视示范**　[多场景机器人示范](#node-droid)
+
+检查这些动作来自哪些环境、视角和设备，才能知道换一张桌子究竟有多难。
 
 [流匹配动作专家](#node-pizero)　**生成动作**　[流匹配与校正流](#node-flowmatch)
 
@@ -24336,6 +32793,1262 @@ KDA 在混合主干里承担状态更新。具体层次、稀疏读取和数值�
 [复核负担与净节省](#node-reviewtime)　**合并计价**　[每份合格结果的总成本](#node-cost)
 
 模型、工具、重试和人工支出合计后，除以真正通过验收的任务数。
+
+<a id="map-symbols"></a>
+
+### 49　符号计算与机器推理
+
+[图灵机与可计算性](#node-tmachine)　**同一位作者**　[模仿游戏与行为测试](#node-turing)
+
+通用机器讨论如何模拟计算，模仿游戏则讨论怎样观察智能行为。
+
+[图灵机与可计算性](#node-tmachine)　**表示程序**　[Lisp 与符号表达式](#node-lisp)
+
+机器描述可以被编码，表达式也可以被程序逐层读取并改写。
+
+[逻辑理论机](#node-logictheorist)　**早期实例**　[符号主义、规则与搜索](#node-symbolic)
+
+在式子之间寻找推导路径，给符号操作赋予了解题含义。
+
+[逻辑理论机](#node-logictheorist)　**证明搜索**　[合一与归结](#node-resolution)
+
+早期启发式证明和归结反证选择的合法步骤不同，都要控制搜索规模。
+
+[逻辑理论机](#node-logictheorist)　**找路**　[A\* 启发式搜索](#node-astar)
+
+和证明一样，路径问题也有很多候选。这里用已走距离与剩余路程估计决定下一步优先试哪里。
+
+[Lisp 与符号表达式](#node-lisp)　**符号结构**　[逻辑理论机](#node-logictheorist)
+
+列表适合表示待操作的式子。逻辑理论机更早就用符号结构搜索证明。
+
+[一阶逻辑与量词](#node-predicate)　**代入变量**　[合一与归结](#node-resolution)
+
+量词和谓词写出前提，归结依赖变量替换使子句能够配对。
+
+[一阶逻辑与量词](#node-predicate)　**限制句式**　[霍恩规则与逻辑编程](#node-logicprogram)
+
+限制可用子句的形状，就能为一类逻辑查询设计具体执行办法。
+
+[合一与归结](#node-resolution)　**目标消解**　[霍恩规则与逻辑编程](#node-logicprogram)
+
+以查询作为目标，逐条匹配规则的结论，可以把证明变成可执行的搜索。
+
+[霍恩规则与逻辑编程](#node-logicprogram)　**专家规则**　[专家系统与置信因子](#node-expert)
+
+从目标倒推条件可以查出还缺哪些事实。置信因子另行处理证据的分量。
+
+[专家系统与置信因子](#node-expert)　**两种程度**　[模糊集合与规则控制](#node-fuzzy)
+
+证据支持一个假设的程度，与对象属于模糊集合的程度，回答不同问题。
+
+[专家系统与置信因子](#node-expert)　**指定知识**　[约束满足与弧一致性](#node-constraint)
+
+规则给出条件触发的推论，约束刻画允许共同出现的取值。
+
+[约束满足与弧一致性](#node-constraint)　**表示转换**　[命题可满足性与理论求解](#node-smt)
+
+有限的选择可写成布尔条件，时间和容量还可交给整数理论检查。
+
+[命题可满足性与理论求解](#node-smt)　**两种检查**　[形式语言与证明检查](#node-lean)
+
+求解器可寻找满足条件的赋值，证明内核则核验给定证明是否合乎规则。
+
+<a id="map-searchplan"></a>
+
+### 50　路径、博弈与任务规划
+
+[按累计代价扩展](#node-dijk)　**加入估价**　[A\* 启发式搜索](#node-astar)
+
+剩余代价一律设为零时，A\* 依已走成本排序，与一致代价搜索相合。
+
+[按累计代价扩展](#node-dijk)　**分解路径**　[贝尔曼方程](#node-bellman)
+
+从起点向外确认距离和从下一状态回推代价，都利用了最优路径的子结构。
+
+[A\* 启发式搜索](#node-astar)　**可采纳性**　[松弛问题与启发函数](#node-heuristic)
+
+剩余估计若总是保守，配合正确的重开和终止规则可以保住最优解。
+
+[A\* 启发式搜索](#node-astar)　**从样本学**　[感知机](#node-perceptron)
+
+地图可以给定，书脊怎样算破损却很难穷举。带标注的例子能帮助分类器调整边界。
+
+[松弛问题与启发函数](#node-heuristic)　**缩小搜索**　[逻辑理论机](#node-logictheorist)
+
+证明程序和路线程序都能给候选排序，只有特定问题才具备代价下界保证。
+
+[极小化极大与逆向归纳](#node-minimaxgame)　**修剪枝条**　[α–β 剪枝](#node-alphabeta)
+
+上下界足以排除不会改变极小化极大值的部分应手。
+
+[极小化极大与逆向归纳](#node-minimaxgame)　**两种预算**　[蒙特卡洛树搜索](#node-mcts)
+
+极值回推强调对手的最佳回应，采样树搜索还要分配每个分支的模拟次数。
+
+[α–β 剪枝](#node-alphabeta)　**工程实现**　[深蓝与专用棋机](#node-deepblue)
+
+大规模棋机利用搜索界限和走子次序节约计算，把资源给可能改变结论的分支。
+
+[深蓝与专用棋机](#node-deepblue)　**棋力来源**　[AlphaGo](#node-alphago)
+
+专用估值与学习型估值都可配合搜索，两种棋类的规则和可选着法也有差别。
+
+[动作的前提与效果](#node-strips)　**并行条件**　[规划图与互斥传播](#node-graphplan)
+
+动作条件与效果决定哪些步骤能同层出现、哪些互相抵触。
+
+[动作的前提与效果](#node-strips)　**动作词汇**　[规划领域描述语言](#node-pddl)
+
+早期规划动作表达可写进通用描述语言，时间和数值资源又要求更多构造。
+
+[通用问题求解器与手段目的分析](#node-meansends)　**问题分解**　[逻辑理论机](#node-logictheorist)
+
+早期证明程序要挑选推导步骤，通用问题求解器进一步把缩小差异和满足操作条件组织成可复用的过程。
+
+[通用问题求解器与手段目的分析](#node-meansends)　**执行条件**　[动作的前提与效果](#node-strips)
+
+一个动作还不能执行时，可以先把未满足的前提变成要解决的子问题。
+
+[通用问题求解器与手段目的分析](#node-meansends)　**指导方向**　[松弛问题与启发函数](#node-heuristic)
+
+差异表指向可能有用的操作，启发函数给候选状态估计代价。两种提示都依赖问题的表示。
+
+[规划图与互斥传播](#node-graphplan)　**局部相容**　[约束满足与弧一致性](#node-constraint)
+
+排除两两冲突能缩小候选范围，最后仍要找一份整体相容的安排。
+
+[规划领域描述语言](#node-pddl)　**问题与环境**　[环境与观测接口](#node-environment)
+
+领域描述给出预期转移规则，环境接口提供一次交互实际观察到的结果。
+
+<a id="map-knowledgegraph"></a>
+
+### 51　常识、知识图谱与神经符号方法
+
+[语义网络](#node-semnet)　**组织概念**　[框架与默认槽位](#node-frame)
+
+关系网描述实体间的联系，框架把一组常见关系集中到同一情景中。
+
+[语义网络](#node-semnet)　**边的含义**　[三元组与资源标识](#node-rdf)
+
+给对象和关系约定可共享的标识，语义网络才能在不同来源间合并。
+
+[框架与默认槽位](#node-frame)　**保留例外**　[常识库与语境](#node-cyc)
+
+槽位的默认预期和常识规则都需要标明何时能够被新事实推翻。
+
+[常识库与语境](#node-cyc)　**表达常识**　[一阶逻辑与量词](#node-predicate)
+
+量词和谓词可以写下许多一般规则，语境与例外还需额外表示。
+
+[三元组与资源标识](#node-rdf)　**增加语义**　[本体与开放世界假设](#node-ontology)
+
+一批三元组给出断言，本体可以进一步规定类别间的包含与等价。
+
+[本体与开放世界假设](#node-ontology)　**隐含事实**　[图模式查询](#node-sparql)
+
+是否先执行本体推理，会改变同一查询能否匹配到未直接登记的类别。
+
+[图模式查询](#node-sparql)　**查局部或全局**　[图检索与全局摘要](#node-graphrag)
+
+图模式检索精确的变量绑定，社区摘要帮助归纳覆盖许多实体的主题。
+
+[证据驱动的问答](#node-watson)　**问答证据**　[检索增强生成](#node-rag)
+
+候选排序和检索辅助生成都要找相关材料，最终答案的形成机制不同。
+
+[证据驱动的问答](#node-watson)　**抢答门槛**　[概率校准与可靠性图](#node-calibration)
+
+候选有最高分仍可能不足以抢答，需要把分数和真实答对机会对照。
+
+[平移式知识嵌入](#node-transe)　**预测缺边**　[三元组与资源标识](#node-rdf)
+
+嵌入方法可从三元组练习关系排序，预测得到的边须和已确认事实分层。
+
+[平移式知识嵌入](#node-transe)　**几何类比**　[Word2Vec 两种预测方向](#node-w2v)
+
+两者都能用向量差讨论关系。TransE 把关系平移直接写进训练目标。
+
+[神经谓词与概率逻辑](#node-neurosymbolic)　**感知入口**　[霍恩规则与逻辑编程](#node-logicprogram)
+
+在规则的某个条件上接入神经谓词，逻辑关系就能使用图像分类结果。
+
+[神经谓词与概率逻辑](#node-neurosymbolic)　**两种合作**　[神经符号几何推理](#node-geometry)
+
+概率判断参与推论和神经网络提出辅助构造，是两种不同的分工方式。
+
+<a id="map-inference"></a>
+
+### 52　概率推断与因果判断
+
+[因子图](#node-factorgraph)　**拆分分布**　[贝叶斯网络与条件独立](#node-bayesnet)
+
+给定父节点的局部条件概率可以作为一组因子，乘积还原联合分布。
+
+[因子图](#node-factorgraph)　**安排消息**　[和积算法与信念传播](#node-sumproduct)
+
+变量和因子的交替结构规定各条消息从哪里来、在哪一步求和。
+
+[和积算法与信念传播](#node-sumproduct)　**邻域计算**　[图神经网络](#node-gnn)
+
+沿边汇总的结构相似。学习到的向量消息通常没有精确边缘概率的保证。
+
+[从数据学习图结构](#node-notears)　**学习结构**　[贝叶斯网络与条件独立](#node-bayesnet)
+
+贝叶斯网络给出依赖结构的表示法，连续无环约束提供一种寻找候选结构的办法。
+
+[从数据学习图结构](#node-notears)　**方向依据**　[干预与后门调整](#node-do)
+
+观测拟合能筛选结构，干预含义仍要有额外证据支持。
+
+[马尔可夫链蒙特卡洛](#node-mcmc)　**设计转移**　[马尔可夫性](#node-markov)
+
+人为规定的转移概率可以让目标分布保持不变，以便从难算的分布中抽样。
+
+[马尔可夫链蒙特卡洛](#node-mcmc)　**近似代价**　[变分推断](#node-variational)
+
+长链的混合速度和近似分布的表达限制，造成两类不同的后验误差。
+
+[变分推断](#node-variational)　**摊销推断**　[变分自动编码器](#node-vae)
+
+用共享编码器输出每个样本的近似后验参数，减少重复求解的代价。
+
+[粒子滤波](#node-particle)　**维护信念**　[部分可观测决策](#node-pomdp)
+
+带权样本能近似保留部分可观测决策中对隐藏状态的多种猜测。
+
+[粒子滤波](#node-particle)　**时间推断**　[和积算法与信念传播](#node-sumproduct)
+
+离散小状态可以精确传消息，连续复杂状态可改用有限粒子近似递推。
+
+[辛普森悖论](#node-simpson)　**权重选择**　[宏平均与微平均](#node-macro)
+
+各类按同样分量汇总和按样本数加权，可能给出不同的比较方向。
+
+[辛普森悖论](#node-simpson)　**选择分层**　[干预与后门调整](#node-do)
+
+发现汇总与分层的方向相反后，要先判断分层变量在因果图中的角色。
+
+[干预与后门调整](#node-do)　**总体与个案**　[潜在结果与个案反事实](#node-counterfactual)
+
+改变分配机制后的平均效果，通常不足以还原同一人的另一段经历。
+
+[潜在结果与个案反事实](#node-counterfactual)　**缺失对照**　[因果效应与混杂](#node-causal)
+
+一个对象只暴露在一种选择下，识别平均效果要借助可比较的其他对象。
+
+[因果问题的分层检验](#node-cladder)　**分层出题**　[潜在结果与个案反事实](#node-counterfactual)
+
+已知发生了什么再替换一个条件，正是因果检验中需要保留个案信息的一类题。
+
+[因果问题的分层检验](#node-cladder)　**干预语义**　[干预与后门调整](#node-do)
+
+题目里把观察换成主动指定，参考程序就要按干预后的机制重新计算。
+
+<a id="map-nature"></a>
+
+### 53　进化计算与群体智能
+
+[遗传算法与选择压力](#node-ga)　**改变编码**　[遗传编程](#node-gpcode)
+
+数组片段换成表达式子树，交叉便能改变一条程序的组成。
+
+[遗传算法与选择压力](#node-ga)　**选择对象**　[协方差矩阵自适应](#node-cma)
+
+一类做法重组个体，另一类根据优良样本更新产生个体的分布。
+
+[协方差矩阵自适应](#node-cma)　**联动调整**　[协方差、相关与独立性](#node-covariance)
+
+样本中经常同时改善的坐标，可以通过搜索分布的协方差保留下来。
+
+[遗传编程](#node-gpcode)　**候选来源**　[程序进化与自动评价](#node-evolve)
+
+树交叉与语言模型提议都可以产生新程序，外部评价决定保留哪些。
+
+[群集运动与局部规则](#node-boids)　**运动与搜索**　[粒子群优化](#node-pso)
+
+群集模拟关心队形，粒子群把邻居发现的高分位置用来引导参数搜索。
+
+[群集运动与局部规则](#node-boids)　**同名辨析**　[蜂群、交接与并行编排](#node-swarm)
+
+局部邻居产生群体行为与软件中的任务交接需要观察不同的信号。
+
+[粒子群优化](#node-pso)　**共享经验**　[蚁群优化](#node-aco)
+
+粒子共享优秀位置，蚂蚁通过解的组成片段上的痕迹交流。
+
+[蚁群优化](#node-aco)　**环境通信**　[多智能体强化学习](#node-marl)
+
+信息素是一种间接协调机制，多智能体强化学习还可以从回报中学习通信策略。
+
+[演化网络拓扑](#node-neat)　**结构变异**　[遗传算法与选择压力](#node-ga)
+
+保留历史标记帮助对齐两个长度和连线方式都可能不同的个体。
+
+[演化网络拓扑](#node-neat)　**保护差异**　[质量多样性与精英档案](#node-mapelites)
+
+按网络结构划分物种和按行为分格留优，分别保护结构创新与行为多样性。
+
+[质量多样性与精英档案](#node-mapelites)　**保留支线**　[开放式环境与解的共同演化](#node-poet)
+
+精英档案在给定行为坐标下留优，共同演化还能改变产生行为的挑战。
+
+[开放式环境与解的共同演化](#node-poet)　**题目难度**　[课程学习与训练顺序](#node-curriculum)
+
+课程学习安排练习顺序，开放式演化还让求解进展影响下一批题目。
+
+<a id="map-linguistics"></a>
+
+### 54　从语法到语义与翻译
+
+[短语结构与形式文法](#node-cfgsyntax)　**从描述到执行**　[图表句法分析](#node-earley)
+
+文法定义哪些组合可行，图表解析器复用局部匹配来找出这些组合。
+
+[短语结构与形式文法](#node-cfgsyntax)　**读与写**　[语法约束解码](#node-grammar)
+
+解析器判断输入能否构成一句话，受约束的解码器借助文法排除不合法的下一步。
+
+[图表句法分析](#node-earley)　**结构选择**　[树库与结构标注](#node-treebank)
+
+分析器产生的候选树可以同人工标注比较，检查系统倾向哪些分组。
+
+[树库与结构标注](#node-treebank)　**两种标记**　[依存句法](#node-dependency)
+
+成分边界和词间依存记录句子结构的不同方面，转换时要说明中心词规则。
+
+[依存句法](#node-dependency)　**语法到角色**　[语义角色标注](#node-srl)
+
+主语和宾语给语义分析提供线索，被动结构却提醒我们二者不可直接等同。
+
+[词义网络与消歧](#node-wordsense)　**组织词义**　[语义网络](#node-semnet)
+
+把单个义项作为节点，就可以用上下位关系寻找具体含义的近邻。
+
+[词义网络与消歧](#node-wordsense)　**语境选义**　[上下文化词表示](#node-elmo)
+
+词典列出几个可能解释，上下文表示可以帮助区分同形词在不同句子里的用法。
+
+[语义角色标注](#node-srl)　**跨句合并**　[共指消解](#node-coref)
+
+本句事件角色若由代词填入，还要找到它指向的实体。
+
+[共指消解](#node-coref)　**推断前提**　[自然语言推断](#node-nli)
+
+两句话中的名字或代词被认成同一人时，才能把针对该人的断言结合。
+
+[自然语言推断](#node-nli)　**评测构成**　[通用语言理解套件](#node-glue)
+
+通用理解套件纳入句对推断，用来检验模型是否保留了关系和否定。
+
+[统计词对齐](#node-ibmalign)　**隐含配对**　[期望最大化](#node-em)
+
+从句对估计词对齐时，可交替估计软计数与更新翻译参数。
+
+[统计词对齐](#node-ibmalign)　**扩大单位**　[短语统计机器翻译](#node-phrasemt)
+
+词对齐提供可供短语抽取的边界，片段组合再处理局部习语和调序。
+
+[短语统计机器翻译](#node-phrasemt)　**对齐位置**　[加性注意力与软对齐](#node-bahdanau)
+
+短语表预先抽取片段，神经翻译的注意力能随生成进度调整读取位置。
+
+[低资源与多向翻译](#node-lowresource)　**语料分配**　[多语共享与语言迁移](#node-multilingual)
+
+共享词表只解决了一部分表示问题，各语种实际参与训练的次数也会左右迁移。
+
+[低资源与多向翻译](#node-lowresource)　**从字到声**　[多语种语音互译](#node-seamless)
+
+扩展到口语翻译后，语言方向之外还要考虑声学条件和输出语音的可懂度。
+
+<a id="map-listening"></a>
+
+### 55　听觉、语音识别与说话人
+
+[声谱图与短时分析](#node-spectro)　**频率压缩**　[梅尔频率倒谱系数](#node-mfcc)
+
+短窗的频带能量还可经过听觉尺度汇总、取对数和变换，提取平滑包络。
+
+[声谱图与短时分析](#node-spectro)　**合成接口**　[文字转语音与声码器](#node-tts)
+
+语音合成可以先预测一张时频图，再由声码器产生波形。
+
+[梅尔频率倒谱系数](#node-mfcc)　**模板代价**　[动态时间规整](#node-dtw)
+
+将每帧变成同维特征，才能给两段不同长度的声音逐格计算匹配代价。
+
+[动态时间规整](#node-dtw)　**路径递推**　[维特比解码](#node-viterbi)
+
+寻找时间对齐和寻找最可能状态序列都保留到达当前位置的最佳前缀。
+
+[混合式声学模型](#node-hybridasr)　**时间骨架**　[隐马尔可夫模型](#node-hmm)
+
+替换局部声学估计器后，隐藏发音阶段之间的转移仍能帮助解码。
+
+[混合式声学模型](#node-hybridasr)　**标注接口**　[端到端语音转写](#node-deepspeech)
+
+显式发音状态的训练目标逐步让位于能容纳多种对齐的整句目标。
+
+[端到端语音转写](#node-deepspeech)　**合并对齐**　[连接时序分类](#node-ctc)
+
+把重复标签和空白按规则折叠，不同发音时长便能对应同一串字。
+
+[卷积增强的语音编码器](#node-conformer)　**编码路线**　[端到端语音转写](#node-deepspeech)
+
+由循环读取到卷积与注意力组合，改变的是从声音抽取上下文的方式。
+
+[卷积增强的语音编码器](#node-conformer)　**接入流式系统**　[流式转导器](#node-rnnt)
+
+分块的声学编码器能给转导器提供输入表示，两者分别影响等待和输出决策。
+
+[麦克风阵列与波束形成](#node-beamform)　**分频处理**　[声谱图与短时分析](#node-spectro)
+
+阵列可以在不同频段单独调整合成权重，需保留跨麦克风相位信息。
+
+[麦克风阵列与波束形成](#node-beamform)　**分离线索**　[声源分离与深度聚类](#node-separation)
+
+波束形成利用到达方向，学习型分离也能利用单通道里的声音结构。
+
+[声源分离与深度聚类](#node-separation)　**输出区别**　[说话人分段与重叠检测](#node-diarization)
+
+恢复各路声波和标记每位说话人的活动区间是两种可独立验收的任务。
+
+[说话人分段与重叠检测](#node-diarization)　**重叠话轮**　[视听全双工与话轮管理](#node-duplex)
+
+两路同时发声时，判断谁仍在讲话能帮助系统决定要不要让出话轮。
+
+<a id="map-fusion"></a>
+
+### 56　跨感官学习与组合理解
+
+[典型相关分析](#node-cca)　**配对观测**　[对比式图文预训练](#node-clip)
+
+两种方法都需要来自不同通道的对应信息，一个最大化线性相关，一个学习对比式表示。
+
+[典型相关分析](#node-cca)　**共享坐标**　[以图像为中介的跨模态绑定](#node-imagebind)
+
+从两组线性投影到围绕图像的多组编码器，共享表示的约束方式发生变化。
+
+[视听冲突与麦格克效应](#node-mcgurk)　**对齐试验**　[聚类伪标签与视听表示](#node-hubert)
+
+口型和声音可以共同训练，也可以故意错开，检验模型实际依赖哪一路。
+
+[视听冲突与麦格克效应](#node-mcgurk)　**画外声音**　[说话人分段与重叠检测](#node-diarization)
+
+发音人归属会受口型线索影响，画面与声音冲突时尤其要检查时间同步。
+
+[以图像为中介的跨模态绑定](#node-imagebind)　**多路召回**　[跨模态向量检索](#node-multiencode)
+
+共同向量空间可用于跨类型检索，支持哪些输入与配对要逐项确认。
+
+[看图描述与视觉注意力](#node-showattend)　**更换读取对象**　[加性注意力与软对齐](#node-bahdanau)
+
+逐步读取源句位置的做法也可以用于选择待描述的图像区域。
+
+[看图描述与视觉注意力](#node-showattend)　**证据强度**　[注意力权重与解释边界](#node-attnexp)
+
+热图指出读取权重，移除物体再对比输出才能进一步检查模型依赖。
+
+[潜变量查询与信息瓶颈](#node-perceiver)　**缩短视觉输入**　[交错图文与门控跨注意力](#node-flamingo)
+
+少量潜变量读取大量局部向量的做法，为视觉特征重采样提供思路。
+
+[潜变量查询与信息瓶颈](#node-perceiver)　**接口比较**　[查询变换器](#node-qformer)
+
+两者都可以让少量查询读取大量视觉信息，训练任务和读入方式各异。
+
+[开放词汇检测与短语定位](#node-opendet)　**区域指代**　[视觉定位与指代表达](#node-ground)
+
+文本可以成为检测类别，也可以给出指向图中某个对象的完整表达。
+
+[开放词汇检测与短语定位](#node-opendet)　**放开类别**　[物体检测](#node-detect)
+
+把固定类别分数换成区域与词语的匹配，检测器就可以接受新的文字查询。
+
+[视觉问答与成对换图](#node-vqa)　**改变任务**　[看图描述与视觉注意力](#node-showattend)
+
+主动描述和按问题作答都会读取图像，问题额外规定了哪些信息相关。
+
+[视觉问答与成对换图](#node-vqa)　**控制材料**　[可控场景与组合推理](#node-clevr)
+
+自然照片提供真实分布，合成场景可以固定背景后逐项改变属性。
+
+[可控场景与组合推理](#node-clevr)　**组合关系**　[双图双句组合测试](#node-winoground)
+
+可执行的操作序列与双图配对，从不同角度检查模型能否保留属性和关系。
+
+[双图双句组合测试](#node-winoground)　**检验图文匹配**　[对比式图文预训练](#node-clip)
+
+将两句含词相同的文字分别与两张图打分，能揭示模型是否只看物体共现。
+
+<a id="map-sight"></a>
+
+### 57　计算机视觉与物体识别
+
+[图像区域与早期视觉计划](#node-summer)　**局部边界**　[多尺度边缘与细化](#node-canny)
+
+区域划分需要线索，亮暗跃迁可以提供物体边界的一部分证据。
+
+[图像区域与早期视觉计划](#node-summer)　**区域目标**　[语义分割与 U-Net](#node-unet)
+
+早期计划把场景分成有意义的区域，稠密预测后来可以为每个像素指定类别。
+
+[霍夫变换与形状投票](#node-hough)　**先找点再找线**　[多尺度边缘与细化](#node-canny)
+
+细化后的边缘点可在直线参数空间中投票，跨过局部间断。
+
+[霍夫变换与形状投票](#node-hough)　**几何核对**　[尺度不变的局部描述](#node-sift)
+
+局部点匹配可对共同的变换参数投票，过滤无法形成一致几何的候选。
+
+[多尺度边缘与细化](#node-canny)　**处理不确定**　[贝叶斯网络与条件独立](#node-bayesnet)
+
+光线、纸张花纹和裂痕都影响所见。概率图把可能的原因和证据分开，提醒人们检查条件依赖。
+
+[积分图与级联检测](#node-cascadeface)　**筛选特征**　[AdaBoost 与梯度提升](#node-boost)
+
+提升算法逐轮关注困难窗口，组合出能快速排除背景的检测器。
+
+[积分图与级联检测](#node-cascadeface)　**滑窗检测**　[方向梯度直方图](#node-hog)
+
+亮暗矩形和方向统计是两种描述候选窗口的方法，计算代价和不变性不同。
+
+[尺度不变的局部描述](#node-sift)　**梯度方向**　[方向梯度直方图](#node-hog)
+
+关键点周围的局部描述和规则网格统计都能利用梯度方向，坐标参照不同。
+
+[方向梯度直方图](#node-hog)　**线性判别**　[支持向量机](#node-svm)
+
+行人窗口先变成方向直方图，再交给最大间隔分类器计算分数。
+
+[场景中的对象与实例标注](#node-coco)　**场景考题**　[物体检测](#node-detect)
+
+包含多个对象和遮挡的标注要求检测器报告类别、数量与位置。
+
+[场景中的对象与实例标注](#node-coco)　**像素监督**　[实例分割与区域对齐](#node-maskrcnn)
+
+逐实例的掩码提供区域内部的训练目标，边框只能标出大概范围。
+
+[实例分割与区域对齐](#node-maskrcnn)　**分割对象**　[语义分割与 U-Net](#node-unet)
+
+逐类涂色和逐个体分割需要不同标签，邻接的同类物体尤其能体现差别。
+
+[集合预测与二分匹配](#node-detr)　**控制重复**　[物体检测](#node-detect)
+
+集合匹配在训练时分配对象，和预测后按框重叠去重属于不同阶段。
+
+[集合预测与二分匹配](#node-detr)　**查询对象**　[开放词汇检测与短语定位](#node-opendet)
+
+将对象查询引入语言信息，可以把检测目标进一步限定在文字要求的范围。
+
+[稠密视觉特征的保持](#node-densefeature)　**保留空间**　[无标签自蒸馏](#node-dino)
+
+自蒸馏可以学整体语义，参考图块之间的相似性还能约束局部结构。
+
+[稠密视觉特征的保持](#node-densefeature)　**局部特征**　[可提示分割](#node-sam)
+
+按提示切出区域需要保留位置差异，可用稠密任务检查视觉主干是否足够细致。
+
+<a id="map-pictures"></a>
+
+### 58　图像合成、修复与编辑
+
+[邻域采样与纹理合成](#node-texture)　**复用样图**　[图块匹配与传播](#node-patchmatch)
+
+从已有邻域借信息时，可以让相近位置分享可能合适的位移。
+
+[邻域采样与纹理合成](#node-texture)　**补全条件**　[局部重绘与图生图](#node-inpaint)
+
+局部纹理采样和生成式重绘都利用已知邻域，后者还可依赖外部训练经验。
+
+[图块匹配与传播](#node-patchmatch)　**细节来源**　[单图像超分辨率](#node-superres)
+
+直接借取同图补丁与学习低清到高清的映射，对新增细节给出了不同来源。
+
+[单图像超分辨率](#node-superres)　**保真检查**　[感知距离](#node-lpips)
+
+恢复结果的深层感知距离能补充像素误差，却不能认证原本不可见的小字。
+
+[神经风格迁移](#node-styletransfer)　**两种相关性**　[稠密视觉特征的保持](#node-densefeature)
+
+风格损失常对照通道之间的相关，空间保持则可比较图块之间的相似性。
+
+[神经风格迁移](#node-styletransfer)　**目标画面**　[配对图像翻译](#node-pix2pix)
+
+匹配风格统计与使用成对目标图，给出了不同粒度的外观监督。
+
+[配对图像翻译](#node-pix2pix)　**配对条件**　[无配对图像翻译](#node-cyclegan)
+
+移除一一对应的目标后，可以用往返恢复增加限制。
+
+[无配对图像翻译](#node-cyclegan)　**分辨集合**　[生成对抗网络](#node-gan)
+
+两个方向的判别器分别检查生成结果是否像各自的目标图像集合。
+
+[交叉注意力与提示编辑](#node-promptedit)　**注意力入口**　[潜在扩散与稳定扩散](#node-ldm)
+
+文字通过交叉注意力进入去噪网络的位置，提供了干预布局的机会。
+
+[交叉注意力与提示编辑](#node-promptedit)　**控制时机**　[按自然语言编辑图片](#node-instructpix)
+
+可在采样时复用注意力，也可以先用编辑对训练出接受指令的模型。
+
+[按自然语言编辑图片](#node-instructpix)　**图像条件**　[图像提示适配器](#node-ipadapter)
+
+一类模型把输入当成要编辑的底图，另一类把参考图当成生成线索。
+
+[图像提示适配器](#node-ipadapter)　**控制对象**　[结构条件网络](#node-controlnet)
+
+参考图传递外观条件，深度图或线稿等空间条件更直接地描述布局。
+
+[感知距离](#node-lpips)　**评价单位**　[图像集合的分布距离](#node-fid)
+
+逐图对齐比较和整批分布比较使用不同统计单位，数值无法直接互换。
+
+[图像集合的分布距离](#node-fid)　**评估生成分布**　[生成对抗网络](#node-gan)
+
+生成器需要兼顾样本质量与覆盖度，特征统计量提供一项集合层面的读数。
+
+<a id="map-motion"></a>
+
+### 59　视频、运动与时间一致性
+
+[光流与孔径问题](#node-optflow)　**更新位移**　[全对相关与迭代光流](#node-raft)
+
+亮度与平滑先验之外，还可以学习跨帧特征并逐轮细化匹配。
+
+[光流与孔径问题](#node-optflow)　**运动输入**　[双流动作识别](#node-twostream)
+
+把连续帧间的二维位移堆起来，可作为独立的时间流。
+
+[全对相关与迭代光流](#node-raft)　**跨度区别**　[联合点跟踪](#node-cotracker)
+
+两帧间的稠密位移和跨许多帧的点轨迹都要处理对应，后者更依赖长期身份。
+
+[检测、关联与身份保持](#node-tracking)　**跟踪对象**　[联合点跟踪](#node-cotracker)
+
+检测框代表整体对象，查询点可以刻画对象内部的局部移动和遮挡。
+
+[检测、关联与身份保持](#node-tracking)　**串起每帧**　[物体检测](#node-detect)
+
+一帧的检测给出候选，跨帧关联另外决定哪些框属于同一个对象。
+
+[双流动作识别](#node-twostream)　**时空卷积**　[时空卷积与权重膨胀](#node-i3d)
+
+双流拆开外观与运动，三维卷积可在各自的输入中直接聚合局部时间变化。
+
+[时空卷积与权重膨胀](#node-i3d)　**多一个维度**　[卷积与权重共享](#node-conv)
+
+把空间卷积核沿时间扩展，就能对短片段中的时空模式产生响应。
+
+[快慢双速率网络](#node-slowfast)　**两路分工**　[双流动作识别](#node-twostream)
+
+不同帧率与不同信号类型都可以形成双路结构，分工依据不同。
+
+[快慢双速率网络](#node-slowfast)　**读取密度**　[视频抽帧与时间定位](#node-videotime)
+
+高帧率支路与任务抽帧都在决定哪些短促动作有机会被看见。
+
+[分解时空注意力](#node-timesformer)　**加入时间**　[视觉 Transformer](#node-vit)
+
+图像块增加时间坐标后，注意力还要决定跨帧和帧内在哪几步计算。
+
+[分解时空注意力](#node-timesformer)　**表示与目标**　[视频掩码预训练](#node-videomae)
+
+视频注意力组织词元间通信，遮挡重建则提供训练这种表示的练习。
+
+[视频掩码预训练](#node-videomae)　**连续遮挡**　[掩码图像建模](#node-mae)
+
+从单张图片盖住若干块，到连续多帧遮相同位置，减少了从邻帧直接复制的机会。
+
+[从图像先验学习运动](#node-videoldm)　**复用图像**　[视频扩散与时序建模](#node-videodiff)
+
+时间层使潜在图像模型可以学习多帧之间的去噪协调。
+
+[从图像先验学习运动](#node-videoldm)　**动作验收**　[视频质量分项测量](#node-vbench)
+
+借用静态图像先验后，必须同时检查画质提升和运动幅度。
+
+[视频质量分项测量](#node-vbench)　**拆开得分**　[物理常识与视频检验](#node-videophy)
+
+主体连贯和动作平滑之外，还能专门问材料接触是否符合物理常识。
+
+[物理常识与视频检验](#node-videophy)　**干预检验**　[可交互视频世界](#node-interactive)
+
+视频常识检查只看已经生成的片段，实时交互还需比较动作改变后的不同未来。
+
+<a id="map-geometry3d"></a>
+
+### 60　多视几何与三维表示
+
+[针孔相机与投影](#node-pinhole)　**射线关系**　[极线约束与双视重建](#node-epipolar)
+
+一个像素对应一束方向，第二个机位把这条射线的可能投影限制到一条线上。
+
+[针孔相机与投影](#node-pinhole)　**发出光线**　[神经辐射场](#node-nerf)
+
+渲染新图之前，要先从空间中的相机中心为像素构造观察光线。
+
+[极线约束与双视重建](#node-epipolar)　**限制匹配**　[双目视差与三角测量](#node-stereo)
+
+沿极线查到同一点在另一个机位的坐标，才能利用两条视线估计深度。
+
+[双目视差与三角测量](#node-stereo)　**已知与未知机位**　[运动恢复结构](#node-sfm)
+
+已知基线可恢复有单位的深度，从移动照片同时推机位时尺度可能不确定。
+
+[双目视差与三角测量](#node-stereo)　**加入地图**　[同步定位与建图](#node-slam)
+
+路上看到的地标还可以帮助重新定位。发现同一扇门时，先前的轨迹也可能一起被修正。
+
+[随机采样一致性](#node-ransac)　**筛掉错配**　[尺度不变的局部描述](#node-sift)
+
+局部描述子给出相似点候选，共同的相机或平面几何关系用于去掉离群匹配。
+
+[随机采样一致性](#node-ransac)　**稳健初始化**　[运动恢复结构](#node-sfm)
+
+运动恢复结构依赖关键图像对的几何关系，初始化前要排除大量错误对应。
+
+[运动恢复结构](#node-sfm)　**全局校正**　[光束法平差](#node-bundle)
+
+增量加入照片会积累局部误差，可再联合修正各个机位和可见的空间点。
+
+[光束法平差](#node-bundle)　**预测后精修**　[前向多视几何预测](#node-vggt)
+
+学习到的相机和轨迹可以提供初值，再按投影约束调整多个视图的一致性。
+
+[点集网络与排列不变性](#node-pointnet)　**无序汇总**　[池化、步幅与感受野](#node-pool)
+
+使用对称的全局池化可以使打乱空间点的输入顺序不影响输出。
+
+[点集网络与排列不变性](#node-pointnet)　**两种形状**　[符号距离场与隐式表面](#node-sdf)
+
+有限点集记录采样位置，隐式距离函数可以在其他连续位置接受查询。
+
+[符号距离场与隐式表面](#node-sdf)　**场的含义**　[神经辐射场](#node-nerf)
+
+符号距离用零值定义表面，辐射场的密度和颜色服务于视图合成。
+
+[双视图点图回归](#node-dust3r)　**直接预测**　[双目视差与三角测量](#node-stereo)
+
+传统双目使用已知相机约束，学习式点图方法可把匹配和几何估计合到一起。
+
+[双视图点图回归](#node-dust3r)　**视图范围**　[前向多视几何预测](#node-vggt)
+
+一对图像的共同点图与整批照片的联合几何预测提供不同的输入接口。
+
+<a id="map-control"></a>
+
+### 61　控制论、反馈与运动规划
+
+[负反馈与控制论](#node-feedback)　**组成纠偏量**　[比例、积分与微分控制](#node-pid)
+
+目标与观测的差值可进入比例、积分和微分三种计算。
+
+[负反馈与控制论](#node-feedback)　**信号区别**　[强化学习](#node-rl)
+
+控制回路可以立刻利用位置偏差纠正动作，强化学习用回报更新以后的策略。
+
+[负反馈与控制论](#node-feedback)　**状态估计**　[卡尔曼滤波](#node-kalman)
+
+轮子推算的位置和相机读数经常不一致。根据两路误差模型分配权重。
+
+[比例、积分与微分控制](#node-pid)　**调节后果**　[稳定性与李雅普诺夫函数](#node-stability)
+
+纠偏增益与时间延迟共同决定误差是衰减还是持续振荡。
+
+[稳定性与李雅普诺夫函数](#node-stability)　**控制保证**　[模型预测控制](#node-mpc)
+
+滚动求解的稳定性可借助终端条件和合适的代价函数分析。
+
+[坐标系与正运动学](#node-forwardkin)　**坐标变换**　[矩阵乘法](#node-matmul)
+
+不同连杆的坐标变换按次序相乘，就能从关节读数算出夹具位置。
+
+[坐标系与正运动学](#node-forwardkin)　**正反方向**　[逆运动学与可达性](#node-ik)
+
+正向求末端位姿，反向查哪些姿势能实现给定目标。
+
+[逆运动学与可达性](#node-ik)　**局部修正**　[速度雅可比与奇异位形](#node-jacobian)
+
+末端误差较小时，可以用速度映射近似估算该怎样调整各个关节。
+
+[逆运动学与可达性](#node-ik)　**目标与路径**　[概率路图](#node-prmroad)
+
+满足末端要求的一组关节角可作为路网目标，连接过程还要检查碰撞。
+
+[速度雅可比与奇异位形](#node-jacobian)　**奇异方向**　[秩与奇异值分解](#node-svd)
+
+雅可比的奇异值能说明哪些末端方向难以用有限关节速度实现。
+
+[概率路图](#node-prmroad)　**复用程度**　[快速扩展随机树](#node-rrt)
+
+路网适合同一环境多次查询，随机树可以直接围绕一次起点展开。
+
+[快速扩展随机树](#node-rrt)　**路径与执行**　[模型预测控制](#node-mpc)
+
+随机树给出可行路径的候选，滚动优化可在执行中修正速度和状态误差。
+
+[模型预测控制](#node-mpc)　**滚动执行**　[动作扩散策略](#node-diffpolicy)
+
+一个靠模型显式优化，一种从示范中采样动作段，执行前几步再观察的节奏相近。
+
+[模型预测控制](#node-mpc)　**触碰表面**　[位置与力混合控制](#node-hybridforce)
+
+夹爪接触物品后，沿某个方向继续追求位置可能施力过大，需要改看力的反馈。
+
+<a id="map-mapping"></a>
+
+### 62　移动机器人、定位与地图
+
+[Shakey 的感知与行动回路](#node-shakey)　**指向实物**　[动作的前提与效果](#node-strips)
+
+行动描述中的位置和对象要能连接移动机器人的观察与执行机构。
+
+[Shakey 的感知与行动回路](#node-shakey)　**架构分歧**　[包容架构与行为分层](#node-subsumption)
+
+集中维护环境描述再规划和让行为层直接接入感知，给出两种控制分工。
+
+[包容架构与行为分层](#node-subsumption)　**局部回路**　[负反馈与控制论](#node-feedback)
+
+把障碍信号快速送回转向层，可以在没有完整规划时保持局部反应。
+
+[自主驾驶的系统集成](#node-stanley)　**系统分层**　[包容架构与行为分层](#node-subsumption)
+
+反应时间短的动作和较慢的路线决策都需要安排优先级，不要求两种系统使用同一架构。
+
+[自主驾驶的系统集成](#node-stanley)　**地面判断**　[占据栅格地图](#node-occupancy)
+
+决定车辆去向既要考虑哪些空间被占据，也要判断地表是否适合行驶。
+
+[卡尔曼滤波](#node-kalman)　**两种信念**　[粒子滤波](#node-particle)
+
+单个均值与协方差适合表达一类分布，多团加权样本还能保留相距很远的可能位置。
+
+[卡尔曼滤波](#node-kalman)　**预测下一帧**　[检测、关联与身份保持](#node-tracking)
+
+目标跟踪可以先估计下一帧位置，再把新检测与已有轨迹配对。
+
+[卡尔曼滤波](#node-kalman)　**测量深度**　[双目视差与三角测量](#node-stereo)
+
+左右相机的匹配点给出一份距离测量，视差越小，像素误差越值得留意。
+
+[占据栅格地图](#node-occupancy)　**空间记录**　[同步定位与建图](#node-slam)
+
+估计位姿后才能把测距落到地图，重复观察又能帮助修正位姿。
+
+[迭代最近点配准](#node-icp)　**点集接口**　[点集网络与排列不变性](#node-pointnet)
+
+点云可按空间最近邻配准，也可输入点集网络提取用来匹配的表示。
+
+[迭代最近点配准](#node-icp)　**相对约束**　[位姿图与闭环校正](#node-graphslam)
+
+对齐两次扫描可得到位姿之间的一条约束，还要检查它和整条路径是否一致。
+
+[同步定位与建图](#node-slam)　**分解联合估计**　[轨迹采样与条件地图](#node-fastslam)
+
+先抽样轨迹，再在每条轨迹下分别估地标，减少直接联合表示的负担。
+
+[同步定位与建图](#node-slam)　**最后靠近**　[视觉伺服](#node-visualservo)
+
+进入目标附近后，用画面中持续变化的偏差修正末端运动。
+
+[轨迹采样与条件地图](#node-fastslam)　**路径假设**　[粒子滤波](#node-particle)
+
+粒子承载不同路径假设，新的地标观察会改变各条路径的权重。
+
+[位姿图与闭环校正](#node-graphslam)　**组织约束**　[因子图](#node-factorgraph)
+
+图优化把局部测量写成与一部分变量相连的因子，便于利用稀疏结构。
+
+[位姿图与闭环校正](#node-graphslam)　**回到旧地点**　[特征地图与视觉惯性定位](#node-orbslam)
+
+关键帧匹配可以提出闭环候选，位姿图将确认的联系用于全局纠偏。
+
+[特征地图与视觉惯性定位](#node-orbslam)　**在线与离线**　[运动恢复结构](#node-sfm)
+
+两者都可联合估计相机和点，移动系统还要在接收下一帧前尽快给出当前位置。
+
+<a id="map-manipulation"></a>
+
+### 63　抓取、触觉与技能组合
+
+[视觉伺服](#node-visualservo)　**用图像纠偏**　[负反馈与控制论](#node-feedback)
+
+把目标在图上的实际位置与期望位置相减，可形成连续视觉反馈。
+
+[视觉伺服](#node-visualservo)　**接触切换**　[位置与力混合控制](#node-hybridforce)
+
+接近阶段视觉提供位置线索，接触后沿表面法向还需要限制施力。
+
+[视觉伺服](#node-visualservo)　**滚动计划**　[模型预测控制](#node-mpc)
+
+每轮重新计算未来一小段，同时检查速度、碰撞与边界限制。
+
+[位置与力混合控制](#node-hybridforce)　**接触关系**　[阻抗控制与柔顺操作](#node-impedance)
+
+按方向分配位置与力和设定受力后的动态响应，是两种组织接触目标的办法。
+
+[位置与力混合控制](#node-hybridforce)　**学习一段动作**　[动作扩散策略](#node-diffpolicy)
+
+示范里可能有几种不同的绕行和夹取方式。生成完整片段，再配合下一轮反馈重新选择。
+
+[阻抗控制与柔顺操作](#node-impedance)　**反馈形式**　[比例、积分与微分控制](#node-pid)
+
+弹性和阻尼可用位置、速度误差实现，实际阻抗还取决于被控对象的动力学。
+
+[鲁棒抓取与合成监督](#node-dexnet)　**虚拟抓取**　[从仿真到现实](#node-simreal)
+
+合成抓取数据可以扩大姿势覆盖，但模拟摩擦与现实接触之间还要实测校准。
+
+[鲁棒抓取与合成监督](#node-dexnet)　**接触前后**　[光学触觉与接触成像](#node-gelsight)
+
+深度图可在接近时评估抓点，指尖接触图像能在落手后检查实际受力。
+
+[光学触觉与接触成像](#node-gelsight)　**触觉输入**　[触觉表征预训练](#node-sparsh)
+
+光学触觉把形变转成图像，随后的表征学习可以提炼滑移和接触信息。
+
+[触觉表征预训练](#node-sparsh)　**改变材料**　[掩码图像建模](#node-mae)
+
+遮住部分内容再重建的训练办法也能用于指尖传感器采集的接触图。
+
+[抓取与放置的空间对应](#node-transporter)　**空间反馈**　[视觉伺服](#node-visualservo)
+
+一次抓放的空间目标可以来自视觉匹配，实际靠近时还可以持续用新图纠偏。
+
+[抓取与放置的空间对应](#node-transporter)　**两层选择**　[语言规划与技能可行性](#node-saycan)
+
+先决定使用哪项技能，再由抓放策略确定手应从哪里拿、向哪里放。
+
+[语言规划与技能可行性](#node-saycan)　**选择技能**　[具身推理与技能编排](#node-embodiedplan)
+
+语义相关和当前可行共同决定下一步，这也给更复杂的技能编排提供检查项。
+
+[多场景机器人示范](#node-droid)　**两类多样性**　[跨本体示范数据](#node-openx)
+
+改变拍摄地点与改变机械结构引入不同分布变化，跨场景和跨本体应分别测试。
+
+[多场景机器人示范](#node-droid)　**示范对齐**　[行为克隆](#node-bc)
+
+时间同步的观察与控制记录是行为克隆的训练对，哪些场景被留出影响泛化结论。
+
+[多场景机器人示范](#node-droid)　**验收全程**　[实机评测与恢复能力](#node-robotcheck)
+
+记录取对、拿稳、按要求放下和失败恢复。让一次成功演示变成可以重复的试验。
+
+<a id="map-simulation"></a>
+
+### 64　仿真、动力学学习与世界模型
+
+[接触动力学与物理引擎](#node-mujoco)　**求导要求**　[可微分仿真](#node-diffsim)
+
+推进物理状态和反向求出参数敏感度是两种能力，可微仿真另外处理后者。
+
+[接触动力学与物理引擎](#node-mujoco)　**系统取舍**　[并行物理环境](#node-isaacgym)
+
+接触算法决定如何算一步，批量执行安排同一时间能算多少个环境。
+
+[可微分仿真](#node-diffsim)　**穿过模拟**　[自动微分与计算图](#node-autodiff)
+
+自动微分可以沿数值更新步骤向输入传递导数，接触切换仍可能产生非光滑点。
+
+[并行物理环境](#node-isaacgym)　**扩大扰动**　[从仿真到现实](#node-simreal)
+
+并行环境便于改变物理和外观参数，必须检查扰动是否覆盖真实条件。
+
+[动态模态分解](#node-dmd)　**压缩观测**　[秩与奇异值分解](#node-svd)
+
+动态模态分解可以先在观测矩阵的主导奇异方向上估计时间推进。
+
+[动态模态分解](#node-dmd)　**预测形式**　[概率动力学集成](#node-pets)
+
+线性模态和概率神经网络都能从轨迹估计变化，后者还显式描述预测分歧。
+
+[概率动力学集成](#node-pets)　**模型来源**　[模型预测控制](#node-mpc)
+
+滚动规划可以使用已知方程，也可以借助多个学习到的模型抽样未来。
+
+[潜在动力学与在线规划](#node-planet)　**想象的用途**　[Dreamer 与潜空间想象](#node-dreamer)
+
+学习潜在动力学后，可在线比较动作序列，也可以在想象中训练策略。
+
+[潜在动力学与在线规划](#node-planet)　**末端估计**　[面向控制的潜在轨迹优化](#node-tdmpc)
+
+潜在轨迹可结合预测奖励与末端价值，训练表示时还可省去像素解码。
+
+[短分支模型训练](#node-mbpo)　**合成经验**　[Dyna 学习与规划](#node-dyna)
+
+模型生成的转移可用于更新策略或价值，分支长度决定多步偏差积累的程度。
+
+[短分支模型训练](#node-mbpo)　**处理误差**　[概率动力学集成](#node-pets)
+
+短分支限制模型反复出错，集成分歧帮助描述预测的把握，两者可以并用。
+
+[面向控制的潜在轨迹优化](#node-tdmpc)　**潜在推演**　[动作条件下的潜在预测](#node-vjepa)
+
+两者都能在非像素空间比较动作，表示目标与候选评分依据不同。
+
+[交互式家务与状态验收](#node-behaviorbench)　**改变环境**　[实机评测与恢复能力](#node-robotcheck)
+
+仿真可重设任务条件，真实操作还能检查材料、故障恢复与人的干预。
+
+[交互式家务与状态验收](#node-behaviorbench)　**外部验收**　[环境与观测接口](#node-environment)
+
+环境里的物体关系可以提供不依赖智能体自述的成功信号。
+
+<a id="map-games"></a>
+
+### 65　博弈、协商与多方协作
+
+[纳什均衡](#node-nash)　**允许随机化**　[混合策略与可预测性](#node-mixedstrategy)
+
+把纯选择扩展成概率分布，就能分析没有纯策略均衡的有限博弈。
+
+[纳什均衡](#node-nash)　**扩大建议集**　[相关均衡与共同信号](#node-correlated)
+
+各方独立抽样的均衡可视作一种特殊情形，共同信号还允许某些相关建议。
+
+[混合策略与可预测性](#node-mixedstrategy)　**依据观察**　[信息集与不完全信息](#node-infoset)
+
+每种可见情境决定允许采用哪组概率，不能按对手未公开的信息临时更换。
+
+[相关均衡与共同信号](#node-correlated)　**协调信号**　[多智能体强化学习](#node-marl)
+
+多方策略可以接收同一外部信号，是否愿意遵守要核对各自的收益。
+
+[用动态对局评测策略](#node-textarena)　**互动能力**　[语言协商与策略协调](#node-diplomacy)
+
+协商者要根据前一轮回复调整计划，动态对局才能观察这种调整有没有作用。
+
+[用动态对局评测策略](#node-textarena)　**分数来源**　[匿名对战与人类偏好](#node-arena)
+
+一种环境按规则结算对局，另一种请人比较回答。两边都有相对排名，胜负的依据不同。
+
+[用动态对局评测策略](#node-textarena)　**可预测性**　[混合策略与可预测性](#node-mixedstrategy)
+
+固定对手可能习惯一种稳定打法。交叉配对有助于发现面对不同回应时的收益变化。
+
+[信息集与不完全信息](#node-infoset)　**局部更新**　[反事实遗憾最小化](#node-cfr)
+
+在不可区分的历史上合并遗憾，才不会把隐藏信息泄给行动者。
+
+[反事实遗憾最小化](#node-cfr)　**大规模求解**　[策略蓝图与子博弈重求解](#node-libratus)
+
+局部遗憾更新与抽象、细化等工程办法可以结合，缓解完整博弈树过大的困难。
+
+[策略蓝图与子博弈重求解](#node-libratus)　**隐藏状态**　[极小化极大与逆向归纳](#node-minimaxgame)
+
+公开棋盘上按局面选着法，在隐藏信息博弈中还要满足信息集上的一致性。
+
+[隐蔽信息下的无搜索自博弈](#node-deepnash)　**可见记录**　[信息集与不完全信息](#node-infoset)
+
+面对身份未公开的棋子，策略必须依据己方可得的证据来分配行动概率。
+
+[隐蔽信息下的无搜索自博弈](#node-deepnash)　**对手从哪里来**　[自我博弈与策略联盟](#node-league)
+
+两者都用自博弈积累经验，正则化的策略更新与保留多类对手解决不同问题。
+
+[隐蔽信息下的无搜索自博弈](#node-deepnash)　**临场计算**　[跨信息条件的博弈搜索](#node-studentgames)
+
+把决策压进已训练的策略和在行动时继续搜索，是两种分配计算预算的方式。
+
+[跨信息条件的博弈搜索](#node-studentgames)　**信息边界**　[反事实遗憾最小化](#node-cfr)
+
+局部搜索若含有隐藏信息，就要在行动者无法区分的局面上遵守共同的策略约束。
+
+[跨信息条件的博弈搜索](#node-studentgames)　**搜索与学习**　[AlphaGo](#node-alphago)
+
+学习得到的局面估值可以节省部分搜索，但有暗牌时还要考虑多种未公开状态。
+
+[次价拍卖与激励相容](#node-auction)　**投标规则**　[合同网与任务分配](#node-contractnet)
+
+任务分派可以征集报价，支付规则另行决定参与者有没有动机如实申报。
+
+[次价拍卖与激励相容](#node-auction)　**激励强度**　[纳什均衡](#node-nash)
+
+弱占优策略不要求先猜对手的策略，纳什均衡只要求对既定对手是最佳回应。
+
+[合同网与任务分配](#node-contractnet)　**委托接口**　[跨智能体任务委托](#node-a2a)
+
+征集与授予定义任务如何分配，跨系统协议还要描述状态和交付物。
+
+[语言协商与策略协调](#node-diplomacy)　**承诺方式**　[合同网与任务分配](#node-contractnet)
+
+协议中的授予和自由对话中的约定都要落到可检查的行动上，承诺的表达方式不同。
+
+[语言协商与策略协调](#node-diplomacy)　**理解他人**　[信念、愿望与意图](#node-bdi)
+
+猜测对方相信什么、打算做什么，可以改变自己的选择。实现并不必然采用显式信念库。
+
+[合作收益与边际贡献](#node-shapley)　**从成员到特征**　[特征贡献分摊](#node-shap)
+
+把团队成员换成预测特征、团队价值换成特定条件下的模型输出，便得到一类解释方法。
+
+[合作收益与边际贡献](#node-shapley)　**贡献对象**　[信用分配](#node-credit)
+
+按成员组合分配合作收益和沿时间寻找关键动作，都要先决定怎样比较缺席情形。
+
+<a id="map-people"></a>
+
+### 66　认知架构、人机协作与公平
+
+[Soar 与子目标学习](#node-soar)　**持续目标**　[信念、愿望与意图](#node-bdi)
+
+子目标机制处理眼前难题，意图承诺说明为何解决以后应回到原来的任务。
+
+[Soar 与子目标学习](#node-soar)　**认知架构**　[ACT-R 与认知过程建模](#node-actr)
+
+两者都研究规则和记忆怎样组织行动，对僵局、提取和时间建模的侧重不同。
+
+[信念、愿望与意图](#node-bdi)　**恢复任务**　[分层记忆与状态更新](#node-memory)
+
+保存事实以外，还要记录仍有效的承诺和放弃承诺的条件。
+
+[ACT-R 与认知过程建模](#node-actr)　**人的成本**　[人机共生与互补](#node-symbiosis)
+
+把记忆提取和操作时间放进模型，有助于估计人机分工是否真的减负。
+
+[人机共生与互补](#node-symbiosis)　**决定时机**　[混合主动权](#node-initiative)
+
+互补分工需要交接，谁先发起提议影响打断和等待成本。
+
+[混合主动权](#node-initiative)　**先后顺序**　[自动化偏误与独立判断](#node-overreliance)
+
+人在独立判断前看见建议，可能受它影响，界面可改变建议出现的时间。
+
+[自动化偏误与独立判断](#node-overreliance)　**复核有效性**　[有效人工监督](#node-oversight)
+
+给出批准按钮并不保证人能发现错误，需检查错建议被接纳的比例。
+
+[机会均等与错误率](#node-equalopp)　**按组计算**　[混淆矩阵与准确率](#node-confusion)
+
+分别统计各组真实正例中的命中和真实负例中的误报，可核对条件错误率。
+
+[机会均等与错误率](#node-equalopp)　**划分群体**　[交叉群体与切片审计](#node-intersection)
+
+同一个条件错误率可以按多个维度重算，以发现汇总时被掩盖的情况。
+
+[交叉群体与切片审计](#node-intersection)　**追查差异**　[端到端算法审计](#node-audit)
+
+切片显示哪里异常，审计继续追查资料来源、系统流程和可用的纠正办法。
+
+[端到端算法审计](#node-audit)　**证据链条**　[安全论证与上线证据](#node-safetycase)
+
+责任记录和阶段性检查可成为上线依据，仍需与实际风险及处置结果相核对。
+
+<a id="map-formal"></a>
+
+### 67　机器猜想、形式证明与算法发现
+
+[计算机辅助猜想](#node-conjecture)　**两类线索**　[用预测引导数学直觉](#node-intuition)
+
+数值吻合直接提示候选关系，学习器还可以提示哪些性质值得放在同一个猜想里。
+
+[计算机辅助猜想](#node-conjecture)　**精确陈述**　[自动形式化与语义核对](#node-autoformal)
+
+将候选写入形式系统时，必须明确等式在哪个范围成立以及怎样理解极限。
+
+[用预测引导数学直觉](#node-intuition)　**解释假说**　[特征贡献分摊](#node-shap)
+
+从特征贡献寻找研究方向后，需要回到数学对象检验关系，归因工具不能代替证明。
+
+[自动形式化与语义核对](#node-autoformal)　**检查入口**　[形式语言与证明检查](#node-lean)
+
+形式化陈述可以交给内核处理，陈述是否符合原意还需独立复核。
+
+[形式化数学库](#node-mathlib)　**可复用依赖**　[形式语言与证明检查](#node-lean)
+
+库中的结构和引理在具体证明环境下重新检查，版本变化也会影响重放。
+
+[证明项与辅助训练任务](#node-prooftrace)　**切出练习**　[形式化数学库](#node-mathlib)
+
+结构化证明项提供比整篇证明更多的局部依赖和训练目标。
+
+[证明项与辅助训练任务](#node-prooftrace)　**状态接口**　[证明环境与前提选择](#node-leandojo)
+
+既有证明可用来学习提议，实时环境会返回实际应用策略后的子目标。
+
+[证明环境与前提选择](#node-leandojo)　**评测权限**　[跨系统形式证明评测](#node-minif2f)
+
+证明评测要说明能从哪一版定理库检索，避免把待证题目的解答当成可用引理。
+
+[跨系统形式证明评测](#node-minif2f)　**完整核对**　[子目标分解与证明模型](#node-prover)
+
+拆成子目标后，评测仍应检查所有子证明是否合成原题的完整证明。
+
+[矩阵计算的算法搜索](#node-alphatensor)　**优化对象**　[矩阵乘法](#node-matmul)
+
+矩阵乘法定义结果，分解搜索寻找计算同一结果的别种步骤。
+
+[矩阵计算的算法搜索](#node-alphatensor)　**算法作为动作**　[小规模排序的程序优化](#node-alphadev)
+
+以数学分解和以机器指令为动作，各自需要对应的正确性与成本检查。
+
+[小规模排序的程序优化](#node-alphadev)　**性能复测**　[搜索中的独立验收](#node-holdoutprog)
+
+短程序优化要在搜索之外核对功能，并在真实配置上重复计时。
+
+[搜索中的独立验收](#node-holdoutprog)　**选择偏差**　[程序进化与自动评价](#node-evolve)
+
+用同一组测试不断筛选改写，可能逐步适应评分器本身。
+
+<a id="map-earth"></a>
+
+### 68　从观测到定律与地球系统
+
+[符号回归与公式发现](#node-symbolfit)　**公式空间**　[遗传编程](#node-gpcode)
+
+把数学表达式编码成程序树，便可通过替换子式探索不同的拟合公式。
+
+[符号回归与公式发现](#node-symbolfit)　**限制候选**　[稀疏动力系统辨识](#node-sindy)
+
+任意表达式搜索范围广，固定候选项后做稀疏辨识则更便于引入已有机制。
+
+[稀疏动力系统辨识](#node-sindy)　**动力学形式**　[动态模态分解](#node-dmd)
+
+动态模态分析寻找近似线性推进，稀疏辨识可以从指定的非线性函数中选择。
+
+[凌星信号与候选筛选](#node-kepler)　**待查线索**　[候选发现与独立观测](#node-discovery)
+
+天体亮度和位置记录都是发现线索，使用不同观测机制排查误判才能提高可信度。
+
+[凌星信号与候选筛选](#node-kepler)　**筛选代价**　[精确率、召回率与 F1](#node-precision)
+
+罕见目标的候选排序应说明交给天文学家检查的名单中有多少真实目标。
+
+[数值天气预报](#node-nwp)　**提供背景**　[资料同化与再分析](#node-era5)
+
+数值系统参与观测同化和历史重建，这些场又可成为新一代预报器的训练数据。
+
+[数值天气预报](#node-nwp)　**保留方程**　[数值与神经混合气候模型](#node-neuralgcm)
+
+混合模型保留数值求解的大尺度部分，把部分小尺度过程交给可学习组件。
+
+[资料同化与再分析](#node-era5)　**训练材料**　[谱域学习与全球预报](#node-fourcast)
+
+再分析数据按时间配成前后状态，给预测下一时刻的大气模型提供监督。
+
+[谱域学习与全球预报](#node-fourcast)　**空间频谱**　[神经算子](#node-fno)
+
+频域神经算子能在规则网格上混合远处信息，全球气象场是一个实例。
+
+[数值与神经混合气候模型](#node-neuralgcm)　**推进方式**　[全球天气场预测](#node-graphcast)
+
+数值和学习分工的系统与基于图传播的预报系统，可在相同时间窗里比较。
+
+[统一天气预报对照](#node-weatherbench)　**公平对照**　[全球天气场预测](#node-graphcast)
+
+统一初值、网格、提前时长和核验资料，才便于比较全球预报方法。
+
+[统一天气预报对照](#node-weatherbench)　**评价对象**　[连续概率预报评分](#node-crps)
+
+若模型给出整个分布，除了点预测误差还需要适合概率预报的规则。
+
+[连续概率预报评分](#node-crps)　**集合评分**　[概率天气与集合预报](#node-gencast)
+
+多个可能未来构成经验分布，可以用连续概率评分与实际观测对照。
 
 <a id="sources"></a>
 
@@ -26044,5 +35757,505 @@ KDA 在混合主干里承担状态更新。具体层次、稀疏读取和数值�
 <a id="ref-faith2"></a> **851**　[Reasoning models don't always say what they think · Anthropic](<https://www.anthropic.com/research/reasoning-models-dont-say-think>)　·　2025 · 研究 · www.anthropic.com
 
 <a id="ref-teambench"></a> **852**　[Towards a Science of Scaling Agent Systems](<https://arxiv.org/abs/2512.08296>)　·　2025 · 预印本 · arxiv.org
+
+<a id="ref-churchmachine"></a> **853**　[On Computable Numbers, with an Application to the Entscheidungsproblem](<https://doi.org/10.1112/plms/s2-42.1.230>)　·　1937 · 论文 · doi.org
+
+<a id="ref-logicmachine"></a> **854**　[The logic theory machine--A complex information processing system](<https://doi.org/10.1109/TIT.1956.1056797>)　·　1956 · 论文 · doi.org
+
+<a id="ref-lisp"></a> **855**　[Recursive functions of symbolic expressions and their computation by machine, Part I](<https://doi.org/10.1145/367177.367199>)　·　1960 · 论文 · doi.org
+
+<a id="ref-poole"></a> **856**　[Artificial Intelligence: Foundations of Computational Agents · 3rd edition](<https://artint.info/3e/html/ArtInt3e.html>)　·　2023 · 教材 · artint.info
+
+<a id="ref-resol"></a> **857**　[A Machine-Oriented Logic Based on the Resolution Principle](<https://doi.org/10.1145/321250.321253>)　·　1965 · 论文 · doi.org
+
+<a id="ref-horn"></a> **858**　[On sentences which are true of direct unions of algebras](<https://doi.org/10.2307/2268661>)　·　1951 · 论文 · doi.org
+
+<a id="ref-prolog"></a> **859**　[SWI-Prolog · Getting started](<https://www.swi-prolog.org/pldoc/man?section=quickstart>)　·　文档 · www.swi-prolog.org
+
+<a id="ref-mycin"></a> **860**　[A model of inexact reasoning in medicine](<https://doi.org/10.1016/0025-5564(75)90047-4>)　·　1975 · 论文 · doi.org
+
+<a id="ref-csp"></a> **861**　[Consistency in networks of relations](<https://doi.org/10.1016/0004-3702(77)90007-8>)　·　1977 · 论文 · doi.org
+
+<a id="ref-sat"></a> **862**　[A machine program for theorem-proving](<https://doi.org/10.1145/368273.368557>)　·　1962 · 论文 · doi.org
+
+<a id="ref-z3"></a> **863**　[Z3: An Efficient SMT Solver](<https://doi.org/10.1007/978-3-540-78800-3_24>)　·　2008 · 论文 · doi.org
+
+<a id="ref-dijkstra"></a> **864**　[A note on two problems in connexion with graphs](<https://doi.org/10.1007/BF01386390>)　·　1959 · 论文 · doi.org
+
+<a id="ref-astar"></a> **865**　[A Formal Basis for the Heuristic Determination of Minimum Cost Paths](<https://doi.org/10.1109/TSSC.1968.300136>)　·　1968 · 论文 · doi.org
+
+<a id="ref-heuristic"></a> **866**　[Heuristic search viewed as path finding in a graph](<https://doi.org/10.1016/0004-3702(70)90007-X>)　·　1970 · 论文 · doi.org
+
+<a id="ref-shannonchess"></a> **867**　[XXII. Programming a computer for playing chess](<https://doi.org/10.1080/14786445008521796>)　·　1950 · 论文 · doi.org
+
+<a id="ref-abprune"></a> **868**　[An analysis of alpha-beta pruning](<https://doi.org/10.1016/0004-3702(75)90019-3>)　·　1975 · 论文 · doi.org
+
+<a id="ref-bluechess"></a> **869**　[Deep Blue](<https://doi.org/10.1016/S0004-3702(01)00129-1>)　·　2002 · 论文 · doi.org
+
+<a id="ref-strips"></a> **870**　[Strips: A new approach to the application of theorem proving to problem solving](<https://doi.org/10.1016/0004-3702(71)90010-5>)　·　1971 · 论文 · doi.org
+
+<a id="ref-robotshakey"></a> **871**　[SRI · Shakey the Robot](<https://www.sri.com/hoi/shakey-the-robot/>)　·　1966 · 官方说明 · www.sri.com
+
+<a id="ref-graphplan"></a> **872**　[Fast planning through planning graph analysis](<https://doi.org/10.1016/S0004-3702(96)00047-1>)　·　1997 · 论文 · doi.org
+
+<a id="ref-pddl2"></a> **873**　[PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains](<https://doi.org/10.1613/jair.1129>)　·　2003 · 论文 · doi.org
+
+<a id="ref-pddl"></a> **874**　[Planning.wiki · Planning Domain Definition Language](<https://planning.wiki/ref/pddl>)　·　文档 · planning.wiki
+
+<a id="ref-quillian2"></a> **875**　[Word concepts: A theory and simulation of some basic semantic capabilities](<https://doi.org/10.1002/bs.3830120511>)　·　1967 · 论文 · doi.org
+
+<a id="ref-wordnet"></a> **876**　[WordNet](<https://doi.org/10.1145/219717.219748>)　·　1995 · 论文 · doi.org
+
+<a id="ref-minsky"></a> **877**　[A Framework for Representing Knowledge · MIT-AI Memo 306](<https://courses.media.mit.edu/2004spring/mas966/Minsky%201974%20Framework%20for%20knowledge.pdf>)　·　1974 · 论文 · courses.media.mit.edu
+
+<a id="ref-cyc"></a> **878**　[Cyc: toward programs with common sense](<https://doi.org/10.1145/79173.79176>)　·　1990 · 论文 · doi.org
+
+<a id="ref-foundationearly"></a> **879**　[Programs with Common Sense](<https://www-formal.stanford.edu/jmc/mcc59.html>)　·　1959 · 论文 · www-formal.stanford.edu
+
+<a id="ref-rdf"></a> **880**　[RDF 1.1 Concepts and Abstract Syntax](<https://www.w3.org/TR/rdf11-concepts/>)　·　2014 · 规范 · www.w3.org
+
+<a id="ref-kg"></a> **881**　[Knowledge Graphs](<https://doi.org/10.1145/3447772>)　·　2022 · 论文 · doi.org
+
+<a id="ref-owl2"></a> **882**　[OWL 2 Web Ontology Language Primer (Second Edition)](<https://www.w3.org/TR/owl2-primer/>)　·　2012 · 规范 · www.w3.org
+
+<a id="ref-sparql"></a> **883**　[SPARQL 1.1 Query Language](<https://www.w3.org/TR/sparql11-query/>)　·　2013 · 规范 · www.w3.org
+
+<a id="ref-watson"></a> **884**　[Building Watson: An Overview of the DeepQA Project](<https://doi.org/10.1609/aimag.v31i3.2303>)　·　2010 · 论文 · doi.org
+
+<a id="ref-transe"></a> **885**　[Translating Embeddings for Modeling Multi-relational Data](<https://papers.nips.cc/paper/5071-translating-embeddings-for-modeling-multi-relational-data>)　·　2013 · 论文 · papers.nips.cc
+
+<a id="ref-deepproblog"></a> **886**　[DeepProbLog: Neural Probabilistic Logic Programming](<https://arxiv.org/abs/1805.10872>)　·　2018 · 预印本 · arxiv.org
+
+<a id="ref-factor"></a> **887**　[Factor graphs and the sum-product algorithm](<https://doi.org/10.1109/18.910572>)　·　2001 · 论文 · doi.org
+
+<a id="ref-daglearn"></a> **888**　[DAGs with NO TEARS: Continuous Optimization for Structure Learning](<https://arxiv.org/abs/1803.01422>)　·　2018 · 预印本 · arxiv.org
+
+<a id="ref-mcmc"></a> **889**　[Equation of State Calculations by Fast Computing Machines](<https://doi.org/10.1063/1.1699114>)　·　1953 · 论文 · doi.org
+
+<a id="ref-variational"></a> **890**　[An Introduction to Variational Methods for Graphical Models](<https://doi.org/10.1023/A:1007665907178>)　·　1999 · 论文 · doi.org
+
+<a id="ref-particle"></a> **891**　[Novel approach to nonlinear/non-Gaussian Bayesian state estimation](<https://doi.org/10.1049/ip-f-2.1993.0015>)　·　1993 · 论文 · doi.org
+
+<a id="ref-fastslam"></a> **892**　[FastSLAM: A Factored Solution to the Simultaneous Localization and Mapping Problem](<https://robots.stanford.edu/papers/montemerlo.fastslam-tr.pdf>)　·　2002 · 论文 · robots.stanford.edu
+
+<a id="ref-simpson"></a> **893**　[The Interpretation of Interaction in Contingency Tables](<https://doi.org/10.1111/j.2517-6161.1951.tb00088.x>)　·　1951 · 论文 · doi.org
+
+<a id="ref-dagcausal"></a> **894**　[Causal diagrams for empirical research](<https://doi.org/10.1093/biomet/82.4.669>)　·　1995 · 论文 · doi.org
+
+<a id="ref-dooperator"></a> **895**　[Causal inference in statistics: An overview](<https://doi.org/10.1214/09-SS057>)　·　2009 · 论文 · doi.org
+
+<a id="ref-rubin"></a> **896**　[Estimating causal effects of treatments in randomized and nonrandomized studies.](<https://doi.org/10.1037/h0037350>)　·　1974 · 论文 · doi.org
+
+<a id="ref-judea"></a> **897**　[Causality](<https://doi.org/10.1017/CBO9780511803161>)　·　2009 · 教材 · doi.org
+
+<a id="ref-genreview"></a> **898**　[Adaptation in Natural and Artificial Systems](<https://doi.org/10.7551/mitpress/1090.001.0001>)　·　1992 · 教材 · doi.org
+
+<a id="ref-holland"></a> **899**　[Genetic Algorithms](<https://doi.org/10.1038/scientificamerican0792-66>)　·　1992 · 论文 · doi.org
+
+<a id="ref-genalgorithm"></a> **900**　[A genetic algorithm tutorial](<https://doi.org/10.1007/BF00175354>)　·　1994 · 论文 · doi.org
+
+<a id="ref-cma"></a> **901**　[The CMA Evolution Strategy: A Tutorial](<https://arxiv.org/abs/1604.00772>)　·　2016 · 预印本 · arxiv.org
+
+<a id="ref-policyrl"></a> **902**　[Evolution Strategies as a Scalable Alternative to Reinforcement Learning](<https://arxiv.org/abs/1703.03864>)　·　2017 · 预印本 · arxiv.org
+
+<a id="ref-evolvecomp"></a> **903**　[Introduction to Evolutionary Computing](<https://doi.org/10.1007/978-3-662-44874-8>)　·　2015 · 教材 · doi.org
+
+<a id="ref-gptprogrammer"></a> **904**　[John R. Koza · Genetic Programming](<https://www.genetic-programming.com/johnkoza.html>)　·　官方说明 · www.genetic-programming.com
+
+<a id="ref-pso"></a> **905**　[Particle swarm optimization](<https://doi.org/10.1109/ICNN.1995.488968>)　·　1995 · 论文 · doi.org
+
+<a id="ref-ants"></a> **906**　[Ant system: optimization by a colony of cooperating agents](<https://doi.org/10.1109/3477.484436>)　·　1996 · 论文 · doi.org
+
+<a id="ref-neat"></a> **907**　[Evolving Neural Networks through Augmenting Topologies](<https://doi.org/10.1162/106365602320169811>)　·　2002 · 论文 · doi.org
+
+<a id="ref-mapelites"></a> **908**　[Illuminating search spaces by mapping elites](<https://arxiv.org/abs/1504.04909>)　·　2015 · 预印本 · arxiv.org
+
+<a id="ref-poet"></a> **909**　[Paired Open-Ended Trailblazer (POET): Endlessly Generating Increasingly Complex and Diverse Learning Environments and Their Solutions](<https://arxiv.org/abs/1901.01753>)　·　2019 · 预印本 · arxiv.org
+
+<a id="ref-chomsky"></a> **910**　[Three models for the description of language](<https://doi.org/10.1109/TIT.1956.1056813>)　·　1956 · 论文 · doi.org
+
+<a id="ref-chartparser"></a> **911**　[An efficient context-free parsing algorithm](<https://doi.org/10.1145/362007.362035>)　·　1970 · 论文 · doi.org
+
+<a id="ref-penn"></a> **912**　[Building a Large Annotated Corpus of English: The Penn Treebank](<https://aclanthology.org/J93-2004/>)　·　1993 · 论文 · aclanthology.org
+
+<a id="ref-dep"></a> **913**　[Online Large-Margin Training of Dependency Parsers](<https://aclanthology.org/P05-1012/>)　·　2005 · 论文 · aclanthology.org
+
+<a id="ref-semrole"></a> **914**　[Automatic Labeling of Semantic Roles](<https://aclanthology.org/J02-3001/>)　·　2002 · 论文 · aclanthology.org
+
+<a id="ref-coref"></a> **915**　[End-to-end Neural Coreference Resolution](<https://aclanthology.org/D17-1018/>)　·　2017 · 论文 · aclanthology.org
+
+<a id="ref-nli"></a> **916**　[A large annotated corpus for learning natural language inference](<https://aclanthology.org/D15-1075/>)　·　2015 · 论文 · aclanthology.org
+
+<a id="ref-smt"></a> **917**　[The Mathematics of Statistical Machine Translation: Parameter Estimation](<https://aclanthology.org/J93-2003/>)　·　1993 · 论文 · aclanthology.org
+
+<a id="ref-phrasemt"></a> **918**　[Statistical Phrase-Based Translation](<https://aclanthology.org/N03-1017/>)　·　2003 · 论文 · aclanthology.org
+
+<a id="ref-moses"></a> **919**　[Moses: Open Source Toolkit for Statistical Machine Translation](<https://aclanthology.org/P07-2045/>)　·　2007 · 论文 · aclanthology.org
+
+<a id="ref-spectra"></a> **920**　[The Sound Spectrograph](<https://doi.org/10.1121/1.1916342>)　·　1946 · 论文 · doi.org
+
+<a id="ref-mfcc"></a> **921**　[Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences](<https://doi.org/10.1109/TASSP.1980.1163420>)　·　1980 · 论文 · doi.org
+
+<a id="ref-dtw"></a> **922**　[Dynamic programming algorithm optimization for spoken word recognition](<https://doi.org/10.1109/TASSP.1978.1163055>)　·　1978 · 论文 · doi.org
+
+<a id="ref-dnnasr"></a> **923**　[Deep Neural Networks for Acoustic Modeling in Speech Recognition: The Shared Views of Four Research Groups](<https://doi.org/10.1109/MSP.2012.2205597>)　·　2012 · 论文 · doi.org
+
+<a id="ref-deepspeech"></a> **924**　[Deep Speech: Scaling up end-to-end speech recognition](<https://arxiv.org/abs/1412.5567>)　·　2014 · 预印本 · arxiv.org
+
+<a id="ref-conformer"></a> **925**　[Conformer: Convolution-augmented Transformer for Speech Recognition](<https://arxiv.org/abs/2005.08100>)　·　2020 · 预印本 · arxiv.org
+
+<a id="ref-beamform"></a> **926**　[High-resolution frequency-wavenumber spectrum analysis](<https://doi.org/10.1109/PROC.1969.7278>)　·　1969 · 论文 · doi.org
+
+<a id="ref-deepcluster"></a> **927**　[Deep clustering: Discriminative embeddings for segmentation and separation](<https://arxiv.org/abs/1508.04306>)　·　2015 · 预印本 · arxiv.org
+
+<a id="ref-eend"></a> **928**　[End-to-End Neural Speaker Diarization with Self-attention](<https://arxiv.org/abs/1909.06247>)　·　2019 · 预印本 · arxiv.org
+
+<a id="ref-cca"></a> **929**　[Relations Between Two Sets of Variates](<https://doi.org/10.1093/biomet/28.3-4.321>)　·　1936 · 论文 · doi.org
+
+<a id="ref-multidb"></a> **930**　[Multimodal Machine Learning: A Survey and Taxonomy](<https://arxiv.org/abs/1705.09406>)　·　2017 · 预印本 · arxiv.org
+
+<a id="ref-visualspeech"></a> **931**　[Hearing lips and seeing voices](<https://doi.org/10.1038/264746a0>)　·　1976 · 论文 · doi.org
+
+<a id="ref-bind"></a> **932**　[ImageBind: One Embedding Space To Bind Them All](<https://arxiv.org/abs/2305.05665>)　·　2023 · 预印本 · arxiv.org
+
+<a id="ref-attentionvqa"></a> **933**　[Show, Attend and Tell: Neural Image Caption Generation with Visual Attention](<https://arxiv.org/abs/1502.03044>)　·　2015 · 预印本 · arxiv.org
+
+<a id="ref-perceiver"></a> **934**　[Perceiver: General Perception with Iterative Attention](<https://arxiv.org/abs/2103.03206>)　·　2021 · 预印本 · arxiv.org
+
+<a id="ref-glip"></a> **935**　[Grounded Language-Image Pre-training](<https://arxiv.org/abs/2112.03857>)　·　2021 · 预印本 · arxiv.org
+
+<a id="ref-owlvit"></a> **936**　[Simple Open-Vocabulary Object Detection with Vision Transformers](<https://arxiv.org/abs/2205.06230>)　·　2022 · 预印本 · arxiv.org
+
+<a id="ref-grounddino"></a> **937**　[Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection](<https://arxiv.org/abs/2303.05499>)　·　2023 · 预印本 · arxiv.org
+
+<a id="ref-vqadata"></a> **938**　[VQA: Visual Question Answering](<https://arxiv.org/abs/1505.00468>)　·　2015 · 预印本 · arxiv.org
+
+<a id="ref-vqa2"></a> **939**　[Making the V in VQA Matter: Elevating the Role of Image Understanding in Visual Question Answering](<https://arxiv.org/abs/1612.00837>)　·　2016 · 预印本 · arxiv.org
+
+<a id="ref-clevr"></a> **940**　[CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning](<https://arxiv.org/abs/1612.06890>)　·　2016 · 预印本 · arxiv.org
+
+<a id="ref-mcbench"></a> **941**　[Winoground: Probing Vision and Language Models for Visio-Linguistic Compositionality](<https://arxiv.org/abs/2204.03162>)　·　2022 · 预印本 · arxiv.org
+
+<a id="ref-earlyvision"></a> **942**　[The Summer Vision Project](<https://dspace.mit.edu/handle/1721.1/6125>)　·　1966 · 研究报告 · dspace.mit.edu
+
+<a id="ref-hough"></a> **943**　[Use of the Hough transformation to detect lines and curves in pictures](<https://doi.org/10.1145/361237.361242>)　·　1972 · 论文 · doi.org
+
+<a id="ref-canny"></a> **944**　[A Computational Approach to Edge Detection](<https://doi.org/10.1109/TPAMI.1986.4767851>)　·　1986 · 论文 · doi.org
+
+<a id="ref-marr"></a> **945**　[Theory of edge detection](<https://doi.org/10.1098/rspb.1980.0020>)　·　1980 · 论文 · doi.org
+
+<a id="ref-violajones"></a> **946**　[Rapid object detection using a boosted cascade of simple features](<https://doi.org/10.1109/CVPR.2001.990517>)　·　2001 · 论文 · doi.org
+
+<a id="ref-sift"></a> **947**　[Distinctive Image Features from Scale-Invariant Keypoints](<https://doi.org/10.1023/B:VISI.0000029664.99615.94>)　·　2004 · 论文 · doi.org
+
+<a id="ref-hog"></a> **948**　[Histograms of Oriented Gradients for Human Detection](<https://doi.org/10.1109/CVPR.2005.177>)　·　2005 · 论文 · doi.org
+
+<a id="ref-cocovis"></a> **949**　[Microsoft COCO: Common Objects in Context](<https://arxiv.org/abs/1405.0312>)　·　2014 · 预印本 · arxiv.org
+
+<a id="ref-voc"></a> **950**　[The Pascal Visual Object Classes (VOC) Challenge](<https://doi.org/10.1007/s11263-009-0275-4>)　·　2010 · 论文 · doi.org
+
+<a id="ref-maskrcnn"></a> **951**　[Mask R-CNN](<https://arxiv.org/abs/1703.06870>)　·　2017 · 预印本 · arxiv.org
+
+<a id="ref-detr"></a> **952**　[End-to-End Object Detection with Transformers](<https://arxiv.org/abs/2005.12872>)　·　2020 · 预印本 · arxiv.org
+
+<a id="ref-dino2"></a> **953**　[DINOv2: Learning Robust Visual Features without Supervision](<https://arxiv.org/abs/2304.07193>)　·　2023 · 预印本 · arxiv.org
+
+<a id="ref-texture"></a> **954**　[Texture synthesis by non-parametric sampling](<https://doi.org/10.1109/ICCV.1999.790383>)　·　1999 · 论文 · doi.org
+
+<a id="ref-patchmatch"></a> **955**　[PatchMatch](<https://doi.org/10.1145/1531326.1531330>)　·　2009 · 论文 · doi.org
+
+<a id="ref-superres"></a> **956**　[Image Super-Resolution Using Deep Convolutional Networks](<https://arxiv.org/abs/1501.00092>)　·　2015 · 预印本 · arxiv.org
+
+<a id="ref-rcan"></a> **957**　[Image Super-Resolution Using Very Deep Residual Channel Attention Networks](<https://arxiv.org/abs/1807.02758>)　·　2018 · 预印本 · arxiv.org
+
+<a id="ref-neuralstyle"></a> **958**　[A Neural Algorithm of Artistic Style](<https://arxiv.org/abs/1508.06576>)　·　2015 · 预印本 · arxiv.org
+
+<a id="ref-pix2pix"></a> **959**　[Image-to-Image Translation with Conditional Adversarial Networks](<https://arxiv.org/abs/1611.07004>)　·　2016 · 预印本 · arxiv.org
+
+<a id="ref-cycle"></a> **960**　[Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks](<https://arxiv.org/abs/1703.10593>)　·　2017 · 预印本 · arxiv.org
+
+<a id="ref-promptedit"></a> **961**　[Prompt-to-Prompt Image Editing with Cross Attention Control](<https://arxiv.org/abs/2208.01626>)　·　2022 · 预印本 · arxiv.org
+
+<a id="ref-instructpix"></a> **962**　[InstructPix2Pix: Learning to Follow Image Editing Instructions](<https://arxiv.org/abs/2211.09800>)　·　2022 · 预印本 · arxiv.org
+
+<a id="ref-ipadapter"></a> **963**　[IP-Adapter: Text Compatible Image Prompt Adapter for Text-to-Image Diffusion Models](<https://arxiv.org/abs/2308.06721>)　·　2023 · 预印本 · arxiv.org
+
+<a id="ref-lpips"></a> **964**　[The Unreasonable Effectiveness of Deep Features as a Perceptual Metric](<https://arxiv.org/abs/1801.03924>)　·　2018 · 预印本 · arxiv.org
+
+<a id="ref-fid"></a> **965**　[GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium](<https://arxiv.org/abs/1706.08500>)　·　2017 · 预印本 · arxiv.org
+
+<a id="ref-flowfield"></a> **966**　[Determining optical flow](<https://doi.org/10.1016/0004-3702(81)90024-2>)　·　1981 · 论文 · doi.org
+
+<a id="ref-raft"></a> **967**　[RAFT: Recurrent All-Pairs Field Transforms for Optical Flow](<https://arxiv.org/abs/2003.12039>)　·　2020 · 预印本 · arxiv.org
+
+<a id="ref-sort"></a> **968**　[Simple Online and Realtime Tracking](<https://arxiv.org/abs/1602.00763>)　·　2016 · 预印本 · arxiv.org
+
+<a id="ref-deepsort"></a> **969**　[Simple Online and Realtime Tracking with a Deep Association Metric](<https://arxiv.org/abs/1703.07402>)　·　2017 · 预印本 · arxiv.org
+
+<a id="ref-bntracker"></a> **970**　[ByteTrack: Multi-Object Tracking by Associating Every Detection Box](<https://arxiv.org/abs/2110.06864>)　·　2021 · 预印本 · arxiv.org
+
+<a id="ref-cotrack"></a> **971**　[CoTracker: It is Better to Track Together](<https://arxiv.org/abs/2307.07635>)　·　2023 · 预印本 · arxiv.org
+
+<a id="ref-twostream"></a> **972**　[Two-Stream Convolutional Networks for Action Recognition in Videos](<https://arxiv.org/abs/1406.2199>)　·　2014 · 预印本 · arxiv.org
+
+<a id="ref-i3d"></a> **973**　[Quo Vadis, Action Recognition? A New Model and the Kinetics Dataset](<https://arxiv.org/abs/1705.07750>)　·　2017 · 预印本 · arxiv.org
+
+<a id="ref-slowfast"></a> **974**　[SlowFast Networks for Video Recognition](<https://arxiv.org/abs/1812.03982>)　·　2018 · 预印本 · arxiv.org
+
+<a id="ref-timesformer"></a> **975**　[Is Space-Time Attention All You Need for Video Understanding?](<https://arxiv.org/abs/2102.05095>)　·　2021 · 预印本 · arxiv.org
+
+<a id="ref-videomae"></a> **976**　[VideoMAE: Masked Autoencoders are Data-Efficient Learners for Self-Supervised Video Pre-Training](<https://arxiv.org/abs/2203.12602>)　·　2022 · 预印本 · arxiv.org
+
+<a id="ref-videoldm"></a> **977**　[Align your Latents: High-Resolution Video Synthesis with Latent Diffusion Models](<https://arxiv.org/abs/2304.08818>)　·　2023 · 预印本 · arxiv.org
+
+<a id="ref-makeavideo"></a> **978**　[Make-A-Video: Text-to-Video Generation without Text-Video Data](<https://arxiv.org/abs/2209.14792>)　·　2022 · 预印本 · arxiv.org
+
+<a id="ref-vbench"></a> **979**　[VBench: Comprehensive Benchmark Suite for Video Generative Models](<https://arxiv.org/abs/2311.17982>)　·　2023 · 预印本 · arxiv.org
+
+<a id="ref-physicsbench"></a> **980**　[VideoPhy: Evaluating Physical Commonsense for Video Generation](<https://arxiv.org/abs/2406.03520>)　·　2024 · 预印本 · arxiv.org
+
+<a id="ref-mvg"></a> **981**　[Multiple View Geometry in Computer Vision](<https://doi.org/10.1017/CBO9780511811685>)　·　2004 · 教材 · doi.org
+
+<a id="ref-eight"></a> **982**　[A computer algorithm for reconstructing a scene from two projections](<https://doi.org/10.1038/293133a0>)　·　1981 · 论文 · doi.org
+
+<a id="ref-stereo2"></a> **983**　[A Taxonomy and Evaluation of Dense Two-Frame Stereo Correspondence Algorithms](<https://doi.org/10.1023/A:1014573219977>)　·　2002 · 论文 · doi.org
+
+<a id="ref-ransac"></a> **984**　[Random sample consensus](<https://doi.org/10.1145/358669.358692>)　·　1981 · 论文 · doi.org
+
+<a id="ref-sfm"></a> **985**　[Structure-from-Motion Revisited](<https://doi.org/10.1109/CVPR.2016.445>)　·　2016 · 论文 · doi.org
+
+<a id="ref-bundle"></a> **986**　[Bundle Adjustment — A Modern Synthesis](<https://doi.org/10.1007/3-540-44480-7_21>)　·　2000 · 论文 · doi.org
+
+<a id="ref-pointnet"></a> **987**　[PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation](<https://arxiv.org/abs/1612.00593>)　·　2016 · 预印本 · arxiv.org
+
+<a id="ref-implicit"></a> **988**　[DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation](<https://arxiv.org/abs/1901.05103>)　·　2019 · 预印本 · arxiv.org
+
+<a id="ref-dust3r"></a> **989**　[DUSt3R: Geometric 3D Vision Made Easy](<https://arxiv.org/abs/2312.14132>)　·　2023 · 预印本 · arxiv.org
+
+<a id="ref-vggt"></a> **990**　[VGGT: Visual Geometry Grounded Transformer](<https://arxiv.org/abs/2503.11651>)　·　2025 · 预印本 · arxiv.org
+
+<a id="ref-rosenblueth"></a> **991**　[Behavior, Purpose and Teleology](<https://doi.org/10.1086/286788>)　·　1943 · 论文 · doi.org
+
+<a id="ref-hebb2"></a> **992**　[Cybernetics or Control and Communication in the Animal and the Machine](<https://doi.org/10.7551/mitpress/11810.001.0001>)　·　2019 · 教材 · doi.org
+
+<a id="ref-controlbook"></a> **993**　[Feedback Systems: An Introduction for Scientists and Engineers](<https://fbsbook.org/>)　·　教材 · fbsbook.org
+
+<a id="ref-pid"></a> **994**　[Optimum Settings for Automatic Controllers](<https://doi.org/10.1115/1.4019264>)　·　1942 · 论文 · doi.org
+
+<a id="ref-statefeedback"></a> **995**　[Control System Analysis and Design Via the “Second Method” of Lyapunov: I—Continuous-Time Systems](<https://doi.org/10.1115/1.3662604>)　·　1960 · 论文 · doi.org
+
+<a id="ref-lyapunov"></a> **996**　[The general problem of the stability of motion](<https://doi.org/10.1080/00207179208934253>)　·　1992 · 论文 · doi.org
+
+<a id="ref-dh"></a> **997**　[A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices](<https://doi.org/10.1115/1.4011045>)　·　1955 · 论文 · doi.org
+
+<a id="ref-modrobot"></a> **998**　[Modern Robotics: Mechanics, Planning, and Control](<https://modernrobotics.northwestern.edu/nu-gm-book-resource/>)　·　2017 · 教材 · modernrobotics.northwestern.edu
+
+<a id="ref-robotarm"></a> **999**　[Robotic Manipulation · MIT](<https://manipulation.mit.edu/>)　·　教材 · manipulation.mit.edu
+
+<a id="ref-dexterity"></a> **1000**　[Manipulability of Robotic Mechanisms](<https://doi.org/10.1177/027836498500400201>)　·　1985 · 论文 · doi.org
+
+<a id="ref-roadmap"></a> **1001**　[Probabilistic roadmaps for path planning in high-dimensional configuration spaces](<https://doi.org/10.1109/70.508439>)　·　1996 · 论文 · doi.org
+
+<a id="ref-lavalle"></a> **1002**　[Planning Algorithms · Steven M. LaValle](<https://lavalle.pl/planning/>)　·　2006 · 教材 · lavalle.pl
+
+<a id="ref-rrt"></a> **1003**　[Rapidly-exploring random trees: A new tool for path planning](<https://lavalle.pl/papers/Lav98c.pdf>)　·　1998 · 研究报告 · lavalle.pl
+
+<a id="ref-rrtstar"></a> **1004**　[Incremental Sampling-based Algorithms for Optimal Motion Planning](<https://arxiv.org/abs/1005.0416>)　·　2010 · 预印本 · arxiv.org
+
+<a id="ref-mpc"></a> **1005**　[Constrained model predictive control: Stability and optimality](<https://doi.org/10.1016/S0005-1098(99)00214-9>)　·　2000 · 论文 · doi.org
+
+<a id="ref-underactuated"></a> **1006**　[Underactuated Robotics · MIT](<https://underactuated.mit.edu/>)　·　教材 · underactuated.mit.edu
+
+<a id="ref-brooks"></a> **1007**　[A robust layered control system for a mobile robot](<https://doi.org/10.1109/JRA.1986.1087032>)　·　1986 · 论文 · doi.org
+
+<a id="ref-behavior"></a> **1008**　[Intelligence without representation](<https://doi.org/10.1016/0004-3702(91)90053-M>)　·　1991 · 论文 · doi.org
+
+<a id="ref-stanley"></a> **1009**　[Stanley: The robot that won the DARPA Grand Challenge](<https://doi.org/10.1002/rob.20147>)　·　2006 · 论文 · doi.org
+
+<a id="ref-kalman"></a> **1010**　[A New Approach to Linear Filtering and Prediction Problems](<https://doi.org/10.1115/1.3662552>)　·　1960 · 论文 · doi.org
+
+<a id="ref-occupancy"></a> **1011**　[Using occupancy grids for mobile robot perception and navigation](<https://doi.org/10.1109/2.30720>)　·　1989 · 论文 · doi.org
+
+<a id="ref-slam"></a> **1012**　[Simultaneous localization and mapping: part I](<https://doi.org/10.1109/MRA.2006.1638022>)　·　2006 · 论文 · doi.org
+
+<a id="ref-icp"></a> **1013**　[A method for registration of 3-D shapes](<https://doi.org/10.1109/34.121791>)　·　1992 · 论文 · doi.org
+
+<a id="ref-ekf"></a> **1014**　[Estimating Uncertain Spatial Relationships in Robotics](<https://doi.org/10.1007/978-1-4613-8997-2_14>)　·　1990 · 论文 · doi.org
+
+<a id="ref-graphslam"></a> **1015**　[The Graph SLAM Algorithm with Applications to Large-Scale Mapping of Urban Structures](<https://doi.org/10.1177/0278364906065387>)　·　2006 · 论文 · doi.org
+
+<a id="ref-orbslam"></a> **1016**　[ORB-SLAM: a Versatile and Accurate Monocular SLAM System](<https://arxiv.org/abs/1502.00956>)　·　2015 · 预印本 · arxiv.org
+
+<a id="ref-orbslam3"></a> **1017**　[ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial and Multi-Map SLAM](<https://arxiv.org/abs/2007.11898>)　·　2020 · 预印本 · arxiv.org
+
+<a id="ref-servo"></a> **1018**　[A tutorial on visual servo control](<https://doi.org/10.1109/70.538972>)　·　1996 · 论文 · doi.org
+
+<a id="ref-force"></a> **1019**　[Hybrid Position/Force Control of Manipulators](<https://doi.org/10.1115/1.3139652>)　·　1981 · 论文 · doi.org
+
+<a id="ref-constraintctrl"></a> **1020**　[Impedance Control: An Approach to Manipulation: Part I—Theory](<https://doi.org/10.1115/1.3140702>)　·　1985 · 论文 · doi.org
+
+<a id="ref-impedance"></a> **1021**　[Impedance Control: An Approach to Manipulation: Part III—Applications](<https://doi.org/10.1115/1.3140701>)　·　1985 · 论文 · doi.org
+
+<a id="ref-dexnet"></a> **1022**　[Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics](<https://arxiv.org/abs/1703.09312>)　·　2017 · 预印本 · arxiv.org
+
+<a id="ref-gelsight"></a> **1023**　[GelSight: High-Resolution Robot Tactile Sensors for Estimating Geometry and Force](<https://doi.org/10.3390/s17122762>)　·　2017 · 论文 · doi.org
+
+<a id="ref-digit"></a> **1024**　[DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor with Application to In-Hand Manipulation](<https://arxiv.org/abs/2005.14679>)　·　2020 · 预印本 · arxiv.org
+
+<a id="ref-sparsh24"></a> **1025**　[Sparsh: Self-supervised touch representations for vision-based tactile sensing](<https://arxiv.org/abs/2410.24090>)　·　2024 · 预印本 · arxiv.org
+
+<a id="ref-transporter"></a> **1026**　[Transporter Networks: Rearranging the Visual World for Robotic Manipulation](<https://arxiv.org/abs/2010.14406>)　·　2020 · 预印本 · arxiv.org
+
+<a id="ref-saycan"></a> **1027**　[Do As I Can, Not As I Say: Grounding Language in Robotic Affordances](<https://arxiv.org/abs/2204.01691>)　·　2022 · 预印本 · arxiv.org
+
+<a id="ref-droid"></a> **1028**　[DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset](<https://arxiv.org/abs/2403.12945>)　·　2024 · 预印本 · arxiv.org
+
+<a id="ref-simulator"></a> **1029**　[MuJoCo: A physics engine for model-based control](<https://doi.org/10.1109/IROS.2012.6386109>)　·　2012 · 论文 · doi.org
+
+<a id="ref-diffsim"></a> **1030**　[DiffTaichi: Differentiable Programming for Physical Simulation](<https://arxiv.org/abs/1910.00935>)　·　2019 · 预印本 · arxiv.org
+
+<a id="ref-mujwarp"></a> **1031**　[Isaac Gym: High Performance GPU-Based Physics Simulation For Robot Learning](<https://arxiv.org/abs/2108.10470>)　·　2021 · 预印本 · arxiv.org
+
+<a id="ref-dmd"></a> **1032**　[Dynamic mode decomposition of numerical and experimental data](<https://doi.org/10.1017/S0022112010001217>)　·　2010 · 论文 · doi.org
+
+<a id="ref-pets"></a> **1033**　[Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models](<https://arxiv.org/abs/1805.12114>)　·　2018 · 预印本 · arxiv.org
+
+<a id="ref-plannet"></a> **1034**　[Learning Latent Dynamics for Planning from Pixels](<https://arxiv.org/abs/1811.04551>)　·　2018 · 预印本 · arxiv.org
+
+<a id="ref-mbpo"></a> **1035**　[When to Trust Your Model: Model-Based Policy Optimization](<https://arxiv.org/abs/1906.08253>)　·　2019 · 预印本 · arxiv.org
+
+<a id="ref-tdmpc"></a> **1036**　[TD-MPC2: Scalable, Robust World Models for Continuous Control](<https://arxiv.org/abs/2310.16828>)　·　2023 · 预印本 · arxiv.org
+
+<a id="ref-behaviorrobot"></a> **1037**　[BEHAVIOR: Benchmark for Everyday Household Activities in Virtual, Interactive, and Ecological Environments](<https://arxiv.org/abs/2108.03332>)　·　2021 · 预印本 · arxiv.org
+
+<a id="ref-habitat"></a> **1038**　[Habitat: A Platform for Embodied AI Research](<https://arxiv.org/abs/1904.01201>)　·　2019 · 预印本 · arxiv.org
+
+<a id="ref-embodiedbench"></a> **1039**　[EmbodiedBench: Comprehensive Benchmarking Multi-modal Large Language Models for Vision-Driven Embodied Agents](<https://arxiv.org/abs/2502.09560>)　·　2025 · 预印本 · arxiv.org
+
+<a id="ref-nash"></a> **1040**　[Equilibrium Points in n-Person Games](<https://doi.org/10.1073/pnas.36.1.48>)　·　1950 · 论文 · doi.org
+
+<a id="ref-nash2"></a> **1041**　[Non-Cooperative Games](<https://doi.org/10.2307/1969529>)　·　1951 · 论文 · doi.org
+
+<a id="ref-gametheory"></a> **1042**　[Multiagent Systems: Algorithmic, Game-Theoretic, and Logical Foundations](<https://www.masfoundations.org/>)　·　2009 · 教材 · www.masfoundations.org
+
+<a id="ref-correlated"></a> **1043**　[Subjectivity and correlation in randomized strategies](<https://doi.org/10.1016/0304-4068(74)90037-8>)　·　1974 · 论文 · doi.org
+
+<a id="ref-cfr"></a> **1044**　[Regret Minimization in Games with Incomplete Information](<https://papers.nips.cc/paper/3306-regret-minimization-in-games-with-incomplete-information>)　·　2007 · 论文 · papers.nips.cc
+
+<a id="ref-libratus"></a> **1045**　[Superhuman AI for heads-up no-limit poker: Libratus beats top professionals](<https://doi.org/10.1126/science.aao1733>)　·　2018 · 论文 · doi.org
+
+<a id="ref-bluff"></a> **1046**　[DeepStack: Expert-Level Artificial Intelligence in No-Limit Poker](<https://arxiv.org/abs/1701.01724>)　·　2017 · 预印本 · arxiv.org
+
+<a id="ref-vickrey"></a> **1047**　[Counterspeculation, Auctions, and Competitive Sealed Tenders](<https://doi.org/10.1111/j.1540-6261.1961.tb02789.x>)　·　1961 · 论文 · doi.org
+
+<a id="ref-contractnet"></a> **1048**　[The Contract Net Protocol: High-Level Communication and Control in a Distributed Problem Solver](<https://doi.org/10.1109/TC.1980.1675516>)　·　1980 · 论文 · doi.org
+
+<a id="ref-shapley"></a> **1049**　[17. A Value for n-Person Games](<https://doi.org/10.1515/9781400881970-018>)　·　1953 · 论文 · doi.org
+
+<a id="ref-soar"></a> **1050**　[SOAR: An architecture for general intelligence](<https://doi.org/10.1016/0004-3702(87)90050-6>)　·　1987 · 论文 · doi.org
+
+<a id="ref-bdi2"></a> **1051**　[Intention is choice with commitment](<https://doi.org/10.1016/0004-3702(90)90055-5>)　·　1990 · 论文 · doi.org
+
+<a id="ref-agentacts"></a> **1052**　[Intelligent agents: theory and practice](<https://doi.org/10.1017/S0269888900008122>)　·　1995 · 论文 · doi.org
+
+<a id="ref-actr"></a> **1053**　[An Integrated Theory of the Mind.](<https://doi.org/10.1037/0033-295X.111.4.1036>)　·　2004 · 论文 · doi.org
+
+<a id="ref-intelligence"></a> **1054**　[Man-Computer Symbiosis](<https://doi.org/10.1109/THFE2.1960.4503259>)　·　1960 · 论文 · doi.org
+
+<a id="ref-xaihelp"></a> **1055**　[Does the Whole Exceed its Parts? The Effect of AI Explanations on Complementary Team Performance](<https://doi.org/10.1145/3411764.3445717>)　·　2021 · 论文 · doi.org
+
+<a id="ref-mixedhci"></a> **1056**　[Principles of mixed-initiative user interfaces](<https://doi.org/10.1145/302979.303030>)　·　1999 · 论文 · doi.org
+
+<a id="ref-hci"></a> **1057**　[Guidelines for Human-AI Interaction](<https://doi.org/10.1145/3290605.3300233>)　·　2019 · 论文 · doi.org
+
+<a id="ref-hci2"></a> **1058**　[To Trust or to Think](<https://doi.org/10.1145/3449287>)　·　2021 · 论文 · doi.org
+
+<a id="ref-equal"></a> **1059**　[Equality of Opportunity in Supervised Learning](<https://arxiv.org/abs/1610.02413>)　·　2016 · 预印本 · arxiv.org
+
+<a id="ref-fairness"></a> **1060**　[Fairness through awareness](<https://doi.org/10.1145/2090236.2090255>)　·　2012 · 论文 · doi.org
+
+<a id="ref-gender"></a> **1061**　[Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification](<https://proceedings.mlr.press/v81/buolamwini18a.html>)　·　2018 · 论文 · proceedings.mlr.press
+
+<a id="ref-sociotech"></a> **1062**　[Fairness and Abstraction in Sociotechnical Systems](<https://doi.org/10.1145/3287560.3287598>)　·　2019 · 论文 · doi.org
+
+<a id="ref-datagov"></a> **1063**　[Closing the AI accountability gap](<https://doi.org/10.1145/3351095.3372873>)　·　2020 · 论文 · doi.org
+
+<a id="ref-ramanujan"></a> **1064**　[Generating conjectures on fundamental constants with the Ramanujan Machine](<https://doi.org/10.1038/s41586-021-03229-4>)　·　2021 · 论文 · doi.org
+
+<a id="ref-judging"></a> **1065**　[Advancing mathematics by guiding human intuition with AI](<https://doi.org/10.1038/s41586-021-04086-x>)　·　2021 · 论文 · doi.org
+
+<a id="ref-autoformal"></a> **1066**　[Autoformalization with Large Language Models](<https://arxiv.org/abs/2205.12615>)　·　2022 · 预印本 · arxiv.org
+
+<a id="ref-lean4"></a> **1067**　[The Lean 4 Theorem Prover and Programming Language](<https://doi.org/10.1007/978-3-030-79876-5_37>)　·　2021 · 论文 · doi.org
+
+<a id="ref-mathlib"></a> **1068**　[The Lean mathematical library](<https://arxiv.org/abs/1910.09336>)　·　2019 · 预印本 · arxiv.org
+
+<a id="ref-term"></a> **1069**　[Proof Artifact Co-training for Theorem Proving with Language Models](<https://arxiv.org/abs/2102.06203>)　·　2021 · 预印本 · arxiv.org
+
+<a id="ref-searchproof"></a> **1070**　[LeanDojo: Theorem Proving with Retrieval-Augmented Language Models](<https://arxiv.org/abs/2306.15626>)　·　2023 · 预印本 · arxiv.org
+
+<a id="ref-minif2f"></a> **1071**　[MiniF2F: a cross-system benchmark for formal Olympiad-level mathematics](<https://arxiv.org/abs/2109.00110>)　·　2021 · 预印本 · arxiv.org
+
+<a id="ref-alphatensor"></a> **1072**　[Discovering faster matrix multiplication algorithms with reinforcement learning](<https://doi.org/10.1038/s41586-022-05172-4>)　·　2022 · 论文 · doi.org
+
+<a id="ref-alphadev"></a> **1073**　[Faster sorting algorithms discovered using deep reinforcement learning](<https://doi.org/10.1038/s41586-023-06004-9>)　·　2023 · 论文 · doi.org
+
+<a id="ref-noisy"></a> **1074**　[Distilling Free-Form Natural Laws from Experimental Data](<https://doi.org/10.1126/science.1165893>)　·　2009 · 论文 · doi.org
+
+<a id="ref-symbolfit"></a> **1075**　[AI Feynman: a Physics-Inspired Method for Symbolic Regression](<https://arxiv.org/abs/1905.11481>)　·　2019 · 预印本 · arxiv.org
+
+<a id="ref-pysr"></a> **1076**　[Interpretable Machine Learning for Science with PySR and SymbolicRegression.jl](<https://arxiv.org/abs/2305.01582>)　·　2023 · 预印本 · arxiv.org
+
+<a id="ref-sindy"></a> **1077**　[Discovering governing equations from data by sparse identification of nonlinear dynamical systems](<https://doi.org/10.1073/pnas.1517384113>)　·　2016 · 论文 · doi.org
+
+<a id="ref-kepler"></a> **1078**　[Identifying Exoplanets with Deep Learning: A Five Planet Resonant Chain around Kepler-80 and an Eighth Planet around Kepler-90](<https://arxiv.org/abs/1712.05044>)　·　2017 · 预印本 · arxiv.org
+
+<a id="ref-numeric"></a> **1079**　[Numerical Integration of the Barotropic Vorticity Equation](<https://doi.org/10.1111/j.2153-3490.1950.tb00336.x>)　·　1950 · 论文 · doi.org
+
+<a id="ref-neuralgcm"></a> **1080**　[Neural general circulation models for weather and climate](<https://doi.org/10.1038/s41586-024-07744-y>)　·　2024 · 论文 · doi.org
+
+<a id="ref-era5"></a> **1081**　[The ERA5 global reanalysis](<https://doi.org/10.1002/qj.3803>)　·　2020 · 论文 · doi.org
+
+<a id="ref-fourcast"></a> **1082**　[FourCastNet: A Global Data-driven High-resolution Weather Model using Adaptive Fourier Neural Operators](<https://arxiv.org/abs/2202.11214>)　·　2022 · 预印本 · arxiv.org
+
+<a id="ref-benchweather"></a> **1083**　[WeatherBench: A benchmark dataset for data-driven weather forecasting](<https://arxiv.org/abs/2002.00469>)　·　2020 · 预印本 · arxiv.org
+
+<a id="ref-weatherbench2"></a> **1084**　[WeatherBench 2: A benchmark for the next generation of data-driven global weather models](<https://arxiv.org/abs/2308.15560>)　·　2023 · 预印本 · arxiv.org
+
+<a id="ref-uncertainty"></a> **1085**　[Strictly Proper Scoring Rules, Prediction, and Estimation](<https://doi.org/10.1198/016214506000001437>)　·　2007 · 论文 · doi.org
+
+<a id="ref-pscore"></a> **1086**　[The central role of the propensity score in observational studies for causal effects](<https://doi.org/10.1093/biomet/70.1.41>)　·　1983 · 论文 · doi.org
+
+<a id="ref-orbit"></a> **1087**　[ORB: An efficient alternative to SIFT or SURF](<https://doi.org/10.1109/ICCV.2011.6126544>)　·　2011 · 论文 · doi.org
+
+<a id="ref-pointnav"></a> **1088**　[Learning to Navigate in Complex Environments](<https://arxiv.org/abs/1611.03673>)　·　2016 · 预印本 · arxiv.org
+
+<a id="ref-closedloop"></a> **1089**　[Closing the Loop for Robotic Grasping: A Real-time, Generative Grasp Synthesis Approach](<https://arxiv.org/abs/1804.05172>)　·　2018 · 预印本 · arxiv.org
+
+<a id="ref-spatialvla"></a> **1090**　[SpatialVLA: Exploring Spatial Representations for Visual-Language-Action Model](<https://arxiv.org/abs/2501.15830>)　·　2025 · 预印本 · arxiv.org
+
+<a id="ref-pluribus"></a> **1091**　[Superhuman AI for multiplayer poker](<https://doi.org/10.1126/science.aay2400>)　·　2019 · 论文 · doi.org
+
+<a id="ref-winters"></a> **1092**　[Appendix I: A Short History of AI \| AI100 \| One Hundred Year Study on Artificial Intelligence](<https://ai100.stanford.edu/2016-report/appendix-i-short-history-ai>)　·　2016 · 研究报告 · ai100.stanford.edu
+
+<a id="ref-alp"></a> **1093**　[Language and Machines](<https://doi.org/10.17226/9547>)　·　1966 · 研究报告 · doi.org
+
+<a id="ref-gps1959"></a> **1094**　[Report on a General Problem-Solving Program · Newell, Shaw & Simon](<https://openalex.org/W145832685>)　·　1959 · 会议论文 · openalex.org
+
+<a id="ref-holland75"></a> **1095**　[Adaptation in Natural and Artificial Systems · University of Michigan Press](<https://openlibrary.org/books/OL5070129M>)　·　1975 · 初版书目 · openlibrary.org
+
+<a id="ref-gpschapter"></a> **1096**　[GPS: The General Problem Solver](<https://doi.org/10.1016/b978-0-08-057115-7.50004-2>)　·　1992 · 书中章节 · doi.org
+
+<a id="ref-hollandearly"></a> **1097**　[Outline for a Logical Theory of Adaptive Systems](<https://doi.org/10.1145/321127.321128>)　·　1962 · 论文 · doi.org
+
+<a id="ref-cladder"></a> **1098**　[CLadder: Assessing Causal Reasoning in Language Models](<https://arxiv.org/abs/2312.04350>)　·　2023 · 预印本 · arxiv.org
+
+<a id="ref-cicero"></a> **1099**　[Human-level play in the game of Diplomacy by combining language models with strategic reasoning](<https://doi.org/10.1126/science.ade9097>)　·　2022 · 论文 · doi.org
+
+<a id="ref-textarena"></a> **1100**　[TextArena](<https://arxiv.org/abs/2504.11442>)　·　2025 · 预印本 · arxiv.org
+
+<a id="ref-studentgames"></a> **1101**　[Student of Games: A unified learning algorithm for both perfect and imperfect information games](<https://doi.org/10.1126/sciadv.adg3256>)　·　2023 · 论文 · doi.org
+
+<a id="ref-deepnash"></a> **1102**　[Mastering the game of Stratego with model-free multiagent reinforcement learning](<https://doi.org/10.1126/science.add4679>)　·　2022 · 论文 · doi.org
 
 [返回总目录](#contents)

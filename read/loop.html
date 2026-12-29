@@ -48,7 +48,7 @@
       <div class="scene"><h5>举个例子</h5><p>“今年我坐过的火车一共减排多少？”需要从记录里取里程，查对应的排放系数，再做乘法。语言模型负责理解问题和串起答案，票据事实来自数据库，乘法可以交给更稳定的计算器。</p></div>
       <dl><dt>核心机制</dt><dd>将语言理解与计算器、知识库等专用模块组合，按问题分流。</dd><dt>适用边界</dt><dd>模块路由可能只发生一次。持续追踪目标需要额外状态。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-function">Function Calling 函数调用</a><a href="workflow.html#node-router">Routing 条件路由</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/choice.html#node-specialist">专用判别器与生成器协作 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/choice.html#node-specialist">专用判别器与生成器协作 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>070</i><a href="https://arxiv.org/abs/2205.00445" target="_blank" rel="noopener noreferrer">MRKL Systems: A modular, neuro-symbolic architecture that combines large language models, external knowledge sources and discrete reasoning <small>arXiv 2205.00445 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/mrkl">在图谱看关系 ↗</a><a href="#group-loop-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-react" data-listing>
@@ -59,7 +59,7 @@
       <div class="scene"><h5>举个例子</h5><p>你要去博物馆看展。助手先查馆方公告，发现主馆闭馆，随后改查展览是否移到分馆，再按新地址规划交通。如果它一开始便把路线写到底，即使每班地铁都查对，也会把你送到一扇关着的门前。</p></div>
       <dl><dt>核心机制</dt><dd>交错选择行动、读取外部观察和修正解题方向。</dd><dt>适用边界</dt><dd>工具失败也应成为观察，模型写出的“已完成”还需与真实结果对照。</dd></dl>
       <aside class="related"><span>接着读</span><a href="loop.html#node-loop">Agent Loop 运行循环</a><a href="reason.html#node-cot">CoT 思维链提示</a><a href="language.html#node-webgpt">WebGPT 浏览与引用</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-react">推理与行动交替 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/tools.html#node-react">推理与行动交替 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/planning.html#node-replan">反馈驱动的重规划 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>071</i><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener noreferrer">ReAct: Synergizing Reasoning and Acting in Language Models <small>arXiv 2210.03629 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/react">在图谱看关系 ↗</a><a href="#group-loop-1">回看分支分析 ↑</a></div>
@@ -71,7 +71,7 @@
       <div class="scene"><h5>举个例子</h5><p>算书店“买三赠一”的实付本数。模型先把促销规则写成整除和余数运算，程序可一次处理上千条订单。用三本、四本、五本三组小例子试一下，常能发现赠品是否算进总数的歧义。</p></div>
       <dl><dt>核心机制</dt><dd>让模型生成求解程序，用解释器承担运算。</dd><dt>适用边界</dt><dd>代码能运行只说明语法与环境可用，公式是否正确要单独验证。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-ptc">Programmatic Tool Calling</a><a href="language.html#node-code21">Codex 代码模型</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/thinking.html#node-pal">程序辅助推理 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/thinking.html#node-pal">程序辅助推理 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/oracle.html#node-execute">执行式验收 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>072</i><a href="https://arxiv.org/abs/2211.10435" target="_blank" rel="noopener noreferrer">PAL: Program-aided Language Models <small>arXiv 2211.10435 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/pal">在图谱看关系 ↗</a><a href="#group-loop-1">回看分支分析 ↑</a></div>
@@ -172,7 +172,7 @@
       <div class="scene"><h5>举个例子</h5><p>初稿是一份面向新手的安装说明。点评发现“配置环境变量”没有解释入口，示例还用了两个不同的文件名。第二稿可以补齐入口、统一文件名。若安装包本身已经失效，仍要实际安装才知道。</p></div>
       <dl><dt>核心机制</dt><dd>同一模型先产生、再批评、再修改一次输出。</dd><dt>适用边界</dt><dd>语气更自信或表达更流畅未必提高事实正确率。</dd></dl>
       <aside class="related"><span>接着读</span><a href="reason.html#node-cove">CoVe 验证链</a><a href="loop.html#node-critic">生成器与评估器循环</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/thinking.html#node-refine">反馈修订与自纠 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/thinking.html#node-refine">反馈修订与自纠 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/verifier.html#node-self-check">内在自检 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>081</i><a href="https://arxiv.org/abs/2303.17651" target="_blank" rel="noopener noreferrer">Self-Refine: Iterative Refinement with Self-Feedback <small>arXiv 2303.17651 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/selfrefine">在图谱看关系 ↗</a><a href="#group-loop-3">回看分支分析 ↑</a></div>
@@ -224,6 +224,6 @@
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="action.html"><small>← 上一章</small>单体行动与知识</a><a href="tools.html"><small>下一章 →</small>工具学习与函数调用</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

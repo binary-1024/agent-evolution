@@ -81,7 +81,7 @@
       <div class="scene"><h5>举个例子</h5><p>把邮件附件里的表格做成图，放进演示文稿第二页。有人先存图片再插入，有人直接复制图表。验收要打开演示文件看页码、图表和数据，点击次数只能反映过程成本。</p></div>
       <dl><dt>核心机制</dt><dd>在真实操作系统与应用中完成开放任务，用可执行检查验证结果。</dd><dt>适用边界</dt><dd>屏幕分辨率、镜像、时间和允许动作都会影响可比性。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-computer">Claude Computer Use</a><a href="embodied.html#node-cua">CUA 与 Operator</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/bench.html#node-osworld">真实界面与长任务 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/bench.html#node-osworld">真实界面与长任务 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/web.html#node-osworld">桌面应用与文件交付 ↗</a><a href="../evals/read/web.html#node-osworld-two">长工作流中的部分与全成 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>398</i><a href="https://arxiv.org/abs/2404.07972" target="_blank" rel="noopener noreferrer">OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments <small>arXiv 2404.07972 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/osworld">在图谱看关系 ↗</a><a href="#group-bench-1">回看分支分析 ↑</a></div>
@@ -118,7 +118,7 @@
       <div class="scene"><h5>举个例子</h5><p>乘客要求改签又不愿补差价。助手需要查合规选项并确认选择。若最后礼貌地答应了请求，数据库里却还留着原班次，流畅的对话对乘客没有帮助。</p></div>
       <dl><dt>核心机制</dt><dd>让模拟用户和智能体多轮交互，按业务策略及最终数据状态评估。</dd><dt>适用边界</dt><dd>单次成功难以表示重复可靠性，需观测多次运行的一致程度。</dd></dl>
       <aside class="related"><span>接着读</span><a href="bench.html#node-tau2">τ²-bench 双方控制</a><a href="eval.html#node-passk">pass@k 与 pass^k</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/bench.html#node-passall">重复可靠性 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/bench.html#node-passall">重复可靠性 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/state.html#node-delta">初末状态差 ↗</a><a href="../evals/read/service.html#node-tau">工具、代理与用户 ↗</a><a href="../evals/read/service.html#node-policy">政策合规与任务完成 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>400</i><a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener noreferrer">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains <small>arXiv 2406.12045 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/tau">在图谱看关系 ↗</a><a href="#group-bench-2">回看分支分析 ↑</a></div>
@@ -257,7 +257,7 @@
       <div class="scene"><h5>举个例子</h5><p>日期解析器原来不接受闰日。补丁让二月二十九日通过，却也接受二月三十日。只试最初那份报错会以为修好了，原有的非法日期测试能发现新问题。</p></div>
       <dl><dt>核心机制</dt><dd>依据仓库问题生成补丁，再运行测试验证目标行为和相关回归。</dd><dt>适用边界</dt><dd>可用环境、测试覆盖、提交范围和评测脚手架都会改变结果。</dd></dl>
       <aside class="related"><span>接着读</span><a href="bench.html#node-verified">SWE-bench Verified</a><a href="bench.html#node-swepro">SWE-Bench Pro 长程软件任务</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/bench.html#node-swe">仓库级软件工程基准 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/bench.html#node-swe">仓库级软件工程基准 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/code.html#node-swe">真实仓库问题修复 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>411</i><a href="https://arxiv.org/abs/2310.06770" target="_blank" rel="noopener noreferrer">SWE-bench: Can Language Models Resolve Real-World GitHub Issues? <small>arXiv 2310.06770 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/swebench">在图谱看关系 ↗</a><a href="#group-bench-4">回看分支分析 ↑</a></div>
@@ -269,7 +269,7 @@
       <div class="scene"><h5>举个例子</h5><p>驾照考试曾请教练逐题复核。几年后大部分学员都背过原卷，剩下几道题还只接受某一种停车顺序。旧卷仍然能比较当年的记录，却很难分辨现在最优秀的司机。</p></div>
       <dl><dt>核心机制</dt><dd>经人工筛查构造可评估性更强的任务子集。</dd><dt>适用边界</dt><dd>对历史成绩有意义。2026 年 OpenAI 另行披露测试缺陷与污染影响。</dd></dl>
       <aside class="related"><span>接着读</span><a href="eval.html#node-contamination">基准污染与测试缺陷</a><a href="bench.html#node-swebench">SWE-bench 真实仓库修复</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/bench.html#node-swe">仓库级软件工程基准 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/bench.html#node-swe">仓库级软件工程基准 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/code.html#node-verified">人工复筛与再审计 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>412</i><a href="https://openai.com/index/introducing-swe-bench-verified/" target="_blank" rel="noopener noreferrer">Introducing SWE-bench Verified <small>openai.com ↗</small></a></li><li><i>413</i><a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/" target="_blank" rel="noopener noreferrer">Why we no longer evaluate SWE-bench Verified <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/verified">在图谱看关系 ↗</a><a href="#group-bench-4">回看分支分析 ↑</a></div>
@@ -288,6 +288,6 @@
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="harness.html"><small>← 上一章</small>Harness 与长程任务工程</a><a href="eval.html"><small>下一章 →</small>评测、追踪与可靠性</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

@@ -34,8 +34,23 @@ def inspect():
         def includes(*values):
             for v in values:
                 assert normalized(v) in extract,(i,v)
-        if spec.kind in ['volume','chapter','eras','tours','comparisons','lineages'] or (spec.kind=='essays' and not spec.index):
+        if spec.kind in ['volume','chapter','eras','tours','comparisons','lineages','fields','crossings'] or (spec.kind=='essays' and not spec.index):
             includes(*(spec.item[f] for f in ['title','core','example','now','view','forecast','question']))
+        if spec.kind=='field_matrix':
+            includes(*(f['title'] for f in db['fields']))
+            periods=[e for e in db['eras'] if e['from']]
+            cells=sum(any(e['from']<=p['year']<=e['to'] for p in f['points']) for f in db['fields'] for e in periods)
+            assert len(page.get_links())>=len(db['fields'])+len(periods)+cells
+        if spec.kind=='field_timeline':
+            for m in spec.item['points']:
+                includes(m['year'],m['label'],m['note'],str(LOC[key(N[m['node']])]))
+                total['field_milestones']+=1
+        if spec.kind=='crossings':
+            for m in spec.item['parts']:
+                includes(m['role'],m['note'],N[m['node']]['name'])
+                total['case_roles']+=1
+        if spec.kind=='index' and spec.item['id'] in ('fields','crossings'):
+            includes(*(o['title'] for o in spec.chunk))
         if spec.kind=='essays':
             for n in spec.chunk:
                 includes(*(n[f] for f in ['name','alias','question','core','example','limit']))
@@ -93,6 +108,11 @@ def inspect():
             assert URL+'#case/'+c['id']+'/audit' in used
             assert all(URL+'#case/'+c['id']+'/'+v['id'] in used for v in c['items'])
         assert all(URL+'#bench/'+b['id'] in used for b in db['benchmarks'])
+    else:
+        assert total['field_milestones']==sum(len(f['points']) for f in db['fields'])
+        assert total['case_roles']==sum(len(o['parts']) for o in db['crossings'])
+        assert all(URL+'#field/'+f['id'] in used and URL+'#parallel/'+f['id']+'/'+f['peer'] in used for f in db['fields'])
+        assert all(URL+'#cross/'+c['id'] in used for c in db['crossings'])
     assert total['milestones']==len(points)
     assert not ({URL+'#lineage/'+a['id']+'/'+p['ref'] for a in db['lineages'] for l in a['lanes'] for p in l['points']}-used)
     assert not ({URL+'#node/'+k for k in N}-used)

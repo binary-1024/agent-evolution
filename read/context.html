@@ -48,7 +48,7 @@
       <div class="scene"><h5>举个例子</h5><p>在几十段产品手册里放入一句“旧版充电器不能用于新型号”。保持其他文字完全一样，只把这句话从第一段移到中间，再移到末尾。若答案随位置明显波动，问题就不能只怪搜索没找到说明。</p></div>
       <dl><dt>核心机制</dt><dd>实验中，信息出现在长输入不同位置时，模型取用能力会变化。</dd><dt>适用边界</dt><dd>大小相同的上下文也可能表现不同。结论需在目标模型和任务重测。</dd></dl>
       <aside class="related"><span>接着读</span><a href="context.html#node-select">即时装载 JIT Context</a><a href="context.html#node-compact">Compaction 上下文压缩</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/length.html#node-lost">中间信息丢失 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/length.html#node-lost">中间信息丢失 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/memory.html#node-position-memory">长上下文中的位置效应 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>137</i><a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener noreferrer">Lost in the Middle: How Language Models Use Long Contexts <small>arXiv 2307.03172 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/lost">在图谱看关系 ↗</a><a href="#group-context-1">回看分支分析 ↑</a></div>
@@ -60,7 +60,7 @@
       <div class="scene"><h5>举个例子</h5><p>图书馆不必为每位读者预留一整排空书架。读者多借几本时再领一小格，归还时把那格给别人。借阅顺序由登记表维护。节省下来的空间能容纳更多请求，却不会让模型记住上个月的谈话。</p></div>
       <dl><dt>核心机制</dt><dd>把注意力键值缓存切为可管理块，提高服务端内存利用率。</dd><dt>适用边界</dt><dd>缓存服务于推理计算，与跨会话保存用户事实分属两层。</dd></dl>
       <aside class="related"><span>接着读</span><a href="context.html#node-promptcache">Prompt Caching 前缀复用</a><a href="memory.html#node-short">短期状态与工作记忆</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/serve.html#node-kv">键值缓存 ↗</a><a href="../models/read/serve.html#node-paged">分页注意力 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/serve.html#node-kv">键值缓存 ↗</a><a href="../models/read/serve.html#node-paged">分页注意力 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>138</i><a href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener noreferrer">Efficient Memory Management for Large Language Model Serving with PagedAttention <small>arXiv 2309.06180 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/kv">在图谱看关系 ↗</a><a href="#group-context-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-promptcache" data-listing>
@@ -71,7 +71,7 @@
       <div class="scene"><h5>举个例子</h5><p>批改一百篇作文，评分标准和示范完全相同，只有作文正文不同。把标准放在开头有机会复用处理结果。如果每份请求第一行都插入不同时间戳，共同前缀会提早断开。命中缓存也仍要生成每篇独立评语。</p></div>
       <dl><dt>核心机制</dt><dd>重复请求共享稳定前缀的计算，减少重复预填充开销。</dd><dt>适用边界</dt><dd>频繁改动前缀会降低命中率。命中缓存不会让模型获得额外长期记忆。</dd></dl>
       <aside class="related"><span>接着读</span><a href="context.html#node-kv">PagedAttention 与 KV 缓存</a><a href="context.html#node-context">Context Engineering 上下文工程</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/serve.html#node-prefixcache">前缀缓存与基数树 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/serve.html#node-prefixcache">前缀缓存与基数树 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>139</i><a href="https://openai.com/index/api-prompt-caching/" target="_blank" rel="noopener noreferrer">Prompt Caching in the API <small>openai.com ↗</small></a></li><li><i>140</i><a href="https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus" target="_blank" rel="noopener noreferrer">Context Engineering for AI Agents: Lessons from Building Manus <small>manus.im ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/promptcache">在图谱看关系 ↗</a><a href="#group-context-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-context" data-listing>
@@ -82,7 +82,7 @@
       <div class="scene"><h5>举个例子</h5><p>请助手处理一次退货。最有用的是当前订单、购买当日有效的政策、商品状态和已发出的退款记录。用户上个月的十次闲聊即使都装得下，也可能干扰判断。先选对材料往往比再改一句开场白有效。</p></div>
       <dl><dt>核心机制</dt><dd>联合设计系统指令、工具描述、记忆、检索材料和历史记录的装配。</dd><dt>适用边界</dt><dd>提示是其中一部分。每次加入信息都要权衡相关性、来源与剩余预算。</dd></dl>
       <aside class="related"><span>接着读</span><a href="context.html#node-select">即时装载 JIT Context</a><a href="context.html#node-compact">Compaction 上下文压缩</a><a href="collab.html#node-subagent">Subagent 独立子上下文</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-context">上下文工程与工作集 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/tools.html#node-context">上下文工程与工作集 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>141</i><a href="https://arxiv.org/abs/2507.13334" target="_blank" rel="noopener noreferrer">A Survey of Context Engineering for Large Language Models <small>arXiv 2507.13334 ↗</small></a></li><li><i>142</i><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Effective context engineering for AI agents <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/context">在图谱看关系 ↗</a><a href="#group-context-1">回看分支分析 ↑</a></div>
     </article>
@@ -211,6 +211,6 @@
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="memory.html"><small>← 上一章</small>短期状态与长期记忆</a><a href="org.html"><small>下一章 →</small>组织与互操作</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

@@ -15,7 +15,7 @@ BOOK = ROOT / 'output/pdf' / ('eval-atlas.pdf' if EVALUATION else 'model-atlas.p
 FONTS = Path(os.getenv('MODEL_ATLAS_FONTS', ROOT / '.cache/models/fonts'))
 DATA = json.loads((MODELS / 'data/atlas.json').read_text(encoding='utf-8'))
 TMP = BUILD / 'tmp/pdfs'
-URL = 'https://binary-1024.github.io/agent-evolution/' + EDITION + '/'
+URL = 'https://binary-1024.github.io/agent-evolution/' + (EDITION if EVALUATION else 'ai') + '/'
 TOOLS = Path(__file__).resolve().parent
 
 
@@ -42,9 +42,13 @@ def web():
     items = DATA['nodes'] + DATA['chapters'] + DATA['domains'] + DATA['tours'] + DATA['comparisons'] + DATA['labs'] + DATA['eras'] + DATA['lineages']
     items += [lane for area in DATA['lineages'] for lane in area['lanes']]
     items += [g for c in DATA['chapters'] for g in c['groups']]
+    items += DATA.get('fields',[]) + DATA.get('crossings',[])
     headings = ''.join(i.get('name', i.get('title', '')) + i['question'] for i in items)
     headings += ''.join(p['name'] for area in DATA['lineages'] for lane in area['lanes'] for p in lane['points'])
     headings += ''.join(p.read_text() for folder in ('assets', 'src') for p in (MODELS / folder).glob('*.*js'))
+    if not EVALUATION:
+        headings += ''.join(f['section'] + ''.join(p['label'] for p in f['points']) for f in DATA['fields'])
+        headings += ''.join(p['role'] for c in DATA['crossings'] for p in c['parts'])
     if EVALUATION:
         headings += ''.join(i['title'] + i['question'] + ''.join(t['name'] for t in i['items']) for i in DATA['cases'])
         headings += ''.join(i['name'] + i['category'] for i in DATA['benchmarks'])

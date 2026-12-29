@@ -28,11 +28,12 @@ ADJ = defaultdict(list)
 for edge in db['links']:
     for a,b in (('start','end'),('end','start')):
         ADJ[edge[a]].append((N[edge[b]],edge['relation'],edge['note']))
-TITLE, SERIES = ('Agent 评测与验证图谱', 'Eval Atlas') if EVALUATION else ('大模型演进图谱','Model Atlas')
+TITLE, SERIES = ('Agent 评测与验证图谱', 'Eval Atlas') if EVALUATION else ('人工智能演进图谱','AI Atlas')
 APPENDICES = [('eras','附一　年代演进'),('tours','附二　问题路线'),('comparisons','附三　概念对照'),('labs','附四　动手实验')]
 if EVALUATION:
     APPENDICES += [('cases','附五　案例判读'),('bench','附六　基准选读'),('sources','附七　资料索引')]
 else:
+    APPENDICES = [('fields','导读一　领域史'),('crossings','导读二　交汇案例')] + APPENDICES
     APPENDICES += [('lineages','附五　模型谱系'),('sources','附六　资料索引')]
 FONTS = ('Body','Medium','Heading')
 NUM = lambda n: f"{n['num']:03d}"
@@ -146,7 +147,18 @@ def paginate():
     add('cover',marks=[('cover',TITLE,0)])
     add('preface',marks=[('preface','阅读说明',0)])
     add('contents',chunk=db['domains'][:5],marks=[('toc','全书目录',0)])
-    add('contents',chunk=db['domains'][5:],i=1,marks=[('toc2',None,0)])
+    add('contents',chunk=db['domains'][5:10],i=1,marks=[('toc2',None,0)])
+    if not EVALUATION:
+        add('contents',chunk=db['domains'][10:],i=2,marks=[('toc3',None,0)])
+        for section,title in [('fields','领域史'),('crossings','交汇案例')]:
+            add('index',{'id':section,'title':title},db[section],marks=[(section,title,0)])
+            if section=='fields':
+                add('field_matrix',chunk=db['fields'],marks=[('panorama','人工智能演进年表',1)])
+            for i,item in enumerate(db[section],1):
+                ident=section+'-'+item['id']
+                add(section,item,i=i,marks=[(ident,f"{i:02d}　{item['title']}",1)])
+                if section=='fields':
+                    add('field_timeline',item,i=i,marks=[(ident+'-years','文献转折',2)])
     for d in db['domains']:
         cs=[c for c in CH.values() if c['domain']==d['id']]
         add('volume',d,cs,marks=[('v-'+d['id'],f"{d['num']:02d}　{d['title']}",0)])
@@ -220,7 +232,7 @@ class Book:
         self.c=canvas.Canvas(str(out), pagesize=A4, pageCompression=1, invariant=1, lang='zh-CN')
         self.c.setTitle(TITLE+' · '+SERIES)
         self.c.setAuthor(SERIES)
-        topic='从单次验收到系统可靠性' if EVALUATION else '从统计学习到基础模型'
+        topic='从单次验收到系统可靠性' if EVALUATION else '从感知、推理和学习到行动与协作'
         self.c.setSubject(f"{topic}，{len(N)} 个概念与 {len(S)} 份参考资料。选材截至 {db['asOf']}。")
         self.c.setCreator(SERIES+' · binary-1024')
         self.c.showOutline()
@@ -343,11 +355,14 @@ class Book:
         self.text(R,55,'1927   /   2026' if EVALUATION else '1763   /   2026',14,'Medium',RUST,align='right')
         self.line(L,78,R,78)
         self.text(L,172,TITLE,43 if EVALUATION else 46,'Heading',BLUE)
-        subtitle='一次通过，够不够放心交付？从可核对的证据读到上线决策。' if EVALUATION else '从统计学习、深度网络与序列决策，到语言与多模态基础模型'
+        subtitle='一次通过，够不够放心交付？从可核对的证据读到上线决策。' if EVALUATION else '从一次递杯，读懂人工智能的感知、推理、学习与行动。'
         self.text(L,220,subtitle,14,'Body',INK)
         self.c.drawImage(str(TMP/'fan.png'),30,H-557,width=W-60,height=240,mask='auto',preserveAspectRatio=True)
         if EVALUATION:
             self.text(R,592,'案例 01　 /　逐笔核对   →',10.5,'Medium',RUST,align='right',link='cases-refund')
+        else:
+            self.text(L,592,'导读一　 /　24 个领域   →',10.5,'Medium',RUST,link='fields')
+            self.text(R,592,'导读二　 /　12 篇交汇案例   →',10.5,'Medium',RUST,align='right',link='crossings')
         self.line(L,618,R,618)
         for x,n,tag in [(L,len(DOM),'卷'),(L+98,len(CH),'章'),(L+201,len(N),'个概念'),(L+362,len(S),'份资料')]:
             l=self.text(x,680,n,30,'Heading',BLUE)
@@ -357,13 +372,13 @@ class Book:
 
     def preface(self):
         if EVALUATION:return self.eval_preface()
-        self.banner('阅读说明','Model Atlas   /   '+db['asOf'].replace('-','.'))
-        self.text(L,104,'从一封来信开始',30,'Heading',BLUE)
-        p=self.para(L,151,'“买的鞋小了，能换吗？”同一封邮件，可以给机器出三道题。',size=14,leading=23,role='Medium')
+        self.banner('阅读说明','AI Atlas   /   '+db['asOf'].replace('-','.'))
+        self.text(L,104,'从一只红杯开始',30,'Heading',BLUE)
+        self.para(L,151,'“把红杯递给我。”六个字，把不同年代的研究放到同一张桌上。',size=14,leading=23,role='Medium')
         samples=[
-            ('分到哪里','拿过去的工单作样本，标签是最后的处理部门。机器从例子中学习怎样把新邮件分给退换货组。这说明反馈从哪里来。','supervised'),
-            ('怎样读懂','来信里没写“退货”。多层网络可以逐步把字词组合成与尺寸、意图有关的表示，帮助分类，也能用来写回复。这说明特征怎样形成。','deep'),
-            ('下一步做什么','先查库存，还是先问订单号？如果前一步会改变之后的选择，目标又是整次服务的结果，就可以用序列决策描述。强化学习研究怎样根据行动后果改进策略。','rl')]
+            ('要哪一只','自然语言里的“红杯”指向画面中的对象。两只都红，就得问清要哪只。只有一只红，也要把颜色与正确的杯子对应起来。','opendet'),
+            ('从哪里抓','图像里的轮廓还没有距离。相机先估计三维位置，机械臂再选一条不会撞上桌边的路径，靠近时还要随时修正。','stereo'),
+            ('何时松手','人临时收回了手，原定动作就有了危险。系统要确认对方接稳，必要时停止或把杯子放回原处。','hybridforce')]
         for i,(t,n,k) in enumerate(samples,1):
             y=206+(i-1)*91
             self.line(L,y-18,R,y-18)
@@ -371,23 +386,24 @@ class Book:
             self.text(L+35,y+9,t,13,'Heading',BLUE,link=key(N[k]))
             self.para(L+132,y+8,n,CW-132,11.2,18.6)
         self.rect(L,473,CW,89,light(BLUE,.07))
-        self.para(L+16,502,'把这三道题放回同一套系统，就能看见几条技术线如何相交。大模型能生成回复，但承诺换货之前，仍要向订单、库存与政策求证。',CW-32,12.5,21,BLUE,'Medium')
+        self.para(L+16,502,'视觉、语言与控制各自有独立的历史。沿领域读，可以追踪一个问题如何变化。沿一次行动读，可以看到不同方法怎样交接，又会在哪里失效。',CW-32,12.5,21,BLUE,'Medium')
         self.text(L,608,'怎样使用本书',18,'Heading',BLUE)
         for i,(label,tip,dest) in enumerate([
-                ('查问题','目录通往九卷正文。书签可直接打开专题和单篇。点击概念名可回到在线图谱。','toc'),
+                ('读领域','从 24 条领域史中选一条，沿原始资料找转折，点击页码可读到具体概念。','fields'),
                 ('读年份','代表文献或发布年份提供查阅线索，有的思想出现得更早。通用概念归入跨期。','eras'),
                 ('核证据','点击资料编号查原文。厂商陈述以所披露的版本与配置为限，预印本可能更新。','sources'),
                 ('做判断','例子用于教学。进展依据公开材料，编者判断说明取舍，展望提出可检验的预测。','comparisons'),
-                ('比模型','附五用时间点标出系列与技术的变化。按系列名查详表，按年份圆点查具体版本。','lineages'),
+                ('看交汇','导读二从 12 个具体案例出发。每项分工都能返回领域与正文。例子用于教学。','crossings'),
                 ('再动手','可按题目进入互动实验。书内跳转不需联网，查原文与在线操作需要网络。','labs')]):
             y=642+i*26.5
             self.text(L,y,label,10,'Medium',RUST,link=dest)
             self.text(L+66,y,tip,10.7,'Body',INK,CW-66)
 
     def contents(self):
-        self.banner('全书目录','正文   /   01' if not self.p.index else '正文与附录   /   02')
-        heading='从场景基准到上线复核' if EVALUATION else '从模型训练到真实应用'
-        self.text(L,99,'沿技术分支阅读' if not self.p.index else heading,26,'Heading',BLUE)
+        last=self.p.index==(1 if EVALUATION else 2)
+        self.banner('全书目录',('正文与附录' if last else '正文')+'   /   %02d'%(self.p.index+1))
+        headings=['沿技术分支阅读','从场景基准到上线复核'] if EVALUATION else ['从经验、表示到决策','从后训练到符号推理','从感知到行动与协作']
+        self.text(L,99,headings[self.p.index],26,'Heading',BLUE)
         y=147
         for d in self.p.chunk:
             self.line(L,y-19,R,y-19,light(d['color'],.45))
@@ -396,14 +412,17 @@ class Book:
             for k,c in enumerate(cs):
                 x=L+(k%2)*(CW/2+11)
                 self.linked(x,y+38+int(k/2)*23,f"{c['num']:02d}　{c['title']}",'c-'+c['id'],CW/2-11,10.5,'Body',INK)
-            y+=66+ceil(len(cs)/2)*23
-        if self.p.index:
+            y+=(66 if EVALUATION else 60)+ceil(len(cs)/2)*23
+        if last:
             self.line(L,y-20,R,y-20)
             self.text(L,y+3,'专题与索引',15,'Heading',BLUE)
             for k,(ident,label) in enumerate(APPENDICES):
                 self.linked(L+(k%2)*(CW/2+11),y+32+k//2*22,label,ident,CW/2-11,10.8,'Body',INK)
         else:
-            self.text(R,98,'更多章节与附录   →',11,'Medium',BLUE,align='right',link='toc2')
+            self.text(R,98,'更多章节与附录   →',11,'Medium',BLUE,align='right',link='toc'+str(self.p.index+2))
+            if not EVALUATION:
+                self.text(L,119,'导读一　领域史　→',9.4,'Medium',RUST,link='fields')
+                self.text(L+126,119,'导读二　交汇案例　→',9.4,'Medium',RUST,link='crossings')
 
     def volume(self):
         d=self.p.item
@@ -519,9 +538,142 @@ class Book:
                 self.text(R-14,offset+20,t['name']+'　·　'+str(LOC[link])+' 页   →',10.7,'Medium',self.color,CW*.46-18,'right',link)
                 self.para(L+14,offset+40,desc,CW-29,10.2,15.8)
 
+    def field_index(self,section):
+        fields=section=='fields'
+        caption=(f"{len(db['fields'])} 个领域　/　{sum(len(f['points']) for f in db['fields'])} 个转折"
+                 if fields else f"{len(db['crossings'])} 个案例　/　教学设定")
+        self.banner('导读一　 / 　领域史' if fields else '导读二　 / 　交汇案例',caption)
+        self.text(L,92,'沿着问题读历史' if fields else '在一件事里看见多种智能',25,'Heading',BLUE)
+        self.text(L,120,'下一页是演进年表。随后每个领域占两页，先读分析和案例，再沿文献年份查阅技术转折。' if fields else '沿工作步骤阅读，再回到各自的领域。原始资料支持所用方法，情境与数值用于教学。',10.6,'Body',MUTED)
+        if fields:
+            self.text(R,91,'演进年表   →',10.5,'Medium',RUST,align='right',link='panorama')
+            for i,f in enumerate(self.p.chunk):
+                y=159+i*26
+                dest='fields-'+f['id']
+                self.line(L,y-15,R,y-15)
+                self.text(L,y,f"{f['num']:02d}",10,'Medium',f['color'])
+                self.text(L+31,y,f['section'],9.5,'Body',MUTED)
+                self.text(L+106,y,f['title'],11.4,'Medium',f['color'],175)
+                self.text(L+294,y,f"{f['points'][0]['year']} - {f['points'][-1]['year']}",9.5,'Body',MUTED)
+                self.text(R-42,y,f"{len(f['nodes'])} 个概念",9.5,'Body',MUTED,align='right')
+                self.text(R,y,LOC[dest],10,'Medium',BLUE,align='right')
+                self.link(dest,L,y-13,CW,23)
+        else:
+            for i,item in enumerate(self.p.chunk):
+                y=162+i*53
+                dest='crossings-'+item['id']
+                self.line(L,y-16,R,y-16)
+                self.text(L,y,f"{i+1:02d}",10.8,'Medium',RUST)
+                self.text(L+32,y,item['title'],13,'Heading',BLUE)
+                self.text(L+32,y+19,item['question'],10.7,'Body',MUTED,CW-73)
+                self.text(R,y,LOC[dest],11,'Medium',BLUE,align='right')
+                self.link(dest,L,y-16,CW,50)
+
+    def field_matrix(self):
+        self.banner('导读一　 / 　人工智能演进年表','按时代和领域查阅转折',BLUE,'fields')
+        self.text(L,88,'在同一时期对读',23,'Heading',BLUE,link=URL+'#time')
+        self.text(L,116,'选择年份读年代背景，选择行名读领域分析，选择圆点读当期文献转折。',10.85,'Body',MUTED)
+        fields=self.p.chunk
+        periods=[e for e in db['eras'] if e['from']]
+        x0=L+119
+        dx=(R-x0)/len(periods)
+        y0=171
+        dy=23.5
+        self.text(L,152,'领域    /    年代',9.8,'Medium',BLUE)
+        for j,e in enumerate(periods):
+            x=x0+j*dx
+            self.line(x,134,x,y0+len(fields)*dy,light(BLUE,.17),.35)
+            fixed=e['from']==e['to']
+            self.text(x+dx/2,155 if fixed else 150,str(e['from']),8.2,'Medium',BLUE,dx-1,'center')
+            if not fixed:self.text(x+dx/2,162,str(e['to']),7.9,'Body',MUTED,dx-1,'center')
+            self.link('eras-'+e['id'],x,136,dx,32)
+        for i,f in enumerate(fields):
+            tone=f['color']
+            top=y0+i*dy
+            self.line(L,top,R,top,light(BLUE,.4 if not i%4 else .16))
+            self.text(L,top+15,f['title'],9.85,'Medium',tone,113,link='fields-'+f['id'])
+            for j,e in enumerate(periods):
+                ps=[p for p in f['points'] if e['from']<=p['year']<=e['to']]
+                if not ps:continue
+                cx=x0+(j+.5)*dx
+                self.dot(cx,top+dy*.5,6.25 if len(ps)>1 else 2.8,tone)
+                if len(ps)>1:self.text(cx,top+14.65,str(len(ps)),8.1,'Medium','#ffffff',align='center')
+                self.link('fields-'+f['id']+'-years',cx-dx/2,top,dx,dy)
+        self.line(L,y0+len(fields)*dy,R,y0+len(fields)*dy)
+        self.para(L,756,'每列的上下数字表示起止年份，各列年数不同。小点代表一项转折，数字代表多项，空白仅表示本表未选文献。同一项工作可以进入多个领域。',CW,9.8,16.2,MUTED)
+
+    def fields(self):
+        f=self.p.item
+        tone=f['color']
+        dest='fields-'+f['id']
+        peer=next(o for o in db['fields'] if o['id']==f['peer'])
+        self.banner('导读一　 / 　领域史　 / 　%02d'%f['num'],f['section']+'   /   '+f['en'],tone,'fields')
+        self.text(L,98,f['title'],27,'Heading',tone,link=URL+'#field/'+f['id'])
+        self.text(L,134,f['question'],13.5,'Medium',INK,CW)
+        y=self.analysis(f,174,11.3,19,7)
+        y=max(505,y+20)
+        self.rect(L,y,CW,57,light(tone,.075))
+        self.text(L+13,y+22,'下一页　 /　文献转折   →',11.1,'Medium',tone,link=dest+'-years')
+        self.text(L+13,y+41,f"{f['points'][0]['year']} - {f['points'][-1]['year']}　 /　{len(f['points'])} 站　 /　领域索引收录 {len(f['nodes'])} 个概念",9.6,'Body',INK)
+        self.text(R-12,y+29,'与「'+peer['title']+'」在线对读   ↗',10.2,'Medium',tone,220,'right',URL+'#parallel/'+f['id']+'/'+peer['id'])
+        stories=[c for c in db['crossings'] if any(p['field']==f['id'] for p in c['parts'])]
+        y+=86
+        self.text(L,y,'交汇案例',12,'Medium',tone)
+        self.text(R,y,'完整领域索引   ↗',9.8,'Medium',MUTED,align='right',link=URL+'#field/'+f['id'])
+        for i,c in enumerate(stories):
+            x=L+(i%2)*(CW/2+10)
+            top=y+30+i//2*26
+            self.line(x,top-16,x+CW/2-11,top-16)
+            self.linked(x,top,c['title'],'crossings-'+c['id'],CW/2-11,10.55,'Medium',BLUE)
+
+    def field_timeline(self):
+        f=self.p.item
+        tone=f['color']
+        self.banner('导读一　 / 　%02d　'%f['num']+f['title'],'转折按文献版本年排序，可能晚于思想起源',tone,'fields-'+f['id'])
+        self.text(L,87,'文献转折',21,'Heading',tone)
+        self.text(R,87,'文献编号      正文页码',9.7,'Medium',MUTED,align='right')
+        step=min(72,672/len(f['points']))
+        self.line(L+36,127,L+36,127+step*(len(f['points'])-1),light(tone,.5))
+        for i,p in enumerate(f['points']):
+            y=130+i*step
+            n=N[p['node']]
+            self.text(L,y,p['year'],10,'Medium',tone)
+            self.dot(L+36,y-4,2.6,tone)
+            self.text(L+48,y,p['label'],11.45,'Medium',tone,CW-165,link=key(n))
+            self.text(R-60,y,NUM(S[p['ref']]),9.2,'Medium',RUST,align='right',link='ref-'+p['ref'])
+            self.text(R,y,LOC[key(n)],10.25,'Medium',BLUE,align='right',link=key(n))
+            self.para(L+48,y+17,p['note'],CW-51,10.25,14.4,INK,maxlines=2)
+            if i+1<len(f['points']):self.line(L+48,y+step-16,R,y+step-16,light(tone,.2))
+        self.text(R,782,'回到领域史目录   →',9.5,'Medium',tone,align='right',link='fields')
+
+    def crossings(self):
+        item=self.p.item
+        self.appendix_top('导读二　交汇案例','cross')
+        y=self.analysis(item,157,10.6,16.3,4)
+        y+=14
+        self.text(L,y,'核心概念',9.2,'Medium',RUST)
+        self.linked(L+71,y,N[item['focus']]['name'],key(N[item['focus']]),CW-71,11.3,'Medium',BLUE)
+        y+=22
+        step=min(79,(BOTTOM-y+4)/len(item['parts']))
+        self.check(step>=50,'case roles',step)
+        for p in item['parts']:
+            f=next(f for f in db['fields'] if f['id']==p['field'])
+            n=N[p['node']]
+            tone=f['color']
+            self.line(L,y,R,y,light(tone,.4))
+            self.text(L,y+18,f['title'],9.8,'Medium',tone,126,link='fields-'+f['id'])
+            self.text(L,y+34,n['name'],8.75,'Body',MUTED,126,link=key(n))
+            self.text(L+139,y+18,p['role'],11,'Medium',tone,CW-180,link=key(n))
+            self.text(R,y+18,LOC[key(n)],9.8,'Medium',tone,align='right',link=key(n))
+            self.para(L+139,y+35,p['note'],CW-139,10.1,13.65,INK,maxlines=2)
+            y+=step
+
     def index(self):
         p=self.p
         section=p.item['id']
+        if section in ('fields','crossings'):
+            self.field_index(section)
+            return
         if section=='lineages':
             self.matrix()
             return

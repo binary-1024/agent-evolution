@@ -1,10 +1,10 @@
-const models='https://binary-1024.github.io/agent-evolution/models/';
+const models='https://binary-1024.github.io/agent-evolution/ai/';
 const agents=new URL('../',models).href;
-const modelIntro='本册按问题归类，分支可以交叉。监督学习和强化学习按反馈信号区分，深度学习关注表示怎样学来，一个深度网络可以同时出现在多种学习方法里。';
+const modelIntro='本册从人工智能的数学前史读到感知、推理、交流与行动。各领域交叉取材，技术树为每个概念保留一篇正文。监督学习和强化学习按反馈信号区分，深度学习关注表示怎样学来，一个深度网络可以同时出现在多种学习方法里。';
 function edition(db){
   const evaluation=db.edition==='evals';
   const homepage=evaluation?agents+'evals/':models;
-  const title=evaluation?'Agent 评测与验证图谱':'大模型演进图谱';
+  const title=evaluation?'Agent 评测与验证图谱':'人工智能演进图谱';
   const intro=evaluation?'验证关心一次运行是否符合约定，用途确认关心约定能否反映人的需要，系统评估还要看许多任务和环境中的表现。案例、契约与实验数据专为教学编写，通过比例不能解释成产品性能。':modelIntro;
   return {evaluation,homepage,url:key=>homepage+'#'+key,title,intro};
 }
@@ -31,16 +31,38 @@ export function markdown(db){
   };
   const index=(arr,type)=>add(arr.map(o=>li(o.title,'#'+type+'-'+o.id)).join('　·　'));
   add('# '+bookTitle);
-  add(`${evaluation?'Eval':'Model'} Atlas　/　${db.asOf}　·　${db.domains.length} 卷　·　${db.chapters.length} 章　·　${db.nodes.length} 个概念　·　${db.sources.length} 份资料`);
-  if(evaluation)add([li('交互图谱',homepage),li('第一次做 Agent 评测','#tour-start'),li('案例判读','#cases'),li('本地评测工作台',url('work')),li('Agent 演进树',agents),li('大模型演进图谱',models)].join('　·　'));
-  else add(li('交互图谱',homepage)+'　·　'+li('第一次读大模型','#tour-start')+'　·　'+li('从一个模型到蜂群','#tour-swarm-guide')+'　·　'+li('配套 Agent 演进树',agents));
+  add(`${evaluation?'Eval':'AI'} Atlas　/　${db.asOf}　·　${db.domains.length} 卷　·　${db.chapters.length} 章　·　${db.nodes.length} 个概念　·　${db.sources.length} 份资料`);
+  if(evaluation)add([li('交互图谱',homepage),li('第一次做 Agent 评测','#tour-start'),li('案例判读','#cases'),li('本地评测工作台',url('work')),li('Agent 演进树',agents),li('人工智能演进图谱',models)].join('　·　'));
+  else add(li('交互图谱',homepage)+'　·　'+li('第一次读人工智能','#tour-first-ai')+'　·　'+li('从一个模型到蜂群','#tour-swarm-guide')+'　·　'+li('配套 Agent 演进树',agents));
   add(intro);add(dates);add(forecast);
   title(2,'contents','全书目录');
+  if(!evaluation)add([li('领域史','#fields'),li('交汇案例','#crossings'),li('把红杯递给我','#cross-cup')].join('　·　'));
   db.domains.forEach(d=>{
     add('**'+li(fmt(d.num)+'　'+d.title,'#volume-'+d.id)+'**　'+md(d.question));
     add(db.chapters.filter(c=>c.domain===d.id).map(c=>li(fmt(c.num)+' '+c.title,'#chapter-'+c.id)).join('　·　'));
   });
-  add(['time 年代演进','tour 问题路线','compare 概念对照','lab 动手实验',...(evaluation?['cases 案例判读','bench 基准选读']:['lineage 模型谱系']),'map 概念关系','sources 资料索引'].map(s=>s.split(' ')).map(([id,text])=>li(text,'#'+id)).join('　·　'));
+  add(['time 年代演进','tour 问题路线','compare 概念对照','lab 动手实验',...(evaluation?['cases 案例判读','bench 基准选读']:['fields 领域史','crossings 交汇案例','lineage 模型谱系']),'map 概念关系','sources 资料索引'].map(s=>s.split(' ')).map(([id,text])=>li(text,'#'+id)).join('　·　'));
+  if(!evaluation){
+    title(2,'fields','领域史');index(db.fields,'field');
+    for(const f of db.fields){
+      title(3,'field-'+f.id,fmt(f.num)+'　'+f.title+' · '+f.en);
+      add(f.section+'　·　'+li('双线对读',url('parallel/'+f.id+'/'+f.peer)));analysis(f);
+      add(row(['年份','转折','缘由','概念','资料']),row(['---','---','---','---','---']),
+        ...f.points.map(p=>row([p.year,md(p.label),md(p.note),linkNode(p.node),li(fmt(S[p.ref].num,3),'#ref-'+p.ref)])));
+      add('**领域概念**　'+f.nodes.map(linkNode).join(' · '));
+      add(li('返回领域索引','#fields')+'　·　'+li('返回总目录','#contents'));
+    }
+    title(2,'crossings','交汇案例');index(db.crossings,'cross');
+    for(const c of db.crossings){
+      title(3,'cross-'+c.id,fmt(c.num)+'　'+c.title);analysis(c);
+      add('**核心概念**　'+linkNode(c.focus));
+      for(const p of c.parts){
+        const f=db.fields.find(f=>f.id===p.field);
+        add('**'+md(p.role)+'**　'+li(f.title,'#field-'+p.field)+' · '+linkNode(p.node),'',md(p.note));
+      }
+      add(li('返回案例索引','#crossings')+'　·　'+li('返回总目录','#contents'));
+    }
+  }
   for(const d of db.domains){
     title(2,'volume-'+d.id,'卷 '+fmt(d.num)+'　'+d.title+' · '+d.en);
     analysis(d);
@@ -58,14 +80,16 @@ export function markdown(db){
           add('**'+md(n.question)+'**');add(md(n.core));add('> **例子**　'+md(n.example));
           add('**边界**　'+md(n.limit));refs(n);
           add('**关联**　'+adjacency[k].map(e=>linkNode(e.to)).join(' · '));
-          const resources=[...db.tours.filter(t=>t.steps.some(s=>s.node===k)).map(t=>li(t.title,'#tour-'+t.id)),
+          const resources=[...(db.fields||[]).filter(f=>f.nodes.includes(k)).map(f=>li('领域史 · '+f.title,'#field-'+f.id)),
+            ...(db.crossings||[]).filter(c=>c.focus===k||c.parts.some(p=>p.node===k)).map(c=>li('交汇 · '+c.title,'#cross-'+c.id)),
+            ...db.tours.filter(t=>t.steps.some(s=>s.node===k)).map(t=>li(t.title,'#tour-'+t.id)),
             ...db.comparisons.filter(x=>x.rows.some(r=>r.nodes.includes(k))).map(x=>li(x.title,'#compare-'+x.id)),
             ...db.labs.filter(l=>l.nodes.includes(k)).map(l=>li(l.title,'#lab-'+l.id)),
             ...(db.cases||[]).filter(c=>c.links.includes(k)).map(c=>li('案例 · '+c.title,'#case-'+c.id)),
             ...(db.benchmarks||[]).filter(b=>b.node===k).map(b=>li('基准 · '+b.name,'#bench-'+b.id)),
             ...db.lineages.flatMap(v=>v.lanes.filter(l=>l.points.some(p=>p.node===k)).map(l=>li('谱系 · '+l.title,'#lane-'+l.id)))];
           if(resources.length)add('**延伸**　'+resources.join(' · '));
-          if(n.models)add('**大模型册**　'+n.models.map(a=>li(a.name,models+'#node/'+a.id)).join(' · '));
+          if(n.models)add('**人工智能册**　'+n.models.map(a=>li(a.name,models+'#node/'+a.id)).join(' · '));
           if(n.agents)add('**Agent 册**　'+n.agents.map(a=>li(a.name,agents+'#node/'+a.id)).join(' · '));
         }
       }
@@ -173,10 +197,11 @@ export function markdown(db){
   add(li('返回总目录','#contents'));
   return lines.join('\n');
 }
-export function opml(db,chronological=false){
+export function opml(db,mode='tree'){
   const {N,C,S,G,D,escape,fmt,yearRange}=globalThis.modelViews(db);
   const {evaluation,homepage,url,title:bookTitle,intro}=edition(db);
-  const title=bookTitle+' · '+(chronological?'年代树':'技术树');
+  const labels={tree:'技术树',timeline:'年代树',fields:'领域树'};
+  const title=bookTitle+' · '+labels[mode];
   const source=o=>o.refs.map(id=>{
     const s=S[id];
     return fmt(s.num,3)+'　'+s.title+(s.year?' ('+s.year+')':'')+'\n'+s.url;
@@ -188,7 +213,7 @@ export function opml(db,chronological=false){
     [n.alias,D[n.domain].title+' / '+C[n.chapter].title+' / '+G[n.group].title,note(n)].join('\n\n'));
   const tree=()=>db.domains.map(d=>outline(fmt(d.num)+'　'+d.title,'volume-'+d.id,url('tree/'+d.id),note(d),
     db.chapters.filter(c=>c.domain===d.id).map(c=>outline(fmt(c.num)+'　'+c.title,'chapter-'+c.id,url('tree/'+c.id),note(c),
-      c.groups.map(g=>outline(g.title,'part-'+g.id,homepage+'read/'+c.id+'.html#part-'+g.id,note(g),g.nodes.map(id=>leaf(N[id]))))
+      c.groups.map(g=>outline(g.title,'part-'+g.id,(evaluation?homepage:agents+'models/')+'read/'+c.id+'.html#part-'+g.id,note(g),g.nodes.map(id=>leaf(N[id]))))
     ))
   ));
   const time=()=>db.eras.map(e=>{
@@ -197,12 +222,34 @@ export function opml(db,chronological=false){
     return outline(yearRange(e)+'　'+e.title,'time-'+e.id,url('time/'+e.id),note(e),
       sections.map(([k,items],i)=>outline(k,'bin-'+e.id+'-'+i,url('time/'+e.id),items.length+' 个概念',items.map(leaf))));
   });
+  // A concept can occur in several fields. Its stable technical id remains in
+  // the URL, while the outline id also identifies this occurrence in the tree.
+  const fieldTree=()=>[...new Set(db.fields.map(f=>f.section))].map((section,i)=>{
+    const fields=db.fields.filter(f=>f.section===section);
+    return outline(fmt(i+1)+'　'+section,'section-'+(i+1),url('field'),fields.map(f=>f.question).join('\n'),
+      fields.map(f=>{
+        const id=f.id,scope=new Set(f.nodes);
+        const points=f.points.map(p=>outline(p.year+'　'+p.label,'turn-'+id+'-'+p.node,url('field/'+id+'/'+p.node),
+          [p.note,'概念　'+N[p.node].name,url('node/'+p.node),source({refs:[p.ref]})].join('\n\n')));
+        const chapters=db.chapters.flatMap(c=>{
+          const nodes=c.groups.flatMap(g=>g.nodes).filter(k=>scope.has(k));
+          if(!nodes.length)return [];
+          const items=nodes.map(k=>({...leaf(N[k]),id:'field-node-'+id+'-'+k}));
+          return [outline(fmt(c.num)+'　'+c.title,'field-chapter-'+id+'-'+c.id,url('tree/'+c.id),c.question,items)];
+        });
+        const stories=db.crossings.filter(c=>c.parts.some(p=>p.field===id)).map(c=>'交汇案例　'+c.title+'\n'+url('cross/'+c.id));
+        return outline(fmt(f.num)+'　'+f.title,'field-'+id,url('field/'+id),[f.en,note(f),...stories].join('\n\n'),[
+          outline('沿文献年份读转折　'+points.length+' 站','turns-'+id,url('field/'+id),'选读代表性工作，具体思想可能更早。',points),
+          outline('按技术章节查概念　'+scope.size+' 篇','catalog-'+id,url('field/'+id),'同一篇短文可由不同领域进入，概念编号保持不变。',chapters)
+        ]);
+      }));
+  });
   function xml(item,level){
     const pad='  '.repeat(level);
     const open=pad+`<outline text="${attr(item.text)}" id="${item.id}" type="link" url="${attr(item.href)}" _note="${attr(item.notes)}"`;
     return item.children.length?open+'>\n'+item.children.map(c=>xml(c,level+1)).join('\n')+'\n'+pad+'</outline>':open+'/>';
   }
-  const root=outline(title,evaluation?'eval-atlas':'model-atlas',homepage,[db.asOf,intro,dates,forecast].join('\n\n'),chronological?time():tree());
+  const root=outline(title,evaluation?'eval-atlas':'ai-atlas',homepage,[db.asOf,intro,dates,forecast].join('\n\n'),{tree,timeline:time,fields:fieldTree}[mode]());
   return `<?xml version="1.0" encoding="UTF-8"?>
 <opml version="2.0">
   <head><title>${title}</title><dateModified>${new Date(db.asOf+'T00:00:00Z').toUTCString()}</dateModified></head>

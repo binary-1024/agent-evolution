@@ -1,4 +1,4 @@
-"""Browser smoke test for the model atlas. Uses a loopback server unless --site is specified."""
+"""Browser smoke test for the AI atlas. Uses a loopback server unless --site is specified."""
 import argparse
 from contextlib import contextmanager
 from functools import partial
@@ -28,7 +28,7 @@ def server(url):
             worker=Thread(target=srv.serve_forever,daemon=True)
             worker.start()
             try:
-                yield f'http://127.0.0.1:{srv.server_port}/models/'
+                yield f'http://127.0.0.1:{srv.server_port}/ai/'
             finally:
                 srv.shutdown()
                 worker.join()
@@ -43,7 +43,7 @@ def check_size(page):
       const viewport=document.documentElement.clientWidth;
       const errors=[];
       if(document.documentElement.scrollWidth>viewport+2)errors.push('layout');
-      for(const el of document.querySelectorAll('dialog[open],.drawer-body,.sliders,.lab-metrics,.bars,.twigs,.toc .toc-sub,.heading,.node-list,footer,.net,.table,.comparison,.paper,.drawer-head,.mast,.essay,.part,.path-index,.intro-copy,.stats,.record,.tag,.lane,.chronicle,.release-group,.milestone')){
+      for(const el of document.querySelectorAll('dialog[open],.drawer-body,.sliders,.lab-metrics,.bars,.twigs,.toc .toc-sub,.heading,.node-list,footer,.net,.table,.comparison,.paper,.drawer-head,.mast,.essay,.part,.path-index,.intro-copy,.stats,.record,.field-cell,.field-reading,.case-listing,.case-cell,.field-shelf,.parallel-controls,.parallel-rows,.case-steps,.duet,.tag,.lane,.chronicle,.release-group,.milestone')){
         if(el.clientWidth>0 && el.scrollWidth>el.clientWidth+2 && getComputedStyle(el).overflowX!=='auto'){
           errors.push([el.className,el.clientWidth,el.scrollWidth,el.textContent.slice(0,30)]);
         }
@@ -89,6 +89,42 @@ def routes(page,wide):
             check(r.initial);
           }
         }
+      }
+      visit('time','.constellation','人工智能演进年表','layout');
+      const matrix=document.querySelector('.period-grid');
+      const periods=data.eras.filter(e=>e.from);
+      if(matrix.tBodies[0].rows.length!==data.fields.length||matrix.tHead.rows[0].cells.length!==periods.length+1)failures.push(['timeline dimensions']);
+      const dots=[...matrix.querySelectorAll('.period-spot')];
+      if(dots.reduce((n,p)=>n+Number(p.textContent||1),0)!==data.fields.flatMap(f=>f.points).length)failures.push(['timeline total']);
+      for(const dot of dots){
+        const f=data.fields[+dot.dataset.row],e=periods[+dot.dataset.era];
+        const ps=f.points.filter(p=>p.year>=e.from&&p.year<=e.to);
+        if(!ps.length||ps.length!==Number(dot.textContent||1)||dot.hash!=='#time/'+e.id+'/'+f.id)failures.push(['timeline dot',dot.hash]);
+        visit(dot.hash.slice(1),'.selected-period',f.title,'layout');
+        const text=document.querySelector('.selected-period').textContent;
+        for(const p of ps)if(!text.includes(p.note))failures.push(['timeline text',dot.hash,p.node]);
+      }
+      visit('field','.field-index','领域索引','layout');
+      if(document.querySelectorAll('.field-cell').length!==data.fields.length)failures.push(['fields']);
+      for(const f of data.fields){
+        visit('field/'+f.id,'.field-reading',f.forecast,'layout');
+        if(document.querySelectorAll('.field-point').length!==f.points.length)failures.push(['field points',f.id]);
+        if(document.querySelectorAll('.field-catalog .tag').length!==f.nodes.length)failures.push(['field catalog',f.id]);
+        if(wide)for(const p of f.points){
+          visit('field/'+f.id+'/'+p.node,'.field-point[aria-current]',p.note);
+          if(document.querySelector('.field-point[aria-current] .point-link')?.hash!=='#node/'+p.node)failures.push([f.id,p.node,'anchor']);
+        }
+        const peers=wide?data.fields.filter(o=>o.num>f.num):[data.fields.find(o=>o.id===f.peer)];
+        for(const g of peers){
+          visit('parallel/'+f.id+'/'+g.id,'.duet','两条线并排读','layout');
+          const order=[...document.querySelectorAll('.parallel-rows [data-read]')];
+          if(order.length!==f.points.length+g.points.length)failures.push([f.id,g.id,'chronology']);
+        }
+      }
+      visit('cross','.case-listing','交汇案例','layout');
+      for(const c of data.crossings){
+        visit('cross/'+c.id,'.cross-reading',c.view,'layout');
+        if(document.querySelectorAll('.case-steps li').length!==c.parts.length)failures.push([c.id,'case']);
       }
       visit('lineage','.right','模型谱系','layout');
       if(document.querySelectorAll('.lane-name').length!==36)failures.push(['incomplete matrix']);
@@ -136,6 +172,12 @@ def routes(page,wide):
 
 
 def check_handbook(page,base,all_pages):
+    base=urljoin(base,'../models/')
+    for page_id,selector,entries in [('fields','.field-reading',DB['fields']),('crossings','.cross-reading',DB['crossings'])]:
+        page.goto(base+'read/'+page_id+'.html')
+        expect(page,selector)
+        assert page.locator(selector).count()==len(entries)
+        check_size(page)
     for c in DB['chapters'] if all_pages else [DB['chapters'][28]]:
         page.goto(base+'read/'+c['id']+'.html',wait_until='load')
         page.evaluate('document.fonts.ready')
@@ -157,8 +199,101 @@ def check_handbook(page,base,all_pages):
     print('Handbook · navigation and chapter rendering',flush=True)
 
 
+def check_timeline(page):
+    page.locator('.main-nav a[data-nav="time"]').click()
+    expect(page,'.period-grid')
+    assert page.locator('.period-grid tbody tr').count()==len(DB['fields'])
+    assert page.locator('.period-grid thead a').count()==19
+    window=page.locator('.period-window')
+    if page.viewport_size['width']<740:
+        page.locator('.period-jumps button').last.click()
+        assert window.evaluate('w=>w.scrollLeft>0&&Math.abs(w.scrollWidth-w.clientWidth-w.scrollLeft)<2')
+        assert page.evaluate('document.activeElement.hash')=='#time/era-frontier'
+        page.keyboard.press('ArrowDown')
+        assert page.evaluate('document.activeElement.hash')=='#time/era-frontier/audio'
+        page.keyboard.press('Enter')
+        expect(page,'.selected-period')
+        page.go_back()
+        expect(page,'.period-spot.seen:focus')
+        assert page.evaluate('document.activeElement.hash')=='#time/era-frontier/audio'
+        assert window.evaluate('w=>w.scrollLeft>0&&Math.abs(w.scrollWidth-w.clientWidth-w.scrollLeft)<2')
+        page.locator('.period-jumps button').first.click()
+        assert window.evaluate('w=>w.scrollLeft')==0
+    header=page.locator('thead [href="#time/era-action"]')
+    header.focus()
+    page.keyboard.press('ArrowDown')
+    assert page.evaluate('document.activeElement.hash')=='#time/era-action/language'
+    page.keyboard.press('ArrowRight')
+    assert page.evaluate('document.activeElement.hash')=='#time/era-perception/language'
+    page.keyboard.press('ArrowUp')
+    assert page.evaluate('document.activeElement.hash')=='#time/era-perception'
+    dot=page.locator('.period-spot[href="#time/era-action/logic"]')
+    dot.evaluate('el=>el.scrollIntoView({block:"center",inline:"center"})')
+    dot.hover()
+    assert '提出人工智能研究计划' in page.locator('[data-guide]').text_content()
+    assert '用程序寻找证明' in page.locator('[data-guide]').text_content()
+    assert 'on' in header.get_attribute('class').split()
+    def coords():
+        return window.evaluate('w=>[w.scrollLeft,w.scrollTop,scrollY]')
+    before=coords()
+    dot.click()
+    expect(page,'.selected-period')
+    assert page.locator('.selected-period time').all_text_contents()==['1955','1956']
+    assert page.locator('.selected-period .point-link').last.get_attribute('href')=='#node/logictheorist'
+    page.go_back()
+    expect(page,'.period-spot.seen')
+    after=coords()
+    assert all(abs(x-y)<3 for x,y in zip(before,after)), (before,after)
+    header.click()
+    expect(page,'.era-crumb')
+    assert page.url.endswith('#time/era-action')
+    assert page.locator('.selected-period').count()==0
+    assert '人工智能得名' in page.locator('.right .heading').inner_text()
+    page.locator('.era-crumb [href="#time"]').click()
+    expect(page,'.period-grid')
+    page.locator('.period-grid th [href="#field/vision"]').click()
+    expect(page,'.field-reading')
+    assert page.url.endswith('#field/vision')
+    print('Timeline · row and column links, dated works, keyboard navigation and scroll restoration',flush=True)
+
+
+
 def navigate(page,base):
     page.goto(base)
+    expect(page,'.field-index')
+    assert page.locator('.field-cell').count()==len(DB['fields'])
+    assert page.locator('.diagram-mark').count()==5
+    page.locator('.red-cup').click()
+    expect(page,'.cross-reading')
+    assert page.locator('.case-steps li').count()==7
+    page.locator('.case-steps [href="#field/embodied"]').click()
+    expect(page,'.field-reading')
+    page.locator('.field-point .point-link').first.click()
+    expect(page,'#drawer-pid')
+    page.keyboard.press('ArrowRight')
+    expect(page,'#drawer-forwardkin')
+    page.keyboard.press('Escape')
+    page.locator('#drawer').wait_for(state='hidden')
+    page.locator('.next-links [href="#parallel/embodied/multimodal"]').first.click()
+    expect(page,'.duet')
+    page.locator('[data-compare]').nth(1).select_option('spatial')
+    page.wait_for_url('**#parallel/embodied/spatial')
+    page.locator('.swap').click()
+    page.wait_for_url('**#parallel/spatial/embodied')
+    page.locator('.common-read summary').first.click()
+    expect(page,'.common-read .tag')
+    page.locator('.parallel-rows .minor').first.click()
+    expect(page,'.field-point[aria-current]')
+    page.keyboard.press('/')
+    page.locator('#search input').fill('计算机视觉')
+    page.locator('#search .hit[href="#field/vision"]').first.click()
+    expect(page,'.field-reading .next-links a[href="#parallel/vision/language"]')
+    page.keyboard.press('/')
+    page.locator('#search input').fill('蜂群如何找到新出口')
+    page.locator('#search .hit[href="#cross/swarm"]').click()
+    expect(page,'.cross-reading')
+    check_timeline(page)
+    page.locator('.main-nav a[data-nav="tree"]').click()
     expect(page,'.tree-row')
     page.locator('.tree-title[href="#tree/learners"]').click()
     expect(page,'.subtree')
@@ -282,16 +417,16 @@ def mobile(page,base):
     for width,height in [(320,705),(390,844),(740,900),(768,1024),(860,955),(861,971),(1048,761),(1051,850),(1270,896),(1440,960)]:
         page.set_viewport_size({'width':width,'height':height})
         page.goto(base)
-        expect(page,'.tree-row')
+        expect(page,'.field-index')
         page.evaluate('document.fonts.ready')
         check_size(page)
         assert page.locator('.plate [data-tip]').count()==len(DB['nodes'])
-        for key in ['time/era-frontier','tree/all','tree/transformer','lineage','tour/swarm-guide','lineage/chinese/q4','compare/expert-or-swarm','lab/kv','map/transformer','node/swarm']:
+        for key in ['field/embodied','cross/cup','parallel/vision/language','cross','tree','time','time/era-action/logic','time/era-frontier','tree/all','tree/transformer','lineage','tour/swarm-guide','lineage/chinese/q4','compare/expert-or-swarm','lab/kv','lab/rule-chain','lab/paired-images','map/transformer','node/swarm']:
             page.evaluate('key=>location.hash=key',key)
             page.wait_for_function("""key=>location.hash.slice(1)===key && (key.startsWith('node')?document.querySelector('#drawer[open] #essay-title'):document.querySelector('.main-nav [aria-current]')?.getAttribute('data-nav')===key.split('/')[0])""",arg=key)
             check_size(page)
         if width in (320,390,768,1051,1440):
-            page.goto(base+'read/verify.html#node-grpo')
+            page.goto(urljoin(base,'../models/read/verify.html#node-grpo'))
             page.evaluate('document.fonts.ready')
             check_size(page)
     print('Responsive · 10 widths from 320 to 1440',flush=True)
@@ -306,6 +441,10 @@ def offline(pw_browser):
     page.on('request',lambda r:traffic.append(r.url) if r.url.startswith('http') else None)
     page.on('pageerror',lambda e:errors.append(str(e)))
     navigate(page,OFFLINE)
+    for key,sel in [('fields/field-embodied','#field-embodied'),('crossings/cross-cup','#cross-cup')]:
+        page.goto(OFFLINE+'#read/'+key)
+        expect(page,sel)
+        check_size(page)
     page.goto(OFFLINE+'#read/verify/node-grpo')
     expect(page,'article#node-grpo')
     page.wait_for_function("""()=>{const y=document.getElementById('node-grpo').getBoundingClientRect().top;return y>60 && y<185}""")
@@ -338,20 +477,26 @@ def run(site,full=False):
         page.goto(base+'#downloads')
         expect(page,'#downloads[open]')
         downloads=page.locator('#downloads [download]').evaluate_all('(links)=>links.map(a=>a.href)')
-        assert len(downloads)==9 and len(set(downloads))==9,downloads
+        assert len(downloads)==10 and len(set(downloads))==10,downloads
+        assert urljoin(base,'../models/downloads/fields.opml') in downloads
+        assert all('/models/' in d or '/output/' in d for d in downloads),downloads
         page.keyboard.press('Escape')
         page.goto(urljoin(base,'../#node/swarm'))
-        page.locator('#entry-body a[href$="models/#node/swarm"]').click()
+        page.locator('#entry-body a[href$="ai/#node/swarm"]').click()
         expect(page,'#drawer[open] .essay')
         page.locator('#drawer .crossrefs a[href="../#node/swarm"]').click()
         expect(page,'#reader[open] #entry-title')
+        page.goto(urljoin(base,'../models/#field/vision'))
+        expect(page,'.field-reading')
+        page.goto(urljoin(base,'../models/#node/transformer'))
+        expect(page,'#drawer-transformer')
         page.goto(base)
-        expect(page,'.right')
+        expect(page,'.field-index')
         if full:
             mobile(page,base)
             for w in (320,1440):
                 page.set_viewport_size({'width':w,'height':900})
-                page.goto(base)
+                page.goto(base+'#tree')
                 expect(page,'.tree-row')
                 routes(page,w==1440)
         page.set_viewport_size({'width':390,'height':844})
@@ -365,7 +510,7 @@ def run(site,full=False):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--site',help='Model Atlas base URL (defaults to a local ephemeral port)')
+    parser.add_argument('--site',help='AI Atlas base URL (defaults to a local ephemeral port)')
     parser.add_argument('--full',action='store_true',help='Sweep every essay, handbook chapter, analysis and slider')
     args=parser.parse_args()
     run(args.site,args.full)

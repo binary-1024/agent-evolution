@@ -79,5 +79,5 @@ for(const chapter of db.chapters)emit('read/'+chapter.id+'.html',render(db,'pape
 emit('downloads/atlas.html',render(db,'offline',null,version));
 emit('downloads/atlas.md',markdown(db));
 emit('downloads/tree.opml',opml(db));
-emit('downloads/timeline.opml',opml(db,true));
+emit('downloads/timeline.opml',opml(db,'timeline'));
 console.log(`Eval Atlas · ${db.chapters.length} chapters · ${db.nodes.length} concepts · ${db.sources.length} sources · ${db.benchmarks.length} benchmarks · ${db.trials.length} examples · ${db.labs.length} labs · ${version}`);

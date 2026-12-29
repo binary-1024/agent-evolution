@@ -6,6 +6,18 @@
 
 从反馈控制到多智能体协作，每一代解决了什么，又留下了哪些难题？
 
+## 第二册 · 人工智能演进图谱
+
+[**进入人工智能图谱**](https://binary-1024.github.io/agent-evolution/ai/)　·　[演进年表](https://binary-1024.github.io/agent-evolution/ai/#time)　·　[目录与构建说明](models/)　·　[793 页图册](https://binary-1024.github.io/agent-evolution/output/pdf/model-atlas.pdf)　·　[完整离线包](https://binary-1024.github.io/agent-evolution/models/downloads/model-atlas.zip)
+
+“把红杯递给我。”如果桌上有两只红杯，先问哪一只。如果接杯的人缩了手，先别松开。辨认目标、听懂指代、寻找路径、感受受力和核实交付，各有一段技术史。第二册沿 24 个领域回看 271 个转折，在 12 个案例里观察它们如何合作。
+
+- [第一次读人工智能](https://binary-1024.github.io/agent-evolution/ai/#tour/first-ai)　用 13 站串起推理、学习、感知和行动。也可以展开 [14 卷技术树](https://binary-1024.github.io/agent-evolution/ai/#tree/all)，直接查阅 68 章里的 870 篇概念短文。
+- [从一只杯子开始](https://binary-1024.github.io/agent-evolution/ai/#cross/cup)　跟着七个领域分解一次交接，再试试[夹爪为什么来回摆](https://binary-1024.github.io/agent-evolution/ai/#lab/servo)。
+- [把两段历史放在一起](https://binary-1024.github.io/agent-evolution/ai/#parallel/vision/language)　先看视觉与语言在哪些年份各自改变，再比较[多模态与具身智能](https://binary-1024.github.io/agent-evolution/ai/#parallel/multimodal/embodied)。
+- [蜂群如何找到新出口](https://binary-1024.github.io/agent-evolution/ai/#cross/swarm)　观察局部信息怎样影响整个群体，对照[群集、群体搜索与代理交接](https://binary-1024.github.io/agent-evolution/ai/#compare/many)。
+- [基础模型与系统工程](https://binary-1024.github.io/agent-evolution/ai/#field/engineering)　从数据、计算和服务读到[模型谱系](https://binary-1024.github.io/agent-evolution/ai/#lineage)。此前分享的 `/models/` 入口、章节、概念和资料链接继续可用。
+
 ## 第三册 · Agent 评测与验证图谱
 
 [**进入评测图谱**](https://binary-1024.github.io/agent-evolution/evals/)　·　[研读手册](https://binary-1024.github.io/agent-evolution/evals/read/)　·　[375 页图册](https://binary-1024.github.io/agent-evolution/output/pdf/eval-atlas.pdf)　·　[离线包](https://binary-1024.github.io/agent-evolution/evals/downloads/eval-atlas.zip)　·　[本地评测工具](evals/kit/)
@@ -16,16 +28,6 @@
 - [蜂群交付](https://binary-1024.github.io/agent-evolution/evals/#case/swarm)　每个角色都交了作业，全队为什么仍会重复发送？
 - [选基准](https://binary-1024.github.io/agent-evolution/evals/#bench)　按场景与验收证据筛选 66 项基准，读清它能验证什么、还漏什么。
 - [做一次评测](https://binary-1024.github.io/agent-evolution/evals/#work)　在本地读取任务契约和事件记录，或[逐对比较新旧两版](https://binary-1024.github.io/agent-evolution/evals/#work/pairs)。自带 28 条教学样本，结果只用于理解判定逻辑。详见[第三册目录与构建说明](evals/)。
-
-## 第二册 · 大模型演进图谱
-
-[**进入大模型图谱**](https://binary-1024.github.io/agent-evolution/models/)　·　[模型谱系](https://binary-1024.github.io/agent-evolution/models/#lineage)　·　[分册目录与构建说明](models/)　·　[545 页图册](https://binary-1024.github.io/agent-evolution/output/pdf/model-atlas.pdf)　·　[完整离线包](https://binary-1024.github.io/agent-evolution/models/downloads/model-atlas.zip)
-
-模型怎样从样本里学到规律，又怎样参与一次真实的行动？沿 9 条主线、48 章和 673 篇概念短文，从机器学习与深度网络读到序列决策、语言模型、后训练、多模态和评测。大模型册与 Agent 册通过 120 处对应关系互相连接。
-
-- [第一次读大模型](https://binary-1024.github.io/agent-evolution/models/#tour/start)　跟着一封退换货来信，看分类、表示、生成和反馈怎样分工。
-- [从游戏到推理训练](https://binary-1024.github.io/agent-evolution/models/#tour/from-game-to-rlvr)　沿累计回报、优势、PPO 和 GRPO 读到可验证奖励。
-- [从一个模型到蜂群](https://binary-1024.github.io/agent-evolution/models/#tour/swarm-guide)　从模型输出读到工具、协议、交接、并行与执行轨迹。另有[专家、路由与蜂群对照表](https://binary-1024.github.io/agent-evolution/models/#compare/expert-or-swarm)。
 
 ## Agent 研读手册
 

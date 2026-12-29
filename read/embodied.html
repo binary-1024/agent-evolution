@@ -70,7 +70,7 @@
       <div class="scene"><h5>举个例子</h5><p>保存海报时，助手请求点击“导出”，系统却弹出了同名文件提醒。下一张截图里出现“替换”和“取消”，只有重新读懂这个选择，才有机会保留原作。</p></div>
       <dl><dt>核心机制</dt><dd>模型接收屏幕图像并请求点击、键入和移动，客户端执行后返回新观测。</dd><dt>适用边界</dt><dd>页面延迟、遮挡和误定位会让操作偏离目标，需要复核状态。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-cua">CUA 与 Operator</a><a href="bench.html#node-osworld">OSWorld 电脑任务</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-computer">屏幕理解与计算机操作 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/tools.html#node-computer">屏幕理解与计算机操作 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/web.html#node-osworld">桌面应用与文件交付 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>328</i><a href="https://www.anthropic.com/news/3-5-models-and-computer-use" target="_blank" rel="noopener noreferrer">Computer use, Claude 3.5 Sonnet, and Claude 3.5 Haiku <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/computer">在图谱看关系 ↗</a><a href="#group-embodied-1">回看分支分析 ↑</a></div>
@@ -167,7 +167,7 @@
       <div class="scene"><h5>举个例子</h5><p>两次看到同一把抽屉拉手，一次听到“打开”，一次听到“关上”。指令帮助区分运动方向，接下来的画面让策略判断抽屉已经移动了多远、是否还要继续。</p></div>
       <dl><dt>核心机制</dt><dd>用机器人示范训练 Transformer，把视觉和语言指令映射到动作。</dd><dt>适用边界</dt><dd>动作空间和训练平台会限制迁移，换硬件通常还要适配。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-rt2">RT-2 与 VLA</a><a href="learning.html#node-dt">Decision Transformer</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/physical.html#node-rt1">动作离散化与操作策略 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/physical.html#node-rt1">动作离散化与操作策略 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>338</i><a href="https://arxiv.org/abs/2212.06817" target="_blank" rel="noopener noreferrer">RT-1: Robotics Transformer for Real-World Control at Scale <small>arXiv 2212.06817 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/rt1">在图谱看关系 ↗</a><a href="#group-embodied-2">回看分支分析 ↑</a></div>
     </article>
@@ -202,7 +202,7 @@
       <div class="scene"><h5>举个例子</h5><p>桌上有一支笔、一块橡皮和一只杯子。听到“把能擦掉铅笔字的东西拿来”，常识帮助选中橡皮。怎样捏住又不把它推走，还得靠真实抓取经验。</p></div>
       <dl><dt>核心机制</dt><dd>将机器人动作表示成词元，联合网页视觉语言知识与机器人数据训练。</dd><dt>适用边界</dt><dd>语义迁移有助于理解新物体，真正可执行的动作仍受机器人能力约束。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-rt1">RT-1 机器人策略</a><a href="embodied.html#node-openvla">OpenVLA 开放视觉动作模型</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/physical.html#node-rt2">视觉语言动作模型 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/physical.html#node-rt2">视觉语言动作模型 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/physical.html#node-randomization">域随机化与实物差距 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>340</i><a href="https://arxiv.org/abs/2307.15818" target="_blank" rel="noopener noreferrer">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control <small>arXiv 2307.15818 ↗</small></a></li><li><i>341</i><a href="https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/" target="_blank" rel="noopener noreferrer">RT-2: New model translates vision and language into action <small>deepmind.google ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/rt2">在图谱看关系 ↗</a><a href="#group-embodied-3">回看分支分析 ↑</a></div>
@@ -214,7 +214,7 @@
       <div class="scene"><h5>举个例子</h5><p>两台机械臂都记录“向前一点”。一台相机在手腕，另一台固定在天花板。相同方向在画面里可能一上一下，合并示范时必须弄清参照系。</p></div>
       <dl><dt>核心机制</dt><dd>聚合来自多种机器人平台的数据，研究跨实体策略迁移。</dd><dt>适用边界</dt><dd>观测、控制频率和动作定义需要对齐，数据量本身不能解决这些差异。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-octo">Octo 通用机器人策略</a><a href="embodied.html#node-openvla">OpenVLA 开放视觉动作模型</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/physical.html#node-openx">跨本体示范数据 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/physical.html#node-openx">跨本体示范数据 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>342</i><a href="https://arxiv.org/abs/2310.08864" target="_blank" rel="noopener noreferrer">Open X-Embodiment: Robotic Learning Datasets and RT-X Models <small>arXiv 2310.08864 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/rtx">在图谱看关系 ↗</a><a href="#group-embodied-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-octo" data-listing>
@@ -235,7 +235,7 @@
       <div class="scene"><h5>举个例子</h5><p>两组同学都让机械臂收餐具。一组增加侧面视角的示范，一组只增加正面数量。用同一批被遮挡的勺子做测试，就能讨论视角究竟贡献了什么。</p></div>
       <dl><dt>核心机制</dt><dd>提供可在任务与平台上适配的开放视觉语言动作模型。</dd><dt>适用边界</dt><dd>模型迁移效果需要在目标机器上测试，视觉问答分数覆盖不了运动控制。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-rt2">RT-2 与 VLA</a><a href="embodied.html#node-pi0">π0 连续动作流匹配</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/physical.html#node-openvla">开放动作基座与适配 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/physical.html#node-openvla">开放动作基座与适配 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/physical.html#node-libero">终身学习与遗忘 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>344</i><a href="https://arxiv.org/abs/2406.09246" target="_blank" rel="noopener noreferrer">OpenVLA: An Open-Source Vision-Language-Action Model <small>arXiv 2406.09246 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/openvla">在图谱看关系 ↗</a><a href="#group-embodied-3">回看分支分析 ↑</a></div>
@@ -247,7 +247,7 @@
       <div class="scene"><h5>举个例子</h5><p>拉平一块起皱的布，夹住、抬起、向外拉和松手要接得顺。可以把候选轨迹想成逐渐理顺的一根线。布料若中途滑脱，仍得看新画面，放弃余下的旧轨迹。</p></div>
       <dl><dt>核心机制</dt><dd>用视觉语言条件和流匹配生成连续动作序列，服务于多种机器人任务。</dd><dt>适用边界</dt><dd>生成的是动作序列，安全执行还依赖低层控制、时序和真实反馈。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-rt2">RT-2 与 VLA</a><a href="embodied.html#node-openvla">OpenVLA 开放视觉动作模型</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/physical.html#node-pizero">流匹配动作专家 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/physical.html#node-pizero">流匹配动作专家 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>345</i><a href="https://arxiv.org/abs/2410.24164" target="_blank" rel="noopener noreferrer">π0: A Vision-Language-Action Flow Model for General Robot Control <small>arXiv 2410.24164 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/pi0">在图谱看关系 ↗</a><a href="#group-embodied-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-gemrobot" data-listing>
@@ -258,13 +258,13 @@
       <div class="scene"><h5>举个例子</h5><p>收餐桌时先把杯中剩水倒掉再叠杯子，属于次序判断。杯子湿滑时能否握稳，属于控制问题。若第一只杯子仍有水，就应重新检查，不能只数发过多少次动作指令。</p></div>
       <dl><dt>核心机制</dt><dd>以具身推理模型规划和调度，配合视觉语言动作模型控制实体。</dd><dt>适用边界</dt><dd>需要分别验证高层任务理解和具体动作的稳定性。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-rt2">RT-2 与 VLA</a><a href="embodied.html#node-saycan">SayCan 语言与可行性</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/physical.html#node-embodiedplan">具身推理与技能编排 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/physical.html#node-embodiedplan">具身推理与技能编排 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>346</i><a href="https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/" target="_blank" rel="noopener noreferrer">Gemini Robotics 1.5 brings AI agents into the physical world <small>deepmind.google ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/gemrobot">在图谱看关系 ↗</a><a href="#group-embodied-3">回看分支分析 ↑</a></div>
     </article>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="coding.html"><small>← 上一章</small>编程智能体与代码仓库</a><a href="applications.html"><small>下一章 →</small>研究、科学发现与常驻助手</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

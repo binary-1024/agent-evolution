@@ -104,3 +104,16 @@ routing|router
 specialist|mrkl
 trajectory|tracegrade
 reviewtime|hitl
+logicprogram|agentspeak
+astar|astar
+strips|strips shakey
+pddl|pddl
+boids|boids
+pso|pso
+aco|ant
+feedback|goal
+shakey|shakey
+subsumption|subsumption
+contractnet|contract
+soar|soar
+bdi|bdi

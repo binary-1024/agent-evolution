@@ -18,20 +18,20 @@ def artwork():
         b = chromium(pw)
         p = b.new_page(viewport={'width': 1200, 'height': 630}, device_scale_factor=2)
         p.goto((MODELS / 'downloads/atlas.html').as_uri())
-        p.wait_for_selector('.plate')
+        p.wait_for_selector('.engraving')
         assert p.locator('[data-tip]').count() == len(DATA['nodes'])
         p.evaluate("""()=>{
-          const platen=document.querySelector('.plate');
+          const platen=document.querySelector('.engraving');
           const brand=document.querySelector('.brand');
           document.body.replaceChildren();
-          document.body.innerHTML='<header></header><h1>大模型演进图谱</h1><div class="art"></div><aside></aside>';
+          document.body.innerHTML='<header></header><h1>人工智能演进图谱</h1><div class="art"></div><aside></aside>';
           const line=document.querySelector('header');
           line.appendChild(brand);
           line.insertAdjacentHTML('beforeend','<p>1763 <i></i> 2026</p>');
           document.querySelector('.art').appendChild(platen);
         }""")
         p.locator('aside').evaluate('(el,t)=>el.textContent=t', '　 ·　 '.join([
-            str(len(DATA['domains'])) + ' 条主线', str(len(DATA['chapters'])) + ' 章',
+            str(len(DATA['fields'])) + ' 个领域', str(len(DATA['crossings'])) + ' 个案例',
             str(len(DATA['nodes'])) + ' 个概念', str(len(DATA['sources'])) + ' 份资料']))
         p.add_style_tag(content="""
           body{margin:0;padding:0;display:block;width:1200px;height:630px;overflow:hidden}
@@ -40,9 +40,9 @@ def artwork():
           header p{display:flex;align-items:center;gap:14px;letter-spacing:.09em;color:var(--rust);font:530 23px var(--serif)}
           header p i{height:1px;width:82px;background:var(--rust);margin-top:-3px}
           h1{font:660 60px/1.1 var(--serif);text-align:center;color:#173955;margin:27px auto 12px;letter-spacing:.015em}
-          .art{width:915px;margin:auto}
-          .fan text{font-size:17px}
-          .fan:has(a:hover) a:not(:hover){opacity:1}
+          .art{width:805px;margin:auto}
+           .diagram-mark text{font-size:18px}
+          .red-cup:hover{filter:none}
           aside{font:500 21px/1.2 var(--sans);text-align:center;letter-spacing:.07em;color:var(--blue);margin-top:13px}
         """)
         p.evaluate('document.fonts.ready')
@@ -53,8 +53,8 @@ def artwork():
         p.add_style_tag(content="""
           body,html{width:1630px;height:700px;background:transparent!important}
           h1,header,aside{display:none}
-          .art{width:1590px;padding:10px 20px;box-sizing:content-box}
-          .fan text{font-size:15px}
+          .art{width:1460px;margin:auto;padding:12px 18px;box-sizing:content-box}
+          .diagram-mark text{font-size:17px}
         """)
         p.evaluate('document.fonts.ready')
         p.locator('.art').screenshot(path=TMP / 'fan.png', omit_background=True)

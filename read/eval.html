@@ -48,7 +48,7 @@
       <div class="scene"><h5>举个例子</h5><p>两份摘要事实同样完整，一份长一倍。交换出场顺序再评，若赢家总是排在第一位，位置就在影响评分。再让人复核关键事实，有助于区分文风偏爱与真实遗漏。</p></div>
       <dl><dt>核心机制</dt><dd>用模型依据量表比较或评价候选，适合人工成本高的开放式产物。</dd><dt>适用边界</dt><dd>要检查位置、风格、长度等偏差，并与人类抽查结果校准。</dd></dl>
       <aside class="related"><span>接着读</span><a href="eval.html#node-eval">任务、试次与评分器</a><a href="loop.html#node-critic">生成器与评估器循环</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/bench.html#node-judge">大模型裁判与位置偏差 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/bench.html#node-judge">大模型裁判与位置偏差 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/llmjudge.html#node-pointwise">单份绝对评审 ↗</a><a href="../evals/read/llmjudge.html#node-pairwise">成对偏好评审 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>415</i><a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener noreferrer">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena <small>arXiv 2306.05685 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/judge">在图谱看关系 ↗</a><a href="#group-eval-1">回看分支分析 ↑</a></div>
@@ -82,7 +82,7 @@
       <div class="scene"><h5>举个例子</h5><p>到机场可以先坐地铁再换公交，也可以乘直达车。验收要求按时抵达、花费不超预算、购票前取得同意。只因为实际路线少了一次换乘就扣分，会奖励模仿而忽视目标。</p></div>
       <dl><dt>核心机制</dt><dd>对运行过程检查工具选择、参数、交接和策略遵守情况。</dd><dt>适用边界</dt><dd>允许多条有效路径时，避免把一条人工示范固定为唯一正确轨迹。</dd></dl>
       <aside class="related"><span>接着读</span><a href="eval.html#node-trace">Trace 与 Span 执行追踪</a><a href="eval.html#node-eval">任务、试次与评分器</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/choice.html#node-trajectory">整段轨迹的可靠性 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/choice.html#node-trajectory">整段轨迹的可靠性 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-trajectory">轨迹与对话记录 ↗</a><a href="../evals/read/trace.html#node-rescore">固定轨迹重判 ↗</a><a href="../evals/read/infra.html#node-promptfoo">声明式断言与轨迹检查 ↗</a><a href="../evals/read/infra.html#node-hosted-history">从托管 Evals 迁移 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>418</i><a href="https://developers.openai.com/api/docs/guides/trace-grading" target="_blank" rel="noopener noreferrer">Evaluate agent traces | OpenAI API <small>developers.openai.com ↗</small></a></li><li><i>419</i><a href="https://google.github.io/adk-docs/evaluate/" target="_blank" rel="noopener noreferrer">Agent Development Kit (ADK) <small>google.github.io ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/tracegrade">在图谱看关系 ↗</a><a href="#group-eval-1">回看分支分析 ↑</a></div>
@@ -94,7 +94,7 @@
       <div class="scene"><h5>举个例子</h5><p>助手把带空格的姓氏拆错了。修正后让原名单永远参加回归检查，再请另一位同事保管没见过的复姓名单。若每次改规则都偷看第二份，它也逐渐变成练习题。</p></div>
       <dl><dt>核心机制</dt><dd>将已复现失败纳入回归测试，用独立保留任务检查是否过拟合。</dd><dt>适用边界</dt><dd>反复根据同一组结果调参会削弱它作为独立证据的价值。</dd></dl>
       <aside class="related"><span>接着读</span><a href="harness.html#node-feedback">生产纠正转回归案例</a><a href="eval.html#node-contamination">基准污染与测试缺陷</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/generalize.html#node-split">训练、验证与测试 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/generalize.html#node-split">训练、验证与测试 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/boundary.html#node-regression">回归保护 ↗</a><a href="../evals/read/sample.html#node-holdout">按来源与时间留出 ↗</a><a href="../evals/read/rollout.html#node-ci">持续集成中的评测分层 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>394</i><a href="https://developers.openai.com/api/docs/guides/agent-evals" target="_blank" rel="noopener noreferrer">OpenAI - Agent evaluations <small>developers.openai.com ↗</small></a></li><li><i>417</i><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents <small>anthropic.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/regression">在图谱看关系 ↗</a><a href="#group-eval-1">回看分支分析 ↑</a></div>
@@ -120,7 +120,7 @@
       <div class="scene"><h5>举个例子</h5><p>若门槛取一半，曲线在两小时处相交，意思是这类人类需要约两小时的任务，模型估计能做对约一半。它自己可能只跑十分钟，也可能花得更久。</p></div>
       <dl><dt>核心机制</dt><dd>以人类完成任务所需时间刻画难度，估计模型达到给定成功率的任务跨度。</dd><dt>适用边界</dt><dd>这里的时间是人类基准耗时，不能解读成智能体能独立运行的小时数。</dd></dl>
       <aside class="related"><span>接着读</span><a href="bench.html#node-swepro">SWE-Bench Pro 长程软件任务</a><a href="eval.html#node-autonomy">真实使用中的自主程度</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/bench.html#node-horizon">任务时间跨度 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/bench.html#node-horizon">任务时间跨度 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/boundary.html#node-capability">能力探索 ↗</a><a href="../evals/read/resources.html#node-time-horizon">人类参考时间跨度 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>420</i><a href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener noreferrer">Measuring AI Ability to Complete Long Software Tasks <small>arXiv 2503.14499 ↗</small></a></li><li><i>421</i><a href="https://metr.org/time-horizons/" target="_blank" rel="noopener noreferrer">Task-Completion Time Horizons of Frontier AI Models <small>metr.org ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/horizon">在图谱看关系 ↗</a><a href="#group-eval-2">回看分支分析 ↑</a></div>
@@ -132,7 +132,7 @@
       <div class="scene"><h5>举个例子</h5><p>摄影师连拍三张，只需一张人物睁眼。证件打印机接连为三个人出证，每一张都要正确。同样三次出手机会，前者允许挑选，后者任何一次失败都要返工。</p></div>
       <dl><dt>核心机制</dt><dd>前者看 k 次至少一次成功，后者看 k 次全部成功。</dd><dt>适用边界</dt><dd>假设每次独立成功率为 80%，三次至少一次为 99.2%，三次全对为 51.2%。</dd></dl>
       <aside class="related"><span>接着读</span><a href="bench.html#node-tau">τ-bench 用户、工具与规则</a><a href="eval.html#node-horizon">METR 任务时间跨度</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/bench.html#node-passk">至少一次成功 ↗</a><a href="../models/read/bench.html#node-passall">重复可靠性 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/bench.html#node-passk">至少一次成功 ↗</a><a href="../models/read/bench.html#node-passall">重复可靠性 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/rates.html#node-pass-at">至少一次成功 ↗</a><a href="../evals/read/rates.html#node-pass-all">连续要求全部成功 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>417</i><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents <small>anthropic.com ↗</small></a></li><li><i>400</i><a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener noreferrer">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains <small>arXiv 2406.12045 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/passk">在图谱看关系 ↗</a><a href="#group-eval-2">回看分支分析 ↑</a></div>
@@ -180,7 +180,7 @@
       <div class="scene"><h5>举个例子</h5><p>练习册答案多年来印在最后一页。学生能复述原题，再换一组条件却失手。先用从未公开的同类题复测，再检查老师有没有只给标准写法打分，能把两个问题拆开。</p></div>
       <dl><dt>核心机制</dt><dd>复核 SWE-bench Verified 中不充分或有偏的测试，以及公开数据的影响。</dd><dt>适用边界</dt><dd>结果解释要带模型、基准版本、评测条件和时间，避免跨环境归因。</dd></dl>
       <aside class="related"><span>接着读</span><a href="bench.html#node-verified">SWE-bench Verified</a><a href="eval.html#node-regression">失败集、回归集与留出集</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/corpora.html#node-contamination">训练与评测污染 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/corpora.html#node-contamination">训练与评测污染 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/sample.html#node-contamination">污染与反复调题 ↗</a><a href="../evals/read/code.html#node-verified">人工复筛与再审计 ↗</a><a href="../evals/read/integrity.html#node-leaked-answer">运行时答案污染 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>413</i><a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/" target="_blank" rel="noopener noreferrer">Why we no longer evaluate SWE-bench Verified <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/contamination">在图谱看关系 ↗</a><a href="#group-eval-3">回看分支分析 ↑</a></div>
@@ -210,6 +210,6 @@
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="bench.html"><small>← 上一章</small>环境基准与任务难度</a><a href="govern.html"><small>下一章 →</small>权限、安全与人类监督</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

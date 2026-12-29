@@ -1,13 +1,16 @@
 {
-  "models/data/atlas.json": "b222205ebf28dae033c6676950a5b524eaa7685b5a6f2377b00c8215c601b97e",
-  "models/assets/plate.js": "4b48d1237bac867779b200bd36b7deb8cd6690d4601d8e423630c8dc1139ca79",
-  "models/assets/title.woff2": "b57ad3b4fb685c13fd2db6e9211d915f48096d641945a0a604814b37e7e25f67",
-  "scripts/models/art.py": "ce808dfa4c3f45e6afde0ec37e9ec1fc1f529199236ecfd8d24c8b9d71f660bf",
-  "scripts/models/fonts.py": "4b6a70067eef6212d0f4568a2eb68ea16ecaa52333a84818616fc5c9e2888a70",
-  "scripts/models/posters.py": "6f31402a9ef1944e6b81773d6762fec88b8f28687a3b44bef38ca53609ed5124",
-  "scripts/models/book.py": "552fa6db61afcc584190701c556960f9f251e187e7a24c7668c9c7697a8b00e7",
-  "output/pdf/model-atlas.pdf": "d834df77e7f01e75c17284a49421547ea325580f75c1b9a49856c7f057dc0b7b",
-  "models/assets/cover.png": "e8981e5d547a293957bc1204feea1fe1f6a8992e7a1ec5954cff32feda2c071b",
-  "models/downloads/tree.png": "9d62297c4a441e8ab3b4fd5f246c0ded9e64e8ba9d8e16af49c8568512b013f1",
-  "models/downloads/timeline.png": "2a6f87dcb74747535bd6912915ffec9a9579286de5b33891267a182140bdbcf2"
+  "models/data/atlas.json": "3e2ca81c537558f82b6ce24b1d720c277f3fd852ac0f18adc228e56cd8a55a3a",
+  "models/src/frontispiece.mjs": "bfa86d7c5aa5b93ea8985626d48f880521c9ee9cd0bd7263c92b6af0f05cdf0f",
+  "models/assets/mark.svg": "4a351fc8218dde2dfabb740763ef7f4c1cf4bd2e10350978cd1c4b1644ab0158",
+  "models/assets/style.css": "9f6bd266305bec89a8d017553277b84080f3852479cf73c37b53912e13b87855",
+  "models/assets/fields.css": "a93e04f57e658b8d257490c4ca116a992d3e89a18c6d7a47192f7300f38b1033",
+  "models/assets/title.woff2": "98e36320879c54f955478520968fad58d687a9a1faee7511face4064903ca82a",
+  "scripts/models/art.py": "3f204ba5f40621a2ba600bd92c21606dde0c17d27ac794671cf21c4dd9c7b104",
+  "scripts/models/fonts.py": "abc387d6f5e578a3d4377dee1e9a6d7af8c56400172804f55e531648a6ef9a34",
+  "scripts/models/posters.py": "f58bac98bf2127efdf65567caf94fdc56d332bf9e27ee2941c0a0a3584425164",
+  "scripts/models/book.py": "4f9500ca2762c1756eddcd8b560ddc88172b2c4105cd539c3839f61dc5b34252",
+  "output/pdf/model-atlas.pdf": "4ca747a9d05ec15735aa94015253077d9a92af2fcc2f006f675ff34cbb33841a",
+  "models/assets/cover.png": "3f5c3160c4288b25f100fa673e9b415adcdcc1bacb13ba97852f925555acb4d9",
+  "models/downloads/tree.png": "35e8bd5cf47c153d67c04494967e5885cb2dc7e16455487eb767eca4f7a0d8d4",
+  "models/downloads/timeline.png": "6278d10261cac984aba8498ac7138bd11fb4dd96271ccfdaa6e64e92579c90db"
 }

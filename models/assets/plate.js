@@ -42,7 +42,7 @@ globalThis.modelPlate = function modelPlate(db) {
       <g fill="currentColor">${branches}<text x="${label[0]}" y="${+label[1]+4}" text-anchor="middle">${d.short}</text></g>
       </a>`;
   }).join('');
-  return `<svg viewBox="0 0 740 302" xmlns="http://www.w3.org/2000/svg" class="plate" aria-label="九条主线的技术树，每个末梢是一篇概念短文">
+  return `<svg viewBox="0 0 740 302" xmlns="http://www.w3.org/2000/svg" class="plate" aria-label="${db.domains.length} 条主线的技术树，每个末梢是一篇概念短文">
     <g style="color:#506985">${mesh}${path('M64 288H676',.9,.42)}${path(arc(19),1.6,.65)}</g>
     <g class="fan">${fan}</g><circle cx="370" cy="288" r="6.3" fill="#a44c32"/>
     </svg>`;

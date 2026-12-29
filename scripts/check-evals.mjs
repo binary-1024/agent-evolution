@@ -128,7 +128,7 @@ function inspect(from,s,offline=false){
     const file=url.pathname.slice(new URL(base).pathname.length),hash=url.hash.slice(1);
     if(file===''||file==='index.html'){
       if(hash)assert(hash.startsWith('node/')&&agents[hash.slice(5)],hash);
-    }else if(file==='models/'||file==='models/index.html'){
+    }else if(['models/','models/index.html','ai/','ai/index.html'].includes(file)){
       if(hash)assert(hash.startsWith('node/')&&models.has(hash.slice(5)),hash);
     }else if(file==='evals/'||file==='evals/index.html'||offline&&link.startsWith('#')){
       route(hash,from);
@@ -157,7 +157,7 @@ for(const n of nodes){
     }
   }
 }
-for(const file of ['index.html','read/index.html','models/index.html','models/read/index.html'])assert(get(file).includes('evals/'),file);
+for(const file of ['index.html','read/index.html','ai/index.html','models/index.html','models/read/index.html'])assert(get(file).includes('evals/'),file);
 assert.equal(back,Object.values(globalThis.evalLinks).flatMap(x=>Object.values(x).flat()).length);
 const offlineName='evals/downloads/atlas.html',offline=get(offlineName);
 assert.doesNotMatch(offline,/<script[^>]+src=|<link rel="(?:preload|stylesheet)"|<img[^>]+src="(?!data:)|url\((?!data:|https:)/);

@@ -677,6 +677,11 @@ export const modelLinks = {
       "id": "swarm",
       "name": "蜂群、交接与并行编排",
       "chapter": "tools"
+    },
+    {
+      "id": "boids",
+      "name": "群集运动与局部规则",
+      "chapter": "nature"
     }
   ],
   "swarm": [
@@ -820,6 +825,95 @@ export const modelLinks = {
       "id": "trajectory",
       "name": "整段轨迹的可靠性",
       "chapter": "choice"
+    }
+  ],
+  "agentspeak": [
+    {
+      "id": "logicprogram",
+      "name": "霍恩规则与逻辑编程",
+      "chapter": "symbols"
+    }
+  ],
+  "astar": [
+    {
+      "id": "astar",
+      "name": "A* 启发式搜索",
+      "chapter": "searchplan"
+    }
+  ],
+  "strips": [
+    {
+      "id": "strips",
+      "name": "动作的前提与效果",
+      "chapter": "searchplan"
+    }
+  ],
+  "shakey": [
+    {
+      "id": "strips",
+      "name": "动作的前提与效果",
+      "chapter": "searchplan"
+    },
+    {
+      "id": "shakey",
+      "name": "Shakey 的感知与行动回路",
+      "chapter": "mapping"
+    }
+  ],
+  "pddl": [
+    {
+      "id": "pddl",
+      "name": "规划领域描述语言",
+      "chapter": "searchplan"
+    }
+  ],
+  "pso": [
+    {
+      "id": "pso",
+      "name": "粒子群优化",
+      "chapter": "nature"
+    }
+  ],
+  "ant": [
+    {
+      "id": "aco",
+      "name": "蚁群优化",
+      "chapter": "nature"
+    }
+  ],
+  "goal": [
+    {
+      "id": "feedback",
+      "name": "负反馈与控制论",
+      "chapter": "control"
+    }
+  ],
+  "subsumption": [
+    {
+      "id": "subsumption",
+      "name": "包容架构与行为分层",
+      "chapter": "mapping"
+    }
+  ],
+  "contract": [
+    {
+      "id": "contractnet",
+      "name": "合同网与任务分配",
+      "chapter": "games"
+    }
+  ],
+  "soar": [
+    {
+      "id": "soar",
+      "name": "Soar 与子目标学习",
+      "chapter": "people"
+    }
+  ],
+  "bdi": [
+    {
+      "id": "bdi",
+      "name": "信念、愿望与意图",
+      "chapter": "people"
     }
   ]
 };

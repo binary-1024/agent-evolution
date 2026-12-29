@@ -116,7 +116,7 @@
       <div class="scene"><h5>举个例子</h5><p>制作证书时，系统已领到编号才突然重启。恢复过程读回原编号，从排版继续。若重跑时又去领一个，登记簿就多出一张没有对应收件人的证书。</p></div>
       <dl><dt>核心机制</dt><dd>持久化进度，隔离非确定性动作和副作用，让中断后可从记录恢复。</dd><dt>适用边界</dt><dd>重放控制逻辑与再做一次外部操作需要不同语义。</dd></dl>
       <aside class="related"><span>接着读</span><a href="runtime.html#node-checkpoint">Checkpoint 状态检查点</a><a href="runtime.html#node-idempotent">幂等调用与去重</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-harness">执行框架与恢复 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/tools.html#node-harness">执行框架与恢复 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-replay">冻结观察回放 ↗</a></aside>
       <details class="references"><summary>原始资料<span>3</span></summary><ol><li><i>370</i><a href="https://docs.langchain.com/oss/python/langgraph/durable-execution" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>375</i><a href="https://docs.langchain.com/oss/python/langgraph/functional-api" target="_blank" rel="noopener noreferrer">Functional API overview - Docs by LangChain <small>docs.langchain.com ↗</small></a></li><li><i>376</i><a href="https://docs.temporal.io/workflow-execution" target="_blank" rel="noopener noreferrer">Temporal Workflow Execution overview | Temporal Documentation <small>docs.temporal.io ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/replay">在图谱看关系 ↗</a><a href="#group-runtime-2">回看分支分析 ↑</a></div>
@@ -128,7 +128,7 @@
       <div class="scene"><h5>举个例子</h5><p>点一杯咖啡后屏幕转圈，重发同一订单号，店里返回原来的取餐码。朋友后来也想喝一杯，需要新订单号。只按商品和金额去重，会误删这第二杯。</p></div>
       <dl><dt>核心机制</dt><dd>让同一业务动作携带稳定标识，重试前核对回执或已有结果。</dd><dt>适用边界</dt><dd>超时只代表未按时拿到结果，服务端可能已经完成写入。</dd></dl>
       <aside class="related"><span>接着读</span><a href="runtime.html#node-replay">持久执行 Durable Execution</a><a href="runtime.html#node-compensate">Saga 补偿事务</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-harness">执行框架与恢复 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/tools.html#node-harness">执行框架与恢复 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/trace.html#node-correlate">动作与回执配对 ↗</a><a href="../evals/read/state.html#node-idempotency">幂等与重复效果 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>377</i><a href="https://docs.temporal.io/activity-definition" target="_blank" rel="noopener noreferrer">Activity Definition | Temporal Documentation <small>docs.temporal.io ↗</small></a></li><li><i>370</i><a href="https://docs.langchain.com/oss/python/langgraph/durable-execution" target="_blank" rel="noopener noreferrer">Persistence - Docs by LangChain <small>docs.langchain.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/idempotent">在图谱看关系 ↗</a><a href="#group-runtime-2">回看分支分析 ↑</a></div>
@@ -233,6 +233,6 @@
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="ops.html"><small>← 上一章</small>运行与治理</a><a href="harness.html"><small>下一章 →</small>Harness 与长程任务工程</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

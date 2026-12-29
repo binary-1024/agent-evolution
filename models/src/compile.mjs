@@ -1,3 +1,4 @@
+import {compileFields} from './fields.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
@@ -24,8 +25,7 @@ function analysis(fields) {
   assert.equal(fields.length,7,question);
   return {question,core,example,now,view,forecast,refs:list(refs)};
 }
-// Both companion volumes use the same checked editorial format. Keep the
-// default edition unchanged so existing JSON and print artifacts stay stable.
+// The AI and evaluation volumes share the same checked editorial format.
 export function compile({directory=new URL('./',import.meta.url), evaluation=false}={}) {
   const root=fileURLToPath(directory);
   const read=file=>readFileSync(new URL(file,directory),'utf8');
@@ -140,15 +140,21 @@ export function compile({directory=new URL('./',import.meta.url), evaluation=fal
     link(...row);
   }
   for(const t of db.tours)t.steps.slice(1).forEach(({node,relation,note},i)=>link(t.steps[i].node,node,relation,note,t.id));
+  if(!evaluation)compileFields(db,{rows,analysis,nodes,sources,list,unique});
   const uses=new Set();
-  for(const item of [ ...db.nodes, ...db.chapters, ...db.chapters.flatMap(c=>c.groups), ...db.domains, ...db.eras, ...db.comparisons, ...db.tours, ...db.lineages ]) {
+  for(const item of [ ...db.nodes, ...db.chapters, ...db.chapters.flatMap(c=>c.groups), ...db.domains, ...db.eras, ...db.comparisons, ...db.tours, ...db.lineages, ...db.fields||[], ...db.crossings||[] ]) {
     assert(item.refs.length && item.refs.length===new Set(item.refs).size,'Missing or repeated sources for '+item.id);
     for(const id of item.refs) {
       assert(Object.hasOwn(sources,id),'Unknown source '+id+' in '+item.id);
       uses.add(id);
     }
   }
-  db.sources=Array.from(uses,(id,index)=>({id,num:index+1,...sources[id]}));
+  // A source can move from a thematic essay to a chapter or a new field.
+  // Keep published reference numbers stable regardless of first use.
+  const published=evaluation?[]:list(read('source-order.txt'));
+  for(const id of published)assert(uses.has(id),'Published reference was removed: '+id);
+  assert.equal(published.length,new Set(published).size,'Repeated published reference');
+  db.sources=Array.from(new Set([...published,...uses]),(id,index)=>({id,num:index+1,...sources[id]}));
   unique([...db.domains,...db.chapters,...db.eras,...db.tours,...db.comparisons,...db.lineages]);
   assert.equal(uses.size,Object.keys(sources).length,'Remove unused sources');
   unique(db.sources);

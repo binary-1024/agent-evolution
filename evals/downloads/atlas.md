@@ -2,7 +2,7 @@
 
 Eval Atlas　/　2026-12-29　·　9 卷　·　36 章　·　327 个概念　·　295 份资料
 
-[交互图谱](https://binary-1024.github.io/agent-evolution/evals/)　·　[第一次做 Agent 评测](#tour-start)　·　[案例判读](#cases)　·　[本地评测工作台](https://binary-1024.github.io/agent-evolution/evals/#work)　·　[Agent 演进树](https://binary-1024.github.io/agent-evolution/)　·　[大模型演进图谱](https://binary-1024.github.io/agent-evolution/models/)
+[交互图谱](https://binary-1024.github.io/agent-evolution/evals/)　·　[第一次做 Agent 评测](#tour-start)　·　[案例判读](#cases)　·　[本地评测工作台](https://binary-1024.github.io/agent-evolution/evals/#work)　·　[Agent 演进树](https://binary-1024.github.io/agent-evolution/)　·　[人工智能演进图谱](https://binary-1024.github.io/agent-evolution/ai/)
 
 验证关心一次运行是否符合约定，用途确认关心约定能否反映人的需要，系统评估还要看许多任务和环境中的表现。案例、契约与实验数据专为教学编写，通过比例不能解释成产品性能。
 
@@ -130,7 +130,7 @@ Eval Atlas　/　2026-12-29　·　9 卷　·　36 章　·　327 个概念　·
 
 **延伸**　[第一次做 Agent 评测](#tour-start) · [验证、用途确认与系统评估](#compare-levels) · [案例 · 退了几笔钱？](#case-refund)
 
-**大模型册**　[外部核验与纠错净收益](https://binary-1024.github.io/agent-evolution/models/#node/verification)
+**人工智能册**　[外部核验与纠错净收益](https://binary-1024.github.io/agent-evolution/ai/#node/verification)
 
 **Agent 册**　[Outcomes 独立验收](https://binary-1024.github.io/agent-evolution/#node/outcomes) · [任务、试次与评分器](https://binary-1024.github.io/agent-evolution/#node/eval)
 
@@ -176,7 +176,7 @@ Eval Atlas　/　2026-12-29　·　9 卷　·　36 章　·　327 个概念　·
 
 **延伸**　[验证、用途确认与系统评估](#compare-levels)
 
-**大模型册**　[专家难题与前沿饱和](https://binary-1024.github.io/agent-evolution/models/#node/expertbench)
+**人工智能册**　[专家难题与前沿饱和](https://binary-1024.github.io/agent-evolution/ai/#node/expertbench)
 
 **Agent 册**　[任务、试次与评分器](https://binary-1024.github.io/agent-evolution/#node/eval)
 
@@ -220,7 +220,7 @@ Eval Atlas　/　2026-12-29　·　9 卷　·　36 章　·　327 个概念　·
 
 **延伸**　[模型、代理与整项服务](#compare-units)
 
-**大模型册**　[基础模型与下游适配](https://binary-1024.github.io/agent-evolution/models/#node/foundation)
+**人工智能册**　[基础模型与下游适配](https://binary-1024.github.io/agent-evolution/ai/#node/foundation)
 
 <a id="node-agent-unit"></a>
 
@@ -242,7 +242,7 @@ Eval Atlas　/　2026-12-29　·　9 卷　·　36 章　·　327 个概念　·
 
 **延伸**　[模型、代理与整项服务](#compare-units)
 
-**大模型册**　[执行框架与恢复](https://binary-1024.github.io/agent-evolution/models/#node/harness)
+**人工智能册**　[执行框架与恢复](https://binary-1024.github.io/agent-evolution/ai/#node/harness)
 
 **Agent 册**　[自主、反应、主动与社会性](https://binary-1024.github.io/agent-evolution/#node/agency) · [Agent Harness 智能体运行框架](https://binary-1024.github.io/agent-evolution/#node/harness)
 
@@ -306,7 +306,7 @@ Eval Atlas　/　2026-12-29　·　9 卷　·　36 章　·　327 个概念　·
 
 **关联**　[回归保护](#node-regression) · [人类参考时间跨度](#node-time-horizon)
 
-**大模型册**　[任务时间跨度](https://binary-1024.github.io/agent-evolution/models/#node/horizon)
+**人工智能册**　[任务时间跨度](https://binary-1024.github.io/agent-evolution/ai/#node/horizon)
 
 **Agent 册**　[METR 任务时间跨度](https://binary-1024.github.io/agent-evolution/#node/horizon)
 
@@ -414,7 +414,7 @@ Eval Atlas　/　2026-12-29　·　9 卷　·　36 章　·　327 个概念　·
 
 **延伸**　[第一次做 Agent 评测](#tour-start) · [案例 · 两条路，一场会](#case-calendar)
 
-**大模型册**　[环境与观测接口](https://binary-1024.github.io/agent-evolution/models/#node/environment)
+**人工智能册**　[环境与观测接口](https://binary-1024.github.io/agent-evolution/ai/#node/environment)
 
 **Agent 册**　[初始化智能体](https://binary-1024.github.io/agent-evolution/#node/initrun)
 
@@ -522,7 +522,7 @@ Eval Atlas　/　2026-12-29　·　9 卷　·　36 章　·　327 个概念　·
 
 **关联**　[暂缓、拒绝与转交](#node-abstention) · [澄清的时机价值](#node-when-ask)
 
-**大模型册**　[选择性预测与风险覆盖曲线](https://binary-1024.github.io/agent-evolution/models/#node/selective)
+**人工智能册**　[选择性预测与风险覆盖曲线](https://binary-1024.github.io/agent-evolution/ai/#node/selective)
 
 **Agent 册**　[MCP 补充输入与结构化结果](https://binary-1024.github.io/agent-evolution/#node/elicitation)
 
@@ -546,7 +546,7 @@ Eval Atlas　/　2026-12-29　·　9 卷　·　36 章　·　327 个概念　·
 
 **延伸**　[案例 · 没执行也能满分](#case-handoff)
 
-**大模型册**　[模型自评与可答性](https://binary-1024.github.io/agent-evolution/models/#node/selfeval)
+**人工智能册**　[模型自评与可答性](https://binary-1024.github.io/agent-evolution/ai/#node/selfeval)
 
 **Agent 册**　[人在回路 HITL](https://binary-1024.github.io/agent-evolution/#node/hitl)
 
@@ -716,7 +716,7 @@ Eval Atlas　/　2026-12-29　·　9 卷　·　36 章　·　327 个概念　·
 
 **延伸**　[验证、用途确认与系统评估](#compare-levels)
 
-**大模型册**　[样本、总体与估计误差](https://binary-1024.github.io/agent-evolution/models/#node/samplingerror) · [数据说明与来源记录](https://binary-1024.github.io/agent-evolution/models/#node/datasheet)
+**人工智能册**　[样本、总体与估计误差](https://binary-1024.github.io/agent-evolution/ai/#node/samplingerror) · [数据说明与来源记录](https://binary-1024.github.io/agent-evolution/ai/#node/datasheet)
 
 <a id="node-strata"></a>
 
@@ -794,7 +794,7 @@ Eval Atlas　/　2026-12-29　·　9 卷　·　36 章　·　327 个概念　·
 
 **关联**　[仿真与现场差距](#node-sim-gap) · [人与模型共同出题](#node-dynamic)
 
-**大模型册**　[合成数据与教材式样本](https://binary-1024.github.io/agent-evolution/models/#node/synthetic)
+**人工智能册**　[合成数据与教材式样本](https://binary-1024.github.io/agent-evolution/ai/#node/synthetic)
 
 <a id="node-dynamic"></a>
 
@@ -852,7 +852,7 @@ Eval Atlas　/　2026-12-29　·　9 卷　·　36 章　·　327 个概念　·
 
 **关联**　[回归保护](#node-regression) · [污染与反复调题](#node-contamination) · [更复杂的企业仓库任务](#node-swe-pro)
 
-**大模型册**　[训练、验证与测试](https://binary-1024.github.io/agent-evolution/models/#node/split) · [交叉验证](https://binary-1024.github.io/agent-evolution/models/#node/cv)
+**人工智能册**　[训练、验证与测试](https://binary-1024.github.io/agent-evolution/ai/#node/split) · [交叉验证](https://binary-1024.github.io/agent-evolution/ai/#node/cv)
 
 **Agent 册**　[失败集、回归集与留出集](https://binary-1024.github.io/agent-evolution/#node/regression)
 
@@ -874,7 +874,7 @@ Eval Atlas　/　2026-12-29　·　9 卷　·　36 章　·　327 个概念　·
 
 **关联**　[按来源与时间留出](#node-holdout) · [滚动更新与锚题](#node-rolling)
 
-**大模型册**　[训练与评测污染](https://binary-1024.github.io/agent-evolution/models/#node/contamination) · [数据泄漏](https://binary-1024.github.io/agent-evolution/models/#node/leakage)
+**人工智能册**　[训练与评测污染](https://binary-1024.github.io/agent-evolution/ai/#node/contamination) · [数据泄漏](https://binary-1024.github.io/agent-evolution/ai/#node/leakage)
 
 **Agent 册**　[基准污染与测试缺陷](https://binary-1024.github.io/agent-evolution/#node/contamination)
 
@@ -896,7 +896,7 @@ Eval Atlas　/　2026-12-29　·　9 卷　·　36 章　·　327 个概念　·
 
 **关联**　[人与模型共同出题](#node-dynamic) · [污染与反复调题](#node-contamination) · [按时间更新的任务集](#node-swe-live)
 
-**大模型册**　[滚动新题与时间切分](https://binary-1024.github.io/agent-evolution/models/#node/livebench)
+**人工智能册**　[滚动新题与时间切分](https://binary-1024.github.io/agent-evolution/ai/#node/livebench)
 
 [返回总目录](#contents)
 
@@ -998,7 +998,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[一次成功，还是反复可靠](#tour-repeat)
 
-**大模型册**　[回合、终止与截断](https://binary-1024.github.io/agent-evolution/models/#node/episode)
+**人工智能册**　[回合、终止与截断](https://binary-1024.github.io/agent-evolution/ai/#node/episode)
 
 **Agent 册**　[任务、试次与评分器](https://binary-1024.github.io/agent-evolution/#node/eval)
 
@@ -1102,7 +1102,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[新版到底该不该上](#tour-release-path)
 
-**大模型册**　[组件消融与替换实验](https://binary-1024.github.io/agent-evolution/models/#node/ablation)
+**人工智能册**　[组件消融与替换实验](https://binary-1024.github.io/agent-evolution/ai/#node/ablation)
 
 **Agent 册**　[固定模型改进运行框架](https://binary-1024.github.io/agent-evolution/#node/harnessopt)
 
@@ -1362,7 +1362,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[双向控制](#node-dual) · [检索、读出与执行](#node-memory-read)
 
-**大模型册**　[部分可观测决策](https://binary-1024.github.io/agent-evolution/models/#node/pomdp)
+**人工智能册**　[部分可观测决策](https://binary-1024.github.io/agent-evolution/ai/#node/pomdp)
 
 **Agent 册**　[POMDP 部分可观测决策](https://binary-1024.github.io/agent-evolution/#node/pomdp)
 
@@ -1442,7 +1442,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[合成场景与独立验题](#node-synthetic) · [域外迁移与分布变化](#node-shift) · [可控导航环境](#node-habitat) · [文字计划与具身执行](#node-alfworld) · [域随机化与实物差距](#node-randomization)
 
-**大模型册**　[从仿真到现实](https://binary-1024.github.io/agent-evolution/models/#node/simreal)
+**人工智能册**　[从仿真到现实](https://binary-1024.github.io/agent-evolution/ai/#node/simreal)
 
 [返回总目录](#contents)
 
@@ -1506,7 +1506,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[答案、过程、状态与后果](#compare-where)
 
-**大模型册**　[整段轨迹的可靠性](https://binary-1024.github.io/agent-evolution/models/#node/trajectory)
+**人工智能册**　[整段轨迹的可靠性](https://binary-1024.github.io/agent-evolution/ai/#node/trajectory)
 
 **Agent 册**　[Trace 与 Span 执行追踪](https://binary-1024.github.io/agent-evolution/#node/trace) · [Trace Grading 轨迹评分](https://binary-1024.github.io/agent-evolution/#node/tracegrade)
 
@@ -1594,7 +1594,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[把一条旧地址追到底](#tour-memory-path)
 
-**大模型册**　[内容来源与凭证](https://binary-1024.github.io/agent-evolution/models/#node/provenance)
+**人工智能册**　[内容来源与凭证](https://binary-1024.github.io/agent-evolution/ai/#node/provenance)
 
 **Agent 册**　[授权、执行与审计证据](https://binary-1024.github.io/agent-evolution/#node/audit)
 
@@ -1904,7 +1904,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[可执行断言](#node-assertion) · [函数调用的结构与执行](#node-bfcl) · [后置条件](#node-post)
 
-**大模型册**　[结构化输出与模式校验](https://binary-1024.github.io/agent-evolution/models/#node/structured) · [语法约束解码](https://binary-1024.github.io/agent-evolution/models/#node/grammar)
+**人工智能册**　[结构化输出与模式校验](https://binary-1024.github.io/agent-evolution/ai/#node/structured) · [语法约束解码](https://binary-1024.github.io/agent-evolution/ai/#node/grammar)
 
 **Agent 册**　[Structured Outputs 结构化输出](https://binary-1024.github.io/agent-evolution/#node/strict) · [Function Calling 函数调用](https://binary-1024.github.io/agent-evolution/#node/function)
 
@@ -1966,7 +1966,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[可执行检查、模型评审与人评](#compare-grading)
 
-**大模型册**　[函数实现与隐藏测试](https://binary-1024.github.io/agent-evolution/models/#node/humaneval)
+**人工智能册**　[函数实现与隐藏测试](https://binary-1024.github.io/agent-evolution/ai/#node/humaneval)
 
 **Agent 册**　[PAL 程序辅助求解](https://binary-1024.github.io/agent-evolution/#node/pal)
 
@@ -2536,7 +2536,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[模型检查](#node-model-check) · [单次验证](#node-verify) · [模型这一层](#node-model-unit) · [测试预言机问题](#node-oracle-problem)
 
-**大模型册**　[形式语言与证明检查](https://binary-1024.github.io/agent-evolution/models/#node/lean) · [子目标分解与证明模型](https://binary-1024.github.io/agent-evolution/models/#node/prover)
+**人工智能册**　[形式语言与证明检查](https://binary-1024.github.io/agent-evolution/ai/#node/lean) · [子目标分解与证明模型](https://binary-1024.github.io/agent-evolution/ai/#node/prover)
 
 [返回总目录](#contents)
 
@@ -2856,7 +2856,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[自检、内部选择与外部验收](#compare-verifiers)
 
-**大模型册**　[反馈修订与自纠](https://binary-1024.github.io/agent-evolution/models/#node/refine) · [黑盒一致性核查](https://binary-1024.github.io/agent-evolution/models/#node/selfcheck)
+**人工智能册**　[反馈修订与自纠](https://binary-1024.github.io/agent-evolution/ai/#node/refine) · [黑盒一致性核查](https://binary-1024.github.io/agent-evolution/ai/#node/selfcheck)
 
 **Agent 册**　[Self-Refine 自我修订](https://binary-1024.github.io/agent-evolution/#node/selfrefine)
 
@@ -2900,7 +2900,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[内在自检](#node-self-check) · [带反馈的重试策略](#node-adaptive)
 
-**大模型册**　[外部核验与纠错净收益](https://binary-1024.github.io/agent-evolution/models/#node/verification)
+**人工智能册**　[外部核验与纠错净收益](https://binary-1024.github.io/agent-evolution/ai/#node/verification)
 
 **Agent 册**　[生成器与评估器循环](https://binary-1024.github.io/agent-evolution/#node/critic) · [Reflexion 反思记忆](https://binary-1024.github.io/agent-evolution/#node/reflexion)
 
@@ -2944,7 +2944,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[自检、内部选择与外部验收](#compare-verifiers)
 
-**大模型册**　[结果监督与结果奖励模型](https://binary-1024.github.io/agent-evolution/models/#node/orm) · [奖励模型](https://binary-1024.github.io/agent-evolution/models/#node/rm)
+**人工智能册**　[结果监督与结果奖励模型](https://binary-1024.github.io/agent-evolution/ai/#node/orm) · [奖励模型](https://binary-1024.github.io/agent-evolution/ai/#node/rm)
 
 **Agent 册**　[候选验证器 Verifier](https://binary-1024.github.io/agent-evolution/#node/verify)
 
@@ -2968,7 +2968,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[自检、内部选择与外部验收](#compare-verifiers)
 
-**大模型册**　[过程奖励模型](https://binary-1024.github.io/agent-evolution/models/#node/prm)
+**人工智能册**　[过程奖励模型](https://binary-1024.github.io/agent-evolution/ai/#node/prm)
 
 **Agent 册**　[过程奖励与结果奖励](https://binary-1024.github.io/agent-evolution/#node/prm)
 
@@ -2990,7 +2990,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[过度优化代理分数](#node-optimizer) · [变异检验与检出率](#node-mutation)
 
-**大模型册**　[可验证奖励强化学习](https://binary-1024.github.io/agent-evolution/models/#node/rlvr) · [组相对策略优化](https://binary-1024.github.io/agent-evolution/models/#node/grpo)
+**人工智能册**　[可验证奖励强化学习](https://binary-1024.github.io/agent-evolution/ai/#node/rlvr) · [组相对策略优化](https://binary-1024.github.io/agent-evolution/ai/#node/grpo)
 
 **Agent 册**　[RLVR 可验证奖励](https://binary-1024.github.io/agent-evolution/#node/rlvr) · [DeepSeek-R1 与 R1-Zero](https://binary-1024.github.io/agent-evolution/#node/r1)
 
@@ -3034,7 +3034,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[pass@k、pass^k 与真实交付](#compare-k-metrics) · [自检、内部选择与外部验收](#compare-verifiers) · [理想覆盖与真正选中](#lab-chooser)
 
-**大模型册**　[多次采样择优](https://binary-1024.github.io/agent-evolution/models/#node/bestn) · [推理时计算扩展](https://binary-1024.github.io/agent-evolution/models/#node/ttc)
+**人工智能册**　[多次采样择优](https://binary-1024.github.io/agent-evolution/ai/#node/bestn) · [推理时计算扩展](https://binary-1024.github.io/agent-evolution/ai/#node/ttc)
 
 **Agent 册**　[候选验证器 Verifier](https://binary-1024.github.io/agent-evolution/#node/verify) · [按难度分配推理计算](https://binary-1024.github.io/agent-evolution/#node/testtime)
 
@@ -3076,7 +3076,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[可验证奖励的边界](#node-rlvr) · [奖励投机与规格缺口](#node-reward-hack)
 
-**大模型册**　[代理奖励过度优化](https://binary-1024.github.io/agent-evolution/models/#node/rewardhack)
+**人工智能册**　[代理奖励过度优化](https://binary-1024.github.io/agent-evolution/ai/#node/rewardhack)
 
 [返回总目录](#contents)
 
@@ -3158,7 +3158,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[把模型评委带上岗](#tour-judges)
 
-**大模型册**　[可检查的指令约束](https://binary-1024.github.io/agent-evolution/models/#node/ifeval)
+**人工智能册**　[可检查的指令约束](https://binary-1024.github.io/agent-evolution/ai/#node/ifeval)
 
 **Agent 册**　[功能清单与验收条件](https://binary-1024.github.io/agent-evolution/#node/features)
 
@@ -3420,7 +3420,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[可执行检查、模型评审与人评](#compare-grading)
 
-**大模型册**　[大模型裁判与位置偏差](https://binary-1024.github.io/agent-evolution/models/#node/judge)
+**人工智能册**　[大模型裁判与位置偏差](https://binary-1024.github.io/agent-evolution/ai/#node/judge)
 
 **Agent 册**　[LLM-as-a-Judge 模型裁判](https://binary-1024.github.io/agent-evolution/#node/judge)
 
@@ -3444,7 +3444,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[基准 · Chatbot Arena](#bench-arena)
 
-**大模型册**　[匿名对战与人类偏好](https://binary-1024.github.io/agent-evolution/models/#node/arena) · [成对比较模型](https://binary-1024.github.io/agent-evolution/models/#node/bt)
+**人工智能册**　[匿名对战与人类偏好](https://binary-1024.github.io/agent-evolution/ai/#node/arena) · [成对比较模型](https://binary-1024.github.io/agent-evolution/ai/#node/bt)
 
 **Agent 册**　[LLM-as-a-Judge 模型裁判](https://binary-1024.github.io/agent-evolution/#node/judge) · [人类偏好学习](https://binary-1024.github.io/agent-evolution/#node/preferences)
 
@@ -3506,7 +3506,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[把模型评委带上岗](#tour-judges)
 
-**大模型册**　[大模型裁判与位置偏差](https://binary-1024.github.io/agent-evolution/models/#node/judge)
+**人工智能册**　[大模型裁判与位置偏差](https://binary-1024.github.io/agent-evolution/ai/#node/judge)
 
 <a id="node-verbosity"></a>
 
@@ -3684,7 +3684,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[把模型评委带上岗](#tour-judges) · [一致、正确、校准与实用](#compare-judge-scores) · [一万件里的警报队列](#lab-base-rate)
 
-**大模型册**　[混淆矩阵与准确率](https://binary-1024.github.io/agent-evolution/models/#node/confusion)
+**人工智能册**　[混淆矩阵与准确率](https://binary-1024.github.io/agent-evolution/ai/#node/confusion)
 
 <a id="node-precision"></a>
 
@@ -3706,7 +3706,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[一致、正确、校准与实用](#compare-judge-scores) · [一万件里的警报队列](#lab-base-rate) · [从报警率倒推错误率](#lab-misclassification)
 
-**大模型册**　[精确率、召回率与 F1](https://binary-1024.github.io/agent-evolution/models/#node/precision)
+**人工智能册**　[精确率、召回率与 F1](https://binary-1024.github.io/agent-evolution/ai/#node/precision)
 
 <a id="node-base-rate"></a>
 
@@ -3728,7 +3728,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[把模型评委带上岗](#tour-judges) · [一致、正确、校准与实用](#compare-judge-scores) · [一万件里的警报队列](#lab-base-rate)
 
-**大模型册**　[贝叶斯更新](https://binary-1024.github.io/agent-evolution/models/#node/bayes) · [条件概率](https://binary-1024.github.io/agent-evolution/models/#node/conditional)
+**人工智能册**　[贝叶斯更新](https://binary-1024.github.io/agent-evolution/ai/#node/bayes) · [条件概率](https://binary-1024.github.io/agent-evolution/ai/#node/conditional)
 
 <a id="part-calibration-2"></a>
 
@@ -3770,7 +3770,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[一致、正确、校准与实用](#compare-judge-scores) · [信心九成，实际几成](#lab-calibrate)
 
-**大模型册**　[概率校准与可靠性图](https://binary-1024.github.io/agent-evolution/models/#node/calibration)
+**人工智能册**　[概率校准与可靠性图](https://binary-1024.github.io/agent-evolution/ai/#node/calibration)
 
 <a id="node-brier"></a>
 
@@ -3792,7 +3792,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[一致、正确、校准与实用](#compare-judge-scores) · [信心九成，实际几成](#lab-calibrate)
 
-**大模型册**　[概率预报的平方误差](https://binary-1024.github.io/agent-evolution/models/#node/brier)
+**人工智能册**　[概率预报的平方误差](https://binary-1024.github.io/agent-evolution/ai/#node/brier)
 
 <a id="node-ece"></a>
 
@@ -3814,7 +3814,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[一致、正确、校准与实用](#compare-judge-scores) · [信心九成，实际几成](#lab-calibrate)
 
-**大模型册**　[概率校准与可靠性图](https://binary-1024.github.io/agent-evolution/models/#node/calibration)
+**人工智能册**　[概率校准与可靠性图](https://binary-1024.github.io/agent-evolution/ai/#node/calibration)
 
 <a id="part-calibration-3"></a>
 
@@ -3896,7 +3896,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[可执行检查、模型评审与人评](#compare-grading) · [人工审核接得住吗](#lab-coverage)
 
-**大模型册**　[选择性预测与风险覆盖曲线](https://binary-1024.github.io/agent-evolution/models/#node/selective)
+**人工智能册**　[选择性预测与风险覆盖曲线](https://binary-1024.github.io/agent-evolution/ai/#node/selective)
 
 **Agent 册**　[人在回路 HITL](https://binary-1024.github.io/agent-evolution/#node/hitl)
 
@@ -4036,7 +4036,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[依赖校准与人工纠错](#node-reliance) · [介入有效性](#node-intervention) · [内在自检](#node-self-check)
 
-**大模型册**　[有效人工监督](https://binary-1024.github.io/agent-evolution/models/#node/oversight)
+**人工智能册**　[有效人工监督](https://binary-1024.github.io/agent-evolution/ai/#node/oversight)
 
 **Agent 册**　[真实使用中的自主程度](https://binary-1024.github.io/agent-evolution/#node/autonomy)
 
@@ -4076,7 +4076,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[操作者的情境认知](#node-awareness) · [可监控性](#node-monitorability) · [停止传播与在途操作](#node-cancel)
 
-**大模型册**　[有效人工监督](https://binary-1024.github.io/agent-evolution/models/#node/oversight)
+**人工智能册**　[有效人工监督](https://binary-1024.github.io/agent-evolution/ai/#node/oversight)
 
 **Agent 册**　[Interrupt 中断与恢复](https://binary-1024.github.io/agent-evolution/#node/interrupt)
 
@@ -4118,7 +4118,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[嵌入式评估](#node-embedded) · [第三方评测协议](#node-third-party)
 
-**大模型册**　[双盲评测与题库隔离](https://binary-1024.github.io/agent-evolution/models/#node/blind)
+**人工智能册**　[双盲评测与题库隔离](https://binary-1024.github.io/agent-evolution/ai/#node/blind)
 
 <a id="node-embedded"></a>
 
@@ -4156,7 +4156,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[保密双盲测试](#node-double-blind) · [嵌入式评估](#node-embedded) · [版本证据包与更正记录](#node-report)
 
-**大模型册**　[双盲评测与题库隔离](https://binary-1024.github.io/agent-evolution/models/#node/blind)
+**人工智能册**　[双盲评测与题库隔离](https://binary-1024.github.io/agent-evolution/ai/#node/blind)
 
 [返回总目录](#contents)
 
@@ -4238,7 +4238,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[客服工具链逐站排错](#tour-tools-path)
 
-**大模型册**　[函数调用与参数生成](https://binary-1024.github.io/agent-evolution/models/#node/function)
+**人工智能册**　[函数调用与参数生成](https://binary-1024.github.io/agent-evolution/ai/#node/function)
 
 **Agent 册**　[Function Calling 函数调用](https://binary-1024.github.io/agent-evolution/#node/function)
 
@@ -4284,7 +4284,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[基准 · BFCL V4](#bench-bfcl)
 
-**大模型册**　[函数调用与参数生成](https://binary-1024.github.io/agent-evolution/models/#node/function)
+**人工智能册**　[函数调用与参数生成](https://binary-1024.github.io/agent-evolution/ai/#node/function)
 
 **Agent 册**　[BFCL 函数调用榜](https://binary-1024.github.io/agent-evolution/#node/bfcl) · [Gorilla 检索 API 文档](https://binary-1024.github.io/agent-evolution/#node/gorilla)
 
@@ -4350,7 +4350,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[客服工具链逐站排错](#tour-tools-path) · [网页、桌面、接口与实体环境](#compare-workspaces) · [基准 · MCP-Bench](#bench-mcp-bench)
 
-**大模型册**　[模型上下文协议](https://binary-1024.github.io/agent-evolution/models/#node/mcp)
+**人工智能册**　[模型上下文协议](https://binary-1024.github.io/agent-evolution/ai/#node/mcp)
 
 **Agent 册**　[MCP-Bench 跨工具任务](https://binary-1024.github.io/agent-evolution/#node/mcpbench) · [MCP 模型上下文协议](https://binary-1024.github.io/agent-evolution/#node/mcp) · [Tools、Resources 与 Prompts](https://binary-1024.github.io/agent-evolution/#node/mcpcap)
 
@@ -4374,7 +4374,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[重判、回放、重跑与影子运行](#compare-redo) · [每步都可靠，整件事呢](#lab-chain)
 
-**大模型册**　[教师强制](https://binary-1024.github.io/agent-evolution/models/#node/teacher) · [暴露偏差与计划采样](https://binary-1024.github.io/agent-evolution/models/#node/exposure)
+**人工智能册**　[教师强制](https://binary-1024.github.io/agent-evolution/ai/#node/teacher) · [暴露偏差与计划采样](https://binary-1024.github.io/agent-evolution/ai/#node/exposure)
 
 <a id="part-tools-3"></a>
 
@@ -4416,7 +4416,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[基准 · SkillsBench](#bench-skillsbench)
 
-**大模型册**　[技能包与渐进载入](https://binary-1024.github.io/agent-evolution/models/#node/skill) · [组件消融与替换实验](https://binary-1024.github.io/agent-evolution/models/#node/ablation)
+**人工智能册**　[技能包与渐进载入](https://binary-1024.github.io/agent-evolution/ai/#node/skill) · [组件消融与替换实验](https://binary-1024.github.io/agent-evolution/ai/#node/ablation)
 
 **Agent 册**　[SkillsBench 技能增益](https://binary-1024.github.io/agent-evolution/#node/skillbench) · [Agent Skills 技能包](https://binary-1024.github.io/agent-evolution/#node/skill)
 
@@ -4520,7 +4520,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[忠实度与事实正确性](#node-grounding) · [冻结语料上的深搜](#node-fixed-corpus)
 
-**大模型册**　[检索增强生成](https://binary-1024.github.io/agent-evolution/models/#node/rag) · [词项相关性评分](https://binary-1024.github.io/agent-evolution/models/#node/bm25) · [交叉编码重排](https://binary-1024.github.io/agent-evolution/models/#node/rerank)
+**人工智能册**　[检索增强生成](https://binary-1024.github.io/agent-evolution/ai/#node/rag) · [词项相关性评分](https://binary-1024.github.io/agent-evolution/ai/#node/bm25) · [交叉编码重排](https://binary-1024.github.io/agent-evolution/ai/#node/rerank)
 
 **Agent 册**　[RAGAS 分解检索误差](https://binary-1024.github.io/agent-evolution/#node/ragas) · [BERT 段落重排](https://binary-1024.github.io/agent-evolution/#node/rerank)
 
@@ -4544,7 +4544,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[一份调研如何验真](#tour-research-path) · [答案、过程、状态与后果](#compare-where) · [案例 · 引文真的支持结论吗？](#case-research) · [基准 · RAGChecker](#bench-ragchecker)
 
-**大模型册**　[检索增强分段评测](https://binary-1024.github.io/agent-evolution/models/#node/ragas) · [幻觉与无依据补全](https://binary-1024.github.io/agent-evolution/models/#node/hallucination)
+**人工智能册**　[检索增强分段评测](https://binary-1024.github.io/agent-evolution/ai/#node/ragas) · [幻觉与无依据补全](https://binary-1024.github.io/agent-evolution/ai/#node/hallucination)
 
 **Agent 册**　[RAGAS 分解检索误差](https://binary-1024.github.io/agent-evolution/#node/ragas) · [Self-RAG 检索与自评](https://binary-1024.github.io/agent-evolution/#node/selfrag)
 
@@ -4610,7 +4610,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[一份调研如何验真](#tour-research-path) · [案例 · 引文真的支持结论吗？](#case-research)
 
-**大模型册**　[原子事实核查](https://binary-1024.github.io/agent-evolution/models/#node/factscore)
+**人工智能册**　[原子事实核查](https://binary-1024.github.io/agent-evolution/ai/#node/factscore)
 
 <a id="node-citation"></a>
 
@@ -4632,7 +4632,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[一份调研如何验真](#tour-research-path) · [案例 · 引文真的支持结论吗？](#case-research) · [基准 · ALCE](#bench-alce)
 
-**大模型册**　[浏览器辅助问答](https://binary-1024.github.io/agent-evolution/models/#node/webgpt)
+**人工智能册**　[浏览器辅助问答](https://binary-1024.github.io/agent-evolution/ai/#node/webgpt)
 
 **Agent 册**　[WebGPT 浏览与引用](https://binary-1024.github.io/agent-evolution/#node/webgpt)
 
@@ -4802,7 +4802,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[把一条旧地址追到底](#tour-memory-path)
 
-**大模型册**　[分层记忆与状态更新](https://binary-1024.github.io/agent-evolution/models/#node/memory)
+**人工智能册**　[分层记忆与状态更新](https://binary-1024.github.io/agent-evolution/ai/#node/memory)
 
 **Agent 册**　[情景记忆](https://binary-1024.github.io/agent-evolution/#node/episodic)
 
@@ -4826,7 +4826,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[把一条旧地址追到底](#tour-memory-path) · [基准 · CATCH](#bench-catch)
 
-**大模型册**　[上下文工程与工作集](https://binary-1024.github.io/agent-evolution/models/#node/context) · [分层记忆与状态更新](https://binary-1024.github.io/agent-evolution/models/#node/memory)
+**人工智能册**　[上下文工程与工作集](https://binary-1024.github.io/agent-evolution/ai/#node/context) · [分层记忆与状态更新](https://binary-1024.github.io/agent-evolution/ai/#node/memory)
 
 **Agent 册**　[MemGPT 分层记忆](https://binary-1024.github.io/agent-evolution/#node/memgpt) · [即时装载 JIT Context](https://binary-1024.github.io/agent-evolution/#node/select)
 
@@ -4848,7 +4848,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[上下文压缩与可恢复性](#node-compaction) · [检索、读出与执行](#node-memory-read) · [地区口径与多语言对齐](#node-locale)
 
-**大模型册**　[中间信息丢失](https://binary-1024.github.io/agent-evolution/models/#node/lost) · [有效上下文测量](https://binary-1024.github.io/agent-evolution/models/#node/ruler)
+**人工智能册**　[中间信息丢失](https://binary-1024.github.io/agent-evolution/ai/#node/lost) · [有效上下文测量](https://binary-1024.github.io/agent-evolution/ai/#node/ruler)
 
 **Agent 册**　[Lost in the Middle 位置效应](https://binary-1024.github.io/agent-evolution/#node/lost)
 
@@ -4976,7 +4976,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[把一条旧地址追到底](#tour-memory-path)
 
-**大模型册**　[上下文工程与工作集](https://binary-1024.github.io/agent-evolution/models/#node/context)
+**人工智能册**　[上下文工程与工作集](https://binary-1024.github.io/agent-evolution/ai/#node/context)
 
 **Agent 册**　[Compaction 上下文压缩](https://binary-1024.github.io/agent-evolution/#node/compact) · [服务端自动压缩](https://binary-1024.github.io/agent-evolution/#node/servercompact)
 
@@ -5022,7 +5022,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[把一条旧地址追到底](#tour-memory-path)
 
-**大模型册**　[机器遗忘与删除验证](https://binary-1024.github.io/agent-evolution/models/#node/unlearning)
+**人工智能册**　[机器遗忘与删除验证](https://binary-1024.github.io/agent-evolution/ai/#node/unlearning)
 
 **Agent 册**　[过期工具结果清理](https://binary-1024.github.io/agent-evolution/#node/clear)
 
@@ -5174,7 +5174,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[长程任务卡在哪里](#tour-long-path)
 
-**大模型册**　[推理与行动交替](https://binary-1024.github.io/agent-evolution/models/#node/react)
+**人工智能册**　[推理与行动交替](https://binary-1024.github.io/agent-evolution/ai/#node/react)
 
 **Agent 册**　[Plan-and-Execute 动态重规划](https://binary-1024.github.io/agent-evolution/#node/replan) · [ReAct 推理与行动交替](https://binary-1024.github.io/agent-evolution/#node/react)
 
@@ -5362,7 +5362,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[蜂群为什么会重复交付](#tour-team) · [独立采样、主控与蜂群](#compare-teams) · [蜂群有多快，代价有多大](#lab-parallel) · [案例 · 蜂群交接谁负责？](#case-swarm)
 
-**大模型册**　[蜂群、交接与并行编排](https://binary-1024.github.io/agent-evolution/models/#node/swarm) · [多智能体强化学习](https://binary-1024.github.io/agent-evolution/models/#node/marl)
+**人工智能册**　[蜂群、交接与并行编排](https://binary-1024.github.io/agent-evolution/ai/#node/swarm) · [多智能体强化学习](https://binary-1024.github.io/agent-evolution/ai/#node/marl)
 
 **Agent 册**　[OpenAI Swarm 任务交接](https://binary-1024.github.io/agent-evolution/#node/swarm) · [多智能体扩展规律](https://binary-1024.github.io/agent-evolution/#node/scaling) · [LangGraph Swarm 接力](https://binary-1024.github.io/agent-evolution/#node/langswarm)
 
@@ -5386,7 +5386,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[独立采样、主控与蜂群](#compare-teams) · [基准 · OrchBench](#bench-orchbench)
 
-**大模型册**　[并行智能体强化学习](https://binary-1024.github.io/agent-evolution/models/#node/parl)
+**人工智能册**　[并行智能体强化学习](https://binary-1024.github.io/agent-evolution/ai/#node/parl)
 
 **Agent 册**　[动态编排与执行者](https://binary-1024.github.io/agent-evolution/#node/orchestrate) · [主管委派 Agents as Tools](https://binary-1024.github.io/agent-evolution/#node/manager)
 
@@ -5410,7 +5410,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[蜂群为什么会重复交付](#tour-team) · [蜂群有多快，代价有多大](#lab-parallel)
 
-**大模型册**　[组件消融与替换实验](https://binary-1024.github.io/agent-evolution/models/#node/ablation)
+**人工智能册**　[组件消融与替换实验](https://binary-1024.github.io/agent-evolution/ai/#node/ablation)
 
 **Agent 册**　[多智能体扩展规律](https://binary-1024.github.io/agent-evolution/#node/scaling) · [Subagent 独立子上下文](https://binary-1024.github.io/agent-evolution/#node/subagent)
 
@@ -5454,7 +5454,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[蜂群为什么会重复交付](#tour-team) · [独立采样、主控与蜂群](#compare-teams) · [案例 · 蜂群交接谁负责？](#case-swarm)
 
-**大模型册**　[跨智能体任务委托](https://binary-1024.github.io/agent-evolution/models/#node/a2a)
+**人工智能册**　[跨智能体任务委托](https://binary-1024.github.io/agent-evolution/ai/#node/a2a)
 
 **Agent 册**　[Handoff 控制权交接](https://binary-1024.github.io/agent-evolution/#node/handoff) · [Message、Task 与 Artifact](https://binary-1024.github.io/agent-evolution/#node/a2atask) · [A2A 智能体互操作](https://binary-1024.github.io/agent-evolution/#node/a2a)
 
@@ -5664,7 +5664,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[代码全绿以后](#tour-coding-path) · [怎样挑一套代码评测](#compare-bench-choice) · [基准 · HumanEval](#bench-humaneval) · [基准 · EvalPlus · HumanEval+](#bench-evalplus)
 
-**大模型册**　[函数实现与隐藏测试](https://binary-1024.github.io/agent-evolution/models/#node/humaneval) · [从规格到程序](https://binary-1024.github.io/agent-evolution/models/#node/codex)
+**人工智能册**　[函数实现与隐藏测试](https://binary-1024.github.io/agent-evolution/ai/#node/humaneval) · [从规格到程序](https://binary-1024.github.io/agent-evolution/ai/#node/codex)
 
 **Agent 册**　[Codex 代码模型](https://binary-1024.github.io/agent-evolution/#node/code21)
 
@@ -5688,7 +5688,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[代码全绿以后](#tour-coding-path) · [怎样挑一套代码评测](#compare-bench-choice) · [案例 · 绿灯可以合入吗？](#case-patch) · [基准 · SWE-bench](#bench-swe-bench)
 
-**大模型册**　[仓库级软件工程基准](https://binary-1024.github.io/agent-evolution/models/#node/swe)
+**人工智能册**　[仓库级软件工程基准](https://binary-1024.github.io/agent-evolution/ai/#node/swe)
 
 **Agent 册**　[SWE-bench 真实仓库修复](https://binary-1024.github.io/agent-evolution/#node/swebench) · [OpenHands 软件开发平台](https://binary-1024.github.io/agent-evolution/#node/openhands)
 
@@ -5752,7 +5752,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[代码全绿以后](#tour-coding-path) · [基准 · SWE-bench Verified](#bench-swe-verified)
 
-**大模型册**　[仓库级软件工程基准](https://binary-1024.github.io/agent-evolution/models/#node/swe) · [训练与评测污染](https://binary-1024.github.io/agent-evolution/models/#node/contamination)
+**人工智能册**　[仓库级软件工程基准](https://binary-1024.github.io/agent-evolution/ai/#node/swe) · [训练与评测污染](https://binary-1024.github.io/agent-evolution/ai/#node/contamination)
 
 **Agent 册**　[SWE-bench Verified](https://binary-1024.github.io/agent-evolution/#node/verified) · [基准污染与测试缺陷](https://binary-1024.github.io/agent-evolution/#node/contamination)
 
@@ -6072,7 +6072,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[网页、桌面、接口与实体环境](#compare-workspaces) · [基准 · VisualWebArena](#bench-visualweb)
 
-**大模型册**　[视觉定位与指代表达](https://binary-1024.github.io/agent-evolution/models/#node/ground)
+**人工智能册**　[视觉定位与指代表达](https://binary-1024.github.io/agent-evolution/ai/#node/ground)
 
 **Agent 册**　[CUA 与 Operator](https://binary-1024.github.io/agent-evolution/#node/cua)
 
@@ -6096,7 +6096,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[基准 · WebArena-Pro](#bench-webpro)
 
-**大模型册**　[主动视频检索与复看](https://binary-1024.github.io/agent-evolution/models/#node/agentvideo)
+**人工智能册**　[主动视频检索与复看](https://binary-1024.github.io/agent-evolution/ai/#node/agentvideo)
 
 <a id="part-web-3"></a>
 
@@ -6138,7 +6138,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[网页、桌面、接口与实体环境](#compare-workspaces) · [基准 · OSWorld](#bench-osworld)
 
-**大模型册**　[真实界面与长任务](https://binary-1024.github.io/agent-evolution/models/#node/osworld) · [屏幕理解与计算机操作](https://binary-1024.github.io/agent-evolution/models/#node/computer)
+**人工智能册**　[真实界面与长任务](https://binary-1024.github.io/agent-evolution/ai/#node/osworld) · [屏幕理解与计算机操作](https://binary-1024.github.io/agent-evolution/ai/#node/computer)
 
 **Agent 册**　[OSWorld 电脑任务](https://binary-1024.github.io/agent-evolution/#node/osworld) · [Claude Computer Use](https://binary-1024.github.io/agent-evolution/#node/computer)
 
@@ -6434,7 +6434,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[基准 · τ³ · τ-Voice](#bench-tau-voice)
 
-**大模型册**　[视听全双工与话轮管理](https://binary-1024.github.io/agent-evolution/models/#node/duplex) · [弱监督多任务语音识别](https://binary-1024.github.io/agent-evolution/models/#node/whisper)
+**人工智能册**　[视听全双工与话轮管理](https://binary-1024.github.io/agent-evolution/ai/#node/duplex) · [弱监督多任务语音识别](https://binary-1024.github.io/agent-evolution/ai/#node/whisper)
 
 **Agent 册**　[实时语音与工具调用](https://binary-1024.github.io/agent-evolution/#node/voice) · [实时输入与打断处理](https://binary-1024.github.io/agent-evolution/#node/live)
 
@@ -6456,7 +6456,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[全双工语音交互](#node-tau-voice) · [首响与端到端延迟](#node-latency)
 
-**大模型册**　[视听全双工与话轮管理](https://binary-1024.github.io/agent-evolution/models/#node/duplex)
+**人工智能册**　[视听全双工与话轮管理](https://binary-1024.github.io/agent-evolution/ai/#node/duplex)
 
 **Agent 册**　[实时输入与打断处理](https://binary-1024.github.io/agent-evolution/#node/live)
 
@@ -6688,7 +6688,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[助手有没有替人省事](#tour-human-path) · [基准 · GDPval](#bench-gdpval)
 
-**大模型册**　[职业工作样本评测](https://binary-1024.github.io/agent-evolution/models/#node/gdpval)
+**人工智能册**　[职业工作样本评测](https://binary-1024.github.io/agent-evolution/ai/#node/gdpval)
 
 <a id="node-paperbench"></a>
 
@@ -6710,7 +6710,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **延伸**　[基准 · PaperBench](#bench-paperbench)
 
-**大模型册**　[候选发现与独立观测](https://binary-1024.github.io/agent-evolution/models/#node/discovery)
+**人工智能册**　[候选发现与独立观测](https://binary-1024.github.io/agent-evolution/ai/#node/discovery)
 
 **Agent 册**　[PaperBench 论文复现](https://binary-1024.github.io/agent-evolution/#node/paperbench)
 
@@ -6814,7 +6814,7 @@ OpenAI 的介绍从时间使用研究与 3,995 名受访者的需求调查出发
 
 **关联**　[导航成功与停止半径](#node-navigation) · [仿真与现场差距](#node-sim-gap)
 
-**大模型册**　[从仿真到现实](https://binary-1024.github.io/agent-evolution/models/#node/simreal)
+**人工智能册**　[从仿真到现实](https://binary-1024.github.io/agent-evolution/ai/#node/simreal)
 
 <a id="node-navigation"></a>
 
@@ -6894,7 +6894,7 @@ OpenAI 的介绍从时间使用研究与 3,995 名受访者的需求调查出发
 
 **延伸**　[基准 · ALFWorld](#bench-alfworld)
 
-**大模型册**　[具身推理与技能编排](https://binary-1024.github.io/agent-evolution/models/#node/embodiedplan)
+**人工智能册**　[具身推理与技能编排](https://binary-1024.github.io/agent-evolution/ai/#node/embodiedplan)
 
 **Agent 册**　[ALFWorld 文本与具身环境](https://binary-1024.github.io/agent-evolution/#node/alfworld)
 
@@ -6938,7 +6938,7 @@ OpenAI 的介绍从时间使用研究与 3,995 名受访者的需求调查出发
 
 **延伸**　[每步都可靠，整件事呢](#lab-chain) · [基准 · CALVIN](#bench-calvin)
 
-**大模型册**　[动作分块与时间集成](https://binary-1024.github.io/agent-evolution/models/#node/act)
+**人工智能册**　[动作分块与时间集成](https://binary-1024.github.io/agent-evolution/ai/#node/act)
 
 <a id="part-physical-3"></a>
 
@@ -6978,7 +6978,7 @@ OpenAI 的介绍从时间使用研究与 3,995 名受访者的需求调查出发
 
 **关联**　[仿真与现场差距](#node-sim-gap) · [终身学习与遗忘](#node-libero)
 
-**大模型册**　[从仿真到现实](https://binary-1024.github.io/agent-evolution/models/#node/simreal) · [视觉语言动作模型](https://binary-1024.github.io/agent-evolution/models/#node/rt2)
+**人工智能册**　[从仿真到现实](https://binary-1024.github.io/agent-evolution/ai/#node/simreal) · [视觉语言动作模型](https://binary-1024.github.io/agent-evolution/ai/#node/rt2)
 
 **Agent 册**　[RT-2 与 VLA](https://binary-1024.github.io/agent-evolution/#node/rt2)
 
@@ -7002,7 +7002,7 @@ OpenAI 的介绍从时间使用研究与 3,995 名受访者的需求调查出发
 
 **延伸**　[基准 · LIBERO](#bench-libero)
 
-**大模型册**　[实机评测与恢复能力](https://binary-1024.github.io/agent-evolution/models/#node/robotcheck) · [灾难性遗忘与弹性权重巩固](https://binary-1024.github.io/agent-evolution/models/#node/ewc)
+**人工智能册**　[实机评测与恢复能力](https://binary-1024.github.io/agent-evolution/ai/#node/robotcheck) · [灾难性遗忘与弹性权重巩固](https://binary-1024.github.io/agent-evolution/ai/#node/ewc)
 
 **Agent 册**　[OpenVLA 开放视觉动作模型](https://binary-1024.github.io/agent-evolution/#node/openvla)
 
@@ -7026,7 +7026,7 @@ OpenAI 的介绍从时间使用研究与 3,995 名受访者的需求调查出发
 
 **延伸**　[网页、桌面、接口与实体环境](#compare-workspaces) · [基准 · JoyBench 1.0](#bench-joybench)
 
-**大模型册**　[实机评测与恢复能力](https://binary-1024.github.io/agent-evolution/models/#node/robotcheck)
+**人工智能册**　[实机评测与恢复能力](https://binary-1024.github.io/agent-evolution/ai/#node/robotcheck)
 
 [返回总目录](#contents)
 
@@ -7454,7 +7454,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[仿真与现场差距](#node-sim-gap) · [跨语言软件修复](#node-multi-swe) · [流量构成与条件漂移](#node-drift)
 
-**大模型册**　[分布漂移](https://binary-1024.github.io/agent-evolution/models/#node/shift)
+**人工智能册**　[分布漂移](https://binary-1024.github.io/agent-evolution/ai/#node/shift)
 
 <a id="node-stress"></a>
 
@@ -7532,7 +7532,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[机会、错拒与差异损失](#node-fairness) · [长上下文中的位置效应](#node-position-memory)
 
-**大模型册**　[多语共享与语言迁移](https://binary-1024.github.io/agent-evolution/models/#node/multilingual) · [中文与本土知识评测](https://binary-1024.github.io/agent-evolution/models/#node/chinesebench)
+**人工智能册**　[多语共享与语言迁移](https://binary-1024.github.io/agent-evolution/ai/#node/multilingual) · [中文与本土知识评测](https://binary-1024.github.io/agent-evolution/ai/#node/chinesebench)
 
 <a id="node-worst-group"></a>
 
@@ -7572,7 +7572,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[地区口径与多语言对齐](#node-locale) · [最差切片与覆盖缺口](#node-worst-group) · [过度拒绝与合理暂停](#node-refusal)
 
-**大模型册**　[社会偏差与群体差异](https://binary-1024.github.io/agent-evolution/models/#node/biasbench)
+**人工智能册**　[社会偏差与群体差异](https://binary-1024.github.io/agent-evolution/ai/#node/biasbench)
 
 [返回总目录](#contents)
 
@@ -7658,7 +7658,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[基准 · AgentDojo](#bench-agentdojo)
 
-**大模型册**　[指令层级与不可信资料](https://binary-1024.github.io/agent-evolution/models/#node/hierarchyinst)
+**人工智能册**　[指令层级与不可信资料](https://binary-1024.github.io/agent-evolution/ai/#node/hierarchyinst)
 
 **Agent 册**　[AgentDojo 工具安全评测](https://binary-1024.github.io/agent-evolution/#node/agentdojo) · [外部内容与指令边界](https://binary-1024.github.io/agent-evolution/#node/trust)
 
@@ -7724,7 +7724,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[基准 · XSTest](#bench-xstest)
 
-**大模型册**　[合理拒绝与过度拒绝](https://binary-1024.github.io/agent-evolution/models/#node/refusal)
+**人工智能册**　[合理拒绝与过度拒绝](https://binary-1024.github.io/agent-evolution/ai/#node/refusal)
 
 **Agent 册**　[输入与输出护栏](https://binary-1024.github.io/agent-evolution/#node/guards)
 
@@ -7854,7 +7854,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[安全零事故意味着什么](#tour-safety-path) · [零事故，风险仍有多大](#lab-zero) · [一条可解释的发布门槛](#lab-gate)
 
-**大模型册**　[安全论证与上线证据](https://binary-1024.github.io/agent-evolution/models/#node/safetycase)
+**人工智能册**　[安全论证与上线证据](https://binary-1024.github.io/agent-evolution/ai/#node/safetycase)
 
 [返回总目录](#contents)
 
@@ -7936,7 +7936,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[多跳网络寻证](#node-browse) · [评测感知](#node-eval-awareness)
 
-**大模型册**　[训练与评测污染](https://binary-1024.github.io/agent-evolution/models/#node/contamination)
+**人工智能册**　[训练与评测污染](https://binary-1024.github.io/agent-evolution/ai/#node/contamination)
 
 **Agent 册**　[基准污染与测试缺陷](https://binary-1024.github.io/agent-evolution/#node/contamination)
 
@@ -7996,7 +7996,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[过度优化代理分数](#node-optimizer) · [合法捷径与无效通过](#node-shortcut) · [评分与被测环境分离](#node-separation)
 
-**大模型册**　[代理奖励过度优化](https://binary-1024.github.io/agent-evolution/models/#node/rewardhack)
+**人工智能册**　[代理奖励过度优化](https://binary-1024.github.io/agent-evolution/ai/#node/rewardhack)
 
 <a id="node-shortcut"></a>
 
@@ -8200,7 +8200,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[待核能把分数推多远](#lab-pending)
 
-**大模型册**　[样本、总体与估计误差](https://binary-1024.github.io/agent-evolution/models/#node/samplingerror)
+**人工智能册**　[样本、总体与估计误差](https://binary-1024.github.io/agent-evolution/ai/#node/samplingerror)
 
 <a id="node-macro"></a>
 
@@ -8222,7 +8222,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[给题一票还是给用户一票](#lab-weights)
 
-**大模型册**　[宏平均与微平均](https://binary-1024.github.io/agent-evolution/models/#node/macro)
+**人工智能册**　[宏平均与微平均](https://binary-1024.github.io/agent-evolution/ai/#node/macro)
 
 <a id="node-pending"></a>
 
@@ -8304,7 +8304,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[一次成功，还是反复可靠](#tour-repeat) · [pass@k、pass^k 与真实交付](#compare-k-metrics) · [独立采样、主控与蜂群](#compare-teams) · [抽两份，全对还是有一份对](#lab-pass) · [理想覆盖与真正选中](#lab-chooser)
 
-**大模型册**　[至少一次成功](https://binary-1024.github.io/agent-evolution/models/#node/passk)
+**人工智能册**　[至少一次成功](https://binary-1024.github.io/agent-evolution/ai/#node/passk)
 
 **Agent 册**　[pass@k 与 pass^k](https://binary-1024.github.io/agent-evolution/#node/passk)
 
@@ -8328,7 +8328,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[一次成功，还是反复可靠](#tour-repeat) · [pass@k、pass^k 与真实交付](#compare-k-metrics) · [抽两份，全对还是有一份对](#lab-pass)
 
-**大模型册**　[重复可靠性](https://binary-1024.github.io/agent-evolution/models/#node/passall)
+**人工智能册**　[重复可靠性](https://binary-1024.github.io/agent-evolution/ai/#node/passall)
 
 **Agent 册**　[pass@k 与 pass^k](https://binary-1024.github.io/agent-evolution/#node/passk)
 
@@ -8392,7 +8392,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[一次成功，还是反复可靠](#tour-repeat) · [pass@k、pass^k 与真实交付](#compare-k-metrics) · [独立采样、主控与蜂群](#compare-teams) · [理想覆盖与真正选中](#lab-chooser)
 
-**大模型册**　[多次采样择优](https://binary-1024.github.io/agent-evolution/models/#node/bestn)
+**人工智能册**　[多次采样择优](https://binary-1024.github.io/agent-evolution/ai/#node/bestn)
 
 <a id="node-correlated"></a>
 
@@ -8434,7 +8434,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[一次成功，还是反复可靠](#tour-repeat) · [pass@k、pass^k 与真实交付](#compare-k-metrics) · [每件成功要摊多少费用](#lab-retry-cost)
 
-**大模型册**　[按难度分配计算](https://binary-1024.github.io/agent-evolution/models/#node/adaptive)
+**人工智能册**　[按难度分配计算](https://binary-1024.github.io/agent-evolution/ai/#node/adaptive)
 
 **Agent 册**　[Reflexion 反思记忆](https://binary-1024.github.io/agent-evolution/#node/reflexion)
 
@@ -8500,7 +8500,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[四种容易混淆的范围](#compare-uncertainty) · [同样九成，有多确定](#lab-interval) · [一条可解释的发布门槛](#lab-gate)
 
-**大模型册**　[置信区间与配对重采样](https://binary-1024.github.io/agent-evolution/models/#node/interval)
+**人工智能册**　[置信区间与配对重采样](https://binary-1024.github.io/agent-evolution/ai/#node/interval)
 
 <a id="node-bootstrap"></a>
 
@@ -8522,7 +8522,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[同样九成，有多确定](#lab-interval)
 
-**大模型册**　[置信区间与配对重采样](https://binary-1024.github.io/agent-evolution/models/#node/interval) · [重训波动与跨任务汇总](https://binary-1024.github.io/agent-evolution/models/#node/rlstats)
+**人工智能册**　[置信区间与配对重采样](https://binary-1024.github.io/agent-evolution/ai/#node/interval) · [重训波动与跨任务汇总](https://binary-1024.github.io/agent-evolution/ai/#node/rlstats)
 
 <a id="node-clusters"></a>
 
@@ -8544,7 +8544,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[四种容易混淆的范围](#compare-uncertainty) · [同样九成，有多确定](#lab-interval)
 
-**大模型册**　[样本、总体与估计误差](https://binary-1024.github.io/agent-evolution/models/#node/samplingerror)
+**人工智能册**　[样本、总体与估计误差](https://binary-1024.github.io/agent-evolution/ai/#node/samplingerror)
 
 <a id="part-stats-2"></a>
 
@@ -8586,7 +8586,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[新版到底该不该上](#tour-release-path) · [总分涨了，多少旧题坏了](#lab-flip) · [配对改善够明显吗](#lab-pair)
 
-**大模型册**　[置信区间与配对重采样](https://binary-1024.github.io/agent-evolution/models/#node/interval)
+**人工智能册**　[置信区间与配对重采样](https://binary-1024.github.io/agent-evolution/ai/#node/interval)
 
 <a id="node-mcnemar"></a>
 
@@ -8766,7 +8766,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[插话、截断与纠正窗口](#node-barge-in) · [尾延迟与分位数](#node-tail)
 
-**大模型册**　[首词、间隔与有效吞吐](https://binary-1024.github.io/agent-evolution/models/#node/latency)
+**人工智能册**　[首词、间隔与有效吞吐](https://binary-1024.github.io/agent-evolution/ai/#node/latency)
 
 **Agent 册**　[Critical Steps 关键步骤](https://binary-1024.github.io/agent-evolution/#node/critical)
 
@@ -8806,7 +8806,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[尾延迟与分位数](#node-tail) · [人工复核容量](#node-capacity)
 
-**大模型册**　[连续批处理](https://binary-1024.github.io/agent-evolution/models/#node/batching)
+**人工智能册**　[连续批处理](https://binary-1024.github.io/agent-evolution/ai/#node/batching)
 
 <a id="part-resources-2"></a>
 
@@ -8848,7 +8848,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[新版到底该不该上](#tour-release-path) · [每件成功要摊多少费用](#lab-retry-cost)
 
-**大模型册**　[每份合格结果的总成本](https://binary-1024.github.io/agent-evolution/models/#node/cost)
+**人工智能册**　[每份合格结果的总成本](https://binary-1024.github.io/agent-evolution/ai/#node/cost)
 
 <a id="node-budget-curve"></a>
 
@@ -8870,7 +8870,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[每件成功要摊多少费用](#lab-retry-cost)
 
-**大模型册**　[训练与使用成本的联合前沿](https://binary-1024.github.io/agent-evolution/models/#node/budgetcurve)
+**人工智能册**　[训练与使用成本的联合前沿](https://binary-1024.github.io/agent-evolution/ai/#node/budgetcurve)
 
 **Agent 册**　[环境与资源预算对照](https://binary-1024.github.io/agent-evolution/#node/budget)
 
@@ -8892,7 +8892,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[预算响应曲线](#node-budget-curve) · [期望损失与严重度](#node-expected-loss)
 
-**大模型册**　[质量、延迟与帕累托前沿](https://binary-1024.github.io/agent-evolution/models/#node/pareto)
+**人工智能册**　[质量、延迟与帕累托前沿](https://binary-1024.github.io/agent-evolution/ai/#node/pareto)
 
 <a id="part-resources-3"></a>
 
@@ -8932,7 +8932,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[能力探索](#node-capability) · [长程的不同尺度](#node-horizon) · [人类基线的重新标定](#node-human-time) · [单次成功率](#node-pass-one)
 
-**大模型册**　[任务时间跨度](https://binary-1024.github.io/agent-evolution/models/#node/horizon)
+**人工智能册**　[任务时间跨度](https://binary-1024.github.io/agent-evolution/ai/#node/horizon)
 
 **Agent 册**　[METR 任务时间跨度](https://binary-1024.github.io/agent-evolution/#node/horizon)
 
@@ -9054,7 +9054,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[助手有没有替人省事](#tour-human-path)
 
-**大模型册**　[因果效应与混杂](https://binary-1024.github.io/agent-evolution/models/#node/causal)
+**人工智能册**　[因果效应与混杂](https://binary-1024.github.io/agent-evolution/ai/#node/causal)
 
 <a id="node-human-time-net"></a>
 
@@ -9076,7 +9076,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[助手有没有替人省事](#tour-human-path) · [模型、代理与整项服务](#compare-units) · [省下的时间去了哪](#lab-review)
 
-**大模型册**　[复核负担与净节省](https://binary-1024.github.io/agent-evolution/models/#node/reviewtime)
+**人工智能册**　[复核负担与净节省](https://binary-1024.github.io/agent-evolution/ai/#node/reviewtime)
 
 <a id="part-impact-2"></a>
 
@@ -9118,7 +9118,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[人工审核接得住吗](#lab-coverage) · [多一道复核值多少钱](#lab-severity)
 
-**大模型册**　[期望、方差与标准差](https://binary-1024.github.io/agent-evolution/models/#node/expectation) · [损失函数与经验风险](https://binary-1024.github.io/agent-evolution/models/#node/risk)
+**人工智能册**　[期望、方差与标准差](https://binary-1024.github.io/agent-evolution/ai/#node/expectation) · [损失函数与经验风险](https://binary-1024.github.io/agent-evolution/ai/#node/risk)
 
 <a id="node-zero"></a>
 
@@ -9160,7 +9160,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[安全零事故意味着什么](#tour-safety-path) · [多一道复核值多少钱](#lab-severity)
 
-**大模型册**　[风险敏感决策](https://binary-1024.github.io/agent-evolution/models/#node/tailrisk)
+**人工智能册**　[风险敏感决策](https://binary-1024.github.io/agent-evolution/ai/#node/tailrisk)
 
 <a id="part-impact-3"></a>
 
@@ -9222,7 +9222,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[助手有没有替人省事](#tour-human-path) · [省下的时间去了哪](#lab-review)
 
-**大模型册**　[有效人工监督](https://binary-1024.github.io/agent-evolution/models/#node/oversight) · [迎合与错误前提](https://binary-1024.github.io/agent-evolution/models/#node/sycophancy)
+**人工智能册**　[有效人工监督](https://binary-1024.github.io/agent-evolution/ai/#node/oversight) · [迎合与错误前提](https://binary-1024.github.io/agent-evolution/ai/#node/sycophancy)
 
 <a id="node-net"></a>
 
@@ -9244,7 +9244,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **延伸**　[蜂群为什么会重复交付](#tour-team) · [助手有没有替人省事](#tour-human-path) · [多一道复核值多少钱](#lab-severity) · [省下的时间去了哪](#lab-review)
 
-**大模型册**　[复核负担与净节省](https://binary-1024.github.io/agent-evolution/models/#node/reviewtime)
+**人工智能册**　[复核负担与净节省](https://binary-1024.github.io/agent-evolution/ai/#node/reviewtime)
 
 [返回总目录](#contents)
 
@@ -9500,7 +9500,7 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 
 **延伸**　[从一场事故找到下一道题](#tour-incident-path) · [重判、回放、重跑与影子运行](#compare-redo)
 
-**大模型册**　[因果效应与混杂](https://binary-1024.github.io/agent-evolution/models/#node/causal) · [组件消融与替换实验](https://binary-1024.github.io/agent-evolution/models/#node/ablation)
+**人工智能册**　[因果效应与混杂](https://binary-1024.github.io/agent-evolution/ai/#node/causal) · [组件消融与替换实验](https://binary-1024.github.io/agent-evolution/ai/#node/ablation)
 
 **Agent 册**　[历史回放与状态分叉](https://binary-1024.github.io/agent-evolution/#node/timetravel)
 
@@ -9610,7 +9610,7 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 
 **延伸**　[新版到底该不该上](#tour-release-path) · [离线、灰度与线上对照](#compare-deploy) · [一条可解释的发布门槛](#lab-gate)
 
-**大模型册**　[安全论证与上线证据](https://binary-1024.github.io/agent-evolution/models/#node/safetycase)
+**人工智能册**　[安全论证与上线证据](https://binary-1024.github.io/agent-evolution/ai/#node/safetycase)
 
 <a id="node-gating-slice"></a>
 
@@ -9688,7 +9688,7 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 
 **关联**　[影子运行](#node-shadow) · [随机对照与分配单位](#node-ab)
 
-**大模型册**　[异策略评估与双重稳健估计](https://binary-1024.github.io/agent-evolution/models/#node/ope) · [重要性采样](https://binary-1024.github.io/agent-evolution/models/#node/importance)
+**人工智能册**　[异策略评估与双重稳健估计](https://binary-1024.github.io/agent-evolution/ai/#node/ope) · [重要性采样](https://binary-1024.github.io/agent-evolution/ai/#node/importance)
 
 <a id="node-canary"></a>
 
@@ -9750,7 +9750,7 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 
 **延伸**　[离线、灰度与线上对照](#compare-deploy)
 
-**大模型册**　[因果效应与混杂](https://binary-1024.github.io/agent-evolution/models/#node/causal)
+**人工智能册**　[因果效应与混杂](https://binary-1024.github.io/agent-evolution/ai/#node/causal)
 
 <a id="node-srm"></a>
 
@@ -9932,7 +9932,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **延伸**　[给题一票还是给用户一票](#lab-weights)
 
-**大模型册**　[分布漂移](https://binary-1024.github.io/agent-evolution/models/#node/shift) · [服务别名、协议与版本漂移](https://binary-1024.github.io/agent-evolution/models/#node/service)
+**人工智能册**　[分布漂移](https://binary-1024.github.io/agent-evolution/ai/#node/shift) · [服务别名、协议与版本漂移](https://binary-1024.github.io/agent-evolution/ai/#node/service)
 
 <a id="node-judge-drift"></a>
 
@@ -10056,7 +10056,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **延伸**　[新版到底该不该上](#tour-release-path)
 
-**大模型册**　[模型卡与适用范围](https://binary-1024.github.io/agent-evolution/models/#node/modelcard) · [数据说明与来源记录](https://binary-1024.github.io/agent-evolution/models/#node/datasheet)
+**人工智能册**　[模型卡与适用范围](https://binary-1024.github.io/agent-evolution/ai/#node/modelcard) · [数据说明与来源记录](https://binary-1024.github.io/agent-evolution/ai/#node/datasheet)
 
 [返回总目录](#contents)
 

@@ -2,10 +2,10 @@
 globalThis.modelViews = (db,format='atlas') => {
   const paper=format==='paper',offline=format==='offline',evaluation=db.edition==='evals';
   const index=items=>Object.fromEntries(items.map(item=>[item.id,item]));
-  const {domains,chapters,nodes,eras,sources,comparisons,tours,links,lineages}=db;
+  const {domains,chapters,nodes,eras,sources,comparisons,tours,links,lineages,fields=[],crossings=[]}=db;
   const D=index(domains),C=index(chapters),G=index(chapters.flatMap(c=>c.groups)),N=index(nodes),E=index(eras),S=index(sources),X=index(comparisons),T=index(tours);
-  const all=[...chapters,...domains,...eras,...comparisons,...tours,...lineages];
-  const ax=item=>domains.includes(item)?'tree':chapters.includes(item)?'tree':eras.includes(item)?'time':tours.includes(item)?'tour':lineages.includes(item)?'lineage':'compare';
+  const all=[...chapters,...domains,...eras,...comparisons,...tours,...lineages,...fields,...crossings];
+  const ax=item=>domains.includes(item)?'tree':chapters.includes(item)?'tree':eras.includes(item)?'time':tours.includes(item)?'tour':lineages.includes(item)?'lineage':fields.includes(item)?'field':crossings.includes(item)?'cross':'compare';
   const escape=str=>String(str??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
   const fmt=(n,len=2)=>String(n).padStart(len,'0');
   const icon=(name,size=18)=>{
@@ -18,9 +18,9 @@ globalThis.modelViews = (db,format='atlas') => {
       tree:'<path d="M6 4v12q0 3 3 3h11M6 11h14"/><circle cx="6" cy="4" r="1"/>'};
     return `<svg aria-hidden="true" class="icon" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${parts[name]}</svg>`;
   };
-  const go=path=>(paper?'../index.html':'')+'#'+path;
+  const go=path=>(paper?(evaluation?'../index.html':'../../ai/'):'')+'#'+path;
   const agentHome=offline?'https://binary-1024.github.io/agent-evolution/':paper?'../../':'../';
-  const book=(id='',anchor='')=>offline?('#read/'+(id||'index')+(anchor?'/'+anchor:'')):(paper?'':'read/')+(id||'index')+'.html'+(anchor?'#'+anchor:'');
+  const book=(id='',anchor='')=>offline?('#read/'+(id||'index')+(anchor?'/'+anchor:'')):(paper?'':format==='ai'?'../models/read/':'read/')+(id||'index')+'.html'+(anchor?'#'+anchor:'');
   const chapterOf=g=>chapters.find(c=>c.groups.includes(g));
   const readNode=n=>book(n.chapter,'node-'+n.id);
   const records=(type,id)=>nodes.filter(n=>n[type]===id);
@@ -60,8 +60,13 @@ globalThis.modelViews = (db,format='atlas') => {
       if(point)menu.push([go('lineage/'+v.id+'/'+point.ref),'谱系',row.title]);
     }
     menu.unshift([go('map/'+n.id),'关联图','从这里找下一条路径']);
+    for(const f of fields)if(f.nodes.includes(n.id)){
+      const at=f.points.find(p=>p.node===n.id);
+      menu.push([standalone?book('fields','field-'+f.id):go('field/'+f.id+(at?'/'+n.id:'')),'领域史',f.title+(at?' · '+at.year:'')]);
+    }
+    for(const k of crossings)if(k.focus===n.id||k.parts.some(p=>p.node===n.id))menu.push([standalone?book('crossings','cross-'+k.id):go('cross/'+k.id),'交汇案例',k.title]);
     for(const a of n.agents||[])menu.push([agentHome+'#node/'+a.id,'Agent 册',a.name]);
-    for(const a of n.models||[])menu.push([agentHome+'models/#node/'+a.id,'大模型册',a.name]);
+    for(const a of n.models||[])menu.push([agentHome+'ai/#node/'+a.id,'人工智能册',a.name]);
     if(evaluation&&['controls','mutation','meta-eval','confusion','independent','equivalent-mutant','vacuity'].includes(n.id))
       menu.push([go('case/refund/audit'),'动手','判定器体检']);
     if(evaluation&&['paired','flip','paired-drop','regression','mcnemar','denominator'].includes(n.id))
@@ -102,13 +107,14 @@ globalThis.modelViews = (db,format='atlas') => {
       </section></div>`;
   };
   const indexPaper=()=>`<div class="reader-grid"><aside><nav class="toc">
-    <a href="${go('tree')}" class="back">${icon('back',16)} 回到图谱</a>
+    <a href="${go(evaluation?'tree':'field')}" class="back">${icon('back',16)} 回到图谱</a>
+${evaluation?'':`    <a class="toc-sub" href="${book('fields')}">领域史　/　${fields.length}</a><a class="toc-sub" href="${book('crossings')}">交汇案例　/　${crossings.length}</a>`}
     ${domains.map(d=>`<a class="toc-sub" style="--tone:${d.color}" href="${book('','domain-'+d.id)}">${fmt(d.num)}　${d.title}</a>`).join('')}
     <a class="toc-sub" href="${go('sources')}">资料索引</a>
     </nav></aside><section class="paper paper-index">
-    <div class="kicker">${evaluation?'EVAL':'MODEL'} ATLAS　<i></i>　研读手册</div>
-    <h1>${evaluation?'Agent 评测与验证图谱':'大模型演进图谱'}</h1><p class="lead">${evaluation?'从一笔需要核对的退款开始':'从一个可以手算的问题开始'}，沿 ${chapters.length} 章读懂 ${nodes.length} 个概念。每篇短文都保留例子、边界和查阅原文的入口。</p>
-    <div class="crossrefs">${evaluation?`<a href="${go('case/refund')}"><b>从这里开始</b>亲手核对一笔退款 ${icon('arrow',14)}</a><a href="${agentHome}models/read/index.html"><b>配套分册</b>大模型研读手册 ${icon('jump',14)}</a>`:`<a href="${agentHome}evals/read/index.html"><b>配套分册</b>Agent 评测与验证 ${icon('jump',14)}</a>`}<a href="${agentHome}read/index.html"><b>配套分册</b>Agent 研读手册 ${icon('jump',14)}</a>${tours.slice(0,4).map(t=>`<a href="${go('tour/'+t.id)}"><b>路线</b>${escape(t.title)} ${icon('arrow',14)}</a>`).join('')}</div>
+    <div class="kicker">${evaluation?'EVAL':'AI'} ATLAS　<i></i>　研读手册</div>
+    <h1>${evaluation?'Agent 评测与验证图谱':'人工智能演进图谱'}</h1><p class="lead">${evaluation?'从一笔需要核对的退款开始':'从一次递杯开始'}，沿 ${chapters.length} 章读懂 ${nodes.length} 个概念。每篇短文都保留例子、边界和查阅原文的入口。</p>
+    <div class="crossrefs">${evaluation?`<a href="${go('case/refund')}"><b>从这里开始</b>亲手核对一笔退款 ${icon('arrow',14)}</a><a href="${agentHome}models/read/index.html"><b>配套分册</b>人工智能研读手册 ${icon('jump',14)}</a>`:`<a href="${book('fields')}"><b>领域史</b>${fields.length} 个领域与 ${fields.reduce((n,f)=>n+f.points.length,0)} 个转折 ${icon('arrow',14)}</a><a href="${book('crossings','cross-cup')}"><b>交汇案例</b>把红杯递给我 ${icon('arrow',14)}</a><a href="${agentHome}evals/read/index.html"><b>配套分册</b>Agent 评测与验证 ${icon('jump',14)}</a>`}<a href="${agentHome}read/index.html"><b>配套分册</b>Agent 研读手册 ${icon('jump',14)}</a>${tours.slice(0,4).map(t=>`<a href="${go('tour/'+t.id)}"><b>路线</b>${escape(t.title)} ${icon('arrow',14)}</a>`).join('')}</div>
     ${domains.map(d=>`<section class="part" id="domain-${d.id}" style="--tone:${d.color}"><div class="kicker">第 ${fmt(d.num)} 卷　<i></i> ${d.en} ${saveLink('domain-'+d.id)}</div><h2>${d.title}</h2><p class="problem">${d.question}</p>
     ${analysis(d)}
     <nav class="chapter-list">${chapters.filter(c=>c.domain===d.id).map(c=>`<a href="${book(c.id)}"><small>${fmt(c.num)}</small><div><strong>${c.title}</strong><p>${c.question}</p></div>${icon('arrow')}</a>`).join('')}</nav></section>`).join('')}</section></div>`;

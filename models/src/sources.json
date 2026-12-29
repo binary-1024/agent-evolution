@@ -17,6 +17,12 @@
     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
     "kind": "公告"
   },
+  "abprune": {
+    "year": 1975,
+    "title": "An analysis of alpha-beta pruning",
+    "url": "https://doi.org/10.1016/0004-3702(75)90019-3",
+    "kind": "论文"
+  },
   "ac": {
     "year": 1999,
     "title": "Actor-Critic Algorithms",
@@ -34,6 +40,12 @@
     "title": "Active Learning Literature Survey",
     "url": "https://burrsettles.com/pub/settles.activelearning.pdf",
     "kind": "综述"
+  },
+  "actr": {
+    "year": 2004,
+    "title": "An Integrated Theory of the Mind.",
+    "url": "https://doi.org/10.1037/0033-295X.111.4.1036",
+    "kind": "论文"
   },
   "ada": {
     "year": 1997,
@@ -69,6 +81,12 @@
     "year": 2006,
     "title": "Reducing the Dimensionality of Data with Neural Networks",
     "url": "https://doi.org/10.1126/science.1127647",
+    "kind": "论文"
+  },
+  "agentacts": {
+    "year": 1995,
+    "title": "Intelligent agents: theory and practice",
+    "url": "https://doi.org/10.1017/S0269888900008122",
     "kind": "论文"
   },
   "agentbuild": {
@@ -125,6 +143,12 @@
     "url": "https://arxiv.org/abs/2102.05918",
     "kind": "预印本"
   },
+  "alp": {
+    "year": 1966,
+    "title": "Language and Machines",
+    "url": "https://doi.org/10.17226/9547",
+    "kind": "研究报告"
+  },
   "alpaca": {
     "year": 2023,
     "title": "Stanford Alpaca · An Instruction-following LLaMA Model",
@@ -135,6 +159,12 @@
     "year": 2022,
     "title": "Competition-level code generation with AlphaCode",
     "url": "https://doi.org/10.1126/science.abq1158",
+    "kind": "论文"
+  },
+  "alphadev": {
+    "year": 2023,
+    "title": "Faster sorting algorithms discovered using deep reinforcement learning",
+    "url": "https://doi.org/10.1038/s41586-023-06004-9",
     "kind": "论文"
   },
   "alphago": {
@@ -161,6 +191,12 @@
     "url": "https://doi.org/10.1038/s41586-019-1724-z",
     "kind": "论文"
   },
+  "alphatensor": {
+    "year": 2022,
+    "title": "Discovering faster matrix multiplication algorithms with reinforcement learning",
+    "url": "https://doi.org/10.1038/s41586-022-05172-4",
+    "kind": "论文"
+  },
   "alphazero": {
     "year": 2017,
     "title": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm",
@@ -178,6 +214,12 @@
     "title": "Sharing our current approach to aligning Claude · Anthropic",
     "url": "https://www.anthropic.com/research/aligning-claude",
     "kind": "技术说明"
+  },
+  "ants": {
+    "year": 1996,
+    "title": "Ant system: optimization by a colony of cooperating agents",
+    "url": "https://doi.org/10.1109/3477.484436",
+    "kind": "论文"
   },
   "arc": {
     "year": 2019,
@@ -203,6 +245,12 @@
     "url": "https://www.anthropic.com/research/assistant-axis",
     "kind": "研究"
   },
+  "astar": {
+    "year": 1968,
+    "title": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths",
+    "url": "https://doi.org/10.1109/TSSC.1968.300136",
+    "kind": "论文"
+  },
   "astro": {
     "year": 2026,
     "title": "Using Claude to find a new dwarf planet candidate in public telescope data · Anthropic",
@@ -214,6 +262,12 @@
     "title": "Exploring new frontiers of AI and games research — Google DeepMind",
     "url": "https://deepmind.google/blog/from-atari-to-eve-online-building-on-15-years-of-ai-research-in-games/",
     "kind": "研究"
+  },
+  "attentionvqa": {
+    "year": 2015,
+    "title": "Show, Attend and Tell: Neural Image Caption Generation with Visual Attention",
+    "url": "https://arxiv.org/abs/1502.03044",
+    "kind": "预印本"
   },
   "attnexp": {
     "year": 2019,
@@ -238,6 +292,12 @@
     "title": "A foundation model for the Earth system",
     "url": "https://doi.org/10.1038/s41586-025-09005-y",
     "kind": "论文"
+  },
+  "autoformal": {
+    "year": 2022,
+    "title": "Autoformalization with Large Language Models",
+    "url": "https://arxiv.org/abs/2205.12615",
+    "kind": "预印本"
   },
   "autograd": {
     "year": "",
@@ -317,10 +377,40 @@
     "url": "https://arxiv.org/abs/2110.08193",
     "kind": "预印本"
   },
+  "bdi2": {
+    "year": 1990,
+    "title": "Intention is choice with commitment",
+    "url": "https://doi.org/10.1016/0004-3702(90)90055-5",
+    "kind": "论文"
+  },
   "beam": {
     "year": 2016,
     "title": "Google's Neural Machine Translation System: Bridging the Gap between Human and Machine Translation",
     "url": "https://arxiv.org/abs/1609.08144",
+    "kind": "预印本"
+  },
+  "beamform": {
+    "year": 1969,
+    "title": "High-resolution frequency-wavenumber spectrum analysis",
+    "url": "https://doi.org/10.1109/PROC.1969.7278",
+    "kind": "论文"
+  },
+  "behavior": {
+    "year": 1991,
+    "title": "Intelligence without representation",
+    "url": "https://doi.org/10.1016/0004-3702(91)90053-M",
+    "kind": "论文"
+  },
+  "behaviorrobot": {
+    "year": 2021,
+    "title": "BEHAVIOR: Benchmark for Everyday Household Activities in Virtual, Interactive, and Ecological Environments",
+    "url": "https://arxiv.org/abs/2108.03332",
+    "kind": "预印本"
+  },
+  "benchweather": {
+    "year": 2020,
+    "title": "WeatherBench: A benchmark dataset for data-driven weather forecasting",
+    "url": "https://arxiv.org/abs/2002.00469",
     "kind": "预印本"
   },
   "bert": {
@@ -357,6 +447,12 @@
     "year": 2020,
     "title": "Big Bird: Transformers for Longer Sequences",
     "url": "https://arxiv.org/abs/2007.14062",
+    "kind": "预印本"
+  },
+  "bind": {
+    "year": 2023,
+    "title": "ImageBind: One Embedding Space To Bind Them All",
+    "url": "https://arxiv.org/abs/2305.05665",
     "kind": "预印本"
   },
   "bitnet": {
@@ -401,6 +497,18 @@
     "url": "https://arxiv.org/abs/2412.09871",
     "kind": "预印本"
   },
+  "bluechess": {
+    "year": 2002,
+    "title": "Deep Blue",
+    "url": "https://doi.org/10.1016/S0004-3702(01)00129-1",
+    "kind": "论文"
+  },
+  "bluff": {
+    "year": 2017,
+    "title": "DeepStack: Expert-Level Artificial Intelligence in No-Limit Poker",
+    "url": "https://arxiv.org/abs/1701.01724",
+    "kind": "预印本"
+  },
   "bm25": {
     "year": 2009,
     "title": "The Probabilistic Relevance Framework: BM25 and Beyond",
@@ -424,6 +532,12 @@
     "title": "Fusion, propagation, and structuring in belief networks",
     "url": "https://doi.org/10.1016/0004-3702(86)90072-X",
     "kind": "论文"
+  },
+  "bntracker": {
+    "year": 2021,
+    "title": "ByteTrack: Multi-Object Tracking by Associating Every Detection Box",
+    "url": "https://arxiv.org/abs/2110.06864",
+    "kind": "预印本"
   },
   "boids": {
     "year": 1987,
@@ -473,6 +587,18 @@
     "url": "https://doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2",
     "kind": "论文"
   },
+  "brooks": {
+    "year": 1986,
+    "title": "A robust layered control system for a mobile robot",
+    "url": "https://doi.org/10.1109/JRA.1986.1087032",
+    "kind": "论文"
+  },
+  "bundle": {
+    "year": 2000,
+    "title": "Bundle Adjustment — A Modern Synthesis",
+    "url": "https://doi.org/10.1007/3-540-44480-7_21",
+    "kind": "论文"
+  },
   "byte": {
     "year": 2021,
     "title": "ByT5: Towards a token-free future with pre-trained byte-to-byte models",
@@ -515,6 +641,12 @@
     "url": "https://arxiv.org/abs/1706.04599",
     "kind": "预印本"
   },
+  "canny": {
+    "year": 1986,
+    "title": "A Computational Approach to Edge Detection",
+    "url": "https://doi.org/10.1109/TPAMI.1986.4767851",
+    "kind": "论文"
+  },
   "cards": {
     "year": 2018,
     "title": "Model Cards for Model Reporting",
@@ -545,6 +677,12 @@
     "url": "https://commoncrawl.org/overview",
     "kind": "数据集"
   },
+  "cca": {
+    "year": 1936,
+    "title": "Relations Between Two Sets of Variates",
+    "url": "https://doi.org/10.1093/biomet/28.3-4.321",
+    "kind": "论文"
+  },
   "cepo": {
     "year": 2024,
     "title": "Training Language Models to Self-Correct via Reinforcement Learning",
@@ -562,6 +700,18 @@
     "title": "Classifier-Free Diffusion Guidance",
     "url": "https://arxiv.org/abs/2207.12598",
     "kind": "预印本"
+  },
+  "cfr": {
+    "year": 2007,
+    "title": "Regret Minimization in Games with Incomplete Information",
+    "url": "https://papers.nips.cc/paper/3306-regret-minimization-in-games-with-incomplete-information",
+    "kind": "论文"
+  },
+  "chartparser": {
+    "year": 1970,
+    "title": "An efficient context-free parsing algorithm",
+    "url": "https://doi.org/10.1145/362007.362035",
+    "kind": "论文"
   },
   "chatdoc": {
     "year": "",
@@ -593,17 +743,41 @@
     "url": "https://arxiv.org/abs/2203.15556",
     "kind": "预印本"
   },
+  "chomsky": {
+    "year": 1956,
+    "title": "Three models for the description of language",
+    "url": "https://doi.org/10.1109/TIT.1956.1056813",
+    "kind": "论文"
+  },
   "chunk": {
     "year": 2023,
     "title": "SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills",
     "url": "https://arxiv.org/abs/2308.16369",
     "kind": "预印本"
   },
+  "churchmachine": {
+    "year": 1937,
+    "title": "On Computable Numbers, with an Application to the Entscheidungsproblem",
+    "url": "https://doi.org/10.1112/plms/s2-42.1.230",
+    "kind": "论文"
+  },
+  "cicero": {
+    "kind": "论文",
+    "title": "Human-level play in the game of Diplomacy by combining language models with strategic reasoning",
+    "url": "https://doi.org/10.1126/science.ade9097",
+    "year": 2022
+  },
   "circuit": {
     "year": 2025,
     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models",
     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
     "kind": "研究"
+  },
+  "cladder": {
+    "kind": "预印本",
+    "title": "CLadder: Assessing Causal Reasoning in Language Models",
+    "url": "https://arxiv.org/abs/2312.04350",
+    "year": 2023
   },
   "classweight": {
     "year": "",
@@ -623,10 +797,28 @@
     "url": "https://www.anthropic.com/news/introducing-claude",
     "kind": "官方说明"
   },
+  "clevr": {
+    "year": 2016,
+    "title": "CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning",
+    "url": "https://arxiv.org/abs/1612.06890",
+    "kind": "预印本"
+  },
   "clip": {
     "year": 2021,
     "title": "Learning Transferable Visual Models From Natural Language Supervision",
     "url": "https://arxiv.org/abs/2103.00020",
+    "kind": "预印本"
+  },
+  "closedloop": {
+    "year": 2018,
+    "title": "Closing the Loop for Robotic Grasping: A Real-time, Generative Grasp Synthesis Approach",
+    "url": "https://arxiv.org/abs/1804.05172",
+    "kind": "预印本"
+  },
+  "cma": {
+    "year": 2016,
+    "title": "The CMA Evolution Strategy: A Tutorial",
+    "url": "https://arxiv.org/abs/1604.00772",
     "kind": "预印本"
   },
   "cmmlu": {
@@ -651,6 +843,12 @@
     "year": 2024,
     "title": "Training Large Language Models to Reason in a Continuous Latent Space",
     "url": "https://arxiv.org/abs/2412.06769",
+    "kind": "预印本"
+  },
+  "cocovis": {
+    "year": 2014,
+    "title": "Microsoft COCO: Common Objects in Context",
+    "url": "https://arxiv.org/abs/1405.0312",
     "kind": "预印本"
   },
   "code": {
@@ -743,11 +941,23 @@
     "url": "https://arxiv.org/abs/2107.07511",
     "kind": "预印本"
   },
+  "conformer": {
+    "year": 2020,
+    "title": "Conformer: Convolution-augmented Transformer for Speech Recognition",
+    "url": "https://arxiv.org/abs/2005.08100",
+    "kind": "预印本"
+  },
   "consistency": {
     "year": 2023,
     "title": "Consistency Models",
     "url": "https://arxiv.org/abs/2303.01469",
     "kind": "预印本"
+  },
+  "constraintctrl": {
+    "year": 1985,
+    "title": "Impedance Control: An Approach to Manipulation: Part I—Theory",
+    "url": "https://doi.org/10.1115/1.3140702",
+    "kind": "论文"
   },
   "contextual": {
     "year": 2024,
@@ -755,17 +965,41 @@
     "url": "https://www.anthropic.com/news/contextual-retrieval",
     "kind": "研究"
   },
+  "contractnet": {
+    "year": 1980,
+    "title": "The Contract Net Protocol: High-Level Communication and Control in a Distributed Problem Solver",
+    "url": "https://doi.org/10.1109/TC.1980.1675516",
+    "kind": "论文"
+  },
   "contrast": {
     "year": 2022,
     "title": "A Contrastive Framework for Neural Text Generation",
     "url": "https://arxiv.org/abs/2202.06417",
     "kind": "预印本"
   },
+  "controlbook": {
+    "year": "",
+    "title": "Feedback Systems: An Introduction for Scientists and Engineers",
+    "url": "https://fbsbook.org/",
+    "kind": "教材"
+  },
   "controlnet": {
     "year": 2023,
     "title": "Adding Conditional Control to Text-to-Image Diffusion Models",
     "url": "https://arxiv.org/abs/2302.05543",
     "kind": "预印本"
+  },
+  "coref": {
+    "year": 2017,
+    "title": "End-to-end Neural Coreference Resolution",
+    "url": "https://aclanthology.org/D17-1018/",
+    "kind": "论文"
+  },
+  "correlated": {
+    "year": 1974,
+    "title": "Subjectivity and correlation in randomized strategies",
+    "url": "https://doi.org/10.1016/0304-4068(74)90037-8",
+    "kind": "论文"
   },
   "cosine": {
     "year": 2016,
@@ -777,6 +1011,12 @@
     "year": 2022,
     "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
     "url": "https://arxiv.org/abs/2201.11903",
+    "kind": "预印本"
+  },
+  "cotrack": {
+    "year": 2023,
+    "title": "CoTracker: It is Better to Track Together",
+    "url": "https://arxiv.org/abs/2307.07635",
     "kind": "预印本"
   },
   "cpo": {
@@ -815,6 +1055,12 @@
     "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html",
     "kind": "文档"
   },
+  "csp": {
+    "year": 1977,
+    "title": "Consistency in networks of relations",
+    "url": "https://doi.org/10.1016/0004-3702(77)90007-8",
+    "kind": "论文"
+  },
   "ctc": {
     "year": 2006,
     "title": "Connectionist temporal classification: labelling unsegmented sequence data with recurrent neural networks",
@@ -839,10 +1085,34 @@
     "url": "https://doi.org/10.1111/j.2517-6161.1974.tb00994.x",
     "kind": "论文"
   },
+  "cyc": {
+    "year": 1990,
+    "title": "Cyc: toward programs with common sense",
+    "url": "https://doi.org/10.1145/79173.79176",
+    "kind": "论文"
+  },
+  "cycle": {
+    "year": 2017,
+    "title": "Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks",
+    "url": "https://arxiv.org/abs/1703.10593",
+    "kind": "预印本"
+  },
+  "dagcausal": {
+    "year": 1995,
+    "title": "Causal diagrams for empirical research",
+    "url": "https://doi.org/10.1093/biomet/82.4.669",
+    "kind": "论文"
+  },
   "dagger": {
     "year": 2010,
     "title": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",
     "url": "https://arxiv.org/abs/1011.0686",
+    "kind": "预印本"
+  },
+  "daglearn": {
+    "year": 2018,
+    "title": "DAGs with NO TEARS: Continuous Optimization for Structure Learning",
+    "url": "https://arxiv.org/abs/1803.01422",
     "kind": "预印本"
   },
   "dalle": {
@@ -886,6 +1156,12 @@
     "title": "DataComp-LM: In search of the next generation of training sets for language models",
     "url": "https://arxiv.org/abs/2406.11794",
     "kind": "预印本"
+  },
+  "datagov": {
+    "year": 2020,
+    "title": "Closing the AI accountability gap",
+    "url": "https://doi.org/10.1145/3351095.3372873",
+    "kind": "论文"
   },
   "datawall": {
     "year": 2022,
@@ -947,11 +1223,41 @@
     "url": "https://arxiv.org/abs/2107.06499",
     "kind": "预印本"
   },
+  "deepcluster": {
+    "year": 2015,
+    "title": "Deep clustering: Discriminative embeddings for segmentation and separation",
+    "url": "https://arxiv.org/abs/1508.04306",
+    "kind": "预印本"
+  },
   "deepdoc": {
     "year": "",
     "title": "Claude models · Overview",
     "url": "https://docs.anthropic.com/en/docs/about-claude/models/overview",
     "kind": "文档"
+  },
+  "deepnash": {
+    "kind": "论文",
+    "title": "Mastering the game of Stratego with model-free multiagent reinforcement learning",
+    "url": "https://doi.org/10.1126/science.add4679",
+    "year": 2022
+  },
+  "deepproblog": {
+    "year": 2018,
+    "title": "DeepProbLog: Neural Probabilistic Logic Programming",
+    "url": "https://arxiv.org/abs/1805.10872",
+    "kind": "预印本"
+  },
+  "deepsort": {
+    "year": 2017,
+    "title": "Simple Online and Realtime Tracking with a Deep Association Metric",
+    "url": "https://arxiv.org/abs/1703.07402",
+    "kind": "预印本"
+  },
+  "deepspeech": {
+    "year": 2014,
+    "title": "Deep Speech: Scaling up end-to-end speech recognition",
+    "url": "https://arxiv.org/abs/1412.5567",
+    "kind": "预印本"
   },
   "deepspeed": {
     "year": "",
@@ -971,11 +1277,41 @@
     "url": "https://arxiv.org/abs/2412.06464",
     "kind": "预印本"
   },
+  "dep": {
+    "year": 2005,
+    "title": "Online Large-Margin Training of Dependency Parsers",
+    "url": "https://aclanthology.org/P05-1012/",
+    "kind": "论文"
+  },
+  "detr": {
+    "year": 2020,
+    "title": "End-to-End Object Detection with Transformers",
+    "url": "https://arxiv.org/abs/2005.12872",
+    "kind": "预印本"
+  },
+  "dexnet": {
+    "year": 2017,
+    "title": "Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics",
+    "url": "https://arxiv.org/abs/1703.09312",
+    "kind": "预印本"
+  },
+  "dexterity": {
+    "year": 1985,
+    "title": "Manipulability of Robotic Mechanisms",
+    "url": "https://doi.org/10.1177/027836498500400201",
+    "kind": "论文"
+  },
   "dextrous": {
     "year": 2023,
     "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
     "url": "https://arxiv.org/abs/2304.13705",
     "kind": "预印本"
+  },
+  "dh": {
+    "year": 1955,
+    "title": "A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices",
+    "url": "https://doi.org/10.1115/1.4011045",
+    "kind": "论文"
   },
   "diffearly": {
     "year": 2015,
@@ -1001,6 +1337,24 @@
     "url": "https://doi.org/10.1007/11681878_14",
     "kind": "论文"
   },
+  "diffsim": {
+    "year": 2019,
+    "title": "DiffTaichi: Differentiable Programming for Physical Simulation",
+    "url": "https://arxiv.org/abs/1910.00935",
+    "kind": "预印本"
+  },
+  "digit": {
+    "year": 2020,
+    "title": "DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor with Application to In-Hand Manipulation",
+    "url": "https://arxiv.org/abs/2005.14679",
+    "kind": "预印本"
+  },
+  "dijkstra": {
+    "year": 1959,
+    "title": "A note on two problems in connexion with graphs",
+    "url": "https://doi.org/10.1007/BF01386390",
+    "kind": "论文"
+  },
   "diloco": {
     "year": 2023,
     "title": "DiLoCo: Distributed Low-Communication Training of Language Models",
@@ -1011,6 +1365,12 @@
     "year": 2021,
     "title": "Emerging Properties in Self-Supervised Vision Transformers",
     "url": "https://arxiv.org/abs/2104.14294",
+    "kind": "预印本"
+  },
+  "dino2": {
+    "year": 2023,
+    "title": "DINOv2: Learning Robust Visual Features without Supervision",
+    "url": "https://arxiv.org/abs/2304.07193",
     "kind": "预印本"
   },
   "dino3": {
@@ -1049,11 +1409,23 @@
     "url": "https://www.deeplearningbook.org/",
     "kind": "教材"
   },
+  "dmd": {
+    "year": 2010,
+    "title": "Dynamic mode decomposition of numerical and experimental data",
+    "url": "https://doi.org/10.1017/S0022112010001217",
+    "kind": "论文"
+  },
   "dmoe": {
     "year": 2024,
     "title": "DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models",
     "url": "https://arxiv.org/abs/2401.06066",
     "kind": "预印本"
+  },
+  "dnnasr": {
+    "year": 2012,
+    "title": "Deep Neural Networks for Acoustic Modeling in Speech Recognition: The Shared Views of Four Research Groups",
+    "url": "https://doi.org/10.1109/MSP.2012.2205597",
+    "kind": "论文"
   },
   "docdp": {
     "year": "",
@@ -1084,6 +1456,12 @@
     "title": "OCR-free Document Understanding Transformer",
     "url": "https://arxiv.org/abs/2111.15664",
     "kind": "预印本"
+  },
+  "dooperator": {
+    "year": 2009,
+    "title": "Causal inference in statistics: An overview",
+    "url": "https://doi.org/10.1214/09-SS057",
+    "kind": "论文"
   },
   "dora": {
     "year": 2024,
@@ -1161,6 +1539,12 @@
     "year": 2025,
     "title": "Understanding R1-Zero-Like Training: A Critical Perspective",
     "url": "https://arxiv.org/abs/2503.20783",
+    "kind": "预印本"
+  },
+  "droid": {
+    "year": 2024,
+    "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+    "url": "https://arxiv.org/abs/2403.12945",
     "kind": "预印本"
   },
   "dropout": {
@@ -1253,10 +1637,22 @@
     "url": "https://arxiv.org/abs/2106.01345",
     "kind": "预印本"
   },
+  "dtw": {
+    "year": 1978,
+    "title": "Dynamic programming algorithm optimization for spoken word recognition",
+    "url": "https://doi.org/10.1109/TASSP.1978.1163055",
+    "kind": "论文"
+  },
   "duel": {
     "year": 2015,
     "title": "Dueling Network Architectures for Deep Reinforcement Learning",
     "url": "https://arxiv.org/abs/1511.06581",
+    "kind": "预印本"
+  },
+  "dust3r": {
+    "year": 2023,
+    "title": "DUSt3R: Geometric 3D Vision Made Easy",
+    "url": "https://arxiv.org/abs/2312.14132",
     "kind": "预印本"
   },
   "dutch": {
@@ -1289,11 +1685,35 @@
     "url": "https://www.deeplearningbook.org/contents/regularization.html",
     "kind": "教材"
   },
+  "earlyvision": {
+    "year": 1966,
+    "title": "The Summer Vision Project",
+    "url": "https://dspace.mit.edu/handle/1721.1/6125",
+    "kind": "研究报告"
+  },
+  "eend": {
+    "year": 2019,
+    "title": "End-to-End Neural Speaker Diarization with Self-attention",
+    "url": "https://arxiv.org/abs/1909.06247",
+    "kind": "预印本"
+  },
   "efficientnet": {
     "year": 2019,
     "title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
     "url": "https://arxiv.org/abs/1905.11946",
     "kind": "预印本"
+  },
+  "eight": {
+    "year": 1981,
+    "title": "A computer algorithm for reconstructing a scene from two projections",
+    "url": "https://doi.org/10.1038/293133a0",
+    "kind": "论文"
+  },
+  "ekf": {
+    "year": 1990,
+    "title": "Estimating Uncertain Spatial Relationships in Robotics",
+    "url": "https://doi.org/10.1007/978-1-4613-8997-2_14",
+    "kind": "论文"
   },
   "ela": {
     "year": 2024,
@@ -1331,6 +1751,12 @@
     "url": "https://deepmind.google/blog/embeddinggemma-2-an-open-lightweight-multimodal-embedding-model/",
     "kind": "公告"
   },
+  "embodiedbench": {
+    "year": 2025,
+    "title": "EmbodiedBench: Comprehensive Benchmarking Multi-modal Large Language Models for Vision-Driven Embodied Agents",
+    "url": "https://arxiv.org/abs/2502.09560",
+    "kind": "预印本"
+  },
   "emergent": {
     "year": 2023,
     "title": "Are Emergent Abilities of Large Language Models a Mirage?",
@@ -1367,6 +1793,18 @@
     "url": "https://arxiv.org/abs/2505.22617",
     "kind": "预印本"
   },
+  "equal": {
+    "year": 2016,
+    "title": "Equality of Opportunity in Supervised Learning",
+    "url": "https://arxiv.org/abs/1610.02413",
+    "kind": "预印本"
+  },
+  "era5": {
+    "year": 2020,
+    "title": "The ERA5 global reanalysis",
+    "url": "https://doi.org/10.1002/qj.3803",
+    "kind": "论文"
+  },
   "erniebaidu": {
     "year": 2019,
     "title": "ERNIE: Enhanced Representation through Knowledge Integration",
@@ -1397,6 +1835,12 @@
     "url": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
     "kind": "研究"
   },
+  "evolvecomp": {
+    "year": 2015,
+    "title": "Introduction to Evolutionary Computing",
+    "url": "https://doi.org/10.1007/978-3-662-44874-8",
+    "kind": "教材"
+  },
   "ewc": {
     "year": 2016,
     "title": "Overcoming catastrophic forgetting in neural networks",
@@ -1409,11 +1853,23 @@
     "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
     "kind": "公告"
   },
+  "factor": {
+    "year": 2001,
+    "title": "Factor graphs and the sum-product algorithm",
+    "url": "https://doi.org/10.1109/18.910572",
+    "kind": "论文"
+  },
   "factscore": {
     "year": 2023,
     "title": "FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation",
     "url": "https://arxiv.org/abs/2305.14251",
     "kind": "预印本"
+  },
+  "fairness": {
+    "year": 2012,
+    "title": "Fairness through awareness",
+    "url": "https://doi.org/10.1145/2090236.2090255",
+    "kind": "论文"
   },
   "faiss": {
     "year": 2024,
@@ -1445,6 +1901,12 @@
     "url": "https://openai.com/index/faster-inference-with-etched/",
     "kind": "官方说明"
   },
+  "fastslam": {
+    "year": 2002,
+    "title": "FastSLAM: A Factored Solution to the Simultaneous Localization and Mapping Problem",
+    "url": "https://robots.stanford.edu/papers/montemerlo.fastslam-tr.pdf",
+    "kind": "论文"
+  },
   "fasttext": {
     "year": 2016,
     "title": "Enriching Word Vectors with Subword Information",
@@ -1455,6 +1917,12 @@
     "year": 2016,
     "title": "Communication-Efficient Learning of Deep Networks from Decentralized Data",
     "url": "https://arxiv.org/abs/1602.05629",
+    "kind": "预印本"
+  },
+  "fid": {
+    "year": 2017,
+    "title": "GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium",
+    "url": "https://arxiv.org/abs/1706.08500",
     "kind": "预印本"
   },
   "fim": {
@@ -1553,6 +2021,12 @@
     "url": "https://arxiv.org/abs/1505.05770",
     "kind": "预印本"
   },
+  "flowfield": {
+    "year": 1981,
+    "title": "Determining optical flow",
+    "url": "https://doi.org/10.1016/0004-3702(81)90024-2",
+    "kind": "论文"
+  },
   "fm": {
     "year": 2022,
     "title": "Flow Matching for Generative Modeling",
@@ -1571,6 +2045,12 @@
     "url": "https://arxiv.org/abs/1708.02002",
     "kind": "预印本"
   },
+  "force": {
+    "year": 1981,
+    "title": "Hybrid Position/Force Control of Manipulators",
+    "url": "https://doi.org/10.1115/1.3139652",
+    "kind": "论文"
+  },
   "forest": {
     "year": 2001,
     "title": "Random Forests",
@@ -1587,6 +2067,18 @@
     "year": 2021,
     "title": "On the Opportunities and Risks of Foundation Models",
     "url": "https://arxiv.org/abs/2108.07258",
+    "kind": "预印本"
+  },
+  "foundationearly": {
+    "year": 1959,
+    "title": "Programs with Common Sense",
+    "url": "https://www-formal.stanford.edu/jmc/mcc59.html",
+    "kind": "论文"
+  },
+  "fourcast": {
+    "year": 2022,
+    "title": "FourCastNet: A Global Data-driven High-resolution Weather Model using Adaptive Fourier Neural Operators",
+    "url": "https://arxiv.org/abs/2202.11214",
     "kind": "预印本"
   },
   "fp8": {
@@ -1649,6 +2141,12 @@
     "url": "https://arxiv.org/abs/1606.03476",
     "kind": "预印本"
   },
+  "gametheory": {
+    "year": 2009,
+    "title": "Multiagent Systems: Algorithmic, Game-Theoretic, and Logical Foundations",
+    "url": "https://www.masfoundations.org/",
+    "kind": "教材"
+  },
   "gan": {
     "year": 2014,
     "title": "Generative Adversarial Networks",
@@ -1684,6 +2182,12 @@
     "title": "Measuring the performance of our models on real-world tasks",
     "url": "https://openai.com/index/gdpval/",
     "kind": "基准"
+  },
+  "gelsight": {
+    "year": 2017,
+    "title": "GelSight: High-Resolution Robot Tactile Sensors for Estimating Geometry and Force",
+    "url": "https://doi.org/10.3390/s17122762",
+    "kind": "论文"
   },
   "gelu": {
     "year": 2016,
@@ -1793,10 +2297,22 @@
     "url": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-unquantized",
     "kind": "模型卡"
   },
+  "genalgorithm": {
+    "year": 1994,
+    "title": "A genetic algorithm tutorial",
+    "url": "https://doi.org/10.1007/BF00175354",
+    "kind": "论文"
+  },
   "gencast": {
     "year": 2025,
     "title": "Probabilistic weather forecasting with machine learning",
     "url": "https://doi.org/10.1038/s41586-024-08252-9",
+    "kind": "论文"
+  },
+  "gender": {
+    "year": 2018,
+    "title": "Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification",
+    "url": "https://proceedings.mlr.press/v81/buolamwini18a.html",
     "kind": "论文"
   },
   "generation": {
@@ -1823,6 +2339,12 @@
     "url": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/",
     "kind": "官方说明"
   },
+  "genreview": {
+    "year": 1992,
+    "title": "Adaptation in Natural and Artificial Systems",
+    "url": "https://doi.org/10.7551/mitpress/1090.001.0001",
+    "kind": "教材"
+  },
   "geom": {
     "year": 2024,
     "title": "Solving olympiad geometry without human demonstrations",
@@ -1845,6 +2367,12 @@
     "year": 2023,
     "title": "Gated Linear Attention Transformers with Hardware-Efficient Training",
     "url": "https://arxiv.org/abs/2312.06635",
+    "kind": "预印本"
+  },
+  "glip": {
+    "year": 2021,
+    "title": "Grounded Language-Image Pre-training",
+    "url": "https://arxiv.org/abs/2112.03857",
     "kind": "预印本"
   },
   "glm0": {
@@ -1925,6 +2453,18 @@
     "url": "https://gaussianprocess.org/gpml/chapters/",
     "kind": "教材"
   },
+  "gps1959": {
+    "kind": "会议论文",
+    "title": "Report on a General Problem-Solving Program · Newell, Shaw & Simon",
+    "url": "https://openalex.org/W145832685",
+    "year": 1959
+  },
+  "gpschapter": {
+    "kind": "书中章节",
+    "title": "GPS: The General Problem Solver",
+    "url": "https://doi.org/10.1016/b978-0-08-057115-7.50004-2",
+    "year": 1992
+  },
   "gpt2": {
     "year": 2019,
     "title": "Better language models and their implications",
@@ -1985,6 +2525,12 @@
     "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
     "kind": "技术报告"
   },
+  "gptprogrammer": {
+    "year": "",
+    "title": "John R. Koza · Genetic Programming",
+    "url": "https://www.genetic-programming.com/johnkoza.html",
+    "kind": "官方说明"
+  },
   "gptq": {
     "year": 2022,
     "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
@@ -2015,11 +2561,23 @@
     "url": "https://arxiv.org/abs/1211.5063",
     "kind": "预印本"
   },
+  "graphplan": {
+    "year": 1997,
+    "title": "Fast planning through planning graph analysis",
+    "url": "https://doi.org/10.1016/S0004-3702(96)00047-1",
+    "kind": "论文"
+  },
   "graphrag": {
     "year": 2024,
     "title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
     "url": "https://arxiv.org/abs/2404.16130",
     "kind": "预印本"
+  },
+  "graphslam": {
+    "year": 2006,
+    "title": "The Graph SLAM Algorithm with Applications to Large-Scale Mapping of Urban Structures",
+    "url": "https://doi.org/10.1177/0278364906065387",
+    "kind": "论文"
   },
   "grdoc": {
     "year": "",
@@ -2050,6 +2608,12 @@
     "title": "Open Release of Grok-1 · SpaceX Super Intelligence",
     "url": "https://x.ai/news/grok-os",
     "kind": "官方说明"
+  },
+  "grounddino": {
+    "year": 2023,
+    "title": "Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection",
+    "url": "https://arxiv.org/abs/2303.05499",
+    "kind": "预印本"
   },
   "groupprivacy": {
     "year": 2025,
@@ -2093,6 +2657,12 @@
     "url": "https://deepmind.google/blog/introducing-computer-use-in-gemini-3-5-flash/",
     "kind": "官方说明"
   },
+  "habitat": {
+    "year": 2019,
+    "title": "Habitat: A Platform for Embodied AI Research",
+    "url": "https://arxiv.org/abs/1904.01201",
+    "kind": "预印本"
+  },
   "halluc": {
     "year": 2025,
     "title": "Why Language Models Hallucinate",
@@ -2105,11 +2675,29 @@
     "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
     "kind": "研究"
   },
+  "hci": {
+    "year": 2019,
+    "title": "Guidelines for Human-AI Interaction",
+    "url": "https://doi.org/10.1145/3290605.3300233",
+    "kind": "论文"
+  },
+  "hci2": {
+    "year": 2021,
+    "title": "To Trust or to Think",
+    "url": "https://doi.org/10.1145/3449287",
+    "kind": "论文"
+  },
   "hebb": {
     "year": 1949,
     "title": "The Organization of Behavior · Hebb (1949, reprint)",
     "url": "https://doi.org/10.4324/9781410612403",
     "kind": "著作"
+  },
+  "hebb2": {
+    "year": 2019,
+    "title": "Cybernetics or Control and Communication in the Animal and the Machine",
+    "url": "https://doi.org/10.7551/mitpress/11810.001.0001",
+    "kind": "教材"
   },
   "helm": {
     "year": 2022,
@@ -2122,6 +2710,12 @@
     "title": "Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback",
     "url": "https://arxiv.org/abs/2204.05862",
     "kind": "预印本"
+  },
+  "heuristic": {
+    "year": 1970,
+    "title": "Heuristic search viewed as path finding in a graph",
+    "url": "https://doi.org/10.1016/0004-3702(70)90007-X",
+    "kind": "论文"
   },
   "hindsight": {
     "year": 2017,
@@ -2153,10 +2747,46 @@
     "url": "https://arxiv.org/abs/1603.09320",
     "kind": "预印本"
   },
+  "hog": {
+    "year": 2005,
+    "title": "Histograms of Oriented Gradients for Human Detection",
+    "url": "https://doi.org/10.1109/CVPR.2005.177",
+    "kind": "论文"
+  },
+  "holland": {
+    "year": 1992,
+    "title": "Genetic Algorithms",
+    "url": "https://doi.org/10.1038/scientificamerican0792-66",
+    "kind": "论文"
+  },
+  "holland75": {
+    "kind": "初版书目",
+    "title": "Adaptation in Natural and Artificial Systems · University of Michigan Press",
+    "url": "https://openlibrary.org/books/OL5070129M",
+    "year": 1975
+  },
+  "hollandearly": {
+    "kind": "论文",
+    "title": "Outline for a Logical Theory of Adaptive Systems",
+    "url": "https://doi.org/10.1145/321127.321128",
+    "year": 1962
+  },
   "hopfield": {
     "year": 1982,
     "title": "Neural networks and physical systems with emergent collective computational abilities.",
     "url": "https://doi.org/10.1073/pnas.79.8.2554",
+    "kind": "论文"
+  },
+  "horn": {
+    "year": 1951,
+    "title": "On sentences which are true of direct unions of algebras",
+    "url": "https://doi.org/10.2307/2268661",
+    "kind": "论文"
+  },
+  "hough": {
+    "year": 1972,
+    "title": "Use of the Hough transformation to detect lines and curves in pictures",
+    "url": "https://doi.org/10.1145/361237.361242",
     "kind": "论文"
   },
   "huber": {
@@ -2195,6 +2825,12 @@
     "url": "https://huggingface.co/tencent/Hy3-preview",
     "kind": "模型卡"
   },
+  "i3d": {
+    "year": 2017,
+    "title": "Quo Vadis, Action Recognition? A New Model and the Kinetics Dataset",
+    "url": "https://arxiv.org/abs/1705.07750",
+    "kind": "预印本"
+  },
   "ica": {
     "year": "",
     "title": "scikit-learn · Manifold learning",
@@ -2206,6 +2842,12 @@
     "title": "What learning algorithm is in-context learning? Investigations with linear models",
     "url": "https://arxiv.org/abs/2211.15661",
     "kind": "预印本"
+  },
+  "icp": {
+    "year": 1992,
+    "title": "A method for registration of 3-D shapes",
+    "url": "https://doi.org/10.1109/34.121791",
+    "kind": "论文"
   },
   "idt": {
     "year": 1986,
@@ -2230,6 +2872,18 @@
     "title": "Introducing Images 2.6",
     "url": "https://openai.com/index/introducing-images-2-6/",
     "kind": "官方说明"
+  },
+  "impedance": {
+    "year": 1985,
+    "title": "Impedance Control: An Approach to Manipulation: Part III—Applications",
+    "url": "https://doi.org/10.1115/1.3140701",
+    "kind": "论文"
+  },
+  "implicit": {
+    "year": 2019,
+    "title": "DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation",
+    "url": "https://arxiv.org/abs/1901.05103",
+    "kind": "预印本"
   },
   "incontext": {
     "year": 2022,
@@ -2267,11 +2921,23 @@
     "url": "https://arxiv.org/abs/2203.02155",
     "kind": "预印本"
   },
+  "instructpix": {
+    "year": 2022,
+    "title": "InstructPix2Pix: Learning to Follow Image Editing Instructions",
+    "url": "https://arxiv.org/abs/2211.09800",
+    "kind": "预印本"
+  },
   "int8": {
     "year": 2022,
     "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
     "url": "https://arxiv.org/abs/2208.07339",
     "kind": "预印本"
+  },
+  "intelligence": {
+    "year": 1960,
+    "title": "Man-Computer Symbiosis",
+    "url": "https://doi.org/10.1109/THFE2.1960.4503259",
+    "kind": "论文"
   },
   "inter": {
     "year": "",
@@ -2290,6 +2956,12 @@
     "title": "Algorithms for Inverse Reinforcement Learning",
     "url": "https://ai.stanford.edu/~ang/papers/icml00-irl.pdf",
     "kind": "论文"
+  },
+  "ipadapter": {
+    "year": 2023,
+    "title": "IP-Adapter: Text Compatible Image Prompt Adapter for Text-to-Image Diffusion Models",
+    "url": "https://arxiv.org/abs/2308.06721",
+    "kind": "预印本"
   },
   "ipo": {
     "year": 2023,
@@ -2339,6 +3011,12 @@
     "url": "https://arxiv.org/abs/2301.08243",
     "kind": "预印本"
   },
+  "judea": {
+    "year": 2009,
+    "title": "Causality",
+    "url": "https://doi.org/10.1017/CBO9780511803161",
+    "kind": "教材"
+  },
   "judge": {
     "year": 2023,
     "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
@@ -2356,6 +3034,12 @@
     "title": "Justice or Prejudice? Quantifying Biases in LLM-as-a-Judge",
     "url": "https://arxiv.org/abs/2410.02736",
     "kind": "预印本"
+  },
+  "judging": {
+    "year": 2021,
+    "title": "Advancing mathematics by guiding human intuition with AI",
+    "url": "https://doi.org/10.1038/s41586-021-04086-x",
+    "kind": "论文"
   },
   "k2": {
     "year": 2025,
@@ -2380,6 +3064,24 @@
     "title": "Kimi K3.2 Flash · Cost-Efficient and Fast AI",
     "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
     "kind": "技术报告"
+  },
+  "kalman": {
+    "year": 1960,
+    "title": "A New Approach to Linear Filtering and Prediction Problems",
+    "url": "https://doi.org/10.1115/1.3662552",
+    "kind": "论文"
+  },
+  "kepler": {
+    "year": 2017,
+    "title": "Identifying Exoplanets with Deep Learning: A Five Planet Resonant Chain around Kepler-80 and an Eighth Planet around Kepler-90",
+    "url": "https://arxiv.org/abs/1712.05044",
+    "kind": "预印本"
+  },
+  "kg": {
+    "year": 2022,
+    "title": "Knowledge Graphs",
+    "url": "https://doi.org/10.1145/3447772",
+    "kind": "论文"
   },
   "kivi": {
     "year": 2024,
@@ -2447,6 +3149,12 @@
     "url": "https://doi.org/10.1111/j.2517-6161.1996.tb02080.x",
     "kind": "论文"
   },
+  "lavalle": {
+    "year": 2006,
+    "title": "Planning Algorithms · Steven M. LaValle",
+    "url": "https://lavalle.pl/planning/",
+    "kind": "教材"
+  },
   "lcb": {
     "year": 2024,
     "title": "LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code",
@@ -2477,6 +3185,12 @@
     "url": "https://lean-lang.org/theorem_proving_in_lean4/",
     "kind": "教材"
   },
+  "lean4": {
+    "year": 2021,
+    "title": "The Lean 4 Theorem Prover and Programming Language",
+    "url": "https://doi.org/10.1007/978-3-030-79876-5_37",
+    "kind": "论文"
+  },
   "least": {
     "year": 2022,
     "title": "Least-to-Most Prompting Enables Complex Reasoning in Large Language Models",
@@ -2499,6 +3213,12 @@
     "year": 2017,
     "title": "LightGBM: A Highly Efficient Gradient Boosting Decision Tree",
     "url": "https://papers.nips.cc/paper/6907-lightgbm-a-highly-efficient-gradient-boosting-decision-tree",
+    "kind": "论文"
+  },
+  "libratus": {
+    "year": 2018,
+    "title": "Superhuman AI for heads-up no-limit poker: Libratus beats top professionals",
+    "url": "https://doi.org/10.1126/science.aao1733",
     "kind": "论文"
   },
   "licences": {
@@ -2530,6 +3250,12 @@
     "title": "scikit-learn · Generalized Linear Models",
     "url": "https://scikit-learn.org/stable/modules/linear_model.html",
     "kind": "文档"
+  },
+  "lisp": {
+    "year": 1960,
+    "title": "Recursive functions of symbolic expressions and their computation by machine, Part I",
+    "url": "https://doi.org/10.1145/367177.367199",
+    "kind": "论文"
   },
   "livebench": {
     "year": 2024,
@@ -2603,6 +3329,12 @@
     "url": "https://arxiv.org/abs/2408.15664",
     "kind": "预印本"
   },
+  "logicmachine": {
+    "year": 1956,
+    "title": "The logic theory machine--A complex information processing system",
+    "url": "https://doi.org/10.1109/TIT.1956.1056797",
+    "kind": "论文"
+  },
   "logit": {
     "year": 2020,
     "title": "Interpreting GPT · The Logit Lens",
@@ -2645,6 +3377,12 @@
     "url": "https://arxiv.org/abs/1803.03635",
     "kind": "预印本"
   },
+  "lpips": {
+    "year": 2018,
+    "title": "The Unreasonable Effectiveness of Deep Features as a Perceptual Metric",
+    "url": "https://arxiv.org/abs/1801.03924",
+    "kind": "预印本"
+  },
   "lsa": {
     "year": 1990,
     "title": "Indexing by latent semantic analysis",
@@ -2657,10 +3395,22 @@
     "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
     "kind": "论文"
   },
+  "lyapunov": {
+    "year": 1992,
+    "title": "The general problem of the stability of motion",
+    "url": "https://doi.org/10.1080/00207179208934253",
+    "kind": "论文"
+  },
   "mae": {
     "year": 2021,
     "title": "Masked Autoencoders Are Scalable Vision Learners",
     "url": "https://arxiv.org/abs/2111.06377",
+    "kind": "预印本"
+  },
+  "makeavideo": {
+    "year": 2022,
+    "title": "Make-A-Video: Text-to-Video Generation without Text-Video Data",
+    "url": "https://arxiv.org/abs/2209.14792",
     "kind": "预印本"
   },
   "mamba": {
@@ -2681,16 +3431,40 @@
     "url": "https://arxiv.org/abs/1703.03400",
     "kind": "预印本"
   },
+  "mapelites": {
+    "year": 2015,
+    "title": "Illuminating search spaces by mapping elites",
+    "url": "https://arxiv.org/abs/1504.04909",
+    "kind": "预印本"
+  },
   "marl": {
     "year": 2017,
     "title": "Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments",
     "url": "https://arxiv.org/abs/1706.02275",
     "kind": "预印本"
   },
+  "marr": {
+    "year": 1980,
+    "title": "Theory of edge detection",
+    "url": "https://doi.org/10.1098/rspb.1980.0020",
+    "kind": "论文"
+  },
   "maskedsd": {
     "year": 2024,
     "title": "Simple and Effective Masked Diffusion Language Models",
     "url": "https://arxiv.org/abs/2406.07524",
+    "kind": "预印本"
+  },
+  "maskrcnn": {
+    "year": 2017,
+    "title": "Mask R-CNN",
+    "url": "https://arxiv.org/abs/1703.06870",
+    "kind": "预印本"
+  },
+  "mathlib": {
+    "year": 2019,
+    "title": "The Lean mathematical library",
+    "url": "https://arxiv.org/abs/1910.09336",
     "kind": "预印本"
   },
   "mathshep": {
@@ -2704,6 +3478,24 @@
     "title": "Mathematics for Machine Learning",
     "url": "https://mml-book.github.io/",
     "kind": "教材"
+  },
+  "mbpo": {
+    "year": 2019,
+    "title": "When to Trust Your Model: Model-Based Policy Optimization",
+    "url": "https://arxiv.org/abs/1906.08253",
+    "kind": "预印本"
+  },
+  "mcbench": {
+    "year": 2022,
+    "title": "Winoground: Probing Vision and Language Models for Visio-Linguistic Compositionality",
+    "url": "https://arxiv.org/abs/2204.03162",
+    "kind": "预印本"
+  },
+  "mcmc": {
+    "year": 1953,
+    "title": "Equation of State Calculations by Fast Computing Machines",
+    "url": "https://doi.org/10.1063/1.1699114",
+    "kind": "论文"
   },
   "mcp": {
     "year": 2024,
@@ -2789,10 +3581,22 @@
     "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html",
     "kind": "文档"
   },
+  "mfcc": {
+    "year": 1980,
+    "title": "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences",
+    "url": "https://doi.org/10.1109/TASSP.1980.1163420",
+    "kind": "论文"
+  },
   "mhc": {
     "year": 2025,
     "title": "mHC: Manifold-Constrained Hyper-Connections",
     "url": "https://arxiv.org/abs/2512.24880",
+    "kind": "预印本"
+  },
+  "minif2f": {
+    "year": 2021,
+    "title": "MiniF2F: a cross-system benchmark for formal Olympiad-level mathematics",
+    "url": "https://arxiv.org/abs/2109.00110",
     "kind": "预印本"
   },
   "minimax1": {
@@ -2818,6 +3622,12 @@
     "title": "Turning Up the Heat: Min-p Sampling for Creative and Coherent LLM Outputs",
     "url": "https://arxiv.org/abs/2407.01082",
     "kind": "预印本"
+  },
+  "minsky": {
+    "year": 1974,
+    "title": "A Framework for Representing Knowledge · MIT-AI Memo 306",
+    "url": "https://courses.media.mit.edu/2004spring/mas966/Minsky%201974%20Framework%20for%20knowledge.pdf",
+    "kind": "论文"
   },
   "mistral": {
     "year": 2023,
@@ -2848,6 +3658,12 @@
     "title": "Mixed Precision Training",
     "url": "https://arxiv.org/abs/1710.03740",
     "kind": "预印本"
+  },
+  "mixedhci": {
+    "year": 1999,
+    "title": "Principles of mixed-initiative user interfaces",
+    "url": "https://doi.org/10.1145/302979.303030",
+    "kind": "论文"
   },
   "mixquant": {
     "year": "",
@@ -2915,6 +3731,12 @@
     "url": "https://huggingface.co/docs/hub/model-cards",
     "kind": "文档"
   },
+  "modrobot": {
+    "year": 2017,
+    "title": "Modern Robotics: Mechanics, Planning, and Control",
+    "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/",
+    "kind": "教材"
+  },
   "moe": {
     "year": 2017,
     "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
@@ -2939,11 +3761,23 @@
     "url": "https://www.anthropic.com/research/mapping-mind-language-model",
     "kind": "研究"
   },
+  "moses": {
+    "year": 2007,
+    "title": "Moses: Open Source Toolkit for Statistical Machine Translation",
+    "url": "https://aclanthology.org/P07-2045/",
+    "kind": "论文"
+  },
   "moshi": {
     "year": 2024,
     "title": "Moshi: a speech-text foundation model for real-time dialogue",
     "url": "https://arxiv.org/abs/2410.00037",
     "kind": "预印本"
+  },
+  "mpc": {
+    "year": 2000,
+    "title": "Constrained model predictive control: Stability and optimality",
+    "url": "https://doi.org/10.1016/S0005-1098(99)00214-9",
+    "kind": "论文"
   },
   "mpipe": {
     "year": 2021,
@@ -2963,10 +3797,22 @@
     "url": "https://arxiv.org/abs/2010.11934",
     "kind": "预印本"
   },
+  "mujwarp": {
+    "year": 2021,
+    "title": "Isaac Gym: High Performance GPU-Based Physics Simulation For Robot Learning",
+    "url": "https://arxiv.org/abs/2108.10470",
+    "kind": "预印本"
+  },
   "multi": {
     "year": 2024,
     "title": "Better & Faster Large Language Models via Multi-token Prediction",
     "url": "https://arxiv.org/abs/2404.19737",
+    "kind": "预印本"
+  },
+  "multidb": {
+    "year": 2017,
+    "title": "Multimodal Machine Learning: A Survey and Taxonomy",
+    "url": "https://arxiv.org/abs/1705.09406",
     "kind": "预印本"
   },
   "muon": {
@@ -2993,17 +3839,47 @@
     "url": "https://arxiv.org/abs/1911.08265",
     "kind": "预印本"
   },
+  "mvg": {
+    "year": 2004,
+    "title": "Multiple View Geometry in Computer Vision",
+    "url": "https://doi.org/10.1017/CBO9780511811685",
+    "kind": "教材"
+  },
+  "mycin": {
+    "year": 1975,
+    "title": "A model of inexact reasoning in medicine",
+    "url": "https://doi.org/10.1016/0025-5564(75)90047-4",
+    "kind": "论文"
+  },
   "nano3": {
     "year": 2026,
     "title": "Introducing Nano Banana 3",
     "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
     "kind": "官方说明"
   },
+  "nash": {
+    "year": 1950,
+    "title": "Equilibrium Points in n-Person Games",
+    "url": "https://doi.org/10.1073/pnas.36.1.48",
+    "kind": "论文"
+  },
+  "nash2": {
+    "year": 1951,
+    "title": "Non-Cooperative Games",
+    "url": "https://doi.org/10.2307/1969529",
+    "kind": "论文"
+  },
   "nccl": {
     "year": "",
     "title": "NCCL · Collective Operations",
     "url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html",
     "kind": "文档"
+  },
+  "neat": {
+    "year": 2002,
+    "title": "Evolving Neural Networks through Augmenting Topologies",
+    "url": "https://doi.org/10.1162/106365602320169811",
+    "kind": "论文"
   },
   "nemnano": {
     "year": 2025,
@@ -3027,6 +3903,18 @@
     "year": 2021,
     "title": "SoundStream: An End-to-End Neural Audio Codec",
     "url": "https://arxiv.org/abs/2107.03312",
+    "kind": "预印本"
+  },
+  "neuralgcm": {
+    "year": 2024,
+    "title": "Neural general circulation models for weather and climate",
+    "url": "https://doi.org/10.1038/s41586-024-07744-y",
+    "kind": "论文"
+  },
+  "neuralstyle": {
+    "year": 2015,
+    "title": "A Neural Algorithm of Artistic Style",
+    "url": "https://arxiv.org/abs/1508.06576",
     "kind": "预印本"
   },
   "newgym": {
@@ -3053,6 +3941,12 @@
     "url": "https://www.anthropic.com/research/natural-language-autoencoders",
     "kind": "研究"
   },
+  "nli": {
+    "year": 2015,
+    "title": "A large annotated corpus for learning natural language inference",
+    "url": "https://aclanthology.org/D15-1075/",
+    "kind": "论文"
+  },
   "nllb": {
     "year": 2022,
     "title": "No Language Left Behind: Scaling Human-Centered Machine Translation",
@@ -3075,6 +3969,18 @@
     "year": 2015,
     "title": "Deep learning",
     "url": "https://doi.org/10.1038/nature14539",
+    "kind": "论文"
+  },
+  "noisy": {
+    "year": 2009,
+    "title": "Distilling Free-Form Natural Laws from Experimental Data",
+    "url": "https://doi.org/10.1126/science.1165893",
+    "kind": "论文"
+  },
+  "numeric": {
+    "year": 1950,
+    "title": "Numerical Integration of the Barotropic Vorticity Equation",
+    "url": "https://doi.org/10.1111/j.2153-3490.1950.tb00336.x",
     "kind": "论文"
   },
   "nyphys": {
@@ -3130,6 +4036,12 @@
     "title": "Better prompt caching for GPT-6",
     "url": "https://openai.com/index/better-prompt-caching-for-gpt-6/",
     "kind": "技术说明"
+  },
+  "occupancy": {
+    "year": 1989,
+    "title": "Using occupancy grids for mobile robot perception and navigation",
+    "url": "https://doi.org/10.1109/2.30720",
+    "kind": "论文"
   },
   "ocr": {
     "year": 2025,
@@ -3233,6 +4145,24 @@
     "url": "https://www.anthropic.com/news/claude-4",
     "kind": "官方说明"
   },
+  "orbit": {
+    "year": 2011,
+    "title": "ORB: An efficient alternative to SIFT or SURF",
+    "url": "https://doi.org/10.1109/ICCV.2011.6126544",
+    "kind": "论文"
+  },
+  "orbslam": {
+    "year": 2015,
+    "title": "ORB-SLAM: a Versatile and Accurate Monocular SLAM System",
+    "url": "https://arxiv.org/abs/1502.00956",
+    "kind": "预印本"
+  },
+  "orbslam3": {
+    "year": 2020,
+    "title": "ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial and Multi-Map SLAM",
+    "url": "https://arxiv.org/abs/2007.11898",
+    "kind": "预印本"
+  },
   "orc": {
     "year": 2022,
     "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models",
@@ -3287,6 +4217,18 @@
     "url": "https://doi.org/10.1073/pnas.1903070116",
     "kind": "论文"
   },
+  "owl2": {
+    "year": 2012,
+    "title": "OWL 2 Web Ontology Language Primer (Second Edition)",
+    "url": "https://www.w3.org/TR/owl2-primer/",
+    "kind": "规范"
+  },
+  "owlvit": {
+    "year": 2022,
+    "title": "Simple Open-Vocabulary Object Detection with Vision Transformers",
+    "url": "https://arxiv.org/abs/2205.06230",
+    "kind": "预印本"
+  },
   "packing": {
     "year": 2021,
     "title": "Efficient Sequence Packing without Cross-contamination: Accelerating Large Language Models without Impacting Performance",
@@ -3323,6 +4265,12 @@
     "url": "https://arxiv.org/abs/2310.02207",
     "kind": "预印本"
   },
+  "particle": {
+    "year": 1993,
+    "title": "Novel approach to nonlinear/non-Gaussian Bayesian state estimation",
+    "url": "https://doi.org/10.1049/ip-f-2.1993.0015",
+    "kind": "论文"
+  },
   "pass": {
     "year": 2025,
     "title": "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?",
@@ -3334,6 +4282,12 @@
     "title": "Towards Best Practices of Activation Patching in Language Models: Metrics and Methods",
     "url": "https://arxiv.org/abs/2309.16042",
     "kind": "预印本"
+  },
+  "patchmatch": {
+    "year": 2009,
+    "title": "PatchMatch",
+    "url": "https://doi.org/10.1145/1531326.1531330",
+    "kind": "论文"
   },
   "pca": {
     "year": 1901,
@@ -3353,11 +4307,29 @@
     "url": "https://arxiv.org/abs/2401.09670",
     "kind": "预印本"
   },
+  "pddl": {
+    "year": "",
+    "title": "Planning.wiki · Planning Domain Definition Language",
+    "url": "https://planning.wiki/ref/pddl",
+    "kind": "文档"
+  },
+  "pddl2": {
+    "year": 2003,
+    "title": "PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains",
+    "url": "https://doi.org/10.1613/jair.1129",
+    "kind": "论文"
+  },
   "peft": {
     "year": "",
     "title": "Hugging Face · PEFT",
     "url": "https://huggingface.co/docs/peft/index",
     "kind": "文档"
+  },
+  "penn": {
+    "year": 1993,
+    "title": "Building a Large Annotated Corpus of English: The Penn Treebank",
+    "url": "https://aclanthology.org/J93-2004/",
+    "kind": "论文"
   },
   "perc": {
     "year": 1958,
@@ -3365,11 +4337,23 @@
     "url": "https://doi.org/10.1037/h0042519",
     "kind": "论文"
   },
+  "perceiver": {
+    "year": 2021,
+    "title": "Perceiver: General Perception with Iterative Attention",
+    "url": "https://arxiv.org/abs/2103.03206",
+    "kind": "预印本"
+  },
   "persona": {
     "year": 2025,
     "title": "Persona vectors: Controlling character traits · Anthropic",
     "url": "https://www.anthropic.com/research/persona-vectors",
     "kind": "研究"
+  },
+  "pets": {
+    "year": 2018,
+    "title": "Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models",
+    "url": "https://arxiv.org/abs/1805.12114",
+    "kind": "预印本"
   },
   "phi": {
     "year": 2023,
@@ -3389,11 +4373,29 @@
     "url": "https://arxiv.org/abs/2412.08905",
     "kind": "预印本"
   },
+  "phrasemt": {
+    "year": 2003,
+    "title": "Statistical Phrase-Based Translation",
+    "url": "https://aclanthology.org/N03-1017/",
+    "kind": "论文"
+  },
+  "physicsbench": {
+    "year": 2024,
+    "title": "VideoPhy: Evaluating Physical Commonsense for Video Generation",
+    "url": "https://arxiv.org/abs/2406.03520",
+    "kind": "预印本"
+  },
   "pi": {
     "year": 2023,
     "title": "Extending Context Window of Large Language Models via Positional Interpolation",
     "url": "https://arxiv.org/abs/2306.15595",
     "kind": "预印本"
+  },
+  "pid": {
+    "year": 1942,
+    "title": "Optimum Settings for Automatic Controllers",
+    "url": "https://doi.org/10.1115/1.4019264",
+    "kind": "论文"
   },
   "pihalf": {
     "year": 2025,
@@ -3419,17 +4421,53 @@
     "url": "https://arxiv.org/abs/1811.06965",
     "kind": "预印本"
   },
+  "pix2pix": {
+    "year": 2016,
+    "title": "Image-to-Image Translation with Conditional Adversarial Networks",
+    "url": "https://arxiv.org/abs/1611.07004",
+    "kind": "预印本"
+  },
   "pizero": {
     "year": 2024,
     "title": "π0: A Vision-Language-Action Flow Model for General Robot Control",
     "url": "https://arxiv.org/abs/2410.24164",
     "kind": "预印本"
   },
+  "plannet": {
+    "year": 2018,
+    "title": "Learning Latent Dynamics for Planning from Pixels",
+    "url": "https://arxiv.org/abs/1811.04551",
+    "kind": "预印本"
+  },
+  "pluribus": {
+    "year": 2019,
+    "title": "Superhuman AI for multiplayer poker",
+    "url": "https://doi.org/10.1126/science.aay2400",
+    "kind": "论文"
+  },
   "pmiword": {
     "year": 1990,
     "title": "Word Association Norms, Mutual Information, and Lexicography",
     "url": "https://aclanthology.org/J90-1003/",
     "kind": "论文"
+  },
+  "poet": {
+    "year": 2019,
+    "title": "Paired Open-Ended Trailblazer (POET): Endlessly Generating Increasingly Complex and Diverse Learning Environments and Their Solutions",
+    "url": "https://arxiv.org/abs/1901.01753",
+    "kind": "预印本"
+  },
+  "pointnav": {
+    "year": 2016,
+    "title": "Learning to Navigate in Complex Environments",
+    "url": "https://arxiv.org/abs/1611.03673",
+    "kind": "预印本"
+  },
+  "pointnet": {
+    "year": 2016,
+    "title": "PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation",
+    "url": "https://arxiv.org/abs/1612.00593",
+    "kind": "预印本"
   },
   "policy": {
     "year": 1992,
@@ -3443,11 +4481,23 @@
     "url": "https://arxiv.org/abs/2503.23829",
     "kind": "预印本"
   },
+  "policyrl": {
+    "year": 2017,
+    "title": "Evolution Strategies as a Scalable Alternative to Reinforcement Learning",
+    "url": "https://arxiv.org/abs/1703.03864",
+    "kind": "预印本"
+  },
   "pomdp": {
     "year": 1998,
     "title": "Planning and acting in partially observable stochastic domains",
     "url": "https://doi.org/10.1016/S0004-3702(98)00023-X",
     "kind": "论文"
+  },
+  "poole": {
+    "year": 2023,
+    "title": "Artificial Intelligence: Foundations of Computational Agents · 3rd edition",
+    "url": "https://artint.info/3e/html/ArtInt3e.html",
+    "kind": "教材"
   },
   "pops": {
     "year": 1959,
@@ -3509,6 +4559,12 @@
     "url": "https://arxiv.org/abs/1610.01644",
     "kind": "预印本"
   },
+  "prolog": {
+    "year": "",
+    "title": "SWI-Prolog · Getting started",
+    "url": "https://www.swi-prolog.org/pldoc/man?section=quickstart",
+    "kind": "文档"
+  },
   "prompt": {
     "year": 2021,
     "title": "The Power of Scale for Parameter-Efficient Prompt Tuning",
@@ -3519,6 +4575,12 @@
     "year": 2021,
     "title": "Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing",
     "url": "https://arxiv.org/abs/2107.13586",
+    "kind": "预印本"
+  },
+  "promptedit": {
+    "year": 2022,
+    "title": "Prompt-to-Prompt Image Editing with Cross Attention Control",
+    "url": "https://arxiv.org/abs/2208.01626",
     "kind": "预印本"
   },
   "proto": {
@@ -3537,6 +4599,24 @@
     "year": 2025,
     "title": "DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via Reinforcement Learning for Subgoal Decomposition",
     "url": "https://arxiv.org/abs/2504.21801",
+    "kind": "预印本"
+  },
+  "pscore": {
+    "year": 1983,
+    "title": "The central role of the propensity score in observational studies for causal effects",
+    "url": "https://doi.org/10.1093/biomet/70.1.41",
+    "kind": "论文"
+  },
+  "pso": {
+    "year": 1995,
+    "title": "Particle swarm optimization",
+    "url": "https://doi.org/10.1109/ICNN.1995.488968",
+    "kind": "论文"
+  },
+  "pysr": {
+    "year": 2023,
+    "title": "Interpretable Machine Learning for Science with PySR and SymbolicRegression.jl",
+    "url": "https://arxiv.org/abs/2305.01582",
     "kind": "预印本"
   },
   "pythia": {
@@ -3611,6 +4691,12 @@
     "url": "https://pytorch.org/blog/quantization-aware-training/",
     "kind": "工程"
   },
+  "quillian2": {
+    "year": 1967,
+    "title": "Word concepts: A theory and simulation of some basic semantic capabilities",
+    "url": "https://doi.org/10.1002/bs.3830120511",
+    "kind": "论文"
+  },
   "qvl": {
     "year": 2023,
     "title": "Qwen-VL: A Versatile Vision-Language Model for Understanding, Localization, Text Reading, and Beyond",
@@ -3677,6 +4763,12 @@
     "url": "https://doi.org/10.1038/s41586-025-09422-z",
     "kind": "论文"
   },
+  "raft": {
+    "year": 2020,
+    "title": "RAFT: Recurrent All-Pairs Field Transforms for Optical Flow",
+    "url": "https://arxiv.org/abs/2003.12039",
+    "kind": "预印本"
+  },
   "rag": {
     "year": 2020,
     "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
@@ -3695,17 +4787,41 @@
     "url": "https://arxiv.org/abs/1710.02298",
     "kind": "预印本"
   },
+  "ramanujan": {
+    "year": 2021,
+    "title": "Generating conjectures on fundamental constants with the Ramanujan Machine",
+    "url": "https://doi.org/10.1038/s41586-021-03229-4",
+    "kind": "论文"
+  },
   "randsearch": {
     "year": 2012,
     "title": "Random Search for Hyper-Parameter Optimization",
     "url": "https://jmlr.org/papers/v13/bergstra12a.html",
     "kind": "论文"
   },
+  "ransac": {
+    "year": 1981,
+    "title": "Random sample consensus",
+    "url": "https://doi.org/10.1145/358669.358692",
+    "kind": "论文"
+  },
+  "rcan": {
+    "year": 2018,
+    "title": "Image Super-Resolution Using Very Deep Residual Channel Attention Networks",
+    "url": "https://arxiv.org/abs/1807.02758",
+    "kind": "预印本"
+  },
   "rcnn": {
     "year": 2013,
     "title": "Rich feature hierarchies for accurate object detection and semantic segmentation",
     "url": "https://arxiv.org/abs/1311.2524",
     "kind": "预印本"
+  },
+  "rdf": {
+    "year": 2014,
+    "title": "RDF 1.1 Concepts and Abstract Syntax",
+    "url": "https://www.w3.org/TR/rdf11-concepts/",
+    "kind": "规范"
   },
   "react": {
     "year": 2022,
@@ -3754,6 +4870,12 @@
     "title": "Deep Residual Learning for Image Recognition",
     "url": "https://arxiv.org/abs/1512.03385",
     "kind": "预印本"
+  },
+  "resol": {
+    "year": 1965,
+    "title": "A Machine-Oriented Logic Based on the Resolution Principle",
+    "url": "https://doi.org/10.1145/321250.321253",
+    "kind": "论文"
   },
   "retro": {
     "year": 2021,
@@ -3893,16 +5015,34 @@
     "url": "https://doi.org/10.1109/78.650093",
     "kind": "论文"
   },
+  "roadmap": {
+    "year": 1996,
+    "title": "Probabilistic roadmaps for path planning in high-dimensional configuration spaces",
+    "url": "https://doi.org/10.1109/70.508439",
+    "kind": "论文"
+  },
   "roberta": {
     "year": 2019,
     "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
     "url": "https://arxiv.org/abs/1907.11692",
     "kind": "预印本"
   },
+  "robotarm": {
+    "year": "",
+    "title": "Robotic Manipulation · MIT",
+    "url": "https://manipulation.mit.edu/",
+    "kind": "教材"
+  },
   "robotplan": {
     "year": 2026,
     "title": "Gemini Robotics ER 2",
     "url": "https://deepmind.google/blog/gemini-robotics-er-2-powering-robotics-with-video-understanding-task-orchestration-and-multi-robot-collaboration/",
+    "kind": "官方说明"
+  },
+  "robotshakey": {
+    "year": 1966,
+    "title": "SRI · Shakey the Robot",
+    "url": "https://www.sri.com/hoi/shakey-the-robot/",
     "kind": "官方说明"
   },
   "roc": {
@@ -3923,6 +5063,12 @@
     "url": "https://arxiv.org/abs/2104.09864",
     "kind": "预印本"
   },
+  "rosenblueth": {
+    "year": 1943,
+    "title": "Behavior, Purpose and Teleology",
+    "url": "https://doi.org/10.1086/286788",
+    "kind": "论文"
+  },
   "rouge": {
     "year": 2004,
     "title": "ROUGE: A Package for Automatic Evaluation of Summaries",
@@ -3940,6 +5086,18 @@
     "title": "Reciprocal rank fusion outperforms condorcet and individual rank learning methods",
     "url": "https://doi.org/10.1145/1571941.1572114",
     "kind": "论文"
+  },
+  "rrt": {
+    "year": 1998,
+    "title": "Rapidly-exploring random trees: A new tool for path planning",
+    "url": "https://lavalle.pl/papers/Lav98c.pdf",
+    "kind": "研究报告"
+  },
+  "rrtstar": {
+    "year": 2010,
+    "title": "Incremental Sampling-based Algorithms for Optimal Motion Planning",
+    "url": "https://arxiv.org/abs/1005.0416",
+    "kind": "预印本"
   },
   "rsft": {
     "year": 2023,
@@ -3970,6 +5128,12 @@
     "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
     "url": "https://arxiv.org/abs/2310.08864",
     "kind": "预印本"
+  },
+  "rubin": {
+    "year": 1974,
+    "title": "Estimating causal effects of treatments in randomized and nonrandomized studies.",
+    "url": "https://doi.org/10.1037/h0037350",
+    "kind": "论文"
   },
   "ruler": {
     "year": 2024,
@@ -4055,6 +5219,18 @@
     "url": "https://arxiv.org/abs/2403.02310",
     "kind": "预印本"
   },
+  "sat": {
+    "year": 1962,
+    "title": "A machine program for theorem-proving",
+    "url": "https://doi.org/10.1145/368273.368557",
+    "kind": "论文"
+  },
+  "saycan": {
+    "year": 2022,
+    "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+    "url": "https://arxiv.org/abs/2204.01691",
+    "kind": "预印本"
+  },
   "sc": {
     "year": 2022,
     "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
@@ -4109,6 +5285,12 @@
     "url": "https://arxiv.org/abs/2308.11596",
     "kind": "预印本"
   },
+  "searchproof": {
+    "year": 2023,
+    "title": "LeanDojo: Theorem Proving with Retrieval-Augmented Language Models",
+    "url": "https://arxiv.org/abs/2306.15626",
+    "kind": "预印本"
+  },
   "searchr1": {
     "year": 2025,
     "title": "Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning",
@@ -4157,6 +5339,12 @@
     "url": "https://doi.org/10.1038/s41586-024-07421-0",
     "kind": "论文"
   },
+  "semrole": {
+    "year": 2002,
+    "title": "Automatic Labeling of Semantic Roles",
+    "url": "https://aclanthology.org/J02-3001/",
+    "kind": "论文"
+  },
   "sent": {
     "year": 2018,
     "title": "SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing",
@@ -4186,6 +5374,18 @@
     "title": "Reducing Activation Recomputation in Large Transformer Models",
     "url": "https://arxiv.org/abs/2205.05198",
     "kind": "预印本"
+  },
+  "servo": {
+    "year": 1996,
+    "title": "A tutorial on visual servo control",
+    "url": "https://doi.org/10.1109/70.538972",
+    "kind": "论文"
+  },
+  "sfm": {
+    "year": 2016,
+    "title": "Structure-from-Motion Revisited",
+    "url": "https://doi.org/10.1109/CVPR.2016.445",
+    "kind": "论文"
   },
   "sftdoc": {
     "year": "",
@@ -4223,11 +5423,23 @@
     "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
     "kind": "论文"
   },
+  "shannonchess": {
+    "year": 1950,
+    "title": "XXII. Programming a computer for playing chess",
+    "url": "https://doi.org/10.1080/14786445008521796",
+    "kind": "论文"
+  },
   "shap": {
     "year": 2017,
     "title": "A Unified Approach to Interpreting Model Predictions",
     "url": "https://arxiv.org/abs/1705.07874",
     "kind": "预印本"
+  },
+  "shapley": {
+    "year": 1953,
+    "title": "17. A Value for n-Person Games",
+    "url": "https://doi.org/10.1515/9781400881970-018",
+    "kind": "论文"
   },
   "sheets": {
     "year": 2018,
@@ -4239,6 +5451,12 @@
     "year": 1972,
     "title": "Understanding natural language",
     "url": "https://doi.org/10.1016/0010-0285(72)90002-3",
+    "kind": "论文"
+  },
+  "sift": {
+    "year": 2004,
+    "title": "Distinctive Image Features from Scale-Invariant Keypoints",
+    "url": "https://doi.org/10.1023/B:VISI.0000029664.99615.94",
     "kind": "论文"
   },
   "siglip": {
@@ -4264,6 +5482,24 @@
     "title": "SimPO: Simple Preference Optimization with a Reference-Free Reward",
     "url": "https://arxiv.org/abs/2405.14734",
     "kind": "预印本"
+  },
+  "simpson": {
+    "year": 1951,
+    "title": "The Interpretation of Interaction in Contingency Tables",
+    "url": "https://doi.org/10.1111/j.2517-6161.1951.tb00088.x",
+    "kind": "论文"
+  },
+  "simulator": {
+    "year": 2012,
+    "title": "MuJoCo: A physics engine for model-based control",
+    "url": "https://doi.org/10.1109/IROS.2012.6386109",
+    "kind": "论文"
+  },
+  "sindy": {
+    "year": 2016,
+    "title": "Discovering governing equations from data by sparse identification of nonlinear dynamical systems",
+    "url": "https://doi.org/10.1073/pnas.1517384113",
+    "kind": "论文"
   },
   "sk": {
     "year": "",
@@ -4379,6 +5615,18 @@
     "url": "https://scikit-learn.org/stable/modules/feature_selection.html",
     "kind": "文档"
   },
+  "slam": {
+    "year": 2006,
+    "title": "Simultaneous localization and mapping: part I",
+    "url": "https://doi.org/10.1109/MRA.2006.1638022",
+    "kind": "论文"
+  },
+  "slowfast": {
+    "year": 2018,
+    "title": "SlowFast Networks for Video Recognition",
+    "url": "https://arxiv.org/abs/1812.03982",
+    "kind": "预印本"
+  },
   "slp": {
     "year": 2026,
     "title": "Speech and Language Processing · 3rd edition draft",
@@ -4403,6 +5651,24 @@
     "url": "https://arxiv.org/abs/2211.10438",
     "kind": "预印本"
   },
+  "smt": {
+    "year": 1993,
+    "title": "The Mathematics of Statistical Machine Translation: Parameter Estimation",
+    "url": "https://aclanthology.org/J93-2003/",
+    "kind": "论文"
+  },
+  "soar": {
+    "year": 1987,
+    "title": "SOAR: An architecture for general intelligence",
+    "url": "https://doi.org/10.1016/0004-3702(87)90050-6",
+    "kind": "论文"
+  },
+  "sociotech": {
+    "year": 2019,
+    "title": "Fairness and Abstraction in Sociotechnical Systems",
+    "url": "https://doi.org/10.1145/3287560.3287598",
+    "kind": "论文"
+  },
   "sol": {
     "year": 2025,
     "title": "Mastering diverse control tasks through world models",
@@ -4421,6 +5687,30 @@
     "url": "https://openai.com/index/video-generation-models-as-world-simulators/",
     "kind": "技术报告"
   },
+  "sort": {
+    "year": 2016,
+    "title": "Simple Online and Realtime Tracking",
+    "url": "https://arxiv.org/abs/1602.00763",
+    "kind": "预印本"
+  },
+  "sparql": {
+    "year": 2013,
+    "title": "SPARQL 1.1 Query Language",
+    "url": "https://www.w3.org/TR/sparql11-query/",
+    "kind": "规范"
+  },
+  "sparsh24": {
+    "year": 2024,
+    "title": "Sparsh: Self-supervised touch representations for vision-based tactile sensing",
+    "url": "https://arxiv.org/abs/2410.24090",
+    "kind": "预印本"
+  },
+  "spatialvla": {
+    "year": 2025,
+    "title": "SpatialVLA: Exploring Spatial Representations for Visual-Language-Action Model",
+    "url": "https://arxiv.org/abs/2501.15830",
+    "kind": "预印本"
+  },
   "spec": {
     "year": 2022,
     "title": "Fast Inference from Transformers via Speculative Decoding",
@@ -4438,6 +5728,12 @@
     "title": "Tacotron: Towards End-to-End Speech Synthesis",
     "url": "https://arxiv.org/abs/1703.10135",
     "kind": "预印本"
+  },
+  "spectra": {
+    "year": 1946,
+    "title": "The Sound Spectrograph",
+    "url": "https://doi.org/10.1121/1.1916342",
+    "kind": "论文"
   },
   "spgpt": {
     "year": 2023,
@@ -4487,6 +5783,12 @@
     "url": "https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.TruncatedSVD.html",
     "kind": "文档"
   },
+  "stanley": {
+    "year": 2006,
+    "title": "Stanley: The robot that won the DARPA Grand Challenge",
+    "url": "https://doi.org/10.1002/rob.20147",
+    "kind": "论文"
+  },
   "star": {
     "year": 2022,
     "title": "STaR: Bootstrapping Reasoning With Reasoning",
@@ -4498,6 +5800,12 @@
     "title": "StarCoder: may the source be with you!",
     "url": "https://arxiv.org/abs/2305.06161",
     "kind": "预印本"
+  },
+  "statefeedback": {
+    "year": 1960,
+    "title": "Control System Analysis and Design Via the “Second Method” of Lyapunov: I—Continuous-Time Systems",
+    "url": "https://doi.org/10.1115/1.3662604",
+    "kind": "论文"
   },
   "steer": {
     "year": 2023,
@@ -4529,11 +5837,29 @@
     "url": "https://arxiv.org/abs/2004.09456",
     "kind": "预印本"
   },
+  "stereo2": {
+    "year": 2002,
+    "title": "A Taxonomy and Evaluation of Dense Two-Frame Stereo Correspondence Algorithms",
+    "url": "https://doi.org/10.1023/A:1014573219977",
+    "kind": "论文"
+  },
   "stream": {
     "year": 2023,
     "title": "Efficient Streaming Language Models with Attention Sinks",
     "url": "https://arxiv.org/abs/2309.17453",
     "kind": "预印本"
+  },
+  "strips": {
+    "year": 1971,
+    "title": "Strips: A new approach to the application of theorem proving to problem solving",
+    "url": "https://doi.org/10.1016/0004-3702(71)90010-5",
+    "kind": "论文"
+  },
+  "studentgames": {
+    "kind": "论文",
+    "title": "Student of Games: A unified learning algorithm for both perfect and imperfect information games",
+    "url": "https://doi.org/10.1126/sciadv.adg3256",
+    "year": 2023
   },
   "stylegan": {
     "year": 2018,
@@ -4557,6 +5883,12 @@
     "year": 2022,
     "title": "Toy Models of Superposition",
     "url": "https://arxiv.org/abs/2209.10652",
+    "kind": "预印本"
+  },
+  "superres": {
+    "year": 2015,
+    "title": "Image Super-Resolution Using Deep Convolutional Networks",
+    "url": "https://arxiv.org/abs/1501.00092",
     "kind": "预印本"
   },
   "svdvideo": {
@@ -4619,6 +5951,12 @@
     "url": "https://openai.com/index/sycophancy-in-gpt-4o/",
     "kind": "官方说明"
   },
+  "symbolfit": {
+    "year": 2019,
+    "title": "AI Feynman: a Physics-Inspired Method for Symbolic Regression",
+    "url": "https://arxiv.org/abs/1905.11481",
+    "kind": "预印本"
+  },
   "synth": {
     "year": 2023,
     "title": "The Curse of Recursion: Training on Generated Data Makes Models Forget",
@@ -4673,6 +6011,12 @@
     "url": "https://arxiv.org/abs/1802.09477",
     "kind": "预印本"
   },
+  "tdmpc": {
+    "year": 2023,
+    "title": "TD-MPC2: Scalable, Robust World Models for Continuous Control",
+    "url": "https://arxiv.org/abs/2310.16828",
+    "kind": "预印本"
+  },
   "teacher": {
     "year": 2015,
     "title": "Scheduled Sampling for Sequence Prediction with Recurrent Neural Networks",
@@ -4691,11 +6035,29 @@
     "url": "https://docs.temporal.io/activity-definition",
     "kind": "文档"
   },
+  "term": {
+    "year": 2021,
+    "title": "Proof Artifact Co-training for Theorem Proving with Language Models",
+    "url": "https://arxiv.org/abs/2102.06203",
+    "kind": "预印本"
+  },
   "text2": {
     "year": "",
     "title": "Hugging Face LLM Course · WordPiece tokenization",
     "url": "https://huggingface.co/learn/llm-course/en/chapter6/6",
     "kind": "教材"
+  },
+  "textarena": {
+    "kind": "预印本",
+    "title": "TextArena",
+    "url": "https://arxiv.org/abs/2504.11442",
+    "year": 2025
+  },
+  "texture": {
+    "year": 1999,
+    "title": "Texture synthesis by non-parametric sampling",
+    "url": "https://doi.org/10.1109/ICCV.1999.790383",
+    "kind": "论文"
   },
   "tfidf": {
     "year": 1972,
@@ -4726,6 +6088,12 @@
     "title": "Gymnasium · Handling Time Limits",
     "url": "https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/",
     "kind": "文档"
+  },
+  "timesformer": {
+    "year": 2021,
+    "title": "Is Space-Time Attention All You Need for Video Understanding?",
+    "url": "https://arxiv.org/abs/2102.05095",
+    "kind": "预印本"
   },
   "toolformer": {
     "year": 2023,
@@ -4769,10 +6137,22 @@
     "url": "https://arxiv.org/abs/1211.3711",
     "kind": "预印本"
   },
+  "transe": {
+    "year": 2013,
+    "title": "Translating Embeddings for Modeling Multi-relational Data",
+    "url": "https://papers.nips.cc/paper/5071-translating-embeddings-for-modeling-multi-relational-data",
+    "kind": "论文"
+  },
   "transformer": {
     "year": 2017,
     "title": "Attention Is All You Need",
     "url": "https://arxiv.org/abs/1706.03762",
+    "kind": "预印本"
+  },
+  "transporter": {
+    "year": 2020,
+    "title": "Transporter Networks: Rearranging the Visual World for Robotic Manipulation",
+    "url": "https://arxiv.org/abs/2010.14406",
     "kind": "预印本"
   },
   "trpo": {
@@ -4803,6 +6183,12 @@
     "year": 2024,
     "title": "Tulu 3: Pushing Frontiers in Open Language Model Post-Training",
     "url": "https://arxiv.org/abs/2411.15124",
+    "kind": "预印本"
+  },
+  "twostream": {
+    "year": 2014,
+    "title": "Two-Stream Convolutional Networks for Action Recognition in Videos",
+    "url": "https://arxiv.org/abs/1406.2199",
     "kind": "预印本"
   },
   "ucb": {
@@ -4841,6 +6227,18 @@
     "url": "https://arxiv.org/abs/2302.09664",
     "kind": "预印本"
   },
+  "uncertainty": {
+    "year": 2007,
+    "title": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+    "url": "https://doi.org/10.1198/016214506000001437",
+    "kind": "论文"
+  },
+  "underactuated": {
+    "year": "",
+    "title": "Underactuated Robotics · MIT",
+    "url": "https://underactuated.mit.edu/",
+    "kind": "教材"
+  },
   "unet": {
     "year": 2015,
     "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
@@ -4877,6 +6275,18 @@
     "url": "https://arxiv.org/abs/1312.6114",
     "kind": "预印本"
   },
+  "variational": {
+    "year": 1999,
+    "title": "An Introduction to Variational Methods for Graphical Models",
+    "url": "https://doi.org/10.1023/A:1007665907178",
+    "kind": "论文"
+  },
+  "vbench": {
+    "year": 2023,
+    "title": "VBench: Comprehensive Benchmark Suite for Video Generative Models",
+    "url": "https://arxiv.org/abs/2311.17982",
+    "kind": "预印本"
+  },
   "vc": {
     "year": 1971,
     "title": "On the Uniform Convergence of Relative Frequencies of Events to Their Probabilities",
@@ -4889,11 +6299,47 @@
     "url": "https://arxiv.org/abs/2110.14168",
     "kind": "预印本"
   },
+  "vggt": {
+    "year": 2025,
+    "title": "VGGT: Visual Geometry Grounded Transformer",
+    "url": "https://arxiv.org/abs/2503.11651",
+    "kind": "预印本"
+  },
+  "vickrey": {
+    "year": 1961,
+    "title": "Counterspeculation, Auctions, and Competitive Sealed Tenders",
+    "url": "https://doi.org/10.1111/j.1540-6261.1961.tb02789.x",
+    "kind": "论文"
+  },
   "videodiff": {
     "year": 2022,
     "title": "Video Diffusion Models",
     "url": "https://arxiv.org/abs/2204.03458",
     "kind": "预印本"
+  },
+  "videoldm": {
+    "year": 2023,
+    "title": "Align your Latents: High-Resolution Video Synthesis with Latent Diffusion Models",
+    "url": "https://arxiv.org/abs/2304.08818",
+    "kind": "预印本"
+  },
+  "videomae": {
+    "year": 2022,
+    "title": "VideoMAE: Masked Autoencoders are Data-Efficient Learners for Self-Supervised Video Pre-Training",
+    "url": "https://arxiv.org/abs/2203.12602",
+    "kind": "预印本"
+  },
+  "violajones": {
+    "year": 2001,
+    "title": "Rapid object detection using a boosted cascade of simple features",
+    "url": "https://doi.org/10.1109/CVPR.2001.990517",
+    "kind": "论文"
+  },
+  "visualspeech": {
+    "year": 1976,
+    "title": "Hearing lips and seeing voices",
+    "url": "https://doi.org/10.1038/264746a0",
+    "kind": "论文"
   },
   "vit": {
     "year": 2020,
@@ -4937,10 +6383,28 @@
     "url": "https://arxiv.org/abs/2309.06180",
     "kind": "预印本"
   },
+  "voc": {
+    "year": 2010,
+    "title": "The Pascal Visual Object Classes (VOC) Challenge",
+    "url": "https://doi.org/10.1007/s11263-009-0275-4",
+    "kind": "论文"
+  },
   "vq": {
     "year": 2017,
     "title": "Neural Discrete Representation Learning",
     "url": "https://arxiv.org/abs/1711.00937",
+    "kind": "预印本"
+  },
+  "vqa2": {
+    "year": 2016,
+    "title": "Making the V in VQA Matter: Elevating the Role of Image Understanding in Visual Question Answering",
+    "url": "https://arxiv.org/abs/1612.00837",
+    "kind": "预印本"
+  },
+  "vqadata": {
+    "year": 2015,
+    "title": "VQA: Visual Question Answering",
+    "url": "https://arxiv.org/abs/1505.00468",
     "kind": "预印本"
   },
   "vqcodec": {
@@ -4985,6 +6449,12 @@
     "url": "https://arxiv.org/abs/2301.10226",
     "kind": "预印本"
   },
+  "watson": {
+    "year": 2010,
+    "title": "Building Watson: An Overview of the DeepQA Project",
+    "url": "https://doi.org/10.1609/aimag.v31i3.2303",
+    "kind": "论文"
+  },
   "wav2vec": {
     "year": 2020,
     "title": "wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations",
@@ -4995,6 +6465,12 @@
     "year": 2016,
     "title": "WaveNet: A Generative Model for Raw Audio",
     "url": "https://arxiv.org/abs/1609.03499",
+    "kind": "预印本"
+  },
+  "weatherbench2": {
+    "year": 2023,
+    "title": "WeatherBench 2: A benchmark for the next generation of data-driven global weather models",
+    "url": "https://arxiv.org/abs/2308.15560",
     "kind": "预印本"
   },
   "webgpt": {
@@ -5015,6 +6491,18 @@
     "url": "https://arxiv.org/abs/2012.07421",
     "kind": "预印本"
   },
+  "winters": {
+    "year": 2016,
+    "title": "Appendix I: A Short History of AI | AI100 | One Hundred Year Study on Artificial Intelligence",
+    "url": "https://ai100.stanford.edu/2016-report/appendix-i-short-history-ai",
+    "kind": "研究报告"
+  },
+  "wordnet": {
+    "year": 1995,
+    "title": "WordNet",
+    "url": "https://doi.org/10.1145/219717.219748",
+    "kind": "论文"
+  },
   "world": {
     "year": 2018,
     "title": "World Models",
@@ -5025,6 +6513,12 @@
     "year": 2012,
     "title": "Japanese and Korean Voice Search",
     "url": "https://research.google/pubs/japanese-and-korean-voice-search/",
+    "kind": "论文"
+  },
+  "xaihelp": {
+    "year": 2021,
+    "title": "Does the Whole Exceed its Parts? The Effect of AI Explanations on Complementary Team Performance",
+    "url": "https://doi.org/10.1145/3411764.3445717",
     "kind": "论文"
   },
   "xblog": {
@@ -5098,6 +6592,12 @@
     "title": "You Only Look Once: Unified, Real-Time Object Detection",
     "url": "https://arxiv.org/abs/1506.02640",
     "kind": "预印本"
+  },
+  "z3": {
+    "year": 2008,
+    "title": "Z3: An Efficient SMT Solver",
+    "url": "https://doi.org/10.1007/978-3-540-78800-3_24",
+    "kind": "论文"
   },
   "zero": {
     "year": 2019,

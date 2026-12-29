@@ -48,7 +48,7 @@
       <div class="scene"><h5>举个例子</h5><p>想象一座图书馆有许多专藏室，每个问题只调出几间相关藏室里的材料。书库总量很大，一次搬来的书却有限。这里的“专家”甚至未必对应人能命名的职业，也不会各自接单、记账或主动打电话。</p></div>
       <dl><dt>核心机制</dt><dd>门控网络为输入选择部分专家子网络参与计算。</dd><dt>适用边界</dt><dd>专家位于同一模型的计算图内。多智能体则有独立的任务状态或行动循环。</dd></dl>
       <aside class="related"><span>接着读</span><a href="collab.html#node-manager">主管委派 Agents as Tools</a><a href="collective.html#node-parl">Kimi K2.5 · PARL</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/experts.html#node-moe">混合专家 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/experts.html#node-moe">混合专家 ↗</a></aside>
       <details class="references"><summary>原始资料<span>2</span></summary><ol><li><i>040</i><a href="https://arxiv.org/abs/1701.06538" target="_blank" rel="noopener noreferrer">Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer <small>arXiv 1701.06538 ↗</small></a></li><li><i>041</i><a href="https://arxiv.org/abs/2101.03961" target="_blank" rel="noopener noreferrer">Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity <small>arXiv 2101.03961 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/moe">在图谱看关系 ↗</a><a href="#group-language-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-transformer" data-listing>
@@ -59,7 +59,7 @@
       <div class="scene"><h5>举个例子</h5><p>读“把红箱子放到蓝桌上，再把它打开”，人会结合颜色、动作和物体常识猜测“它”指箱子。注意力给远处相关词提供了直接交换信息的途径，但单看某个权重很大，还不足以证明模型理解了指代。</p></div>
       <dl><dt>核心机制</dt><dd>用注意力建模序列中不同位置的关系，支持并行训练。</dd><dt>适用边界</dt><dd>这是大量语言模型的底层架构，应用仍需决定何时行动与停止。</dd></dl>
       <aside class="related"><span>接着读</span><a href="language.html#node-gpt">GPT 生成式预训练</a><a href="language.html#node-bert">BERT 双向表示</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/transformer.html#node-transformer">Transformer 架构 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/transformer.html#node-transformer">Transformer 架构 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>042</i><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Attention Is All You Need <small>arXiv 1706.03762 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/transformer">在图谱看关系 ↗</a><a href="#group-language-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-gpt" data-listing>
@@ -70,7 +70,7 @@
       <div class="scene"><h5>举个例子</h5><p>读过大量餐厅点评后，模型逐渐熟悉“等了整整一小时”和“下次还来”常出现的语境。再给它一小批标有满意度的评论，分类就可以利用这些已有线索，无须从头学习中文句法。</p></div>
       <dl><dt>核心机制</dt><dd>以文本预测学习可迁移表示，再针对下游任务适配。</dd><dt>适用边界</dt><dd>角色、工具和长期任务状态都需要额外机制。</dd></dl>
       <aside class="related"><span>接着读</span><a href="language.html#node-fewshot">GPT-3 与上下文学习</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/pretrain.html#node-gpt1">生成式预训练 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/pretrain.html#node-gpt1">生成式预训练 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>043</i><a href="https://openai.com/index/language-unsupervised/" target="_blank" rel="noopener noreferrer">Improving language understanding with unsupervised learning <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/gpt">在图谱看关系 ↗</a><a href="#group-language-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-bert" data-listing>
@@ -81,7 +81,7 @@
       <div class="scene"><h5>举个例子</h5><p>“苹果发布新品”和“苹果削皮后变色”里的苹果，写法相同，语境却不同。用户搜索“苹果的保修期”时，把查询和候选段落放在一起编码，有助于把售后说明排在水果保鲜文章前面。</p></div>
       <dl><dt>核心机制</dt><dd>让上下文两侧共同参与掩码词预测，为编码与匹配提供表示。</dd><dt>适用边界</dt><dd>可作检索器和重排器的基础，编码检索与生成行动承担不同职责。</dd></dl>
       <aside class="related"><span>接着读</span><a href="retrieval.html#node-dpr">DPR 稠密检索</a><a href="retrieval.html#node-colbert">ColBERT 后期交互</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/pretrain.html#node-bert">双向掩码预训练 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/pretrain.html#node-bert">双向掩码预训练 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>044</i><a href="https://arxiv.org/abs/1810.04805" target="_blank" rel="noopener noreferrer">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding <small>arXiv 1810.04805 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/bert">在图谱看关系 ↗</a><a href="#group-language-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-fewshot" data-listing>
@@ -92,7 +92,7 @@
       <div class="scene"><h5>举个例子</h5><p>先给“上海到杭州 → 沪杭”和“北京到天津 → 京津”，再问“南京到上海”。模型可能沿用简称拼接。若任务要求的是铁路线路的官方名称，两个示范还不足以说明全部例外，补一个反例就很有帮助。</p></div>
       <dl><dt>核心机制</dt><dd>在输入中给出任务示例，让同一模型按示例完成新任务。</dd><dt>适用边界</dt><dd>示例只影响当次上下文，持久学习需要其他途径。</dd></dl>
       <aside class="related"><span>接着读</span><a href="reason.html#node-cot">CoT 思维链提示</a><a href="skill.html#node-skill">Agent Skills 技能包</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/pretrain.html#node-gpt3">GPT-3 与上下文示范 ↗</a><a href="../models/read/pretrain.html#node-icl">上下文学习的机制 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/pretrain.html#node-gpt3">GPT-3 与上下文示范 ↗</a><a href="../models/read/pretrain.html#node-icl">上下文学习的机制 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>045</i><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener noreferrer">Language Models are Few-Shot Learners <small>arXiv 2005.14165 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/fewshot">在图谱看关系 ↗</a><a href="#group-language-1">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-lora" data-listing>
@@ -103,7 +103,7 @@
       <div class="scene"><h5>举个例子</h5><p>同一个基础模型要分别写法律摘要和客服纪要。可以为两种稳定文风各训练一份轻量适配参数，按工作切换。若客户来电只为更改今天的收件地址，直接改业务记录远比重训适配器合理。</p></div>
       <dl><dt>核心机制</dt><dd>冻结基础权重，在部分层加入少量可训练的低秩参数。</dd><dt>适用边界</dt><dd>适合稳定、可积累训练数据的能力。频繁改变的事实更适合外部存储。</dd></dl>
       <aside class="related"><span>接着读</span><a href="language.html#node-instruct">InstructGPT 与 RLHF</a><a href="retrieval.html#node-rag">RAG 检索增强生成</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/distill.html#node-lora">低秩适配 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/distill.html#node-lora">低秩适配 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>046</i><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener noreferrer">LoRA: Low-Rank Adaptation of Large Language Models <small>arXiv 2106.09685 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/lora">在图谱看关系 ↗</a><a href="#group-language-1">回看分支分析 ↑</a></div>
     </article>
@@ -128,7 +128,7 @@
       <div class="scene"><h5>举个例子</h5><p>在数万张旅行照片里找“黄昏时驶过湖面的白帆船”。即使没有手工标签，也可以把查询和照片的向量相互比较。若你追问船在第几排栈桥旁、缆绳系在哪儿，整图相似度很可能给不出精确答案。</p></div>
       <dl><dt>核心机制</dt><dd>利用配对图像与文本的对比学习，让视觉和语义能互相匹配。</dd><dt>适用边界</dt><dd>图文相似度没有直接给出屏幕坐标与操作后果。</dd></dl>
       <aside class="related"><span>接着读</span><a href="language.html#node-llava">LLaVA 视觉指令微调</a><a href="embodied.html#node-cua">CUA 与 Operator</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/vision.html#node-clip">对比式图文预训练 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/vision.html#node-clip">对比式图文预训练 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>047</i><a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener noreferrer">Learning Transferable Visual Models From Natural Language Supervision <small>arXiv 2103.00020 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/clip">在图谱看关系 ↗</a><a href="#group-language-2">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-code21" data-listing>
@@ -139,7 +139,7 @@
       <div class="scene"><h5>举个例子</h5><p>要求写一个计算折扣的函数，模型也许很快给出乘法。输入金额为零、折扣超过上限或涉及小数取整时，业务结果才显出差别。找到仓库里的货币规则、接入测试并交付修改，还需要额外的操作循环。</p></div>
       <dl><dt>核心机制</dt><dd>把自然语言意图翻译为代码，供解释器或应用执行。</dd><dt>适用边界</dt><dd>2021 年指代码模型。2025 年同名产品拥有仓库环境和任务循环。</dd></dl>
       <aside class="related"><span>接着读</span><a href="coding.html#node-codex">Codex 云端编程任务</a><a href="loop.html#node-pal">PAL 程序辅助求解</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/science.html#node-codex">从规格到程序 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/science.html#node-codex">从规格到程序 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/code.html#node-human-eval">函数级执行判分 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>048</i><a href="https://openai.com/index/openai-codex/" target="_blank" rel="noopener noreferrer">OpenAI Codex <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/code21">在图谱看关系 ↗</a><a href="#group-language-2">回看分支分析 ↑</a></div>
@@ -151,7 +151,7 @@
       <div class="scene"><h5>举个例子</h5><p>有人问“这座桥什么时候开放”。搜索结果里同时有竣工、试通车和正式开放三个日期。助手要打开公告找到“对公众开放”的原句，引用它再作答。只在末尾贴上同一座桥的介绍链接，仍可能答错日期。</p></div>
       <dl><dt>核心机制</dt><dd>在文本浏览器中搜索、打开页面和摘录来源，再生成长回答。</dd><dt>适用边界</dt><dd>引用可追溯到网页，仍应逐条核对网页是否支持结论。</dd></dl>
       <aside class="related"><span>接着读</span><a href="applications.html#node-deepres">Deep Research 深度研究</a><a href="bench.html#node-webarena">WebArena 网页任务</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/tools.html#node-webgpt">浏览器辅助问答 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/tools.html#node-webgpt">浏览器辅助问答 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/research.html#node-citation">引用正确与引用完备 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>049</i><a href="https://arxiv.org/abs/2112.09332" target="_blank" rel="noopener noreferrer">WebGPT: Browser-assisted question-answering with human feedback <small>arXiv 2112.09332 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/webgpt">在图谱看关系 ↗</a><a href="#group-language-2">回看分支分析 ↑</a></div>
@@ -163,7 +163,7 @@
       <div class="scene"><h5>举个例子</h5><p>面对一张冰箱照片，问“有哪些食材”，模型可以列出鸡蛋和番茄。追问“还缺什么才能做三明治”，就需要把可见内容与常识结合。抽屉里没有拍到的东西，仍不能从一张照片断言不存在。</p></div>
       <dl><dt>核心机制</dt><dd>把视觉编码器连接到语言模型，用图文指令训练多模态对话。</dd><dt>适用边界</dt><dd>识别图标和把动作准确落到控件上依赖不同的评测。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-uitars">UI-TARS 原生 GUI 智能体</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/vision.html#node-llava">视觉指令微调 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/vision.html#node-llava">视觉指令微调 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>050</i><a href="https://arxiv.org/abs/2304.08485" target="_blank" rel="noopener noreferrer">Visual Instruction Tuning <small>arXiv 2304.08485 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/llava">在图谱看关系 ↗</a><a href="#group-language-2">回看分支分析 ↑</a></div>
     </article>
@@ -188,7 +188,7 @@
       <div class="scene"><h5>举个例子</h5><p>教虚拟小人做后空翻。给评审看两段短片，请他挑出更像平稳落地的一段。模型逐渐摸到偏好。若所有镜头都在脚落地前结束，机器可能学会一段漂亮的腾空动作，随后摔倒也不会被扣分。</p></div>
       <dl><dt>核心机制</dt><dd>让人比较两段行为，用偏好拟合奖励，再优化策略。</dd><dt>适用边界</dt><dd>人的判断会受呈现方式影响，奖励模型也可能被策略过度优化。</dd></dl>
       <aside class="related"><span>接着读</span><a href="language.html#node-instruct">InstructGPT 与 RLHF</a><a href="training.html#node-dpo">DPO 直接偏好优化</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/preference.html#node-rm">奖励模型 ↗</a><a href="../models/read/preference.html#node-rlhf">人类反馈强化学习 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/preference.html#node-rm">奖励模型 ↗</a><a href="../models/read/preference.html#node-rlhf">人类反馈强化学习 ↗</a></aside>
       <aside class="related"><span>评测册</span><a href="../evals/read/llmjudge.html#node-pairwise">成对偏好评审 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>051</i><a href="https://arxiv.org/abs/1706.03741" target="_blank" rel="noopener noreferrer">Deep reinforcement learning from human preferences <small>arXiv 1706.03741 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/preferences">在图谱看关系 ↗</a><a href="#group-language-3">回看分支分析 ↑</a></div>
@@ -200,7 +200,7 @@
       <div class="scene"><h5>举个例子</h5><p>面对“把这封邮件压缩成三点”，一个候选继续写信，另一个给出三条简短摘要。人可以明确偏好后者。若摘要把付款日期抄错，而评审只扫过格式，模型仍可能得到好评。事实核对需要额外证据。</p></div>
       <dl><dt>核心机制</dt><dd>先做示范监督微调，再学人类偏好奖励，用策略优化改进行为。</dd><dt>适用边界</dt><dd>训练更贴合偏好，真实任务成功还需要运行证据。</dd></dl>
       <aside class="related"><span>接着读</span><a href="learning.html#node-ppo">PPO 近端策略优化</a><a href="language.html#node-chatgpt">ChatGPT 多轮助手</a><a href="training.html#node-dpo">DPO 直接偏好优化</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/instruct.html#node-base">基座模型与对话模型 ↗</a><a href="../models/read/instruct.html#node-sft">有监督微调 ↗</a><a href="../models/read/preference.html#node-rlhf">人类反馈强化学习 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/instruct.html#node-base">基座模型与对话模型 ↗</a><a href="../models/read/instruct.html#node-sft">有监督微调 ↗</a><a href="../models/read/preference.html#node-rlhf">人类反馈强化学习 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>052</i><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener noreferrer">Training language models to follow instructions with human feedback <small>arXiv 2203.02155 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/instruct">在图谱看关系 ↗</a><a href="#group-language-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-chatgpt" data-listing>
@@ -211,7 +211,7 @@
       <div class="scene"><h5>举个例子</h5><p>先请助手安排三天旅行，看到初稿才想起同行有老人，于是补充“第二天少走路”。它可以保留城市与日期，只替换当天安排。这个版本修订过程很有用，但修改日程文字并不会同步改掉已经预订的车票。</p></div>
       <dl><dt>核心机制</dt><dd>把对话历史用于追问、纠错与澄清，降低语言交互门槛。</dd><dt>适用边界</dt><dd>早期对话与后来可操纵电脑的产品应按版本区分。</dd></dl>
       <aside class="related"><span>接着读</span><a href="tools.html#node-plugin">ChatGPT Plugins 插件</a><a href="applications.html#node-chatagent">ChatGPT Agent 研究与行动</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/hosted.html#node-chatgpt">对话应用与基座 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/hosted.html#node-chatgpt">对话应用与基座 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>053</i><a href="https://openai.com/index/chatgpt/" target="_blank" rel="noopener noreferrer">Introducing ChatGPT <small>openai.com ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/chatgpt">在图谱看关系 ↗</a><a href="#group-language-3">回看分支分析 ↑</a></div>
     </article><article class="note" id="node-cai" data-listing>
@@ -222,13 +222,13 @@
       <div class="scene"><h5>举个例子</h5><p>把“发布前保护个人隐私”写进编辑规则。模型起草活动纪要后，按这条规则发现其中有私人电话，便提交删减版。若系统还有读取通讯录的工具，能访问哪些字段依然需要应用层独立控制。</p></div>
       <dl><dt>核心机制</dt><dd>按书面原则让模型批评并修订输出，再以 AI 偏好信号进行训练。</dd><dt>适用边界</dt><dd>原则和偏好可以影响模型行为，工具授权还需运行时强制执行。</dd></dl>
       <aside class="related"><span>接着读</span><a href="govern.html#node-guards">输入与输出护栏</a><a href="runtime.html#node-sandbox">沙箱文件与网络边界</a></aside>
-      <aside class="related"><span>大模型册</span><a href="../models/read/preference.html#node-cai">原则引导的对齐 ↗</a></aside>
+      <aside class="related"><span>人工智能册</span><a href="../models/read/preference.html#node-cai">原则引导的对齐 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>054</i><a href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener noreferrer">Constitutional AI: Harmlessness from AI Feedback <small>arXiv 2212.08073 ↗</small></a></li></ol></details>
       <div class="cross"><a href="../#node/cai">在图谱看关系 ↗</a><a href="#group-language-3">回看分支分析 ↑</a></div>
     </article>
     </section>
       <nav class="sequence" aria-label="章节翻页"><a href="learning.html"><small>← 上一章</small>强化学习与世界模型</a><a href="reason.html"><small>下一章 →</small>推理、分解与搜索</a></nav>
       </div></div></main>
-<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">大模型册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
+<footer class="wrap"><span>Agent Atlas　·　2026.12.28</span><a href="../models/read/index.html">人工智能册 ↗</a><a href="../evals/read/index.html">评测册 ↗</a><a href="index.html">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 
 </body></html>

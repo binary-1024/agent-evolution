@@ -318,7 +318,7 @@ def books(page,base,full):
     expect(page,'.menu-open .toc-node')
     q('.toc-node[href$="#node-swarm"]').click()
     assert q('.rail-toggle').get_attribute('aria-expanded')=='false'
-    for name in ('','read/','models/','models/read/'):
+    for name in ('','read/','ai/','models/','models/read/'):
         page.goto(urljoin(base,'../'+name))
         selector='a[href*="evals/"]'
         expect(page,selector)
@@ -326,11 +326,11 @@ def books(page,base,full):
         q(selector).first.click()
         expect(page,'.evals .paper-index, .evals .tree-row')
         assert page.url.startswith(base),page.url
-    for name,host in [('', '#entry-body'),('models/','#drawer')]:
+    for name,host in [('', '#entry-body'),('models/','#drawer'),('ai/','#drawer')]:
         page.goto(urljoin(base,'../'+name+'#node/swarm'))
         q(host+' a[href$="evals/#node/swarm"]').first.click()
         expect(page,'#drawer[open] #drawer-swarm')
-        back='models/#node/swarm' if name else '../#node/swarm'
+        back='ai/#node/swarm' if name else '../#node/swarm'
         q('#drawer .crossrefs a[href$="'+back+'"]').first.click()
         expect(page,host+(' #drawer-swarm' if name else ' #entry-title'))
     print('Handbooks · chapter anchors, mobile menu and reciprocal entrances to all three volumes',flush=True)

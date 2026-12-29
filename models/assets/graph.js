@@ -23,9 +23,9 @@ globalThis.modelGraph=(db,ui)=>{
   }
   const examples=db.mapExamples||[
     ['ml','swarm','机器学习与蜂群'],['mdp','r1','决策过程与推理模型'],['mle','dpo','最大似然与偏好训练'],
-    ['ngram','q4','N 元模型与千问'],['pca','lora','主成分与低秩适配'],['checkers','parl','跳棋与并行调度'],
+    ['logictheorist','prover','从逻辑理论家到自动证明'],['feedback','rt2','控制与具身智能'],['boids','parl','群体运动与并行调度'],
     ['conv','rt2','卷积与机器人'],['entropy','hallucination','信息熵与幻觉'],['transformer','seedance','注意力架构与视频'],
-    ['chatgpt','grpo','对话助手与组内比较'],['wordpiece','cost','分词与交付成本'],['bayes','ppo','概率与策略优化']
+    ['spectro','duplex','声谱图与全双工交谈'],['summer','sam','视觉计划与图像分割'],['nwp','gencast','从数值预报到概率天气']
   ];
   const pos=Object.create(null);
   const radius=173,point=(a,r=radius)=>[center+r*cos(a),center+r*sin(a)].map(x=>+x.toFixed(2)).join(' ');
@@ -92,7 +92,7 @@ globalThis.modelGraph=(db,ui)=>{
         <circle ${pointAttr(a,size)} r="11.6" fill="${tone}" stroke="#fffefa" stroke-width="1.8"/>
         <text transform="translate(${point(a,size)})" dy="4.8" fill="white" text-anchor="middle">${i+1}</text></a>`;
     });
-    return `<figure class="net"><svg viewBox="0 0 560 560" role="group" aria-label="九条主线的关系分布，外圈每个点表示一个概念。内圈编号与列表相对应">${bg}${leaders}${edges}${dots}</svg><figcaption>${db.nodes.length} 个概念　·　${db.links.length} 条关系<br>${star?'彩线连接直接相关的概念':'赭色线标出本次阅读路径'}，编号对应阅读顺序</figcaption></figure>`;
+    return `<figure class="net"><svg viewBox="0 0 560 560" role="group" aria-label="${db.domains.length} 条主线的关系分布，外圈每个点表示一个概念。内圈编号与列表相对应">${bg}${leaders}${edges}${dots}</svg><figcaption>${db.nodes.length} 个概念　·　${db.links.length} 条关系<br>${star?'彩线连接直接相关的概念':'赭色线标出本次阅读路径'}，编号对应阅读顺序</figcaption></figure>`;
   }
   function ends(a,b){
     return `<div class="endpoints">${[a,b].map((k,i)=>`${i?b?`<a href="#map/${b}/${a}" aria-label="交换起点与终点" class="reverse" title="交换起点与终点">${icon('arrow',20)}${icon('back',20)}</a>`:`<span class="reverse">${icon('arrow',19)}</span>`:''}<button type="button" data-pick="${i}" style="--tone:${k?D[N[k].domain].color:'var(--muted)'}"><small>${i?'终点':'起点'} ${icon('search',14)}</small><b>${k?h(N[k].name):'搜索一个概念'}</b></button>`).join('')}</div>`;

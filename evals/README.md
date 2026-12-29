@@ -28,7 +28,7 @@
 
 36 章、108 个专题、327 篇概念短文。每篇给出问题、核心机制、例子、适用边界和依据。九卷及各章、专题，加上 10 组[年代分析](https://binary-1024.github.io/agent-evolution/evals/#time)、14 条[问题路线](https://binary-1024.github.io/agent-evolution/evals/#tour)与 16 张[对照表](https://binary-1024.github.io/agent-evolution/evals/#compare)，共 193 篇分析，分别列出进展、编者判断和 2027–2028 年展望。
 
-[关联图](https://binary-1024.github.io/agent-evolution/evals/#map/verify/evaluate)有 487 条附解释的关系。概念页与 [Agent 演进树](https://binary-1024.github.io/agent-evolution/)和[大模型演进图谱](https://binary-1024.github.io/agent-evolution/models/)分别有 217 和 148 处双向对应。按 `/` 或 `Ctrl / ⌘ + K` 搜索，左右键翻篇，`Esc` 返回。
+[关联图](https://binary-1024.github.io/agent-evolution/evals/#map/verify/evaluate)有 487 条附解释的关系。概念页与 [Agent 演进树](https://binary-1024.github.io/agent-evolution/)和[人工智能演进图谱](https://binary-1024.github.io/agent-evolution/ai/)分别有 217 和 148 处双向对应。按 `/` 或 `Ctrl / ⌘ + K` 搜索，左右键翻篇，`Esc` 返回。
 
 ## 试着改变一个条件
 
