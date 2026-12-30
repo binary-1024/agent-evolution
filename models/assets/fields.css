@@ -109,6 +109,10 @@
 .ai-edition .paper .field-catalog{margin-top:20px}
 .ai-edition .crossrefs a b{flex-shrink:0}
 
+@media(min-width:1051px) and (max-width:1240px), (max-width:740px){
+  .ai-edition .main-nav .large-nav{display:none}
+  .ai-edition .main-nav .small-nav{display:block}
+}
 @media(min-width:1051px) and (max-width:1150px){
   .ai-edition .main-nav{gap:1.18vw;font-size:13.5px}
 }
@@ -198,8 +202,6 @@
   .ai-edition .main-nav a[aria-current]:after{display:none}
   .ai-edition .topbar{grid-template-rows:54px 68px}
   .ai-edition{--bar:123px}
-  .ai-edition .small-nav{display:block}
-  .ai-edition .large-nav{display:none}
   .index-head h2{font-size:21px}
   .index-head nav{gap:12px}
   .index-head a{font-size:12.5px}

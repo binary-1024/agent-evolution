@@ -256,6 +256,8 @@ details[open]>summary::after{content:"−"}
 .main-nav a:hover,.main-nav a[aria-current]{color:var(--blue)}
 .main-nav a[aria-current]{font-weight:600}
 .main-nav a[aria-current]::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--blue)}
+.library-home{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:5px;min-height:37px;padding:0 9px;border-radius:6px;background:var(--pale);color:var(--blue);font-size:13px;font-weight:500;line-height:1.4;white-space:nowrap}
+.library-home:hover{background:var(--blue);color:white;text-decoration:none}
 .actions{gap:12px}
 .search-open,.primary,.button{justify-content:center;gap:7px;white-space:nowrap;border:1px solid var(--rule);border-radius:6px;min-height:36px;padding:6px 12px;font-size:13px;line-height:1.4;color:var(--blue)}
 .search-open{color:var(--muted);padding:6px 9px;gap:7px;min-width:118px;justify-content:flex-start}
@@ -471,7 +473,8 @@ dialog::backdrop{background:#13243356}
 .drawer[open]{display:flex;flex-direction:column}
 .drawer-head{flex:none;border-bottom:1px solid var(--rule);padding:10px 22px;gap:3px}
 .drawer-head button{width:38px;height:38px;justify-content:center;border-radius:4px}
-.drawer-head button[data-copy]{width:auto;padding-inline:8px;margin-right:8px;font-size:13px}
+.drawer-head .library-home{margin-left:auto}
+.drawer-head button[data-copy]{margin-left:0;width:auto;padding-inline:8px;margin-right:8px;font-size:13px}
 .drawer-head button:not(:disabled):hover{background:var(--pale)}
 .drawer-head>span{font:12px/1.5 var(--mono);color:var(--quiet);min-width:61px;text-align:center}
 .drawer-body{padding:30px clamp(23px,4vw,47px) 50px;overflow-y:auto;overscroll-behavior:contain}
@@ -616,6 +619,8 @@ footer nav{gap:12px 24px;flex-wrap:wrap}
   .drawer{width:100%}
   .drawer-body{padding:24px var(--gutter) 42px}
   .drawer-head{padding:7px 10px}
+  .drawer-head button[data-copy]{margin-right:0}
+  .library-home{padding-inline:7px}
   .drawer .essay h2{font-size:26px}
   .prose{font-size:15.5px;line-height:1.95}
   .notes{display:block}
@@ -640,7 +645,16 @@ footer nav{gap:12px 24px;flex-wrap:wrap}
   .pager{font-size:13px}
   #intro figcaption{letter-spacing:0}
 }
+@media(max-width:440px){
+  .drawer-head [data-copy] span{display:none}
+  .actions .primary span,[data-edition="offline"] .actions .primary .icon{display:none}
+  .topbar{column-gap:6px}
+}
 @media(max-width:380px){
+  .library-home{font-size:12px;gap:4px;padding-inline:5px}
+  .drawer-head{padding-inline:6px;gap:1px}
+  .drawer-head>span{font-size:11px;min-width:55px}
+  .actions .primary{padding-inline:8px}
   .brand span{font-size:21px}
   .stats a{font-size:11px;gap:4px}
   .stats b{font-size:19px}
@@ -650,6 +664,9 @@ footer nav{gap:12px 24px;flex-wrap:wrap}
   .heading h2{font-size:24px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:350px){
+  .topbar .brand img,.topbar .brand svg{display:none}
+}
 @media print{
   .mast,.rail,.toc,.notice,footer,.pager,[data-copy],.tag{display:none}
   body,.paper,.reader-grid,.layout{display:block;margin:0;max-width:none;color:black;background:white}
@@ -855,7 +872,7 @@ footer nav{gap:12px 24px;flex-wrap:wrap}
 .milestone nav{display:flex;gap:8px 19px;flex-wrap:wrap;margin-top:11px;align-items:center}
 .release-source{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--muted)}
 .release-source:hover{text-decoration:underline;text-underline-offset:4px}
-@media(min-width:1051px) and (max-width:1260px){.main-nav{gap:1.28vw}.topbar{gap:10px}.actions{gap:7px}.search-open{min-width:auto}.search-open kbd{display:none}}
+@media(min-width:1051px) and (max-width:1340px){.main-nav{gap:1.28vw}.topbar{gap:10px}.actions{gap:7px}.search-open{min-width:auto}.search-open kbd{display:none}}
 @media(max-width:950px){.lane time span{display:none}.lane.years>span{font-size:12px}}
 @media(max-width:585px){
  .chronicle{--head:92px}
@@ -996,6 +1013,10 @@ footer nav{gap:12px 24px;flex-wrap:wrap}
 .ai-edition .paper .field-catalog{margin-top:20px}
 .ai-edition .crossrefs a b{flex-shrink:0}
 
+@media(min-width:1051px) and (max-width:1240px), (max-width:740px){
+  .ai-edition .main-nav .large-nav{display:none}
+  .ai-edition .main-nav .small-nav{display:block}
+}
 @media(min-width:1051px) and (max-width:1150px){
   .ai-edition .main-nav{gap:1.18vw;font-size:13.5px}
 }
@@ -1085,8 +1106,6 @@ footer nav{gap:12px 24px;flex-wrap:wrap}
   .ai-edition .main-nav a[aria-current]:after{display:none}
   .ai-edition .topbar{grid-template-rows:54px 68px}
   .ai-edition{--bar:123px}
-  .ai-edition .small-nav{display:block}
-  .ai-edition .large-nav{display:none}
   .index-head h2{font-size:21px}
   .index-head nav{gap:12px}
   .index-head a{font-size:12.5px}
@@ -1217,7 +1236,7 @@ footer nav{gap:12px 24px;flex-wrap:wrap}
  .period-grid thead th:first-child{width:115px}
 }
 </style>
-</head><body class="ai-edition" data-root="" data-version="23b15e0e52" data-edition="offline">
+</head><body class="ai-edition" data-root="" data-version="8c42d13a21" data-edition="offline">
 <a class="skip" href="#content">跳到正文</a>
 <header class="mast"><div class="wrap topbar">
 <a class="brand" href="#field" aria-label="AI Atlas 人工智能演进图谱首页"><svg width="36" height="36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none">
@@ -1230,7 +1249,7 @@ footer nav{gap:12px 24px;flex-wrap:wrap}
 </svg>
 <span>AI <i>Atlas</i></span></a>
 <nav class="main-nav" aria-label="主要视图"><a data-nav="field" href="#field" aria-label="领域">领域</a><a data-nav="cross" href="#cross" aria-label="交汇案例"><span class="large-nav">交汇案例</span><span class="small-nav">案例</span></a><a data-nav="parallel" href="#parallel" aria-label="双线">双线</a><a data-nav="tree" href="#tree" aria-label="技术树"><span class="large-nav">技术树</span><span class="small-nav">技术树</span></a><a data-nav="time" href="#time" aria-label="年代">年代</a><a data-nav="tour" href="#tour" aria-label="路线">路线</a><a data-nav="map" href="#map" aria-label="关联图"><span class="large-nav">关联图</span><span class="small-nav">关联</span></a><a data-nav="compare" href="#compare" aria-label="对照">对照</a><a data-nav="lab" href="#lab" aria-label="实验">实验</a><a data-nav="lineage" href="#lineage" aria-label="模型谱系"><span class="large-nav">模型谱系</span><span class="small-nav">谱系</span></a><a data-nav="sources" href="#sources" aria-label="资料">资料</a><a href="#read/index" data-nav="read" aria-label="研读手册"><span class="large-nav">研读手册</span><span class="small-nav">手册</span></a></nav>
-<div class="actions">
+<div class="actions"><a class="library-home" href="https://binary-1024.github.io/" aria-label="返回首页，人工智能书房" title="返回人工智能书房首页"><svg aria-hidden="true" class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3l8.5 7.5V21H15v-7H9v7H3.5Z"/></svg>返回首页</a>
 <button class="search-open" data-action="search" aria-keyshortcuts="Control+K Meta+K /" aria-label="搜索图谱"><svg aria-hidden="true" class="icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="10.75" cy="10.75" r="6.75"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
 <a class="primary" href="https://binary-1024.github.io/agent-evolution/ai/">在线版 <svg aria-hidden="true" class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 </div></div></header>
@@ -4637,6 +4656,7 @@ globalThis.modelViews = (db,format='atlas') => {
   const fmt=(n,len=2)=>String(n).padStart(len,'0');
   const icon=(name,size=18)=>{
     const parts={search:'<circle cx="10.75" cy="10.75" r="6.75"/><path d="m16 16 5 5"/>',
+      home:'<path d="M3.5 10.5 12 3l8.5 7.5V21H15v-7H9v7H3.5Z"/>',
       download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
       left:'<path d="m14.5 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',back:'<path d="M21 12H3m7-7-7 7 7 7"/>',
       cross:'<path d="m5 5 14 14M19 5 5 19"/>',copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/>',
@@ -4645,6 +4665,7 @@ globalThis.modelViews = (db,format='atlas') => {
       tree:'<path d="M6 4v12q0 3 3 3h11M6 11h14"/><circle cx="6" cy="4" r="1"/>'};
     return `<svg aria-hidden="true" class="icon" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${parts[name]}</svg>`;
   };
+  const libraryHome=`<a class="library-home" href="https://binary-1024.github.io/" aria-label="返回首页，人工智能书房" title="返回人工智能书房首页">${icon('home',16)}返回首页</a>`;
   const go=path=>(paper?(evaluation?'../index.html':'../../ai/'):'')+'#'+path;
   const agentHome=offline?'https://binary-1024.github.io/agent-evolution/':paper?'../../':'../';
   const evaluationDesigns=k=>(globalThis.evalReadings||[]).filter(d=>d.model===k).map(d=>[
@@ -4762,7 +4783,7 @@ ${evaluation?`    <a class="toc-sub" href="${book('methods')}">技术演进　/�
     ${domains.map(d=>`<section class="part" id="domain-${d.id}" style="--tone:${d.color}"><div class="kicker">第 ${fmt(d.num)} 卷　<i></i> ${d.en} ${saveLink('domain-'+d.id)}</div><h2>${d.title}</h2><p class="problem">${d.question}</p>
     ${analysis(d)}
     <nav class="chapter-list">${chapters.filter(c=>c.domain===d.id).map(c=>`<a href="${book(c.id)}"><small>${fmt(c.num)}</small><div><strong>${c.title}</strong><p>${c.question}</p></div>${icon('arrow')}</a>`).join('')}</nav></section>`).join('')}</section></div>`;
-  const ui={D,C,G,N,E,S,X,T,escape,fmt,icon,go,book,readNode,records,forGroup,chapterOf,yearRange,labelYear,source,sourcesOf,analysis,tag,tags,nodeBody,paperChapter,indexPaper,adjacency,ax,all,saveLink,evaluationDesigns};
+  const ui={D,C,G,N,E,S,X,T,escape,fmt,icon,libraryHome,go,book,readNode,records,forGroup,chapterOf,yearRange,labelYear,source,sourcesOf,analysis,tag,tags,nodeBody,paperChapter,indexPaper,adjacency,ax,all,saveLink,evaluationDesigns};
   return ui;
 };
 </script><script>// The route is undirected. Resolve ties in a stable order so reversing the ends
@@ -5944,7 +5965,7 @@ ${print?'':intro(`<a href="#cross">交汇案例 ${fmt(c.num)}</a>　/　${c.part
     if(!followOrder.includes(n))followOrder=nodes;
     const i=followOrder.indexOf(n),c=C[n.chapter],d=D[n.domain];
     drawer.style.setProperty('--tone',d.color);
-    $('.drawer-head').innerHTML=`<button data-action="prev" aria-label="上一篇" ${i===0?'disabled':''}>${icon('left')}</button><span>${i+1} / ${followOrder.length}</span><button data-action="next" aria-label="下一篇" ${i===followOrder.length-1?'disabled':''}>${icon('right')}</button>${saveLink('')}<button data-action="close" aria-label="关闭短文">${icon('cross',21)}</button>`;
+    $('.drawer-head').innerHTML=`<button data-action="prev" aria-label="上一篇" ${i===0?'disabled':''}>${icon('left')}</button><span>${i+1} / ${followOrder.length}</span><button data-action="next" aria-label="下一篇" ${i===followOrder.length-1?'disabled':''}>${icon('right')}</button>${ui.libraryHome}${saveLink('')}<button data-action="close" aria-label="关闭短文">${icon('cross',21)}</button>`;
     const body=$('.drawer-body');
     body.innerHTML=`<div class="crumb"><a href="#tree/${d.id}">${d.title}</a> / <a href="#tree/${c.id}">${c.title}</a></div>${nodeBody(n)}`;
     if(!drawer.open)drawer.showModal();

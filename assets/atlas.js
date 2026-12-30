@@ -81,6 +81,7 @@ function stamp(){
   for(const b of $$('.ghost[data-action="close"]'))b.innerHTML=icon('x');
   $('#reader-prev').innerHTML=icon('left');
   $('#reader-next').innerHTML=icon('right');
+  $('#reader-position').after($('.mast-actions .library-home').cloneNode(true));
   resetCopy();
 }
 function indexHTML(){
@@ -253,7 +254,7 @@ function showSources(){
 
 function resetCopy(b=$('#reader [data-action="share"]')){
   clearTimeout(b.copyTimer);
-  b.innerHTML=icon('copy')+(b.dataset.label||'复制链接');
+  b.innerHTML=icon('copy')+(b.dataset.label||'<span>复制链接</span>');
 }
 async function copyLink(b){
   const address=focusNode?'#node/'+focusNode:view.path;
@@ -262,12 +263,13 @@ async function copyLink(b){
   try{
     await navigator.clipboard.writeText(href);
     field.parentNode.hidden=true;
-    b.innerHTML=icon('tick')+'已复制';
+    b.innerHTML=icon('tick')+'<span>已复制</span>';
     status.textContent='已复制公开链接';
   }catch{
     field.parentNode.hidden=false;
     field.value=href;field.focus();field.select();
-    b.textContent='链接已选中';
+    b.innerHTML=icon('copy')+'<span>链接已选中</span>';
+    status.textContent='链接已选中';
   }
   clearTimeout(b.copyTimer);b.copyTimer=setTimeout(()=>resetCopy(b),1900);
 }

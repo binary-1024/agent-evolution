@@ -267,11 +267,12 @@ function edition(offline) {
 <link rel="canonical" href="${self}"><meta property="og:title" content="${title}"><meta property="og:description" content="${summary}">
 <meta property="og:image" content="${url}assets/cover.png"><meta property="og:url" content="${self}"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${brand}">
-${offline?'<style>'+offlineCSS+'</style>':'<link rel="stylesheet" href="../assets/reader.css?v=agent2"><script defer src="../assets/reader.js"></script>'}
+${offline?'<style>'+offlineCSS+'</style>':'<link rel="stylesheet" href="../assets/reader.css?v=home1"><script defer src="../assets/reader.js"></script>'}
 </head><body class="${offline?'offline':'web'}">
 <a class="skip" href="#main">跳到正文</a>
 <header class="masthead"><nav class="wrap"><a href="${atlas}" class="logo">${emblem}<span>Agent Atlas</span></a>
-<a href="${dir}">研读目录</a><a href="${atlas}">演进树</a>${offline?'':`<a class="download" href="../output/agent-atlas-reader.html" download>下载全书 ↓</a>`}</nav></header>
+<a class="library-home" href="https://binary-1024.github.io/" aria-label="返回首页，人工智能书房" title="返回人工智能书房首页"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 10.5 12 3l8.5 7.5V21H15v-7H9v7H3.5Z"/></svg>返回首页</a>
+<a href="${dir}">研读目录</a><a class="atlas-link" href="${atlas}">演进树</a>${offline?'':`<a class="download" href="../output/agent-atlas-reader.html" download>下载<span>全书 ↓</span></a>`}</nav></header>
 <main class="wrap" id="main">${main}</main>
 <footer class="wrap"><span>Agent Atlas　·　${db.edition}</span><a href="${models}index.html">人工智能册 ↗</a><a href="${evals}index.html">评测册 ↗</a><a href="${dir}">研读目录 ↑</a><a href="https://github.com/binary-1024/agent-evolution">GitHub ↗</a></footer>
 ${offline?'<script>'+js+'</script>':''}

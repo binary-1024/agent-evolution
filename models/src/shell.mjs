@@ -59,9 +59,9 @@ ${style}
 <header class="mast"><div class="wrap topbar">
 <a class="brand" href="${home}" aria-label="AI Atlas 人工智能演进图谱首页">${brand}<span>AI <i>Atlas</i></span></a>
 <nav class="main-nav" aria-label="主要视图">${nav.map(([id,label,short])=>`<a data-nav="${id}" href="${go(id)}" aria-label="${label}">${short?`<span class="large-nav">${label}</span><span class="small-nav">${short}</span>`:label}</a>`).join('')}<a href="${book()}" data-nav="read"${paper?' aria-current="page"':''} aria-label="研读手册"><span class="large-nav">研读手册</span><span class="small-nav">手册</span></a></nav>
-<div class="actions">
+<div class="actions">${ui.libraryHome}
 ${paper?`<a class="search-open" href="${go('search')}" aria-label="搜索图谱">${icon('search')}<span>搜索图谱</span></a>`:`<button class="search-open" data-action="search" aria-keyshortcuts="Control+K Meta+K /" aria-label="搜索图谱">${icon('search')}<span>搜索</span><kbd>⌘ K</kbd></button>`}
-${offline?`<a class="primary" href="${url}">在线版 ${icon('jump',15)}</a>`:paper?`<a class="primary" href="${go('downloads')}">${icon('download',16)}下载</a>`:`<button class="primary" data-action="download">${icon('download',16)}下载</button>`}
+${offline?`<a class="primary" href="${url}">在线版 ${icon('jump',15)}</a>`:paper?`<a class="primary" href="${go('downloads')}" aria-label="下载图谱">${icon('download',16)}<span>下载</span></a>`:`<button class="primary" data-action="download" aria-label="下载图谱">${icon('download',16)}<span>下载</span></button>`}
 </div></div></header>
 <main class="wrap">
 ${paper?'':`<section id="ai-intro"><div class="intro-copy">

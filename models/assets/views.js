@@ -10,6 +10,7 @@ globalThis.modelViews = (db,format='atlas') => {
   const fmt=(n,len=2)=>String(n).padStart(len,'0');
   const icon=(name,size=18)=>{
     const parts={search:'<circle cx="10.75" cy="10.75" r="6.75"/><path d="m16 16 5 5"/>',
+      home:'<path d="M3.5 10.5 12 3l8.5 7.5V21H15v-7H9v7H3.5Z"/>',
       download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
       left:'<path d="m14.5 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',back:'<path d="M21 12H3m7-7-7 7 7 7"/>',
       cross:'<path d="m5 5 14 14M19 5 5 19"/>',copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/>',
@@ -18,6 +19,7 @@ globalThis.modelViews = (db,format='atlas') => {
       tree:'<path d="M6 4v12q0 3 3 3h11M6 11h14"/><circle cx="6" cy="4" r="1"/>'};
     return `<svg aria-hidden="true" class="icon" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${parts[name]}</svg>`;
   };
+  const libraryHome=`<a class="library-home" href="https://binary-1024.github.io/" aria-label="返回首页，人工智能书房" title="返回人工智能书房首页">${icon('home',16)}返回首页</a>`;
   const go=path=>(paper?(evaluation?'../index.html':'../../ai/'):'')+'#'+path;
   const agentHome=offline?'https://binary-1024.github.io/agent-evolution/':paper?'../../':'../';
   const evaluationDesigns=k=>(globalThis.evalReadings||[]).filter(d=>d.model===k).map(d=>[
@@ -135,6 +137,6 @@ ${evaluation?`    <a class="toc-sub" href="${book('methods')}">技术演进　/�
     ${domains.map(d=>`<section class="part" id="domain-${d.id}" style="--tone:${d.color}"><div class="kicker">第 ${fmt(d.num)} 卷　<i></i> ${d.en} ${saveLink('domain-'+d.id)}</div><h2>${d.title}</h2><p class="problem">${d.question}</p>
     ${analysis(d)}
     <nav class="chapter-list">${chapters.filter(c=>c.domain===d.id).map(c=>`<a href="${book(c.id)}"><small>${fmt(c.num)}</small><div><strong>${c.title}</strong><p>${c.question}</p></div>${icon('arrow')}</a>`).join('')}</nav></section>`).join('')}</section></div>`;
-  const ui={D,C,G,N,E,S,X,T,escape,fmt,icon,go,book,readNode,records,forGroup,chapterOf,yearRange,labelYear,source,sourcesOf,analysis,tag,tags,nodeBody,paperChapter,indexPaper,adjacency,ax,all,saveLink,evaluationDesigns};
+  const ui={D,C,G,N,E,S,X,T,escape,fmt,icon,libraryHome,go,book,readNode,records,forGroup,chapterOf,yearRange,labelYear,source,sourcesOf,analysis,tag,tags,nodeBody,paperChapter,indexPaper,adjacency,ax,all,saveLink,evaluationDesigns};
   return ui;
 };

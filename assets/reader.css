@@ -31,6 +31,8 @@ a:hover,button:hover,summary:hover{color:var(--red);text-decoration:underline;te
 .masthead{height:var(--mast);position:sticky;top:0;border-bottom:1px solid var(--rule);z-index:4;background:var(--paper)}
 .masthead nav,.logo,.mark,.cross,footer,.sequence,.read-on,.further,.cluster>h3{display:flex;align-items:center}
 .masthead nav{white-space:nowrap;height:100%;gap:30px;font-size:14px;font-weight:500;color:#335647}
+.library-home{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:5px;min-height:37px;padding:0 9px;border-radius:6px;background:var(--soft);color:var(--tone);font-size:13px;font-weight:500;line-height:1.4;white-space:nowrap}
+.library-home:hover{background:var(--tone);color:white;text-decoration:none}
 .logo{gap:7px;font:580 26px/1 var(--serif);color:var(--ink);letter-spacing:-1px;margin-right:auto}
 .logo span{padding-top:5px}
 .logo:hover{text-decoration:none;color:var(--tone)}
@@ -205,7 +207,15 @@ footer span{margin-right:auto}
  .sequence{font-size:14px}
  footer.wrap{font-size:12px;flex-wrap:wrap;gap:9px 15px}
 }
-@media(max-width:399px){.masthead nav a:nth-child(3){display:none}}
+@media(max-width:500px){
+ .masthead nav{gap:10px}
+ .masthead nav .atlas-link{display:none}
+ .library-home{padding-inline:7px}
+}
+@media(max-width:414px){
+ .download span{display:none}
+ .library-home{padding-inline:5px;gap:4px;font-size:12px}
+}
 @media(max-width:374px){
  .masthead nav{gap:9px;font-size:12px}
  .logo{font-size:18px}
@@ -215,6 +225,10 @@ footer span{margin-right:auto}
  .matrix th,.matrix td{padding-right:5px}
  .mark{gap:5px;flex-wrap:wrap}
  .mark i{width:10px}
+}
+@media(max-width:340px){
+ .masthead .logo img{display:none}
+ .masthead nav{gap:7px}
 }
 @media print{
  :root{--paper:#fff;--mast:0}

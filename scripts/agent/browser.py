@@ -49,6 +49,7 @@ def interaction(p,base):
     assert DATA['nodes']['swarm']['name'] in p.locator('#branch-note').inner_text()
     leaf.click()
     expect(p,'#reader[open] .entry-hook')
+    check_size(p)
     assert p.url.endswith('#node/swarm')
     p.keyboard.press('Escape')
     p.wait_for_function('()=>!document.querySelector("#reader").open')

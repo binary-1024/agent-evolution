@@ -185,7 +185,7 @@
     if(!followOrder.includes(n))followOrder=nodes;
     const i=followOrder.indexOf(n),c=C[n.chapter],d=D[n.domain];
     drawer.style.setProperty('--tone',d.color);
-    $('.drawer-head').innerHTML=`<button data-action="prev" aria-label="上一篇" ${i===0?'disabled':''}>${icon('left')}</button><span>${i+1} / ${followOrder.length}</span><button data-action="next" aria-label="下一篇" ${i===followOrder.length-1?'disabled':''}>${icon('right')}</button>${saveLink('')}<button data-action="close" aria-label="关闭短文">${icon('cross',21)}</button>`;
+    $('.drawer-head').innerHTML=`<button data-action="prev" aria-label="上一篇" ${i===0?'disabled':''}>${icon('left')}</button><span>${i+1} / ${followOrder.length}</span><button data-action="next" aria-label="下一篇" ${i===followOrder.length-1?'disabled':''}>${icon('right')}</button>${ui.libraryHome}${saveLink('')}<button data-action="close" aria-label="关闭短文">${icon('cross',21)}</button>`;
     const body=$('.drawer-body');
     body.innerHTML=`<div class="crumb"><a href="#tree/${d.id}">${d.title}</a> / <a href="#tree/${c.id}">${c.title}</a></div>${nodeBody(n)}`;
     if(!drawer.open)drawer.showModal();

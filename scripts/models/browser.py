@@ -43,6 +43,15 @@ def check_size(page):
       const viewport=document.documentElement.clientWidth;
       const errors=[];
       if(document.documentElement.scrollWidth>viewport+2)errors.push('layout');
+      // All three volumes share this check, including their static and offline editions.
+      const panel=document.querySelector('#reader[open],#drawer[open]')||document.querySelector('body > header');
+      const home=panel?.querySelector('a.library-home');
+      const box=home?.getBoundingClientRect();
+      if(!home || home.getAttribute('href')!=='https://binary-1024.github.io/' ||
+         home.innerText.trim()!=='返回首页' || home.target || home.hasAttribute('data-home') ||
+         box.width<60 || box.height<32 || box.left<0 || box.right>viewport+1 || box.top<0 || box.bottom>innerHeight)
+        errors.push('library home');
+      if(panel && panel.scrollWidth>panel.clientWidth+2)errors.push('navigation width');
       for(const el of document.querySelectorAll('dialog[open],.drawer-body,.sliders,.lab-metrics,.bars,.twigs,.toc .toc-sub,.heading,.node-list,footer,.net,.table,.comparison,.paper,.drawer-head,.mast,.essay,.part,.path-index,.intro-copy,.stats,.record,.field-cell,.field-reading,.case-listing,.case-cell,.field-shelf,.parallel-controls,.parallel-rows,.case-steps,.duet,.tag,.lane,.chronicle,.release-group,.milestone')){
         if(el.clientWidth>0 && el.scrollWidth>el.clientWidth+2 && getComputedStyle(el).overflowX!=='auto'){
           errors.push([el.className,el.clientWidth,el.scrollWidth,el.textContent.slice(0,30)]);

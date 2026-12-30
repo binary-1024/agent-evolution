@@ -22,9 +22,9 @@
   <link rel="preload" href="assets/fonts/reader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="data/atlas.json?v=agent2" as="fetch" crossorigin>
-  <link rel="stylesheet" href="assets/atlas.css?v=agent2">
+  <link rel="stylesheet" href="assets/atlas.css?v=home1">
   <link rel="stylesheet" href="assets/journeys.css?v=agent2">
-  <script type="module" src="assets/atlas.js?v=eval4"></script>
+  <script type="module" src="assets/atlas.js?v=home1"></script>
 </head>
 <body>
   <a href="#reading" class="skip">跳至图谱正文</a>
@@ -45,6 +45,7 @@
         <a href="read/index.html" class="guide-nav">手册</a>
       </nav>
       <div class="mast-actions">
+        <a class="library-home" href="https://binary-1024.github.io/" aria-label="返回首页，人工智能书房" title="返回人工智能书房首页"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 10.5 12 3l8.5 7.5V21H15v-7H9v7H3.5Z"/></svg>返回首页</a>
         <button class="search-open" aria-label="搜索图谱" aria-keyshortcuts="Control+K Meta+K /" data-action="search">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg>
           <span>搜索图谱</span><kbd id="keyhint">⌘ K</kbd>
@@ -104,7 +105,7 @@
       <button class="ghost" data-action="previous" id="reader-prev" aria-label="上一个节点"></button>
       <button class="ghost" data-action="next" id="reader-next" aria-label="下一个节点"></button>
       <span id="reader-position"></span>
-      <button class="round-label" type="button" data-action="share"></button>
+      <button class="round-label" type="button" data-action="share" aria-label="复制链接" title="复制链接"></button>
       <button class="ghost" type="button" data-action="close" aria-label="关闭节点"></button>
     </div>
     <div id="entry-body" class="paper-body"></div>

@@ -60,8 +60,8 @@ ${css}</head>
 <a href="#content" class="skip">跳到正文</a>
 <header class="mast"><div class="wrap topbar"><a class="brand" href="${home}" aria-label="Eval Atlas 首页">${brand}<span>Eval <i>Atlas</i></span></a>
 <nav class="main-nav" aria-label="主要视图">${nav.map(navLink).join('')}<a href="${book()}" data-nav="read" aria-label="研读手册"${paper?' aria-current="page"':''}>手册</a></nav>
-<div class="actions">${paper?`<a href="${go('search')}" class="search-open" aria-label="搜索图谱">${icon('search')}<span>搜索</span></a>`:`<button class="search-open" data-action="search" aria-keyshortcuts="Control+K Meta+K /" aria-label="搜索图谱">${icon('search')}<span>搜索</span><kbd>⌘ K</kbd></button>`}
-${offline?`<a class="primary" href="${url}">在线版 ${icon('jump',15)}</a>`:paper?`<a class="primary" href="${go('downloads')}">${icon('download',16)}下载</a>`:`<button class="primary" data-action="download">${icon('download',16)}下载</button>`}</div>
+<div class="actions">${ui.libraryHome}${paper?`<a href="${go('search')}" class="search-open" aria-label="搜索图谱">${icon('search')}<span>搜索</span></a>`:`<button class="search-open" data-action="search" aria-keyshortcuts="Control+K Meta+K /" aria-label="搜索图谱">${icon('search')}<span>搜索</span><kbd>⌘ K</kbd></button>`}
+${offline?`<a class="primary" href="${url}">在线版 ${icon('jump',15)}</a>`:paper?`<a class="primary" href="${go('downloads')}" aria-label="下载图谱">${icon('download',16)}<span>下载</span></a>`:`<button class="primary" data-action="download" aria-label="下载图谱">${icon('download',16)}<span>下载</span></button>`}</div>
 </div></header>
 <main class="wrap">${paper?'':`<section id="intro"><div class="intro-copy">
 <div class="eyebrow editions">1927<i></i>2026<a class="companion" href="${base}">Agent 演进树 ↗</a><a class="companion" href="${base}ai/">人工智能图谱 ↗</a></div>
