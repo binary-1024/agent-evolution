@@ -47,8 +47,9 @@ def check_size(page):
       const panel=document.querySelector('#reader[open],#drawer[open]')||document.querySelector('body > header');
       const home=panel?.querySelector('a.library-home');
       const box=home?.getBoundingClientRect();
-      if(!home || home.getAttribute('href')!=='https://binary-1024.github.io/' ||
-         home.innerText.trim()!=='返回首页' || home.target || home.hasAttribute('data-home') ||
+      if(!home || home.getAttribute('href')!=='https://binary-1024.github.io/library/' ||
+         home.innerText.trim()!=='返回书房' || !home.getAttribute('aria-label')?.includes('人工智能书房') ||
+         home.title!=='返回人工智能书房' || home.target || home.hasAttribute('data-home') ||
          box.width<60 || box.height<32 || box.left<0 || box.right>viewport+1 || box.top<0 || box.bottom>innerHeight)
         errors.push('library home');
       if(panel && panel.scrollWidth>panel.clientWidth+2)errors.push('navigation width');

@@ -19,7 +19,7 @@ globalThis.modelViews = (db,format='atlas') => {
       tree:'<path d="M6 4v12q0 3 3 3h11M6 11h14"/><circle cx="6" cy="4" r="1"/>'};
     return `<svg aria-hidden="true" class="icon" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${parts[name]}</svg>`;
   };
-  const libraryHome=`<a class="library-home" href="https://binary-1024.github.io/" aria-label="返回首页，人工智能书房" title="返回人工智能书房首页">${icon('home',16)}返回首页</a>`;
+  const libraryHome=`<a class="library-home" href="https://binary-1024.github.io/library/" aria-label="返回书房，人工智能书房" title="返回人工智能书房">${icon('home',16)}返回书房</a>`;
   const go=path=>(paper?(evaluation?'../index.html':'../../ai/'):'')+'#'+path;
   const agentHome=offline?'https://binary-1024.github.io/agent-evolution/':paper?'../../':'../';
   const evaluationDesigns=k=>(globalThis.evalReadings||[]).filter(d=>d.model===k).map(d=>[
