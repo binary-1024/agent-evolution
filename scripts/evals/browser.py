@@ -297,7 +297,9 @@ def evolution(page,base):
     expect(page,'.method-reader')
     q('.pager a[href*="methods"][href*="method-judge"]').click()
     expect(page,'#method-judge')
-    assert q('.paper .method-event').count()==181
+    # The heading can become visible while the static reader is still streaming.
+    page.wait_for_load_state('domcontentloaded')
+    assert q('.paper .method-event').count()==sum(len(m['points']) for m in DATA['methods'])
     check_size(page)
     print('Atlas · opening engraving, reading paths, chronology, comparison, combined filters, search and handbook',flush=True)
 
