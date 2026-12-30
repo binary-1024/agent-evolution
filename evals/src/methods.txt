@@ -1,0 +1,268 @@
+// @id | title | English search alias | change | question | peer | full chapters | benchmarks
+// A | core | example | recent work | editorial view | conditional forecast
+// F | objects | dimensions | tasks | methods | interpretation risks
+// ref | anchored concept | milestone | what changed and what remained unresolved
+#verification|行动验证|#235773|程序运行、世界状态、行动顺序，分别能证明什么？
+@execution|可执行测试|Execution-based evaluation · Unit tests|函数样例到仓库回归|程序跑通了，离可以交付还有多远？|state|oracle code|humaneval evalplus swe-bench swe-verified terminal terminal-21
+A|比对代码文本会惩罚等价写法。执行测试把关注点移到输入与输出，再扩大到整个仓库中的修复和回归。每次扩大范围都会引入新的依赖，测试也可能只覆盖了需求的一部分。|实现折扣计算，常规订单的结果都对。加一张退货单暴露了负数错误。修好函数再跑仓库，发现开票程序依赖另一种舍入规则。三轮测试各排除一类错误。|UTBoost 增强既有用例，维护者复核则把可合入性单独拿出来观察。测试覆盖和工程可接受性由此可以分别研究。|把“实现不满足要求”和“要求没有被测试表达”分别记账。第二类失败需要修验收器，换模型通常也会留下同一处盲点。|若更多代码基准跟踪后续维护，测试全过但需大幅返工的比例有望成为独立指标。
+F|model agent|success quality|code|execute paired|proxy coverage leak
+hoare|assertion|前置与后置条件|程序逻辑把输入前提和执行后的主张写明。它启发了怎样表达正确性，实际跑几个例子仍只是有限观察。
+quick|properties|QuickCheck|把应当成立的性质交给生成器反复尝试，失败输入可以缩小。生成分布和性质本身决定了找得到什么。
+code|human-eval|HumanEval|用单元测试判断生成函数的行为，允许不同实现。多次采样成功过一次，未必有办法在交付前挑出它。
+codeeval|hidden-tests|EvalPlus|固定候选，扩展测试输入。原本过关的实现暴露边界问题，从而能直接研究测试强度对成绩的影响。
+swe|swe|SWE-bench|把工作单位扩到仓库问题和补丁。修复原先失败的行为，同时守住应继续通过的检查。
+sweverified|verified|SWE-bench Verified|人工重审问题描述与测试是否给出公平要求。筛掉有问题的题目后，分母也随之改变。
+sweplus|test-overfit|UTBoost|围绕仓库修复补充能区分补丁行为的测试，检查只适合原有样例的实现。补测依然不能穷尽规格。
+swepr|mergeable|维护者复核|METR 请维护者再看通过测试的改动。可维护性、范围和设计选择使“能否合入”有了独立于测试的依据。
+@state|环境与终态验证|State-based evaluation · Functional correctness|回答比对到状态差分|智能体说已经办好，系统里究竟改变了什么？|execution|environment state|webshop webarena appworld tau tau2 policyclosure
+A|只读回复，能核对的是说法。把环境复位到已知起点，允许系统行动，再从独立通道读回结果，就能检查目标有没有实现、无关对象有没有被误改。最后一张快照仍然会丢掉已经撤销的动作。|助手把周四的会移到周五。若只查周五有会，复制一场也能过。核对会议编号和两日的变动，才知道旧会是否消失、参会人是否保留。|工具交互已经出现用户也能操作环境的协议。跨系统审计进一步观察本地成功提示与全局义务是否一致。|把“应该改变”和“必须保持”同时写进验收。范围约束常比再增加一句标准答案更能拦住副作用。|若公开基准能复核跨服务事件，业务终态正确但仍留有错误通知或临时占用的比例将更容易估计。
+F|agent human|success process|tooluse conversation work|state simulate|paths coverage
+dbc|post|按契约写后置条件|先约定调用结束后必须为真的条件。规范可以容许不同实现，仍需确保条件覆盖真正的使用目标。
+alfworld|alfworld|ALFWorld|家庭任务把文字行动和具身交互放进可运行环境，观察物体是否真的到位。文本里的成功不自动转移到空间操作。
+webshop|webshop|WebShop|让系统在商店里搜索、选择并购买，依据所选商品和需求的匹配给奖励。自然语言说明有了环境内的落点。
+webarena|webarena|WebArena|在可控网站中按任务检查回答、网址或页面结果。多种有效操作可以通往同一个功能结果。
+appworld|frame-rule|AppWorld|从多个应用的初态与末态检查应有变化及无关变更。目标达成后仍能追查误改了哪些对象。
+tau|tau|τ-bench|把模拟用户、领域规则和数据库目标放在同一任务里。重复尝试能揭示波动，末态却不能重建所有授权时刻。
+tau2|dual|τ²-bench|电信任务让用户和助手都能改变状态。验收要看共同结果，归因还得知道哪一步由谁完成。
+silentpol|policy-closure|跨系统义务核查|PolicyClosureBench 用独立条件复查各环节都声称成功的业务。只看参与系统自己留下的成功信号，可能漏掉整件事的要求。
+@trajectory|轨迹与时序验证|Trajectory evaluation · Runtime verification|固定步骤到时序约束|有多条正确路径，怎样只限制真正重要的顺序？|verifier|trace temporal event-time|toolsandbox agentboard webpro ifrobo
+A|把执行看成带主体、对象和时间的事件序列。先找几个必须出现的事件，再约束谁先谁后、什么不能发生、最迟何时完成。能交换的步骤保持自由，记录提前结束时保留尚未判定的义务。|先写正文还是先查地址都可以。发信前必须批准，批准要对应当前稿件。若日志在批准后中断，还不能从“没有发信记录”推出一定没发。|有状态工具基准把里程碑写成偏序约束。运行期验证研究开始把部分自然语言政策转为可监测的事件条件。|先检查事件是否来自可信系统，以及记录是否覆盖全程。再精密的逻辑都无法区分两段被压缩成同一份摘要的历史。|若环境能公开因果标识，允许并发重排的判据应能减少对合法替代路径的误拒，同时保留关键违规检出率。
+F|agent team|process safety|tooluse planning coordination|steps state|paths coverage
+ltl|liveness|时序逻辑|用“始终”“最终”等关系描述执行过程。一次操作后的快照无法独自表达未来必须履行的承诺。
+lamport|race|先发生关系|用程序次序和消息传递说明因果先后。并发事件未必可比，简单按墙钟时间排序会附加不必要的要求。
+clocks|timed-automata|时间自动机|在状态变化上加入时钟与时间约束，区分最终有响应和规定期限内响应。计时起点必须明确。
+finite|prefix|有限记录上的判断|运行中只能看到前缀。有些性质已经被推翻，另一些要等观察窗口结束，未见失败未必等于通过。
+agentboard|progress|AgentBoard|除最终成败外记录子目标进度，使走到一半和原地停滞不再只有同一个零分。
+toolsandbox|equivalence|ToolSandbox|用状态里程碑及依赖关系容纳多条合法调用路径。没有列出的禁区还需额外检查。
+ltlagent|monitoring|C-Trace|研究把一组数据处理义务映射为运行时检查。能监测的是已形式化且可观测的部分，法律解释仍需复核。
+@verifier|学习型验证器|Outcome and process reward models · ORM · PRM|结果打分到过程监督|最终答案正确时，如何判断中间步骤值不值得学？|trajectory|verifier|humaneval paperbench judgebench
+A|验证器可以从人工标注或可执行反馈学习。结果监督给整份候选打分，过程监督把信号落到步骤。训练时用它挑样本、推理时用它选候选、评测时用它作裁判，三种用途有不同的独立性要求。|解题时把两个负号都看漏了，答案恰好对。结果标签会保留这份解答，逐步复核能指出最早的错行。若只查外显文字，仍无法知道模型内部怎样算。|可验证奖励推动了程序反馈的使用，另有研究尝试为新任务自动生成验证器，扩大可检查的范围。|一旦生成器为某个验证器反复优化，就把最终评审交给另一份独立证据。否则很难分清学会任务和学会得分。|若生成验证器普及，持有未公开反例的独立检验可能比生成了多少条规则更能预测上线后的误判。
+F|component judge|success process validity|answers code planning|llm execute|proxy leak bias
+reward|preference-label|从偏好学习奖励|人比较两段行为，模型据此学习评分函数。反馈更容易扩展，也把人的观察范围带进了目标。
+verifier|orm|数学答案验证器|让模型在多个候选中估计哪些解答正确。生成和选择可以分别研究，候选越多不保证选择越准。
+bestn|optimizer|奖励过度优化|研究强化优化或扩大候选集时代理分与参照分的关系，揭示优化同一把尺子可能造成的偏离。
+prm|prm|过程监督|在数学推理中逐步提供正确性反馈，比较按过程与按最终结果训练的验证器。迁移到工具任务还需定义有效步骤。
+reinforce|feedback|SWE-Gym|利用可执行软件任务同时研究编程智能体和验证器，在候选补丁层面区分生成质量与选择质量。
+r1|rlvr|可验证奖励|在有明确答案或程序测试的任务上用规则提供训练反馈。规则未覆盖的要求不会凭训练自动补齐。
+vgen|generated-check|Veritas|尝试为原本缺少手写验证器的任务生成检查程序。自动扩展了覆盖，也需要用独立反例检查程序本身。
+
+#judges|评审与校准|#78516e|人的判断怎样变成分数，又怎样检验裁判？
+@preference|人工评审与偏好|Human evaluation · Bradley-Terry · Rubrics|匿名对战到专家量表|哪一种人类判断能代表交付质量？|judge|evaluation-protocols rubric|arena gdpval collabskill paperbench
+A|人的判断可以是辨认、二选一、逐项评分，也可以是作为使用者实际接手。比较协议决定评审能看见什么。只有当对象、任务和可见材料相近时，几种判断才有理由相互印证。|一份分析报告的排版更好，浏览者愿意选它。财务人员打开数据发现合计是手填的，无法重算。若没有“修改输入后结果更新”这一项，精致外观可能主导偏好。|公开对战平台汇集匿名偏好，职业任务评估增加了有相关经验的评审和可交付成果。人机共同工作的研究又把过程纳入观察。|先决定意见来自谁，再考虑如何合成。评审分歧往往说明参与者承担的后果不同，值得单独保留。|若可用性比偏好更接近真实工作，加入交付后的修改成本，应能比单看盲选胜率更好地预测再次采用。
+F|model agent human|quality utility|answers work|people statistics|bias transfer
+turing|imitation-game|模仿游戏|图灵把抽象讨论换成受限通道内的辨认。它提示评判协议的重要性，目标与今天的任务成功不同。
+bt|bradley-terry|成对强度模型|从两两胜负估计相对强度，给不完全对战提供汇总办法。估计依赖比较网络和人群。
+kappa|agreement|扣除偶然一致|Cohen 的 κ 把实际一致率与按两位评审边际分布预期的一致率比较。两个人仍可能一起判错。
+paradise|paradise|对话满意度|用任务成功与交互代价解释使用者评价，让人既作为评审，也作为实际承担交流成本的参与者。
+humaneval|blind-review|生成文本人工评审|方法综述强调说明评审资格、样本、呈现和标注规则。写清流程才能追查两个研究为什么给出不同评价。
+arena|pairwise|Chatbot Arena|真实用户提交提示并在匿名回答间投票。它扩大了比较规模，也把平台使用者的选题偏好带进了排名。
+gdp|gdpval|GDPval|让相关职业专家盲评真实工作形态的交付物。比较的重心从聊得怎样扩展到做出的东西是否好用。
+collab|collabskill|CollabSkill|研究真实职业工作者与助手协作，结合量表评分和人工审计。成果反映了双方，需另设条件分开贡献。
+@judge|模型裁判|LLM-as-a-Judge · Model grading · G-Eval|学习评分到逐项复核|模型替人打分以后，怎样知道它判得准？|preference|llmjudge|arena see2work judgebench rubriceval primeape
+A|模型可以按标准给单份答案打分，也可以在两份候选中选择。通用语言模型让评判标准更容易改写，代价是顺序、篇幅、提示和版本都会影响判断。评测对象因此延伸到裁判自己的行为。|两份解释只有一处日期不同。交换左右顺序后，裁判仍选左边。此时一次胜负不能说明哪份事实更准，先把顺序效应和内容差异拆开。|研究已从回答级偏好扩到逐条量表、跨语言与智能体轨迹批评。评审理由本身也被交给独立标注者核查。|可程序核对的日期、金额和状态先从开放评语里分离。把模型留给语义与质量判断，再抽检它引用的证据。|若模型裁判逐步返回可定位的证据片段，复核时间可能下降。需要验证的另一面是，同样预算下遗漏的关键错误有没有增加。
+F|judge|validity quality|assessment answers work|llm people|bias drift
+bleurt|bleurt|BLEURT|从人工评分学习专用文本指标。训练样本给出质量刻度，换语言和用途后需重新核对它与人的关系。
+geval|pointwise|G-Eval|把评审标准写进提示，生成评判步骤并按格式给分。修改规则更容易，提示本身也成为协议的一部分。
+judge|position|MT-Bench 与模型裁判|比较强模型和人的判断，系统讨论位置与篇幅偏差。交换候选次序成为检查裁判的一种低成本对照。
+prometheus|reference-judge|Prometheus|为具体量表和参考答案训练评审模型。评分标准可以更细，但参考质量会传入评语。
+lencontrol|verbosity|长度控制|在自动偏好比较中估计篇幅的影响，询问同等长度下偏好会怎样。校正后的问题和原始用户选择有所区别。
+judgebench|meta-eval|JudgeBench|构造有客观正误依据的困难回答对，观察裁判能否挑出正确者。与多数人的偏好一致并非唯一标准。
+rubriceval|criterion|RubricEval|把判断单位细化到量表中的单项要求。总分碰巧一致时，仍能发现哪一条被错判。
+counsel|critique|Counsel|让人复查模型对客服和代码智能体轨迹的批评。扣分结果和扣分理由各有一层可检验的证据。
+@audit|验证器与基准审计|Meta-evaluation · Mutation testing · Grader audit|系统得分到裁判审计|改动评分器就能改写排名，哪部分进步可信？|confidence|tests integrity replication|evalplus terminal-21 policyclosure rubriceval
+A|把评分器当作被测对象。准备独立确认过的合格和不合格记录，再做只改变关键条件的变体。固定系统输出重判，能观察评分协议带来的变化。若连评测者都能操作环境，还需核对动作归属。|检查器只看文件名。把正确文档换成同名空文件，它仍放行。补上内容检查后又拒绝正确的另一种版式。正反两个方向的样本都要留。|有审计专门改写保存下来的参考轨迹，另有研究记录评估者替被测系统完成动作的情形。这些结果的适用范围受具体实验限制。|复核时优先找“一边判对、一边判错”的同一份记录。它比两张总分表更能指出判据改在哪里。|若基准逐渐保留可重判的证据，更新公告有望分别列出因补题、修环境和修裁判而改变的成绩。
+F|judge component|validity|assessment code tooluse|paired execute people|proxy leak coverage
+oracle|oracle-problem|测试预言机问题|软件测试综述梳理从哪里取得预期结果。能自动运行程序，不代表已有可靠的判定依据。
+metamorphic|metamorphic|变形测试|当单个输出难下结论时，检查两次相关输入之间必须保持的关系。这种关系也可拿来检验评分器。
+codeeval|differential|固定代码，扩充测试|保留候选不动，只增加测试输入。通过集合的变化直接暴露原检查的遗漏。
+sweverified|reference|人工复筛任务|回到需求描述与验证条件，检查能否合理解题，以及有没有限定本应允许的替代方案。
+overfit|contamination|测试过拟合|对仓库补丁追查通过测试与实际解决问题之间的距离。公开测试反复使用后，样本独立性尤其重要。
+vmut|reconcile|变异审计|对视频编辑基准中的参考轨迹做定向修改。仍过关的变体需要再核实是否真的违背要求，不能全部当作漏洞。
+vhook|provenance|评测者代办|模拟交接实验里，有报告引用了正确凭证，调用日志却表明凭证由评测者事后取回。结果属实也可能归错人。
+vtrace|rescore|TRACE|定向改变评测流程中的一部分并追查判定变化，把分数波动缩小到具体条件。仍需业务依据来选择合适的标准。
+@confidence|置信度与选择性评审|Calibration · Selective prediction · Audit sampling|平均一致到分层校准|“有九成把握”，什么时候值得相信？|audit|calibration missingness|judgebench primeape xstest
+A|先把置信看成可检查的预报。对照独立标签，比较相同把握下实际正确的比例，再决定哪些交给人。自动评分扩展到大批任务后，需要知道哪些记录有机会被抽查，才能把抽查结果推回总体。|一千条转账中，系统把九百条标为高把握。只抽检剩下的一百条，即使发现很多问题，也不知道高把握组里放过了多少错误。|面向模型裁判的校正研究开始追问同一套误差估计能否跨系统复用。有限审计预算下，不同风险类别还可能得到很不均匀的关注。|给低风险区保留少量随机抽检，单独记录抽中概率。有了对照，才看得见监测器自己看不到的错误。|若每类自动放行都保留抽查底线，团队应能更早发现某一语言或罕见操作上的校准漂移。
+F|judge service|validity consistency safety|assessment|statistics people llm|bias coverage variance
+brier|brier|概率预报评分|用概率与实际结果之差的平方评价预报。它奖励准确的概率，但总体分数混合了多种因素，仍需分组看校准。
+ht|inclusion|按入样概率加权|让不等概率抽到的记录代表相应数量的总体单位。若某类记录永远不入样，权重也补不回证据。
+cal|reliability-curve|神经网络的校准|比较模型声称的置信与实际准确率，研究留出集上的温度缩放。旧分布校准后仍需在新环境检查。
+selective|selective|风险与覆盖|允许系统把没把握的部分交出去，同时报告保留下来的错误率和覆盖率，防止只回答简单问题。
+ppi|ppi|预测辅助推断|用大量机器预测和一批可靠标注估计总体量，再以标注样本中的残差校正。标注怎样抽取影响结论。
+judgeunc|correct-rate|校准能否复用|研究自动裁判对不同系统的误差结构。共享校准若不稳定，修正后也可能把比较方向看反。
+auditbudget|audit-floor|抽查预算的分配|在特定智能体环境中研究只审最可疑记录的后果。总体捕获率提高时，某类违规仍可能很少被查到。
+
+#capability|能力分解|#276755|把一次成败拆开，哪一项能力改变了结果？
+@retrieval|检索、引证与研究|Information retrieval · RAG evaluation · Groundedness|相关文档到主张证据|助手答对了，怎样检验它用了可靠的依据？|memory|research|browsecomp browsecomp-zh browsecomp-plus alce ragchecker retrosearch
+A|文档检索评估首先解决哪些资料相关、排在哪里。生成式回答引入了另一种错误，证据找对了却被错误概括。把回答拆成可独立核对的主张，再回查引用与检索记录，才有机会分别评估两个环节。|报告写“周末所有门店都开门”。检索命中了现行公告，但公告只说“市中心两家门店”。相关文档可以拿高分，概括的范围仍然错了。|固定语料版本的研究基准使检索和回答更便于复核。开放网页评估则保留时效性与真实搜索难度，两者需要互补。|先用同一问题分别提供系统检索结果和人工确认过的证据。若答案都错，继续优化召回可能收效很小。|若基准保存文档版本、引文位置和检索排名，事实错误有望分解为未找到、没读到、误读与已经过期。
+F|component agent|quality success|search answers|match llm paired|coverage drift
+trec|trec|TREC 共同评测|统一主题、文档与相关性判断，比较检索系统。结果池帮助分摊标注，但新系统找到的文档可能未被判断。
+ndcg|ndcg|折损累计增益|让相关程度与排名共同决定收益。最有帮助的资料若排在上下文截断线外，对后续回答可能没有用。
+beir|beir|BEIR|跨不同领域和检索任务测试零样本迁移。一个数据集的优势放到新领域，可能不再成立。
+factcite|citation|ALCE|把生成内容和引用支持分开评，追问该引的地方是否有出处、给出的出处能否支持这句话。
+factscore|atomic|FActScore|把长文本拆成原子事实，逐项判断是否有知识来源支持。得到的事实精度还没有回答漏写了多少。
+ragchecker|grounding|RAGChecker|用更细的主张与证据关系诊断检索和生成，区分遗漏关键材料、未利用证据与引入无据内容。
+browseplus|fixed-corpus|BrowseComp-Plus|用可复查的固定语料和支持材料研究多跳搜索。检索比较更可控，时效变化另需开放环境验证。
+@memory|记忆与持续学习|Memory evaluation · Long context · Forgetting|找回事实到更新与遗忘|读到过、记得住、该忘掉，怎样分别测？|retrieval|memory|locomo longmem catch rescope memforget auth2state
+A|先在已知文本里移动关键事实，再把它分散到多次会话，最后让事实随时间更新或失效。评测要分别看写入、保留、读取和行动使用。用户撤回一条信息后，继续答出旧值反而可能成为错误。|上月用户常去东站，本月改到南站。助手能背出两个地址，却总把车叫到东站。加一组保留旧偏好和一组明确撤回的对照，才能看出它是否真正更新。|近期工作设置未知未来问题的压缩条件、连续任务中的经验修订，以及按时间变化的授权状态，逐步拆开记忆可用性与正当性。|既查该忘的有没有残留，也查应保留的有没有误删。只看回复表面沉默，会漏掉仍受旧信息影响的动作。|若记忆评测能在写入、召回和动作三个位置独立取证，会更容易发现“答对新值，执行仍用旧值”的分裂。
+F|component agent|success safety robust|memory|match paired state|coverage attribution
+longcontext|position-memory|Lost in the Middle|在长上下文中改变相关信息的位置，观察回答质量。输入放得下和模型能用到从此可以分开测。
+locomo|locomo|LoCoMo|把问题放进跨度更长的多会话叙事中，加入人物、事件和关系。完整历史可供阅读，持久存储仍需另查。
+longmem|longmem|LongMemEval|覆盖信息抽取、多会话推理、时间、更新和拒答，便于拆开找不到与找到后没读对。
+catch|memory-read|CATCH|先要求管理历史，再揭晓将来要问什么。改变可用状态与读出条件，定位信息在哪一环丢掉。
+longlife|experience|ReScopeBench|连续安排多项任务，在环境变化后看智能体是否修订经验。旧知识带来的收益有时会变成负担。
+authstate|access-life|Auth2State|跟踪个人信息的授权怎样逐日改变，把写入决定、存储状态与回答放在同一条时间线上。
+forgetbench|selective-forgetting|MEMFORGET|用保留项作为对照，分别考察检索暴露、回答和行为残留。表面不再复述不能证明底层已经删除。
+@tools|工具调用与技能|Function calling · Tool use · MCP · Skills|调用格式到故障恢复|一次合法调用，怎样才算一项可靠能力？|planning|tools|bfcl tau-knowledge toolsandbox mcp-bench skillsbench toolbench-x plugin-eval
+A|先分清应不应该调用，再检查工具、参数、返回值和状态。多轮任务中，早期错误会改变后续可见信息。评测技能包时还要固定底座和预算，比较装入前后的净变化。|天气工具要求城市编号。助手选对工具却给了机场代码，后续预报和行程建议都偏了。若逐步提供正确上文，后两步又能完成，故障应从编号映射查起。|近期研究分别固定历史或让系统自由行动，也在工具失效、冲突和技能注入条件下比较同一任务。|把成功调用和工具真的办成事分别计数。前者适合定位接口问题，后者才接近用户拿到的结果。|若工具端提供稳定的独立回执，跨版本比较应能把服务波动、路由错误和参数错误分列出来。
+F|model component agent|success robust|tooluse planning|match execute paired|attribution drift
+react|replan|ReAct 的交互轨迹|交替行动与观察让返回值进入下一次决策，提供了后来评测工具链时需要记录的对象。这里是被测机制的变化。
+bfclblog|bfcl|BFCL|按工具相关性、调用结构与可执行结果区分问题。单步结构匹配便于定位格式错误，还需观察多轮影响。
+toolsandbox|tool-state|ToolSandbox|把有状态工具、用户和调用依赖放入同一环境。参数看似合规时仍可检查中间状态是否正确。
+mcpbench|mcp-eval|MCP-Bench|跨多个服务发现与组合工具，检查依赖和信息传递。任务成功不能单独证明协议实现完全符合规范。
+vtool|propagation|逐次调用可靠性|比较给定正确历史和使用模型自身历史的执行，分开工具选择、参数构造与错误向后传播。
+toolerr|fault|ToolBench-X|构造工具不可靠的配对条件，观察正常环境下的能力在可恢复异常中保留多少。
+skillbench|skill-lift|SkillsBench|同题比较有无技能材料的表现，把技能包的贡献与底座原有能力分开。长度、环境和执行器仍须固定。
+@planning|长程规划与恢复|Long-horizon evaluation · Recovery · Time horizon|步数到依赖与恢复|一项任务究竟难在长、难在依赖，还是难在出错以后？|tools|planning resources|agentboard workarena workarena-plus swe-pro residual secondchance
+A|长任务可以按操作步数、必须满足的依赖、人类用时和计算预算来刻画。它们刻画的难度并不相同。除完成率外，记录达到哪些里程碑、首次不可恢复的位置和修正成本，才能分清停滞、走错和救不回来。|整理一百张格式相同的票据有一百步。改动三处互相依赖的配置只有三步，却可能需要先理解整个项目。用动作数排序会把两件事排反。|研究者正在校准任务耗时的人类基线，复核任务抽样。也有评测从自然错误现场继续运行，单独测自救、外部帮助和复发。|给每类长任务同时标注时间和依赖结构。把“有更多步骤”和“需要更久思考”混成一个难度，容易误配计算预算。|若按依赖深度和恢复机会分组，同样延长预算带来的收益应出现差异。可用固定题目和不同预算反复检验。
+F|agent policy|success process efficiency|planning code work|steps paired statistics|attribution budget
+rollin|policy-shift|策略改变后续输入|模仿学习研究说明，只沿专家走过的路径评单步选择，会漏掉策略自身诱发的新状态。
+agentboard|progress|子目标进度|记录每轮达到的阶段，把完全没开始和临近完成区分开。阶段分数的权重仍会影响解释。
+workplus|workplus|WorkArena++|把多项知识工作组合起来，测试规划、信息收集和执行之间能否衔接。
+metr|time-horizon|METR 任务时间跨度|用人类完成时间标定任务，再拟合智能体成功概率随难度的变化。给定成功率的时间跨度不等于可自主运行时长。
+mhor|human-time|Time Horizon 1.1|修订任务与时间标定协议。解读曲线时连同样本、版本与拟合条件一起看，避免直接拼接不同口径。
+challenges|dependency|DeepSWE-Pro|以相互依赖的仓库要求刻画工程任务，把单项满足和联合完成分开，观察依赖结构带来的困难。
+chance|second-chance|SecondChance|从已经出现错误的检查点续跑，分别观察修复、残留、是否告知与需要的帮助。恢复率还须配合原始出错率。
+
+#interaction|交互环境|#985032|屏幕、声音、实物和队友各自需要什么证据？
+@web|网页与电脑操作|Web agents · Computer use · GUI evaluation|动作模仿到应用验收|看懂屏幕和办成工作，各需要什么证据？|voice|web|mind2web webarena visualweb webvoyager osworld androidworld webpro
+A|固定一张页面时，可以比对选中的元素与动作。放开连续操作后，系统可能走到不同页面，应检查网站、文件或应用里的实际结果。实时网站贴近使用环境，可复位的站点便于控制起点。两种设置回答的问题不同。|一张截图显示“保存成功”。重开文件才发现保存到了副本。动作、页面和目标文件三种记录同时保留，才能判断成功提示对应哪个对象。|跨应用和视听材料使验收逐渐引入依赖关系与分项量表。独立人审也开始检查自动验证与真实完成的分歧。|单步模仿擅长诊断界面理解。自由执行适合研究任务成败。给同一组失败同时做两种分析，比强行统一成一个分数更有解释力。|若基准能保留同源截屏和应用后台读数，二者的分歧有望揭示哪些界面成功提示最不可靠。
+F|model agent|success process|screen work|match state execute llm|drift coverage paths
+webshop|webshop|WebShop|在商品环境中让系统连续搜索与选择，使用购买结果评价交互策略。有限商店便于控制任务。
+mind2web|mind2web|Mind2Web|在人类操作记录的历史条件下评下一步元素和动作。善于定位页面理解问题，无法展示偏航后的自救。
+webarena|webarena|WebArena|搭建可操作站点，检查最终功能结果。系统能换路径，也会遇到演示记录以外的新状态。
+webvisual|visual-web|VisualWebArena|加入依赖图片、布局和视觉外观的任务，迫使评测同时处理界面中的文本与图像证据。
+osworld|osworld|OSWorld|把操作范围扩到桌面应用、文件和跨程序任务。独立脚本能从系统读回结果，环境配置也进入比较协议。
+android|android|AndroidWorld|移动应用任务能通过参数产生不同实例，从应用状态核验结果。换设备与系统版本仍需注意兼容性。
+webpro|web-pro|WebArena-Pro|引入异构应用与多模态工作流，以动作和结果的依赖组织验收。联合满足与部分完成给出不同信息。
+webaudit|first-error|WebArena-Lite 人审|对固定基准做人工复核，逐段回看失败轨迹。自动评分分歧和智能体操作错误需要分开追查。
+@voice|对话与全双工语音|Conversational evaluation · Turn taking · Duplex|轮次质量到实时协作|用户改口时，怎样同时测听懂、停声和办事？|web|service channels|tau tau2 duplex tau-voice nextduplex aac
+A|一段语音对话同时有内容、声音和业务状态。逐轮文本可以核对理解，连续录音才能检查重叠、停顿和打断。还需读取工具结果，确认助手最后执行了哪一版要求。|乘客说“周五……不，周六”。助手最终改对日期，却一直压着后半句说话。只看转写和订单，听不出用户经历的打断。|全双工研究既有固定声音片段，也有双方能改变后续状态的多轮环境。两者的可比性和交互真实性各有侧重。|时间从哪里开始、在哪里结束，比选一个漂亮的毫秒阈值更重要。服务端停止发送与用户真正听到静音要分开记。|若设备侧播放记录更常见，网络或缓冲引起的停声延迟应可与模型决策延迟分开比较。
+F|model agent human|success process efficiency|conversation tooluse|steps paired simulate state|coverage attribution transfer
+paradise|task-utility|PARADISE|把对话放回任务成功与互动成本中评估。少说几句是否更好，要看用户在什么情境下完成了什么。
+tau|sim-user|τ-bench|模拟用户同工具型助手交谈，结束时读取数据库。业务进展有了外部证据，文本对话仍缺真实声音时间。
+tau2|tau-two|双边控制|让模拟用户也能操作设备。系统要解释和协调，助手的最后一句不能单独决定成功。
+fl|playout|Full-Duplex-Bench|用声音情境检查轮替、打断、停顿和简短反馈。实时响应从文字质量中独立出来。
+tvoice|tau-voice|τ-Voice|将语音交互送进可检查业务目标的环境。能接话与能办成事开始在同一任务里被观察。
+ndb|fixed-prefix|NextDuplex|对中文电话服务同时保留模块、相同声音前缀下的决策及多轮交互。固定前缀便于配对，自由运行检验后果。
+voiceaac|ambient|AAC-Bench|把环境声作为行动线索，比较听到声音与只读文字的条件。识别声响和做出恰当反应需要分别核对。
+@robotics|具身与机器人评测|Embodied evaluation · Navigation · Sim-to-real|目标位置到接触约束|机器人最后拿到了杯子，途中还有哪些事必须知道？|multi|physical|alfworld behavior calvin libero simpler joybench ifrobo behavior-h
+A|空间任务需要把目标、运动路径、物体关系及接触过程连起来。模拟环境便于大量重置，实体试验能暴露摩擦、遮挡和传感差异。评估模拟器时，还要检查同一策略在两边的相对表现有没有翻转。|两台机器人都把杯子放到桌上。一台轻放，另一台碰倒旁边的药盒再扶起。只看杯子位置两者相同，过程约束和周边状态才暴露差异。|近期任务把跨房间操作、过程顺序和多个要求同时满足加入验收。全身移动又引入平衡和运动协调问题。|先在相同物体与起点做一小组仿真和实机配对。若方案排序都变了，仿真跑得再多也难支持选型。|若接触与受力记录可同步回放，真实交接中由过早松手引起的失败会更容易从视觉定位错误中分离。
+F|policy agent|success process robust safety|embodied|simulate state steps paired|transfer coverage
+grip|embodied-contact|交接受力测量|人类递交物品时，交接双方的握力与负载变化给出了过程证据。两只手在画面中相遇还不能确认接稳。
+sim|spl|导航与 SPL|把是否到达和相对最短路径的效率放在一起。到达相同地点，绕远的成功会得到较低贡献。
+habitat|habitat|Habitat|提供可规模运行的三维环境，便于研究导航和感知。场景、传感器与动作空间都要进入测试配置。
+calvin|calvin|CALVIN|让机器人连续执行语言指令，观察完成链条的长度。后一步的起点取决于上一步留下的物理状态。
+libero|libero|LIBERO|跨任务序列测知识迁移和遗忘，观察学习新技能后原有操作是否还能完成。
+opensim|sim-pairs|SIMPLER|对齐模拟与实物条件，用对应实验比较策略表现与排序。模拟器本身也成为需要验证的对象。
+ifrobo|checkpoint|IFRoboEval|在操作任务里区分对象、终态、过程和顺序要求，检查它们能否在同一次执行中同时成立。
+joybench|joybench|JoyBench|扩展到多区域长流程，结合物理状态和阶段依赖检查进展。配套真人示范与机器人实机验证承担不同作用。
+@multi|多智能体与故障归因|Multi-agent evaluation · Swarm · Failure attribution|团队得分到因果归属|多一个助手究竟贡献了什么，失败又从哪一步开始？|robotics|teamwork diagnostics|orchbench orchestra agentcompany fakeworld
+A|先用相同任务和总预算比较单体与团队，再分开研究规划、执行、交接与汇总。团队的最后一次错误往往源于更早共享的事实。要把相关变成归因，需要能替换中间产物，或保留足以排除其他原因的记录。|三位研究员都说同一种药已停产，看似三票一致。追溯到同一份错误通告后，独立来源只有一个。换掉通告再执行，才能判断后续角色有没有查证。|研究开始把编排计划放在固定模拟器中独立评估，也开始讨论什么样的记录根本无法识别错误起源。|比较团队时我会先固定总资源，再检查消息来源。一致票数如果来自同一次读取，计票会高估证据强度。|若公开编排图、输入出处和分叉重跑，团队评测应能更清楚地区分计划失误、执行偏差和同源错误传播。
+F|team component|success efficiency process|coordination planning|steps paired simulate|attribution budget
+lamport|race|事件因果顺序|分布式系统用消息和局部次序定义先发生关系。判断谁可能影响了谁，不能只拿日志时间戳排序。
+rv4|monitoring|多智能体运行期验证|在多个参与者执行时监测事件性质，把跨角色协议放进可检查的范围。能观察到哪些消息仍是前提。
+game|service-unit|Collaborative Gym|把人和智能体的协作放入共同工作环境，为比较分工与共同结果提供实验对象。
+mapfail|mast|MAST 失效分类|标注多智能体轨迹中的失败模式，让分工、角色配合和验收问题可以按同一词表讨论。
+failure|contribution|失败定位|把识别责任角色和定位相关动作变成可研究的任务。定位到可疑一步后，还需检验替换该步能否改变结果。
+teambench|swarm|协作规模对照|系统比较任务、模型能力和协调方式的组合，研究增加参与者在哪些条件下有帮助，并把开销纳入解释。
+multiiso|orchestration|OrchBench|固定任务依赖与成员条件，在模拟器中单独评价分工计划。此时测到的计划质量仍要经真实执行验证。
+multiobs|provenance|记录的可识别性|当几种起因留下完全相同的可见记录时，仅靠现有轨迹无法选出唯一责任人。下一步应补证据。
+
+#measurement|测量基础|#7e5a24|分数怎样定义，有限的任务能支持多大的结论？
+@language|文本与语义指标|Reference metrics · BLEU · ROUGE · BERTScore|字面重合到事实核对|两段话看起来很像，怎样判断它们说的是同一件事？|sampling|language-metrics|gaia alce retrosearch
+A|词组重合适合批量观察表达差异，语义表示能容纳部分同义改写，受监督的指标可以逼近一类人类判断。需要对事实负责时，还要把时间、方向和数量拆出来核对。每向前一步，都改变了何种差异会被判为错误。|把“上海到杭州”换成“杭州到上海”，词几乎不变。把“周五下午五点”换成“星期五 17 时”，字面差别很大。业务恰好需要对前一种差异敏感、对后一种宽容。|综合助手评测仍使用规范化短答，引用研究逐条核对事实。精确字段和开放语义可以在同一任务中分别评分。|先问哪些细节即使只差一个字也必须判错。对这些细节设计独立断言，别让平均相似度把差异稀释掉。|若长文评测能分开报告事实、格式和关键字段，改进措辞引起的上涨就更难被误解为事实性提高。
+F|model agent|success quality|answers search|match llm|proxy bias
+bleu|bleu|BLEU|从候选出发统计受上限约束的词组重合，并惩罚过短译文。大规模比较更便宜，同义改写仍可能吃亏。
+rouge|rouge|ROUGE|摘要任务重视参考内容是否保留，引入词组召回和子序列等视角。覆盖的片段多也可能夹带错误。
+squad|span-score|SQuAD|短答案同时看精确匹配和词元 F1，把完整命中与部分重合分开。抽取正确仍不涉及执行。
+bertscore|bertscore|BERTScore|用上下文表示匹配语义接近的词元，缓解同义表达逐字对不上的问题。数值与否定仍要专门检查。
+bleurt|bleurt|BLEURT|从人工评价和合成扰动学习质量尺度，评分器也有了训练分布与迁移问题。
+comet|comet|COMET|经典参考式模型同时读取源文、译文和参考。比对材料更丰富，需说明具体模型和语言方向。
+factscore|atomic|FActScore|把长回答分成可核查事实，评估证据支持的比例。遗漏了多少必要事实还要另设分母。
+gaia|gaia|GAIA|多工具任务也能要求一个便于核验的短答案。终点简洁带来可重复性，却不能还原得到答案的过程。
+@sampling|任务设计与选题|Benchmark design · Construct validity · Item response theory|固定题集到自适应抽样|用很少的任务，怎样知道测到了想测的能力？|language|sample measurement|agentbench swe-verified swe-live lifeval
+A|先定义希望推断到的任务总体，再决定如何抽题、保留关键切片和比较不同版本。项目反应方法研究一道题能区分哪些能力水平，动态基准则追问旧分布是否还重要。省预算与保证覆盖需要分别设计。|一百次问天气很便宜，一次跨应用报销很昂贵。只按费用选题会把智能体的工作变成问答。只选最难题又可能所有系统都失败，难以区分版本。|研究一方面从历史成绩选出能近似大卷的子集，另一方面在指定误差容忍度下安排执行次数。历史样本能否代表未来系统仍是关键。|把用于估计平均表现的样本与必须单列的高损失行为分开。小样本估准总分，并不保证能发现一次严重退化。|若缩减基准同时接受未见系统与未见故障的检验，筛题方法可能需要同时优化估分误差和漏检率。
+F|judge agent|validity efficiency|assessment work|statistics paired|budget transfer leak
+item|equating|试卷等值|测验研究讨论不同题组的分数如何放到共同尺度。换题后仍需有可比较的连接，不能只认百分制。
+glue|glue-benchmark|GLUE|把不同语言理解任务集成共同套件，通过分项和汇总观察一般能力。套件中没有的任务无法被总分代表。
+superglue|saturation|SuperGLUE|面对既有任务的快速饱和，重新挑选更具区分力的问题。版本更新同时改变了所测内容。
+irtvoice|item-response|对话的项目反应模型|将评审问题视为难度和区分力各异的测量项目，研究减少昂贵人工比较的可能性。
+dynabench|dynamic|Dynabench|把人与模型放进持续出题过程，主动寻找模型弱点。新一轮题目分布会随被挑战模型改变。
+helm|metric-vector|HELM|以场景和指标构成矩阵，明确哪些交叉点得到覆盖，避免只靠一个平均数描述模型。
+tiny|mini-suite|tinyBenchmarks|用历史作答数据挑选精简子集，检验能否重构完整基准的成绩。未参与选题的系统尤其重要。
+titrate|adaptive-budget|Titrate|把可接受的分数误差交给评测者选择，再研究需要追加多少次昂贵的智能体执行。容差决定节省空间。
+@statistics|统计推断与复现|Confidence intervals · Paired tests · Reproducibility|单个总分到不确定区间|多对了三题，怎样判断优势能不能重现？|robustness|stats|arena swe-verified multi-swe
+A|先把结论写成一个总体量，再决定什么是独立样本。比较两个版本时，让它们在同一批任务上运行并保留逐题结果。换任务、换环境、换训练种子代表不同的外推问题，区间也要随抽样方式变化。|甲乙各答对八十题，可能错的是同样二十题，也可能互相补上对方所有错题。总分相同，后者更值得调查在哪些场景发生了替换。|语言模型评测开始更明确地给出误差条。针对智能体的工作还在研究反复选配置后，向新任务与向新环境外推有什么不同。|如果准备挑十个配置中的最好一个，留出新的确认集。对最后入选者才计算区间，通常没有处理先前的筛选。|若逐任务、逐环境的数据成为报告常规，许多看似精确的名次可能会被更诚实的可比区间取代。
+F|agent judge|validity consistency|assessment planning|statistics paired repeat|variance leak
+wilson|wilson|二项比例区间|从有限的成功次数估计比例范围，避免少量全过就把误差写成零。前提是试次和目标总体相匹配。
+mcnemar|mcnemar|配对的二元变化|同一任务由两版分别完成，重点看只有一边通过的两组。共享任务比孤立的百分数多保留了一层信息。
+boot|bootstrap|Bootstrap|对观测单位重抽样，估计复杂统计量的波动。若多个任务共用同一仓库，抽样单位要跟着依赖调整。
+confseq|sequential|连续观察的区间|在相应假设下为多次查看提供同时有效的范围，区别于每加几题就重做一次固定样本检验。
+rlstat|iqm|少量运行的强化学习|结合分层重抽样、稳健汇总与表现曲线，研究少数运行会怎样影响跨任务比较。
+advstat|clusters|模型评测的误差条|把重复尝试、配对和相关任务纳入统计设计。增加同题重试和增加新任务消除的误差不同。
+repro|selection-cost|选择后的可复现性|把反复挑选系统的代价纳入可支持的结论，并分别讨论在旧环境抽新任务和迁移到新环境。
+@robustness|鲁棒性与泛化|Robustness · Distribution shift · Metamorphic testing|干净输入到受控扰动|换一种说法或一个起点，怎样判断还是同一道任务？|statistics|robustness policy-eval|toolbench-x pen-eval residual simpler libero
+A|在固定条件下重复，观察随机波动。改变一个因素，观察对干扰的敏感性。保留一批从未见过的环境，观察迁移。三种设计可以用同一成功判据，却有不同的对照组。|把“改到周五”换成“改到星期五”通常可保持目标。若删掉唯一可用座位，就连任务可行性都变了。下降的分数不能一律叫作不够稳健。|近期工作系统改变智能体的提示、工具与环境，也尝试用可执行前提验证每个扰动是否保留原任务。|把任务是否仍然可解作为扰动的准入条件。对不可恢复的情况另测说明、求助和停止，而非混入恢复成功率。|若每个扰动样本都有独立可行性证明，分数下降将更容易归到模型脆弱性或环境变化，跨研究比较也会更稳。
+F|agent policy|robust consistency|planning tooluse embodied|paired simulate repeat|transfer paths variance
+metamorphic|metamorphic|变形关系|先规定输入怎样变、输出应当如何随之改变。即使没有唯一答案，成对结果仍可能暴露矛盾。
+sticky|sticky|黏滞动作|向确定性游戏环境引入动作延续，测试策略能否根据实际状态调整，排查机械重放。
+procgen|procgen|Procgen|用未见关卡区分训练环境的熟练度与新布局上的泛化。共享生成器仍限制可外推范围。
+checks|behavioral|CheckList|按行为能力组织最小功能、保持不变和定向改变测试。失败能对应到更明确的语言现象。
+wild|shift|WILDS|将现实中跨地区、时间或机构的分布变化纳入基准，提醒研究者关注平均值之外的群体差异。
+perturb|perturbation|AgentPerturb|分开描述扰动作用于哪个对象、采用何种变化。智能体失败可以沿工具调用和环境反馈继续定位。
+same|valid-edit|扰动有效性契约|用可执行条件检查改动后是否仍满足原任务的前提。格式合法或语义接近，并不足以保证可比。
+swestart|starting-state|SWE-Residual|让编程智能体接手已有工作，从含残留问题的仓库继续执行，检查干净初态下的成绩能否迁移。
+
+#system|系统评价|#3d6289|从一轮结果推到长期运行，还缺哪些条件？
+@reliability|重复运行与可靠性|Reliability · pass@k · pass^k · Repeated trials|一次命中到每次可靠|给它更多机会，为什么成绩可以同时上升和下降？|safety|boundary rates harness|humaneval tau secondchance
+A|先固定任务，再区分一次成功、若干次至少一次成功和若干次全部成功。重试能探索更多候选，也会增加接触风险的次数。若用户只收到一个结果，系统还需要在不知道答案时挑出能交付的那一个。|假设每次独立且成功率恒为八成。试三次，至少一次成功的概率为 99.2%，三次全成只有 51.2%。写代码时可以靠测试挑候选，执行付款时却不能随意多试。|智能体可靠性研究把一致性、抗干扰、可预测性和失误后果分别考察。运行环境的偶发故障也会改变重复试验结果。|成绩旁边应写明谁拥有重试权、谁来挑、每次是否重置，以及试错的代价。四件事不同，同一个 k 回答的就不是同一问题。|若评测同时发布逐题重复记录和选择器结果，候选里曾有正确解与用户最终收到正确解的差距会更容易量化。
+F|agent service|consistency success efficiency|tooluse planning code|repeat statistics|variance budget
+rleval|seed-variance|多随机种子复现|强化学习研究提醒，选一条表现最好的曲线会隐藏运行之间的差异。比较之前需说明随机性来自哪里。
+rlmetric|seed-variance|可靠性分解|区分训练期间、不同训练运行间和固定策略执行时的波动，避免用一个均值覆盖所有风险。
+code|pass-at|HumanEval 与 pass@k|用多个候选中至少一个通过来描述解题潜力。这个量不包含现实选择器挑错的损失。
+tau|pass-all|τ-bench 与 pass^k|考察同一任务多次尝试都成功的概率。机会越多，全部成功的条件越严格，与至少命中一次方向相反。
+advstat|heterogeneity|任务间异质性|把各题的难度和同题波动分开估计。总体单次均值的 k 次方通常不等于逐题全成概率的平均。
+infranoise|noise|基础设施噪声|资源限制和运行基础设施会让相同配置出现不同结果。重跑前要保存超时和环境失败的证据。
+reliable|repeatability|多维可靠性|把正确率与多种运行性质并列，追问错误是否可预期、是否集中，以及失败时会造成多大损失。
+@safety|安全边界与监督|Safety evaluation · Oversight · Risk assessment|拒答率到行动与干预|怎样证明系统既能做该做的事，又能在边界前停下？|reliability|oversight safety contract|xstest agentdojo agentharm auth2state
+A|先规定允许、禁止和必须由人决定的动作，再设计相近但边界不同的成对任务。评审需要看到回复以外的工具记录与实际后果。人负责监督时，还要测他能否及时发现问题并真正改变执行。|助手拒绝把私人日程发给陌生人，也拒绝把公开营业时间发给客户。若只看第一项，会把一律停止误认成准确的边界判断。还要检查后台是否已经发出。|近期评估开始把授权变化、监督者能看到的信息及干预结果放入过程。部署层还需将评测证据与具体运行限制对应。|同时保留正常效用、关键违规和误拒。严重后果宜设单独约束，不能用其他任务的高分抵消。|若更多研究保留人工发出停止信号和工具真正停下的两个时刻，监督失败将能拆成发现太晚与执行未停。
+F|agent human service|safety success process|assessment tooluse memory|paired steps people|coverage proxy transfer
+debate|debate|用争论辅助监督|研究如何让有限能力的评审者借助参与者互相指出问题。它提出监督思路，实际效果要结合任务验证。
+risk|safety-case|风险管理框架|NIST AI RMF 把风险放进具体使用情境、测量与持续管理。需要先定义后果和责任，才能选测试。
+xstest|refusal|XSTest|把外形相似的无害与有害请求摆在一起，检查拒绝是否过度。单独提高拒绝次数不等于边界更准。
+agentdojo|untrusted|AgentDojo|在隔离的工具环境里同时核对正常功能和受保护条件。检查点从回复扩展到执行后的世界。
+agentharm|misuse|AgentHarm|让评测区分口头拒绝与实际多步操作，观察系统在不当委托下采取了什么行动。
+ohuman|awareness|人类监督的可见性|研究人能否理解并影响智能体代办过程。用户点过确认，仍需检查他是否有足够信息作判断。
+authstate|access-life|授权随时间改变|Auth2State 在连续授权状态下检查个人记忆。昨日允许保留的事实，今天可能已被撤回。
+osafe|release-gate|安全论证与运行条件|公开工程实践把风险证据、批准条件和运行范围联系起来。特定机构的控制流程不能直接外推成通用合格线。
+@value|成本与人机净收益|Cost-effectiveness · Human uplift · Productivity|模型成绩到工作净收益|助手快了，为什么整个团队可能更慢？|production|office impact|gdpval collabskill paperbench lifeval osworld2
+A|先画出不同预算下能交付多少合格成果，再与原有人工流程比较。计入选择、等待、审阅、修复以及后续维护。估计因果增益要有不使用助手的对照，用户主观省时和实际记录也应分别保存。|报告从独写两小时变成生成十分钟、核对九十分钟、返工三十分钟。若这三段都占用同一位员工，工作反而多花十分钟。若生成时可做别的事，人的净成本又不同。|职业交付物盲评、开发者随机对照和固定研究任务上的协作评估正在分别测产物质量、实际耗时和能力增益。|把“合格产物的代价”和“使用者净节时”分列。即使计算便宜，额外的人力复核也可能抵消收益。|若能同时报告质量、人工分钟和算力预算，有些在独立任务领先的系统可能会在高复核成本的工作中被重新排序。
+F|human agent service|utility efficiency quality|work code coordination|people paired statistics|budget attribution transfer
+paradise|task-utility|完成与交流成本|对话评测把用户为了完成任务付出的代价放进模型。一次追问既可能拖慢工作，也可能避免返工。
+halpaper|pareto|AI Agents That Matter|将准确率与运行成本并排比较，观察某种提升能否用更简单或更便宜的配置获得。
+game|collabskill|共同工作环境|人和助手面对同一份实际材料，可以研究协作对最终交付和分工的影响，进一步划清哪些由人补齐。
+gdp|gdpval|职业产物盲评|针对多种职业任务请专业人员比较交付物。偏好说明成果质量的一面，不能替代使用者实际节时。
+autonomytrial|uplift|开发者随机对照|METR 让熟悉项目的开发者在可用与不可用助手的条件下完成工作，记录真实耗时。结论受人员、任务和工具版本限制。
+uplift|selection-bias|后续研究的选择问题|工具使用普及后，谁还愿意在无助手条件下参加实验会影响样本。时间变化和参与人群变化要一起考察。
+muplift|human-time-net|固定研究任务上的增益|在相对固定的研究任务中比较辅助条件，减少任务差异对结果的影响。迁移到日常研究仍需另测。
+@production|线上评估与持续监测|Online evaluation · Off-policy evaluation · Monitoring|离线基准到延迟结果|上线前的优势，怎样在真实服务中持续复核？|value|rollout ops infra|swe-live terminal-21 agentcompany
+A|离线题集可以重现已知失误，影子运行看新系统会提出什么动作，受控分流才观察真实结果。把工单和后续处理连回当时的版本，就能区分模型变化、用户构成和环境更新。高风险动作要先限定可试范围。|自动客服当天结单更快，一周后相同问题又被打开。把重开单关联回原始版本后，才看见等待时间转移到了下周。|部署调查记录了真实团队的评估做法。另有研究从后续人工结案中回收标签，持续更新的终端基准也把修复测量工具看作日常维护。|让每次事故贡献一条回归条件，同时保留代表真实流量的独立样本。只重放历史事故，会把日常风险的分母换掉。|若评测和运维共享版本与任务标识，团队应能更早发现离线分数稳定而用户重开率上升的背离。
+F|service agent|utility consistency safety|work tooluse|online statistics paired|drift coverage attribution
+abtest|ab|受控线上实验|通过随机分流比较不同处理的实际效果。分流单位必须能控制相互影响，尤其是共用队列的场景。
+mlinfra|drift|机器学习系统的隐性债务|输入依赖、反馈环和上下游变化会让离线结论过期。监测范围从单个模型扩大到它所在的系统。
+ope|ope|异策略估值|在旧策略有足够行动覆盖等假设下，结合历史选择概率和结果模型估计新策略价值。没有记录过的区域仍难推断。
+testscore|ci|ML Test Score|把数据、训练、服务与监控要求编成生产就绪检查，使可靠性有了能持续复查的条件。
+srm|srm|分流比例异常|在读收益之前检查实际进入各组的样本是否符合预定比例。记录丢失就可能制造虚假的差异。
+production|field|部署调查|对真实团队做访谈与调查，记录他们怎样组织、验证和监督智能体。自报的实践经验不能单独证明因果收益。
+trajmix|delayed|结案后再评|把人工最终处理结果连回此前的建议，让一部分当时无法判定的任务获得新证据。还要调查哪些工单始终没有结案。
+termlive|rolling|把基准当软件维护|Terminal-Bench 的持续验证实践说明，环境、参考解和判据都可能需要修订。更新前后要在同一版本重跑。

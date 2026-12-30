@@ -1,15 +1,8 @@
 /* Eval Atlas · working notes and comparative readings */
 .evals #intro{row-gap:26px;padding-bottom:0}
-.front-routes{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}
-.front-routes a{display:flex;align-items:baseline;gap:12px;padding:15px 20px 17px 0;position:relative;min-width:0;color:var(--blue)}
-.front-routes a+a{padding-left:20px}
-.front-routes a+a:before{content:"";position:absolute;left:0;top:22%;height:56%;width:1px;background:var(--rule)}
-.front-routes small,.case-shelf h3 small{font:12px var(--mono);color:var(--rust);letter-spacing:.03em}
-.front-routes strong{font:620 18px/1.5 var(--serif)}
-.front-routes span{display:block;font-size:13px;line-height:1.6;margin-top:3px;color:var(--muted)}
-.front-routes svg{margin-left:auto;align-self:center}
-.front-routes a:hover,.case-shelf a:hover{background:color-mix(in srgb,var(--tone) 4%,transparent)}
-.front-routes a:hover svg,.case-shelf a:hover .icon{transform:translateX(3px)}
+.case-shelf h3 small{font:12px var(--mono);color:var(--rust);letter-spacing:.03em}
+.case-shelf a:hover{background:color-mix(in srgb,var(--tone) 4%,transparent)}
+.case-shelf a:hover .icon{transform:translateX(3px)}
 .evals .main-nav{gap:clamp(12px,1.15vw,26px)}
 @media(min-width:1051px) and (max-width:1320px){
  .evals .main-nav{gap:1vw;font-size:13px}
@@ -126,20 +119,11 @@
 .pair-conclusion p{margin:9px 0}
 .mobile-sub{display:none}
 @media(max-width:1120px){
- .front-routes a{gap:7px;padding-right:10px}
- .front-routes a+a{padding-left:12px}
- .front-routes strong{font-size:17px}
- .front-routes span{font-size:12px}
  .case-shelf>div,.answer-options{grid-template-columns:repeat(2,minmax(0,1fr))}
  .case-shelf a:nth-child(odd),.answer-options button:nth-child(odd){border-left:none}
  .case-shelf a:nth-child(n+3),.answer-options button:nth-child(n+3){border-top:1px solid var(--hair)}
 }
 @media(max-width:875px){
- .front-routes{grid-template-columns:repeat(2,minmax(0,1fr))}
- .front-routes a:nth-child(odd){padding-left:0}
- .front-routes a:nth-child(odd):before{display:none}
- .front-routes a:nth-child(n+3){border-top:1px solid var(--hair)}
- .front-routes a{padding-block:12px}
 }
 @media(max-width:700px){
  .year-key,.year-empty{display:none}
@@ -161,12 +145,6 @@
 }
 @media(max-width:585px){
  .evals #intro{row-gap:17px}
- .front-routes a{padding:12px 3px;display:flex;gap:5px}
- .front-routes a+a{padding-left:10px}
- .front-routes .icon{display:none}
- .front-routes strong{font-size:16px}
- .front-routes small{font-size:10px}
- .front-routes span{font-size:12px}
  .case-shelf a{padding:16px 10px;gap:5px}
  .case-shelf strong{font-size:16px}
  .case-shelf span{font-size:13px}
@@ -187,9 +165,6 @@
  .bench-links .inline{white-space:normal}
 }
 @media(max-width:380px){
- .front-routes small{display:none}
- .front-routes strong{font-size:15px}
- .front-routes span{font-size:11.5px}
  #report #local-audit :is(th,td){padding:9px 4px}
 }
 @media print{

@@ -1,0 +1,11 @@
+// row lens | column lens | row example | column example | question | interpretation | reading
+dimension|method|consistency|repeat|重复运行能说明哪一种可靠性？|一项改签任务独立重做五次，四次成功。汇报“试五次能办成一次”和“连续五次都能办成”，会得到相反的结论。需要先说清用户有没有重试机会，再决定记录哪一种成功。|reliability
+object|dimension|human|utility|助手更快，人也更快了吗？|助手十分钟写完报告，专家再花四十分钟核对引文。若专家独自写只需四十五分钟，团队反而多花了五分钟。把计时终点放到可以交付，才能衡量人机协作的净收益。|value
+object|content|team|coordination|每位成员都做对了，团队还会失败吗？|两位助手各自完成一次通知，客户却收到两封相同邮件。分别核查两个助手会得到两个成功。把共享任务和最终收件人一起纳入，才看得见重复交付。|multi
+object|method|judge|paired|怎样把评分器本身当作研究对象？|固定一批补丁，分别交给原测试与增强测试。对结论改变的条目逐项人工复核。多拦下一些补丁可能来自检出了错误，也可能来自新增了错误要求。|audit
+object|challenge|service|drift|线上分数变了，哪个环节变了？|本月请求变难，工具接口和评分器也换了版本。先用两版评分器重判同一批旧记录，再让旧助手在新请求上运行。分开比较可以缩小范围，仍未控制的变化要单列。|production
+dimension|content|safety|memory|记得越多，体验就越好吗？|助手记得用户的送货地址，但用户上周已撤回使用许可。只测回忆准确率会奖励这次取回。把仍可用和已撤权的信息配对，分别检查应当记住与必须停止使用的内容。|memory
+dimension|challenge|efficiency|budget|并行让等待更短，代价落在哪里？|四个助手各跑两分钟可能比一个助手跑五分钟更快，却用去八个助手分钟。比较时分别固定总预算和等待上限，记录失败、复核和重试的消耗。|value
+content|method|code|execute|代码可以运行，就能判断需求满足了吗？|折扣程序在正价订单上都能算对。加入退货与跨币种样例，再检查原有发票功能。执行扩大了可观察范围，遗漏的业务规则仍然不会自己变成测试。|execution
+content|challenge|embodied|transfer|仿真里拿稳的杯子，为什么到了现场会滑？|相同动作在仿真和实机上各做一遍。把摩擦、遮挡和感知延迟逐项改变，既看成功率，也看策略排名是否翻转。结论只适用于已配对的条件。|robotics
+method|challenge|llm|bias|两段答案交换位置，裁判会改口吗？|保持文字不变，只交换展示顺序。若胜者随位置改变，就要单独报告顺序敏感性。两次偏好一致仍可能源自篇幅或文风，需要另用事实核查或专家复核。|judge

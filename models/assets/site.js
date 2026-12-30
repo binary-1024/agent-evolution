@@ -221,7 +221,7 @@
     const views={tree,time:timeline,tour,compare,lab,map:graph.view,sources:refs,about,...extension?.views};
     if(families.view)views.lineage=families.view;
     if(tab!=='read'&&!has(views,tab)){tab=defaultTab;id='';history.replaceState(null,'',initialHash)}
-    const overview=tab==='tree'&&!id;
+    const overview=tab===(extension?.introTab||'tree')&&!id;
     const backToMatrix=tab==='lineage'&&!id&&underlying.startsWith('#lineage/');
     intro.hidden=!overview;
     const mainIntro=$('#ai-intro');
@@ -279,14 +279,14 @@
     const list=search(q).filter(match);
     const groups=Object.values(G);
     const ms=choosing?[]:all.concat(labs,groups,extension?.search||[]).filter(v=>s&&normalize(v.title+v.question+(v.en||'')+(v.section||'')+(v.points?.map?.(p=>p.label).join('')||'')).includes(s));
-    const history=m=>db.fields?.includes(m)||db.crossings?.includes(m);
-    if(db.fields)ms.sort((a,b)=>Number(history(b))-Number(history(a)));
+    const history=m=>!!(db.fields?.includes(m)||db.crossings?.includes(m)||m?.isHistory);
+    if(db.fields||db.methods)ms.sort((a,b)=>Number(history(b))-Number(history(a)));
     const ref=s.match(/^(?:#|资料|文献)(\d+)$/),year=/^\d{4}$/.test(s);
     const releases=choosing?[]:families.points.filter(v=>s&&(year?String(v.year)===s:normalize(v.lane.title+v.name).includes(s))).sort((a,b)=>Number(normalize(b.name)===s)-Number(normalize(a.name)===s));
     const matches=choosing?[]:sources.filter(v=>s&&(ref?v.num===+ref[1]:year?v.year===+s:normalize(v.title).includes(s)));
     const other=ms.slice(0,extend?ms.length:5).map(m=>{
       const href=m.href||(groups.includes(m)?book(ui.chapterOf(m).id,'part-'+m.id):go((labs.includes(m)?'lab':ax(m))+'/'+m.id));
-      return `<a class="hit" href="${href}"><div><b>${history(m)?(db.fields.includes(m)?'领域史 · ':'交汇案例 · '):''}${h(m.title)}</b><small>${h(m.question)}</small></div>${arrow}</a>`
+      return `<a class="hit" href="${href}"><div><b>${history(m)&&db.fields?(db.fields.includes(m)?'领域史 · ':'交汇案例 · '):''}${h(m.title)}</b><small>${h(m.question)}</small></div>${arrow}</a>`
     }).join('');
     const href=n=>choosing?go('map/'+(pick===0?[n.id,ends[1]]:[ends[0],n.id]).filter(Boolean).join('/')):go('node/'+n.id);
     const results=list.slice(0,searchLimit).map(n=>`<a class="hit" href="${href(n)}" style="--tone:${color(n)}"><div><b>${h(n.name)}</b><small>${h(n.question)}</small></div><time>${labelYear(n)}</time></a>`).join('');

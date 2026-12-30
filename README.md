@@ -6,7 +6,7 @@
 
 一台机器怎样决定下一步？把任务交给别人之后，谁还能改变决定？任务中断又重启，怎样知道上一封信究竟有没有寄出？
 
-三册可以从同一个问题读起。第一册看[智能体怎样组织行动](https://binary-1024.github.io/agent-evolution/)，第二册追溯[人工智能的原理和方法](https://binary-1024.github.io/agent-evolution/ai/)，第三册讨论[用什么证据验证结果](https://binary-1024.github.io/agent-evolution/evals/)。
+三册可以从同一个问题读起。第一册看[智能体怎样组织行动](https://binary-1024.github.io/agent-evolution/)，第二册追溯[人工智能的原理和方法](https://binary-1024.github.io/agent-evolution/ai/)，第三册讨论[评测方法怎样演进](https://binary-1024.github.io/agent-evolution/evals/)。
 
 ## 第一册 · 从一封信读懂 Swarm
 
@@ -52,19 +52,16 @@
 - [蜂群如何找到新出口](https://binary-1024.github.io/agent-evolution/ai/#cross/swarm)　观察局部信息怎样影响整个群体，对照[群集、群体搜索与代理交接](https://binary-1024.github.io/agent-evolution/ai/#compare/many)。
 - [基础模型与系统工程](https://binary-1024.github.io/agent-evolution/ai/#field/engineering)　从数据、计算和服务读到[模型谱系](https://binary-1024.github.io/agent-evolution/ai/#lineage)。此前分享的 `/models/` 入口、章节、概念和资料链接继续可用。
 
-## 第三册 · Agent 评测与验证图谱
+## 第三册 · Agent 评测演进图谱
 
-[**进入评测图谱**](https://binary-1024.github.io/agent-evolution/evals/)　·　[场景手册](https://binary-1024.github.io/agent-evolution/evals/read/design.html)　·　[464 页图册](https://binary-1024.github.io/agent-evolution/output/pdf/eval-atlas.pdf)　·　[离线包](https://binary-1024.github.io/agent-evolution/evals/downloads/eval-atlas.zip)　·　[本地评测工具](evals/kit/)
+[**进入技术演进**](https://binary-1024.github.io/agent-evolution/evals/)　·　[演进简史](https://binary-1024.github.io/agent-evolution/evals/#overview)　·　[五个视角](https://binary-1024.github.io/agent-evolution/evals/#lens)　·　[技术年表](https://binary-1024.github.io/agent-evolution/evals/#time)　·　[研读手册](https://binary-1024.github.io/agent-evolution/evals/read/)　·　[569 页图册](https://binary-1024.github.io/agent-evolution/output/pdf/eval-atlas.pdf)　·　[离线包](https://binary-1024.github.io/agent-evolution/evals/downloads/eval-atlas.zip)
 
-打断语音助手后，用户说“周六”。助手改对了日期，却在打断后第 301 毫秒才停止出声。若约定是 300 毫秒，这次该怎么判？若录音提前结束了呢？
+两位助手都说“改签成功”。一家只生成了回复，另一家确实改了订单，却在付款之后才征求同意。比对文字、读取数据库、核对授权顺序，能分辨的错误各不相同。
 
-从[十二个场景](https://binary-1024.github.io/agent-evolution/evals/#design)入手，沿着证据读 10 卷、41 章、123 个专题和 373 篇概念短文。每份设计附对照、选题依据、现场复核、七处文献转折和可重放的教学记录。
-
-- [先判一次](https://binary-1024.github.io/agent-evolution/evals/#design/voice)　看时间戳与预约读数。也可[独立判完十二题](https://binary-1024.github.io/agent-evolution/evals/#practice)，再看哪些错单被放过、哪些好结果被误拒。
-- [追溯方法](https://binary-1024.github.io/agent-evolution/evals/#time)　从 1927 年读到 2026 年。试着[对读递杯与语音](https://binary-1024.github.io/agent-evolution/evals/#parallel/cup/voice)，看同一个终点为何可能掩盖中途的错误。
-- [选择基准](https://binary-1024.github.io/agent-evolution/evals/#bench)　按场景和验收证据筛选 77 项基准。可以[并排读两份语音试卷](https://binary-1024.github.io/agent-evolution/evals/#bench/duplex/nextduplex)，再[算一算播放缓冲的影响](https://binary-1024.github.io/agent-evolution/evals/#lab/silence)。
-- [审查发布](https://binary-1024.github.io/agent-evolution/evals/#work/plan)　两版都能判的 10 组里，通过率从 40% 升到 70%。先查两次必过项退化，再找出哪两组在两版都没跑。三轮演练只用教学数据。
-- [验证判定器](https://binary-1024.github.io/agent-evolution/evals/#case/refund/audit)　只验期末净额会放过哪些错？可以[在本地导入独立标注](https://binary-1024.github.io/agent-evolution/evals/#work/audit)，逐项检查分歧。详见[第三册目录与构建说明](evals/)。
+- [沿技术史读](https://binary-1024.github.io/agent-evolution/evals/#evolution)。从语义指标、可执行测试到轨迹验证、模型裁判、团队归因与线上监测，24 条主线、181 个文献转折。可以[按年份并读终态与轨迹](https://binary-1024.github.io/agent-evolution/evals/#duet/state/trajectory)，或下载[技术演进长图](https://binary-1024.github.io/agent-evolution/evals/downloads/methods.png)。
+- [从五个视角读同一项评测](https://binary-1024.github.io/agent-evolution/evals/#lens)。对象回答测谁，维度说明关心什么性质，内容界定任务，方法交代如何判断，难点提醒哪些证据还不够。五个视角下有 50 个分类。可[对照任意两个视角](https://binary-1024.github.io/agent-evolution/evals/#matrix/dimension/method)，也可[交叉查找技术史和基准](https://binary-1024.github.io/agent-evolution/evals/#catalog/team.efficiency.simulate)。
+- [沿概念树读](https://binary-1024.github.io/agent-evolution/evals/#tree/all)。11 卷、44 章、132 个专题、400 篇概念短文和 357 份资料。可从[模型裁判](https://binary-1024.github.io/agent-evolution/evals/#evolution/judge)追溯到[裁判偏差](https://binary-1024.github.io/agent-evolution/evals/#lens/challenge/bias)，再看[基准索引](https://binary-1024.github.io/agent-evolution/evals/#bench)中实际采用的评分方法。
+- [实践附录](https://binary-1024.github.io/agent-evolution/evals/#studio)保留场景分析、判读练习、实验和本地工作台。详见[第三册目录与构建说明](evals/)。
 
 ## 第一册研读手册
 
@@ -128,4 +125,4 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 - 修改第一册内容、插图或排印程序后，先运行 `npm run print:agents`，再运行 `npm run build` 和 `npm test`。排印命令重建字体、分享图、两张长图与 PDF，逐页检查后记录[印刷清单](data/print.json)。三册一起重排可用 `npm run build:print`。
 - `npm run test:print` 复核三册 PDF 的文字、书签、页码、链接和图片。`npm run test:browser` 用 Chromium 检查三册交互、手册、跨册链接、窄屏和离线版。
-- 复核线上第一册可用 `python3 scripts/agent/browser.py --site https://binary-1024.github.io/agent-evolution/`，附加 `--full` 检查全部短文和多种屏宽。第二、三册的维护步骤分别见[人工智能图谱](models/README.md)和[评测与验证图谱](evals/README.md)。
+- 复核线上第一册可用 `python3 scripts/agent/browser.py --site https://binary-1024.github.io/agent-evolution/`，附加 `--full` 检查全部短文和多种屏宽。第二、三册的维护步骤分别见[人工智能图谱](models/README.md)和[评测演进图谱](evals/README.md)。

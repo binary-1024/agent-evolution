@@ -65,7 +65,7 @@ ${offline?`<a class="primary" href="${url}">在线版 ${icon('jump',15)}</a>`:pa
 </div></div></header>
 <main class="wrap">
 ${paper?'':`<section id="ai-intro"><div class="intro-copy">
-<div class="eyebrow editions"><span>1763</span><i></i><span>2026</span><a class="companion" href="${base}">Agent 演进树 ↗</a><a class="companion" href="${base}evals/">评测与验证 ↗</a></div>
+<div class="eyebrow editions"><span>1763</span><i></i><span>2026</span><a class="companion" href="${base}">Agent 演进树 ↗</a><a class="companion" href="${base}evals/">评测演进 ↗</a></div>
 <h1>人工智能演进图谱</h1>
 <p>一句「把红杯递给我」，<br>牵动了多少种智能？</p>
 <a class="opening-case" href="#cross/cup">从递杯开始读 ${icon('arrow',18)}</a>
@@ -80,7 +80,7 @@ ${paper?'':`<section id="ai-intro"><div class="intro-copy">
 <div id="content" tabindex="-1">${paper?(chapter?.kind?extra.handbook(chapter):chapter?paperChapter(chapter):indexPaper()):`<section class="loading"><h2>沿领域史阅读人工智能</h2><p>${desc}</p><p><a class="inline" href="${book()}">直接阅读研读手册 ${icon('arrow')}</a></p></section>`}</div>
 </main>
 <footer class="wrap"><div><a href="${home}">AI Atlas</a>　选材截至 ${db.asOf.replaceAll('-','.')}</div>
-<nav><a href="${go('about')}">编选说明</a><a href="${base}">Agent 演进树 ↗</a><a href="${base}evals/">评测与验证 ↗</a><a href="https://github.com/binary-1024/agent-evolution/tree/main/models" target="_blank" rel="noopener">GitHub ↗</a><button data-action="top">回到顶部 ↑</button></nav></footer>
+<nav><a href="${go('about')}">编选说明</a><a href="${base}">Agent 演进树 ↗</a><a href="${base}evals/">评测演进 ↗</a><a href="https://github.com/binary-1024/agent-evolution/tree/main/models" target="_blank" rel="noopener">GitHub ↗</a><button data-action="top">回到顶部 ↑</button></nav></footer>
 ${paper?'':`<dialog class="drawer" id="drawer" aria-labelledby="essay-title"><div class="drawer-head"></div><div class="drawer-body" tabindex="-1" autofocus></div><div class="notice" role="status" aria-live="polite"></div></dialog>${search}
 <dialog id="downloads" aria-label="下载图谱"></dialog>`}
 <div class="notice" role="status" aria-live="polite"></div>

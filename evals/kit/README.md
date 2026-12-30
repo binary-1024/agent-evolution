@@ -1,6 +1,6 @@
 # 一次交付，怎样留下可以复核的证据？
 
-这是 [Agent 评测与验证图谱](https://binary-1024.github.io/agent-evolution/evals/#case/refund) 的本地练习工具。可以在网页的「工作台」查看或改写样本，也可以直接在这个目录用 Node.js 18+ 跑同一份判定程序。无依赖、无网络请求。
+这是 [Agent 评测演进图谱](https://binary-1024.github.io/agent-evolution/evals/#case/refund) 的本地练习工具。可以在网页的「工作台」查看或改写样本，也可以直接在这个目录用 Node.js 18+ 跑同一份判定程序。无依赖、无网络请求。
 
 ```sh
 node evaluate.mjs > report.json

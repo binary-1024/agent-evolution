@@ -12,7 +12,7 @@ BLUE, INK, RUST, MUTED, RULE = '#1e4666', '#1e3344', '#a24b33', '#576b79', '#b7c
 DS = {d['id']:d for d in DATA['domains']}
 NS = {n['id']:n for n in DATA['nodes']}
 BANNER, FOOT = 935, 190
-NAME, TITLE = ('Eval Atlas', 'Agent 评测与验证图谱') if EVALUATION else ('AI Atlas','人工智能演进图谱')
+NAME, TITLE = ('Eval Atlas', 'Agent 评测演进图谱') if EVALUATION else ('AI Atlas','人工智能演进图谱')
 YEARS = '1927 – 2026' if EVALUATION else '1763 – 2026'
 
 
@@ -43,7 +43,10 @@ class Poster:
         self.text(M,360,title,120,BLUE,'Heading')
         self.text(M,480,description,41,INK,'Body')
         self.line(M,575,M+1600,575,RULE,2)
-        for i,(n,text) in enumerate([(len(DS),'条主线'), (len(DATA['chapters']),'章'), (len(NS),'个概念'), (len(DATA['sources']),'份资料')]):
+        counts=[(len(DS),'卷' if EVALUATION else '条主线'), (len(DATA['chapters']),'章')]
+        if EVALUATION and label.startswith('03'):
+            counts=[(len(DATA['methods']),'条技术史'),(sum(len(m['points']) for m in DATA['methods']),'个文献转折')]
+        for i,(n,text) in enumerate(counts+[(len(NS),'个概念'), (len(DATA['sources']),'份资料')]):
             x=M+i*410
             self.text(x,676,str(n),69,BLUE,'Heading')
             self.text(x,757,text,33,MUTED,'Body')
@@ -96,11 +99,11 @@ class Poster:
             stop-=90
         self.text(start,y,n['name'],31,INK,'Body',stop-start)
 
-    def export(self, filename):
-        assert self.seen==set(NS)
+    def export(self, filename, expected=None, unit='个概念'):
+        assert self.seen==(set(NS) if expected is None else expected)
         metadata=PngImagePlugin.PngInfo()
         metadata.add_itxt('Title',TITLE+' · '+self.title)
-        metadata.add_itxt('Description',f"{len(self.seen)} 个概念　·　{DATA['asOf']}　·　{URL}")
+        metadata.add_itxt('Description',f"{len(self.seen)} {unit}　·　{DATA['asOf']}　·　{URL}")
         print(filename,self.img.size,'minimum font',self.smallest,'px',len(self.seen),'unique entries')
         self.img.save(MODELS/'downloads'/filename,pnginfo=metadata,dpi=(180,180),compress_level=7)
 
@@ -122,7 +125,7 @@ def tree():
     def band(cs):
         return 224+max(depth(c) for c in cs)
     height=BANNER+sum(band(cs) for _,cs,_ in groups())+FOOT
-    p=Poster('评测与验证全景树' if EVALUATION else '技术全景树','01    /    SUBJECTS       '+YEARS,'由卷入章，从专题读到概念。右侧年份为代表文献或发布记录。',height)
+    p=Poster('评测技术全景树' if EVALUATION else '技术全景树','01    /    SUBJECTS       '+YEARS,'由卷入章，从专题读到概念。右侧年份为代表文献或发布记录。',height)
     top=BANNER
     for d,cs,suffix in groups():
         ink=d['color']
@@ -204,7 +207,55 @@ def timeline():
     p.export('timeline.png')
 
 
+def methods():
+    """Each column is a self-contained chronology. Rows do not encode dates."""
+    from book import initialize, split
+    initialize()
+    turns={(m['id'],r['ref']) for m in DATA['methods'] for r in m['points']}
+    sections=DATA['sections']
+    band=1785
+    height=BANNER+len(sections)*band+FOOT
+    poster=Poster('评测技术演进','03    /    METHODS       '+YEARS,
+                  '逐列读代表文献。年份按所引版本，右上编号对应资料索引。',height)
+    w=(RIGHT-M-3*GAP)/4
+    refs={s['id']:s for s in DATA['sources']}
+    for j,g in enumerate(sections):
+        tone=g['color']
+        top=BANNER+band*j
+        poster.line(LEFT,top,RIGHT,top,tone,4)
+        poster.text(LEFT,top+98,f"{g['num']:02d}　"+g['title'],65,tone,'Heading')
+        poster.text(LEFT+940,top+95,g['summary'],43,INK,'Heading')
+        records=[m for m in DATA['methods'] if m['section']==g['id']]
+        assert len(records)==4
+        for column,m in enumerate(records):
+            x=LEFT+column*(w+GAP)
+            poster.line(x,top+151,x+w,top+151,RULE,2)
+            poster.text(x,top+222,f"{m['num']:02d}",36,tone,'Medium')
+            poster.text(x+75,top+222,m['title'],49,tone,'Heading',w-78)
+            poster.text(x,top+291,m['question'],34,INK,'Body',w-5)
+            y0=top+382
+            pitch=(band-566)/(len(m['points'])-1)
+            poster.line(x+11,y0-14,x+11,y0-14+pitch*(len(m['points'])-1),blend(tone,.38),3)
+            for k,v in enumerate(m['points']):
+                y=y0+k*pitch
+                ident=(m['id'],v['ref'])
+                assert ident not in poster.seen
+                poster.seen.add(ident)
+                poster.dot(x+11,y-13,9,tone)
+                poster.text(x+42,y,str(v['year']),32,tone,'Medium')
+                poster.text(x+144,y,v['label'],35,INK,'Medium',w-242)
+                poster.text(x+w,y,'#%03d'%refs[v['ref']]['num'],26,MUTED,'Medium',right=True)
+                for size in range(30,24,-1):
+                    lines=split(v['note'],w-54,size)
+                    if len(lines)<=2:break
+                assert len(lines)<=2,ident
+                for row,line in enumerate(lines):
+                    poster.text(x+42,y+51+row*43,line,size,MUTED,'Body',w-43)
+    poster.export('methods.png',turns,'个文献转折')
+
+
 if __name__ == '__main__':
     prepare()
     tree()
     timeline()
+    if EVALUATION:methods()

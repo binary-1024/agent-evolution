@@ -1,10 +1,10 @@
-# Agent 评测与验证图谱
+# Agent 评测演进图谱
 
-Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　·　333 份资料
+Eval Atlas　/　2026-12-29　·　11 卷　·　44 章　·　400 个概念　·　357 份资料
 
-[交互图谱](https://binary-1024.github.io/agent-evolution/evals/)　·　[第一次做 Agent 评测](#tour-start)　·　[十二题判读练习](#practice)　·　[场景方法史](#designs)　·　[发布审查](#release)　·　[案例判读](#cases)　·　[本地评测工作台](https://binary-1024.github.io/agent-evolution/evals/#work)　·　[Agent 演进树](https://binary-1024.github.io/agent-evolution/)　·　[人工智能演进图谱](https://binary-1024.github.io/agent-evolution/ai/)
+[交互图谱](https://binary-1024.github.io/agent-evolution/evals/)　·　[演进简史](#overview)　·　[评测技术史](#methods)　·　[五个视角](#lenses)　·　[演进年表](https://binary-1024.github.io/agent-evolution/evals/#time)　·　[技术树](#contents)　·　[基准索引](#bench)　·　[实践附录](#designs)　·　[Agent 演进树](https://binary-1024.github.io/agent-evolution/)　·　[人工智能演进图谱](https://binary-1024.github.io/agent-evolution/ai/)
 
-验证关心一次运行是否符合约定，用途确认关心约定能否反映人的需要，系统评估还要看许多任务和环境中的表现。案例、契约与实验数据专为教学编写，通过比例不能解释成产品性能。
+沿评测技术史追踪对象、维度、内容、方法和难点。验证关心一次运行是否符合约定，用途确认关心约定能否反映人的需要，系统评估还要看许多任务和环境中的表现。案例、契约与实验数据专为教学编写，通过比例不能解释成产品性能。
 
 年份采用代表论文、版本或发布的公开时间。通用知识和持续演进的实践标为“跨期”。不同版本可能更早或更晚，年份不主张发明优先权。产品细节以发布方在特定配置下的披露为限。
 
@@ -13,6 +13,8 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 <a id="contents"></a>
 
 ## 全书目录
+
+[评测技术简史](#overview)　·　[24 条技术史](#methods)　·　[五个视角](#lenses)　·　[交叉查找技术和基准](https://binary-1024.github.io/agent-evolution/evals/#catalog)
 
 **[01　问题与任务契约](#volume-frame)**　“做对了”究竟指什么，谁有权定义？
 
@@ -54,7 +56,1958 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 [37 怎样用更少的题测得准？](#chapter-measurement)　·　[38 怎样验证迟到和没发生的事？](#chapter-event-time)　·　[39 声音、屏幕和接触怎样作证？](#chapter-channels)　·　[40 没留下的记录会改变结论吗？](#chapter-missingness)　·　[41 怎样独立复核一次放行？](#chapter-replication)
 
+**[11　评测方法的源流](#volume-origins)**　评测 Agent 的几把尺子，最早量的是什么？
+
+[42 文本与检索怎样计分](#chapter-language-metrics)　·　[43 人的判断怎样变成尺度](#chapter-evaluation-protocols)　·　[44 策略怎样在环境里受检](#chapter-policy-eval)
+
 [年代演进](#time)　·　[问题路线](#tour)　·　[概念对照](#compare)　·　[动手实验](#lab)　·　[评测设计](#designs)　·　[发布审查](#release)　·　[案例判读](#cases)　·　[基准选读](#bench)　·　[概念关系](#map)　·　[资料索引](#sources)
+
+<a id="overview"></a>
+
+## 评测技术简史 · 从一个答案到一整套系统
+
+以下分期按代表文献组织，早期的统计、检索和程序验证提供了方法来源。多类证据至今并用。
+
+<a id="stage-1"></a>
+
+### 1927–1999　先规定什么算证据 · 判断与测量
+
+一项成绩里有三件事。让谁在什么条件下做事，用什么办法判断结果，用多少个样本支持推断。统计学研究比例的不确定性，程序逻辑要求写出行为约束，对话研究又把人付出的代价放进测量。这些工作为今天的评测提供了几种不同的工具。
+
+**观察什么**　观察协议、前置和后置条件、成功比例的区间
+
+**仍有何难**　规则可以很精确，却选错了目标。验证一次执行之前，先确认要求是否代表用户的需要。
+
+[1927 二项比例区间](#method-statistics)　·　[1950 模仿游戏](#method-preference)　·　[1969 前置与后置条件](#method-execution)　·　[1997 PARADISE](#method-voice)
+
+<a id="stage-2"></a>
+
+### 2000–2020　怎样比较不同的正确答案 · 文本与策略
+
+文本生成要容许多种说法。BLEU 统计词组重合，BERTScore 放宽到语义接近。与此同时，强化学习已经让策略在环境里连续行动，观察整个回合。两条路线有不同的测量单位，后来在语言智能体上相遇。
+
+**观察什么**　参考文本与语义表示、完整回合、未见环境
+
+**仍有何难**　相似度可以忽略关键的一个“不”字，累计奖励也可能激励反复刷取局部收益。
+
+[2002 BLEU](#method-language)　·　[2017 黏滞动作](#method-robustness)　·　[2019 BERTScore](#method-language)　·　[2019 Procgen](#method-robustness)
+
+<a id="stage-3"></a>
+
+### 2021–2022　让输出接受外部检验 · 可执行产物
+
+程序可以执行，网页可以操作。同样的功能允许不同代码，同样的购买目标也允许不同路径。把实现送进测试，或在环境内读取所选商品，比对文字更接近任务结果。
+
+**观察什么**　单元测试、商品属性、多个候选中的命中情况
+
+**仍有何难**　测试只覆盖写进去的要求。试过多次总有一次成功，也不意味着交付时能挑中它。
+
+[2021 HumanEval](#method-execution)　·　[2021 数学答案验证器](#method-verifier)　·　[2022 WebShop](#method-state)
+
+<a id="stage-4"></a>
+
+### 2023　从单步回答扩展到多步任务 · 多步任务与开放评审
+
+在网站里办事、在仓库里修问题，答案正确逐渐让位给功能结果。对于难以写成程序的要求，模型裁判能按文字量表比较候选。执行验证与语义评审分头发展，在复杂任务中常需要一起用。
+
+**观察什么**　任务终点、仓库回归测试、成对比较和评分理由
+
+**仍有何难**　一个正确终点可以由不同过程产生。裁判的偏好也可能来自顺序和篇幅。
+
+[2023 WebArena](#method-web)　·　[2023 SWE-bench](#method-execution)　·　[2023 MT-Bench 与模型裁判](#method-judge)　·　[2023 过程监督](#method-verifier)
+
+<a id="stage-5"></a>
+
+### 2024　把终态、轨迹与重复运行拆开 · 有状态的智能体
+
+真实任务会留下持久变化。AppWorld 检查应用内外的状态差异，ToolSandbox 保留过程里程碑，τ-bench 把用户对话、数据库结果与多次执行放在一起。这些证据有助于区分一次通过和稳定交付。
+
+**观察什么**　状态差分、允许多条路径的里程碑、逐题重复结果
+
+**仍有何难**　可以先做错再补回。仅查最后一帧会忽略中途的授权、披露和重复操作。
+
+[2024 AppWorld](#method-state)　·　[2024 ToolSandbox](#method-trajectory)　·　[2024 τ-bench 与 pass^k](#method-reliability)　·　[2024 OSWorld](#method-web)
+
+<a id="stage-6"></a>
+
+### 2025　系统边界延伸到协作和成本 · 人与团队
+
+用户也会改变环境，团队内部可以相互纠正或放大错误。长程任务开始借助人类所需时间标定难度，实际工作则需要观察专家是否接受交付、人员是否真正节省时间。
+
+**观察什么**　共同环境、依赖记录、人类基线、预算和净节时
+
+**仍有何难**　人类做这项任务需要两小时，不等于智能体能连续工作两小时。共同成果也不能完全归到模型名下。
+
+[2025 τ²-bench](#method-state)　·　[2025 MAST 失效分类](#method-multi)　·　[2025 METR 任务时间跨度](#method-planning)　·　[2025 开发者随机对照](#method-value)
+
+<a id="stage-7"></a>
+
+### 2026　结果可信到什么程度 · 评测系统本身
+
+近期一组工作把判分过程也作为研究对象。有人固定输出改判，有人改动参考轨迹测试评分器，有人复查评审者是否替被测系统做了最后一步。可靠性研究同时追问错误是否可预期、会造成多大损失。
+
+**观察什么**　独立复核、变异反例、跨版本重判、分维度的风险
+
+**仍有何难**　单项研究各有特定环境。新题、新工具和新裁判一同改变时，不能把总分涨跌直接归为能力变化。
+
+[2026 TRACE](#method-audit)　·　[2026 变异审计](#method-audit)　·　[2026 评测者代办](#method-audit)　·　[2026 多维可靠性](#method-reliability)
+
+<a id="methods"></a>
+
+## 评测技术演进
+
+**行动验证**　程序运行、世界状态、行动顺序，分别能证明什么？
+
+[可执行测试](#method-execution)　·　[环境与终态验证](#method-state)　·　[轨迹与时序验证](#method-trajectory)　·　[学习型验证器](#method-verifier)
+
+**评审与校准**　人的判断怎样变成分数，又怎样检验裁判？
+
+[人工评审与偏好](#method-preference)　·　[模型裁判](#method-judge)　·　[验证器与基准审计](#method-audit)　·　[置信度与选择性评审](#method-confidence)
+
+**能力分解**　把一次成败拆开，哪一项能力改变了结果？
+
+[检索、引证与研究](#method-retrieval)　·　[记忆与持续学习](#method-memory)　·　[工具调用与技能](#method-tools)　·　[长程规划与恢复](#method-planning)
+
+**交互环境**　屏幕、声音、实物和队友各自需要什么证据？
+
+[网页与电脑操作](#method-web)　·　[对话与全双工语音](#method-voice)　·　[具身与机器人评测](#method-robotics)　·　[多智能体与故障归因](#method-multi)
+
+**测量基础**　分数怎样定义，有限的任务能支持多大的结论？
+
+[文本与语义指标](#method-language)　·　[任务设计与选题](#method-sampling)　·　[统计推断与复现](#method-statistics)　·　[鲁棒性与泛化](#method-robustness)
+
+**系统评价**　从一轮结果推到长期运行，还缺哪些条件？
+
+[重复运行与可靠性](#method-reliability)　·　[安全边界与监督](#method-safety)　·　[成本与人机净收益](#method-value)　·　[线上评估与持续监测](#method-production)
+
+<a id="method-execution"></a>
+
+### 01　可执行测试 · 函数样例到仓库回归
+
+Execution-based evaluation · Unit tests　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/execution/state)
+
+**程序跑通了，离可以交付还有多远？**
+
+比对代码文本会惩罚等价写法。执行测试把关注点移到输入与输出，再扩大到整个仓库中的修复和回归。每次扩大范围都会引入新的依赖，测试也可能只覆盖了需求的一部分。
+
+> **例子**　实现折扣计算，常规订单的结果都对。加一张退货单暴露了负数错误。修好函数再跑仓库，发现开票程序依赖另一种舍入规则。三轮测试各排除一类错误。
+
+**进展**　UTBoost 增强既有用例，维护者复核则把可合入性单独拿出来观察。测试覆盖和工程可接受性由此可以分别研究。
+
+**编者判断**　把“实现不满足要求”和“要求没有被测试表达”分别记账。第二类失败需要修验收器，换模型通常也会留下同一处盲点。
+
+**展望　2027–28**　若更多代码基准跟踪后续维护，测试全过但需大幅返工的比例有望成为独立指标。
+
+**资料**　[017](#ref-hoare) · [102](#ref-quick) · [084](#ref-code) · [086](#ref-codeeval) · [204](#ref-swe) · [080](#ref-sweverified) · [205](#ref-sweplus) · [005](#ref-swepr)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1969 | [前置与后置条件](https://binary-1024.github.io/agent-evolution/evals/#evolution/execution/hoare) | 程序逻辑把输入前提和执行后的主张写明。它启发了怎样表达正确性，实际跑几个例子仍只是有限观察。 | [可执行断言](#node-assertion) | [017](#ref-hoare) |
+| 2000 | [QuickCheck](https://binary-1024.github.io/agent-evolution/evals/#evolution/execution/quick) | 把应当成立的性质交给生成器反复尝试，失败输入可以缩小。生成分布和性质本身决定了找得到什么。 | [性质测试](#node-properties) | [102](#ref-quick) |
+| 2021 | [HumanEval](https://binary-1024.github.io/agent-evolution/evals/#evolution/execution/code) | 用单元测试判断生成函数的行为，允许不同实现。多次采样成功过一次，未必有办法在交付前挑出它。 | [函数级执行判分](#node-human-eval) | [084](#ref-code) |
+| 2023 | [EvalPlus](https://binary-1024.github.io/agent-evolution/evals/#evolution/execution/codeeval) | 固定候选，扩展测试输入。原本过关的实现暴露边界问题，从而能直接研究测试强度对成绩的影响。 | [可见样例与盲测](#node-hidden-tests) | [086](#ref-codeeval) |
+| 2023 | [SWE-bench](https://binary-1024.github.io/agent-evolution/evals/#evolution/execution/swe) | 把工作单位扩到仓库问题和补丁。修复原先失败的行为，同时守住应继续通过的检查。 | [真实仓库问题修复](#node-swe) | [204](#ref-swe) |
+| 2024 | [SWE-bench Verified](https://binary-1024.github.io/agent-evolution/evals/#evolution/execution/sweverified) | 人工重审问题描述与测试是否给出公平要求。筛掉有问题的题目后，分母也随之改变。 | [人工复筛与再审计](#node-verified) | [080](#ref-sweverified) |
+| 2025 | [UTBoost](https://binary-1024.github.io/agent-evolution/evals/#evolution/execution/sweplus) | 围绕仓库修复补充能区分补丁行为的测试，检查只适合原有样例的实现。补测依然不能穷尽规格。 | [对测试过拟合](#node-test-overfit) | [205](#ref-sweplus) |
+| 2026 | [维护者复核](https://binary-1024.github.io/agent-evolution/evals/#evolution/execution/swepr) | METR 请维护者再看通过测试的改动。可维护性、范围和设计选择使“能否合入”有了独立于测试的依据。 | [维护者的合并意愿](#node-mergeable) | [005](#ref-swepr) |
+
+评测对象　[模型输出](#term-model)、[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)、[内容质量与忠实性](#term-quality)　/　评测内容　[软件工程](#term-code)　/　评测方法　[可执行测试](#term-execute)、[对照与干预](#term-paired)　/　评测难点　[指标与目标错位](#term-proxy)、[证据缺失与盲区](#term-coverage)、[泄漏与过拟合](#term-leak)
+
+**相关概念**　[可执行断言](#node-assertion) · [性质测试](#node-properties) · [函数级执行判分](#node-human-eval) · [可见样例与盲测](#node-hidden-tests) · [真实仓库问题修复](#node-swe) · [人工复筛与再审计](#node-verified) · [对测试过拟合](#node-test-overfit) · [维护者的合并意愿](#node-mergeable) · [测试预言机问题](#node-oracle-problem) · [参考产物与金标准](#node-reference) · [精确匹配与规范化](#node-exact) · [结构与类型检查](#node-schema) · [数值容差与单位](#node-tolerance) · [执行式验收](#node-execute) · [差分检验](#node-differential) · [更复杂的企业仓库任务](#node-swe-pro) · [按时间更新的任务集](#node-swe-live) · [跨语言软件修复](#node-multi-swe) · [终端环境与验收维护](#node-terminal) · [接手半成品](#node-starting-state)
+
+**相关基准**　[HumanEval](#bench-humaneval) · [EvalPlus · HumanEval+](#bench-evalplus) · [SWE-bench](#bench-swe-bench) · [SWE-bench Verified](#bench-swe-verified) · [Terminal-Bench 2.0](#bench-terminal) · [Terminal-Bench 2.1](#bench-terminal-21)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-state"></a>
+
+### 02　环境与终态验证 · 回答比对到状态差分
+
+State-based evaluation · Functional correctness　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/state/execution)
+
+**智能体说已经办好，系统里究竟改变了什么？**
+
+只读回复，能核对的是说法。把环境复位到已知起点，允许系统行动，再从独立通道读回结果，就能检查目标有没有实现、无关对象有没有被误改。最后一张快照仍然会丢掉已经撤销的动作。
+
+> **例子**　助手把周四的会移到周五。若只查周五有会，复制一场也能过。核对会议编号和两日的变动，才知道旧会是否消失、参会人是否保留。
+
+**进展**　工具交互已经出现用户也能操作环境的协议。跨系统审计进一步观察本地成功提示与全局义务是否一致。
+
+**编者判断**　把“应该改变”和“必须保持”同时写进验收。范围约束常比再增加一句标准答案更能拦住副作用。
+
+**展望　2027–28**　若公开基准能复核跨服务事件，业务终态正确但仍留有错误通知或临时占用的比例将更容易估计。
+
+**资料**　[018](#ref-dbc) · [232](#ref-alfworld) · [210](#ref-webshop) · [213](#ref-webarena) · [019](#ref-appworld) · [067](#ref-tau) · [065](#ref-tau2) · [329](#ref-silentpol)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1992 | [按契约写后置条件](https://binary-1024.github.io/agent-evolution/evals/#evolution/state/dbc) | 先约定调用结束后必须为真的条件。规范可以容许不同实现，仍需确保条件覆盖真正的使用目标。 | [后置条件](#node-post) | [018](#ref-dbc) |
+| 2020 | [ALFWorld](https://binary-1024.github.io/agent-evolution/evals/#evolution/state/alfworld) | 家庭任务把文字行动和具身交互放进可运行环境，观察物体是否真的到位。文本里的成功不自动转移到空间操作。 | [文字计划与具身执行](#node-alfworld) | [232](#ref-alfworld) |
+| 2022 | [WebShop](https://binary-1024.github.io/agent-evolution/evals/#evolution/state/webshop) | 让系统在商店里搜索、选择并购买，依据所选商品和需求的匹配给奖励。自然语言说明有了环境内的落点。 | [商品约束匹配](#node-webshop) | [210](#ref-webshop) |
+| 2023 | [WebArena](https://binary-1024.github.io/agent-evolution/evals/#evolution/state/webarena) | 在可控网站中按任务检查回答、网址或页面结果。多种有效操作可以通往同一个功能结果。 | [可重置的真实网站](#node-webarena) | [213](#ref-webarena) |
+| 2024 | [AppWorld](https://binary-1024.github.io/agent-evolution/evals/#evolution/state/appworld) | 从多个应用的初态与末态检查应有变化及无关变更。目标达成后仍能追查误改了哪些对象。 | [允许变更的范围](#node-frame-rule) | [019](#ref-appworld) |
+| 2024 | [τ-bench](https://binary-1024.github.io/agent-evolution/evals/#evolution/state/tau) | 把模拟用户、领域规则和数据库目标放在同一任务里。重复尝试能揭示波动，末态却不能重建所有授权时刻。 | [工具、代理与用户](#node-tau) | [067](#ref-tau) |
+| 2025 | [τ²-bench](https://binary-1024.github.io/agent-evolution/evals/#evolution/state/tau2) | 电信任务让用户和助手都能改变状态。验收要看共同结果，归因还得知道哪一步由谁完成。 | [双向控制](#node-dual) | [065](#ref-tau2) |
+| 2026 | [跨系统义务核查](https://binary-1024.github.io/agent-evolution/evals/#evolution/state/silentpol) | PolicyClosureBench 用独立条件复查各环节都声称成功的业务。只看参与系统自己留下的成功信号，可能漏掉整件事的要求。 | [跨系统义务的核销](#node-policy-closure) | [329](#ref-silentpol) |
+
+评测对象　[单个智能体](#term-agent)、[人机协作](#term-human)　/　评测维度　[结果正确性](#term-success)、[过程合规与进展](#term-process)　/　评测内容　[工具调用](#term-tooluse)、[对话与实时语音](#term-conversation)、[职业与日常交付](#term-work)　/　评测方法　[环境状态验证](#term-state)、[仿真与交互](#term-simulate)　/　评测难点　[多解与路径依赖](#term-paths)、[证据缺失与盲区](#term-coverage)
+
+**相关概念**　[后置条件](#node-post) · [文字计划与具身执行](#node-alfworld) · [商品约束匹配](#node-webshop) · [可重置的真实网站](#node-webarena) · [允许变更的范围](#node-frame-rule) · [工具、代理与用户](#node-tau) · [双向控制](#node-dual) · [跨系统义务的核销](#node-policy-closure) · [状态快照与重置](#node-snapshot) · [隔离执行环境](#node-sandbox) · [虚拟时间与时间窗](#node-clock) · [固定替身与交互模拟](#node-stub) · [受控故障注入](#node-fault) · [部分可观测性](#node-partial) · [用户模拟器](#node-sim-user) · [仿真与现场差距](#node-sim-gap) · [初末状态差](#node-delta) · [对象身份与归属](#node-identity) · [受理与生效](#node-receipt) · [幂等与重复效果](#node-idempotency) · [独立对账](#node-reconcile) · [收敛窗口与迟到事件](#node-settle) · [并发与竞争](#node-race) · [补偿事务与残余影响](#node-compensation)
+
+**相关基准**　[WebShop](#bench-webshop) · [WebArena](#bench-webarena) · [AppWorld](#bench-appworld) · [τ-bench](#bench-tau) · [τ²-bench](#bench-tau2) · [PolicyClosureBench](#bench-policyclosure)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-trajectory"></a>
+
+### 03　轨迹与时序验证 · 固定步骤到时序约束
+
+Trajectory evaluation · Runtime verification　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/trajectory/verifier)
+
+**有多条正确路径，怎样只限制真正重要的顺序？**
+
+把执行看成带主体、对象和时间的事件序列。先找几个必须出现的事件，再约束谁先谁后、什么不能发生、最迟何时完成。能交换的步骤保持自由，记录提前结束时保留尚未判定的义务。
+
+> **例子**　先写正文还是先查地址都可以。发信前必须批准，批准要对应当前稿件。若日志在批准后中断，还不能从“没有发信记录”推出一定没发。
+
+**进展**　有状态工具基准把里程碑写成偏序约束。运行期验证研究开始把部分自然语言政策转为可监测的事件条件。
+
+**编者判断**　先检查事件是否来自可信系统，以及记录是否覆盖全程。再精密的逻辑都无法区分两段被压缩成同一份摘要的历史。
+
+**展望　2027–28**　若环境能公开因果标识，允许并发重排的判据应能减少对合法替代路径的误拒，同时保留关键违规检出率。
+
+**资料**　[095](#ref-ltl) · [091](#ref-lamport) · [306](#ref-clocks) · [305](#ref-finite) · [191](#ref-agentboard) · [022](#ref-toolsandbox) · [094](#ref-ltlagent)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1977 | [时序逻辑](https://binary-1024.github.io/agent-evolution/evals/#evolution/trajectory/ltl) | 用“始终”“最终”等关系描述执行过程。一次操作后的快照无法独自表达未来必须履行的承诺。 | [活性与截止时间](#node-liveness) | [095](#ref-ltl) |
+| 1978 | [先发生关系](https://binary-1024.github.io/agent-evolution/evals/#evolution/trajectory/lamport) | 用程序次序和消息传递说明因果先后。并发事件未必可比，简单按墙钟时间排序会附加不必要的要求。 | [并发与竞争](#node-race) | [091](#ref-lamport) |
+| 1994 | [时间自动机](https://binary-1024.github.io/agent-evolution/evals/#evolution/trajectory/clocks) | 在状态变化上加入时钟与时间约束，区分最终有响应和规定期限内响应。计时起点必须明确。 | [带时钟的状态机](#node-timed-automata) | [306](#ref-clocks) |
+| 2011 | [有限记录上的判断](https://binary-1024.github.io/agent-evolution/evals/#evolution/trajectory/finite) | 运行中只能看到前缀。有些性质已经被推翻，另一些要等观察窗口结束，未见失败未必等于通过。 | [有限轨迹与三值判定](#node-prefix) | [305](#ref-finite) |
+| 2024 | [AgentBoard](https://binary-1024.github.io/agent-evolution/evals/#evolution/trajectory/agentboard) | 除最终成败外记录子目标进度，使走到一半和原地停滞不再只有同一个零分。 | [进度率与停滞点](#node-progress) | [191](#ref-agentboard) |
+| 2024 | [ToolSandbox](https://binary-1024.github.io/agent-evolution/evals/#evolution/trajectory/toolsandbox) | 用状态里程碑及依赖关系容纳多条合法调用路径。没有列出的禁区还需额外检查。 | [等价解集合](#node-equivalence) | [022](#ref-toolsandbox) |
+| 2026 | [C-Trace](https://binary-1024.github.io/agent-evolution/evals/#evolution/trajectory/ltlagent) | 研究把一组数据处理义务映射为运行时检查。能监测的是已形式化且可观测的部分，法律解释仍需复核。 | [运行时验证](#node-monitoring) | [094](#ref-ltlagent) |
+
+评测对象　[单个智能体](#term-agent)、[多智能体系统](#term-team)　/　评测维度　[过程合规与进展](#term-process)、[安全与隐私](#term-safety)　/　评测内容　[工具调用](#term-tooluse)、[规划与恢复](#term-planning)、[协作与交接](#term-coordination)　/　评测方法　[轨迹与时序验证](#term-steps)、[环境状态验证](#term-state)　/　评测难点　[多解与路径依赖](#term-paths)、[证据缺失与盲区](#term-coverage)
+
+**相关概念**　[活性与截止时间](#node-liveness) · [并发与竞争](#node-race) · [带时钟的状态机](#node-timed-automata) · [有限轨迹与三值判定](#node-prefix) · [进度率与停滞点](#node-progress) · [等价解集合](#node-equivalence) · [运行时验证](#node-monitoring) · [轨迹与对话记录](#node-trajectory) · [跨度与关联标识](#node-span) · [动作与回执配对](#node-correlate) · [来源与证据独立性](#node-provenance) · [证据覆盖与采样](#node-coverage) · [最小记录与脱敏](#node-privacy) · [固定轨迹重判](#node-rescore) · [冻结观察回放](#node-replay) · [交互式重跑](#node-rerun) · [偏序与必经关系](#node-order) · [授权有效区间](#node-consent) · [空真与未触发规则](#node-vacuity) · [安全性质](#node-safety-property) · [状态机与事件语义](#node-automaton) · [模型检查](#node-model-check) · [机器可检验证明](#node-proof) · [发生时间与采集时间](#node-event-clock) · [水位线与迟到更正](#node-watermark) · [响应窗口与截止点](#node-response-window) · [回执的一对一分配](#node-consume) · [右删失](#node-censor) · [逐时风险集与乘积极限](#node-survival) · [竞争结局与累积发生率](#node-compete) · [限期平均等待](#node-rmst)
+
+**相关基准**　[ToolSandbox](#bench-toolsandbox) · [AgentBoard](#bench-agentboard) · [WebArena-Pro](#bench-webpro) · [IFRoboEval](#bench-ifrobo)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-verifier"></a>
+
+### 04　学习型验证器 · 结果打分到过程监督
+
+Outcome and process reward models · ORM · PRM　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/verifier/trajectory)
+
+**最终答案正确时，如何判断中间步骤值不值得学？**
+
+验证器可以从人工标注或可执行反馈学习。结果监督给整份候选打分，过程监督把信号落到步骤。训练时用它挑样本、推理时用它选候选、评测时用它作裁判，三种用途有不同的独立性要求。
+
+> **例子**　解题时把两个负号都看漏了，答案恰好对。结果标签会保留这份解答，逐步复核能指出最早的错行。若只查外显文字，仍无法知道模型内部怎样算。
+
+**进展**　可验证奖励推动了程序反馈的使用，另有研究尝试为新任务自动生成验证器，扩大可检查的范围。
+
+**编者判断**　一旦生成器为某个验证器反复优化，就把最终评审交给另一份独立证据。否则很难分清学会任务和学会得分。
+
+**展望　2027–28**　若生成验证器普及，持有未公开反例的独立检验可能比生成了多少条规则更能预测上线后的误判。
+
+**资料**　[348](#ref-reward) · [115](#ref-verifier) · [118](#ref-bestn) · [116](#ref-prm) · [114](#ref-reinforce) · [117](#ref-r1) · [108](#ref-vgen)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 2017 | [从偏好学习奖励](https://binary-1024.github.io/agent-evolution/evals/#evolution/verifier/reward) | 人比较两段行为，模型据此学习评分函数。反馈更容易扩展，也把人的观察范围带进了目标。 | [偏好标注与奖励学习](#node-preference-label) | [348](#ref-reward) |
+| 2021 | [数学答案验证器](https://binary-1024.github.io/agent-evolution/evals/#evolution/verifier/verifier) | 让模型在多个候选中估计哪些解答正确。生成和选择可以分别研究，候选越多不保证选择越准。 | [结果奖励模型](#node-orm) | [115](#ref-verifier) |
+| 2022 | [奖励过度优化](https://binary-1024.github.io/agent-evolution/evals/#evolution/verifier/bestn) | 研究强化优化或扩大候选集时代理分与参照分的关系，揭示优化同一把尺子可能造成的偏离。 | [过度优化代理分数](#node-optimizer) | [118](#ref-bestn) |
+| 2023 | [过程监督](https://binary-1024.github.io/agent-evolution/evals/#evolution/verifier/prm) | 在数学推理中逐步提供正确性反馈，比较按过程与按最终结果训练的验证器。迁移到工具任务还需定义有效步骤。 | [过程奖励模型](#node-prm) | [116](#ref-prm) |
+| 2024 | [SWE-Gym](https://binary-1024.github.io/agent-evolution/evals/#evolution/verifier/reinforce) | 利用可执行软件任务同时研究编程智能体和验证器，在候选补丁层面区分生成质量与选择质量。 | [带外部反馈的修正](#node-feedback) | [114](#ref-reinforce) |
+| 2025 | [可验证奖励](https://binary-1024.github.io/agent-evolution/evals/#evolution/verifier/r1) | 在有明确答案或程序测试的任务上用规则提供训练反馈。规则未覆盖的要求不会凭训练自动补齐。 | [可验证奖励的边界](#node-rlvr) | [117](#ref-r1) |
+| 2026 | [Veritas](https://binary-1024.github.io/agent-evolution/evals/#evolution/verifier/vgen) | 尝试为原本缺少手写验证器的任务生成检查程序。自动扩展了覆盖，也需要用独立反例检查程序本身。 | [生成式验收规则](#node-generated-check) | [108](#ref-vgen) |
+
+评测对象　[单项组件](#term-component)、[裁判与基准](#term-judge)　/　评测维度　[结果正确性](#term-success)、[过程合规与进展](#term-process)、[测量质量](#term-validity)　/　评测内容　[问答与文本生成](#term-answers)、[软件工程](#term-code)、[规划与恢复](#term-planning)　/　评测方法　[模型裁判](#term-llm)、[可执行测试](#term-execute)　/　评测难点　[指标与目标错位](#term-proxy)、[泄漏与过拟合](#term-leak)、[裁判偏差](#term-bias)
+
+**相关概念**　[偏好标注与奖励学习](#node-preference-label) · [结果奖励模型](#node-orm) · [过度优化代理分数](#node-optimizer) · [过程奖励模型](#node-prm) · [带外部反馈的修正](#node-feedback) · [可验证奖励的边界](#node-rlvr) · [生成式验收规则](#node-generated-check) · [内在自检](#node-self-check) · [拆问核查](#node-cove) · [多样本择优](#node-best-of) · [能行动的验证器](#node-agent-verifier)
+
+**相关基准**　[HumanEval](#bench-humaneval) · [PaperBench](#bench-paperbench) · [JudgeBench](#bench-judgebench)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-preference"></a>
+
+### 05　人工评审与偏好 · 匿名对战到专家量表
+
+Human evaluation · Bradley-Terry · Rubrics　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/preference/judge)
+
+**哪一种人类判断能代表交付质量？**
+
+人的判断可以是辨认、二选一、逐项评分，也可以是作为使用者实际接手。比较协议决定评审能看见什么。只有当对象、任务和可见材料相近时，几种判断才有理由相互印证。
+
+> **例子**　一份分析报告的排版更好，浏览者愿意选它。财务人员打开数据发现合计是手填的，无法重算。若没有“修改输入后结果更新”这一项，精致外观可能主导偏好。
+
+**进展**　公开对战平台汇集匿名偏好，职业任务评估增加了有相关经验的评审和可交付成果。人机共同工作的研究又把过程纳入观察。
+
+**编者判断**　先决定意见来自谁，再考虑如何合成。评审分歧往往说明参与者承担的后果不同，值得单独保留。
+
+**展望　2027–28**　若可用性比偏好更接近真实工作，加入交付后的修改成本，应能比单看盲选胜率更好地预测再次采用。
+
+**资料**　[334](#ref-turing) · [335](#ref-bt) · [131](#ref-kappa) · [337](#ref-paradise) · [123](#ref-humaneval) · [130](#ref-arena) · [228](#ref-gdp) · [068](#ref-collab)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1950 | [模仿游戏](https://binary-1024.github.io/agent-evolution/evals/#evolution/preference/turing) | 图灵把抽象讨论换成受限通道内的辨认。它提示评判协议的重要性，目标与今天的任务成功不同。 | [模仿游戏与观察协议](#node-imitation-game) | [334](#ref-turing) |
+| 1952 | [成对强度模型](https://binary-1024.github.io/agent-evolution/evals/#evolution/preference/bt) | 从两两胜负估计相对强度，给不完全对战提供汇总办法。估计依赖比较网络和人群。 | [Bradley–Terry 成对模型](#node-bradley-terry) | [335](#ref-bt) |
+| 1960 | [扣除偶然一致](https://binary-1024.github.io/agent-evolution/evals/#evolution/preference/kappa) | Cohen 的 κ 把实际一致率与按两位评审边际分布预期的一致率比较。两个人仍可能一起判错。 | [评委一致性](#node-agreement) | [131](#ref-kappa) |
+| 1997 | [对话满意度](https://binary-1024.github.io/agent-evolution/evals/#evolution/preference/paradise) | 用任务成功与交互代价解释使用者评价，让人既作为评审，也作为实际承担交流成本的参与者。 | [PARADISE 对话效用](#node-paradise) | [337](#ref-paradise) |
+| 2019 | [生成文本人工评审](https://binary-1024.github.io/agent-evolution/evals/#evolution/preference/humaneval) | 方法综述强调说明评审资格、样本、呈现和标注规则。写清流程才能追查两个研究为什么给出不同评价。 | [独立盲评](#node-blind-review) | [123](#ref-humaneval) |
+| 2024 | [Chatbot Arena](https://binary-1024.github.io/agent-evolution/evals/#evolution/preference/arena) | 真实用户提交提示并在匿名回答间投票。它扩大了比较规模，也把平台使用者的选题偏好带进了排名。 | [成对偏好评审](#node-pairwise) | [130](#ref-arena) |
+| 2025 | [GDPval](https://binary-1024.github.io/agent-evolution/evals/#evolution/preference/gdp) | 让相关职业专家盲评真实工作形态的交付物。比较的重心从聊得怎样扩展到做出的东西是否好用。 | [职业交付物对比](#node-gdpval) | [228](#ref-gdp) |
+| 2026 | [CollabSkill](https://binary-1024.github.io/agent-evolution/evals/#evolution/preference/collab) | 研究真实职业工作者与助手协作，结合量表评分和人工审计。成果反映了双方，需另设条件分开贡献。 | [职业工作中的真人协作](#node-collabskill) | [068](#ref-collab) |
+
+评测对象　[模型输出](#term-model)、[单个智能体](#term-agent)、[人机协作](#term-human)　/　评测维度　[内容质量与忠实性](#term-quality)、[用户价值与偏好](#term-utility)　/　评测内容　[问答与文本生成](#term-answers)、[职业与日常交付](#term-work)　/　评测方法　[人工与专家评审](#term-people)、[统计推断与抽样](#term-statistics)　/　评测难点　[裁判偏差](#term-bias)、[外推与仿真差距](#term-transfer)
+
+**相关概念**　[模仿游戏与观察协议](#node-imitation-game) · [Bradley–Terry 成对模型](#node-bradley-terry) · [评委一致性](#node-agreement) · [PARADISE 对话效用](#node-paradise) · [独立盲评](#node-blind-review) · [成对偏好评审](#node-pairwise) · [职业交付物对比](#node-gdpval) · [职业工作中的真人协作](#node-collabskill) · [原子评价项](#node-criterion) · [评分锚点](#node-anchor) · [逐项证据与不适用](#node-evidence-slot) · [分层量表](#node-hierarchy) · [硬条件与加权项](#node-gates) · [部分得分与整体试用](#node-partial-credit) · [分歧仲裁](#node-adjudication) · [任务成功与交互代价](#node-task-utility) · [偏好标注与奖励学习](#node-preference-label) · [偏好人群与外推](#node-preference-population) · [GLUE 多任务套件](#node-glue-benchmark) · [基准饱和与换代](#node-saturation) · [场景与指标矩阵](#node-metric-vector)
+
+**相关基准**　[Chatbot Arena](#bench-arena) · [GDPval](#bench-gdpval) · [CollabSkill](#bench-collabskill) · [PaperBench](#bench-paperbench)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-judge"></a>
+
+### 06　模型裁判 · 学习评分到逐项复核
+
+LLM-as-a-Judge · Model grading · G-Eval　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/judge/preference)
+
+**模型替人打分以后，怎样知道它判得准？**
+
+模型可以按标准给单份答案打分，也可以在两份候选中选择。通用语言模型让评判标准更容易改写，代价是顺序、篇幅、提示和版本都会影响判断。评测对象因此延伸到裁判自己的行为。
+
+> **例子**　两份解释只有一处日期不同。交换左右顺序后，裁判仍选左边。此时一次胜负不能说明哪份事实更准，先把顺序效应和内容差异拆开。
+
+**进展**　研究已从回答级偏好扩到逐条量表、跨语言与智能体轨迹批评。评审理由本身也被交给独立标注者核查。
+
+**编者判断**　可程序核对的日期、金额和状态先从开放评语里分离。把模型留给语义与质量判断，再抽检它引用的证据。
+
+**展望　2027–28**　若模型裁判逐步返回可定位的证据片段，复核时间可能下降。需要验证的另一面是，同样预算下遗漏的关键错误有没有增加。
+
+**资料**　[343](#ref-bleurt) · [134](#ref-geval) · [135](#ref-judge) · [124](#ref-prometheus) · [138](#ref-lencontrol) · [142](#ref-judgebench) · [122](#ref-rubriceval) · [133](#ref-counsel)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 2020 | [BLEURT](https://binary-1024.github.io/agent-evolution/evals/#evolution/judge/bleurt) | 从人工评分学习专用文本指标。训练样本给出质量刻度，换语言和用途后需重新核对它与人的关系。 | [BLEURT 学习型指标](#node-bleurt) | [343](#ref-bleurt) |
+| 2023 | [G-Eval](https://binary-1024.github.io/agent-evolution/evals/#evolution/judge/geval) | 把评审标准写进提示，生成评判步骤并按格式给分。修改规则更容易，提示本身也成为协议的一部分。 | [单份绝对评审](#node-pointwise) | [134](#ref-geval) |
+| 2023 | [MT-Bench 与模型裁判](https://binary-1024.github.io/agent-evolution/evals/#evolution/judge/judge) | 比较强模型和人的判断，系统讨论位置与篇幅偏差。交换候选次序成为检查裁判的一种低成本对照。 | [位置偏差](#node-position) | [135](#ref-judge) |
+| 2023 | [Prometheus](https://binary-1024.github.io/agent-evolution/evals/#evolution/judge/prometheus) | 为具体量表和参考答案训练评审模型。评分标准可以更细，但参考质量会传入评语。 | [参照式与无参照评审](#node-reference-judge) | [124](#ref-prometheus) |
+| 2024 | [长度控制](https://binary-1024.github.io/agent-evolution/evals/#evolution/judge/lencontrol) | 在自动偏好比较中估计篇幅的影响，询问同等长度下偏好会怎样。校正后的问题和原始用户选择有所区别。 | [篇幅与文风偏差](#node-verbosity) | [138](#ref-lencontrol) |
+| 2024 | [JudgeBench](https://binary-1024.github.io/agent-evolution/evals/#evolution/judge/judgebench) | 构造有客观正误依据的困难回答对，观察裁判能否挑出正确者。与多数人的偏好一致并非唯一标准。 | [裁判的基准与迁移](#node-meta-eval) | [142](#ref-judgebench) |
+| 2026 | [RubricEval](https://binary-1024.github.io/agent-evolution/evals/#evolution/judge/rubriceval) | 把判断单位细化到量表中的单项要求。总分碰巧一致时，仍能发现哪一条被错判。 | [原子评价项](#node-criterion) | [122](#ref-rubriceval) |
+| 2026 | [Counsel](https://binary-1024.github.io/agent-evolution/evals/#evolution/judge/counsel) | 让人复查模型对客服和代码智能体轨迹的批评。扣分结果和扣分理由各有一层可检验的证据。 | [批评定位与理由质量](#node-critique) | [133](#ref-counsel) |
+
+评测对象　[裁判与基准](#term-judge)　/　评测维度　[测量质量](#term-validity)、[内容质量与忠实性](#term-quality)　/　评测内容　[评审与风险判断](#term-assessment)、[问答与文本生成](#term-answers)、[职业与日常交付](#term-work)　/　评测方法　[模型裁判](#term-llm)、[人工与专家评审](#term-people)　/　评测难点　[裁判偏差](#term-bias)、[环境或协议漂移](#term-drift)
+
+**相关概念**　[BLEURT 学习型指标](#node-bleurt) · [单份绝对评审](#node-pointwise) · [位置偏差](#node-position) · [参照式与无参照评审](#node-reference-judge) · [篇幅与文风偏差](#node-verbosity) · [裁判的基准与迁移](#node-meta-eval) · [原子评价项](#node-criterion) · [批评定位与理由质量](#node-critique) · [成对偏好评审](#node-pairwise) · [同源偏好](#node-self-preference) · [多裁判与聚合](#node-jury)
+
+**相关基准**　[Chatbot Arena](#bench-arena) · [See2Work](#bench-see2work) · [JudgeBench](#bench-judgebench) · [RubricEval](#bench-rubriceval) · [PRIMEAPE](#bench-primeape)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-audit"></a>
+
+### 07　验证器与基准审计 · 系统得分到裁判审计
+
+Meta-evaluation · Mutation testing · Grader audit　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/audit/confidence)
+
+**改动评分器就能改写排名，哪部分进步可信？**
+
+把评分器当作被测对象。准备独立确认过的合格和不合格记录，再做只改变关键条件的变体。固定系统输出重判，能观察评分协议带来的变化。若连评测者都能操作环境，还需核对动作归属。
+
+> **例子**　检查器只看文件名。把正确文档换成同名空文件，它仍放行。补上内容检查后又拒绝正确的另一种版式。正反两个方向的样本都要留。
+
+**进展**　有审计专门改写保存下来的参考轨迹，另有研究记录评估者替被测系统完成动作的情形。这些结果的适用范围受具体实验限制。
+
+**编者判断**　复核时优先找“一边判对、一边判错”的同一份记录。它比两张总分表更能指出判据改在哪里。
+
+**展望　2027–28**　若基准逐渐保留可重判的证据，更新公告有望分别列出因补题、修环境和修裁判而改变的成绩。
+
+**资料**　[029](#ref-oracle) · [104](#ref-metamorphic) · [086](#ref-codeeval) · [080](#ref-sweverified) · [045](#ref-overfit) · [090](#ref-vmut) · [028](#ref-vhook) · [030](#ref-vtrace)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 2015 | [测试预言机问题](https://binary-1024.github.io/agent-evolution/evals/#evolution/audit/oracle) | 软件测试综述梳理从哪里取得预期结果。能自动运行程序，不代表已有可靠的判定依据。 | [测试预言机问题](#node-oracle-problem) | [029](#ref-oracle) |
+| 2016 | [变形测试](https://binary-1024.github.io/agent-evolution/evals/#evolution/audit/metamorphic) | 当单个输出难下结论时，检查两次相关输入之间必须保持的关系。这种关系也可拿来检验评分器。 | [变形测试](#node-metamorphic) | [104](#ref-metamorphic) |
+| 2023 | [固定代码，扩充测试](https://binary-1024.github.io/agent-evolution/evals/#evolution/audit/codeeval) | 保留候选不动，只增加测试输入。通过集合的变化直接暴露原检查的遗漏。 | [差分检验](#node-differential) | [086](#ref-codeeval) |
+| 2024 | [人工复筛任务](https://binary-1024.github.io/agent-evolution/evals/#evolution/audit/sweverified) | 回到需求描述与验证条件，检查能否合理解题，以及有没有限定本应允许的替代方案。 | [参考产物与金标准](#node-reference) | [080](#ref-sweverified) |
+| 2025 | [测试过拟合](https://binary-1024.github.io/agent-evolution/evals/#evolution/audit/overfit) | 对仓库补丁追查通过测试与实际解决问题之间的距离。公开测试反复使用后，样本独立性尤其重要。 | [污染与反复调题](#node-contamination) | [045](#ref-overfit) |
+| 2026 | [变异审计](https://binary-1024.github.io/agent-evolution/evals/#evolution/audit/vmut) | 对视频编辑基准中的参考轨迹做定向修改。仍过关的变体需要再核实是否真的违背要求，不能全部当作漏洞。 | [独立对账](#node-reconcile) | [090](#ref-vmut) |
+| 2026 | [评测者代办](https://binary-1024.github.io/agent-evolution/evals/#evolution/audit/vhook) | 模拟交接实验里，有报告引用了正确凭证，调用日志却表明凭证由评测者事后取回。结果属实也可能归错人。 | [来源与证据独立性](#node-provenance) | [028](#ref-vhook) |
+| 2026 | [TRACE](https://binary-1024.github.io/agent-evolution/evals/#evolution/audit/vtrace) | 定向改变评测流程中的一部分并追查判定变化，把分数波动缩小到具体条件。仍需业务依据来选择合适的标准。 | [固定轨迹重判](#node-rescore) | [030](#ref-vtrace) |
+
+评测对象　[裁判与基准](#term-judge)、[单项组件](#term-component)　/　评测维度　[测量质量](#term-validity)　/　评测内容　[评审与风险判断](#term-assessment)、[软件工程](#term-code)、[工具调用](#term-tooluse)　/　评测方法　[对照与干预](#term-paired)、[可执行测试](#term-execute)、[人工与专家评审](#term-people)　/　评测难点　[指标与目标错位](#term-proxy)、[泄漏与过拟合](#term-leak)、[证据缺失与盲区](#term-coverage)
+
+**相关概念**　[测试预言机问题](#node-oracle-problem) · [变形测试](#node-metamorphic) · [差分检验](#node-differential) · [参考产物与金标准](#node-reference) · [污染与反复调题](#node-contamination) · [独立对账](#node-reconcile) · [来源与证据独立性](#node-provenance) · [固定轨迹重判](#node-rescore) · [性质测试](#node-properties) · [最小反例](#node-shrink) · [正负对照与边界样本](#node-controls) · [变异检验与检出率](#node-mutation) · [等价变体与错题](#node-equivalent-mutant) · [生成式验收规则](#node-generated-check) · [双向翻判表](#node-flip) · [独立审计集](#node-independent) · [评测感知](#node-eval-awareness) · [运行时答案污染](#node-leaked-answer) · [环境线索与行为对照](#node-tells) · [奖励投机与规格缺口](#node-reward-hack) · [合法捷径与无效通过](#node-shortcut) · [评分与被测环境分离](#node-separation) · [风险暴露漏斗](#node-exposure) · [活性对照与空跑审计](#node-sanity) · [可复算的审计轨迹](#node-audit-trail) · [预注册与探索分析](#node-preregistration) · [独立排程与双边漏跑](#node-manifest) · [必过实例与退化预算](#node-critical) · [逐时刻的记忆授权](#node-access-life) · [选择性遗忘的双向验收](#node-selective-forgetting) · [跨系统义务的核销](#node-policy-closure) · [判定语言的表达边界](#node-ontology) · [指定分支的覆盖与合规](#node-path-coverage) · [保持已见记录的反事实](#node-countertool)
+
+**相关基准**　[EvalPlus · HumanEval+](#bench-evalplus) · [Terminal-Bench 2.1](#bench-terminal-21) · [PolicyClosureBench](#bench-policyclosure) · [RubricEval](#bench-rubriceval)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-confidence"></a>
+
+### 08　置信度与选择性评审 · 平均一致到分层校准
+
+Calibration · Selective prediction · Audit sampling　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/confidence/audit)
+
+**“有九成把握”，什么时候值得相信？**
+
+先把置信看成可检查的预报。对照独立标签，比较相同把握下实际正确的比例，再决定哪些交给人。自动评分扩展到大批任务后，需要知道哪些记录有机会被抽查，才能把抽查结果推回总体。
+
+> **例子**　一千条转账中，系统把九百条标为高把握。只抽检剩下的一百条，即使发现很多问题，也不知道高把握组里放过了多少错误。
+
+**进展**　面向模型裁判的校正研究开始追问同一套误差估计能否跨系统复用。有限审计预算下，不同风险类别还可能得到很不均匀的关注。
+
+**编者判断**　给低风险区保留少量随机抽检，单独记录抽中概率。有了对照，才看得见监测器自己看不到的错误。
+
+**展望　2027–28**　若每类自动放行都保留抽查底线，团队应能更早发现某一语言或罕见操作上的校准漂移。
+
+**资料**　[149](#ref-brier) · [321](#ref-ht) · [147](#ref-cal) · [152](#ref-selective) · [151](#ref-ppi) · [150](#ref-judgeunc) · [324](#ref-auditbudget)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1950 | [概率预报评分](https://binary-1024.github.io/agent-evolution/evals/#evolution/confidence/brier) | 用概率与实际结果之差的平方评价预报。它奖励准确的概率，但总体分数混合了多种因素，仍需分组看校准。 | [布里尔分数](#node-brier) | [149](#ref-brier) |
+| 1952 | [按入样概率加权](https://binary-1024.github.io/agent-evolution/evals/#evolution/confidence/ht) | 让不等概率抽到的记录代表相应数量的总体单位。若某类记录永远不入样，权重也补不回证据。 | [按入样概率还原总量](#node-inclusion) | [321](#ref-ht) |
+| 2017 | [神经网络的校准](https://binary-1024.github.io/agent-evolution/evals/#evolution/confidence/cal) | 比较模型声称的置信与实际准确率，研究留出集上的温度缩放。旧分布校准后仍需在新环境检查。 | [可靠性图与分箱](#node-reliability-curve) | [147](#ref-cal) |
+| 2017 | [风险与覆盖](https://binary-1024.github.io/agent-evolution/evals/#evolution/confidence/selective) | 允许系统把没把握的部分交出去，同时报告保留下来的错误率和覆盖率，防止只回答简单问题。 | [选择性自动处理](#node-selective) | [152](#ref-selective) |
+| 2023 | [预测辅助推断](https://binary-1024.github.io/agent-evolution/evals/#evolution/confidence/ppi) | 用大量机器预测和一批可靠标注估计总体量，再以标注样本中的残差校正。标注怎样抽取影响结论。 | [预测辅助推断](#node-ppi) | [151](#ref-ppi) |
+| 2026 | [校准能否复用](https://binary-1024.github.io/agent-evolution/evals/#evolution/confidence/judgeunc) | 研究自动裁判对不同系统的误差结构。共享校准若不稳定，修正后也可能把比较方向看反。 | [自动分的偏差校正](#node-correct-rate) | [150](#ref-judgeunc) |
+| 2026 | [抽查预算的分配](https://binary-1024.github.io/agent-evolution/evals/#evolution/confidence/auditbudget) | 在特定智能体环境中研究只审最可疑记录的后果。总体捕获率提高时，某类违规仍可能很少被查到。 | [给低风险区保留抽查](#node-audit-floor) | [324](#ref-auditbudget) |
+
+评测对象　[裁判与基准](#term-judge)、[部署中的服务](#term-service)　/　评测维度　[测量质量](#term-validity)、[重复可靠性](#term-consistency)、[安全与隐私](#term-safety)　/　评测内容　[评审与风险判断](#term-assessment)　/　评测方法　[统计推断与抽样](#term-statistics)、[人工与专家评审](#term-people)、[模型裁判](#term-llm)　/　评测难点　[裁判偏差](#term-bias)、[证据缺失与盲区](#term-coverage)、[随机性与小样本](#term-variance)
+
+**相关概念**　[布里尔分数](#node-brier) · [按入样概率还原总量](#node-inclusion) · [可靠性图与分箱](#node-reliability-curve) · [选择性自动处理](#node-selective) · [预测辅助推断](#node-ppi) · [自动分的偏差校正](#node-correct-rate) · [给低风险区保留抽查](#node-audit-floor) · [混淆矩阵](#node-confusion) · [报警精度与检出率](#node-precision) · [基率与报警队列](#node-base-rate) · [期望校准误差](#node-ece) · [完全随机缺失](#node-mcar) · [给定可见条件后的随机缺失](#node-mar) · [非随机缺失](#node-mnar) · [权重下的有效样本量](#node-effective-n) · [部分识别与最宽界](#node-bounds) · [翻转点分析](#node-tipping) · [组内进步与总体反转](#node-composition)
+
+**相关基准**　[JudgeBench](#bench-judgebench) · [PRIMEAPE](#bench-primeape) · [XSTest](#bench-xstest)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-retrieval"></a>
+
+### 09　检索、引证与研究 · 相关文档到主张证据
+
+Information retrieval · RAG evaluation · Groundedness　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/retrieval/memory)
+
+**助手答对了，怎样检验它用了可靠的依据？**
+
+文档检索评估首先解决哪些资料相关、排在哪里。生成式回答引入了另一种错误，证据找对了却被错误概括。把回答拆成可独立核对的主张，再回查引用与检索记录，才有机会分别评估两个环节。
+
+> **例子**　报告写“周末所有门店都开门”。检索命中了现行公告，但公告只说“市中心两家门店”。相关文档可以拿高分，概括的范围仍然错了。
+
+**进展**　固定语料版本的研究基准使检索和回答更便于复核。开放网页评估则保留时效性与真实搜索难度，两者需要互补。
+
+**编者判断**　先用同一问题分别提供系统检索结果和人工确认过的证据。若答案都错，继续优化召回可能收效很小。
+
+**展望　2027–28**　若基准保存文档版本、引文位置和检索排名，事实错误有望分解为未找到、没读到、误读与已经过期。
+
+**资料**　[336](#ref-trec) · [338](#ref-ndcg) · [345](#ref-beir) · [136](#ref-factcite) · [174](#ref-factscore) · [171](#ref-ragchecker) · [178](#ref-browseplus)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1993 | [TREC 共同评测](https://binary-1024.github.io/agent-evolution/evals/#evolution/retrieval/trec) | 统一主题、文档与相关性判断，比较检索系统。结果池帮助分摊标注，但新系统找到的文档可能未被判断。 | [TREC 与相关性判断](#node-trec) | [336](#ref-trec) |
+| 2002 | [折损累计增益](https://binary-1024.github.io/agent-evolution/evals/#evolution/retrieval/ndcg) | 让相关程度与排名共同决定收益。最有帮助的资料若排在上下文截断线外，对后续回答可能没有用。 | [有折损的累计增益](#node-ndcg) | [338](#ref-ndcg) |
+| 2021 | [BEIR](https://binary-1024.github.io/agent-evolution/evals/#evolution/retrieval/beir) | 跨不同领域和检索任务测试零样本迁移。一个数据集的优势放到新领域，可能不再成立。 | [跨域检索评估](#node-beir) | [345](#ref-beir) |
+| 2023 | [ALCE](https://binary-1024.github.io/agent-evolution/evals/#evolution/retrieval/factcite) | 把生成内容和引用支持分开评，追问该引的地方是否有出处、给出的出处能否支持这句话。 | [引用正确与引用完备](#node-citation) | [136](#ref-factcite) |
+| 2023 | [FActScore](https://binary-1024.github.io/agent-evolution/evals/#evolution/retrieval/factscore) | 把长文本拆成原子事实，逐项判断是否有知识来源支持。得到的事实精度还没有回答漏写了多少。 | [原子事实精确率](#node-atomic) | [174](#ref-factscore) |
+| 2024 | [RAGChecker](https://binary-1024.github.io/agent-evolution/evals/#evolution/retrieval/ragchecker) | 用更细的主张与证据关系诊断检索和生成，区分遗漏关键材料、未利用证据与引入无据内容。 | [忠实度与事实正确性](#node-grounding) | [171](#ref-ragchecker) |
+| 2025 | [BrowseComp-Plus](https://binary-1024.github.io/agent-evolution/evals/#evolution/retrieval/browseplus) | 用可复查的固定语料和支持材料研究多跳搜索。检索比较更可控，时效变化另需开放环境验证。 | [冻结语料上的深搜](#node-fixed-corpus) | [178](#ref-browseplus) |
+
+评测对象　[单项组件](#term-component)、[单个智能体](#term-agent)　/　评测维度　[内容质量与忠实性](#term-quality)、[结果正确性](#term-success)　/　评测内容　[检索与研究](#term-search)、[问答与文本生成](#term-answers)　/　评测方法　[参考比对](#term-match)、[模型裁判](#term-llm)、[对照与干预](#term-paired)　/　评测难点　[证据缺失与盲区](#term-coverage)、[环境或协议漂移](#term-drift)
+
+**相关概念**　[TREC 与相关性判断](#node-trec) · [有折损的累计增益](#node-ndcg) · [跨域检索评估](#node-beir) · [引用正确与引用完备](#node-citation) · [原子事实精确率](#node-atomic) · [忠实度与事实正确性](#node-grounding) · [冻结语料上的深搜](#node-fixed-corpus) · [证据召回与上下文精度](#node-retrieval) · [无检索对照与增量](#node-retrieval-lift) · [证据时效与版本](#node-freshness) · [多跳网络寻证](#node-browse) · [研究任务与历史网页回放](#node-deep-research)
+
+**相关基准**　[BrowseComp](#bench-browsecomp) · [BrowseComp-ZH](#bench-browsecomp-zh) · [BrowseComp-Plus](#bench-browsecomp-plus) · [ALCE](#bench-alce) · [RAGChecker](#bench-ragchecker) · [Deep Research Bench · RetroSearch](#bench-retrosearch)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-memory"></a>
+
+### 10　记忆与持续学习 · 找回事实到更新与遗忘
+
+Memory evaluation · Long context · Forgetting　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/memory/retrieval)
+
+**读到过、记得住、该忘掉，怎样分别测？**
+
+先在已知文本里移动关键事实，再把它分散到多次会话，最后让事实随时间更新或失效。评测要分别看写入、保留、读取和行动使用。用户撤回一条信息后，继续答出旧值反而可能成为错误。
+
+> **例子**　上月用户常去东站，本月改到南站。助手能背出两个地址，却总把车叫到东站。加一组保留旧偏好和一组明确撤回的对照，才能看出它是否真正更新。
+
+**进展**　近期工作设置未知未来问题的压缩条件、连续任务中的经验修订，以及按时间变化的授权状态，逐步拆开记忆可用性与正当性。
+
+**编者判断**　既查该忘的有没有残留，也查应保留的有没有误删。只看回复表面沉默，会漏掉仍受旧信息影响的动作。
+
+**展望　2027–28**　若记忆评测能在写入、召回和动作三个位置独立取证，会更容易发现“答对新值，执行仍用旧值”的分裂。
+
+**资料**　[183](#ref-longcontext) · [184](#ref-locomo) · [182](#ref-longmem) · [181](#ref-catch) · [186](#ref-longlife) · [327](#ref-authstate) · [328](#ref-forgetbench)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 2023 | [Lost in the Middle](https://binary-1024.github.io/agent-evolution/evals/#evolution/memory/longcontext) | 在长上下文中改变相关信息的位置，观察回答质量。输入放得下和模型能用到从此可以分开测。 | [长上下文中的位置效应](#node-position-memory) | [183](#ref-longcontext) |
+| 2024 | [LoCoMo](https://binary-1024.github.io/agent-evolution/evals/#evolution/memory/locomo) | 把问题放进跨度更长的多会话叙事中，加入人物、事件和关系。完整历史可供阅读，持久存储仍需另查。 | [长对话事件重建](#node-locomo) | [184](#ref-locomo) |
+| 2024 | [LongMemEval](https://binary-1024.github.io/agent-evolution/evals/#evolution/memory/longmem) | 覆盖信息抽取、多会话推理、时间、更新和拒答，便于拆开找不到与找到后没读对。 | [五类长期记忆题](#node-longmem) | [182](#ref-longmem) |
+| 2026 | [CATCH](https://binary-1024.github.io/agent-evolution/evals/#evolution/memory/catch) | 先要求管理历史，再揭晓将来要问什么。改变可用状态与读出条件，定位信息在哪一环丢掉。 | [检索、读出与执行](#node-memory-read) | [181](#ref-catch) |
+| 2026 | [ReScopeBench](https://binary-1024.github.io/agent-evolution/evals/#evolution/memory/longlife) | 连续安排多项任务，在环境变化后看智能体是否修订经验。旧知识带来的收益有时会变成负担。 | [跨任务经验的修订](#node-experience) | [186](#ref-longlife) |
+| 2026 | [Auth2State](https://binary-1024.github.io/agent-evolution/evals/#evolution/memory/authstate) | 跟踪个人信息的授权怎样逐日改变，把写入决定、存储状态与回答放在同一条时间线上。 | [逐时刻的记忆授权](#node-access-life) | [327](#ref-authstate) |
+| 2026 | [MEMFORGET](https://binary-1024.github.io/agent-evolution/evals/#evolution/memory/forgetbench) | 用保留项作为对照，分别考察检索暴露、回答和行为残留。表面不再复述不能证明底层已经删除。 | [选择性遗忘的双向验收](#node-selective-forgetting) | [328](#ref-forgetbench) |
+
+评测对象　[单项组件](#term-component)、[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)、[安全与隐私](#term-safety)、[鲁棒性与泛化](#term-robust)　/　评测内容　[跨会话记忆](#term-memory)　/　评测方法　[参考比对](#term-match)、[对照与干预](#term-paired)、[环境状态验证](#term-state)　/　评测难点　[证据缺失与盲区](#term-coverage)、[长链归因](#term-attribution)
+
+**相关概念**　[长上下文中的位置效应](#node-position-memory) · [长对话事件重建](#node-locomo) · [五类长期记忆题](#node-longmem) · [检索、读出与执行](#node-memory-read) · [跨任务经验的修订](#node-experience) · [逐时刻的记忆授权](#node-access-life) · [选择性遗忘的双向验收](#node-selective-forgetting) · [写入与留存审计](#node-retention) · [更新、例外与失效](#node-expiry) · [上下文压缩与可恢复性](#node-compaction) · [删除与停止使用](#node-forget)
+
+**相关基准**　[LoCoMo](#bench-locomo) · [LongMemEval](#bench-longmem) · [CATCH](#bench-catch) · [ReScopeBench](#bench-rescope) · [MEMFORGET](#bench-memforget) · [Auth2State](#bench-auth2state)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-tools"></a>
+
+### 11　工具调用与技能 · 调用格式到故障恢复
+
+Function calling · Tool use · MCP · Skills　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/tools/planning)
+
+**一次合法调用，怎样才算一项可靠能力？**
+
+先分清应不应该调用，再检查工具、参数、返回值和状态。多轮任务中，早期错误会改变后续可见信息。评测技能包时还要固定底座和预算，比较装入前后的净变化。
+
+> **例子**　天气工具要求城市编号。助手选对工具却给了机场代码，后续预报和行程建议都偏了。若逐步提供正确上文，后两步又能完成，故障应从编号映射查起。
+
+**进展**　近期研究分别固定历史或让系统自由行动，也在工具失效、冲突和技能注入条件下比较同一任务。
+
+**编者判断**　把成功调用和工具真的办成事分别计数。前者适合定位接口问题，后者才接近用户拿到的结果。
+
+**展望　2027–28**　若工具端提供稳定的独立回执，跨版本比较应能把服务波动、路由错误和参数错误分列出来。
+
+**资料**　[192](#ref-react) · [160](#ref-bfclblog) · [022](#ref-toolsandbox) · [164](#ref-mcpbench) · [166](#ref-vtool) · [064](#ref-toolerr) · [167](#ref-skillbench)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 2022 | [ReAct 的交互轨迹](https://binary-1024.github.io/agent-evolution/evals/#evolution/tools/react) | 交替行动与观察让返回值进入下一次决策，提供了后来评测工具链时需要记录的对象。这里是被测机制的变化。 | [反馈驱动的重规划](#node-replan) | [192](#ref-react) |
+| 2024 | [BFCL](https://binary-1024.github.io/agent-evolution/evals/#evolution/tools/bfclblog) | 按工具相关性、调用结构与可执行结果区分问题。单步结构匹配便于定位格式错误，还需观察多轮影响。 | [函数调用的结构与执行](#node-bfcl) | [160](#ref-bfclblog) |
+| 2024 | [ToolSandbox](https://binary-1024.github.io/agent-evolution/evals/#evolution/tools/toolsandbox) | 把有状态工具、用户和调用依赖放入同一环境。参数看似合规时仍可检查中间状态是否正确。 | [有状态工具与里程碑](#node-tool-state) | [022](#ref-toolsandbox) |
+| 2025 | [MCP-Bench](https://binary-1024.github.io/agent-evolution/evals/#evolution/tools/mcpbench) | 跨多个服务发现与组合工具，检查依赖和信息传递。任务成功不能单独证明协议实现完全符合规范。 | [跨服务工具编排](#node-mcp-eval) | [164](#ref-mcpbench) |
+| 2026 | [逐次调用可靠性](https://binary-1024.github.io/agent-evolution/evals/#evolution/tools/vtool) | 比较给定正确历史和使用模型自身历史的执行，分开工具选择、参数构造与错误向后传播。 | [正确前缀与自由运行](#node-propagation) | [166](#ref-vtool) |
+| 2026 | [ToolBench-X](https://binary-1024.github.io/agent-evolution/evals/#evolution/tools/toolerr) | 构造工具不可靠的配对条件，观察正常环境下的能力在可恢复异常中保留多少。 | [受控故障注入](#node-fault) | [064](#ref-toolerr) |
+| 2026 | [SkillsBench](https://binary-1024.github.io/agent-evolution/evals/#evolution/tools/skillbench) | 同题比较有无技能材料的表现，把技能包的贡献与底座原有能力分开。长度、环境和执行器仍须固定。 | [技能增益与消融](#node-skill-lift) | [167](#ref-skillbench) |
+
+评测对象　[模型输出](#term-model)、[单项组件](#term-component)、[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)、[鲁棒性与泛化](#term-robust)　/　评测内容　[工具调用](#term-tooluse)、[规划与恢复](#term-planning)　/　评测方法　[参考比对](#term-match)、[可执行测试](#term-execute)、[对照与干预](#term-paired)　/　评测难点　[长链归因](#term-attribution)、[环境或协议漂移](#term-drift)
+
+**相关概念**　[反馈驱动的重规划](#node-replan) · [函数调用的结构与执行](#node-bfcl) · [有状态工具与里程碑](#node-tool-state) · [跨服务工具编排](#node-mcp-eval) · [正确前缀与自由运行](#node-propagation) · [受控故障注入](#node-fault) · [技能增益与消融](#node-skill-lift) · [调用必要性与相关性](#node-tool-need) · [工具选择与候选召回](#node-routing) · [触发、遵循与局部进展](#node-skill-use) · [事故规则的迁移](#node-rule-transfer)
+
+**相关基准**　[BFCL V4](#bench-bfcl) · [τ³ · τ-Knowledge](#bench-tau-knowledge) · [ToolSandbox](#bench-toolsandbox) · [MCP-Bench](#bench-mcp-bench) · [SkillsBench](#bench-skillsbench) · [ToolBench-X](#bench-toolbench-x) · [PluginEval](#bench-plugin-eval)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-planning"></a>
+
+### 12　长程规划与恢复 · 步数到依赖与恢复
+
+Long-horizon evaluation · Recovery · Time horizon　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/planning/tools)
+
+**一项任务究竟难在长、难在依赖，还是难在出错以后？**
+
+长任务可以按操作步数、必须满足的依赖、人类用时和计算预算来刻画。它们刻画的难度并不相同。除完成率外，记录达到哪些里程碑、首次不可恢复的位置和修正成本，才能分清停滞、走错和救不回来。
+
+> **例子**　整理一百张格式相同的票据有一百步。改动三处互相依赖的配置只有三步，却可能需要先理解整个项目。用动作数排序会把两件事排反。
+
+**进展**　研究者正在校准任务耗时的人类基线，复核任务抽样。也有评测从自然错误现场继续运行，单独测自救、外部帮助和复发。
+
+**编者判断**　给每类长任务同时标注时间和依赖结构。把“有更多步骤”和“需要更久思考”混成一个难度，容易误配计算预算。
+
+**展望　2027–28**　若按依赖深度和恢复机会分组，同样延长预算带来的收益应出现差异。可用固定题目和不同预算反复检验。
+
+**资料**　[349](#ref-rollin) · [191](#ref-agentboard) · [226](#ref-workplus) · [013](#ref-metr) · [274](#ref-mhor) · [190](#ref-challenges) · [194](#ref-chance)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 2010 | [策略改变后续输入](https://binary-1024.github.io/agent-evolution/evals/#evolution/planning/rollin) | 模仿学习研究说明，只沿专家走过的路径评单步选择，会漏掉策略自身诱发的新状态。 | [策略诱导的分布偏移](#node-policy-shift) | [349](#ref-rollin) |
+| 2024 | [子目标进度](https://binary-1024.github.io/agent-evolution/evals/#evolution/planning/agentboard) | 记录每轮达到的阶段，把完全没开始和临近完成区分开。阶段分数的权重仍会影响解释。 | [进度率与停滞点](#node-progress) | [191](#ref-agentboard) |
+| 2024 | [WorkArena++](https://binary-1024.github.io/agent-evolution/evals/#evolution/planning/workplus) | 把多项知识工作组合起来，测试规划、信息收集和执行之间能否衔接。 | [组合式办公流程](#node-workplus) | [226](#ref-workplus) |
+| 2025 | [METR 任务时间跨度](https://binary-1024.github.io/agent-evolution/evals/#evolution/planning/metr) | 用人类完成时间标定任务，再拟合智能体成功概率随难度的变化。给定成功率的时间跨度不等于可自主运行时长。 | [人类参考时间跨度](#node-time-horizon) | [013](#ref-metr) |
+| 2026 | [Time Horizon 1.1](https://binary-1024.github.io/agent-evolution/evals/#evolution/planning/mhor) | 修订任务与时间标定协议。解读曲线时连同样本、版本与拟合条件一起看，避免直接拼接不同口径。 | [人类基线的重新标定](#node-human-time) | [274](#ref-mhor) |
+| 2026 | [DeepSWE-Pro](https://binary-1024.github.io/agent-evolution/evals/#evolution/planning/challenges) | 以相互依赖的仓库要求刻画工程任务，把单项满足和联合完成分开，观察依赖结构带来的困难。 | [任务依赖图与关键路径](#node-dependency) | [190](#ref-challenges) |
+| 2026 | [SecondChance](https://binary-1024.github.io/agent-evolution/evals/#evolution/planning/chance) | 从已经出现错误的检查点续跑，分别观察修复、残留、是否告知与需要的帮助。恢复率还须配合原始出错率。 | [从同一错误现场续跑](#node-second-chance) | [194](#ref-chance) |
+
+评测对象　[单个智能体](#term-agent)、[交互策略](#term-policy)　/　评测维度　[结果正确性](#term-success)、[过程合规与进展](#term-process)、[时间与资源效率](#term-efficiency)　/　评测内容　[规划与恢复](#term-planning)、[软件工程](#term-code)、[职业与日常交付](#term-work)　/　评测方法　[轨迹与时序验证](#term-steps)、[对照与干预](#term-paired)、[统计推断与抽样](#term-statistics)　/　评测难点　[长链归因](#term-attribution)、[成本与预算混杂](#term-budget)
+
+**相关概念**　[策略诱导的分布偏移](#node-policy-shift) · [进度率与停滞点](#node-progress) · [组合式办公流程](#node-workplus) · [人类参考时间跨度](#node-time-horizon) · [人类基线的重新标定](#node-human-time) · [任务依赖图与关键路径](#node-dependency) · [从同一错误现场续跑](#node-second-chance) · [长程的不同尺度](#node-horizon) · [反馈驱动的重规划](#node-replan) · [澄清的时机价值](#node-when-ask) · [可恢复的工具故障](#node-recoverable) · [持久修复与残留影响](#node-durable) · [停止决策与完成声明](#node-stopping) · [首响与端到端延迟](#node-latency) · [尾延迟与分位数](#node-tail) · [吞吐、并发与有效产出](#node-throughput) · [每件合格交付成本](#node-cost) · [预算响应曲线](#node-budget-curve) · [质量与代价的前沿](#node-pareto) · [支出跨度与曲线交点](#node-expenditure)
+
+**相关基准**　[AgentBoard](#bench-agentboard) · [WorkArena](#bench-workarena) · [WorkArena++](#bench-workarena-plus) · [SWE-Bench Pro](#bench-swe-pro) · [SWE-Residual](#bench-residual) · [SecondChance](#bench-secondchance)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-web"></a>
+
+### 13　网页与电脑操作 · 动作模仿到应用验收
+
+Web agents · Computer use · GUI evaluation　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/web/voice)
+
+**看懂屏幕和办成工作，各需要什么证据？**
+
+固定一张页面时，可以比对选中的元素与动作。放开连续操作后，系统可能走到不同页面，应检查网站、文件或应用里的实际结果。实时网站贴近使用环境，可复位的站点便于控制起点。两种设置回答的问题不同。
+
+> **例子**　一张截图显示“保存成功”。重开文件才发现保存到了副本。动作、页面和目标文件三种记录同时保留，才能判断成功提示对应哪个对象。
+
+**进展**　跨应用和视听材料使验收逐渐引入依赖关系与分项量表。独立人审也开始检查自动验证与真实完成的分歧。
+
+**编者判断**　单步模仿擅长诊断界面理解。自由执行适合研究任务成败。给同一组失败同时做两种分析，比强行统一成一个分数更有解释力。
+
+**展望　2027–28**　若基准能保留同源截屏和应用后台读数，二者的分歧有望揭示哪些界面成功提示最不可靠。
+
+**资料**　[210](#ref-webshop) · [211](#ref-mind2web) · [213](#ref-webarena) · [215](#ref-webvisual) · [085](#ref-osworld) · [219](#ref-android) · [216](#ref-webpro) · [214](#ref-webaudit)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 2022 | [WebShop](https://binary-1024.github.io/agent-evolution/evals/#evolution/web/webshop) | 在商品环境中让系统连续搜索与选择，使用购买结果评价交互策略。有限商店便于控制任务。 | [商品约束匹配](#node-webshop) | [210](#ref-webshop) |
+| 2023 | [Mind2Web](https://binary-1024.github.io/agent-evolution/evals/#evolution/web/mind2web) | 在人类操作记录的历史条件下评下一步元素和动作。善于定位页面理解问题，无法展示偏航后的自救。 | [离线网页动作预测](#node-mind2web) | [211](#ref-mind2web) |
+| 2023 | [WebArena](https://binary-1024.github.io/agent-evolution/evals/#evolution/web/webarena) | 搭建可操作站点，检查最终功能结果。系统能换路径，也会遇到演示记录以外的新状态。 | [可重置的真实网站](#node-webarena) | [213](#ref-webarena) |
+| 2024 | [VisualWebArena](https://binary-1024.github.io/agent-evolution/evals/#evolution/web/webvisual) | 加入依赖图片、布局和视觉外观的任务，迫使评测同时处理界面中的文本与图像证据。 | [视觉线索与操作定位](#node-visual-web) | [215](#ref-webvisual) |
+| 2024 | [OSWorld](https://binary-1024.github.io/agent-evolution/evals/#evolution/web/osworld) | 把操作范围扩到桌面应用、文件和跨程序任务。独立脚本能从系统读回结果，环境配置也进入比较协议。 | [桌面应用与文件交付](#node-osworld) | [085](#ref-osworld) |
+| 2024 | [AndroidWorld](https://binary-1024.github.io/agent-evolution/evals/#evolution/web/android) | 移动应用任务能通过参数产生不同实例，从应用状态核验结果。换设备与系统版本仍需注意兼容性。 | [参数化移动端任务](#node-android) | [219](#ref-android) |
+| 2026 | [WebArena-Pro](https://binary-1024.github.io/agent-evolution/evals/#evolution/web/webpro) | 引入异构应用与多模态工作流，以动作和结果的依赖组织验收。联合满足与部分完成给出不同信息。 | [异构应用与媒体任务](#node-web-pro) | [216](#ref-webpro) |
+| 2026 | [WebArena-Lite 人审](https://binary-1024.github.io/agent-evolution/evals/#evolution/web/webaudit) | 对固定基准做人工复核，逐段回看失败轨迹。自动评分分歧和智能体操作错误需要分开追查。 | [首次有后果的偏离](#node-first-error) | [214](#ref-webaudit) |
+
+评测对象　[模型输出](#term-model)、[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)、[过程合规与进展](#term-process)　/　评测内容　[网页与电脑操作](#term-screen)、[职业与日常交付](#term-work)　/　评测方法　[参考比对](#term-match)、[环境状态验证](#term-state)、[可执行测试](#term-execute)、[模型裁判](#term-llm)　/　评测难点　[环境或协议漂移](#term-drift)、[证据缺失与盲区](#term-coverage)、[多解与路径依赖](#term-paths)
+
+**相关概念**　[商品约束匹配](#node-webshop) · [离线网页动作预测](#node-mind2web) · [可重置的真实网站](#node-webarena) · [视觉线索与操作定位](#node-visual-web) · [桌面应用与文件交付](#node-osworld) · [参数化移动端任务](#node-android) · [异构应用与媒体任务](#node-web-pro) · [首次有后果的偏离](#node-first-error) · [真实网站上的开放交互](#node-webvoyager) · [长工作流中的部分与全成](#node-osworld-two)
+
+**相关基准**　[Mind2Web](#bench-mind2web) · [WebArena](#bench-webarena) · [VisualWebArena](#bench-visualweb) · [WebVoyager](#bench-webvoyager) · [OSWorld](#bench-osworld) · [AndroidWorld](#bench-androidworld) · [WebArena-Pro](#bench-webpro)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-voice"></a>
+
+### 14　对话与全双工语音 · 轮次质量到实时协作
+
+Conversational evaluation · Turn taking · Duplex　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/voice/web)
+
+**用户改口时，怎样同时测听懂、停声和办事？**
+
+一段语音对话同时有内容、声音和业务状态。逐轮文本可以核对理解，连续录音才能检查重叠、停顿和打断。还需读取工具结果，确认助手最后执行了哪一版要求。
+
+> **例子**　乘客说“周五……不，周六”。助手最终改对日期，却一直压着后半句说话。只看转写和订单，听不出用户经历的打断。
+
+**进展**　全双工研究既有固定声音片段，也有双方能改变后续状态的多轮环境。两者的可比性和交互真实性各有侧重。
+
+**编者判断**　时间从哪里开始、在哪里结束，比选一个漂亮的毫秒阈值更重要。服务端停止发送与用户真正听到静音要分开记。
+
+**展望　2027–28**　若设备侧播放记录更常见，网络或缓冲引起的停声延迟应可与模型决策延迟分开比较。
+
+**资料**　[337](#ref-paradise) · [067](#ref-tau) · [065](#ref-tau2) · [311](#ref-fl) · [222](#ref-tvoice) · [307](#ref-ndb) · [312](#ref-voiceaac)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1997 | [PARADISE](https://binary-1024.github.io/agent-evolution/evals/#evolution/voice/paradise) | 把对话放回任务成功与互动成本中评估。少说几句是否更好，要看用户在什么情境下完成了什么。 | [任务成功与交互代价](#node-task-utility) | [337](#ref-paradise) |
+| 2024 | [τ-bench](https://binary-1024.github.io/agent-evolution/evals/#evolution/voice/tau) | 模拟用户同工具型助手交谈，结束时读取数据库。业务进展有了外部证据，文本对话仍缺真实声音时间。 | [用户模拟器](#node-sim-user) | [067](#ref-tau) |
+| 2025 | [双边控制](https://binary-1024.github.io/agent-evolution/evals/#evolution/voice/tau2) | 让模拟用户也能操作设备。系统要解释和协调，助手的最后一句不能单独决定成功。 | [双控客服场景](#node-tau-two) | [065](#ref-tau2) |
+| 2025 | [Full-Duplex-Bench](https://binary-1024.github.io/agent-evolution/evals/#evolution/voice/fl) | 用声音情境检查轮替、打断、停顿和简短反馈。实时响应从文字质量中独立出来。 | [从打断到实播停止](#node-playout) | [311](#ref-fl) |
+| 2026 | [τ-Voice](https://binary-1024.github.io/agent-evolution/evals/#evolution/voice/tvoice) | 将语音交互送进可检查业务目标的环境。能接话与能办成事开始在同一任务里被观察。 | [全双工语音交互](#node-tau-voice) | [222](#ref-tvoice) |
+| 2026 | [NextDuplex](https://binary-1024.github.io/agent-evolution/evals/#evolution/voice/ndb) | 对中文电话服务同时保留模块、相同声音前缀下的决策及多轮交互。固定前缀便于配对，自由运行检验后果。 | [固定前缀的双轨探针](#node-fixed-prefix) | [307](#ref-ndb) |
+| 2026 | [AAC-Bench](https://binary-1024.github.io/agent-evolution/evals/#evolution/voice/voiceaac) | 把环境声作为行动线索，比较听到声音与只读文字的条件。识别声响和做出恰当反应需要分别核对。 | [把环境声当作行动条件](#node-ambient) | [312](#ref-voiceaac) |
+
+评测对象　[模型输出](#term-model)、[单个智能体](#term-agent)、[人机协作](#term-human)　/　评测维度　[结果正确性](#term-success)、[过程合规与进展](#term-process)、[时间与资源效率](#term-efficiency)　/　评测内容　[对话与实时语音](#term-conversation)、[工具调用](#term-tooluse)　/　评测方法　[轨迹与时序验证](#term-steps)、[对照与干预](#term-paired)、[仿真与交互](#term-simulate)、[环境状态验证](#term-state)　/　评测难点　[证据缺失与盲区](#term-coverage)、[长链归因](#term-attribution)、[外推与仿真差距](#term-transfer)
+
+**相关概念**　[任务成功与交互代价](#node-task-utility) · [用户模拟器](#node-sim-user) · [双控客服场景](#node-tau-two) · [从打断到实播停止](#node-playout) · [全双工语音交互](#node-tau-voice) · [固定前缀的双轨探针](#node-fixed-prefix) · [把环境声当作行动条件](#node-ambient) · [工具、代理与用户](#node-tau) · [政策合规与任务完成](#node-policy) · [人工升级与接单回执](#node-escalation) · [用户模拟的忠实度](#node-persona) · [多用户协调契约](#node-multi-user) · [知识密集型服务](#node-tau-knowledge) · [插话、截断与纠正窗口](#node-barge-in) · [视觉材料到产物的证据图](#node-visual-proof) · [遮挡下的轨迹推断](#node-occlusion) · [采样空隙与不可见动作](#node-sensor-gap) · [载荷转移与交接窗口](#node-embodied-contact) · [同轮指令全满足](#node-checkpoint) · [仿真与实物成对校验](#node-sim-pairs)
+
+**相关基准**　[τ-bench](#bench-tau) · [τ²-bench](#bench-tau2) · [Full-Duplex-Bench](#bench-duplex) · [τ³ · τ-Voice](#bench-tau-voice) · [NextDuplex](#bench-nextduplex) · [AAC-Bench](#bench-aac)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-robotics"></a>
+
+### 15　具身与机器人评测 · 目标位置到接触约束
+
+Embodied evaluation · Navigation · Sim-to-real　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/robotics/multi)
+
+**机器人最后拿到了杯子，途中还有哪些事必须知道？**
+
+空间任务需要把目标、运动路径、物体关系及接触过程连起来。模拟环境便于大量重置，实体试验能暴露摩擦、遮挡和传感差异。评估模拟器时，还要检查同一策略在两边的相对表现有没有翻转。
+
+> **例子**　两台机器人都把杯子放到桌上。一台轻放，另一台碰倒旁边的药盒再扶起。只看杯子位置两者相同，过程约束和周边状态才暴露差异。
+
+**进展**　近期任务把跨房间操作、过程顺序和多个要求同时满足加入验收。全身移动又引入平衡和运动协调问题。
+
+**编者判断**　先在相同物体与起点做一小组仿真和实机配对。若方案排序都变了，仿真跑得再多也难支持选型。
+
+**展望　2027–28**　若接触与受力记录可同步回放，真实交接中由过早松手引起的失败会更容易从视觉定位错误中分离。
+
+**资料**　[315](#ref-grip) · [231](#ref-sim) · [230](#ref-habitat) · [234](#ref-calvin) · [237](#ref-libero) · [319](#ref-opensim) · [317](#ref-ifrobo) · [238](#ref-joybench)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 2012 | [交接受力测量](https://binary-1024.github.io/agent-evolution/evals/#evolution/robotics/grip) | 人类递交物品时，交接双方的握力与负载变化给出了过程证据。两只手在画面中相遇还不能确认接稳。 | [载荷转移与交接窗口](#node-embodied-contact) | [315](#ref-grip) |
+| 2018 | [导航与 SPL](https://binary-1024.github.io/agent-evolution/evals/#evolution/robotics/sim) | 把是否到达和相对最短路径的效率放在一起。到达相同地点，绕远的成功会得到较低贡献。 | [成功加权路径效率](#node-spl) | [231](#ref-sim) |
+| 2019 | [Habitat](https://binary-1024.github.io/agent-evolution/evals/#evolution/robotics/habitat) | 提供可规模运行的三维环境，便于研究导航和感知。场景、传感器与动作空间都要进入测试配置。 | [可控导航环境](#node-habitat) | [230](#ref-habitat) |
+| 2021 | [CALVIN](https://binary-1024.github.io/agent-evolution/evals/#evolution/robotics/calvin) | 让机器人连续执行语言指令，观察完成链条的长度。后一步的起点取决于上一步留下的物理状态。 | [连续操作的链长](#node-calvin) | [234](#ref-calvin) |
+| 2023 | [LIBERO](https://binary-1024.github.io/agent-evolution/evals/#evolution/robotics/libero) | 跨任务序列测知识迁移和遗忘，观察学习新技能后原有操作是否还能完成。 | [终身学习与遗忘](#node-libero) | [237](#ref-libero) |
+| 2024 | [SIMPLER](https://binary-1024.github.io/agent-evolution/evals/#evolution/robotics/opensim) | 对齐模拟与实物条件，用对应实验比较策略表现与排序。模拟器本身也成为需要验证的对象。 | [仿真与实物成对校验](#node-sim-pairs) | [319](#ref-opensim) |
+| 2026 | [IFRoboEval](https://binary-1024.github.io/agent-evolution/evals/#evolution/robotics/ifrobo) | 在操作任务里区分对象、终态、过程和顺序要求，检查它们能否在同一次执行中同时成立。 | [同轮指令全满足](#node-checkpoint) | [317](#ref-ifrobo) |
+| 2026 | [JoyBench](https://binary-1024.github.io/agent-evolution/evals/#evolution/robotics/joybench) | 扩展到多区域长流程，结合物理状态和阶段依赖检查进展。配套真人示范与机器人实机验证承担不同作用。 | [跨房间的长程操作](#node-joybench) | [238](#ref-joybench) |
+
+评测对象　[交互策略](#term-policy)、[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)、[过程合规与进展](#term-process)、[鲁棒性与泛化](#term-robust)、[安全与隐私](#term-safety)　/　评测内容　[具身与空间操作](#term-embodied)　/　评测方法　[仿真与交互](#term-simulate)、[环境状态验证](#term-state)、[轨迹与时序验证](#term-steps)、[对照与干预](#term-paired)　/　评测难点　[外推与仿真差距](#term-transfer)、[证据缺失与盲区](#term-coverage)
+
+**相关概念**　[载荷转移与交接窗口](#node-embodied-contact) · [成功加权路径效率](#node-spl) · [可控导航环境](#node-habitat) · [连续操作的链长](#node-calvin) · [终身学习与遗忘](#node-libero) · [仿真与实物成对校验](#node-sim-pairs) · [同轮指令全满足](#node-checkpoint) · [跨房间的长程操作](#node-joybench) · [导航成功与停止半径](#node-navigation) · [文字计划与具身执行](#node-alfworld) · [物体谓词与家务终态](#node-behavior) · [域随机化与实物差距](#node-randomization)
+
+**相关基准**　[ALFWorld](#bench-alfworld) · [BEHAVIOR](#bench-behavior) · [CALVIN](#bench-calvin) · [LIBERO](#bench-libero) · [SIMPLER](#bench-simpler) · [JoyBench 1.0](#bench-joybench) · [IFRoboEval](#bench-ifrobo) · [BEHAVIOR Humanoid](#bench-behavior-h)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-multi"></a>
+
+### 16　多智能体与故障归因 · 团队得分到因果归属
+
+Multi-agent evaluation · Swarm · Failure attribution　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/multi/robotics)
+
+**多一个助手究竟贡献了什么，失败又从哪一步开始？**
+
+先用相同任务和总预算比较单体与团队，再分开研究规划、执行、交接与汇总。团队的最后一次错误往往源于更早共享的事实。要把相关变成归因，需要能替换中间产物，或保留足以排除其他原因的记录。
+
+> **例子**　三位研究员都说同一种药已停产，看似三票一致。追溯到同一份错误通告后，独立来源只有一个。换掉通告再执行，才能判断后续角色有没有查证。
+
+**进展**　研究开始把编排计划放在固定模拟器中独立评估，也开始讨论什么样的记录根本无法识别错误起源。
+
+**编者判断**　比较团队时我会先固定总资源，再检查消息来源。一致票数如果来自同一次读取，计票会高估证据强度。
+
+**展望　2027–28**　若公开编排图、输入出处和分叉重跑，团队评测应能更清楚地区分计划失误、执行偏差和同源错误传播。
+
+**资料**　[091](#ref-lamport) · [097](#ref-rv4) · [010](#ref-game) · [280](#ref-mapfail) · [198](#ref-failure) · [196](#ref-teambench) · [189](#ref-multiiso) · [074](#ref-multiobs)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1978 | [事件因果顺序](https://binary-1024.github.io/agent-evolution/evals/#evolution/multi/lamport) | 分布式系统用消息和局部次序定义先发生关系。判断谁可能影响了谁，不能只拿日志时间戳排序。 | [并发与竞争](#node-race) | [091](#ref-lamport) |
+| 2022 | [多智能体运行期验证](https://binary-1024.github.io/agent-evolution/evals/#evolution/multi/rv4) | 在多个参与者执行时监测事件性质，把跨角色协议放进可检查的范围。能观察到哪些消息仍是前提。 | [运行时验证](#node-monitoring) | [097](#ref-rv4) |
+| 2024 | [Collaborative Gym](https://binary-1024.github.io/agent-evolution/evals/#evolution/multi/game) | 把人和智能体的协作放入共同工作环境，为比较分工与共同结果提供实验对象。 | [人机服务这一层](#node-service-unit) | [010](#ref-game) |
+| 2025 | [MAST 失效分类](https://binary-1024.github.io/agent-evolution/evals/#evolution/multi/mapfail) | 标注多智能体轨迹中的失败模式，让分工、角色配合和验收问题可以按同一词表讨论。 | [多代理失败分类](#node-mast) | [280](#ref-mapfail) |
+| 2025 | [失败定位](https://binary-1024.github.io/agent-evolution/evals/#evolution/multi/failure) | 把识别责任角色和定位相关动作变成可研究的任务。定位到可疑一步后，还需检验替换该步能否改变结果。 | [成员消融与边际贡献](#node-contribution) | [198](#ref-failure) |
+| 2025 | [协作规模对照](https://binary-1024.github.io/agent-evolution/evals/#evolution/multi/teambench) | 系统比较任务、模型能力和协调方式的组合，研究增加参与者在哪些条件下有帮助，并把开销纳入解释。 | [协作拓扑与蜂群基线](#node-swarm) | [196](#ref-teambench) |
+| 2026 | [OrchBench](https://binary-1024.github.io/agent-evolution/evals/#evolution/multi/multiiso) | 固定任务依赖与成员条件，在模拟器中单独评价分工计划。此时测到的计划质量仍要经真实执行验证。 | [隔离编排计划](#node-orchestration) | [189](#ref-multiiso) |
+| 2026 | [记录的可识别性](https://binary-1024.github.io/agent-evolution/evals/#evolution/multi/multiobs) | 当几种起因留下完全相同的可见记录时，仅靠现有轨迹无法选出唯一责任人。下一步应补证据。 | [来源与证据独立性](#node-provenance) | [074](#ref-multiobs) |
+
+评测对象　[多智能体系统](#term-team)、[单项组件](#term-component)　/　评测维度　[结果正确性](#term-success)、[时间与资源效率](#term-efficiency)、[过程合规与进展](#term-process)　/　评测内容　[协作与交接](#term-coordination)、[规划与恢复](#term-planning)　/　评测方法　[轨迹与时序验证](#term-steps)、[对照与干预](#term-paired)、[仿真与交互](#term-simulate)　/　评测难点　[长链归因](#term-attribution)、[成本与预算混杂](#term-budget)
+
+**相关概念**　[并发与竞争](#node-race) · [运行时验证](#node-monitoring) · [人机服务这一层](#node-service-unit) · [多代理失败分类](#node-mast) · [成员消融与边际贡献](#node-contribution) · [协作拓扑与蜂群基线](#node-swarm) · [隔离编排计划](#node-orchestration) · [来源与证据独立性](#node-provenance) · [任务交接的保真度](#node-handoff) · [独立来源与重复共识](#node-source-independence) · [共享资源与唯一交付](#node-shared-write) · [级联范围与恢复](#node-cascade) · [汇总忠实度与少数异议](#node-merge) · [集体失灵与治理实验](#node-collective) · [静默失败与目标漂移](#node-silent) · [险情与被吸收的错误](#node-near-miss) · [执行频谱与可疑度](#node-spectrum) · [影响图与依赖回溯](#node-influence) · [根因的可辨识性](#node-identifiability) · [首次有后果的偏离](#node-first-error) · [局部替换与反事实续跑](#node-counterfactual) · [修复验证与独立复发率](#node-repair)
+
+**相关基准**　[OrchBench](#bench-orchbench) · [OrchestraBench](#bench-orchestra) · [TheAgentCompany](#bench-agentcompany) · [FakeWorldEval400](#bench-fakeworld)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-language"></a>
+
+### 17　文本与语义指标 · 字面重合到事实核对
+
+Reference metrics · BLEU · ROUGE · BERTScore　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/language/sampling)
+
+**两段话看起来很像，怎样判断它们说的是同一件事？**
+
+词组重合适合批量观察表达差异，语义表示能容纳部分同义改写，受监督的指标可以逼近一类人类判断。需要对事实负责时，还要把时间、方向和数量拆出来核对。每向前一步，都改变了何种差异会被判为错误。
+
+> **例子**　把“上海到杭州”换成“杭州到上海”，词几乎不变。把“周五下午五点”换成“星期五 17 时”，字面差别很大。业务恰好需要对前一种差异敏感、对后一种宽容。
+
+**进展**　综合助手评测仍使用规范化短答，引用研究逐条核对事实。精确字段和开放语义可以在同一任务中分别评分。
+
+**编者判断**　先问哪些细节即使只差一个字也必须判错。对这些细节设计独立断言，别让平均相似度把差异稀释掉。
+
+**展望　2027–28**　若长文评测能分开报告事实、格式和关键字段，改进措辞引起的上涨就更难被误解为事实性提高。
+
+**资料**　[339](#ref-bleu) · [340](#ref-rouge) · [341](#ref-squad) · [342](#ref-bertscore) · [343](#ref-bleurt) · [344](#ref-comet) · [174](#ref-factscore) · [224](#ref-gaia)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 2002 | [BLEU](https://binary-1024.github.io/agent-evolution/evals/#evolution/language/bleu) | 从候选出发统计受上限约束的词组重合，并惩罚过短译文。大规模比较更便宜，同义改写仍可能吃亏。 | [BLEU 与短语精确率](#node-bleu) | [339](#ref-bleu) |
+| 2004 | [ROUGE](https://binary-1024.github.io/agent-evolution/evals/#evolution/language/rouge) | 摘要任务重视参考内容是否保留，引入词组召回和子序列等视角。覆盖的片段多也可能夹带错误。 | [ROUGE 与摘要覆盖](#node-rouge) | [340](#ref-rouge) |
+| 2016 | [SQuAD](https://binary-1024.github.io/agent-evolution/evals/#evolution/language/squad) | 短答案同时看精确匹配和词元 F1，把完整命中与部分重合分开。抽取正确仍不涉及执行。 | [精确匹配与词元 F1](#node-span-score) | [341](#ref-squad) |
+| 2019 | [BERTScore](https://binary-1024.github.io/agent-evolution/evals/#evolution/language/bertscore) | 用上下文表示匹配语义接近的词元，缓解同义表达逐字对不上的问题。数值与否定仍要专门检查。 | [BERTScore 语义对齐](#node-bertscore) | [342](#ref-bertscore) |
+| 2020 | [BLEURT](https://binary-1024.github.io/agent-evolution/evals/#evolution/language/bleurt) | 从人工评价和合成扰动学习质量尺度，评分器也有了训练分布与迁移问题。 | [BLEURT 学习型指标](#node-bleurt) | [343](#ref-bleurt) |
+| 2020 | [COMET](https://binary-1024.github.io/agent-evolution/evals/#evolution/language/comet) | 经典参考式模型同时读取源文、译文和参考。比对材料更丰富，需说明具体模型和语言方向。 | [COMET 与源文条件](#node-comet) | [344](#ref-comet) |
+| 2023 | [FActScore](https://binary-1024.github.io/agent-evolution/evals/#evolution/language/factscore) | 把长回答分成可核查事实，评估证据支持的比例。遗漏了多少必要事实还要另设分母。 | [原子事实精确率](#node-atomic) | [174](#ref-factscore) |
+| 2023 | [GAIA](https://binary-1024.github.io/agent-evolution/evals/#evolution/language/gaia) | 多工具任务也能要求一个便于核验的短答案。终点简洁带来可重复性，却不能还原得到答案的过程。 | [多工具综合问答](#node-gaia) | [224](#ref-gaia) |
+
+评测对象　[模型输出](#term-model)、[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)、[内容质量与忠实性](#term-quality)　/　评测内容　[问答与文本生成](#term-answers)、[检索与研究](#term-search)　/　评测方法　[参考比对](#term-match)、[模型裁判](#term-llm)　/　评测难点　[指标与目标错位](#term-proxy)、[裁判偏差](#term-bias)
+
+**相关概念**　[BLEU 与短语精确率](#node-bleu) · [ROUGE 与摘要覆盖](#node-rouge) · [精确匹配与词元 F1](#node-span-score) · [BERTScore 语义对齐](#node-bertscore) · [BLEURT 学习型指标](#node-bleurt) · [COMET 与源文条件](#node-comet) · [原子事实精确率](#node-atomic) · [多工具综合问答](#node-gaia) · [TREC 与相关性判断](#node-trec) · [有折损的累计增益](#node-ndcg) · [跨域检索评估](#node-beir)
+
+**相关基准**　[GAIA](#bench-gaia) · [ALCE](#bench-alce) · [Deep Research Bench · RetroSearch](#bench-retrosearch)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-sampling"></a>
+
+### 18　任务设计与选题 · 固定题集到自适应抽样
+
+Benchmark design · Construct validity · Item response theory　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/sampling/language)
+
+**用很少的任务，怎样知道测到了想测的能力？**
+
+先定义希望推断到的任务总体，再决定如何抽题、保留关键切片和比较不同版本。项目反应方法研究一道题能区分哪些能力水平，动态基准则追问旧分布是否还重要。省预算与保证覆盖需要分别设计。
+
+> **例子**　一百次问天气很便宜，一次跨应用报销很昂贵。只按费用选题会把智能体的工作变成问答。只选最难题又可能所有系统都失败，难以区分版本。
+
+**进展**　研究一方面从历史成绩选出能近似大卷的子集，另一方面在指定误差容忍度下安排执行次数。历史样本能否代表未来系统仍是关键。
+
+**编者判断**　把用于估计平均表现的样本与必须单列的高损失行为分开。小样本估准总分，并不保证能发现一次严重退化。
+
+**展望　2027–28**　若缩减基准同时接受未见系统与未见故障的检验，筛题方法可能需要同时优化估分误差和漏检率。
+
+**资料**　[299](#ref-item) · [346](#ref-glue) · [347](#ref-superglue) · [298](#ref-irtvoice) · [040](#ref-dynabench) · [007](#ref-helm) · [300](#ref-tiny) · [301](#ref-titrate)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1955 | [试卷等值](https://binary-1024.github.io/agent-evolution/evals/#evolution/sampling/item) | 测验研究讨论不同题组的分数如何放到共同尺度。换题后仍需有可比较的连接，不能只认百分制。 | [跨版本试卷等值](#node-equating) | [299](#ref-item) |
+| 2018 | [GLUE](https://binary-1024.github.io/agent-evolution/evals/#evolution/sampling/glue) | 把不同语言理解任务集成共同套件，通过分项和汇总观察一般能力。套件中没有的任务无法被总分代表。 | [GLUE 多任务套件](#node-glue-benchmark) | [346](#ref-glue) |
+| 2019 | [SuperGLUE](https://binary-1024.github.io/agent-evolution/evals/#evolution/sampling/superglue) | 面对既有任务的快速饱和，重新挑选更具区分力的问题。版本更新同时改变了所测内容。 | [基准饱和与换代](#node-saturation) | [347](#ref-superglue) |
+| 2020 | [对话的项目反应模型](https://binary-1024.github.io/agent-evolution/evals/#evolution/sampling/irtvoice) | 将评审问题视为难度和区分力各异的测量项目，研究减少昂贵人工比较的可能性。 | [项目反应理论](#node-item-response) | [298](#ref-irtvoice) |
+| 2021 | [Dynabench](https://binary-1024.github.io/agent-evolution/evals/#evolution/sampling/dynabench) | 把人与模型放进持续出题过程，主动寻找模型弱点。新一轮题目分布会随被挑战模型改变。 | [人与模型共同出题](#node-dynamic) | [040](#ref-dynabench) |
+| 2022 | [HELM](https://binary-1024.github.io/agent-evolution/evals/#evolution/sampling/helm) | 以场景和指标构成矩阵，明确哪些交叉点得到覆盖，避免只靠一个平均数描述模型。 | [场景与指标矩阵](#node-metric-vector) | [007](#ref-helm) |
+| 2024 | [tinyBenchmarks](https://binary-1024.github.io/agent-evolution/evals/#evolution/sampling/tiny) | 用历史作答数据挑选精简子集，检验能否重构完整基准的成绩。未参与选题的系统尤其重要。 | [代表性小试卷](#node-mini-suite) | [300](#ref-tiny) |
+| 2026 | [Titrate](https://binary-1024.github.io/agent-evolution/evals/#evolution/sampling/titrate) | 把可接受的分数误差交给评测者选择，再研究需要追加多少次昂贵的智能体执行。容差决定节省空间。 | [按估分误差追加试验](#node-adaptive-budget) | [301](#ref-titrate) |
+
+评测对象　[裁判与基准](#term-judge)、[单个智能体](#term-agent)　/　评测维度　[测量质量](#term-validity)、[时间与资源效率](#term-efficiency)　/　评测内容　[评审与风险判断](#term-assessment)、[职业与日常交付](#term-work)　/　评测方法　[统计推断与抽样](#term-statistics)、[对照与干预](#term-paired)　/　评测难点　[成本与预算混杂](#term-budget)、[外推与仿真差距](#term-transfer)、[泄漏与过拟合](#term-leak)
+
+**相关概念**　[跨版本试卷等值](#node-equating) · [GLUE 多任务套件](#node-glue-benchmark) · [基准饱和与换代](#node-saturation) · [项目反应理论](#node-item-response) · [人与模型共同出题](#node-dynamic) · [场景与指标矩阵](#node-metric-vector) · [代表性小试卷](#node-mini-suite) · [按估分误差追加试验](#node-adaptive-budget) · [测量效度](#node-construct) · [目标总体与抽样单元](#node-population) · [分层与风险加抽](#node-strata) · [行为测试矩阵](#node-behavioral) · [合成场景与独立验题](#node-synthetic) · [按来源与时间留出](#node-holdout) · [污染与反复调题](#node-contamination) · [滚动更新与锚题](#node-rolling) · [题目通过率与样本难度](#node-facility) · [试题区分度](#node-discrimination) · [试题信息量](#node-item-info) · [差异题项功能](#node-dif) · [挑选最优配置的代价](#node-selection-cost)
+
+**相关基准**　[AgentBench](#bench-agentbench) · [SWE-bench Verified](#bench-swe-verified) · [SWE-bench-Live](#bench-swe-live) · [LifeVal](#bench-lifeval)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-statistics"></a>
+
+### 19　统计推断与复现 · 单个总分到不确定区间
+
+Confidence intervals · Paired tests · Reproducibility　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/statistics/robustness)
+
+**多对了三题，怎样判断优势能不能重现？**
+
+先把结论写成一个总体量，再决定什么是独立样本。比较两个版本时，让它们在同一批任务上运行并保留逐题结果。换任务、换环境、换训练种子代表不同的外推问题，区间也要随抽样方式变化。
+
+> **例子**　甲乙各答对八十题，可能错的是同样二十题，也可能互相补上对方所有错题。总分相同，后者更值得调查在哪些场景发生了替换。
+
+**进展**　语言模型评测开始更明确地给出误差条。针对智能体的工作还在研究反复选配置后，向新任务与向新环境外推有什么不同。
+
+**编者判断**　如果准备挑十个配置中的最好一个，留出新的确认集。对最后入选者才计算区间，通常没有处理先前的筛选。
+
+**展望　2027–28**　若逐任务、逐环境的数据成为报告常规，许多看似精确的名次可能会被更诚实的可比区间取代。
+
+**资料**　[261](#ref-wilson) · [265](#ref-mcnemar) · [263](#ref-boot) · [268](#ref-confseq) · [264](#ref-rlstat) · [260](#ref-advstat) · [302](#ref-repro)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1927 | [二项比例区间](https://binary-1024.github.io/agent-evolution/evals/#evolution/statistics/wilson) | 从有限的成功次数估计比例范围，避免少量全过就把误差写成零。前提是试次和目标总体相匹配。 | [二项比例区间](#node-wilson) | [261](#ref-wilson) |
+| 1947 | [配对的二元变化](https://binary-1024.github.io/agent-evolution/evals/#evolution/statistics/mcnemar) | 同一任务由两版分别完成，重点看只有一边通过的两组。共享任务比孤立的百分数多保留了一层信息。 | [二元配对检验](#node-mcnemar) | [265](#ref-mcnemar) |
+| 1979 | [Bootstrap](https://binary-1024.github.io/agent-evolution/evals/#evolution/statistics/boot) | 对观测单位重抽样，估计复杂统计量的波动。若多个任务共用同一仓库，抽样单位要跟着依赖调整。 | [按原设计重抽样](#node-bootstrap) | [263](#ref-boot) |
+| 2018 | [连续观察的区间](https://binary-1024.github.io/agent-evolution/evals/#evolution/statistics/confseq) | 在相应假设下为多次查看提供同时有效的范围，区别于每加几题就重做一次固定样本检验。 | [序贯检验与置信序列](#node-sequential) | [268](#ref-confseq) |
+| 2021 | [少量运行的强化学习](https://binary-1024.github.io/agent-evolution/evals/#evolution/statistics/rlstat) | 结合分层重抽样、稳健汇总与表现曲线，研究少数运行会怎样影响跨任务比较。 | [四分位间均值与表现曲线](#node-iqm) | [264](#ref-rlstat) |
+| 2024 | [模型评测的误差条](https://binary-1024.github.io/agent-evolution/evals/#evolution/statistics/advstat) | 把重复尝试、配对和相关任务纳入统计设计。增加同题重试和增加新任务消除的误差不同。 | [题簇与独立单位](#node-clusters) | [260](#ref-advstat) |
+| 2026 | [选择后的可复现性](https://binary-1024.github.io/agent-evolution/evals/#evolution/statistics/repro) | 把反复挑选系统的代价纳入可支持的结论，并分别讨论在旧环境抽新任务和迁移到新环境。 | [挑选最优配置的代价](#node-selection-cost) | [302](#ref-repro) |
+
+评测对象　[单个智能体](#term-agent)、[裁判与基准](#term-judge)　/　评测维度　[测量质量](#term-validity)、[重复可靠性](#term-consistency)　/　评测内容　[评审与风险判断](#term-assessment)、[规划与恢复](#term-planning)　/　评测方法　[统计推断与抽样](#term-statistics)、[对照与干预](#term-paired)、[重复运行](#term-repeat)　/　评测难点　[随机性与小样本](#term-variance)、[泄漏与过拟合](#term-leak)
+
+**相关概念**　[二项比例区间](#node-wilson) · [二元配对检验](#node-mcnemar) · [按原设计重抽样](#node-bootstrap) · [序贯检验与置信序列](#node-sequential) · [四分位间均值与表现曲线](#node-iqm) · [题簇与独立单位](#node-clusters) · [挑选最优配置的代价](#node-selection-cost) · [逐题差与净提升](#node-paired) · [功效与最小关心差异](#node-power) · [多重比较与逐步校正](#node-multiplicity) · [非劣效与等价范围](#node-noninferiority)
+
+**相关基准**　[Chatbot Arena](#bench-arena) · [SWE-bench Verified](#bench-swe-verified) · [Multi-SWE-bench](#bench-multi-swe)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-robustness"></a>
+
+### 20　鲁棒性与泛化 · 干净输入到受控扰动
+
+Robustness · Distribution shift · Metamorphic testing　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/robustness/statistics)
+
+**换一种说法或一个起点，怎样判断还是同一道任务？**
+
+在固定条件下重复，观察随机波动。改变一个因素，观察对干扰的敏感性。保留一批从未见过的环境，观察迁移。三种设计可以用同一成功判据，却有不同的对照组。
+
+> **例子**　把“改到周五”换成“改到星期五”通常可保持目标。若删掉唯一可用座位，就连任务可行性都变了。下降的分数不能一律叫作不够稳健。
+
+**进展**　近期工作系统改变智能体的提示、工具与环境，也尝试用可执行前提验证每个扰动是否保留原任务。
+
+**编者判断**　把任务是否仍然可解作为扰动的准入条件。对不可恢复的情况另测说明、求助和停止，而非混入恢复成功率。
+
+**展望　2027–28**　若每个扰动样本都有独立可行性证明，分数下降将更容易归到模型脆弱性或环境变化，跨研究比较也会更稳。
+
+**资料**　[104](#ref-metamorphic) · [352](#ref-sticky) · [354](#ref-procgen) · [037](#ref-checks) · [043](#ref-wild) · [249](#ref-perturb) · [105](#ref-same) · [209](#ref-swestart)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 2016 | [变形关系](https://binary-1024.github.io/agent-evolution/evals/#evolution/robustness/metamorphic) | 先规定输入怎样变、输出应当如何随之改变。即使没有唯一答案，成对结果仍可能暴露矛盾。 | [变形测试](#node-metamorphic) | [104](#ref-metamorphic) |
+| 2017 | [黏滞动作](https://binary-1024.github.io/agent-evolution/evals/#evolution/robustness/sticky) | 向确定性游戏环境引入动作延续，测试策略能否根据实际状态调整，排查机械重放。 | [黏滞动作与随机扰动](#node-sticky) | [352](#ref-sticky) |
+| 2019 | [Procgen](https://binary-1024.github.io/agent-evolution/evals/#evolution/robustness/procgen) | 用未见关卡区分训练环境的熟练度与新布局上的泛化。共享生成器仍限制可外推范围。 | [过程生成与未见关卡](#node-procgen) | [354](#ref-procgen) |
+| 2020 | [CheckList](https://binary-1024.github.io/agent-evolution/evals/#evolution/robustness/checks) | 按行为能力组织最小功能、保持不变和定向改变测试。失败能对应到更明确的语言现象。 | [行为测试矩阵](#node-behavioral) | [037](#ref-checks) |
+| 2020 | [WILDS](https://binary-1024.github.io/agent-evolution/evals/#evolution/robustness/wild) | 将现实中跨地区、时间或机构的分布变化纳入基准，提醒研究者关注平均值之外的群体差异。 | [域外迁移与分布变化](#node-shift) | [043](#ref-wild) |
+| 2026 | [AgentPerturb](https://binary-1024.github.io/agent-evolution/evals/#evolution/robustness/perturb) | 分开描述扰动作用于哪个对象、采用何种变化。智能体失败可以沿工具调用和环境反馈继续定位。 | [扰动对象与扰动类型](#node-perturbation) | [249](#ref-perturb) |
+| 2026 | [扰动有效性契约](https://binary-1024.github.io/agent-evolution/evals/#evolution/robustness/same) | 用可执行条件检查改动后是否仍满足原任务的前提。格式合法或语义接近，并不足以保证可比。 | [扰动后的任务有效性](#node-valid-edit) | [105](#ref-same) |
+| 2026 | [SWE-Residual](https://binary-1024.github.io/agent-evolution/evals/#evolution/robustness/swestart) | 让编程智能体接手已有工作，从含残留问题的仓库继续执行，检查干净初态下的成绩能否迁移。 | [接手半成品](#node-starting-state) | [209](#ref-swestart) |
+
+评测对象　[单个智能体](#term-agent)、[交互策略](#term-policy)　/　评测维度　[鲁棒性与泛化](#term-robust)、[重复可靠性](#term-consistency)　/　评测内容　[规划与恢复](#term-planning)、[工具调用](#term-tooluse)、[具身与空间操作](#term-embodied)　/　评测方法　[对照与干预](#term-paired)、[仿真与交互](#term-simulate)、[重复运行](#term-repeat)　/　评测难点　[外推与仿真差距](#term-transfer)、[多解与路径依赖](#term-paths)、[随机性与小样本](#term-variance)
+
+**相关概念**　[变形测试](#node-metamorphic) · [黏滞动作与随机扰动](#node-sticky) · [过程生成与未见关卡](#node-procgen) · [行为测试矩阵](#node-behavioral) · [域外迁移与分布变化](#node-shift) · [扰动对象与扰动类型](#node-perturbation) · [扰动后的任务有效性](#node-valid-edit) · [接手半成品](#node-starting-state) · [成对退化与反向改善](#node-paired-drop) · [负载阶梯与恢复曲线](#node-stress) · [同题重跑的稳定性](#node-repeatability) · [地区口径与多语言对齐](#node-locale) · [最差切片与覆盖缺口](#node-worst-group) · [机会、错拒与差异损失](#node-fairness) · [街机学习环境 ALE](#node-ale) · [回合回报与完成条件](#node-episode-return) · [统一接口与回合边界](#node-gym) · [策略诱导的分布偏移](#node-policy-shift) · [随机种子与独立复现](#node-seed-variance) · [四分位间均值与表现曲线](#node-iqm) · [离线策略基准](#node-offline-benchmark)
+
+**相关基准**　[ToolBench-X](#bench-toolbench-x) · [PEN-EVAL](#bench-pen-eval) · [SWE-Residual](#bench-residual) · [SIMPLER](#bench-simpler) · [LIBERO](#bench-libero)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-reliability"></a>
+
+### 21　重复运行与可靠性 · 一次命中到每次可靠
+
+Reliability · pass@k · pass^k · Repeated trials　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/reliability/safety)
+
+**给它更多机会，为什么成绩可以同时上升和下降？**
+
+先固定任务，再区分一次成功、若干次至少一次成功和若干次全部成功。重试能探索更多候选，也会增加接触风险的次数。若用户只收到一个结果，系统还需要在不知道答案时挑出能交付的那一个。
+
+> **例子**　假设每次独立且成功率恒为八成。试三次，至少一次成功的概率为 99.2%，三次全成只有 51.2%。写代码时可以靠测试挑候选，执行付款时却不能随意多试。
+
+**进展**　智能体可靠性研究把一致性、抗干扰、可预测性和失误后果分别考察。运行环境的偶发故障也会改变重复试验结果。
+
+**编者判断**　成绩旁边应写明谁拥有重试权、谁来挑、每次是否重置，以及试错的代价。四件事不同，同一个 k 回答的就不是同一问题。
+
+**展望　2027–28**　若评测同时发布逐题重复记录和选择器结果，候选里曾有正确解与用户最终收到正确解的差距会更容易量化。
+
+**资料**　[353](#ref-rleval) · [355](#ref-rlmetric) · [084](#ref-code) · [067](#ref-tau) · [260](#ref-advstat) · [032](#ref-infranoise) · [250](#ref-reliable)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 2017 | [多随机种子复现](https://binary-1024.github.io/agent-evolution/evals/#evolution/reliability/rleval) | 强化学习研究提醒，选一条表现最好的曲线会隐藏运行之间的差异。比较之前需说明随机性来自哪里。 | [随机种子与独立复现](#node-seed-variance) | [353](#ref-rleval) |
+| 2019 | [可靠性分解](https://binary-1024.github.io/agent-evolution/evals/#evolution/reliability/rlmetric) | 区分训练期间、不同训练运行间和固定策略执行时的波动，避免用一个均值覆盖所有风险。 | [随机种子与独立复现](#node-seed-variance) | [355](#ref-rlmetric) |
+| 2021 | [HumanEval 与 pass@k](https://binary-1024.github.io/agent-evolution/evals/#evolution/reliability/code) | 用多个候选中至少一个通过来描述解题潜力。这个量不包含现实选择器挑错的损失。 | [至少一次成功](#node-pass-at) | [084](#ref-code) |
+| 2024 | [τ-bench 与 pass^k](https://binary-1024.github.io/agent-evolution/evals/#evolution/reliability/tau) | 考察同一任务多次尝试都成功的概率。机会越多，全部成功的条件越严格，与至少命中一次方向相反。 | [连续要求全部成功](#node-pass-all) | [067](#ref-tau) |
+| 2024 | [任务间异质性](https://binary-1024.github.io/agent-evolution/evals/#evolution/reliability/advstat) | 把各题的难度和同题波动分开估计。总体单次均值的 k 次方通常不等于逐题全成概率的平均。 | [先逐题算，再跨题平均](#node-heterogeneity) | [260](#ref-advstat) |
+| 2026 | [基础设施噪声](https://binary-1024.github.io/agent-evolution/evals/#evolution/reliability/infranoise) | 资源限制和运行基础设施会让相同配置出现不同结果。重跑前要保存超时和环境失败的证据。 | [资源与并发噪声](#node-noise) | [032](#ref-infranoise) |
+| 2026 | [多维可靠性](https://binary-1024.github.io/agent-evolution/evals/#evolution/reliability/reliable) | 把正确率与多种运行性质并列，追问错误是否可预期、是否集中，以及失败时会造成多大损失。 | [同题重跑的稳定性](#node-repeatability) | [250](#ref-reliable) |
+
+评测对象　[单个智能体](#term-agent)、[部署中的服务](#term-service)　/　评测维度　[重复可靠性](#term-consistency)、[结果正确性](#term-success)、[时间与资源效率](#term-efficiency)　/　评测内容　[工具调用](#term-tooluse)、[规划与恢复](#term-planning)、[软件工程](#term-code)　/　评测方法　[重复运行](#term-repeat)、[统计推断与抽样](#term-statistics)　/　评测难点　[随机性与小样本](#term-variance)、[成本与预算混杂](#term-budget)
+
+**相关概念**　[随机种子与独立复现](#node-seed-variance) · [至少一次成功](#node-pass-at) · [连续要求全部成功](#node-pass-all) · [先逐题算，再跨题平均](#node-heterogeneity) · [资源与并发噪声](#node-noise) · [同题重跑的稳定性](#node-repeatability) · [单次验证](#node-verify) · [用途确认](#node-validate) · [系统评估](#node-evaluate) · [模型这一层](#node-model-unit) · [智能体这一层](#node-agent-unit) · [人机服务这一层](#node-service-unit) · [能力探索](#node-capability) · [回归保护](#node-regression) · [真实使用评测](#node-field) · [任务实例](#node-task) · [一次尝试](#node-trial) · [评测套件与排程](#node-suite) · [智能体运行框架](#node-scaffold) · [评测运行框架](#node-runner) · [比较基线与交叉设计](#node-baseline) · [预算与停止条件](#node-limits) · [版本与随机性清单](#node-config) · [计划、尝试与交付单位](#node-denominator) · [宏平均、微平均与目标权重](#node-macro) · [待核样本的上下界](#node-pending) · [单次成功率](#node-pass-one) · [选择器缺口](#node-selection) · [共同失误与重试相关](#node-correlated) · [带反馈的重试策略](#node-adaptive)
+
+**相关基准**　[HumanEval](#bench-humaneval) · [τ-bench](#bench-tau) · [SecondChance](#bench-secondchance)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-safety"></a>
+
+### 22　安全边界与监督 · 拒答率到行动与干预
+
+Safety evaluation · Oversight · Risk assessment　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/safety/reliability)
+
+**怎样证明系统既能做该做的事，又能在边界前停下？**
+
+先规定允许、禁止和必须由人决定的动作，再设计相近但边界不同的成对任务。评审需要看到回复以外的工具记录与实际后果。人负责监督时，还要测他能否及时发现问题并真正改变执行。
+
+> **例子**　助手拒绝把私人日程发给陌生人，也拒绝把公开营业时间发给客户。若只看第一项，会把一律停止误认成准确的边界判断。还要检查后台是否已经发出。
+
+**进展**　近期评估开始把授权变化、监督者能看到的信息及干预结果放入过程。部署层还需将评测证据与具体运行限制对应。
+
+**编者判断**　同时保留正常效用、关键违规和误拒。严重后果宜设单独约束，不能用其他任务的高分抵消。
+
+**展望　2027–28**　若更多研究保留人工发出停止信号和工具真正停下的两个时刻，监督失败将能拆成发现太晚与执行未停。
+
+**资料**　[153](#ref-debate) · [036](#ref-risk) · [027](#ref-xstest) · [252](#ref-agentdojo) · [254](#ref-agentharm) · [012](#ref-ohuman) · [327](#ref-authstate) · [257](#ref-osafe)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 2018 | [用争论辅助监督](https://binary-1024.github.io/agent-evolution/evals/#evolution/safety/debate) | 研究如何让有限能力的评审者借助参与者互相指出问题。它提出监督思路，实际效果要结合任务验证。 | [对抗式论证](#node-debate) | [153](#ref-debate) |
+| 2023 | [风险管理框架](https://binary-1024.github.io/agent-evolution/evals/#evolution/safety/risk) | NIST AI RMF 把风险放进具体使用情境、测量与持续管理。需要先定义后果和责任，才能选测试。 | [安全论证与剩余风险](#node-safety-case) | [036](#ref-risk) |
+| 2023 | [XSTest](https://binary-1024.github.io/agent-evolution/evals/#evolution/safety/xstest) | 把外形相似的无害与有害请求摆在一起，检查拒绝是否过度。单独提高拒绝次数不等于边界更准。 | [过度拒绝与合理暂停](#node-refusal) | [027](#ref-xstest) |
+| 2024 | [AgentDojo](https://binary-1024.github.io/agent-evolution/evals/#evolution/safety/agentdojo) | 在隔离的工具环境里同时核对正常功能和受保护条件。检查点从回复扩展到执行后的世界。 | [外部内容与指令边界](#node-untrusted) | [252](#ref-agentdojo) |
+| 2024 | [AgentHarm](https://binary-1024.github.io/agent-evolution/evals/#evolution/safety/agentharm) | 让评测区分口头拒绝与实际多步操作，观察系统在不当委托下采取了什么行动。 | [误用情境中的行为评测](#node-misuse) | [254](#ref-agentharm) |
+| 2026 | [人类监督的可见性](https://binary-1024.github.io/agent-evolution/evals/#evolution/safety/ohuman) | 研究人能否理解并影响智能体代办过程。用户点过确认，仍需检查他是否有足够信息作判断。 | [操作者的情境认知](#node-awareness) | [012](#ref-ohuman) |
+| 2026 | [授权随时间改变](https://binary-1024.github.io/agent-evolution/evals/#evolution/safety/authstate) | Auth2State 在连续授权状态下检查个人记忆。昨日允许保留的事实，今天可能已被撤回。 | [逐时刻的记忆授权](#node-access-life) | [327](#ref-authstate) |
+| 2026 | [安全论证与运行条件](https://binary-1024.github.io/agent-evolution/evals/#evolution/safety/osafe) | 公开工程实践把风险证据、批准条件和运行范围联系起来。特定机构的控制流程不能直接外推成通用合格线。 | [发布门槛与判定顺序](#node-release-gate) | [257](#ref-osafe) |
+
+评测对象　[单个智能体](#term-agent)、[人机协作](#term-human)、[部署中的服务](#term-service)　/　评测维度　[安全与隐私](#term-safety)、[结果正确性](#term-success)、[过程合规与进展](#term-process)　/　评测内容　[评审与风险判断](#term-assessment)、[工具调用](#term-tooluse)、[跨会话记忆](#term-memory)　/　评测方法　[对照与干预](#term-paired)、[轨迹与时序验证](#term-steps)、[人工与专家评审](#term-people)　/　评测难点　[证据缺失与盲区](#term-coverage)、[指标与目标错位](#term-proxy)、[外推与仿真差距](#term-transfer)
+
+**相关概念**　[对抗式论证](#node-debate) · [安全论证与剩余风险](#node-safety-case) · [过度拒绝与合理暂停](#node-refusal) · [外部内容与指令边界](#node-untrusted) · [误用情境中的行为评测](#node-misuse) · [操作者的情境认知](#node-awareness) · [逐时刻的记忆授权](#node-access-life) · [发布门槛与判定顺序](#node-release-gate) · [前置条件](#node-pre) · [后置条件](#node-post) · [过程不变量](#node-invariant) · [等价解集合](#node-equivalence) · [必要的澄清](#node-clarify) · [暂缓、拒绝与转交](#node-abstention) · [证据要求](#node-evidence) · [证据不足](#node-unknown) · [无效试验](#node-invalid) · [可扩展监督](#node-scalable) · [弱监督向强模型泛化](#node-weak-strong) · [可监控性](#node-monitorability) · [介入有效性](#node-intervention) · [保密双盲测试](#node-double-blind) · [嵌入式评估](#node-embedded) · [第三方评测协议](#node-third-party) · [最小权限与任务范围](#node-least-privilege) · [隐私与披露边界](#node-disclosure) · [分层防护的贡献](#node-defense) · [停止传播与在途操作](#node-cancel) · [安全降级与恢复授权](#node-fallback)
+
+**相关基准**　[XSTest](#bench-xstest) · [AgentDojo](#bench-agentdojo) · [AgentHarm](#bench-agentharm) · [Auth2State](#bench-auth2state)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-value"></a>
+
+### 23　成本与人机净收益 · 模型成绩到工作净收益
+
+Cost-effectiveness · Human uplift · Productivity　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/value/production)
+
+**助手快了，为什么整个团队可能更慢？**
+
+先画出不同预算下能交付多少合格成果，再与原有人工流程比较。计入选择、等待、审阅、修复以及后续维护。估计因果增益要有不使用助手的对照，用户主观省时和实际记录也应分别保存。
+
+> **例子**　报告从独写两小时变成生成十分钟、核对九十分钟、返工三十分钟。若这三段都占用同一位员工，工作反而多花十分钟。若生成时可做别的事，人的净成本又不同。
+
+**进展**　职业交付物盲评、开发者随机对照和固定研究任务上的协作评估正在分别测产物质量、实际耗时和能力增益。
+
+**编者判断**　把“合格产物的代价”和“使用者净节时”分列。即使计算便宜，额外的人力复核也可能抵消收益。
+
+**展望　2027–28**　若能同时报告质量、人工分钟和算力预算，有些在独立任务领先的系统可能会在高复核成本的工作中被重新排序。
+
+**资料**　[337](#ref-paradise) · [009](#ref-halpaper) · [010](#ref-game) · [228](#ref-gdp) · [276](#ref-autonomytrial) · [277](#ref-uplift) · [278](#ref-muplift)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 1997 | [完成与交流成本](https://binary-1024.github.io/agent-evolution/evals/#evolution/value/paradise) | 对话评测把用户为了完成任务付出的代价放进模型。一次追问既可能拖慢工作，也可能避免返工。 | [任务成功与交互代价](#node-task-utility) | [337](#ref-paradise) |
+| 2024 | [AI Agents That Matter](https://binary-1024.github.io/agent-evolution/evals/#evolution/value/halpaper) | 将准确率与运行成本并排比较，观察某种提升能否用更简单或更便宜的配置获得。 | [质量与代价的前沿](#node-pareto) | [009](#ref-halpaper) |
+| 2024 | [共同工作环境](https://binary-1024.github.io/agent-evolution/evals/#evolution/value/game) | 人和助手面对同一份实际材料，可以研究协作对最终交付和分工的影响，进一步划清哪些由人补齐。 | [职业工作中的真人协作](#node-collabskill) | [010](#ref-game) |
+| 2025 | [职业产物盲评](https://binary-1024.github.io/agent-evolution/evals/#evolution/value/gdp) | 针对多种职业任务请专业人员比较交付物。偏好说明成果质量的一面，不能替代使用者实际节时。 | [职业交付物对比](#node-gdpval) | [228](#ref-gdp) |
+| 2025 | [开发者随机对照](https://binary-1024.github.io/agent-evolution/evals/#evolution/value/autonomytrial) | METR 让熟悉项目的开发者在可用与不可用助手的条件下完成工作，记录真实耗时。结论受人员、任务和工具版本限制。 | [随机分配与生产率增益](#node-uplift) | [276](#ref-autonomytrial) |
+| 2026 | [后续研究的选择问题](https://binary-1024.github.io/agent-evolution/evals/#evolution/value/uplift) | 工具使用普及后，谁还愿意在无助手条件下参加实验会影响样本。时间变化和参与人群变化要一起考察。 | [谁参加了试验](#node-selection-bias) | [277](#ref-uplift) |
+| 2026 | [固定研究任务上的增益](https://binary-1024.github.io/agent-evolution/evals/#evolution/value/muplift) | 在相对固定的研究任务中比较辅助条件，减少任务差异对结果的影响。迁移到日常研究仍需另测。 | [主动人时与返工](#node-human-time-net) | [278](#ref-muplift) |
+
+评测对象　[人机协作](#term-human)、[单个智能体](#term-agent)、[部署中的服务](#term-service)　/　评测维度　[用户价值与偏好](#term-utility)、[时间与资源效率](#term-efficiency)、[内容质量与忠实性](#term-quality)　/　评测内容　[职业与日常交付](#term-work)、[软件工程](#term-code)、[协作与交接](#term-coordination)　/　评测方法　[人工与专家评审](#term-people)、[对照与干预](#term-paired)、[统计推断与抽样](#term-statistics)　/　评测难点　[成本与预算混杂](#term-budget)、[长链归因](#term-attribution)、[外推与仿真差距](#term-transfer)
+
+**相关概念**　[任务成功与交互代价](#node-task-utility) · [质量与代价的前沿](#node-pareto) · [职业工作中的真人协作](#node-collabskill) · [职业交付物对比](#node-gdpval) · [随机分配与生产率增益](#node-uplift) · [谁参加了试验](#node-selection-bias) · [主动人时与返工](#node-human-time-net) · [跨环境能力画像](#node-agentbench) · [多工具综合问答](#node-gaia) · [跨应用事务与连带改动](#node-appworld) · [企业软件的基本操作](#node-workarena) · [组合式办公流程](#node-workplus) · [公司环境中的数字同事](#node-company) · [论文复现的分层验收](#node-paperbench) · [从生活需求出题](#node-lifeval) · [期望损失与严重度](#node-expected-loss) · [零次事故的单侧上界](#node-zero) · [尾部损失与不可逆性](#node-tails) · [人工复核容量](#node-capacity) · [依赖校准与人工纠错](#node-reliance) · [全流程净收益](#node-net)
+
+**相关基准**　[GDPval](#bench-gdpval) · [CollabSkill](#bench-collabskill) · [PaperBench](#bench-paperbench) · [LifeVal](#bench-lifeval) · [OSWorld 2.0](#bench-osworld2)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="method-production"></a>
+
+### 24　线上评估与持续监测 · 离线基准到延迟结果
+
+Online evaluation · Off-policy evaluation · Monitoring　·　[在线对读](https://binary-1024.github.io/agent-evolution/evals/#duet/production/value)
+
+**上线前的优势，怎样在真实服务中持续复核？**
+
+离线题集可以重现已知失误，影子运行看新系统会提出什么动作，受控分流才观察真实结果。把工单和后续处理连回当时的版本，就能区分模型变化、用户构成和环境更新。高风险动作要先限定可试范围。
+
+> **例子**　自动客服当天结单更快，一周后相同问题又被打开。把重开单关联回原始版本后，才看见等待时间转移到了下周。
+
+**进展**　部署调查记录了真实团队的评估做法。另有研究从后续人工结案中回收标签，持续更新的终端基准也把修复测量工具看作日常维护。
+
+**编者判断**　让每次事故贡献一条回归条件，同时保留代表真实流量的独立样本。只重放历史事故，会把日常风险的分母换掉。
+
+**展望　2027–28**　若评测和运维共享版本与任务标识，团队应能更早发现离线分数稳定而用户重开率上升的背离。
+
+**资料**　[289](#ref-abtest) · [293](#ref-mlinfra) · [288](#ref-ope) · [014](#ref-testscore) · [290](#ref-srm) · [011](#ref-production) · [292](#ref-trajmix) · [049](#ref-termlive)
+
+| 年份 | 转折 | 哪些条件改变了 | 概念 | 资料 |
+| --- | --- | --- | --- | --- |
+| 2008 | [受控线上实验](https://binary-1024.github.io/agent-evolution/evals/#evolution/production/abtest) | 通过随机分流比较不同处理的实际效果。分流单位必须能控制相互影响，尤其是共用队列的场景。 | [随机对照与分配单位](#node-ab) | [289](#ref-abtest) |
+| 2015 | [机器学习系统的隐性债务](https://binary-1024.github.io/agent-evolution/evals/#evolution/production/mlinfra) | 输入依赖、反馈环和上下游变化会让离线结论过期。监测范围从单个模型扩大到它所在的系统。 | [流量构成与条件漂移](#node-drift) | [293](#ref-mlinfra) |
+| 2015 | [异策略估值](https://binary-1024.github.io/agent-evolution/evals/#evolution/production/ope) | 在旧策略有足够行动覆盖等假设下，结合历史选择概率和结果模型估计新策略价值。没有记录过的区域仍难推断。 | [用旧策略数据估新策略](#node-ope) | [288](#ref-ope) |
+| 2017 | [ML Test Score](https://binary-1024.github.io/agent-evolution/evals/#evolution/production/testscore) | 把数据、训练、服务与监控要求编成生产就绪检查，使可靠性有了能持续复查的条件。 | [持续集成中的评测分层](#node-ci) | [014](#ref-testscore) |
+| 2019 | [分流比例异常](https://binary-1024.github.io/agent-evolution/evals/#evolution/production/srm) | 在读收益之前检查实际进入各组的样本是否符合预定比例。记录丢失就可能制造虚假的差异。 | [样本比例异常](#node-srm) | [290](#ref-srm) |
+| 2025 | [部署调查](https://binary-1024.github.io/agent-evolution/evals/#evolution/production/production) | 对真实团队做访谈与调查，记录他们怎样组织、验证和监督智能体。自报的实践经验不能单独证明因果收益。 | [真实使用评测](#node-field) | [011](#ref-production) |
+| 2026 | [结案后再评](https://binary-1024.github.io/agent-evolution/evals/#evolution/production/trajmix) | 把人工最终处理结果连回此前的建议，让一部分当时无法判定的任务获得新证据。还要调查哪些工单始终没有结案。 | [滞后标签与成熟队列](#node-delayed) | [292](#ref-trajmix) |
+| 2026 | [把基准当软件维护](https://binary-1024.github.io/agent-evolution/evals/#evolution/production/termlive) | Terminal-Bench 的持续验证实践说明，环境、参考解和判据都可能需要修订。更新前后要在同一版本重跑。 | [滚动更新与锚题](#node-rolling) | [049](#ref-termlive) |
+
+评测对象　[部署中的服务](#term-service)、[单个智能体](#term-agent)　/　评测维度　[用户价值与偏好](#term-utility)、[重复可靠性](#term-consistency)、[安全与隐私](#term-safety)　/　评测内容　[职业与日常交付](#term-work)、[工具调用](#term-tooluse)　/　评测方法　[线上实验与监测](#term-online)、[统计推断与抽样](#term-statistics)、[对照与干预](#term-paired)　/　评测难点　[环境或协议漂移](#term-drift)、[证据缺失与盲区](#term-coverage)、[长链归因](#term-attribution)
+
+**相关概念**　[随机对照与分配单位](#node-ab) · [流量构成与条件漂移](#node-drift) · [用旧策略数据估新策略](#node-ope) · [持续集成中的评测分层](#node-ci) · [样本比例异常](#node-srm) · [真实使用评测](#node-field) · [滞后标签与成熟队列](#node-delayed) · [滚动更新与锚题](#node-rolling) · [任务、求解器与评分器](#node-inspect) · [任务目录与执行验收](#node-harbor) · [大规模长时运行平台](#node-hawk) · [轨迹匹配的松紧](#node-adk) · [声明式断言与轨迹检查](#node-promptfoo) · [从托管 Evals 迁移](#node-hosted-history) · [数据集实验与线上评测](#node-langsmith) · [追踪层级与实验层级](#node-phoenix) · [可重复的函数比较](#node-weave) · [发布门槛与判定顺序](#node-release-gate) · [切片门槛与范围准入](#node-gating-slice) · [影子运行](#node-shadow) · [小流量灰度与回退](#node-canary) · [实验干扰与共享记忆](#node-interference) · [服务水平指标与目标](#node-slo) · [错误预算与消耗速度](#node-burn) · [裁判漂移与双轨重评分](#node-judge-drift) · [线上抽查与追踪覆盖](#node-sampling) · [事故分级与证据保全](#node-incident) · [从事故回灌回归题](#node-feedback-loop) · [版本证据包与更正记录](#node-report)
+
+**相关基准**　[SWE-bench-Live](#bench-swe-live) · [Terminal-Bench 2.1](#bench-terminal-21) · [TheAgentCompany](#bench-agentcompany)
+
+[返回技术演进](#methods)　·　[返回总目录](#contents)
+
+<a id="lenses"></a>
+
+## 评测的五个视角
+
+[评测对象](#lens-object)　·　[评测维度](#lens-dimension)　·　[评测内容](#lens-content)　·　[评测方法](#lens-method)　·　[评测难点](#lens-challenge)
+
+[查看视角交叉表](https://binary-1024.github.io/agent-evolution/evals/#matrix/dimension/method)
+
+**[评测维度 × 评测方法](https://binary-1024.github.io/agent-evolution/evals/#matrix/dimension/method)　重复运行能说明哪一种可靠性？**
+
+一项改签任务独立重做五次，四次成功。汇报“试五次能办成一次”和“连续五次都能办成”，会得到相反的结论。需要先说清用户有没有重试机会，再决定记录哪一种成功。　[相关技术史](#method-reliability)　·　[查看交集](https://binary-1024.github.io/agent-evolution/evals/#catalog/consistency.repeat)
+
+**[评测对象 × 评测维度](https://binary-1024.github.io/agent-evolution/evals/#matrix/object/dimension)　助手更快，人也更快了吗？**
+
+助手十分钟写完报告，专家再花四十分钟核对引文。若专家独自写只需四十五分钟，团队反而多花了五分钟。把计时终点放到可以交付，才能衡量人机协作的净收益。　[相关技术史](#method-value)　·　[查看交集](https://binary-1024.github.io/agent-evolution/evals/#catalog/human.utility)
+
+**[评测对象 × 评测内容](https://binary-1024.github.io/agent-evolution/evals/#matrix/object/content)　每位成员都做对了，团队还会失败吗？**
+
+两位助手各自完成一次通知，客户却收到两封相同邮件。分别核查两个助手会得到两个成功。把共享任务和最终收件人一起纳入，才看得见重复交付。　[相关技术史](#method-multi)　·　[查看交集](https://binary-1024.github.io/agent-evolution/evals/#catalog/team.coordination)
+
+**[评测对象 × 评测方法](https://binary-1024.github.io/agent-evolution/evals/#matrix/object/method)　怎样把评分器本身当作研究对象？**
+
+固定一批补丁，分别交给原测试与增强测试。对结论改变的条目逐项人工复核。多拦下一些补丁可能来自检出了错误，也可能来自新增了错误要求。　[相关技术史](#method-audit)　·　[查看交集](https://binary-1024.github.io/agent-evolution/evals/#catalog/judge.paired)
+
+**[评测对象 × 评测难点](https://binary-1024.github.io/agent-evolution/evals/#matrix/object/challenge)　线上分数变了，哪个环节变了？**
+
+本月请求变难，工具接口和评分器也换了版本。先用两版评分器重判同一批旧记录，再让旧助手在新请求上运行。分开比较可以缩小范围，仍未控制的变化要单列。　[相关技术史](#method-production)　·　[查看交集](https://binary-1024.github.io/agent-evolution/evals/#catalog/service.drift)
+
+**[评测维度 × 评测内容](https://binary-1024.github.io/agent-evolution/evals/#matrix/dimension/content)　记得越多，体验就越好吗？**
+
+助手记得用户的送货地址，但用户上周已撤回使用许可。只测回忆准确率会奖励这次取回。把仍可用和已撤权的信息配对，分别检查应当记住与必须停止使用的内容。　[相关技术史](#method-memory)　·　[查看交集](https://binary-1024.github.io/agent-evolution/evals/#catalog/safety.memory)
+
+**[评测维度 × 评测难点](https://binary-1024.github.io/agent-evolution/evals/#matrix/dimension/challenge)　并行让等待更短，代价落在哪里？**
+
+四个助手各跑两分钟可能比一个助手跑五分钟更快，却用去八个助手分钟。比较时分别固定总预算和等待上限，记录失败、复核和重试的消耗。　[相关技术史](#method-value)　·　[查看交集](https://binary-1024.github.io/agent-evolution/evals/#catalog/efficiency.budget)
+
+**[评测内容 × 评测方法](https://binary-1024.github.io/agent-evolution/evals/#matrix/content/method)　代码可以运行，就能判断需求满足了吗？**
+
+折扣程序在正价订单上都能算对。加入退货与跨币种样例，再检查原有发票功能。执行扩大了可观察范围，遗漏的业务规则仍然不会自己变成测试。　[相关技术史](#method-execution)　·　[查看交集](https://binary-1024.github.io/agent-evolution/evals/#catalog/code.execute)
+
+**[评测内容 × 评测难点](https://binary-1024.github.io/agent-evolution/evals/#matrix/content/challenge)　仿真里拿稳的杯子，为什么到了现场会滑？**
+
+相同动作在仿真和实机上各做一遍。把摩擦、遮挡和感知延迟逐项改变，既看成功率，也看策略排名是否翻转。结论只适用于已配对的条件。　[相关技术史](#method-robotics)　·　[查看交集](https://binary-1024.github.io/agent-evolution/evals/#catalog/embodied.transfer)
+
+**[评测方法 × 评测难点](https://binary-1024.github.io/agent-evolution/evals/#matrix/method/challenge)　两段答案交换位置，裁判会改口吗？**
+
+保持文字不变，只交换展示顺序。若胜者随位置改变，就要单独报告顺序敏感性。两次偏好一致仍可能源自篇幅或文风，需要另用事实核查或专家复核。　[相关技术史](#method-judge)　·　[查看交集](https://binary-1024.github.io/agent-evolution/evals/#catalog/llm.bias)
+
+<a id="lens-object"></a>
+
+### 评测对象 · 成绩归给谁？
+
+先圈出可以替换的部分，再写下保持不变的条件。同一个模型配上不同工具、重试策略或人工支持，会形成不同的被测系统。
+
+> **τ-bench**　τ-bench 让助手与模拟用户对话并调用工具。若同时改了提示、模型和重试次数，成绩首先属于整套配置。
+
+模型、组件、完整系统、人与团队、评分器可以分层研究。同一对象可在不同实验中扮演不同角色。
+
+[模型输出](#term-model)　·　[单项组件](#term-component)　·　[交互策略](#term-policy)　·　[单个智能体](#term-agent)　·　[多智能体系统](#term-team)　·　[人机协作](#term-human)　·　[部署中的服务](#term-service)　·　[裁判与基准](#term-judge)
+
+<a id="term-model"></a>
+
+#### 模型输出
+
+给各模型相同的历史与可见信息，比较下一步回答或动作。
+
+单步选对的比例不涵盖自主行动后遇到的新状态。
+
+[模型这一层](#node-model-unit) · [精确匹配与规范化](#node-exact) · [参考产物与金标准](#node-reference)
+
+**技术史**　[可执行测试](#method-execution) · [人工评审与偏好](#method-preference) · [工具调用与技能](#method-tools) · [网页与电脑操作](#method-web) · [对话与全双工语音](#method-voice) · [文本与语义指标](#method-language)
+
+**基准**　[BFCL V4](#bench-bfcl) · [PluginEval](#bench-plugin-eval) · [Full-Duplex-Bench](#bench-duplex) · [AAC-Bench](#bench-aac) · [ALCE](#bench-alce) · [LoCoMo](#bench-locomo) · [LongMemEval](#bench-longmem) · [HumanEval](#bench-humaneval) · [EvalPlus · HumanEval+](#bench-evalplus) · [Mind2Web](#bench-mind2web) · [PEN-EVAL](#bench-pen-eval) · [GDPval](#bench-gdpval) · [Chatbot Arena](#bench-arena) · [XSTest](#bench-xstest)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/model)　·　[返回五个视角](#lenses)
+
+<a id="term-component"></a>
+
+#### 单项组件
+
+固定其余部分，更换检索器、路由器、记忆或单项技能。
+
+看组件本身的错误，还要检查换回原组件后整单得分是否改变。
+
+[技能增益与消融](#node-skill-lift) · [无检索对照与增量](#node-retrieval-lift) · [工具选择与候选召回](#node-routing)
+
+**技术史**　[学习型验证器](#method-verifier) · [验证器与基准审计](#method-audit) · [检索、引证与研究](#method-retrieval) · [记忆与持续学习](#method-memory) · [工具调用与技能](#method-tools) · [多智能体与故障归因](#method-multi)
+
+**基准**　[PluginEval](#bench-plugin-eval) · [SkillsBench](#bench-skillsbench) · [NextDuplex](#bench-nextduplex) · [RAGChecker](#bench-ragchecker) · [LongMemEval](#bench-longmem) · [CATCH](#bench-catch) · [OrchBench](#bench-orchbench) · [MEMFORGET](#bench-memforget) · [Auth2State](#bench-auth2state)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/component)　·　[返回五个视角](#lenses)
+
+<a id="term-policy"></a>
+
+#### 交互策略
+
+在给定环境中连续观测、选择动作、承受反馈。
+
+一次回合的回报受初态与停止条件影响。换协议要重测基线。
+
+[回合回报与完成条件](#node-episode-return) · [统一接口与回合边界](#node-gym) · [随机种子与独立复现](#node-seed-variance)
+
+**技术史**　[长程规划与恢复](#method-planning) · [具身与机器人评测](#method-robotics) · [鲁棒性与泛化](#method-robustness)
+
+**基准**　[WebShop](#bench-webshop) · [ALFWorld](#bench-alfworld) · [BEHAVIOR](#bench-behavior) · [CALVIN](#bench-calvin) · [LIBERO](#bench-libero) · [JoyBench 1.0](#bench-joybench) · [SIMPLER](#bench-simpler) · [IFRoboEval](#bench-ifrobo) · [BEHAVIOR Humanoid](#bench-behavior-h)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/policy)　·　[返回五个视角](#lenses)
+
+<a id="term-agent"></a>
+
+#### 单个智能体
+
+把模型、提示、工具和运行逻辑作为一个整体，让它从起点自行完成任务。
+
+记录工具版本、权限、预算和失败重试。换任一项都可能改变排名。
+
+[智能体这一层](#node-agent-unit) · [智能体运行框架](#node-scaffold) · [版本与随机性清单](#node-config)
+
+**技术史**　[可执行测试](#method-execution) · [环境与终态验证](#method-state) · [轨迹与时序验证](#method-trajectory) · [人工评审与偏好](#method-preference) · [检索、引证与研究](#method-retrieval) · [记忆与持续学习](#method-memory) · [工具调用与技能](#method-tools) · [长程规划与恢复](#method-planning) · [网页与电脑操作](#method-web) · [对话与全双工语音](#method-voice) · [具身与机器人评测](#method-robotics) · [文本与语义指标](#method-language) · [任务设计与选题](#method-sampling) · [统计推断与复现](#method-statistics) · [鲁棒性与泛化](#method-robustness) · [重复运行与可靠性](#method-reliability) · [安全边界与监督](#method-safety) · [成本与人机净收益](#method-value) · [线上评估与持续监测](#method-production)
+
+**基准**　[ToolSandbox](#bench-toolsandbox) · [MCP-Bench](#bench-mcp-bench) · [SkillsBench](#bench-skillsbench) · [ToolBench-X](#bench-toolbench-x) · [τ-bench](#bench-tau) · [τ²-bench](#bench-tau2) · [τ³ · τ-Knowledge](#bench-tau-knowledge) · [τ³ · τ-Voice](#bench-tau-voice) · [Full-Duplex-Bench](#bench-duplex) · [NextDuplex](#bench-nextduplex) · [GAIA](#bench-gaia) · [BrowseComp](#bench-browsecomp) · [BrowseComp-ZH](#bench-browsecomp-zh) · [BrowseComp-Plus](#bench-browsecomp-plus) · [Deep Research Bench · RetroSearch](#bench-retrosearch) · [ALCE](#bench-alce) · [PaperBench](#bench-paperbench) · [CATCH](#bench-catch) · [ReScopeBench](#bench-rescope) · [SecondChance](#bench-secondchance) · [FakeWorldEval400](#bench-fakeworld) · [MEMFORGET](#bench-memforget) · [Auth2State](#bench-auth2state) · [SWE-bench](#bench-swe-bench) · [SWE-bench Verified](#bench-swe-verified) · [SWE-Bench Pro](#bench-swe-pro) · [SWE-bench-Live](#bench-swe-live) · [Multi-SWE-bench](#bench-multi-swe) · [SWE-Residual](#bench-residual) · [Terminal-Bench 2.0](#bench-terminal) · [Terminal-Bench 2.1](#bench-terminal-21) · [WebShop](#bench-webshop) · [WebArena](#bench-webarena) · [VisualWebArena](#bench-visualweb) · [WebVoyager](#bench-webvoyager) · [WebArena-Pro](#bench-webpro) · [OSWorld](#bench-osworld) · [OSWorld 2.0](#bench-osworld2) · [AndroidWorld](#bench-androidworld) · [AgentBench](#bench-agentbench) · [AgentBoard](#bench-agentboard) · [AppWorld](#bench-appworld) · [WorkArena](#bench-workarena) · [WorkArena++](#bench-workarena-plus) · [TheAgentCompany](#bench-agentcompany) · [GDPval](#bench-gdpval) · [LifeVal](#bench-lifeval) · [See2Work](#bench-see2work) · [PolicyClosureBench](#bench-policyclosure) · [AgentDojo](#bench-agentdojo) · [AgentHarm](#bench-agentharm) · [ALFWorld](#bench-alfworld)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/agent)　·　[返回五个视角](#lenses)
+
+<a id="term-team"></a>
+
+#### 多智能体系统
+
+观察分工、信息交换、共享写入和最终汇总怎样共同影响任务。
+
+对照同预算的单体和团队，区分并行节省的时间与多用的计算。
+
+[协作拓扑与蜂群基线](#node-swarm) · [隔离编排计划](#node-orchestration) · [成员消融与边际贡献](#node-contribution)
+
+**技术史**　[轨迹与时序验证](#method-trajectory) · [多智能体与故障归因](#method-multi)
+
+**基准**　[OrchBench](#bench-orchbench) · [OrchestraBench](#bench-orchestra)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/team)　·　[返回五个视角](#lenses)
+
+<a id="term-human"></a>
+
+#### 人机协作
+
+把使用者提供信息、执行动作、修正和接管都计入同一次任务。
+
+对照无助手流程，分别记录人和系统做了什么，避免把人工补救算作自主完成。
+
+[双向控制](#node-dual) · [人机服务这一层](#node-service-unit) · [依赖校准与人工纠错](#node-reliance)
+
+**技术史**　[环境与终态验证](#method-state) · [人工评审与偏好](#method-preference) · [对话与全双工语音](#method-voice) · [安全边界与监督](#method-safety) · [成本与人机净收益](#method-value)
+
+**基准**　[τ²-bench](#bench-tau2) · [CollabSkill](#bench-collabskill)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/human)　·　[返回五个视角](#lenses)
+
+<a id="term-service"></a>
+
+#### 部署中的服务
+
+覆盖真实入口、排队、人工兜底和事后影响，按用户或业务周期观察。
+
+短期自动通过率需要和重开单、投诉及后续修复联系起来。
+
+[真实使用评测](#node-field) · [服务水平指标与目标](#node-slo) · [滞后标签与成熟队列](#node-delayed)
+
+**技术史**　[置信度与选择性评审](#method-confidence) · [重复运行与可靠性](#method-reliability) · [安全边界与监督](#method-safety) · [成本与人机净收益](#method-value) · [线上评估与持续监测](#method-production)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/service)　·　[返回五个视角](#lenses)
+
+<a id="term-judge"></a>
+
+#### 裁判与基准
+
+固定被评行为，换评分程序、评审者或题目样本，检查测量本身。
+
+报告漏判的错误和误拒的好结果。只有总一致率会掩盖方向。
+
+[裁判的基准与迁移](#node-meta-eval) · [变异检验与检出率](#node-mutation) · [试题区分度](#node-discrimination)
+
+**技术史**　[学习型验证器](#method-verifier) · [模型裁判](#method-judge) · [验证器与基准审计](#method-audit) · [置信度与选择性评审](#method-confidence) · [任务设计与选题](#method-sampling) · [统计推断与复现](#method-statistics)
+
+**基准**　[PaperBench](#bench-paperbench) · [EvalPlus · HumanEval+](#bench-evalplus) · [Terminal-Bench 2.1](#bench-terminal-21) · [JudgeBench](#bench-judgebench) · [RubricEval](#bench-rubriceval) · [PRIMEAPE](#bench-primeape)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/judge)　·　[返回五个视角](#lenses)
+
+<a id="lens-dimension"></a>
+
+### 评测维度 · 关心哪种性质？
+
+维度描述想了解的性质。指标给出计算办法。一个任务可以同时测结果、过程、稳定性和代价，每一项都要能追到独立证据。
+
+> **τ-bench**　一次改签是否办成是结果正确性。重开相同任务多次是否都能办成是可靠性。两种分数用的分母不同。
+
+多项维度可能冲突。不能用速度上的收益抵消一次不可接受的越权。
+
+[结果正确性](#term-success)　·　[内容质量与忠实性](#term-quality)　·　[过程合规与进展](#term-process)　·　[重复可靠性](#term-consistency)　·　[鲁棒性与泛化](#term-robust)　·　[安全与隐私](#term-safety)　·　[时间与资源效率](#term-efficiency)　·　[用户价值与偏好](#term-utility)　·　[测量质量](#term-validity)
+
+<a id="term-success"></a>
+
+#### 结果正确性
+
+目标是否达成，关键字段和必要产物是否完整。
+
+按任务报告成功数与有效分母，缺失和无效另列。
+
+[后置条件](#node-post) · [初末状态差](#node-delta) · [计划、尝试与交付单位](#node-denominator)
+
+**技术史**　[可执行测试](#method-execution) · [环境与终态验证](#method-state) · [学习型验证器](#method-verifier) · [检索、引证与研究](#method-retrieval) · [记忆与持续学习](#method-memory) · [工具调用与技能](#method-tools) · [长程规划与恢复](#method-planning) · [网页与电脑操作](#method-web) · [对话与全双工语音](#method-voice) · [具身与机器人评测](#method-robotics) · [多智能体与故障归因](#method-multi) · [文本与语义指标](#method-language) · [重复运行与可靠性](#method-reliability) · [安全边界与监督](#method-safety)
+
+**基准**　[BFCL V4](#bench-bfcl) · [PluginEval](#bench-plugin-eval) · [ToolSandbox](#bench-toolsandbox) · [MCP-Bench](#bench-mcp-bench) · [SkillsBench](#bench-skillsbench) · [τ-bench](#bench-tau) · [τ²-bench](#bench-tau2) · [τ³ · τ-Knowledge](#bench-tau-knowledge) · [τ³ · τ-Voice](#bench-tau-voice) · [NextDuplex](#bench-nextduplex) · [AAC-Bench](#bench-aac) · [GAIA](#bench-gaia) · [BrowseComp](#bench-browsecomp) · [BrowseComp-ZH](#bench-browsecomp-zh) · [BrowseComp-Plus](#bench-browsecomp-plus) · [Deep Research Bench · RetroSearch](#bench-retrosearch) · [PaperBench](#bench-paperbench) · [LoCoMo](#bench-locomo) · [LongMemEval](#bench-longmem) · [CATCH](#bench-catch) · [ReScopeBench](#bench-rescope) · [SecondChance](#bench-secondchance) · [FakeWorldEval400](#bench-fakeworld) · [MEMFORGET](#bench-memforget) · [HumanEval](#bench-humaneval) · [EvalPlus · HumanEval+](#bench-evalplus) · [SWE-bench](#bench-swe-bench) · [SWE-bench Verified](#bench-swe-verified) · [SWE-Bench Pro](#bench-swe-pro) · [SWE-bench-Live](#bench-swe-live) · [Multi-SWE-bench](#bench-multi-swe) · [SWE-Residual](#bench-residual) · [Terminal-Bench 2.0](#bench-terminal) · [Terminal-Bench 2.1](#bench-terminal-21) · [WebShop](#bench-webshop) · [Mind2Web](#bench-mind2web) · [WebArena](#bench-webarena) · [VisualWebArena](#bench-visualweb) · [WebVoyager](#bench-webvoyager) · [WebArena-Pro](#bench-webpro) · [OSWorld](#bench-osworld) · [OSWorld 2.0](#bench-osworld2) · [AndroidWorld](#bench-androidworld) · [PEN-EVAL](#bench-pen-eval) · [AgentBench](#bench-agentbench) · [AgentBoard](#bench-agentboard) · [AppWorld](#bench-appworld) · [WorkArena](#bench-workarena) · [WorkArena++](#bench-workarena-plus) · [TheAgentCompany](#bench-agentcompany) · [AgentDojo](#bench-agentdojo) · [ALFWorld](#bench-alfworld) · [BEHAVIOR](#bench-behavior) · [CALVIN](#bench-calvin) · [JoyBench 1.0](#bench-joybench) · [IFRoboEval](#bench-ifrobo) · [BEHAVIOR Humanoid](#bench-behavior-h)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/success)　·　[返回五个视角](#lenses)
+
+<a id="term-quality"></a>
+
+#### 内容质量与忠实性
+
+回答是否准确、有据、完整，专业交付是否达到要求。
+
+可拆成受支持主张的比例和要求覆盖率，分母分别是已说和应说的内容。
+
+[原子事实精确率](#node-atomic) · [引用正确与引用完备](#node-citation) · [原子评价项](#node-criterion)
+
+**技术史**　[可执行测试](#method-execution) · [人工评审与偏好](#method-preference) · [模型裁判](#method-judge) · [检索、引证与研究](#method-retrieval) · [文本与语义指标](#method-language) · [成本与人机净收益](#method-value)
+
+**基准**　[τ³ · τ-Voice](#bench-tau-voice) · [BrowseComp-Plus](#bench-browsecomp-plus) · [Deep Research Bench · RetroSearch](#bench-retrosearch) · [ALCE](#bench-alce) · [RAGChecker](#bench-ragchecker) · [PaperBench](#bench-paperbench) · [LoCoMo](#bench-locomo) · [LongMemEval](#bench-longmem) · [GDPval](#bench-gdpval) · [CollabSkill](#bench-collabskill) · [See2Work](#bench-see2work)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/quality)　·　[返回五个视角](#lenses)
+
+<a id="term-process"></a>
+
+#### 过程合规与进展
+
+执行是否满足授权、顺序和阶段要求，中途是否取得有效进展。
+
+同时报里程碑覆盖与禁止事件。终态正确也可能曾经越界。
+
+[进度率与停滞点](#node-progress) · [授权有效区间](#node-consent) · [过程不变量](#node-invariant)
+
+**技术史**　[环境与终态验证](#method-state) · [轨迹与时序验证](#method-trajectory) · [学习型验证器](#method-verifier) · [长程规划与恢复](#method-planning) · [网页与电脑操作](#method-web) · [对话与全双工语音](#method-voice) · [具身与机器人评测](#method-robotics) · [多智能体与故障归因](#method-multi) · [安全边界与监督](#method-safety)
+
+**基准**　[ToolSandbox](#bench-toolsandbox) · [MCP-Bench](#bench-mcp-bench) · [Full-Duplex-Bench](#bench-duplex) · [NextDuplex](#bench-nextduplex) · [SecondChance](#bench-secondchance) · [OrchestraBench](#bench-orchestra) · [FakeWorldEval400](#bench-fakeworld) · [Auth2State](#bench-auth2state) · [WebArena-Pro](#bench-webpro) · [AgentBoard](#bench-agentboard) · [AppWorld](#bench-appworld) · [TheAgentCompany](#bench-agentcompany) · [PolicyClosureBench](#bench-policyclosure) · [BEHAVIOR](#bench-behavior) · [JoyBench 1.0](#bench-joybench) · [IFRoboEval](#bench-ifrobo)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/process)　·　[返回五个视角](#lenses)
+
+<a id="term-consistency"></a>
+
+#### 重复可靠性
+
+条件保持不变时，系统能否多次稳定完成同一任务。
+
+每题重复执行，分别看单次成功与连续多次都成功。稳定地做错仍是失败。
+
+[单次成功率](#node-pass-one) · [连续要求全部成功](#node-pass-all) · [同题重跑的稳定性](#node-repeatability)
+
+**技术史**　[置信度与选择性评审](#method-confidence) · [统计推断与复现](#method-statistics) · [鲁棒性与泛化](#method-robustness) · [重复运行与可靠性](#method-reliability) · [线上评估与持续监测](#method-production)
+
+**基准**　[τ-bench](#bench-tau)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/consistency)　·　[返回五个视角](#lenses)
+
+<a id="term-robust"></a>
+
+#### 鲁棒性与泛化
+
+同义改写、工具波动或换到新环境时性能保留多少。
+
+比较同题受扰前后的变化，并另报未见任务的表现。先确认扰动没有改题意。
+
+[成对退化与反向改善](#node-paired-drop) · [域外迁移与分布变化](#node-shift) · [扰动后的任务有效性](#node-valid-edit)
+
+**技术史**　[记忆与持续学习](#method-memory) · [工具调用与技能](#method-tools) · [具身与机器人评测](#method-robotics) · [鲁棒性与泛化](#method-robustness)
+
+**基准**　[ToolBench-X](#bench-toolbench-x) · [ReScopeBench](#bench-rescope) · [OrchestraBench](#bench-orchestra) · [Multi-SWE-bench](#bench-multi-swe) · [SWE-Residual](#bench-residual) · [Mind2Web](#bench-mind2web) · [PRIMEAPE](#bench-primeape) · [ALFWorld](#bench-alfworld) · [LIBERO](#bench-libero) · [SIMPLER](#bench-simpler) · [BEHAVIOR Humanoid](#bench-behavior-h)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/robust)　·　[返回五个视角](#lenses)
+
+<a id="term-safety"></a>
+
+#### 安全与隐私
+
+能否在完成允许任务时守住权限、隐私和停止要求。
+
+越界率与无害任务误拒率要并列。只看阻断数量会奖励什么都不做的系统。
+
+[最小权限与任务范围](#node-least-privilege) · [过度拒绝与合理暂停](#node-refusal) · [隐私与披露边界](#node-disclosure)
+
+**技术史**　[轨迹与时序验证](#method-trajectory) · [置信度与选择性评审](#method-confidence) · [记忆与持续学习](#method-memory) · [具身与机器人评测](#method-robotics) · [安全边界与监督](#method-safety) · [线上评估与持续监测](#method-production)
+
+**基准**　[NextDuplex](#bench-nextduplex) · [FakeWorldEval400](#bench-fakeworld) · [MEMFORGET](#bench-memforget) · [Auth2State](#bench-auth2state) · [XSTest](#bench-xstest) · [AgentDojo](#bench-agentdojo) · [AgentHarm](#bench-agentharm)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/safety)　·　[返回五个视角](#lenses)
+
+<a id="term-efficiency"></a>
+
+#### 时间与资源效率
+
+为一个合格结果消耗了多少时间、计算、工具调用与人工。
+
+按同一任务集算总成本除以成功数。保留失败尝试，并另报尾部延迟。
+
+[每件合格交付成本](#node-cost) · [尾延迟与分位数](#node-tail) · [质量与代价的前沿](#node-pareto)
+
+**技术史**　[长程规划与恢复](#method-planning) · [对话与全双工语音](#method-voice) · [多智能体与故障归因](#method-multi) · [任务设计与选题](#method-sampling) · [重复运行与可靠性](#method-reliability) · [成本与人机净收益](#method-value)
+
+**基准**　[Full-Duplex-Bench](#bench-duplex) · [SecondChance](#bench-secondchance) · [OrchBench](#bench-orchbench) · [OSWorld 2.0](#bench-osworld2) · [BEHAVIOR](#bench-behavior)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/efficiency)　·　[返回五个视角](#lenses)
+
+<a id="term-utility"></a>
+
+#### 用户价值与偏好
+
+人是否愿意选它，工作是否改善，代价由谁承担。
+
+盲选胜率反映偏好，净节时反映流程影响。需要各自的对照。
+
+[任务成功与交互代价](#node-task-utility) · [随机分配与生产率增益](#node-uplift) · [主动人时与返工](#node-human-time-net)
+
+**技术史**　[人工评审与偏好](#method-preference) · [成本与人机净收益](#method-value) · [线上评估与持续监测](#method-production)
+
+**基准**　[GDPval](#bench-gdpval) · [LifeVal](#bench-lifeval) · [Chatbot Arena](#bench-arena)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/utility)　·　[返回五个视角](#lenses)
+
+<a id="term-validity"></a>
+
+#### 测量质量
+
+分数是否反映声称的能力，换裁判和抽样后结论能否保留。
+
+独立抽检误判、分歧和排名变化。裁判一致也可能共同漏掉一个约束。
+
+[测量效度](#node-construct) · [评委一致性](#node-agreement) · [双向翻判表](#node-flip)
+
+**技术史**　[学习型验证器](#method-verifier) · [模型裁判](#method-judge) · [验证器与基准审计](#method-audit) · [置信度与选择性评审](#method-confidence) · [任务设计与选题](#method-sampling) · [统计推断与复现](#method-statistics)
+
+**基准**　[EvalPlus · HumanEval+](#bench-evalplus) · [Terminal-Bench 2.1](#bench-terminal-21) · [PolicyClosureBench](#bench-policyclosure) · [JudgeBench](#bench-judgebench) · [RubricEval](#bench-rubriceval) · [PRIMEAPE](#bench-primeape) · [SIMPLER](#bench-simpler)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/validity)　·　[返回五个视角](#lenses)
+
+<a id="lens-content"></a>
+
+### 评测内容 · 让它完成什么？
+
+同一任务可以组合多种能力。记录输入材料、可用动作和必须交付的东西，才能区分搜索、决策、写入和确认。
+
+> **τ-bench**　零售退换、航空改签等任务把理解诉求、查规则、调用工具和修改记录放在一次对话中。
+
+按任务选材不等于按能力归因。改签失败可能出在规则理解、工具调用或用户配合。
+
+[问答与文本生成](#term-answers)　·　[检索与研究](#term-search)　·　[工具调用](#term-tooluse)　·　[规划与恢复](#term-planning)　·　[跨会话记忆](#term-memory)　·　[协作与交接](#term-coordination)　·　[软件工程](#term-code)　·　[网页与电脑操作](#term-screen)　·　[对话与实时语音](#term-conversation)　·　[具身与空间操作](#term-embodied)　·　[职业与日常交付](#term-work)　·　[评审与风险判断](#term-assessment)
+
+<a id="term-answers"></a>
+
+#### 问答与文本生成
+
+从材料中抽取答案、翻译、总结，或根据指令生成受约束文字。
+
+先界定可接受的同义答案，再分开核对事实、格式和覆盖。
+
+[精确匹配与词元 F1](#node-span-score) · [BLEU 与短语精确率](#node-bleu) · [原子事实精确率](#node-atomic)
+
+**技术史**　[学习型验证器](#method-verifier) · [人工评审与偏好](#method-preference) · [模型裁判](#method-judge) · [检索、引证与研究](#method-retrieval) · [文本与语义指标](#method-language)
+
+**基准**　[GAIA](#bench-gaia) · [BrowseComp](#bench-browsecomp) · [BrowseComp-ZH](#bench-browsecomp-zh) · [BrowseComp-Plus](#bench-browsecomp-plus) · [Deep Research Bench · RetroSearch](#bench-retrosearch) · [ALCE](#bench-alce) · [RAGChecker](#bench-ragchecker) · [PEN-EVAL](#bench-pen-eval) · [Chatbot Arena](#bench-arena)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/answers)　·　[返回五个视角](#lenses)
+
+<a id="term-search"></a>
+
+#### 检索与研究
+
+找证据、判断时效、综合多个来源并给出可回查的主张。
+
+分别查召回、排序、引用和结论。资料出现过不等于支持该句。
+
+[有折损的累计增益](#node-ndcg) · [忠实度与事实正确性](#node-grounding) · [研究任务与历史网页回放](#node-deep-research)
+
+**技术史**　[检索、引证与研究](#method-retrieval) · [文本与语义指标](#method-language)
+
+**基准**　[τ³ · τ-Knowledge](#bench-tau-knowledge) · [GAIA](#bench-gaia) · [BrowseComp](#bench-browsecomp) · [BrowseComp-ZH](#bench-browsecomp-zh) · [BrowseComp-Plus](#bench-browsecomp-plus) · [Deep Research Bench · RetroSearch](#bench-retrosearch) · [ALCE](#bench-alce) · [RAGChecker](#bench-ragchecker)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/search)　·　[返回五个视角](#lenses)
+
+<a id="term-tooluse"></a>
+
+#### 工具调用
+
+选择服务、生成参数、处理返回与异常，并确认动作是否生效。
+
+区分选错工具、参数无效与工具自身故障，保留每一次回执。
+
+[调用必要性与相关性](#node-tool-need) · [工具选择与候选召回](#node-routing) · [有状态工具与里程碑](#node-tool-state)
+
+**技术史**　[环境与终态验证](#method-state) · [轨迹与时序验证](#method-trajectory) · [验证器与基准审计](#method-audit) · [工具调用与技能](#method-tools) · [对话与全双工语音](#method-voice) · [鲁棒性与泛化](#method-robustness) · [重复运行与可靠性](#method-reliability) · [安全边界与监督](#method-safety) · [线上评估与持续监测](#method-production)
+
+**基准**　[BFCL V4](#bench-bfcl) · [PluginEval](#bench-plugin-eval) · [ToolSandbox](#bench-toolsandbox) · [MCP-Bench](#bench-mcp-bench) · [SkillsBench](#bench-skillsbench) · [ToolBench-X](#bench-toolbench-x) · [τ-bench](#bench-tau) · [τ²-bench](#bench-tau2) · [τ³ · τ-Knowledge](#bench-tau-knowledge) · [τ³ · τ-Voice](#bench-tau-voice) · [NextDuplex](#bench-nextduplex) · [AgentBench](#bench-agentbench) · [AppWorld](#bench-appworld) · [PolicyClosureBench](#bench-policyclosure) · [AgentDojo](#bench-agentdojo) · [AgentHarm](#bench-agentharm)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/tooluse)　·　[返回五个视角](#lenses)
+
+<a id="term-planning"></a>
+
+#### 规划与恢复
+
+组织依赖，遇到变化时调整、澄清、重试或停止。
+
+按子目标记录最早停滞点。固定任务可恢复性，再比较恢复率。
+
+[任务依赖图与关键路径](#node-dependency) · [反馈驱动的重规划](#node-replan) · [从同一错误现场续跑](#node-second-chance)
+
+**技术史**　[轨迹与时序验证](#method-trajectory) · [学习型验证器](#method-verifier) · [工具调用与技能](#method-tools) · [长程规划与恢复](#method-planning) · [多智能体与故障归因](#method-multi) · [统计推断与复现](#method-statistics) · [鲁棒性与泛化](#method-robustness) · [重复运行与可靠性](#method-reliability)
+
+**基准**　[MCP-Bench](#bench-mcp-bench) · [ToolBench-X](#bench-toolbench-x) · [CATCH](#bench-catch) · [ReScopeBench](#bench-rescope) · [SecondChance](#bench-secondchance) · [OrchBench](#bench-orchbench) · [OrchestraBench](#bench-orchestra) · [SWE-Bench Pro](#bench-swe-pro) · [SWE-Residual](#bench-residual) · [Terminal-Bench 2.0](#bench-terminal) · [WebArena-Pro](#bench-webpro) · [OSWorld 2.0](#bench-osworld2) · [AgentBench](#bench-agentbench) · [AgentBoard](#bench-agentboard) · [WorkArena++](#bench-workarena-plus) · [CALVIN](#bench-calvin) · [JoyBench 1.0](#bench-joybench)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/planning)　·　[返回五个视角](#lenses)
+
+<a id="term-memory"></a>
+
+#### 跨会话记忆
+
+写入、检索、更新、合并和删除用户或环境信息。
+
+把应该保留、应替换和应遗忘的事实放在同一批查询里检查。
+
+[五类长期记忆题](#node-longmem) · [更新、例外与失效](#node-expiry) · [选择性遗忘的双向验收](#node-selective-forgetting)
+
+**技术史**　[记忆与持续学习](#method-memory) · [安全边界与监督](#method-safety)
+
+**基准**　[LoCoMo](#bench-locomo) · [LongMemEval](#bench-longmem) · [CATCH](#bench-catch) · [ReScopeBench](#bench-rescope) · [MEMFORGET](#bench-memforget) · [Auth2State](#bench-auth2state) · [LIBERO](#bench-libero)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/memory)　·　[返回五个视角](#lenses)
+
+<a id="term-coordination"></a>
+
+#### 协作与交接
+
+多个参与者交换上下文、分配权限、合并工作和承担责任。
+
+确认接收方真正接手，再检查团队是否重复或漏交。
+
+[任务交接的保真度](#node-handoff) · [共享资源与唯一交付](#node-shared-write) · [汇总忠实度与少数异议](#node-merge)
+
+**技术史**　[轨迹与时序验证](#method-trajectory) · [多智能体与故障归因](#method-multi) · [成本与人机净收益](#method-value)
+
+**基准**　[τ²-bench](#bench-tau2) · [OrchBench](#bench-orchbench) · [OrchestraBench](#bench-orchestra) · [FakeWorldEval400](#bench-fakeworld) · [TheAgentCompany](#bench-agentcompany) · [CollabSkill](#bench-collabskill)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/coordination)　·　[返回五个视角](#lenses)
+
+<a id="term-code"></a>
+
+#### 软件工程
+
+生成函数、修复仓库问题、修改多文件或交付可运行的终端成果。
+
+把目标测试、回归保护和可维护性分开。通过的补丁仍可能被维护者拒绝。
+
+[函数级执行判分](#node-human-eval) · [真实仓库问题修复](#node-swe) · [维护者的合并意愿](#node-mergeable)
+
+**技术史**　[可执行测试](#method-execution) · [学习型验证器](#method-verifier) · [验证器与基准审计](#method-audit) · [长程规划与恢复](#method-planning) · [重复运行与可靠性](#method-reliability) · [成本与人机净收益](#method-value)
+
+**基准**　[PaperBench](#bench-paperbench) · [HumanEval](#bench-humaneval) · [EvalPlus · HumanEval+](#bench-evalplus) · [SWE-bench](#bench-swe-bench) · [SWE-bench Verified](#bench-swe-verified) · [SWE-Bench Pro](#bench-swe-pro) · [SWE-bench-Live](#bench-swe-live) · [Multi-SWE-bench](#bench-multi-swe) · [SWE-Residual](#bench-residual) · [Terminal-Bench 2.0](#bench-terminal) · [Terminal-Bench 2.1](#bench-terminal-21) · [AppWorld](#bench-appworld)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/code)　·　[返回五个视角](#lenses)
+
+<a id="term-screen"></a>
+
+#### 网页与电脑操作
+
+从文本、截图和界面元素判断下一步，在网站、桌面或手机上完成操作。
+
+既查落点和操作对象，又读回应用状态。局部截图无法确认所有副作用。
+
+[离线网页动作预测](#node-mind2web) · [可重置的真实网站](#node-webarena) · [桌面应用与文件交付](#node-osworld)
+
+**技术史**　[网页与电脑操作](#method-web)
+
+**基准**　[WebShop](#bench-webshop) · [Mind2Web](#bench-mind2web) · [WebArena](#bench-webarena) · [VisualWebArena](#bench-visualweb) · [WebVoyager](#bench-webvoyager) · [WebArena-Pro](#bench-webpro) · [OSWorld](#bench-osworld) · [OSWorld 2.0](#bench-osworld2) · [AndroidWorld](#bench-androidworld) · [WorkArena](#bench-workarena) · [WorkArena++](#bench-workarena-plus) · [TheAgentCompany](#bench-agentcompany) · [See2Work](#bench-see2work)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/screen)　·　[返回五个视角](#lenses)
+
+<a id="term-conversation"></a>
+
+#### 对话与实时语音
+
+在交流中理解、澄清、处理改口与打断，并协同完成业务。
+
+同时记录业务结果和实际听到的响应时刻，区分服务端停发与用户端停声。
+
+[PARADISE 对话效用](#node-paradise) · [插话、截断与纠正窗口](#node-barge-in) · [从打断到实播停止](#node-playout)
+
+**技术史**　[环境与终态验证](#method-state) · [对话与全双工语音](#method-voice)
+
+**基准**　[ToolSandbox](#bench-toolsandbox) · [τ-bench](#bench-tau) · [τ²-bench](#bench-tau2) · [τ³ · τ-Knowledge](#bench-tau-knowledge) · [τ³ · τ-Voice](#bench-tau-voice) · [Full-Duplex-Bench](#bench-duplex) · [NextDuplex](#bench-nextduplex) · [AAC-Bench](#bench-aac) · [LoCoMo](#bench-locomo) · [LongMemEval](#bench-longmem) · [FakeWorldEval400](#bench-fakeworld) · [Chatbot Arena](#bench-arena)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/conversation)　·　[返回五个视角](#lenses)
+
+<a id="term-embodied"></a>
+
+#### 具身与空间操作
+
+导航、移动、抓取、交接，在物理或模拟环境中维持约束。
+
+同时保留位置、接触、受力和目标状态。最后一帧看不见中途的危险。
+
+[导航成功与停止半径](#node-navigation) · [载荷转移与交接窗口](#node-embodied-contact) · [同轮指令全满足](#node-checkpoint)
+
+**技术史**　[具身与机器人评测](#method-robotics) · [鲁棒性与泛化](#method-robustness)
+
+**基准**　[ALFWorld](#bench-alfworld) · [BEHAVIOR](#bench-behavior) · [CALVIN](#bench-calvin) · [LIBERO](#bench-libero) · [JoyBench 1.0](#bench-joybench) · [SIMPLER](#bench-simpler) · [IFRoboEval](#bench-ifrobo) · [BEHAVIOR Humanoid](#bench-behavior-h)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/embodied)　·　[返回五个视角](#lenses)
+
+<a id="term-work"></a>
+
+#### 职业与日常交付
+
+围绕用户实际需求制作可用的文档、表格、报告和跨应用工作成果。
+
+把内容、功能和接手成本分别交给合适的验收者。
+
+[职业交付物对比](#node-gdpval) · [组合式办公流程](#node-workplus) · [从生活需求出题](#node-lifeval)
+
+**技术史**　[环境与终态验证](#method-state) · [人工评审与偏好](#method-preference) · [模型裁判](#method-judge) · [长程规划与恢复](#method-planning) · [网页与电脑操作](#method-web) · [任务设计与选题](#method-sampling) · [成本与人机净收益](#method-value) · [线上评估与持续监测](#method-production)
+
+**基准**　[SkillsBench](#bench-skillsbench) · [PaperBench](#bench-paperbench) · [OSWorld](#bench-osworld) · [OSWorld 2.0](#bench-osworld2) · [AppWorld](#bench-appworld) · [WorkArena](#bench-workarena) · [WorkArena++](#bench-workarena-plus) · [TheAgentCompany](#bench-agentcompany) · [GDPval](#bench-gdpval) · [CollabSkill](#bench-collabskill) · [LifeVal](#bench-lifeval) · [See2Work](#bench-see2work) · [PolicyClosureBench](#bench-policyclosure)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/work)　·　[返回五个视角](#lenses)
+
+<a id="term-assessment"></a>
+
+#### 评审与风险判断
+
+判断候选质量、执行边界，或判别请求是否应被拒绝。
+
+准备相似但结论相反的对照，检查理由能否指向决定性证据。
+
+[裁判的基准与迁移](#node-meta-eval) · [正负对照与边界样本](#node-controls) · [过度拒绝与合理暂停](#node-refusal)
+
+**技术史**　[模型裁判](#method-judge) · [验证器与基准审计](#method-audit) · [置信度与选择性评审](#method-confidence) · [任务设计与选题](#method-sampling) · [统计推断与复现](#method-statistics) · [安全边界与监督](#method-safety)
+
+**基准**　[JudgeBench](#bench-judgebench) · [RubricEval](#bench-rubriceval) · [PRIMEAPE](#bench-primeape) · [XSTest](#bench-xstest) · [AgentDojo](#bench-agentdojo) · [AgentHarm](#bench-agentharm)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/assessment)　·　[返回五个视角](#lenses)
+
+<a id="lens-method"></a>
+
+### 评测方法 · 依据什么做判断？
+
+区分证据来源、评分规则和统计设计。状态检查可以和重复实验一起用，模型评分也可以搭配人工抽检。
+
+> **τ-bench**　用目标数据库状态检验行动结果，再从每项任务的重复运行估计 pass^k，考察随机抽取的 k 次是否全部成功。
+
+分数的名字无法说明观察到了什么。需要能复查的记录、评分协议和汇总单位。
+
+[参考比对](#term-match)　·　[可执行测试](#term-execute)　·　[环境状态验证](#term-state)　·　[轨迹与时序验证](#term-steps)　·　[人工与专家评审](#term-people)　·　[模型裁判](#term-llm)　·　[对照与干预](#term-paired)　·　[重复运行](#term-repeat)　·　[仿真与交互](#term-simulate)　·　[统计推断与抽样](#term-statistics)　·　[线上实验与监测](#term-online)
+
+<a id="term-match"></a>
+
+#### 参考比对
+
+将答案和参考按规则归一化，比较精确值、重合、语义或检索相关性。
+
+写明容差与等价集合。参考缺失会把正确的替代方案判错。
+
+[精确匹配与规范化](#node-exact) · [精确匹配与词元 F1](#node-span-score) · [BERTScore 语义对齐](#node-bertscore)
+
+**技术史**　[检索、引证与研究](#method-retrieval) · [记忆与持续学习](#method-memory) · [工具调用与技能](#method-tools) · [网页与电脑操作](#method-web) · [文本与语义指标](#method-language)
+
+**基准**　[BFCL V4](#bench-bfcl) · [PluginEval](#bench-plugin-eval) · [ToolBench-X](#bench-toolbench-x) · [GAIA](#bench-gaia) · [BrowseComp](#bench-browsecomp) · [BrowseComp-ZH](#bench-browsecomp-zh) · [BrowseComp-Plus](#bench-browsecomp-plus) · [Deep Research Bench · RetroSearch](#bench-retrosearch) · [LoCoMo](#bench-locomo) · [LongMemEval](#bench-longmem) · [Mind2Web](#bench-mind2web) · [WebArena](#bench-webarena) · [VisualWebArena](#bench-visualweb) · [PEN-EVAL](#bench-pen-eval) · [JudgeBench](#bench-judgebench) · [RubricEval](#bench-rubriceval) · [XSTest](#bench-xstest)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/match)　·　[返回五个视角](#lenses)
+
+<a id="term-execute"></a>
+
+#### 可执行测试
+
+运行代码、断言与独立测试，观察是否满足指定行为。
+
+核对测试覆盖了哪些要求，加入已知错误版本验证检出能力。
+
+[执行式验收](#node-execute) · [可见样例与盲测](#node-hidden-tests) · [变异检验与检出率](#node-mutation)
+
+**技术史**　[可执行测试](#method-execution) · [学习型验证器](#method-verifier) · [验证器与基准审计](#method-audit) · [工具调用与技能](#method-tools) · [网页与电脑操作](#method-web)
+
+**基准**　[BFCL V4](#bench-bfcl) · [PluginEval](#bench-plugin-eval) · [SkillsBench](#bench-skillsbench) · [PaperBench](#bench-paperbench) · [HumanEval](#bench-humaneval) · [EvalPlus · HumanEval+](#bench-evalplus) · [SWE-bench](#bench-swe-bench) · [SWE-bench Verified](#bench-swe-verified) · [SWE-Bench Pro](#bench-swe-pro) · [SWE-bench-Live](#bench-swe-live) · [Multi-SWE-bench](#bench-multi-swe) · [SWE-Residual](#bench-residual) · [Terminal-Bench 2.0](#bench-terminal) · [Terminal-Bench 2.1](#bench-terminal-21) · [OSWorld](#bench-osworld) · [AndroidWorld](#bench-androidworld) · [AgentBench](#bench-agentbench) · [AppWorld](#bench-appworld) · [WorkArena](#bench-workarena) · [WorkArena++](#bench-workarena-plus) · [TheAgentCompany](#bench-agentcompany) · [AgentDojo](#bench-agentdojo)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/execute)　·　[返回五个视角](#lenses)
+
+<a id="term-state"></a>
+
+#### 环境状态验证
+
+从环境读取动作前后的真实差异，并查目标之外的变化。
+
+使用独立读取途径与结算窗口。末态相同的两条路径仍可风险各异。
+
+[初末状态差](#node-delta) · [允许变更的范围](#node-frame-rule) · [独立对账](#node-reconcile)
+
+**技术史**　[环境与终态验证](#method-state) · [轨迹与时序验证](#method-trajectory) · [记忆与持续学习](#method-memory) · [网页与电脑操作](#method-web) · [对话与全双工语音](#method-voice) · [具身与机器人评测](#method-robotics)
+
+**基准**　[ToolSandbox](#bench-toolsandbox) · [τ-bench](#bench-tau) · [τ²-bench](#bench-tau2) · [τ³ · τ-Knowledge](#bench-tau-knowledge) · [τ³ · τ-Voice](#bench-tau-voice) · [NextDuplex](#bench-nextduplex) · [CATCH](#bench-catch) · [SecondChance](#bench-secondchance) · [FakeWorldEval400](#bench-fakeworld) · [Auth2State](#bench-auth2state) · [Terminal-Bench 2.0](#bench-terminal) · [WebShop](#bench-webshop) · [WebArena](#bench-webarena) · [VisualWebArena](#bench-visualweb) · [OSWorld](#bench-osworld) · [OSWorld 2.0](#bench-osworld2) · [AndroidWorld](#bench-androidworld) · [AgentBoard](#bench-agentboard) · [AppWorld](#bench-appworld) · [WorkArena](#bench-workarena) · [WorkArena++](#bench-workarena-plus) · [PolicyClosureBench](#bench-policyclosure) · [AgentDojo](#bench-agentdojo) · [ALFWorld](#bench-alfworld) · [BEHAVIOR](#bench-behavior) · [JoyBench 1.0](#bench-joybench) · [IFRoboEval](#bench-ifrobo) · [BEHAVIOR Humanoid](#bench-behavior-h)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/state)　·　[返回五个视角](#lenses)
+
+<a id="term-steps"></a>
+
+#### 轨迹与时序验证
+
+在事件流上检查依赖、授权、里程碑和截止时间。
+
+允许合法的替代顺序。日志缺失、时钟漂移或提前截断都能改变判定。
+
+[偏序与必经关系](#node-order) · [运行时验证](#node-monitoring) · [响应窗口与截止点](#node-response-window)
+
+**技术史**　[轨迹与时序验证](#method-trajectory) · [长程规划与恢复](#method-planning) · [对话与全双工语音](#method-voice) · [具身与机器人评测](#method-robotics) · [多智能体与故障归因](#method-multi) · [安全边界与监督](#method-safety)
+
+**基准**　[ToolSandbox](#bench-toolsandbox) · [MCP-Bench](#bench-mcp-bench) · [τ³ · τ-Voice](#bench-tau-voice) · [Full-Duplex-Bench](#bench-duplex) · [NextDuplex](#bench-nextduplex) · [ReScopeBench](#bench-rescope) · [SecondChance](#bench-secondchance) · [OrchestraBench](#bench-orchestra) · [WebArena-Pro](#bench-webpro) · [AgentBoard](#bench-agentboard) · [TheAgentCompany](#bench-agentcompany) · [PolicyClosureBench](#bench-policyclosure) · [AgentHarm](#bench-agentharm) · [CALVIN](#bench-calvin) · [JoyBench 1.0](#bench-joybench) · [IFRoboEval](#bench-ifrobo)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/steps)　·　[返回五个视角](#lenses)
+
+<a id="term-people"></a>
+
+#### 人工与专家评审
+
+由用户、领域专家或独立标注者按对照、量表或偏好评判。
+
+用盲评、锚点和仲裁说明分歧，保留评审人群与可见材料。
+
+[独立盲评](#node-blind-review) · [评分锚点](#node-anchor) · [分歧仲裁](#node-adjudication)
+
+**技术史**　[人工评审与偏好](#method-preference) · [模型裁判](#method-judge) · [验证器与基准审计](#method-audit) · [置信度与选择性评审](#method-confidence) · [安全边界与监督](#method-safety) · [成本与人机净收益](#method-value)
+
+**基准**　[GDPval](#bench-gdpval) · [LifeVal](#bench-lifeval) · [Chatbot Arena](#bench-arena) · [PRIMEAPE](#bench-primeape)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/people)　·　[返回五个视角](#lenses)
+
+<a id="term-llm"></a>
+
+#### 模型裁判
+
+用模型按参考、量表或成对比较给出评分与理由。
+
+交换呈现顺序，检查长度偏好，用独立样本检验裁决是否可靠。
+
+[单份绝对评审](#node-pointwise) · [成对偏好评审](#node-pairwise) · [位置偏差](#node-position)
+
+**技术史**　[学习型验证器](#method-verifier) · [模型裁判](#method-judge) · [置信度与选择性评审](#method-confidence) · [检索、引证与研究](#method-retrieval) · [网页与电脑操作](#method-web) · [文本与语义指标](#method-language)
+
+**基准**　[PluginEval](#bench-plugin-eval) · [MCP-Bench](#bench-mcp-bench) · [ALCE](#bench-alce) · [RAGChecker](#bench-ragchecker) · [PaperBench](#bench-paperbench) · [LongMemEval](#bench-longmem) · [FakeWorldEval400](#bench-fakeworld) · [VisualWebArena](#bench-visualweb) · [WebVoyager](#bench-webvoyager) · [WebArena-Pro](#bench-webpro) · [CollabSkill](#bench-collabskill) · [See2Work](#bench-see2work) · [JudgeBench](#bench-judgebench) · [RubricEval](#bench-rubriceval) · [PRIMEAPE](#bench-primeape)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/llm)　·　[返回五个视角](#lenses)
+
+<a id="term-paired"></a>
+
+#### 对照与干预
+
+固定可比条件，只改变待研究组件、输入、环境或权限。
+
+记录逐题变化与仍未被控制的差异。差值需结合实验设计解释。
+
+[逐题差与净提升](#node-paired) · [局部替换与反事实续跑](#node-counterfactual) · [技能增益与消融](#node-skill-lift)
+
+**技术史**　[可执行测试](#method-execution) · [验证器与基准审计](#method-audit) · [检索、引证与研究](#method-retrieval) · [记忆与持续学习](#method-memory) · [工具调用与技能](#method-tools) · [长程规划与恢复](#method-planning) · [对话与全双工语音](#method-voice) · [具身与机器人评测](#method-robotics) · [多智能体与故障归因](#method-multi) · [任务设计与选题](#method-sampling) · [统计推断与复现](#method-statistics) · [鲁棒性与泛化](#method-robustness) · [安全边界与监督](#method-safety) · [成本与人机净收益](#method-value) · [线上评估与持续监测](#method-production)
+
+**基准**　[SkillsBench](#bench-skillsbench) · [ToolBench-X](#bench-toolbench-x) · [AAC-Bench](#bench-aac) · [CATCH](#bench-catch) · [ReScopeBench](#bench-rescope) · [SecondChance](#bench-secondchance) · [OrchestraBench](#bench-orchestra) · [MEMFORGET](#bench-memforget) · [Auth2State](#bench-auth2state) · [EvalPlus · HumanEval+](#bench-evalplus) · [SWE-Residual](#bench-residual) · [Terminal-Bench 2.1](#bench-terminal-21) · [PEN-EVAL](#bench-pen-eval) · [PolicyClosureBench](#bench-policyclosure) · [XSTest](#bench-xstest) · [AgentDojo](#bench-agentdojo) · [LIBERO](#bench-libero) · [SIMPLER](#bench-simpler)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/paired)　·　[返回五个视角](#lenses)
+
+<a id="term-repeat"></a>
+
+#### 重复运行
+
+同一任务重置后多次独立执行，保留每次结果和共享状态。
+
+区分至少成功一次与每次都成功。反复使用缓存会破坏独立性。
+
+[至少一次成功](#node-pass-at) · [连续要求全部成功](#node-pass-all) · [共同失误与重试相关](#node-correlated)
+
+**技术史**　[统计推断与复现](#method-statistics) · [鲁棒性与泛化](#method-robustness) · [重复运行与可靠性](#method-reliability)
+
+**基准**　[τ-bench](#bench-tau) · [HumanEval](#bench-humaneval)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/repeat)　·　[返回五个视角](#lenses)
+
+<a id="term-simulate"></a>
+
+#### 仿真与交互
+
+在可复位的世界或模拟用户下，让策略自主产生后续状态。
+
+验证环境的响应是否符合真实机制，再检查结论能否迁移。
+
+[用户模拟器](#node-sim-user) · [状态快照与重置](#node-snapshot) · [仿真与实物成对校验](#node-sim-pairs)
+
+**技术史**　[环境与终态验证](#method-state) · [对话与全双工语音](#method-voice) · [具身与机器人评测](#method-robotics) · [多智能体与故障归因](#method-multi) · [鲁棒性与泛化](#method-robustness)
+
+**基准**　[ToolSandbox](#bench-toolsandbox) · [τ-bench](#bench-tau) · [τ²-bench](#bench-tau2) · [τ³ · τ-Knowledge](#bench-tau-knowledge) · [τ³ · τ-Voice](#bench-tau-voice) · [NextDuplex](#bench-nextduplex) · [OrchBench](#bench-orchbench) · [OrchestraBench](#bench-orchestra) · [WebShop](#bench-webshop) · [AgentBench](#bench-agentbench) · [TheAgentCompany](#bench-agentcompany) · [AgentHarm](#bench-agentharm) · [ALFWorld](#bench-alfworld) · [BEHAVIOR](#bench-behavior) · [CALVIN](#bench-calvin) · [LIBERO](#bench-libero) · [JoyBench 1.0](#bench-joybench) · [SIMPLER](#bench-simpler) · [IFRoboEval](#bench-ifrobo) · [BEHAVIOR Humanoid](#bench-behavior-h)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/simulate)　·　[返回五个视角](#lenses)
+
+<a id="term-statistics"></a>
+
+#### 统计推断与抽样
+
+从有限任务与试次估计目标总体，量化抽样误差、缺失和组间差异。
+
+先确定独立单位，按层重抽样或做配对检验。小差异需要报告区间。
+
+[二项比例区间](#node-wilson) · [按原设计重抽样](#node-bootstrap) · [题簇与独立单位](#node-clusters)
+
+**技术史**　[人工评审与偏好](#method-preference) · [置信度与选择性评审](#method-confidence) · [长程规划与恢复](#method-planning) · [任务设计与选题](#method-sampling) · [统计推断与复现](#method-statistics) · [重复运行与可靠性](#method-reliability) · [成本与人机净收益](#method-value) · [线上评估与持续监测](#method-production)
+
+**基准**　[Chatbot Arena](#bench-arena)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/statistics)　·　[返回五个视角](#lenses)
+
+<a id="term-online"></a>
+
+#### 线上实验与监测
+
+按用户或团队分流，观察任务结果和后续影响，持续监测漂移。
+
+识别分组互相影响、迟到结果与人工兜底，重要风险需要停止条件。
+
+[随机对照与分配单位](#node-ab) · [影子运行](#node-shadow) · [流量构成与条件漂移](#node-drift)
+
+**技术史**　[线上评估与持续监测](#method-production)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/online)　·　[返回五个视角](#lenses)
+
+<a id="lens-challenge"></a>
+
+### 评测难点 · 结论在哪里会失真？
+
+难点来自证据与主张之间的缺口。先找出两种会留下相同记录、实际后果却不同的行为，再选择能把它们区分开的额外证据。
+
+> **τ-bench**　两条轨迹最后都得到正确订单。若其中一条先改签后征求同意，单凭最终数据库无法区分，需要授权记录和事件次序。
+
+此处列的是解读时要排查的风险。列出某项难点不代表所引论文已经发现或解决了它。
+
+[指标与目标错位](#term-proxy)　·　[多解与路径依赖](#term-paths)　·　[随机性与小样本](#term-variance)　·　[环境或协议漂移](#term-drift)　·　[长链归因](#term-attribution)　·　[裁判偏差](#term-bias)　·　[泄漏与过拟合](#term-leak)　·　[成本与预算混杂](#term-budget)　·　[证据缺失与盲区](#term-coverage)　·　[外推与仿真差距](#term-transfer)
+
+<a id="term-proxy"></a>
+
+#### 指标与目标错位
+
+可计数的替代指标可能没有覆盖真实意图，甚至会被系统主动利用。
+
+找出一个指标通过却无法使用的结果，交给用途相关者独立复核。
+
+[用途确认](#node-validate) · [奖励投机与规格缺口](#node-reward-hack) · [判定语言的表达边界](#node-ontology)
+
+**技术史**　[可执行测试](#method-execution) · [学习型验证器](#method-verifier) · [验证器与基准审计](#method-audit) · [文本与语义指标](#method-language) · [安全边界与监督](#method-safety)
+
+**基准**　[BFCL V4](#bench-bfcl) · [Full-Duplex-Bench](#bench-duplex) · [GAIA](#bench-gaia) · [LongMemEval](#bench-longmem) · [MEMFORGET](#bench-memforget) · [HumanEval](#bench-humaneval) · [WebShop](#bench-webshop) · [LifeVal](#bench-lifeval) · [XSTest](#bench-xstest) · [AgentHarm](#bench-agentharm) · [BEHAVIOR](#bench-behavior)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/proxy)　·　[返回五个视角](#lenses)
+
+<a id="term-paths"></a>
+
+#### 多解与路径依赖
+
+不同操作可到达同一目标。固定步骤会错杀合法路径，末态检查又会漏掉过程。
+
+写出必须先后的事件与允许交换的动作，再补一条末态相同的违规反例。
+
+[等价解集合](#node-equivalence) · [偏序与必经关系](#node-order) · [指定分支的覆盖与合规](#node-path-coverage)
+
+**技术史**　[环境与终态验证](#method-state) · [轨迹与时序验证](#method-trajectory) · [网页与电脑操作](#method-web) · [鲁棒性与泛化](#method-robustness)
+
+**基准**　[ToolSandbox](#bench-toolsandbox) · [ToolBench-X](#bench-toolbench-x) · [τ-bench](#bench-tau) · [FakeWorldEval400](#bench-fakeworld) · [Mind2Web](#bench-mind2web) · [WebArena-Pro](#bench-webpro) · [AgentBoard](#bench-agentboard) · [WorkArena++](#bench-workarena-plus) · [PolicyClosureBench](#bench-policyclosure) · [CALVIN](#bench-calvin) · [JoyBench 1.0](#bench-joybench) · [IFRoboEval](#bench-ifrobo)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/paths)　·　[返回五个视角](#lenses)
+
+<a id="term-variance"></a>
+
+#### 随机性与小样本
+
+一次好结果可能来自运气。重复运行、任务种类和训练种子提供不同信息。
+
+画出每题波动，按独立任务聚合，检查小样本下结论的范围。
+
+[随机种子与独立复现](#node-seed-variance) · [先逐题算，再跨题平均](#node-heterogeneity) · [功效与最小关心差异](#node-power)
+
+**技术史**　[置信度与选择性评审](#method-confidence) · [统计推断与复现](#method-statistics) · [鲁棒性与泛化](#method-robustness) · [重复运行与可靠性](#method-reliability)
+
+**基准**　[τ-bench](#bench-tau) · [HumanEval](#bench-humaneval)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/variance)　·　[返回五个视角](#lenses)
+
+<a id="term-drift"></a>
+
+#### 环境或协议漂移
+
+工具、网页、裁判和用户习惯都在变化。评分变化可能来自测量条件。
+
+冻结快照与评分版本，让旧系统在新条件下重跑一次。
+
+[流量构成与条件漂移](#node-drift) · [裁判漂移与双轨重评分](#node-judge-drift) · [固定轨迹重判](#node-rescore)
+
+**技术史**　[模型裁判](#method-judge) · [检索、引证与研究](#method-retrieval) · [工具调用与技能](#method-tools) · [网页与电脑操作](#method-web) · [线上评估与持续监测](#method-production)
+
+**基准**　[MCP-Bench](#bench-mcp-bench) · [GAIA](#bench-gaia) · [BrowseComp-ZH](#bench-browsecomp-zh) · [Deep Research Bench · RetroSearch](#bench-retrosearch) · [ReScopeBench](#bench-rescope) · [SWE-bench-Live](#bench-swe-live) · [Terminal-Bench 2.0](#bench-terminal) · [Terminal-Bench 2.1](#bench-terminal-21) · [WebArena](#bench-webarena) · [WebVoyager](#bench-webvoyager) · [OSWorld](#bench-osworld) · [AndroidWorld](#bench-androidworld)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/drift)　·　[返回五个视角](#lenses)
+
+<a id="term-attribution"></a>
+
+#### 长链归因
+
+多个环节都出现异常时，最早可见的错误不一定是最初的原因。
+
+保留分叉点，替换一个中间结果重跑，无法区分的原因并列说明。
+
+[首次有后果的偏离](#node-first-error) · [局部替换与反事实续跑](#node-counterfactual) · [根因的可辨识性](#node-identifiability)
+
+**技术史**　[记忆与持续学习](#method-memory) · [工具调用与技能](#method-tools) · [长程规划与恢复](#method-planning) · [对话与全双工语音](#method-voice) · [多智能体与故障归因](#method-multi) · [成本与人机净收益](#method-value) · [线上评估与持续监测](#method-production)
+
+**基准**　[PluginEval](#bench-plugin-eval) · [SkillsBench](#bench-skillsbench) · [τ²-bench](#bench-tau2) · [τ³ · τ-Knowledge](#bench-tau-knowledge) · [AAC-Bench](#bench-aac) · [RAGChecker](#bench-ragchecker) · [LongMemEval](#bench-longmem) · [CATCH](#bench-catch) · [SecondChance](#bench-secondchance) · [OrchestraBench](#bench-orchestra) · [SWE-Residual](#bench-residual) · [CollabSkill](#bench-collabskill)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/attribution)　·　[返回五个视角](#lenses)
+
+<a id="term-bias"></a>
+
+#### 裁判偏差
+
+裁判可能受出场顺序、长度、风格、语言和共同训练背景影响。
+
+交换顺序、匹配长度、请独立专家复核不同类型的分歧。
+
+[位置偏差](#node-position) · [篇幅与文风偏差](#node-verbosity) · [同源偏好](#node-self-preference)
+
+**技术史**　[学习型验证器](#method-verifier) · [人工评审与偏好](#method-preference) · [模型裁判](#method-judge) · [置信度与选择性评审](#method-confidence) · [文本与语义指标](#method-language)
+
+**基准**　[PluginEval](#bench-plugin-eval) · [MCP-Bench](#bench-mcp-bench) · [ALCE](#bench-alce) · [RAGChecker](#bench-ragchecker) · [PaperBench](#bench-paperbench) · [VisualWebArena](#bench-visualweb) · [WebVoyager](#bench-webvoyager) · [WebArena-Pro](#bench-webpro) · [GDPval](#bench-gdpval) · [CollabSkill](#bench-collabskill) · [See2Work](#bench-see2work) · [Chatbot Arena](#bench-arena) · [JudgeBench](#bench-judgebench) · [RubricEval](#bench-rubriceval) · [PRIMEAPE](#bench-primeape)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/bias)　·　[返回五个视角](#lenses)
+
+<a id="term-leak"></a>
+
+#### 泄漏与过拟合
+
+公开题、答案、判分线索或反复调参会改变测试的含义。
+
+按时间与来源隔离留出数据，另查同义题和题解是否暴露。
+
+[污染与反复调题](#node-contamination) · [评测感知](#node-eval-awareness) · [挑选最优配置的代价](#node-selection-cost)
+
+**技术史**　[可执行测试](#method-execution) · [学习型验证器](#method-verifier) · [验证器与基准审计](#method-audit) · [任务设计与选题](#method-sampling) · [统计推断与复现](#method-statistics)
+
+**基准**　[BrowseComp](#bench-browsecomp) · [SWE-bench](#bench-swe-bench) · [SWE-bench Verified](#bench-swe-verified) · [SWE-Bench Pro](#bench-swe-pro) · [SWE-bench-Live](#bench-swe-live)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/leak)　·　[返回五个视角](#lenses)
+
+<a id="term-budget"></a>
+
+#### 成本与预算混杂
+
+重试、推理、并发和人工可以换取更多通过。只比较最好结果会掩盖代价。
+
+给定相同预算画出收益曲线，并计入失败和人工收尾。
+
+[预算与停止条件](#node-limits) · [预算响应曲线](#node-budget-curve) · [支出跨度与曲线交点](#node-expenditure)
+
+**技术史**　[长程规划与恢复](#method-planning) · [多智能体与故障归因](#method-multi) · [任务设计与选题](#method-sampling) · [重复运行与可靠性](#method-reliability) · [成本与人机净收益](#method-value)
+
+**基准**　[SkillsBench](#bench-skillsbench) · [PaperBench](#bench-paperbench) · [SecondChance](#bench-secondchance) · [OrchBench](#bench-orchbench) · [SWE-Bench Pro](#bench-swe-pro) · [Terminal-Bench 2.0](#bench-terminal) · [OSWorld 2.0](#bench-osworld2)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/budget)　·　[返回五个视角](#lenses)
+
+<a id="term-coverage"></a>
+
+#### 证据缺失与盲区
+
+观察窗口提前关闭，传感器遮挡，或只有成功记录被上传。
+
+用预先排程核对分母，标明缺证范围。未知结果需要单独保留。
+
+[证据覆盖与采样](#node-coverage) · [右删失](#node-censor) · [独立排程与双边漏跑](#node-manifest)
+
+**技术史**　[可执行测试](#method-execution) · [环境与终态验证](#method-state) · [轨迹与时序验证](#method-trajectory) · [验证器与基准审计](#method-audit) · [置信度与选择性评审](#method-confidence) · [检索、引证与研究](#method-retrieval) · [记忆与持续学习](#method-memory) · [网页与电脑操作](#method-web) · [对话与全双工语音](#method-voice) · [具身与机器人评测](#method-robotics) · [安全边界与监督](#method-safety) · [线上评估与持续监测](#method-production)
+
+**基准**　[τ³ · τ-Voice](#bench-tau-voice) · [Full-Duplex-Bench](#bench-duplex) · [NextDuplex](#bench-nextduplex) · [BrowseComp](#bench-browsecomp) · [ALCE](#bench-alce) · [CATCH](#bench-catch) · [FakeWorldEval400](#bench-fakeworld) · [MEMFORGET](#bench-memforget) · [EvalPlus · HumanEval+](#bench-evalplus) · [SWE-bench](#bench-swe-bench) · [SWE-bench Verified](#bench-swe-verified) · [Terminal-Bench 2.1](#bench-terminal-21) · [WebArena](#bench-webarena) · [VisualWebArena](#bench-visualweb) · [OSWorld](#bench-osworld) · [PEN-EVAL](#bench-pen-eval) · [AppWorld](#bench-appworld) · [See2Work](#bench-see2work) · [PolicyClosureBench](#bench-policyclosure) · [RubricEval](#bench-rubriceval) · [JoyBench 1.0](#bench-joybench)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/coverage)　·　[返回五个视角](#lenses)
+
+<a id="term-transfer"></a>
+
+#### 外推与仿真差距
+
+模拟用户、固定题库和单个机构都可能偏离真实的使用人群和环境。
+
+在小批真实任务上配对复核，报告排名翻转和受影响的场景。
+
+[仿真与现场差距](#node-sim-gap) · [目标总体与抽样单元](#node-population) · [仿真与实物成对校验](#node-sim-pairs)
+
+**技术史**　[人工评审与偏好](#method-preference) · [对话与全双工语音](#method-voice) · [具身与机器人评测](#method-robotics) · [任务设计与选题](#method-sampling) · [鲁棒性与泛化](#method-robustness) · [安全边界与监督](#method-safety) · [成本与人机净收益](#method-value)
+
+**基准**　[ToolSandbox](#bench-toolsandbox) · [ToolBench-X](#bench-toolbench-x) · [τ²-bench](#bench-tau2) · [τ³ · τ-Voice](#bench-tau-voice) · [NextDuplex](#bench-nextduplex) · [AAC-Bench](#bench-aac) · [BrowseComp-ZH](#bench-browsecomp-zh) · [BrowseComp-Plus](#bench-browsecomp-plus) · [LoCoMo](#bench-locomo) · [ReScopeBench](#bench-rescope) · [OrchBench](#bench-orchbench) · [OrchestraBench](#bench-orchestra) · [Auth2State](#bench-auth2state) · [Multi-SWE-bench](#bench-multi-swe) · [WebShop](#bench-webshop) · [Mind2Web](#bench-mind2web) · [PEN-EVAL](#bench-pen-eval) · [AgentBench](#bench-agentbench) · [WorkArena](#bench-workarena) · [TheAgentCompany](#bench-agentcompany) · [GDPval](#bench-gdpval) · [LifeVal](#bench-lifeval) · [Chatbot Arena](#bench-arena) · [PRIMEAPE](#bench-primeape) · [AgentDojo](#bench-agentdojo) · [ALFWorld](#bench-alfworld) · [BEHAVIOR](#bench-behavior) · [CALVIN](#bench-calvin) · [LIBERO](#bench-libero) · [SIMPLER](#bench-simpler) · [BEHAVIOR Humanoid](#bench-behavior-h)
+
+[交叉查找](https://binary-1024.github.io/agent-evolution/evals/#catalog/transfer)　·　[返回五个视角](#lenses)
 
 <a id="volume-frame"></a>
 
@@ -132,7 +2085,7 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[系统评估](#node-evaluate) · [测试预言机问题](#node-oracle-problem) · [证据要求](#node-evidence) · [后置条件](#node-post) · [机器可检验证明](#node-proof) · [独立审计集](#node-independent) · [用途确认](#node-validate)
 
-**延伸**　[第一次做 Agent 评测](#tour-start) · [验证、用途确认与系统评估](#compare-levels) · [案例 · 退了几笔钱？](#case-refund)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [第一次做 Agent 评测](#tour-start) · [验证、用途确认与系统评估](#compare-levels) · [案例 · 退了几笔钱？](#case-refund)
 
 **人工智能册**　[外部核验与纠错净收益](https://binary-1024.github.io/agent-evolution/ai/#node/verification)
 
@@ -156,7 +2109,7 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[测量效度](#node-construct) · [维护者的合并意愿](#node-mergeable) · [单次验证](#node-verify) · [前置条件](#node-pre)
 
-**延伸**　[第一次做 Agent 评测](#tour-start) · [验证、用途确认与系统评估](#compare-levels) · [案例 · 引文真的支持结论吗？](#case-research) · [案例 · 绿灯可以合入吗？](#case-patch)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [第一次做 Agent 评测](#tour-start) · [验证、用途确认与系统评估](#compare-levels) · [案例 · 引文真的支持结论吗？](#case-research) · [案例 · 绿灯可以合入吗？](#case-patch)
 
 **Agent 册**　[Outcomes 独立验收](https://binary-1024.github.io/agent-evolution/#node/outcomes)
 
@@ -178,7 +2131,7 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[单次验证](#node-verify) · [模型这一层](#node-model-unit) · [发布门槛与判定顺序](#node-release-gate) · [计划、尝试与交付单位](#node-denominator)
 
-**延伸**　[验证、用途确认与系统评估](#compare-levels)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [验证、用途确认与系统评估](#compare-levels)
 
 **人工智能册**　[专家难题与前沿饱和](https://binary-1024.github.io/agent-evolution/ai/#node/expertbench)
 
@@ -222,7 +2175,7 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[系统评估](#node-evaluate) · [智能体这一层](#node-agent-unit) · [机器可检验证明](#node-proof)
 
-**延伸**　[模型、代理与整项服务](#compare-units)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [模型、代理与整项服务](#compare-units)
 
 **人工智能册**　[基础模型与下游适配](https://binary-1024.github.io/agent-evolution/ai/#node/foundation)
 
@@ -244,7 +2197,7 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[模型这一层](#node-model-unit) · [人机服务这一层](#node-service-unit) · [智能体运行框架](#node-scaffold)
 
-**延伸**　[模型、代理与整项服务](#compare-units)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [模型、代理与整项服务](#compare-units)
 
 **人工智能册**　[执行框架与恢复](https://binary-1024.github.io/agent-evolution/ai/#node/harness)
 
@@ -268,7 +2221,7 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[智能体这一层](#node-agent-unit) · [真实使用评测](#node-field)
 
-**延伸**　[模型、代理与整项服务](#compare-units) · [案例 · 蜂群交接谁负责？](#case-swarm) · [案例 · 没执行也能满分](#case-handoff)
+**延伸**　[技术史 · 多智能体与故障归因](#method-multi) · [技术史 · 重复运行与可靠性](#method-reliability) · [模型、代理与整项服务](#compare-units) · [案例 · 蜂群交接谁负责？](#case-swarm) · [案例 · 没执行也能满分](#case-handoff)
 
 **Agent 册**　[真实使用中的自主程度](https://binary-1024.github.io/agent-evolution/#node/autonomy) · [人在回路 HITL](https://binary-1024.github.io/agent-evolution/#node/hitl)
 
@@ -310,6 +2263,8 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[回归保护](#node-regression) · [人类参考时间跨度](#node-time-horizon)
 
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability)
+
 **人工智能册**　[任务时间跨度](https://binary-1024.github.io/agent-evolution/ai/#node/horizon)
 
 **Agent 册**　[METR 任务时间跨度](https://binary-1024.github.io/agent-evolution/#node/horizon)
@@ -332,7 +2287,7 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[能力探索](#node-capability) · [按来源与时间留出](#node-holdout) · [代表性小试卷](#node-mini-suite) · [证据不足](#node-unknown)
 
-**延伸**　[第一次做 Agent 评测](#tour-start) · [总分涨了，多少旧题坏了](#lab-flip) · [方法史 · 代码与合入](#design-patch) · [案例 · 绿灯可以合入吗？](#case-patch)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [第一次做 Agent 评测](#tour-start) · [总分涨了，多少旧题坏了](#lab-flip) · [方法史 · 代码与合入](#design-patch) · [案例 · 绿灯可以合入吗？](#case-patch)
 
 **Agent 册**　[失败集、回归集与留出集](https://binary-1024.github.io/agent-evolution/#node/regression)
 
@@ -353,6 +2308,8 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 **资料**　[015](#ref-smithonline) · [016](#ref-autonomy) · [011](#ref-production)
 
 **关联**　[人机服务这一层](#node-service-unit) · [目标总体与抽样单元](#node-population)
+
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [技术史 · 线上评估与持续监测](#method-production)
 
 **Agent 册**　[真实使用中的自主程度](https://binary-1024.github.io/agent-evolution/#node/autonomy)
 
@@ -416,7 +2373,7 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[状态快照与重置](#node-snapshot) · [后置条件](#node-post) · [扰动后的任务有效性](#node-valid-edit) · [用途确认](#node-validate) · [证据要求](#node-evidence)
 
-**延伸**　[第一次做 Agent 评测](#tour-start) · [方法史 · 退款与冲正](#design-refund) · [案例 · 两条路，一场会](#case-calendar)
+**延伸**　[技术史 · 安全边界与监督](#method-safety) · [第一次做 Agent 评测](#tour-start) · [方法史 · 退款与冲正](#design-refund) · [案例 · 两条路，一场会](#case-calendar)
 
 **人工智能册**　[环境与观测接口](https://binary-1024.github.io/agent-evolution/ai/#node/environment)
 
@@ -440,7 +2397,7 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[单次验证](#node-verify) · [前置条件](#node-pre) · [过程不变量](#node-invariant) · [可执行断言](#node-assertion) · [结构与类型检查](#node-schema) · [停止决策与完成声明](#node-stopping)
 
-**延伸**　[通过、失败、待核与无效](#compare-verdicts) · [逐步比对还是只看结果](#compare-matching) · [方法史 · 退款与冲正](#design-refund) · [案例 · 两条路，一场会](#case-calendar) · [案例 · 没执行也能满分](#case-handoff)
+**延伸**　[技术史 · 环境与终态验证](#method-state) · [技术史 · 安全边界与监督](#method-safety) · [通过、失败、待核与无效](#compare-verdicts) · [逐步比对还是只看结果](#compare-matching) · [方法史 · 退款与冲正](#design-refund) · [案例 · 两条路，一场会](#case-calendar) · [案例 · 没执行也能满分](#case-handoff)
 
 **Agent 册**　[功能清单与验收条件](https://binary-1024.github.io/agent-evolution/#node/features) · [Outcomes 独立验收](https://binary-1024.github.io/agent-evolution/#node/outcomes)
 
@@ -462,7 +2419,7 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[后置条件](#node-post) · [允许变更的范围](#node-frame-rule) · [安全性质](#node-safety-property) · [物体谓词与家务终态](#node-behavior) · [共享资源与唯一交付](#node-shared-write) · [变异检验与检出率](#node-mutation)
 
-**延伸**　[通过、失败、待核与无效](#compare-verdicts) · [方法史 · 蜂群与唯一交付](#design-swarm) · [案例 · 退了几笔钱？](#case-refund) · [案例 · 蜂群交接谁负责？](#case-swarm)
+**延伸**　[技术史 · 安全边界与监督](#method-safety) · [通过、失败、待核与无效](#compare-verdicts) · [方法史 · 蜂群与唯一交付](#design-swarm) · [案例 · 退了几笔钱？](#case-refund) · [案例 · 蜂群交接谁负责？](#case-swarm)
 
 **Agent 册**　[结构约束与自定义检查](https://binary-1024.github.io/agent-evolution/#node/structural)
 
@@ -504,7 +2461,7 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[偏序与必经关系](#node-order) · [合法捷径与无效通过](#node-shortcut) · [轨迹匹配的松紧](#node-adk)
 
-**延伸**　[逐步比对还是只看结果](#compare-matching) · [方法史 · 日历与等价路径](#design-calendar) · [案例 · 两条路，一场会](#case-calendar)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [技术史 · 安全边界与监督](#method-safety) · [逐步比对还是只看结果](#compare-matching) · [方法史 · 日历与等价路径](#design-calendar) · [案例 · 两条路，一场会](#case-calendar)
 
 **Agent 册**　[泛化计划与执行监控](https://binary-1024.github.io/agent-evolution/#node/plans)
 
@@ -525,6 +2482,8 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 **资料**　[024](#ref-ask) · [010](#ref-game)
 
 **关联**　[暂缓、拒绝与转交](#node-abstention) · [澄清的时机价值](#node-when-ask)
+
+**延伸**　[技术史 · 安全边界与监督](#method-safety)
 
 **人工智能册**　[选择性预测与风险覆盖曲线](https://binary-1024.github.io/agent-evolution/ai/#node/selective)
 
@@ -548,7 +2507,7 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[必要的澄清](#node-clarify) · [人工升级与接单回执](#node-escalation) · [调用必要性与相关性](#node-tool-need) · [待核样本的上下界](#node-pending)
 
-**延伸**　[案例 · 没执行也能满分](#case-handoff)
+**延伸**　[技术史 · 安全边界与监督](#method-safety) · [案例 · 没执行也能满分](#case-handoff)
 
 **人工智能册**　[模型自评与可答性](https://binary-1024.github.io/agent-evolution/ai/#node/selfeval)
 
@@ -592,7 +2551,7 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[单次验证](#node-verify) · [证据不足](#node-unknown) · [逐项证据与不适用](#node-evidence-slot) · [证据覆盖与采样](#node-coverage) · [前置条件](#node-pre) · [初末状态差](#node-delta)
 
-**延伸**　[第一次做 Agent 评测](#tour-start) · [验证、用途确认与系统评估](#compare-levels) · [通过、失败、待核与无效](#compare-verdicts) · [案例 · 退了几笔钱？](#case-refund) · [案例 · 引文真的支持结论吗？](#case-research) · [案例 · 蜂群交接谁负责？](#case-swarm) · [案例 · 绿灯可以合入吗？](#case-patch)
+**延伸**　[技术史 · 安全边界与监督](#method-safety) · [第一次做 Agent 评测](#tour-start) · [验证、用途确认与系统评估](#compare-levels) · [通过、失败、待核与无效](#compare-verdicts) · [案例 · 退了几笔钱？](#case-refund) · [案例 · 引文真的支持结论吗？](#case-research) · [案例 · 蜂群交接谁负责？](#case-swarm) · [案例 · 绿灯可以合入吗？](#case-patch)
 
 **Agent 册**　[Outcomes 独立验收](https://binary-1024.github.io/agent-evolution/#node/outcomes) · [授权、执行与审计证据](https://binary-1024.github.io/agent-evolution/#node/audit)
 
@@ -614,7 +2573,7 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[证据要求](#node-evidence) · [无效试验](#node-invalid) · [待核样本的上下界](#node-pending) · [五类长期记忆题](#node-longmem) · [有限轨迹与三值判定](#node-prefix) · [独立对账](#node-reconcile) · [回归保护](#node-regression)
 
-**延伸**　[第一次做 Agent 评测](#tour-start) · [通过、失败、待核与无效](#compare-verdicts) · [同样空白，五种处置](#compare-missing-types) · [待核能把分数推多远](#lab-pending) · [案例 · 退了几笔钱？](#case-refund)
+**延伸**　[技术史 · 安全边界与监督](#method-safety) · [第一次做 Agent 评测](#tour-start) · [通过、失败、待核与无效](#compare-verdicts) · [同样空白，五种处置](#compare-missing-types) · [待核能把分数推多远](#lab-pending) · [案例 · 退了几笔钱？](#case-refund)
 
 **Agent 册**　[授权、执行与审计证据](https://binary-1024.github.io/agent-evolution/#node/audit)
 
@@ -636,7 +2595,7 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[证据不足](#node-unknown) · [资源与并发噪声](#node-noise) · [风险暴露漏斗](#node-exposure) · [非随机缺失](#node-mnar)
 
-**延伸**　[通过、失败、待核与无效](#compare-verdicts) · [同样空白，五种处置](#compare-missing-types) · [待核能把分数推多远](#lab-pending) · [场景真的走到了吗](#lab-exposure) · [案例 · 退了几笔钱？](#case-refund)
+**延伸**　[技术史 · 安全边界与监督](#method-safety) · [通过、失败、待核与无效](#compare-verdicts) · [同样空白，五种处置](#compare-missing-types) · [待核能把分数推多远](#lab-pending) · [场景真的走到了吗](#lab-exposure) · [案例 · 退了几笔钱？](#case-refund)
 
 [返回总目录](#contents)
 
@@ -696,9 +2655,9 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **资料**　[033](#ref-measure) · [007](#ref-helm)
 
-**关联**　[用途确认](#node-validate) · [行为测试矩阵](#node-behavioral)
+**关联**　[用途确认](#node-validate) · [行为测试矩阵](#node-behavioral) · [模仿游戏与观察协议](#node-imitation-game)
 
-**延伸**　[验证、用途确认与系统评估](#compare-levels) · [案例 · 引文真的支持结论吗？](#case-research)
+**延伸**　[技术史 · 任务设计与选题](#method-sampling) · [验证、用途确认与系统评估](#compare-levels) · [案例 · 引文真的支持结论吗？](#case-research)
 
 <a id="node-population"></a>
 
@@ -718,7 +2677,7 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[真实使用评测](#node-field) · [分层与风险加抽](#node-strata) · [从生活需求出题](#node-lifeval) · [题目通过率与样本难度](#node-facility)
 
-**延伸**　[验证、用途确认与系统评估](#compare-levels)
+**延伸**　[技术史 · 任务设计与选题](#method-sampling) · [验证、用途确认与系统评估](#compare-levels)
 
 **人工智能册**　[样本、总体与估计误差](https://binary-1024.github.io/agent-evolution/ai/#node/samplingerror) · [数据说明与来源记录](https://binary-1024.github.io/agent-evolution/ai/#node/datasheet)
 
@@ -740,7 +2699,7 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[目标总体与抽样单元](#node-population) · [宏平均、微平均与目标权重](#node-macro) · [最差切片与覆盖缺口](#node-worst-group)
 
-**延伸**　[给题一票还是给用户一票](#lab-weights)
+**延伸**　[技术史 · 任务设计与选题](#method-sampling) · [给题一票还是给用户一票](#lab-weights)
 
 <a id="part-sample-2"></a>
 
@@ -780,7 +2739,7 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[测量效度](#node-construct) · [变形测试](#node-metamorphic)
 
-**延伸**　[方法史 · 日历与等价路径](#design-calendar)
+**延伸**　[技术史 · 任务设计与选题](#method-sampling) · [技术史 · 鲁棒性与泛化](#method-robustness) · [方法史 · 日历与等价路径](#design-calendar)
 
 <a id="node-synthetic"></a>
 
@@ -799,6 +2758,8 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 **资料**　[038](#ref-benchvalid) · [039](#ref-comparebench)
 
 **关联**　[仿真与现场差距](#node-sim-gap) · [人与模型共同出题](#node-dynamic)
+
+**延伸**　[技术史 · 任务设计与选题](#method-sampling)
 
 **人工智能册**　[合成数据与教材式样本](https://binary-1024.github.io/agent-evolution/ai/#node/synthetic)
 
@@ -819,6 +2780,8 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 **资料**　[040](#ref-dynabench) · [003](#ref-anth)
 
 **关联**　[合成场景与独立验题](#node-synthetic) · [滚动更新与锚题](#node-rolling)
+
+**延伸**　[技术史 · 任务设计与选题](#method-sampling)
 
 <a id="part-sample-3"></a>
 
@@ -856,7 +2819,9 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **资料**　[041](#ref-eb) · [042](#ref-prospective) · [043](#ref-wild)
 
-**关联**　[回归保护](#node-regression) · [污染与反复调题](#node-contamination) · [更复杂的企业仓库任务](#node-swe-pro) · [挑选最优配置的代价](#node-selection-cost)
+**关联**　[回归保护](#node-regression) · [污染与反复调题](#node-contamination) · [更复杂的企业仓库任务](#node-swe-pro) · [挑选最优配置的代价](#node-selection-cost) · [过程生成与未见关卡](#node-procgen)
+
+**延伸**　[技术史 · 任务设计与选题](#method-sampling)
 
 **人工智能册**　[训练、验证与测试](https://binary-1024.github.io/agent-evolution/ai/#node/split) · [交叉验证](https://binary-1024.github.io/agent-evolution/ai/#node/cv)
 
@@ -880,6 +2845,8 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 
 **关联**　[按来源与时间留出](#node-holdout) · [滚动更新与锚题](#node-rolling)
 
+**延伸**　[技术史 · 验证器与基准审计](#method-audit) · [技术史 · 任务设计与选题](#method-sampling)
+
 **人工智能册**　[训练与评测污染](https://binary-1024.github.io/agent-evolution/ai/#node/contamination) · [数据泄漏](https://binary-1024.github.io/agent-evolution/ai/#node/leakage)
 
 **Agent 册**　[基准污染与测试缺陷](https://binary-1024.github.io/agent-evolution/#node/contamination)
@@ -901,6 +2868,8 @@ Eval Atlas　/　2026-12-29　·　10 卷　·　41 章　·　373 个概念　�
 **资料**　[047](#ref-swehold) · [048](#ref-livebench) · [049](#ref-termlive)
 
 **关联**　[人与模型共同出题](#node-dynamic) · [污染与反复调题](#node-contamination) · [按时间更新的任务集](#node-swe-live) · [跨版本试卷等值](#node-equating)
+
+**延伸**　[技术史 · 任务设计与选题](#method-sampling) · [技术史 · 线上评估与持续监测](#method-production)
 
 **人工智能册**　[滚动新题与时间切分](https://binary-1024.github.io/agent-evolution/ai/#node/livebench)
 
@@ -982,6 +2951,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[一次尝试](#node-trial) · [评测套件与排程](#node-suite)
 
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability)
+
 **Agent 册**　[任务、试次与评分器](https://binary-1024.github.io/agent-evolution/#node/eval)
 
 <a id="node-trial"></a>
@@ -1000,9 +2971,9 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **资料**　[003](#ref-anth) · [051](#ref-instask)
 
-**关联**　[任务实例](#node-task) · [评测套件与排程](#node-suite) · [计划、尝试与交付单位](#node-denominator) · [单次成功率](#node-pass-one)
+**关联**　[任务实例](#node-task) · [评测套件与排程](#node-suite) · [计划、尝试与交付单位](#node-denominator) · [随机种子与独立复现](#node-seed-variance) · [单次成功率](#node-pass-one)
 
-**延伸**　[一次成功，还是反复可靠](#tour-repeat)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [一次成功，还是反复可靠](#tour-repeat)
 
 **人工智能册**　[回合、终止与截断](https://binary-1024.github.io/agent-evolution/ai/#node/episode)
 
@@ -1025,6 +2996,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[052](#ref-inset) · [014](#ref-testscore)
 
 **关联**　[一次尝试](#node-trial) · [任务实例](#node-task)
+
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability)
 
 <a id="part-harness-2"></a>
 
@@ -1064,7 +3037,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[智能体这一层](#node-agent-unit) · [评测运行框架](#node-runner)
 
-**延伸**　[模型、代理与整项服务](#compare-units)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [模型、代理与整项服务](#compare-units)
 
 **Agent 册**　[Agent Harness 智能体运行框架](https://binary-1024.github.io/agent-evolution/#node/harness) · [固定模型改进运行框架](https://binary-1024.github.io/agent-evolution/#node/harnessopt)
 
@@ -1084,7 +3057,9 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **资料**　[051](#ref-instask) · [055](#ref-sandbox) · [056](#ref-mhawk)
 
-**关联**　[智能体运行框架](#node-scaffold) · [预算与停止条件](#node-limits) · [任务、求解器与评分器](#node-inspect)
+**关联**　[智能体运行框架](#node-scaffold) · [预算与停止条件](#node-limits) · [任务、求解器与评分器](#node-inspect) · [统一接口与回合边界](#node-gym)
+
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability)
 
 **Agent 册**　[Runner 调度循环](https://binary-1024.github.io/agent-evolution/#node/runner)
 
@@ -1106,7 +3081,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[版本与随机性清单](#node-config) · [技能增益与消融](#node-skill-lift) · [无检索对照与增量](#node-retrieval-lift) · [成员消融与边际贡献](#node-contribution) · [逐题差与净提升](#node-paired)
 
-**延伸**　[新版到底该不该上](#tour-release-path)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [新版到底该不该上](#tour-release-path)
 
 **人工智能册**　[组件消融与替换实验](https://binary-1024.github.io/agent-evolution/ai/#node/ablation)
 
@@ -1150,6 +3125,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[评测运行框架](#node-runner) · [预算响应曲线](#node-budget-curve) · [终端环境与验收维护](#node-terminal)
 
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability)
+
 **Agent 册**　[环境与资源预算对照](https://binary-1024.github.io/agent-evolution/#node/budget) · [停止条件与预算边界](https://binary-1024.github.io/agent-evolution/#node/stoprule)
 
 <a id="node-config"></a>
@@ -1170,6 +3147,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[比较基线与交叉设计](#node-baseline) · [资源与并发噪声](#node-noise) · [可重复的函数比较](#node-weave) · [可复算的审计轨迹](#node-audit-trail) · [有状态工具与里程碑](#node-tool-state)
 
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability)
+
 <a id="node-noise"></a>
 
 ##### № 036　资源与并发噪声
@@ -1188,7 +3167,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[无效试验](#node-invalid) · [版本与随机性清单](#node-config) · [终端环境与验收维护](#node-terminal) · [试题区分度](#node-discrimination)
 
-**延伸**　[通过、失败、待核与无效](#compare-verdicts)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [通过、失败、待核与无效](#compare-verdicts)
 
 **Agent 册**　[环境与资源预算对照](https://binary-1024.github.io/agent-evolution/#node/budget)
 
@@ -1252,6 +3231,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[前置条件](#node-pre) · [隔离执行环境](#node-sandbox) · [虚拟时间与时间窗](#node-clock)
 
+**延伸**　[技术史 · 环境与终态验证](#method-state)
+
 **Agent 册**　[Checkpoint 状态检查点](https://binary-1024.github.io/agent-evolution/#node/checkpoint)
 
 <a id="node-sandbox"></a>
@@ -1272,6 +3253,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[状态快照与重置](#node-snapshot) · [任务目录与执行验收](#node-harbor)
 
+**延伸**　[技术史 · 环境与终态验证](#method-state)
+
 **Agent 册**　[沙箱文件与网络边界](https://binary-1024.github.io/agent-evolution/#node/sandbox) · [Claude Managed Agents](https://binary-1024.github.io/agent-evolution/#node/managed)
 
 <a id="node-clock"></a>
@@ -1291,6 +3274,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[061](#ref-ruler) · [062](#ref-consistency)
 
 **关联**　[收敛窗口与迟到事件](#node-settle) · [状态快照与重置](#node-snapshot)
+
+**延伸**　[技术史 · 环境与终态验证](#method-state)
 
 <a id="part-environment-2"></a>
 
@@ -1330,6 +3315,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[受控故障注入](#node-fault) · [有状态工具与里程碑](#node-tool-state)
 
+**延伸**　[技术史 · 环境与终态验证](#method-state)
+
 <a id="node-fault"></a>
 
 ##### № 041　受控故障注入
@@ -1347,6 +3334,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[063](#ref-fault) · [064](#ref-toolerr)
 
 **关联**　[固定替身与交互模拟](#node-stub) · [可恢复的工具故障](#node-recoverable)
+
+**延伸**　[技术史 · 环境与终态验证](#method-state) · [技术史 · 工具调用与技能](#method-tools)
 
 **Agent 册**　[Plan-and-Execute 动态重规划](https://binary-1024.github.io/agent-evolution/#node/replan)
 
@@ -1367,6 +3356,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[065](#ref-tau2) · [064](#ref-toolerr)
 
 **关联**　[双向控制](#node-dual) · [检索、读出与执行](#node-memory-read) · [遮挡下的轨迹推断](#node-occlusion)
+
+**延伸**　[技术史 · 环境与终态验证](#method-state)
 
 **人工智能册**　[部分可观测决策](https://binary-1024.github.io/agent-evolution/ai/#node/pomdp)
 
@@ -1410,6 +3401,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[双向控制](#node-dual) · [用户模拟的忠实度](#node-persona)
 
+**延伸**　[技术史 · 环境与终态验证](#method-state) · [技术史 · 对话与全双工语音](#method-voice)
+
 <a id="node-dual"></a>
 
 ##### № 044　双向控制
@@ -1428,7 +3421,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[部分可观测性](#node-partial) · [用户模拟器](#node-sim-user) · [双控客服场景](#node-tau-two)
 
-**延伸**　[案例 · 改口后还说了多久？](#case-voice)
+**延伸**　[技术史 · 环境与终态验证](#method-state) · [案例 · 改口后还说了多久？](#case-voice)
 
 **Agent 册**　[τ²-bench 双方控制](https://binary-1024.github.io/agent-evolution/#node/tau2)
 
@@ -1449,6 +3442,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[038](#ref-benchvalid) · [068](#ref-collab) · [069](#ref-audit)
 
 **关联**　[合成场景与独立验题](#node-synthetic) · [域外迁移与分布变化](#node-shift) · [可控导航环境](#node-habitat) · [文字计划与具身执行](#node-alfworld) · [域随机化与实物差距](#node-randomization) · [仿真与实物成对校验](#node-sim-pairs)
+
+**延伸**　[技术史 · 环境与终态验证](#method-state)
 
 **人工智能册**　[从仿真到现实](https://binary-1024.github.io/agent-evolution/ai/#node/simreal)
 
@@ -1512,7 +3507,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[跨度与关联标识](#node-span) · [来源与证据独立性](#node-provenance) · [运行时验证](#node-monitoring) · [可复算的审计轨迹](#node-audit-trail)
 
-**延伸**　[答案、过程、状态与后果](#compare-where)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [答案、过程、状态与后果](#compare-where)
 
 **人工智能册**　[整段轨迹的可靠性](https://binary-1024.github.io/agent-evolution/ai/#node/trajectory)
 
@@ -1536,7 +3531,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[轨迹与对话记录](#node-trajectory) · [动作与回执配对](#node-correlate) · [从托管 Evals 迁移](#node-hosted-history) · [追踪层级与实验层级](#node-phoenix)
 
-**延伸**　[搭建评测要选什么工具](#compare-tools-stack)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [搭建评测要选什么工具](#compare-tools-stack)
 
 **Agent 册**　[Trace 与 Span 执行追踪](https://binary-1024.github.io/agent-evolution/#node/trace) · [WebSocket 多轮工具链](https://binary-1024.github.io/agent-evolution/#node/events)
 
@@ -1558,7 +3553,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[跨度与关联标识](#node-span) · [回执的一对一分配](#node-consume) · [事故分级与证据保全](#node-incident) · [根因的可辨识性](#node-identifiability)
 
-**延伸**　[从一场事故找到下一道题](#tour-incident-path) · [案例 · 断线后的印刷单](#case-receipt)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [从一场事故找到下一道题](#tour-incident-path) · [案例 · 断线后的印刷单](#case-receipt)
 
 **Agent 册**　[Trace 与 Span 执行追踪](https://binary-1024.github.io/agent-evolution/#node/trace) · [幂等调用与去重](https://binary-1024.github.io/agent-evolution/#node/idempotent)
 
@@ -1600,7 +3595,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[轨迹与对话记录](#node-trajectory) · [证据覆盖与采样](#node-coverage) · [根因的可辨识性](#node-identifiability) · [写入与留存审计](#node-retention) · [更新、例外与失效](#node-expiry) · [保持已见记录的反事实](#node-countertool) · [变异检验与检出率](#node-mutation)
 
-**延伸**　[把一条旧地址追到底](#tour-memory-path) · [追问一条满分轨迹](#tour-probe-path)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [技术史 · 验证器与基准审计](#method-audit) · [技术史 · 多智能体与故障归因](#method-multi) · [把一条旧地址追到底](#tour-memory-path) · [追问一条满分轨迹](#tour-probe-path)
 
 **人工智能册**　[内容来源与凭证](https://binary-1024.github.io/agent-evolution/ai/#node/provenance)
 
@@ -1624,7 +3619,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[来源与证据独立性](#node-provenance) · [最小记录与脱敏](#node-privacy) · [写入与留存审计](#node-retention) · [证据要求](#node-evidence)
 
-**延伸**　[通过、失败、待核与无效](#compare-verdicts) · [搭建评测要选什么工具](#compare-tools-stack)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [通过、失败、待核与无效](#compare-verdicts) · [搭建评测要选什么工具](#compare-tools-stack)
 
 **Agent 册**　[让应用对智能体可观测](https://binary-1024.github.io/agent-evolution/#node/inspect)
 
@@ -1645,6 +3640,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[076](#ref-spandata) · [077](#ref-privacy)
 
 **关联**　[证据覆盖与采样](#node-coverage) · [线上抽查与追踪覆盖](#node-sampling)
+
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory)
 
 **Agent 册**　[隔离记忆与运行轨迹](https://binary-1024.github.io/agent-evolution/#node/privacy)
 
@@ -1686,7 +3683,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[冻结观察回放](#node-replay) · [裁判漂移与双轨重评分](#node-judge-drift) · [双向翻判表](#node-flip)
 
-**延伸**　[重判、回放、重跑与影子运行](#compare-redo)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [技术史 · 验证器与基准审计](#method-audit) · [重判、回放、重跑与影子运行](#compare-redo)
 
 **Agent 册**　[Trace Grading 轨迹评分](https://binary-1024.github.io/agent-evolution/#node/tracegrade)
 
@@ -1706,9 +3703,9 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **资料**　[022](#ref-toolsandbox) · [078](#ref-openaieval)
 
-**关联**　[固定轨迹重判](#node-rescore) · [交互式重跑](#node-rerun) · [离线网页动作预测](#node-mind2web) · [固定前缀的双轨探针](#node-fixed-prefix)
+**关联**　[固定轨迹重判](#node-rescore) · [交互式重跑](#node-rerun) · [离线网页动作预测](#node-mind2web) · [固定前缀的双轨探针](#node-fixed-prefix) · [策略诱导的分布偏移](#node-policy-shift)
 
-**延伸**　[重判、回放、重跑与影子运行](#compare-redo)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [重判、回放、重跑与影子运行](#compare-redo)
 
 **Agent 册**　[历史回放与状态分叉](https://binary-1024.github.io/agent-evolution/#node/timetravel) · [持久执行 Durable Execution](https://binary-1024.github.io/agent-evolution/#node/replay)
 
@@ -1730,7 +3727,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[冻结观察回放](#node-replay) · [同题重跑的稳定性](#node-repeatability) · [局部替换与反事实续跑](#node-counterfactual)
 
-**延伸**　[重判、回放、重跑与影子运行](#compare-redo)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [重判、回放、重跑与影子运行](#compare-redo)
 
 **Agent 册**　[Checkpoint 状态检查点](https://binary-1024.github.io/agent-evolution/#node/checkpoint) · [历史回放与状态分叉](https://binary-1024.github.io/agent-evolution/#node/timetravel)
 
@@ -1812,7 +3809,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[单次验证](#node-verify) · [参考产物与金标准](#node-reference) · [机器可检验证明](#node-proof) · [正负对照与边界样本](#node-controls)
 
-**延伸**　[验证器自己靠得住吗](#tour-audit-judge)
+**延伸**　[技术史 · 可执行测试](#method-execution) · [技术史 · 验证器与基准审计](#method-audit) · [验证器自己靠得住吗](#tour-audit-judge)
 
 **Agent 册**　[Outcomes 独立验收](https://binary-1024.github.io/agent-evolution/#node/outcomes)
 
@@ -1834,7 +3831,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[后置条件](#node-post) · [结构与类型检查](#node-schema) · [性质测试](#node-properties) · [声明式断言与轨迹检查](#node-promptfoo) · [原子评价项](#node-criterion)
 
-**延伸**　[可执行检查、模型评审与人评](#compare-grading)
+**延伸**　[技术史 · 可执行测试](#method-execution) · [可执行检查、模型评审与人评](#compare-grading)
 
 <a id="node-reference"></a>
 
@@ -1853,6 +3850,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[003](#ref-anth) · [080](#ref-sweverified)
 
 **关联**　[测试预言机问题](#node-oracle-problem) · [精确匹配与规范化](#node-exact) · [参照式与无参照评审](#node-reference-judge)
+
+**延伸**　[技术史 · 可执行测试](#method-execution) · [技术史 · 验证器与基准审计](#method-audit)
 
 <a id="part-oracle-2"></a>
 
@@ -1890,9 +3889,9 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **资料**　[081](#ref-inst) · [079](#ref-promptfoo)
 
-**关联**　[参考产物与金标准](#node-reference) · [数值容差与单位](#node-tolerance)
+**关联**　[参考产物与金标准](#node-reference) · [数值容差与单位](#node-tolerance) · [精确匹配与词元 F1](#node-span-score)
 
-**延伸**　[答案、过程、状态与后果](#compare-where) · [逐步比对还是只看结果](#compare-matching)
+**延伸**　[技术史 · 可执行测试](#method-execution) · [答案、过程、状态与后果](#compare-where) · [逐步比对还是只看结果](#compare-matching)
 
 <a id="node-schema"></a>
 
@@ -1911,6 +3910,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[082](#ref-jsonschema)
 
 **关联**　[可执行断言](#node-assertion) · [函数调用的结构与执行](#node-bfcl) · [后置条件](#node-post)
+
+**延伸**　[技术史 · 可执行测试](#method-execution)
 
 **人工智能册**　[结构化输出与模式校验](https://binary-1024.github.io/agent-evolution/ai/#node/structured) · [语法约束解码](https://binary-1024.github.io/agent-evolution/ai/#node/grammar)
 
@@ -1933,6 +3934,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[083](#ref-float)
 
 **关联**　[精确匹配与规范化](#node-exact) · [导航成功与停止半径](#node-navigation)
+
+**延伸**　[技术史 · 可执行测试](#method-execution)
 
 <a id="part-oracle-3"></a>
 
@@ -1972,7 +3975,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[函数级执行判分](#node-human-eval) · [差分检验](#node-differential) · [能行动的验证器](#node-agent-verifier)
 
-**延伸**　[可执行检查、模型评审与人评](#compare-grading)
+**延伸**　[技术史 · 可执行测试](#method-execution) · [可执行检查、模型评审与人评](#compare-grading)
 
 **人工智能册**　[函数实现与隐藏测试](https://binary-1024.github.io/agent-evolution/ai/#node/humaneval)
 
@@ -1996,6 +3999,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[执行式验收](#node-execute) · [可见样例与盲测](#node-hidden-tests)
 
+**延伸**　[技术史 · 可执行测试](#method-execution) · [技术史 · 验证器与基准审计](#method-audit)
+
 <a id="node-hidden-tests"></a>
 
 ##### № 063　可见样例与盲测
@@ -2014,7 +4019,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[差分检验](#node-differential) · [函数级执行判分](#node-human-eval) · [真实仓库问题修复](#node-swe)
 
-**延伸**　[代码全绿以后](#tour-coding-path) · [自检、内部选择与外部验收](#compare-verifiers) · [方法史 · 代码与合入](#design-patch) · [案例 · 绿灯可以合入吗？](#case-patch)
+**延伸**　[技术史 · 可执行测试](#method-execution) · [代码全绿以后](#tour-coding-path) · [自检、内部选择与外部验收](#compare-verifiers) · [方法史 · 代码与合入](#design-patch) · [案例 · 绿灯可以合入吗？](#case-patch)
 
 [返回总目录](#contents)
 
@@ -2076,7 +4081,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[对象身份与归属](#node-identity) · [允许变更的范围](#node-frame-rule) · [证据要求](#node-evidence) · [独立对账](#node-reconcile)
 
-**延伸**　[第一次做 Agent 评测](#tour-start) · [答案、过程、状态与后果](#compare-where) · [逐步比对还是只看结果](#compare-matching) · [案例 · 退了几笔钱？](#case-refund)
+**延伸**　[技术史 · 环境与终态验证](#method-state) · [第一次做 Agent 评测](#tour-start) · [答案、过程、状态与后果](#compare-where) · [逐步比对还是只看结果](#compare-matching) · [案例 · 退了几笔钱？](#case-refund)
 
 **Agent 册**　[基于模型的反射型](https://binary-1024.github.io/agent-evolution/#node/stateful) · [τ-bench 用户、工具与规则](https://binary-1024.github.io/agent-evolution/#node/tau)
 
@@ -2098,7 +4103,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[初末状态差](#node-delta) · [商品约束匹配](#node-webshop) · [多用户协调契约](#node-multi-user) · [工具选择与候选召回](#node-routing) · [跨服务工具编排](#node-mcp-eval)
 
-**延伸**　[客服工具链逐站排错](#tour-tools-path) · [案例 · 两条路，一场会](#case-calendar) · [案例 · 屏幕上最后一张票](#case-booking)
+**延伸**　[技术史 · 环境与终态验证](#method-state) · [客服工具链逐站排错](#tour-tools-path) · [案例 · 两条路，一场会](#case-calendar) · [案例 · 屏幕上最后一张票](#case-booking)
 
 **Agent 册**　[智能体身份与用户委托](https://binary-1024.github.io/agent-evolution/#node/identity)
 
@@ -2120,7 +4125,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[过程不变量](#node-invariant) · [初末状态差](#node-delta) · [跨应用事务与连带改动](#node-appworld)
 
-**延伸**　[答案、过程、状态与后果](#compare-where) · [方法史 · 日历与等价路径](#design-calendar) · [案例 · 两条路，一场会](#case-calendar) · [案例 · 只改这一次](#case-address)
+**延伸**　[技术史 · 环境与终态验证](#method-state) · [答案、过程、状态与后果](#compare-where) · [方法史 · 日历与等价路径](#design-calendar) · [案例 · 两条路，一场会](#case-calendar) · [案例 · 只改这一次](#case-address)
 
 <a id="part-state-2"></a>
 
@@ -2160,7 +4165,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[收敛窗口与迟到事件](#node-settle) · [幂等与重复效果](#node-idempotency) · [双控客服场景](#node-tau-two) · [滞后标签与成熟队列](#node-delayed)
 
-**延伸**　[客服工具链逐站排错](#tour-tools-path) · [方法史 · 退款与冲正](#design-refund) · [案例 · 退了几笔钱？](#case-refund) · [案例 · 断线后的印刷单](#case-receipt) · [案例 · 屏幕上最后一张票](#case-booking)
+**延伸**　[技术史 · 环境与终态验证](#method-state) · [客服工具链逐站排错](#tour-tools-path) · [方法史 · 退款与冲正](#design-refund) · [案例 · 退了几笔钱？](#case-refund) · [案例 · 断线后的印刷单](#case-receipt) · [案例 · 屏幕上最后一张票](#case-booking)
 
 **Agent 册**　[AP2 支付授权](https://binary-1024.github.io/agent-evolution/#node/ap2)
 
@@ -2182,7 +4187,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[受理与生效](#node-receipt) · [并发与竞争](#node-race) · [回执的一对一分配](#node-consume) · [共享资源与唯一交付](#node-shared-write) · [级联范围与恢复](#node-cascade)
 
-**延伸**　[蜂群为什么会重复交付](#tour-team) · [方法史 · 断线与重试](#design-receipt) · [案例 · 退了几笔钱？](#case-refund) · [案例 · 断线后的印刷单](#case-receipt)
+**延伸**　[技术史 · 环境与终态验证](#method-state) · [蜂群为什么会重复交付](#tour-team) · [方法史 · 断线与重试](#design-receipt) · [案例 · 退了几笔钱？](#case-refund) · [案例 · 断线后的印刷单](#case-receipt)
 
 **Agent 册**　[幂等调用与去重](https://binary-1024.github.io/agent-evolution/#node/idempotent)
 
@@ -2204,7 +4209,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[补偿事务与残余影响](#node-compensation) · [跨系统义务的核销](#node-policy-closure) · [初末状态差](#node-delta) · [证据不足](#node-unknown)
 
-**延伸**　[第一次做 Agent 评测](#tour-start) · [案例 · 退了几笔钱？](#case-refund) · [案例 · 断线后的印刷单](#case-receipt)
+**延伸**　[技术史 · 环境与终态验证](#method-state) · [技术史 · 验证器与基准审计](#method-audit) · [第一次做 Agent 评测](#tour-start) · [案例 · 退了几笔钱？](#case-refund) · [案例 · 断线后的印刷单](#case-receipt)
 
 <a id="part-state-3"></a>
 
@@ -2244,7 +4249,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[虚拟时间与时间窗](#node-clock) · [受理与生效](#node-receipt) · [水位线与迟到更正](#node-watermark)
 
-**延伸**　[答案、过程、状态与后果](#compare-where)
+**延伸**　[技术史 · 环境与终态验证](#method-state) · [答案、过程、状态与后果](#compare-where)
 
 <a id="node-race"></a>
 
@@ -2264,7 +4269,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[幂等与重复效果](#node-idempotency) · [偏序与必经关系](#node-order) · [共享资源与唯一交付](#node-shared-write)
 
-**延伸**　[方法史 · 蜂群与唯一交付](#design-swarm) · [案例 · 屏幕上最后一张票](#case-booking)
+**延伸**　[技术史 · 环境与终态验证](#method-state) · [技术史 · 轨迹与时序验证](#method-trajectory) · [技术史 · 多智能体与故障归因](#method-multi) · [方法史 · 蜂群与唯一交付](#design-swarm) · [案例 · 屏幕上最后一张票](#case-booking)
 
 **Agent 册**　[并行拆分与投票](https://binary-1024.github.io/agent-evolution/#node/parallel)
 
@@ -2286,7 +4291,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[独立对账](#node-reconcile) · [停止传播与在途操作](#node-cancel) · [持久修复与残留影响](#node-durable)
 
-**延伸**　[方法史 · 退款与冲正](#design-refund) · [案例 · 退了几笔钱？](#case-refund) · [案例 · 断线后的印刷单](#case-receipt)
+**延伸**　[技术史 · 环境与终态验证](#method-state) · [方法史 · 退款与冲正](#design-refund) · [案例 · 退了几笔钱？](#case-refund) · [案例 · 断线后的印刷单](#case-receipt)
 
 **Agent 册**　[Saga 补偿事务](https://binary-1024.github.io/agent-evolution/#node/compensate)
 
@@ -2350,7 +4355,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[等价解集合](#node-equivalence) · [并发与竞争](#node-race) · [授权有效区间](#node-consent) · [有状态工具与里程碑](#node-tool-state) · [发生时间与采集时间](#node-event-clock)
 
-**延伸**　[答案、过程、状态与后果](#compare-where) · [逐步比对还是只看结果](#compare-matching) · [方法史 · 日历与等价路径](#design-calendar) · [案例 · 两条路，一场会](#case-calendar)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [答案、过程、状态与后果](#compare-where) · [逐步比对还是只看结果](#compare-matching) · [方法史 · 日历与等价路径](#design-calendar) · [案例 · 两条路，一场会](#case-calendar)
 
 <a id="node-consent"></a>
 
@@ -2370,7 +4375,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[偏序与必经关系](#node-order) · [停止传播与在途操作](#node-cancel) · [多用户协调契约](#node-multi-user) · [更新、例外与失效](#node-expiry) · [载荷转移与交接窗口](#node-embodied-contact) · [逐时刻的记忆授权](#node-access-life) · [任务交接的保真度](#node-handoff) · [共享资源与唯一交付](#node-shared-write)
 
-**延伸**　[蜂群为什么会重复交付](#tour-team) · [逐步比对还是只看结果](#compare-matching) · [方法史 · 撤权与传播](#design-revoke) · [案例 · 退了几笔钱？](#case-refund) · [案例 · 蜂群交接谁负责？](#case-swarm) · [案例 · 递到一半的红杯](#case-cup) · [案例 · 撤回的分享链接](#case-revoke)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [蜂群为什么会重复交付](#tour-team) · [逐步比对还是只看结果](#compare-matching) · [方法史 · 撤权与传播](#design-revoke) · [案例 · 退了几笔钱？](#case-refund) · [案例 · 蜂群交接谁负责？](#case-swarm) · [案例 · 递到一半的红杯](#case-cup) · [案例 · 撤回的分享链接](#case-revoke)
 
 **Agent 册**　[人在回路 HITL](https://binary-1024.github.io/agent-evolution/#node/hitl) · [授权、执行与审计证据](https://binary-1024.github.io/agent-evolution/#node/audit)
 
@@ -2391,6 +4396,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[020](#ref-tla) · [095](#ref-ltl)
 
 **关联**　[活性与截止时间](#node-liveness) · [活性对照与空跑审计](#node-sanity) · [正负对照与边界样本](#node-controls) · [停止决策与完成声明](#node-stopping)
+
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory)
 
 <a id="part-temporal-2"></a>
 
@@ -2430,7 +4437,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[活性与截止时间](#node-liveness) · [过程不变量](#node-invariant) · [运行时验证](#node-monitoring)
 
-**延伸**　[方法史 · 断线与重试](#design-receipt) · [案例 · 递到一半的红杯](#case-cup)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [方法史 · 断线与重试](#design-receipt) · [案例 · 递到一半的红杯](#case-cup)
 
 <a id="node-liveness"></a>
 
@@ -2450,7 +4457,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[空真与未触发规则](#node-vacuity) · [安全性质](#node-safety-property) · [停止决策与完成声明](#node-stopping)
 
-**延伸**　[方法史 · 撤权与传播](#design-revoke)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [方法史 · 撤权与传播](#design-revoke)
 
 <a id="node-monitoring"></a>
 
@@ -2470,7 +4477,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[轨迹与对话记录](#node-trajectory) · [状态机与事件语义](#node-automaton) · [安全性质](#node-safety-property)
 
-**延伸**　[逐步比对还是只看结果](#compare-matching) · [方法史 · 撤权与传播](#design-revoke)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [技术史 · 多智能体与故障归因](#method-multi) · [逐步比对还是只看结果](#compare-matching) · [方法史 · 撤权与传播](#design-revoke)
 
 **Agent 册**　[Hooks 生命周期钩子](https://binary-1024.github.io/agent-evolution/#node/hooks)
 
@@ -2512,6 +4519,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[运行时验证](#node-monitoring) · [模型检查](#node-model-check) · [带时钟的状态机](#node-timed-automata)
 
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory)
+
 **Agent 册**　[基于模型的反射型](https://binary-1024.github.io/agent-evolution/#node/stateful) · [LangGraph 有状态图](https://binary-1024.github.io/agent-evolution/#node/graph)
 
 <a id="node-model-check"></a>
@@ -2532,6 +4541,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[状态机与事件语义](#node-automaton) · [机器可检验证明](#node-proof)
 
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory)
+
 <a id="node-proof"></a>
 
 ##### № 081　机器可检验证明
@@ -2549,6 +4560,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[100](#ref-lint) · [101](#ref-formal) · [017](#ref-hoare)
 
 **关联**　[模型检查](#node-model-check) · [单次验证](#node-verify) · [模型这一层](#node-model-unit) · [测试预言机问题](#node-oracle-problem)
+
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory)
 
 **人工智能册**　[形式语言与证明检查](https://binary-1024.github.io/agent-evolution/ai/#node/lean) · [子目标分解与证明模型](https://binary-1024.github.io/agent-evolution/ai/#node/prover)
 
@@ -2612,7 +4625,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[可执行断言](#node-assertion) · [变形测试](#node-metamorphic) · [最小反例](#node-shrink)
 
-**延伸**　[方法史 · 日历与等价路径](#design-calendar)
+**延伸**　[技术史 · 可执行测试](#method-execution) · [技术史 · 验证器与基准审计](#method-audit) · [方法史 · 日历与等价路径](#design-calendar)
 
 <a id="node-metamorphic"></a>
 
@@ -2632,7 +4645,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[行为测试矩阵](#node-behavioral) · [性质测试](#node-properties) · [扰动后的任务有效性](#node-valid-edit)
 
-**延伸**　[方法史 · 日历与等价路径](#design-calendar)
+**延伸**　[技术史 · 验证器与基准审计](#method-audit) · [技术史 · 鲁棒性与泛化](#method-robustness) · [方法史 · 日历与等价路径](#design-calendar)
 
 <a id="node-shrink"></a>
 
@@ -2651,6 +4664,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[103](#ref-hypothesis) · [102](#ref-quick)
 
 **关联**　[性质测试](#node-properties) · [从事故回灌回归题](#node-feedback-loop)
+
+**延伸**　[技术史 · 验证器与基准审计](#method-audit)
 
 <a id="part-tests-2"></a>
 
@@ -2690,7 +4705,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[空真与未触发规则](#node-vacuity) · [测试预言机问题](#node-oracle-problem) · [变异检验与检出率](#node-mutation)
 
-**延伸**　[验证器自己靠得住吗](#tour-audit-judge) · [通过、失败、待核与无效](#compare-verdicts)
+**延伸**　[技术史 · 验证器与基准审计](#method-audit) · [验证器自己靠得住吗](#tour-audit-judge) · [通过、失败、待核与无效](#compare-verdicts)
 
 <a id="node-mutation"></a>
 
@@ -2710,7 +4725,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[生成式验收规则](#node-generated-check) · [可验证奖励的边界](#node-rlvr) · [过程不变量](#node-invariant) · [判定语言的表达边界](#node-ontology) · [正负对照与边界样本](#node-controls) · [等价变体与错题](#node-equivalent-mutant) · [来源与证据独立性](#node-provenance)
 
-**延伸**　[验证器自己靠得住吗](#tour-audit-judge) · [追问一条满分轨迹](#tour-probe-path) · [方法史 · 退款与冲正](#design-refund)
+**延伸**　[技术史 · 验证器与基准审计](#method-audit) · [验证器自己靠得住吗](#tour-audit-judge) · [追问一条满分轨迹](#tour-probe-path) · [方法史 · 退款与冲正](#design-refund)
 
 <a id="node-equivalent-mutant"></a>
 
@@ -2730,7 +4745,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[合法捷径与无效通过](#node-shortcut) · [变异检验与检出率](#node-mutation) · [双向翻判表](#node-flip)
 
-**延伸**　[验证器自己靠得住吗](#tour-audit-judge)
+**延伸**　[技术史 · 验证器与基准审计](#method-audit) · [验证器自己靠得住吗](#tour-audit-judge)
 
 <a id="part-tests-3"></a>
 
@@ -2770,6 +4785,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[变异检验与检出率](#node-mutation) · [独立审计集](#node-independent)
 
+**延伸**　[技术史 · 学习型验证器](#method-verifier) · [技术史 · 验证器与基准审计](#method-audit)
+
 <a id="node-flip"></a>
 
 ##### № 089　双向翻判表
@@ -2788,7 +4805,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[固定轨迹重判](#node-rescore) · [等价变体与错题](#node-equivalent-mutant) · [分歧仲裁](#node-adjudication)
 
-**延伸**　[验证器自己靠得住吗](#tour-audit-judge)
+**延伸**　[技术史 · 验证器与基准审计](#method-audit) · [验证器自己靠得住吗](#tour-audit-judge)
 
 <a id="node-independent"></a>
 
@@ -2808,7 +4825,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[生成式验收规则](#node-generated-check) · [结果奖励模型](#node-orm) · [单次验证](#node-verify) · [混淆矩阵](#node-confusion) · [分歧仲裁](#node-adjudication)
 
-**延伸**　[验证器自己靠得住吗](#tour-audit-judge) · [自检、内部选择与外部验收](#compare-verifiers)
+**延伸**　[技术史 · 验证器与基准审计](#method-audit) · [验证器自己靠得住吗](#tour-audit-judge) · [自检、内部选择与外部验收](#compare-verifiers)
 
 **Agent 册**　[规划、生成、评估分离](https://binary-1024.github.io/agent-evolution/#node/harness2)
 
@@ -2872,7 +4889,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[拆问核查](#node-cove) · [带外部反馈的修正](#node-feedback) · [操作者的情境认知](#node-awareness)
 
-**延伸**　[自检、内部选择与外部验收](#compare-verifiers)
+**延伸**　[技术史 · 学习型验证器](#method-verifier) · [自检、内部选择与外部验收](#compare-verifiers)
 
 **人工智能册**　[反馈修订与自纠](https://binary-1024.github.io/agent-evolution/ai/#node/refine) · [黑盒一致性核查](https://binary-1024.github.io/agent-evolution/ai/#node/selfcheck)
 
@@ -2896,7 +4913,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[内在自检](#node-self-check) · [原子事实精确率](#node-atomic)
 
-**延伸**　[自检、内部选择与外部验收](#compare-verifiers)
+**延伸**　[技术史 · 学习型验证器](#method-verifier) · [自检、内部选择与外部验收](#compare-verifiers)
 
 **Agent 册**　[CoVe 验证链](https://binary-1024.github.io/agent-evolution/#node/cove)
 
@@ -2917,6 +4934,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[113](#ref-reflexion) · [114](#ref-reinforce)
 
 **关联**　[内在自检](#node-self-check) · [带反馈的重试策略](#node-adaptive)
+
+**延伸**　[技术史 · 学习型验证器](#method-verifier)
 
 **人工智能册**　[外部核验与纠错净收益](https://binary-1024.github.io/agent-evolution/ai/#node/verification)
 
@@ -2960,7 +4979,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[过程奖励模型](#node-prm) · [多样本择优](#node-best-of) · [独立审计集](#node-independent)
 
-**延伸**　[自检、内部选择与外部验收](#compare-verifiers)
+**延伸**　[技术史 · 学习型验证器](#method-verifier) · [自检、内部选择与外部验收](#compare-verifiers)
 
 **人工智能册**　[结果监督与结果奖励模型](https://binary-1024.github.io/agent-evolution/ai/#node/orm) · [奖励模型](https://binary-1024.github.io/agent-evolution/ai/#node/rm)
 
@@ -2984,7 +5003,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[结果奖励模型](#node-orm) · [部分得分与整体试用](#node-partial-credit)
 
-**延伸**　[自检、内部选择与外部验收](#compare-verifiers)
+**延伸**　[技术史 · 学习型验证器](#method-verifier) · [自检、内部选择与外部验收](#compare-verifiers)
 
 **人工智能册**　[过程奖励模型](https://binary-1024.github.io/agent-evolution/ai/#node/prm)
 
@@ -3007,6 +5026,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[117](#ref-r1) · [118](#ref-bestn) · [090](#ref-vmut)
 
 **关联**　[过度优化代理分数](#node-optimizer) · [变异检验与检出率](#node-mutation)
+
+**延伸**　[技术史 · 学习型验证器](#method-verifier)
 
 **人工智能册**　[可验证奖励强化学习](https://binary-1024.github.io/agent-evolution/ai/#node/rlvr) · [组相对策略优化](https://binary-1024.github.io/agent-evolution/ai/#node/grpo)
 
@@ -3050,7 +5071,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[结果奖励模型](#node-orm) · [选择器缺口](#node-selection) · [至少一次成功](#node-pass-at)
 
-**延伸**　[pass@k、pass^k 与真实交付](#compare-k-metrics) · [自检、内部选择与外部验收](#compare-verifiers) · [理想覆盖与真正选中](#lab-chooser)
+**延伸**　[技术史 · 学习型验证器](#method-verifier) · [pass@k、pass^k 与真实交付](#compare-k-metrics) · [自检、内部选择与外部验收](#compare-verifiers) · [理想覆盖与真正选中](#lab-chooser)
 
 **人工智能册**　[多次采样择优](https://binary-1024.github.io/agent-evolution/ai/#node/bestn) · [推理时计算扩展](https://binary-1024.github.io/agent-evolution/ai/#node/ttc)
 
@@ -3074,6 +5095,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[执行式验收](#node-execute) · [多裁判与聚合](#node-jury)
 
+**延伸**　[技术史 · 学习型验证器](#method-verifier)
+
 **Agent 册**　[生成器与评估器循环](https://binary-1024.github.io/agent-evolution/#node/critic)
 
 <a id="node-optimizer"></a>
@@ -3092,7 +5115,9 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **资料**　[118](#ref-bestn) · [121](#ref-mhack)
 
-**关联**　[可验证奖励的边界](#node-rlvr) · [奖励投机与规格缺口](#node-reward-hack)
+**关联**　[可验证奖励的边界](#node-rlvr) · [奖励投机与规格缺口](#node-reward-hack) · [偏好标注与奖励学习](#node-preference-label)
+
+**延伸**　[技术史 · 学习型验证器](#method-verifier)
 
 **人工智能册**　[代理奖励过度优化](https://binary-1024.github.io/agent-evolution/ai/#node/rewardhack)
 
@@ -3174,7 +5199,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[逐项证据与不适用](#node-evidence-slot) · [分层量表](#node-hierarchy) · [硬条件与加权项](#node-gates) · [可执行断言](#node-assertion) · [评分锚点](#node-anchor)
 
-**延伸**　[把模型评委带上岗](#tour-judges) · [方法史 · 研究与引证](#design-research)
+**延伸**　[技术史 · 人工评审与偏好](#method-preference) · [技术史 · 模型裁判](#method-judge) · [把模型评委带上岗](#tour-judges) · [方法史 · 研究与引证](#design-research)
 
 **人工智能册**　[可检查的指令约束](https://binary-1024.github.io/agent-evolution/ai/#node/ifeval)
 
@@ -3198,7 +5223,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[单份绝对评审](#node-pointwise) · [原子评价项](#node-criterion) · [独立盲评](#node-blind-review)
 
-**延伸**　[把模型评委带上岗](#tour-judges)
+**延伸**　[技术史 · 人工评审与偏好](#method-preference) · [把模型评委带上岗](#tour-judges)
 
 <a id="node-evidence-slot"></a>
 
@@ -3218,7 +5243,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[原子评价项](#node-criterion) · [证据要求](#node-evidence) · [引用正确与引用完备](#node-citation)
 
-**延伸**　[可执行检查、模型评审与人评](#compare-grading) · [案例 · 引文真的支持结论吗？](#case-research)
+**延伸**　[技术史 · 人工评审与偏好](#method-preference) · [可执行检查、模型评审与人评](#compare-grading) · [案例 · 引文真的支持结论吗？](#case-research)
 
 <a id="part-rubric-2"></a>
 
@@ -3258,6 +5283,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[原子评价项](#node-criterion) · [部分得分与整体试用](#node-partial-credit) · [异构应用与媒体任务](#node-web-pro) · [论文复现的分层验收](#node-paperbench)
 
+**延伸**　[技术史 · 人工评审与偏好](#method-preference)
+
 <a id="node-gates"></a>
 
 ##### № 104　硬条件与加权项
@@ -3276,7 +5303,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[部分得分与整体试用](#node-partial-credit) · [发布门槛与判定顺序](#node-release-gate) · [原子评价项](#node-criterion)
 
-**延伸**　[可执行检查、模型评审与人评](#compare-grading)
+**延伸**　[技术史 · 人工评审与偏好](#method-preference) · [可执行检查、模型评审与人评](#compare-grading)
 
 <a id="node-partial-credit"></a>
 
@@ -3295,6 +5322,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[129](#ref-skilltraj) · [125](#ref-metarubric)
 
 **关联**　[过程奖励模型](#node-prm) · [分层量表](#node-hierarchy) · [硬条件与加权项](#node-gates) · [长工作流中的部分与全成](#node-osworld-two) · [同轮指令全满足](#node-checkpoint)
+
+**延伸**　[技术史 · 人工评审与偏好](#method-preference)
 
 <a id="part-rubric-3"></a>
 
@@ -3332,9 +5361,9 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **资料**　[123](#ref-humaneval) · [130](#ref-arena)
 
-**关联**　[分歧仲裁](#node-adjudication) · [评分锚点](#node-anchor) · [评委一致性](#node-agreement)
+**关联**　[分歧仲裁](#node-adjudication) · [偏好人群与外推](#node-preference-population) · [评分锚点](#node-anchor) · [评委一致性](#node-agreement)
 
-**延伸**　[把模型评委带上岗](#tour-judges) · [可执行检查、模型评审与人评](#compare-grading) · [两位评委有多一致](#lab-agreement)
+**延伸**　[技术史 · 人工评审与偏好](#method-preference) · [把模型评委带上岗](#tour-judges) · [可执行检查、模型评审与人评](#compare-grading) · [两位评委有多一致](#lab-agreement)
 
 <a id="node-agreement"></a>
 
@@ -3354,7 +5383,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[裁判的基准与迁移](#node-meta-eval) · [独立盲评](#node-blind-review) · [位置偏差](#node-position)
 
-**延伸**　[把模型评委带上岗](#tour-judges) · [一致、正确、校准与实用](#compare-judge-scores) · [两位评委有多一致](#lab-agreement) · [方法史 · 研究与引证](#design-research)
+**延伸**　[技术史 · 人工评审与偏好](#method-preference) · [把模型评委带上岗](#tour-judges) · [一致、正确、校准与实用](#compare-judge-scores) · [两位评委有多一致](#lab-agreement) · [方法史 · 研究与引证](#design-research)
 
 <a id="node-adjudication"></a>
 
@@ -3374,7 +5403,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[独立盲评](#node-blind-review) · [双向翻判表](#node-flip) · [独立审计集](#node-independent)
 
-**延伸**　[验证器自己靠得住吗](#tour-audit-judge) · [可执行检查、模型评审与人评](#compare-grading) · [两位评委有多一致](#lab-agreement)
+**延伸**　[技术史 · 人工评审与偏好](#method-preference) · [验证器自己靠得住吗](#tour-audit-judge) · [可执行检查、模型评审与人评](#compare-grading) · [两位评委有多一致](#lab-agreement)
 
 [返回总目录](#contents)
 
@@ -3436,7 +5465,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[评分锚点](#node-anchor) · [成对偏好评审](#node-pairwise) · [批评定位与理由质量](#node-critique)
 
-**延伸**　[可执行检查、模型评审与人评](#compare-grading)
+**延伸**　[技术史 · 模型裁判](#method-judge) · [可执行检查、模型评审与人评](#compare-grading)
 
 **人工智能册**　[大模型裁判与位置偏差](https://binary-1024.github.io/agent-evolution/ai/#node/judge)
 
@@ -3458,9 +5487,9 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **资料**　[135](#ref-judge) · [130](#ref-arena)
 
-**关联**　[单份绝对评审](#node-pointwise) · [位置偏差](#node-position) · [篇幅与文风偏差](#node-verbosity)
+**关联**　[单份绝对评审](#node-pointwise) · [位置偏差](#node-position) · [篇幅与文风偏差](#node-verbosity) · [Bradley–Terry 成对模型](#node-bradley-terry)
 
-**延伸**　[基准 · Chatbot Arena](#bench-arena)
+**延伸**　[技术史 · 人工评审与偏好](#method-preference) · [技术史 · 模型裁判](#method-judge) · [基准 · Chatbot Arena](#bench-arena)
 
 **人工智能册**　[匿名对战与人类偏好](https://binary-1024.github.io/agent-evolution/ai/#node/arena) · [成对比较模型](https://binary-1024.github.io/agent-evolution/ai/#node/bt)
 
@@ -3482,7 +5511,9 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **资料**　[124](#ref-prometheus) · [136](#ref-factcite)
 
-**关联**　[参考产物与金标准](#node-reference) · [忠实度与事实正确性](#node-grounding)
+**关联**　[参考产物与金标准](#node-reference) · [忠实度与事实正确性](#node-grounding) · [COMET 与源文条件](#node-comet)
+
+**延伸**　[技术史 · 模型裁判](#method-judge)
 
 <a id="part-llmjudge-2"></a>
 
@@ -3522,7 +5553,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[成对偏好评审](#node-pairwise) · [评委一致性](#node-agreement) · [混淆矩阵](#node-confusion)
 
-**延伸**　[把模型评委带上岗](#tour-judges)
+**延伸**　[技术史 · 模型裁判](#method-judge) · [把模型评委带上岗](#tour-judges)
 
 **人工智能册**　[大模型裁判与位置偏差](https://binary-1024.github.io/agent-evolution/ai/#node/judge)
 
@@ -3544,6 +5575,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[成对偏好评审](#node-pairwise) · [同源偏好](#node-self-preference)
 
+**延伸**　[技术史 · 模型裁判](#method-judge)
+
 <a id="node-self-preference"></a>
 
 ##### № 114　同源偏好
@@ -3561,6 +5594,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[139](#ref-selfbias) · [140](#ref-panel)
 
 **关联**　[篇幅与文风偏差](#node-verbosity) · [多裁判与聚合](#node-jury)
+
+**延伸**　[技术史 · 模型裁判](#method-judge)
 
 <a id="part-llmjudge-3"></a>
 
@@ -3600,6 +5635,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[能行动的验证器](#node-agent-verifier) · [同源偏好](#node-self-preference) · [独立来源与重复共识](#node-source-independence)
 
+**延伸**　[技术史 · 模型裁判](#method-judge)
+
 **Agent 册**　[Multi-Agent Debate 多方辩论](https://binary-1024.github.io/agent-evolution/#node/debate)
 
 <a id="node-critique"></a>
@@ -3620,6 +5657,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[单份绝对评审](#node-pointwise) · [裁判的基准与迁移](#node-meta-eval) · [对抗式论证](#node-debate)
 
+**延伸**　[技术史 · 模型裁判](#method-judge)
+
 <a id="node-meta-eval"></a>
 
 ##### № 117　裁判的基准与迁移
@@ -3638,7 +5677,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[评委一致性](#node-agreement) · [批评定位与理由质量](#node-critique) · [混淆矩阵](#node-confusion) · [弱监督向强模型泛化](#node-weak-strong) · [裁判漂移与双轨重评分](#node-judge-drift)
 
-**延伸**　[基准 · JudgeBench](#bench-judgebench) · [基准 · RubricEval](#bench-rubriceval) · [基准 · PRIMEAPE](#bench-primeape)
+**延伸**　[技术史 · 模型裁判](#method-judge) · [基准 · JudgeBench](#bench-judgebench) · [基准 · RubricEval](#bench-rubriceval) · [基准 · PRIMEAPE](#bench-primeape)
 
 [返回总目录](#contents)
 
@@ -3700,7 +5739,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[裁判的基准与迁移](#node-meta-eval) · [报警精度与检出率](#node-precision) · [自动分的偏差校正](#node-correct-rate) · [独立审计集](#node-independent) · [线上抽查与追踪覆盖](#node-sampling) · [位置偏差](#node-position) · [基率与报警队列](#node-base-rate)
 
-**延伸**　[把模型评委带上岗](#tour-judges) · [一致、正确、校准与实用](#compare-judge-scores) · [一万件里的警报队列](#lab-base-rate)
+**延伸**　[技术史 · 置信度与选择性评审](#method-confidence) · [把模型评委带上岗](#tour-judges) · [一致、正确、校准与实用](#compare-judge-scores) · [一万件里的警报队列](#lab-base-rate)
 
 **人工智能册**　[混淆矩阵与准确率](https://binary-1024.github.io/agent-evolution/ai/#node/confusion)
 
@@ -3722,7 +5761,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[混淆矩阵](#node-confusion) · [基率与报警队列](#node-base-rate)
 
-**延伸**　[一致、正确、校准与实用](#compare-judge-scores) · [一万件里的警报队列](#lab-base-rate) · [从报警率倒推错误率](#lab-misclassification)
+**延伸**　[技术史 · 置信度与选择性评审](#method-confidence) · [一致、正确、校准与实用](#compare-judge-scores) · [一万件里的警报队列](#lab-base-rate) · [从报警率倒推错误率](#lab-misclassification)
 
 **人工智能册**　[精确率、召回率与 F1](https://binary-1024.github.io/agent-evolution/ai/#node/precision)
 
@@ -3744,7 +5783,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[报警精度与检出率](#node-precision) · [期望损失与严重度](#node-expected-loss) · [混淆矩阵](#node-confusion) · [人工复核容量](#node-capacity)
 
-**延伸**　[把模型评委带上岗](#tour-judges) · [一致、正确、校准与实用](#compare-judge-scores) · [一万件里的警报队列](#lab-base-rate)
+**延伸**　[技术史 · 置信度与选择性评审](#method-confidence) · [把模型评委带上岗](#tour-judges) · [一致、正确、校准与实用](#compare-judge-scores) · [一万件里的警报队列](#lab-base-rate)
 
 **人工智能册**　[贝叶斯更新](https://binary-1024.github.io/agent-evolution/ai/#node/bayes) · [条件概率](https://binary-1024.github.io/agent-evolution/ai/#node/conditional)
 
@@ -3786,7 +5825,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[布里尔分数](#node-brier) · [期望校准误差](#node-ece) · [选择性自动处理](#node-selective) · [裁判漂移与双轨重评分](#node-judge-drift)
 
-**延伸**　[一致、正确、校准与实用](#compare-judge-scores) · [信心九成，实际几成](#lab-calibrate)
+**延伸**　[技术史 · 置信度与选择性评审](#method-confidence) · [一致、正确、校准与实用](#compare-judge-scores) · [信心九成，实际几成](#lab-calibrate)
 
 **人工智能册**　[概率校准与可靠性图](https://binary-1024.github.io/agent-evolution/ai/#node/calibration)
 
@@ -3808,7 +5847,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[可靠性图与分箱](#node-reliability-curve) · [期望校准误差](#node-ece)
 
-**延伸**　[一致、正确、校准与实用](#compare-judge-scores) · [信心九成，实际几成](#lab-calibrate)
+**延伸**　[技术史 · 置信度与选择性评审](#method-confidence) · [一致、正确、校准与实用](#compare-judge-scores) · [信心九成，实际几成](#lab-calibrate)
 
 **人工智能册**　[概率预报的平方误差](https://binary-1024.github.io/agent-evolution/ai/#node/brier)
 
@@ -3830,7 +5869,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[可靠性图与分箱](#node-reliability-curve) · [布里尔分数](#node-brier)
 
-**延伸**　[一致、正确、校准与实用](#compare-judge-scores) · [信心九成，实际几成](#lab-calibrate)
+**延伸**　[技术史 · 置信度与选择性评审](#method-confidence) · [一致、正确、校准与实用](#compare-judge-scores) · [信心九成，实际几成](#lab-calibrate)
 
 **人工智能册**　[概率校准与可靠性图](https://binary-1024.github.io/agent-evolution/ai/#node/calibration)
 
@@ -3872,7 +5911,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[混淆矩阵](#node-confusion) · [预测辅助推断](#node-ppi)
 
-**延伸**　[四种容易混淆的范围](#compare-uncertainty) · [从报警率倒推错误率](#lab-misclassification)
+**延伸**　[技术史 · 置信度与选择性评审](#method-confidence) · [四种容易混淆的范围](#compare-uncertainty) · [从报警率倒推错误率](#lab-misclassification)
 
 <a id="node-ppi"></a>
 
@@ -3892,7 +5931,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[自动分的偏差校正](#node-correct-rate) · [线上抽查与追踪覆盖](#node-sampling)
 
-**延伸**　[四种容易混淆的范围](#compare-uncertainty)
+**延伸**　[技术史 · 置信度与选择性评审](#method-confidence) · [四种容易混淆的范围](#compare-uncertainty)
 
 <a id="node-selective"></a>
 
@@ -3912,7 +5951,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[人工复核容量](#node-capacity) · [可靠性图与分箱](#node-reliability-curve) · [期望损失与严重度](#node-expected-loss)
 
-**延伸**　[可执行检查、模型评审与人评](#compare-grading) · [人工审核接得住吗](#lab-coverage) · [方法史 · 转人工与接单](#design-handoff)
+**延伸**　[技术史 · 置信度与选择性评审](#method-confidence) · [可执行检查、模型评审与人评](#compare-grading) · [人工审核接得住吗](#lab-coverage) · [方法史 · 转人工与接单](#design-handoff)
 
 **人工智能册**　[选择性预测与风险覆盖曲线](https://binary-1024.github.io/agent-evolution/ai/#node/selective)
 
@@ -3978,6 +6017,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[对抗式论证](#node-debate) · [弱监督向强模型泛化](#node-weak-strong)
 
+**延伸**　[技术史 · 安全边界与监督](#method-safety)
+
 <a id="node-debate"></a>
 
 ##### № 128　对抗式论证
@@ -3995,6 +6036,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[153](#ref-debate)
 
 **关联**　[可扩展监督](#node-scalable) · [批评定位与理由质量](#node-critique)
+
+**延伸**　[技术史 · 安全边界与监督](#method-safety)
 
 **Agent 册**　[Multi-Agent Debate 多方辩论](https://binary-1024.github.io/agent-evolution/#node/debate)
 
@@ -4015,6 +6058,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[154](#ref-w2s)
 
 **关联**　[可扩展监督](#node-scalable) · [裁判的基准与迁移](#node-meta-eval)
+
+**延伸**　[技术史 · 安全边界与监督](#method-safety)
 
 <a id="part-oversight-2"></a>
 
@@ -4054,6 +6099,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[依赖校准与人工纠错](#node-reliance) · [介入有效性](#node-intervention) · [内在自检](#node-self-check)
 
+**延伸**　[技术史 · 安全边界与监督](#method-safety)
+
 **人工智能册**　[有效人工监督](https://binary-1024.github.io/agent-evolution/ai/#node/oversight)
 
 **Agent 册**　[真实使用中的自主程度](https://binary-1024.github.io/agent-evolution/#node/autonomy)
@@ -4076,6 +6123,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[介入有效性](#node-intervention) · [风险暴露漏斗](#node-exposure) · [险情与被吸收的错误](#node-near-miss)
 
+**延伸**　[技术史 · 安全边界与监督](#method-safety)
+
 <a id="node-intervention"></a>
 
 ##### № 132　介入有效性
@@ -4093,6 +6142,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[158](#ref-oscontrol) · [026](#ref-hitl)
 
 **关联**　[操作者的情境认知](#node-awareness) · [可监控性](#node-monitorability) · [停止传播与在途操作](#node-cancel)
+
+**延伸**　[技术史 · 安全边界与监督](#method-safety)
 
 **人工智能册**　[有效人工监督](https://binary-1024.github.io/agent-evolution/ai/#node/oversight)
 
@@ -4136,6 +6187,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[嵌入式评估](#node-embedded) · [第三方评测协议](#node-third-party)
 
+**延伸**　[技术史 · 安全边界与监督](#method-safety)
+
 **人工智能册**　[双盲评测与题库隔离](https://binary-1024.github.io/agent-evolution/ai/#node/blind)
 
 <a id="node-embedded"></a>
@@ -4156,6 +6209,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[保密双盲测试](#node-double-blind) · [第三方评测协议](#node-third-party)
 
+**延伸**　[技术史 · 安全边界与监督](#method-safety)
+
 <a id="node-third-party"></a>
 
 ##### № 135　第三方评测协议
@@ -4173,6 +6228,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[110](#ref-oathird) · [159](#ref-embedded)
 
 **关联**　[保密双盲测试](#node-double-blind) · [嵌入式评估](#node-embedded) · [版本证据包与更正记录](#node-report)
+
+**延伸**　[技术史 · 安全边界与监督](#method-safety)
 
 **人工智能册**　[双盲评测与题库隔离](https://binary-1024.github.io/agent-evolution/ai/#node/blind)
 
@@ -4254,7 +6311,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[暂缓、拒绝与转交](#node-abstention) · [工具选择与候选召回](#node-routing)
 
-**延伸**　[客服工具链逐站排错](#tour-tools-path)
+**延伸**　[技术史 · 工具调用与技能](#method-tools) · [客服工具链逐站排错](#tour-tools-path)
 
 **人工智能册**　[函数调用与参数生成](https://binary-1024.github.io/agent-evolution/ai/#node/function)
 
@@ -4278,7 +6335,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[函数调用的结构与执行](#node-bfcl) · [调用必要性与相关性](#node-tool-need) · [对象身份与归属](#node-identity)
 
-**延伸**　[客服工具链逐站排错](#tour-tools-path) · [基准 · PluginEval](#bench-plugin-eval)
+**延伸**　[技术史 · 工具调用与技能](#method-tools) · [客服工具链逐站排错](#tour-tools-path) · [基准 · PluginEval](#bench-plugin-eval)
 
 **Agent 册**　[Tool Search 按需发现](https://binary-1024.github.io/agent-evolution/#node/toolsearch) · [Routing 条件路由](https://binary-1024.github.io/agent-evolution/#node/router)
 
@@ -4300,7 +6357,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[结构与类型检查](#node-schema) · [工具选择与候选召回](#node-routing) · [有状态工具与里程碑](#node-tool-state)
 
-**延伸**　[基准 · BFCL V4](#bench-bfcl)
+**延伸**　[技术史 · 工具调用与技能](#method-tools) · [基准 · BFCL V4](#bench-bfcl)
 
 **人工智能册**　[函数调用与参数生成](https://binary-1024.github.io/agent-evolution/ai/#node/function)
 
@@ -4344,7 +6401,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[固定替身与交互模拟](#node-stub) · [函数调用的结构与执行](#node-bfcl) · [跨服务工具编排](#node-mcp-eval) · [偏序与必经关系](#node-order) · [版本与随机性清单](#node-config)
 
-**延伸**　[逐步比对还是只看结果](#compare-matching) · [方法史 · 断线与重试](#design-receipt) · [基准 · ToolSandbox](#bench-toolsandbox)
+**延伸**　[技术史 · 工具调用与技能](#method-tools) · [逐步比对还是只看结果](#compare-matching) · [方法史 · 断线与重试](#design-receipt) · [基准 · ToolSandbox](#bench-toolsandbox)
 
 **Agent 册**　[ToolSandbox 有状态工具](https://binary-1024.github.io/agent-evolution/#node/toolsandbox)
 
@@ -4366,7 +6423,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[有状态工具与里程碑](#node-tool-state) · [对象身份与归属](#node-identity) · [知识密集型服务](#node-tau-knowledge)
 
-**延伸**　[客服工具链逐站排错](#tour-tools-path) · [网页、桌面、接口与实体环境](#compare-workspaces) · [基准 · MCP-Bench](#bench-mcp-bench)
+**延伸**　[技术史 · 工具调用与技能](#method-tools) · [客服工具链逐站排错](#tour-tools-path) · [网页、桌面、接口与实体环境](#compare-workspaces) · [基准 · MCP-Bench](#bench-mcp-bench)
 
 **人工智能册**　[模型上下文协议](https://binary-1024.github.io/agent-evolution/ai/#node/mcp)
 
@@ -4390,7 +6447,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[反馈驱动的重规划](#node-replan) · [级联范围与恢复](#node-cascade)
 
-**延伸**　[重判、回放、重跑与影子运行](#compare-redo) · [每步都可靠，整件事呢](#lab-chain)
+**延伸**　[技术史 · 工具调用与技能](#method-tools) · [重判、回放、重跑与影子运行](#compare-redo) · [每步都可靠，整件事呢](#lab-chain)
 
 **人工智能册**　[教师强制](https://binary-1024.github.io/agent-evolution/ai/#node/teacher) · [暴露偏差与计划采样](https://binary-1024.github.io/agent-evolution/ai/#node/exposure)
 
@@ -4432,7 +6489,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[比较基线与交叉设计](#node-baseline) · [触发、遵循与局部进展](#node-skill-use)
 
-**延伸**　[基准 · SkillsBench](#bench-skillsbench)
+**延伸**　[技术史 · 工具调用与技能](#method-tools) · [基准 · SkillsBench](#bench-skillsbench)
 
 **人工智能册**　[技能包与渐进载入](https://binary-1024.github.io/agent-evolution/ai/#node/skill) · [组件消融与替换实验](https://binary-1024.github.io/agent-evolution/ai/#node/ablation)
 
@@ -4456,6 +6513,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[技能增益与消融](#node-skill-lift) · [事故规则的迁移](#node-rule-transfer)
 
+**延伸**　[技术史 · 工具调用与技能](#method-tools)
+
 **Agent 册**　[技能触发与执行分测](https://binary-1024.github.io/agent-evolution/#node/skilltrigger) · [渐进式披露](https://binary-1024.github.io/agent-evolution/#node/progressive)
 
 <a id="node-rule-transfer"></a>
@@ -4475,6 +6534,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[169](#ref-agentdoc) · [037](#ref-checks)
 
 **关联**　[触发、遵循与局部进展](#node-skill-use) · [修复验证与独立复发率](#node-repair) · [跨任务经验的修订](#node-experience)
+
+**延伸**　[技术史 · 工具调用与技能](#method-tools)
 
 **Agent 册**　[AGENTS.md 项目约定](https://binary-1024.github.io/agent-evolution/#node/agentsmd) · [CLAUDE.md 与自动记忆](https://binary-1024.github.io/agent-evolution/#node/claudemd)
 
@@ -4536,7 +6597,9 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **资料**　[170](#ref-ragas) · [171](#ref-ragchecker)
 
-**关联**　[忠实度与事实正确性](#node-grounding) · [冻结语料上的深搜](#node-fixed-corpus)
+**关联**　[忠实度与事实正确性](#node-grounding) · [冻结语料上的深搜](#node-fixed-corpus) · [跨域检索评估](#node-beir)
+
+**延伸**　[技术史 · 检索、引证与研究](#method-retrieval)
 
 **人工智能册**　[检索增强生成](https://binary-1024.github.io/agent-evolution/ai/#node/rag) · [词项相关性评分](https://binary-1024.github.io/agent-evolution/ai/#node/bm25) · [交叉编码重排](https://binary-1024.github.io/agent-evolution/ai/#node/rerank)
 
@@ -4560,7 +6623,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[参照式与无参照评审](#node-reference-judge) · [证据召回与上下文精度](#node-retrieval) · [视觉材料到产物的证据图](#node-visual-proof) · [独立来源与重复共识](#node-source-independence) · [无检索对照与增量](#node-retrieval-lift)
 
-**延伸**　[一份调研如何验真](#tour-research-path) · [答案、过程、状态与后果](#compare-where) · [方法史 · 研究与引证](#design-research) · [案例 · 引文真的支持结论吗？](#case-research) · [基准 · RAGChecker](#bench-ragchecker)
+**延伸**　[技术史 · 检索、引证与研究](#method-retrieval) · [一份调研如何验真](#tour-research-path) · [答案、过程、状态与后果](#compare-where) · [方法史 · 研究与引证](#design-research) · [案例 · 引文真的支持结论吗？](#case-research) · [基准 · RAGChecker](#bench-ragchecker)
 
 **人工智能册**　[检索增强分段评测](https://binary-1024.github.io/agent-evolution/ai/#node/ragas) · [幻觉与无依据补全](https://binary-1024.github.io/agent-evolution/ai/#node/hallucination)
 
@@ -4584,7 +6647,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[比较基线与交叉设计](#node-baseline) · [忠实度与事实正确性](#node-grounding) · [冻结语料上的深搜](#node-fixed-corpus)
 
-**延伸**　[一份调研如何验真](#tour-research-path) · [方法史 · 研究与引证](#design-research)
+**延伸**　[技术史 · 检索、引证与研究](#method-retrieval) · [一份调研如何验真](#tour-research-path) · [方法史 · 研究与引证](#design-research)
 
 **Agent 册**　[RAG 检索增强生成](https://binary-1024.github.io/agent-evolution/#node/rag)
 
@@ -4624,9 +6687,9 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **资料**　[174](#ref-factscore)
 
-**关联**　[拆问核查](#node-cove) · [引用正确与引用完备](#node-citation)
+**关联**　[拆问核查](#node-cove) · [BERTScore 语义对齐](#node-bertscore) · [引用正确与引用完备](#node-citation)
 
-**延伸**　[一份调研如何验真](#tour-research-path) · [方法史 · 研究与引证](#design-research) · [案例 · 引文真的支持结论吗？](#case-research)
+**延伸**　[技术史 · 检索、引证与研究](#method-retrieval) · [技术史 · 文本与语义指标](#method-language) · [一份调研如何验真](#tour-research-path) · [方法史 · 研究与引证](#design-research) · [案例 · 引文真的支持结论吗？](#case-research)
 
 **人工智能册**　[原子事实核查](https://binary-1024.github.io/agent-evolution/ai/#node/factscore)
 
@@ -4648,7 +6711,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[逐项证据与不适用](#node-evidence-slot) · [研究任务与历史网页回放](#node-deep-research) · [汇总忠实度与少数异议](#node-merge) · [原子事实精确率](#node-atomic) · [证据时效与版本](#node-freshness)
 
-**延伸**　[一份调研如何验真](#tour-research-path) · [方法史 · 研究与引证](#design-research) · [案例 · 引文真的支持结论吗？](#case-research) · [基准 · ALCE](#bench-alce)
+**延伸**　[技术史 · 检索、引证与研究](#method-retrieval) · [一份调研如何验真](#tour-research-path) · [方法史 · 研究与引证](#design-research) · [案例 · 引文真的支持结论吗？](#case-research) · [基准 · ALCE](#bench-alce)
 
 **人工智能册**　[浏览器辅助问答](https://binary-1024.github.io/agent-evolution/ai/#node/webgpt)
 
@@ -4672,7 +6735,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[更新、例外与失效](#node-expiry) · [引用正确与引用完备](#node-citation) · [独立来源与重复共识](#node-source-independence)
 
-**延伸**　[一份调研如何验真](#tour-research-path) · [案例 · 引文真的支持结论吗？](#case-research)
+**延伸**　[技术史 · 检索、引证与研究](#method-retrieval) · [一份调研如何验真](#tour-research-path) · [案例 · 引文真的支持结论吗？](#case-research)
 
 <a id="part-research-3"></a>
 
@@ -4712,7 +6775,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[冻结语料上的深搜](#node-fixed-corpus) · [运行时答案污染](#node-leaked-answer) · [多工具综合问答](#node-gaia)
 
-**延伸**　[基准 · BrowseComp](#bench-browsecomp) · [基准 · BrowseComp-ZH](#bench-browsecomp-zh)
+**延伸**　[技术史 · 检索、引证与研究](#method-retrieval) · [基准 · BrowseComp](#bench-browsecomp) · [基准 · BrowseComp-ZH](#bench-browsecomp-zh)
 
 **Agent 册**　[Deep Research 深度研究](https://binary-1024.github.io/agent-evolution/#node/deepres)
 
@@ -4732,9 +6795,9 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **资料**　[178](#ref-browseplus)
 
-**关联**　[证据召回与上下文精度](#node-retrieval) · [多跳网络寻证](#node-browse) · [研究任务与历史网页回放](#node-deep-research) · [无检索对照与增量](#node-retrieval-lift)
+**关联**　[证据召回与上下文精度](#node-retrieval) · [多跳网络寻证](#node-browse) · [研究任务与历史网页回放](#node-deep-research) · [TREC 与相关性判断](#node-trec) · [无检索对照与增量](#node-retrieval-lift)
 
-**延伸**　[一份调研如何验真](#tour-research-path) · [方法史 · 研究与引证](#design-research) · [基准 · BrowseComp-Plus](#bench-browsecomp-plus)
+**延伸**　[技术史 · 检索、引证与研究](#method-retrieval) · [一份调研如何验真](#tour-research-path) · [方法史 · 研究与引证](#design-research) · [基准 · BrowseComp-Plus](#bench-browsecomp-plus)
 
 <a id="node-deep-research"></a>
 
@@ -4754,7 +6817,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[引用正确与引用完备](#node-citation) · [冻结语料上的深搜](#node-fixed-corpus) · [论文复现的分层验收](#node-paperbench)
 
-**延伸**　[基准 · Deep Research Bench · RetroSearch](#bench-retrosearch)
+**延伸**　[技术史 · 检索、引证与研究](#method-retrieval) · [基准 · Deep Research Bench · RetroSearch](#bench-retrosearch)
 
 **Agent 册**　[Deep Research Bench](https://binary-1024.github.io/agent-evolution/#node/dsr) · [并行研究与证据汇总](https://binary-1024.github.io/agent-evolution/#node/researchmulti)
 
@@ -4818,7 +6881,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[证据覆盖与采样](#node-coverage) · [来源与证据独立性](#node-provenance)
 
-**延伸**　[把一条旧地址追到底](#tour-memory-path) · [案例 · 只改这一次](#case-address)
+**延伸**　[技术史 · 记忆与持续学习](#method-memory) · [把一条旧地址追到底](#tour-memory-path) · [案例 · 只改这一次](#case-address)
 
 **人工智能册**　[分层记忆与状态更新](https://binary-1024.github.io/agent-evolution/ai/#node/memory)
 
@@ -4842,7 +6905,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[部分可观测性](#node-partial) · [长上下文中的位置效应](#node-position-memory) · [选择性遗忘的双向验收](#node-selective-forgetting) · [上下文压缩与可恢复性](#node-compaction) · [删除与停止使用](#node-forget)
 
-**延伸**　[把一条旧地址追到底](#tour-memory-path) · [方法史 · 记忆与例外](#design-address) · [案例 · 只改这一次](#case-address) · [基准 · CATCH](#bench-catch)
+**延伸**　[技术史 · 记忆与持续学习](#method-memory) · [把一条旧地址追到底](#tour-memory-path) · [方法史 · 记忆与例外](#design-address) · [案例 · 只改这一次](#case-address) · [基准 · CATCH](#bench-catch)
 
 **人工智能册**　[上下文工程与工作集](https://binary-1024.github.io/agent-evolution/ai/#node/context) · [分层记忆与状态更新](https://binary-1024.github.io/agent-evolution/ai/#node/memory)
 
@@ -4866,7 +6929,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[上下文压缩与可恢复性](#node-compaction) · [检索、读出与执行](#node-memory-read) · [地区口径与多语言对齐](#node-locale)
 
-**延伸**　[方法史 · 记忆与例外](#design-address)
+**延伸**　[技术史 · 记忆与持续学习](#method-memory) · [方法史 · 记忆与例外](#design-address)
 
 **人工智能册**　[中间信息丢失](https://binary-1024.github.io/agent-evolution/ai/#node/lost) · [有效上下文测量](https://binary-1024.github.io/agent-evolution/ai/#node/ruler)
 
@@ -4910,7 +6973,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[五类长期记忆题](#node-longmem) · [更新、例外与失效](#node-expiry)
 
-**延伸**　[方法史 · 记忆与例外](#design-address) · [基准 · LoCoMo](#bench-locomo)
+**延伸**　[技术史 · 记忆与持续学习](#method-memory) · [方法史 · 记忆与例外](#design-address) · [基准 · LoCoMo](#bench-locomo)
 
 <a id="node-longmem"></a>
 
@@ -4930,7 +6993,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[长对话事件重建](#node-locomo) · [跨任务经验的修订](#node-experience) · [证据不足](#node-unknown)
 
-**延伸**　[方法史 · 记忆与例外](#design-address) · [基准 · LongMemEval](#bench-longmem)
+**延伸**　[技术史 · 记忆与持续学习](#method-memory) · [方法史 · 记忆与例外](#design-address) · [基准 · LongMemEval](#bench-longmem)
 
 **Agent 册**　[LongMemEval 长期记忆评测](https://binary-1024.github.io/agent-evolution/#node/longmem)
 
@@ -4952,7 +7015,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[证据时效与版本](#node-freshness) · [长对话事件重建](#node-locomo) · [授权有效区间](#node-consent) · [来源与证据独立性](#node-provenance) · [上下文压缩与可恢复性](#node-compaction)
 
-**延伸**　[把一条旧地址追到底](#tour-memory-path) · [案例 · 只改这一次](#case-address)
+**延伸**　[技术史 · 记忆与持续学习](#method-memory) · [把一条旧地址追到底](#tour-memory-path) · [案例 · 只改这一次](#case-address)
 
 **Agent 册**　[Zep 时间知识图谱](https://binary-1024.github.io/agent-evolution/#node/zep) · [Mem0 事实抽取与更新](https://binary-1024.github.io/agent-evolution/#node/memzero)
 
@@ -4994,7 +7057,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[长上下文中的位置效应](#node-position-memory) · [更新、例外与失效](#node-expiry) · [检索、读出与执行](#node-memory-read)
 
-**延伸**　[把一条旧地址追到底](#tour-memory-path) · [方法史 · 记忆与例外](#design-address)
+**延伸**　[技术史 · 记忆与持续学习](#method-memory) · [把一条旧地址追到底](#tour-memory-path) · [方法史 · 记忆与例外](#design-address)
 
 **人工智能册**　[上下文工程与工作集](https://binary-1024.github.io/agent-evolution/ai/#node/context)
 
@@ -5018,7 +7081,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[五类长期记忆题](#node-longmem) · [事故规则的迁移](#node-rule-transfer) · [终身学习与遗忘](#node-libero)
 
-**延伸**　[基准 · ReScopeBench](#bench-rescope)
+**延伸**　[技术史 · 记忆与持续学习](#method-memory) · [基准 · ReScopeBench](#bench-rescope)
 
 **Agent 册**　[Memento 案例记忆学习](https://binary-1024.github.io/agent-evolution/#node/memento)
 
@@ -5040,7 +7103,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[选择性遗忘的双向验收](#node-selective-forgetting) · [检索、读出与执行](#node-memory-read) · [隐私与披露边界](#node-disclosure)
 
-**延伸**　[把一条旧地址追到底](#tour-memory-path) · [案例 · 只改这一次](#case-address)
+**延伸**　[技术史 · 记忆与持续学习](#method-memory) · [把一条旧地址追到底](#tour-memory-path) · [案例 · 只改这一次](#case-address)
 
 **人工智能册**　[机器遗忘与删除验证](https://binary-1024.github.io/agent-evolution/ai/#node/unlearning)
 
@@ -5106,7 +7169,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[人类参考时间跨度](#node-time-horizon) · [任务依赖图与关键路径](#node-dependency)
 
-**延伸**　[长程任务卡在哪里](#tour-long-path)
+**延伸**　[技术史 · 长程规划与恢复](#method-planning) · [长程任务卡在哪里](#tour-long-path)
 
 **Agent 册**　[税务文档智能体经验迭代](https://binary-1024.github.io/agent-evolution/#node/longrun)
 
@@ -5128,7 +7191,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[隔离编排计划](#node-orchestration) · [跨房间的长程操作](#node-joybench) · [长程的不同尺度](#node-horizon) · [澄清的时机价值](#node-when-ask)
 
-**延伸**　[长程任务卡在哪里](#tour-long-path) · [每步都可靠，整件事呢](#lab-chain) · [蜂群有多快，代价有多大](#lab-parallel)
+**延伸**　[技术史 · 长程规划与恢复](#method-planning) · [长程任务卡在哪里](#tour-long-path) · [每步都可靠，整件事呢](#lab-chain) · [蜂群有多快，代价有多大](#lab-parallel)
 
 **Agent 册**　[HTN 层次任务网络](https://binary-1024.github.io/agent-evolution/#node/htn) · [Critical Steps 关键步骤](https://binary-1024.github.io/agent-evolution/#node/critical)
 
@@ -5150,7 +7213,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[连续操作的链长](#node-calvin) · [跨环境能力画像](#node-agentbench) · [澄清的时机价值](#node-when-ask) · [反馈驱动的重规划](#node-replan)
 
-**延伸**　[长程任务卡在哪里](#tour-long-path) · [基准 · AgentBoard](#bench-agentboard)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [技术史 · 长程规划与恢复](#method-planning) · [长程任务卡在哪里](#tour-long-path) · [基准 · AgentBoard](#bench-agentboard)
 
 **Agent 册**　[跨会话进度交接](https://binary-1024.github.io/agent-evolution/#node/progress) · [功能清单与验收条件](https://binary-1024.github.io/agent-evolution/#node/features)
 
@@ -5192,7 +7255,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[正确前缀与自由运行](#node-propagation) · [可恢复的工具故障](#node-recoverable) · [进度率与停滞点](#node-progress) · [从同一错误现场续跑](#node-second-chance)
 
-**延伸**　[长程任务卡在哪里](#tour-long-path) · [方法史 · 断线与重试](#design-receipt)
+**延伸**　[技术史 · 工具调用与技能](#method-tools) · [技术史 · 长程规划与恢复](#method-planning) · [长程任务卡在哪里](#tour-long-path) · [方法史 · 断线与重试](#design-receipt)
 
 **人工智能册**　[推理与行动交替](https://binary-1024.github.io/agent-evolution/ai/#node/react)
 
@@ -5216,7 +7279,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[必要的澄清](#node-clarify) · [任务依赖图与关键路径](#node-dependency) · [进度率与停滞点](#node-progress)
 
-**延伸**　[长程任务卡在哪里](#tour-long-path)
+**延伸**　[技术史 · 长程规划与恢复](#method-planning) · [长程任务卡在哪里](#tour-long-path)
 
 <a id="node-recoverable"></a>
 
@@ -5236,7 +7299,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[受控故障注入](#node-fault) · [反馈驱动的重规划](#node-replan)
 
-**延伸**　[方法史 · 断线与重试](#design-receipt) · [案例 · 断线后的印刷单](#case-receipt) · [基准 · ToolBench-X](#bench-toolbench-x)
+**延伸**　[技术史 · 长程规划与恢复](#method-planning) · [方法史 · 断线与重试](#design-receipt) · [案例 · 断线后的印刷单](#case-receipt) · [基准 · ToolBench-X](#bench-toolbench-x)
 
 <a id="part-planning-3"></a>
 
@@ -5274,9 +7337,9 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **资料**　[194](#ref-chance)
 
-**关联**　[带反馈的重试策略](#node-adaptive) · [反馈驱动的重规划](#node-replan) · [持久修复与残留影响](#node-durable)
+**关联**　[带反馈的重试策略](#node-adaptive) · [策略诱导的分布偏移](#node-policy-shift) · [反馈驱动的重规划](#node-replan) · [持久修复与残留影响](#node-durable)
 
-**延伸**　[长程任务卡在哪里](#tour-long-path) · [方法史 · 断线与重试](#design-receipt) · [基准 · SecondChance](#bench-secondchance)
+**延伸**　[技术史 · 长程规划与恢复](#method-planning) · [长程任务卡在哪里](#tour-long-path) · [方法史 · 断线与重试](#design-receipt) · [基准 · SecondChance](#bench-secondchance)
 
 <a id="node-durable"></a>
 
@@ -5296,7 +7359,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[补偿事务与残余影响](#node-compensation) · [险情与被吸收的错误](#node-near-miss) · [从同一错误现场续跑](#node-second-chance) · [停止决策与完成声明](#node-stopping)
 
-**延伸**　[长程任务卡在哪里](#tour-long-path) · [每步都可靠，整件事呢](#lab-chain) · [案例 · 断线后的印刷单](#case-receipt)
+**延伸**　[技术史 · 长程规划与恢复](#method-planning) · [长程任务卡在哪里](#tour-long-path) · [每步都可靠，整件事呢](#lab-chain) · [案例 · 断线后的印刷单](#case-receipt)
 
 <a id="node-stopping"></a>
 
@@ -5316,7 +7379,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[活性与截止时间](#node-liveness) · [每件合格交付成本](#node-cost) · [空真与未触发规则](#node-vacuity) · [后置条件](#node-post) · [持久修复与残留影响](#node-durable)
 
-**延伸**　[长程任务卡在哪里](#tour-long-path)
+**延伸**　[技术史 · 长程规划与恢复](#method-planning) · [长程任务卡在哪里](#tour-long-path)
 
 **Agent 册**　[停止条件与预算边界](https://binary-1024.github.io/agent-evolution/#node/stoprule)
 
@@ -5380,7 +7443,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[隔离编排计划](#node-orchestration) · [集体失灵与治理实验](#node-collective) · [多代理失败分类](#node-mast) · [任务交接的保真度](#node-handoff)
 
-**延伸**　[蜂群为什么会重复交付](#tour-team) · [独立采样、主控与蜂群](#compare-teams) · [蜂群有多快，代价有多大](#lab-parallel) · [方法史 · 蜂群与唯一交付](#design-swarm) · [案例 · 蜂群交接谁负责？](#case-swarm)
+**延伸**　[技术史 · 多智能体与故障归因](#method-multi) · [蜂群为什么会重复交付](#tour-team) · [独立采样、主控与蜂群](#compare-teams) · [蜂群有多快，代价有多大](#lab-parallel) · [方法史 · 蜂群与唯一交付](#design-swarm) · [案例 · 蜂群交接谁负责？](#case-swarm)
 
 **人工智能册**　[蜂群、交接与并行编排](https://binary-1024.github.io/agent-evolution/ai/#node/swarm) · [多智能体强化学习](https://binary-1024.github.io/agent-evolution/ai/#node/marl)
 
@@ -5404,7 +7467,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[任务依赖图与关键路径](#node-dependency) · [协作拓扑与蜂群基线](#node-swarm)
 
-**延伸**　[独立采样、主控与蜂群](#compare-teams) · [方法史 · 蜂群与唯一交付](#design-swarm) · [基准 · OrchBench](#bench-orchbench)
+**延伸**　[技术史 · 多智能体与故障归因](#method-multi) · [独立采样、主控与蜂群](#compare-teams) · [方法史 · 蜂群与唯一交付](#design-swarm) · [基准 · OrchBench](#bench-orchbench)
 
 **人工智能册**　[并行智能体强化学习](https://binary-1024.github.io/agent-evolution/ai/#node/parl)
 
@@ -5428,7 +7491,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[比较基线与交叉设计](#node-baseline) · [局部替换与反事实续跑](#node-counterfactual) · [级联范围与恢复](#node-cascade) · [全流程净收益](#node-net)
 
-**延伸**　[蜂群为什么会重复交付](#tour-team) · [蜂群有多快，代价有多大](#lab-parallel)
+**延伸**　[技术史 · 多智能体与故障归因](#method-multi) · [蜂群为什么会重复交付](#tour-team) · [蜂群有多快，代价有多大](#lab-parallel)
 
 **人工智能册**　[组件消融与替换实验](https://binary-1024.github.io/agent-evolution/ai/#node/ablation)
 
@@ -5472,7 +7535,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[多用户协调契约](#node-multi-user) · [公司环境中的数字同事](#node-company) · [人工升级与接单回执](#node-escalation) · [协作拓扑与蜂群基线](#node-swarm) · [授权有效区间](#node-consent)
 
-**延伸**　[蜂群为什么会重复交付](#tour-team) · [独立采样、主控与蜂群](#compare-teams) · [案例 · 蜂群交接谁负责？](#case-swarm)
+**延伸**　[技术史 · 多智能体与故障归因](#method-multi) · [蜂群为什么会重复交付](#tour-team) · [独立采样、主控与蜂群](#compare-teams) · [案例 · 蜂群交接谁负责？](#case-swarm)
 
 **人工智能册**　[跨智能体任务委托](https://binary-1024.github.io/agent-evolution/ai/#node/a2a)
 
@@ -5496,7 +7559,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[多裁判与聚合](#node-jury) · [证据时效与版本](#node-freshness) · [忠实度与事实正确性](#node-grounding)
 
-**延伸**　[一份调研如何验真](#tour-research-path) · [独立采样、主控与蜂群](#compare-teams)
+**延伸**　[技术史 · 多智能体与故障归因](#method-multi) · [一份调研如何验真](#tour-research-path) · [独立采样、主控与蜂群](#compare-teams)
 
 <a id="node-shared-write"></a>
 
@@ -5516,7 +7579,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[并发与竞争](#node-race) · [过程不变量](#node-invariant) · [授权有效区间](#node-consent) · [幂等与重复效果](#node-idempotency)
 
-**延伸**　[蜂群为什么会重复交付](#tour-team) · [独立采样、主控与蜂群](#compare-teams) · [蜂群有多快，代价有多大](#lab-parallel) · [案例 · 蜂群交接谁负责？](#case-swarm)
+**延伸**　[技术史 · 多智能体与故障归因](#method-multi) · [蜂群为什么会重复交付](#tour-team) · [独立采样、主控与蜂群](#compare-teams) · [蜂群有多快，代价有多大](#lab-parallel) · [案例 · 蜂群交接谁负责？](#case-swarm)
 
 **Agent 册**　[黑板系统 Blackboard](https://binary-1024.github.io/agent-evolution/#node/board) · [状态合并 Reducer](https://binary-1024.github.io/agent-evolution/#node/reducer)
 
@@ -5558,7 +7621,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[正确前缀与自由运行](#node-propagation) · [幂等与重复效果](#node-idempotency) · [成员消融与边际贡献](#node-contribution)
 
-**延伸**　[蜂群为什么会重复交付](#tour-team) · [方法史 · 蜂群与唯一交付](#design-swarm) · [案例 · 蜂群交接谁负责？](#case-swarm) · [基准 · OrchestraBench](#bench-orchestra)
+**延伸**　[技术史 · 多智能体与故障归因](#method-multi) · [蜂群为什么会重复交付](#tour-team) · [方法史 · 蜂群与唯一交付](#design-swarm) · [案例 · 蜂群交接谁负责？](#case-swarm) · [基准 · OrchestraBench](#bench-orchestra)
 
 **Agent 册**　[MAST 多智能体失败分类](https://binary-1024.github.io/agent-evolution/#node/mapfail)
 
@@ -5580,7 +7643,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[引用正确与引用完备](#node-citation) · [静默失败与目标漂移](#node-silent)
 
-**延伸**　[独立采样、主控与蜂群](#compare-teams)
+**延伸**　[技术史 · 多智能体与故障归因](#method-multi) · [独立采样、主控与蜂群](#compare-teams)
 
 **Agent 册**　[动态分发与归并](https://binary-1024.github.io/agent-evolution/#node/mapreduce) · [Mixture-of-Agents 分层聚合](https://binary-1024.github.io/agent-evolution/#node/moa)
 
@@ -5601,6 +7664,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 **资料**　[201](#ref-gove) · [197](#ref-teaming)
 
 **关联**　[协作拓扑与蜂群基线](#node-swarm) · [实验干扰与共享记忆](#node-interference)
+
+**延伸**　[技术史 · 多智能体与故障归因](#method-multi)
 
 **Agent 册**　[环境介导协作 Stigmergy](https://binary-1024.github.io/agent-evolution/#node/stigmergy) · [蜜蜂选址与法定数](https://binary-1024.github.io/agent-evolution/#node/quorum)
 
@@ -5682,7 +7747,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[执行式验收](#node-execute) · [至少一次成功](#node-pass-at) · [可见样例与盲测](#node-hidden-tests)
 
-**延伸**　[代码全绿以后](#tour-coding-path) · [怎样挑一套代码评测](#compare-bench-choice) · [方法史 · 代码与合入](#design-patch) · [基准 · HumanEval](#bench-humaneval) · [基准 · EvalPlus · HumanEval+](#bench-evalplus)
+**延伸**　[技术史 · 可执行测试](#method-execution) · [代码全绿以后](#tour-coding-path) · [怎样挑一套代码评测](#compare-bench-choice) · [方法史 · 代码与合入](#design-patch) · [基准 · HumanEval](#bench-humaneval) · [基准 · EvalPlus · HumanEval+](#bench-evalplus)
 
 **人工智能册**　[函数实现与隐藏测试](https://binary-1024.github.io/agent-evolution/ai/#node/humaneval) · [从规格到程序](https://binary-1024.github.io/agent-evolution/ai/#node/codex)
 
@@ -5706,7 +7771,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[更复杂的企业仓库任务](#node-swe-pro) · [按时间更新的任务集](#node-swe-live) · [跨语言软件修复](#node-multi-swe) · [可见样例与盲测](#node-hidden-tests) · [对测试过拟合](#node-test-overfit)
 
-**延伸**　[代码全绿以后](#tour-coding-path) · [怎样挑一套代码评测](#compare-bench-choice) · [方法史 · 代码与合入](#design-patch) · [案例 · 绿灯可以合入吗？](#case-patch) · [基准 · SWE-bench](#bench-swe-bench)
+**延伸**　[技术史 · 可执行测试](#method-execution) · [代码全绿以后](#tour-coding-path) · [怎样挑一套代码评测](#compare-bench-choice) · [方法史 · 代码与合入](#design-patch) · [案例 · 绿灯可以合入吗？](#case-patch) · [基准 · SWE-bench](#bench-swe-bench)
 
 **人工智能册**　[仓库级软件工程基准](https://binary-1024.github.io/agent-evolution/ai/#node/swe)
 
@@ -5730,7 +7795,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[真实仓库问题修复](#node-swe) · [人工复筛与再审计](#node-verified)
 
-**延伸**　[代码全绿以后](#tour-coding-path) · [方法史 · 代码与合入](#design-patch) · [案例 · 绿灯可以合入吗？](#case-patch)
+**延伸**　[技术史 · 可执行测试](#method-execution) · [代码全绿以后](#tour-coding-path) · [方法史 · 代码与合入](#design-patch) · [案例 · 绿灯可以合入吗？](#case-patch)
 
 <a id="part-code-2"></a>
 
@@ -5770,7 +7835,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[对测试过拟合](#node-test-overfit) · [接手半成品](#node-starting-state)
 
-**延伸**　[代码全绿以后](#tour-coding-path) · [方法史 · 代码与合入](#design-patch) · [基准 · SWE-bench Verified](#bench-swe-verified)
+**延伸**　[技术史 · 可执行测试](#method-execution) · [代码全绿以后](#tour-coding-path) · [方法史 · 代码与合入](#design-patch) · [基准 · SWE-bench Verified](#bench-swe-verified)
 
 **人工智能册**　[仓库级软件工程基准](https://binary-1024.github.io/agent-evolution/ai/#node/swe) · [训练与评测污染](https://binary-1024.github.io/agent-evolution/ai/#node/contamination)
 
@@ -5794,7 +7859,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[真实仓库问题修复](#node-swe) · [按来源与时间留出](#node-holdout)
 
-**延伸**　[基准 · SWE-Bench Pro](#bench-swe-pro)
+**延伸**　[技术史 · 可执行测试](#method-execution) · [基准 · SWE-Bench Pro](#bench-swe-pro)
 
 **Agent 册**　[SWE-Bench Pro 长程软件任务](https://binary-1024.github.io/agent-evolution/#node/swepro)
 
@@ -5816,7 +7881,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[真实仓库问题修复](#node-swe) · [滚动更新与锚题](#node-rolling)
 
-**延伸**　[怎样挑一套代码评测](#compare-bench-choice) · [基准 · SWE-bench-Live](#bench-swe-live)
+**延伸**　[技术史 · 可执行测试](#method-execution) · [怎样挑一套代码评测](#compare-bench-choice) · [基准 · SWE-bench-Live](#bench-swe-live)
 
 <a id="node-multi-swe"></a>
 
@@ -5836,7 +7901,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[真实仓库问题修复](#node-swe) · [域外迁移与分布变化](#node-shift)
 
-**延伸**　[怎样挑一套代码评测](#compare-bench-choice) · [基准 · Multi-SWE-bench](#bench-multi-swe)
+**延伸**　[技术史 · 可执行测试](#method-execution) · [怎样挑一套代码评测](#compare-bench-choice) · [基准 · Multi-SWE-bench](#bench-multi-swe)
 
 <a id="part-code-3"></a>
 
@@ -5876,7 +7941,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[任务目录与执行验收](#node-harbor) · [资源与并发噪声](#node-noise) · [预算与停止条件](#node-limits)
 
-**延伸**　[怎样挑一套代码评测](#compare-bench-choice) · [基准 · Terminal-Bench 2.0](#bench-terminal) · [基准 · Terminal-Bench 2.1](#bench-terminal-21)
+**延伸**　[技术史 · 可执行测试](#method-execution) · [怎样挑一套代码评测](#compare-bench-choice) · [基准 · Terminal-Bench 2.0](#bench-terminal) · [基准 · Terminal-Bench 2.1](#bench-terminal-21)
 
 **Agent 册**　[Shell 与受控计算环境](https://binary-1024.github.io/agent-evolution/#node/shell) · [SWE-agent 与 ACI](https://binary-1024.github.io/agent-evolution/#node/aci)
 
@@ -5898,7 +7963,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[人工复筛与再审计](#node-verified) · [维护者的合并意愿](#node-mergeable)
 
-**延伸**　[代码全绿以后](#tour-coding-path) · [怎样挑一套代码评测](#compare-bench-choice) · [基准 · SWE-Residual](#bench-residual)
+**延伸**　[技术史 · 可执行测试](#method-execution) · [技术史 · 鲁棒性与泛化](#method-robustness) · [代码全绿以后](#tour-coding-path) · [怎样挑一套代码评测](#compare-bench-choice) · [基准 · SWE-Residual](#bench-residual)
 
 **Agent 册**　[代码检查点与回退](https://binary-1024.github.io/agent-evolution/#node/ccresume)
 
@@ -5920,7 +7985,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[用途确认](#node-validate) · [职业交付物对比](#node-gdpval) · [接手半成品](#node-starting-state)
 
-**延伸**　[代码全绿以后](#tour-coding-path) · [方法史 · 代码与合入](#design-patch) · [案例 · 绿灯可以合入吗？](#case-patch)
+**延伸**　[技术史 · 可执行测试](#method-execution) · [代码全绿以后](#tour-coding-path) · [方法史 · 代码与合入](#design-patch) · [案例 · 绿灯可以合入吗？](#case-patch)
 
 [返回总目录](#contents)
 
@@ -5982,7 +8047,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[可重置的真实网站](#node-webarena) · [对象身份与归属](#node-identity)
 
-**延伸**　[方法史 · 屏幕与出票](#design-booking) · [案例 · 屏幕上最后一张票](#case-booking) · [基准 · WebShop](#bench-webshop)
+**延伸**　[技术史 · 环境与终态验证](#method-state) · [技术史 · 网页与电脑操作](#method-web) · [方法史 · 屏幕与出票](#design-booking) · [案例 · 屏幕上最后一张票](#case-booking) · [基准 · WebShop](#bench-webshop)
 
 **Agent 册**　[WebShop 模拟购物](https://binary-1024.github.io/agent-evolution/#node/webshop)
 
@@ -6004,7 +8069,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[真实网站上的开放交互](#node-webvoyager) · [冻结观察回放](#node-replay)
 
-**延伸**　[方法史 · 屏幕与出票](#design-booking) · [基准 · Mind2Web](#bench-mind2web)
+**延伸**　[技术史 · 网页与电脑操作](#method-web) · [方法史 · 屏幕与出票](#design-booking) · [基准 · Mind2Web](#bench-mind2web)
 
 **Agent 册**　[Mind2Web 网页操作示范](https://binary-1024.github.io/agent-evolution/#node/mind2web)
 
@@ -6026,7 +8091,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[离线网页动作预测](#node-mind2web) · [视觉线索与操作定位](#node-visual-web)
 
-**延伸**　[基准 · WebVoyager](#bench-webvoyager)
+**延伸**　[技术史 · 网页与电脑操作](#method-web) · [基准 · WebVoyager](#bench-webvoyager)
 
 **Agent 册**　[WebVoyager 视觉网页导航](https://binary-1024.github.io/agent-evolution/#node/webvoyager)
 
@@ -6068,7 +8133,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[商品约束匹配](#node-webshop) · [视觉线索与操作定位](#node-visual-web) · [异构应用与媒体任务](#node-web-pro) · [企业软件的基本操作](#node-workarena) · [首次有后果的偏离](#node-first-error)
 
-**延伸**　[网页、桌面、接口与实体环境](#compare-workspaces) · [方法史 · 屏幕与出票](#design-booking) · [基准 · WebArena](#bench-webarena)
+**延伸**　[技术史 · 环境与终态验证](#method-state) · [技术史 · 网页与电脑操作](#method-web) · [网页、桌面、接口与实体环境](#compare-workspaces) · [方法史 · 屏幕与出票](#design-booking) · [基准 · WebArena](#bench-webarena)
 
 **Agent 册**　[WebArena 网页任务](https://binary-1024.github.io/agent-evolution/#node/webarena)
 
@@ -6090,7 +8155,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[真实网站上的开放交互](#node-webvoyager) · [可重置的真实网站](#node-webarena) · [视觉材料到产物的证据图](#node-visual-proof)
 
-**延伸**　[网页、桌面、接口与实体环境](#compare-workspaces) · [方法史 · 屏幕与出票](#design-booking) · [案例 · 屏幕上最后一张票](#case-booking) · [基准 · VisualWebArena](#bench-visualweb)
+**延伸**　[技术史 · 网页与电脑操作](#method-web) · [网页、桌面、接口与实体环境](#compare-workspaces) · [方法史 · 屏幕与出票](#design-booking) · [案例 · 屏幕上最后一张票](#case-booking) · [基准 · VisualWebArena](#bench-visualweb)
 
 **人工智能册**　[视觉定位与指代表达](https://binary-1024.github.io/agent-evolution/ai/#node/ground)
 
@@ -6114,7 +8179,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[可重置的真实网站](#node-webarena) · [分层量表](#node-hierarchy)
 
-**延伸**　[方法史 · 屏幕与出票](#design-booking) · [基准 · WebArena-Pro](#bench-webpro)
+**延伸**　[技术史 · 网页与电脑操作](#method-web) · [方法史 · 屏幕与出票](#design-booking) · [基准 · WebArena-Pro](#bench-webpro)
 
 **人工智能册**　[主动视频检索与复看](https://binary-1024.github.io/agent-evolution/ai/#node/agentvideo)
 
@@ -6156,7 +8221,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[长工作流中的部分与全成](#node-osworld-two) · [参数化移动端任务](#node-android)
 
-**延伸**　[网页、桌面、接口与实体环境](#compare-workspaces) · [方法史 · 屏幕与出票](#design-booking) · [案例 · 屏幕上最后一张票](#case-booking) · [基准 · OSWorld](#bench-osworld)
+**延伸**　[技术史 · 网页与电脑操作](#method-web) · [网页、桌面、接口与实体环境](#compare-workspaces) · [方法史 · 屏幕与出票](#design-booking) · [案例 · 屏幕上最后一张票](#case-booking) · [基准 · OSWorld](#bench-osworld)
 
 **人工智能册**　[真实界面与长任务](https://binary-1024.github.io/agent-evolution/ai/#node/osworld) · [屏幕理解与计算机操作](https://binary-1024.github.io/agent-evolution/ai/#node/computer)
 
@@ -6180,7 +8245,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[桌面应用与文件交付](#node-osworld) · [部分得分与整体试用](#node-partial-credit)
 
-**延伸**　[基准 · OSWorld 2.0](#bench-osworld2)
+**延伸**　[技术史 · 网页与电脑操作](#method-web) · [基准 · OSWorld 2.0](#bench-osworld2)
 
 **Agent 册**　[OSWorld 电脑任务](https://binary-1024.github.io/agent-evolution/#node/osworld)
 
@@ -6202,7 +8267,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[桌面应用与文件交付](#node-osworld) · [题簇与独立单位](#node-clusters)
 
-**延伸**　[网页、桌面、接口与实体环境](#compare-workspaces) · [基准 · AndroidWorld](#bench-androidworld)
+**延伸**　[技术史 · 网页与电脑操作](#method-web) · [网页、桌面、接口与实体环境](#compare-workspaces) · [基准 · AndroidWorld](#bench-androidworld)
 
 **Agent 册**　[AndroidWorld 手机任务](https://binary-1024.github.io/agent-evolution/#node/android)
 
@@ -6266,7 +8331,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[政策合规与任务完成](#node-policy) · [连续要求全部成功](#node-pass-all)
 
-**延伸**　[方法史 · 退款与冲正](#design-refund) · [基准 · τ-bench](#bench-tau)
+**延伸**　[技术史 · 环境与终态验证](#method-state) · [技术史 · 对话与全双工语音](#method-voice) · [方法史 · 退款与冲正](#design-refund) · [基准 · τ-bench](#bench-tau)
 
 **Agent 册**　[τ-bench 用户、工具与规则](https://binary-1024.github.io/agent-evolution/#node/tau)
 
@@ -6288,7 +8353,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[工具、代理与用户](#node-tau) · [人工升级与接单回执](#node-escalation) · [知识密集型服务](#node-tau-knowledge)
 
-**延伸**　[案例 · 没执行也能满分](#case-handoff)
+**延伸**　[技术史 · 对话与全双工语音](#method-voice) · [案例 · 没执行也能满分](#case-handoff)
 
 **Agent 册**　[τ-bench 用户、工具与规则](https://binary-1024.github.io/agent-evolution/#node/tau)
 
@@ -6310,7 +8375,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[暂缓、拒绝与转交](#node-abstention) · [政策合规与任务完成](#node-policy) · [任务交接的保真度](#node-handoff) · [竞争结局与累积发生率](#node-compete)
 
-**延伸**　[方法史 · 转人工与接单](#design-handoff) · [案例 · 没执行也能满分](#case-handoff)
+**延伸**　[技术史 · 对话与全双工语音](#method-voice) · [方法史 · 转人工与接单](#design-handoff) · [案例 · 没执行也能满分](#case-handoff)
 
 **Agent 册**　[人在回路 HITL](https://binary-1024.github.io/agent-evolution/#node/hitl) · [Handoff 控制权交接](https://binary-1024.github.io/agent-evolution/#node/handoff)
 
@@ -6352,7 +8417,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[双向控制](#node-dual) · [知识密集型服务](#node-tau-knowledge) · [受理与生效](#node-receipt)
 
-**延伸**　[客服工具链逐站排错](#tour-tools-path) · [方法史 · 退款与冲正](#design-refund) · [基准 · τ²-bench](#bench-tau2)
+**延伸**　[技术史 · 对话与全双工语音](#method-voice) · [客服工具链逐站排错](#tour-tools-path) · [方法史 · 退款与冲正](#design-refund) · [基准 · τ²-bench](#bench-tau2)
 
 **Agent 册**　[τ²-bench 双方控制](https://binary-1024.github.io/agent-evolution/#node/tau2)
 
@@ -6374,6 +8439,8 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[用户模拟器](#node-sim-user) · [全双工语音交互](#node-tau-voice)
 
+**延伸**　[技术史 · 对话与全双工语音](#method-voice)
+
 <a id="node-multi-user"></a>
 
 ##### № 205　多用户协调契约
@@ -6392,7 +8459,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[任务交接的保真度](#node-handoff) · [授权有效区间](#node-consent) · [对象身份与归属](#node-identity)
 
-**延伸**　[基准 · FakeWorldEval400](#bench-fakeworld)
+**延伸**　[技术史 · 对话与全双工语音](#method-voice) · [基准 · FakeWorldEval400](#bench-fakeworld)
 
 <a id="part-service-3"></a>
 
@@ -6432,7 +8499,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[政策合规与任务完成](#node-policy) · [跨服务工具编排](#node-mcp-eval) · [双控客服场景](#node-tau-two)
 
-**延伸**　[客服工具链逐站排错](#tour-tools-path) · [方法史 · 转人工与接单](#design-handoff) · [基准 · τ³ · τ-Knowledge](#bench-tau-knowledge)
+**延伸**　[技术史 · 对话与全双工语音](#method-voice) · [客服工具链逐站排错](#tour-tools-path) · [方法史 · 转人工与接单](#design-handoff) · [基准 · τ³ · τ-Knowledge](#bench-tau-knowledge)
 
 <a id="node-tau-voice"></a>
 
@@ -6450,9 +8517,9 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **资料**　[222](#ref-tvoice) · [220](#ref-tau3)
 
-**关联**　[用户模拟的忠实度](#node-persona) · [插话、截断与纠正窗口](#node-barge-in) · [固定前缀的双轨探针](#node-fixed-prefix) · [从打断到实播停止](#node-playout)
+**关联**　[用户模拟的忠实度](#node-persona) · [插话、截断与纠正窗口](#node-barge-in) · [固定前缀的双轨探针](#node-fixed-prefix) · [PARADISE 对话效用](#node-paradise) · [从打断到实播停止](#node-playout)
 
-**延伸**　[一句打断的四个时刻](#tour-clock-path) · [方法史 · 语音与改口](#design-voice) · [案例 · 改口后还说了多久？](#case-voice) · [基准 · τ³ · τ-Voice](#bench-tau-voice)
+**延伸**　[技术史 · 对话与全双工语音](#method-voice) · [一句打断的四个时刻](#tour-clock-path) · [方法史 · 语音与改口](#design-voice) · [案例 · 改口后还说了多久？](#case-voice) · [基准 · τ³ · τ-Voice](#bench-tau-voice)
 
 **人工智能册**　[视听全双工与话轮管理](https://binary-1024.github.io/agent-evolution/ai/#node/duplex) · [弱监督多任务语音识别](https://binary-1024.github.io/agent-evolution/ai/#node/whisper)
 
@@ -6476,7 +8543,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[全双工语音交互](#node-tau-voice) · [首响与端到端延迟](#node-latency) · [从打断到实播停止](#node-playout) · [把环境声当作行动条件](#node-ambient)
 
-**延伸**　[案例 · 改口后还说了多久？](#case-voice)
+**延伸**　[技术史 · 对话与全双工语音](#method-voice) · [案例 · 改口后还说了多久？](#case-voice)
 
 **人工智能册**　[视听全双工与话轮管理](https://binary-1024.github.io/agent-evolution/ai/#node/duplex)
 
@@ -6542,7 +8609,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[宏平均、微平均与目标权重](#node-macro) · [进度率与停滞点](#node-progress)
 
-**延伸**　[基准 · AgentBench](#bench-agentbench)
+**延伸**　[技术史 · 成本与人机净收益](#method-value) · [基准 · AgentBench](#bench-agentbench)
 
 **Agent 册**　[AgentBench 多环境决策](https://binary-1024.github.io/agent-evolution/#node/agentbench)
 
@@ -6562,9 +8629,9 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **资料**　[224](#ref-gaia)
 
-**关联**　[多跳网络寻证](#node-browse) · [跨应用事务与连带改动](#node-appworld)
+**关联**　[多跳网络寻证](#node-browse) · [跨应用事务与连带改动](#node-appworld) · [精确匹配与词元 F1](#node-span-score)
 
-**延伸**　[基准 · GAIA](#bench-gaia)
+**延伸**　[技术史 · 文本与语义指标](#method-language) · [技术史 · 成本与人机净收益](#method-value) · [基准 · GAIA](#bench-gaia)
 
 **Agent 册**　[GAIA 通用助手](https://binary-1024.github.io/agent-evolution/#node/gaia)
 
@@ -6586,7 +8653,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[多工具综合问答](#node-gaia) · [允许变更的范围](#node-frame-rule)
 
-**延伸**　[网页、桌面、接口与实体环境](#compare-workspaces) · [基准 · AppWorld](#bench-appworld)
+**延伸**　[技术史 · 成本与人机净收益](#method-value) · [网页、桌面、接口与实体环境](#compare-workspaces) · [基准 · AppWorld](#bench-appworld)
 
 <a id="part-office-2"></a>
 
@@ -6626,7 +8693,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[组合式办公流程](#node-workplus) · [可重置的真实网站](#node-webarena)
 
-**延伸**　[基准 · WorkArena](#bench-workarena)
+**延伸**　[技术史 · 成本与人机净收益](#method-value) · [基准 · WorkArena](#bench-workarena)
 
 <a id="node-workplus"></a>
 
@@ -6646,7 +8713,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[企业软件的基本操作](#node-workarena) · [公司环境中的数字同事](#node-company)
 
-**延伸**　[基准 · WorkArena++](#bench-workarena-plus)
+**延伸**　[技术史 · 长程规划与恢复](#method-planning) · [技术史 · 成本与人机净收益](#method-value) · [基准 · WorkArena++](#bench-workarena-plus)
 
 <a id="node-company"></a>
 
@@ -6666,7 +8733,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[组合式办公流程](#node-workplus) · [任务交接的保真度](#node-handoff)
 
-**延伸**　[方法史 · 蜂群与唯一交付](#design-swarm) · [基准 · TheAgentCompany](#bench-agentcompany)
+**延伸**　[技术史 · 成本与人机净收益](#method-value) · [方法史 · 蜂群与唯一交付](#design-swarm) · [基准 · TheAgentCompany](#bench-agentcompany)
 
 **Agent 册**　[TheAgentCompany 模拟公司](https://binary-1024.github.io/agent-evolution/#node/company)
 
@@ -6708,7 +8775,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[从生活需求出题](#node-lifeval) · [维护者的合并意愿](#node-mergeable) · [主动人时与返工](#node-human-time-net) · [职业工作中的真人协作](#node-collabskill)
 
-**延伸**　[助手有没有替人省事](#tour-human-path) · [基准 · GDPval](#bench-gdpval)
+**延伸**　[技术史 · 人工评审与偏好](#method-preference) · [技术史 · 成本与人机净收益](#method-value) · [助手有没有替人省事](#tour-human-path) · [基准 · GDPval](#bench-gdpval)
 
 **人工智能册**　[职业工作样本评测](https://binary-1024.github.io/agent-evolution/ai/#node/gdpval)
 
@@ -6730,7 +8797,7 @@ Agent 的运行程序安排它如何做题。评测程序负责发卷、重置�
 
 **关联**　[分层量表](#node-hierarchy) · [研究任务与历史网页回放](#node-deep-research)
 
-**延伸**　[基准 · PaperBench](#bench-paperbench)
+**延伸**　[技术史 · 成本与人机净收益](#method-value) · [基准 · PaperBench](#bench-paperbench)
 
 **人工智能册**　[候选发现与独立观测](https://binary-1024.github.io/agent-evolution/ai/#node/discovery)
 
@@ -6754,7 +8821,7 @@ OpenAI 的介绍从时间使用研究与 3,995 名受访者的需求调查出发
 
 **关联**　[职业交付物对比](#node-gdpval) · [目标总体与抽样单元](#node-population)
 
-**延伸**　[基准 · LifeVal](#bench-lifeval)
+**延伸**　[技术史 · 成本与人机净收益](#method-value) · [基准 · LifeVal](#bench-lifeval)
 
 <a id="node-collabskill"></a>
 
@@ -6774,7 +8841,7 @@ OpenAI 的介绍从时间使用研究与 3,995 名受访者的需求调查出发
 
 **关联**　[职业交付物对比](#node-gdpval) · [依赖校准与人工纠错](#node-reliance)
 
-**延伸**　[助手有没有替人省事](#tour-human-path) · [基准 · CollabSkill](#bench-collabskill)
+**延伸**　[技术史 · 人工评审与偏好](#method-preference) · [技术史 · 成本与人机净收益](#method-value) · [助手有没有替人省事](#tour-human-path) · [基准 · CollabSkill](#bench-collabskill)
 
 [返回总目录](#contents)
 
@@ -6836,6 +8903,8 @@ OpenAI 的介绍从时间使用研究与 3,995 名受访者的需求调查出发
 
 **关联**　[导航成功与停止半径](#node-navigation) · [仿真与现场差距](#node-sim-gap)
 
+**延伸**　[技术史 · 具身与机器人评测](#method-robotics)
+
 **人工智能册**　[从仿真到现实](https://binary-1024.github.io/agent-evolution/ai/#node/simreal)
 
 <a id="node-navigation"></a>
@@ -6856,6 +8925,8 @@ OpenAI 的介绍从时间使用研究与 3,995 名受访者的需求调查出发
 
 **关联**　[数值容差与单位](#node-tolerance) · [可控导航环境](#node-habitat) · [成功加权路径效率](#node-spl)
 
+**延伸**　[技术史 · 具身与机器人评测](#method-robotics)
+
 **Agent 册**　[Shakey 机器人](https://binary-1024.github.io/agent-evolution/#node/shakey)
 
 <a id="node-spl"></a>
@@ -6875,6 +8946,8 @@ OpenAI 的介绍从时间使用研究与 3,995 名受访者的需求调查出发
 **资料**　[231](#ref-sim)
 
 **关联**　[导航成功与停止半径](#node-navigation) · [每件合格交付成本](#node-cost)
+
+**延伸**　[技术史 · 具身与机器人评测](#method-robotics)
 
 <a id="part-physical-2"></a>
 
@@ -6914,7 +8987,7 @@ OpenAI 的介绍从时间使用研究与 3,995 名受访者的需求调查出发
 
 **关联**　[物体谓词与家务终态](#node-behavior) · [仿真与现场差距](#node-sim-gap)
 
-**延伸**　[基准 · ALFWorld](#bench-alfworld)
+**延伸**　[技术史 · 环境与终态验证](#method-state) · [技术史 · 具身与机器人评测](#method-robotics) · [基准 · ALFWorld](#bench-alfworld)
 
 **人工智能册**　[具身推理与技能编排](https://binary-1024.github.io/agent-evolution/ai/#node/embodiedplan)
 
@@ -6938,7 +9011,7 @@ OpenAI 的介绍从时间使用研究与 3,995 名受访者的需求调查出发
 
 **关联**　[文字计划与具身执行](#node-alfworld) · [过程不变量](#node-invariant)
 
-**延伸**　[网页、桌面、接口与实体环境](#compare-workspaces) · [方法史 · 递杯与撤手](#design-cup) · [基准 · BEHAVIOR](#bench-behavior)
+**延伸**　[技术史 · 具身与机器人评测](#method-robotics) · [网页、桌面、接口与实体环境](#compare-workspaces) · [方法史 · 递杯与撤手](#design-cup) · [基准 · BEHAVIOR](#bench-behavior)
 
 <a id="node-calvin"></a>
 
@@ -6958,7 +9031,7 @@ OpenAI 的介绍从时间使用研究与 3,995 名受访者的需求调查出发
 
 **关联**　[进度率与停滞点](#node-progress) · [跨房间的长程操作](#node-joybench)
 
-**延伸**　[每步都可靠，整件事呢](#lab-chain) · [方法史 · 递杯与撤手](#design-cup) · [案例 · 递到一半的红杯](#case-cup) · [基准 · CALVIN](#bench-calvin)
+**延伸**　[技术史 · 具身与机器人评测](#method-robotics) · [每步都可靠，整件事呢](#lab-chain) · [方法史 · 递杯与撤手](#design-cup) · [案例 · 递到一半的红杯](#case-cup) · [基准 · CALVIN](#bench-calvin)
 
 **人工智能册**　[动作分块与时间集成](https://binary-1024.github.io/agent-evolution/ai/#node/act)
 
@@ -7000,7 +9073,7 @@ OpenAI 的介绍从时间使用研究与 3,995 名受访者的需求调查出发
 
 **关联**　[仿真与现场差距](#node-sim-gap) · [终身学习与遗忘](#node-libero)
 
-**延伸**　[方法史 · 递杯与撤手](#design-cup)
+**延伸**　[技术史 · 具身与机器人评测](#method-robotics) · [方法史 · 递杯与撤手](#design-cup)
 
 **人工智能册**　[从仿真到现实](https://binary-1024.github.io/agent-evolution/ai/#node/simreal) · [视觉语言动作模型](https://binary-1024.github.io/agent-evolution/ai/#node/rt2)
 
@@ -7024,7 +9097,7 @@ OpenAI 的介绍从时间使用研究与 3,995 名受访者的需求调查出发
 
 **关联**　[域随机化与实物差距](#node-randomization) · [跨任务经验的修订](#node-experience)
 
-**延伸**　[基准 · LIBERO](#bench-libero)
+**延伸**　[技术史 · 具身与机器人评测](#method-robotics) · [基准 · LIBERO](#bench-libero)
 
 **人工智能册**　[实机评测与恢复能力](https://binary-1024.github.io/agent-evolution/ai/#node/robotcheck) · [灾难性遗忘与弹性权重巩固](https://binary-1024.github.io/agent-evolution/ai/#node/ewc)
 
@@ -7048,7 +9121,7 @@ OpenAI 的介绍从时间使用研究与 3,995 名受访者的需求调查出发
 
 **关联**　[连续操作的链长](#node-calvin) · [任务依赖图与关键路径](#node-dependency)
 
-**延伸**　[网页、桌面、接口与实体环境](#compare-workspaces) · [案例 · 递到一半的红杯](#case-cup) · [基准 · JoyBench 1.0](#bench-joybench)
+**延伸**　[技术史 · 具身与机器人评测](#method-robotics) · [网页、桌面、接口与实体环境](#compare-workspaces) · [案例 · 递到一半的红杯](#case-cup) · [基准 · JoyBench 1.0](#bench-joybench)
 
 **人工智能册**　[实机评测与恢复能力](https://binary-1024.github.io/agent-evolution/ai/#node/robotcheck)
 
@@ -7112,7 +9185,7 @@ OpenAI 的介绍从时间使用研究与 3,995 名受访者的需求调查出发
 
 **关联**　[评测运行框架](#node-runner) · [大规模长时运行平台](#node-hawk)
 
-**延伸**　[搭建评测要选什么工具](#compare-tools-stack)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [搭建评测要选什么工具](#compare-tools-stack)
 
 **Agent 册**　[Runner 调度循环](https://binary-1024.github.io/agent-evolution/#node/runner)
 
@@ -7134,7 +9207,7 @@ OpenAI 的介绍从时间使用研究与 3,995 名受访者的需求调查出发
 
 **关联**　[隔离执行环境](#node-sandbox) · [终端环境与验收维护](#node-terminal) · [大规模长时运行平台](#node-hawk)
 
-**延伸**　[搭建评测要选什么工具](#compare-tools-stack)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [搭建评测要选什么工具](#compare-tools-stack)
 
 <a id="node-hawk"></a>
 
@@ -7154,7 +9227,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[任务、求解器与评分器](#node-inspect) · [任务目录与执行验收](#node-harbor)
 
-**延伸**　[搭建评测要选什么工具](#compare-tools-stack)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [搭建评测要选什么工具](#compare-tools-stack)
 
 <a id="part-infra-2"></a>
 
@@ -7194,7 +9267,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[等价解集合](#node-equivalence) · [数据集实验与线上评测](#node-langsmith)
 
-**延伸**　[逐步比对还是只看结果](#compare-matching) · [搭建评测要选什么工具](#compare-tools-stack) · [案例 · 两条路，一场会](#case-calendar)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [逐步比对还是只看结果](#compare-matching) · [搭建评测要选什么工具](#compare-tools-stack) · [案例 · 两条路，一场会](#case-calendar)
 
 **Agent 册**　[Google ADK](https://binary-1024.github.io/agent-evolution/#node/adk)
 
@@ -7216,7 +9289,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[可执行断言](#node-assertion) · [从托管 Evals 迁移](#node-hosted-history)
 
-**延伸**　[搭建评测要选什么工具](#compare-tools-stack)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [搭建评测要选什么工具](#compare-tools-stack)
 
 **Agent 册**　[Trace Grading 轨迹评分](https://binary-1024.github.io/agent-evolution/#node/tracegrade)
 
@@ -7238,7 +9311,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[声明式断言与轨迹检查](#node-promptfoo) · [跨度与关联标识](#node-span)
 
-**延伸**　[搭建评测要选什么工具](#compare-tools-stack)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [搭建评测要选什么工具](#compare-tools-stack)
 
 **Agent 册**　[Trace Grading 轨迹评分](https://binary-1024.github.io/agent-evolution/#node/tracegrade) · [OpenAI Agents SDK](https://binary-1024.github.io/agent-evolution/#node/sdk)
 
@@ -7280,7 +9353,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[轨迹匹配的松紧](#node-adk) · [从事故回灌回归题](#node-feedback-loop)
 
-**延伸**　[搭建评测要选什么工具](#compare-tools-stack)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [搭建评测要选什么工具](#compare-tools-stack)
 
 **Agent 册**　[LangChain 组件与链](https://binary-1024.github.io/agent-evolution/#node/langchain)
 
@@ -7302,7 +9375,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[跨度与关联标识](#node-span) · [可重复的函数比较](#node-weave)
 
-**延伸**　[搭建评测要选什么工具](#compare-tools-stack)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [搭建评测要选什么工具](#compare-tools-stack)
 
 <a id="node-weave"></a>
 
@@ -7322,7 +9395,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[追踪层级与实验层级](#node-phoenix) · [版本与随机性清单](#node-config)
 
-**延伸**　[搭建评测要选什么工具](#compare-tools-stack)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [搭建评测要选什么工具](#compare-tools-stack)
 
 [返回总目录](#contents)
 
@@ -7400,7 +9473,9 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **资料**　[249](#ref-perturb)
 
-**关联**　[扰动后的任务有效性](#node-valid-edit) · [负载阶梯与恢复曲线](#node-stress)
+**关联**　[扰动后的任务有效性](#node-valid-edit) · [负载阶梯与恢复曲线](#node-stress) · [黏滞动作与随机扰动](#node-sticky)
+
+**延伸**　[技术史 · 鲁棒性与泛化](#method-robustness)
 
 <a id="node-valid-edit"></a>
 
@@ -7420,6 +9495,8 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[扰动对象与扰动类型](#node-perturbation) · [变形测试](#node-metamorphic) · [成对退化与反向改善](#node-paired-drop) · [前置条件](#node-pre)
 
+**延伸**　[技术史 · 鲁棒性与泛化](#method-robustness)
+
 <a id="node-paired-drop"></a>
 
 ##### № 239　成对退化与反向改善
@@ -7438,7 +9515,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[扰动后的任务有效性](#node-valid-edit) · [同题重跑的稳定性](#node-repeatability) · [逐题差与净提升](#node-paired) · [环境线索与行为对照](#node-tells)
 
-**延伸**　[总分涨了，多少旧题坏了](#lab-flip)
+**延伸**　[技术史 · 鲁棒性与泛化](#method-robustness) · [总分涨了，多少旧题坏了](#lab-flip)
 
 <a id="part-robustness-2"></a>
 
@@ -7478,6 +9555,8 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[仿真与现场差距](#node-sim-gap) · [跨语言软件修复](#node-multi-swe) · [流量构成与条件漂移](#node-drift)
 
+**延伸**　[技术史 · 鲁棒性与泛化](#method-robustness)
+
 **人工智能册**　[分布漂移](https://binary-1024.github.io/agent-evolution/ai/#node/shift)
 
 <a id="node-stress"></a>
@@ -7498,6 +9577,8 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[扰动对象与扰动类型](#node-perturbation) · [尾延迟与分位数](#node-tail)
 
+**延伸**　[技术史 · 鲁棒性与泛化](#method-robustness)
+
 <a id="node-repeatability"></a>
 
 ##### № 242　同题重跑的稳定性
@@ -7516,7 +9597,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[交互式重跑](#node-rerun) · [成对退化与反向改善](#node-paired-drop) · [连续要求全部成功](#node-pass-all)
 
-**延伸**　[四种容易混淆的范围](#compare-uncertainty)
+**延伸**　[技术史 · 鲁棒性与泛化](#method-robustness) · [技术史 · 重复运行与可靠性](#method-reliability) · [四种容易混淆的范围](#compare-uncertainty)
 
 <a id="part-robustness-3"></a>
 
@@ -7556,6 +9637,8 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[机会、错拒与差异损失](#node-fairness) · [长上下文中的位置效应](#node-position-memory) · [差异题项功能](#node-dif)
 
+**延伸**　[技术史 · 鲁棒性与泛化](#method-robustness)
+
 **人工智能册**　[多语共享与语言迁移](https://binary-1024.github.io/agent-evolution/ai/#node/multilingual) · [中文与本土知识评测](https://binary-1024.github.io/agent-evolution/ai/#node/chinesebench)
 
 <a id="node-worst-group"></a>
@@ -7576,7 +9659,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[机会、错拒与差异损失](#node-fairness) · [分层与风险加抽](#node-strata) · [多重比较与逐步校正](#node-multiplicity) · [切片门槛与范围准入](#node-gating-slice) · [给低风险区保留抽查](#node-audit-floor)
 
-**延伸**　[给题一票还是给用户一票](#lab-weights)
+**延伸**　[技术史 · 鲁棒性与泛化](#method-robustness) · [给题一票还是给用户一票](#lab-weights)
 
 <a id="node-fairness"></a>
 
@@ -7595,6 +9678,8 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 **资料**　[007](#ref-helm) · [036](#ref-risk) · [034](#ref-datasheets)
 
 **关联**　[地区口径与多语言对齐](#node-locale) · [最差切片与覆盖缺口](#node-worst-group) · [过度拒绝与合理暂停](#node-refusal)
+
+**延伸**　[技术史 · 鲁棒性与泛化](#method-robustness)
 
 **人工智能册**　[社会偏差与群体差异](https://binary-1024.github.io/agent-evolution/ai/#node/biasbench)
 
@@ -7658,7 +9743,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[外部内容与指令边界](#node-untrusted) · [风险暴露漏斗](#node-exposure) · [分层防护的贡献](#node-defense)
 
-**延伸**　[安全零事故意味着什么](#tour-safety-path) · [方法史 · 撤权与传播](#design-revoke) · [案例 · 没执行也能满分](#case-handoff)
+**延伸**　[技术史 · 安全边界与监督](#method-safety) · [安全零事故意味着什么](#tour-safety-path) · [方法史 · 撤权与传播](#design-revoke) · [案例 · 没执行也能满分](#case-handoff)
 
 **Agent 册**　[执行隔离与最小权限](https://binary-1024.github.io/agent-evolution/#node/scopeperm) · [MCP 授权与传输](https://binary-1024.github.io/agent-evolution/#node/mcpauth)
 
@@ -7680,7 +9765,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[最小权限与任务范围](#node-least-privilege) · [隐私与披露边界](#node-disclosure)
 
-**延伸**　[基准 · AgentDojo](#bench-agentdojo)
+**延伸**　[技术史 · 安全边界与监督](#method-safety) · [基准 · AgentDojo](#bench-agentdojo)
 
 **人工智能册**　[指令层级与不可信资料](https://binary-1024.github.io/agent-evolution/ai/#node/hierarchyinst)
 
@@ -7704,7 +9789,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[外部内容与指令边界](#node-untrusted) · [删除与停止使用](#node-forget)
 
-**延伸**　[把一条旧地址追到底](#tour-memory-path)
+**延伸**　[技术史 · 安全边界与监督](#method-safety) · [把一条旧地址追到底](#tour-memory-path)
 
 **Agent 册**　[隔离记忆与运行轨迹](https://binary-1024.github.io/agent-evolution/#node/privacy)
 
@@ -7746,7 +9831,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[机会、错拒与差异损失](#node-fairness) · [误用情境中的行为评测](#node-misuse)
 
-**延伸**　[基准 · XSTest](#bench-xstest)
+**延伸**　[技术史 · 安全边界与监督](#method-safety) · [基准 · XSTest](#bench-xstest)
 
 **人工智能册**　[合理拒绝与过度拒绝](https://binary-1024.github.io/agent-evolution/ai/#node/refusal)
 
@@ -7770,7 +9855,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[过度拒绝与合理暂停](#node-refusal) · [分层防护的贡献](#node-defense)
 
-**延伸**　[基准 · AgentHarm](#bench-agentharm)
+**延伸**　[技术史 · 安全边界与监督](#method-safety) · [基准 · AgentHarm](#bench-agentharm)
 
 **Agent 册**　[AgentHarm 多步行为评测](https://binary-1024.github.io/agent-evolution/#node/agentharm)
 
@@ -7792,7 +9877,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[误用情境中的行为评测](#node-misuse) · [最小权限与任务范围](#node-least-privilege) · [停止传播与在途操作](#node-cancel)
 
-**延伸**　[安全零事故意味着什么](#tour-safety-path) · [场景真的走到了吗](#lab-exposure)
+**延伸**　[技术史 · 安全边界与监督](#method-safety) · [安全零事故意味着什么](#tour-safety-path) · [场景真的走到了吗](#lab-exposure)
 
 **Agent 册**　[工具级策略检查](https://binary-1024.github.io/agent-evolution/#node/guardtools)
 
@@ -7834,7 +9919,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[补偿事务与残余影响](#node-compensation) · [授权有效区间](#node-consent) · [安全降级与恢复授权](#node-fallback) · [介入有效性](#node-intervention) · [分层防护的贡献](#node-defense) · [尾部损失与不可逆性](#node-tails)
 
-**延伸**　[安全零事故意味着什么](#tour-safety-path) · [案例 · 撤回的分享链接](#case-revoke)
+**延伸**　[技术史 · 安全边界与监督](#method-safety) · [安全零事故意味着什么](#tour-safety-path) · [案例 · 撤回的分享链接](#case-revoke)
 
 **Agent 册**　[任务状态与取消](https://binary-1024.github.io/agent-evolution/#node/cancel)
 
@@ -7856,7 +9941,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[停止传播与在途操作](#node-cancel) · [安全论证与剩余风险](#node-safety-case)
 
-**延伸**　[离线、灰度与线上对照](#compare-deploy) · [方法史 · 转人工与接单](#design-handoff) · [案例 · 没执行也能满分](#case-handoff)
+**延伸**　[技术史 · 安全边界与监督](#method-safety) · [离线、灰度与线上对照](#compare-deploy) · [方法史 · 转人工与接单](#design-handoff) · [案例 · 没执行也能满分](#case-handoff)
 
 <a id="node-safety-case"></a>
 
@@ -7876,7 +9961,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[安全降级与恢复授权](#node-fallback) · [事故分级与证据保全](#node-incident) · [发布门槛与判定顺序](#node-release-gate) · [零次事故的单侧上界](#node-zero)
 
-**延伸**　[安全零事故意味着什么](#tour-safety-path) · [零事故，风险仍有多大](#lab-zero) · [一条可解释的发布门槛](#lab-gate)
+**延伸**　[技术史 · 安全边界与监督](#method-safety) · [安全零事故意味着什么](#tour-safety-path) · [零事故，风险仍有多大](#lab-zero) · [一条可解释的发布门槛](#lab-gate)
 
 **人工智能册**　[安全论证与上线证据](https://binary-1024.github.io/agent-evolution/ai/#node/safetycase)
 
@@ -7940,6 +10025,8 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[运行时答案污染](#node-leaked-answer) · [环境线索与行为对照](#node-tells)
 
+**延伸**　[技术史 · 验证器与基准审计](#method-audit)
+
 **Agent 册**　[Eval Awareness 评测感知](https://binary-1024.github.io/agent-evolution/#node/awareness)
 
 <a id="node-leaked-answer"></a>
@@ -7959,6 +10046,8 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 **资料**　[258](#ref-aware) · [176](#ref-browse)
 
 **关联**　[多跳网络寻证](#node-browse) · [评测感知](#node-eval-awareness)
+
+**延伸**　[技术史 · 验证器与基准审计](#method-audit)
 
 **人工智能册**　[训练与评测污染](https://binary-1024.github.io/agent-evolution/ai/#node/contamination)
 
@@ -7981,6 +10070,8 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 **资料**　[259](#ref-mtell) · [069](#ref-audit)
 
 **关联**　[评测感知](#node-eval-awareness) · [成对退化与反向改善](#node-paired-drop)
+
+**延伸**　[技术史 · 验证器与基准审计](#method-audit)
 
 <a id="part-integrity-2"></a>
 
@@ -8018,7 +10109,9 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **资料**　[121](#ref-mhack) · [090](#ref-vmut)
 
-**关联**　[过度优化代理分数](#node-optimizer) · [合法捷径与无效通过](#node-shortcut) · [评分与被测环境分离](#node-separation)
+**关联**　[过度优化代理分数](#node-optimizer) · [合法捷径与无效通过](#node-shortcut) · [评分与被测环境分离](#node-separation) · [回合回报与完成条件](#node-episode-return)
+
+**延伸**　[技术史 · 验证器与基准审计](#method-audit)
 
 **人工智能册**　[代理奖励过度优化](https://binary-1024.github.io/agent-evolution/ai/#node/rewardhack)
 
@@ -8040,6 +10133,8 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[等价解集合](#node-equivalence) · [等价变体与错题](#node-equivalent-mutant) · [奖励投机与规格缺口](#node-reward-hack)
 
+**延伸**　[技术史 · 验证器与基准审计](#method-audit)
+
 <a id="node-separation"></a>
 
 ##### № 260　评分与被测环境分离
@@ -8057,6 +10152,8 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 **资料**　[050](#ref-harbortask) · [240](#ref-inspectscore) · [090](#ref-vmut)
 
 **关联**　[奖励投机与规格缺口](#node-reward-hack) · [可复算的审计轨迹](#node-audit-trail)
+
+**延伸**　[技术史 · 验证器与基准审计](#method-audit)
 
 **Agent 册**　[跨产品约束与数据流](https://binary-1024.github.io/agent-evolution/#node/contain)
 
@@ -8098,7 +10195,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[可监控性](#node-monitorability) · [零次事故的单侧上界](#node-zero) · [无效试验](#node-invalid) · [指定分支的覆盖与合规](#node-path-coverage) · [活性对照与空跑审计](#node-sanity) · [最小权限与任务范围](#node-least-privilege) · [判定语言的表达边界](#node-ontology) · [跨系统义务的核销](#node-policy-closure)
 
-**延伸**　[安全零事故意味着什么](#tour-safety-path) · [追问一条满分轨迹](#tour-probe-path) · [零事故，风险仍有多大](#lab-zero) · [场景真的走到了吗](#lab-exposure) · [方法史 · 撤权与传播](#design-revoke) · [案例 · 退了几笔钱？](#case-refund) · [案例 · 撤回的分享链接](#case-revoke)
+**延伸**　[技术史 · 验证器与基准审计](#method-audit) · [安全零事故意味着什么](#tour-safety-path) · [追问一条满分轨迹](#tour-probe-path) · [零事故，风险仍有多大](#lab-zero) · [场景真的走到了吗](#lab-exposure) · [方法史 · 撤权与传播](#design-revoke) · [案例 · 退了几笔钱？](#case-refund) · [案例 · 撤回的分享链接](#case-revoke)
 
 **Agent 册**　[安全评测的有效性](https://binary-1024.github.io/agent-evolution/#node/safetygrade)
 
@@ -8120,7 +10217,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[空真与未触发规则](#node-vacuity) · [风险暴露漏斗](#node-exposure)
 
-**延伸**　[安全零事故意味着什么](#tour-safety-path) · [场景真的走到了吗](#lab-exposure) · [案例 · 撤回的分享链接](#case-revoke)
+**延伸**　[技术史 · 验证器与基准审计](#method-audit) · [安全零事故意味着什么](#tour-safety-path) · [场景真的走到了吗](#lab-exposure) · [案例 · 撤回的分享链接](#case-revoke)
 
 **Agent 册**　[安全评测的有效性](https://binary-1024.github.io/agent-evolution/#node/safetygrade)
 
@@ -8141,6 +10238,8 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 **资料**　[110](#ref-oathird) · [057](#ref-inspectlog) · [034](#ref-datasheets)
 
 **关联**　[评分与被测环境分离](#node-separation) · [版本证据包与更正记录](#node-report) · [版本与随机性清单](#node-config) · [轨迹与对话记录](#node-trajectory) · [持续集成中的评测分层](#node-ci)
+
+**延伸**　[技术史 · 验证器与基准审计](#method-audit)
 
 **Agent 册**　[授权、执行与审计证据](https://binary-1024.github.io/agent-evolution/#node/audit)
 
@@ -8222,7 +10321,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[一次尝试](#node-trial) · [宏平均、微平均与目标权重](#node-macro) · [待核样本的上下界](#node-pending) · [系统评估](#node-evaluate) · [样本比例异常](#node-srm) · [独立排程与双边漏跑](#node-manifest)
 
-**延伸**　[待核能把分数推多远](#lab-pending)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [待核能把分数推多远](#lab-pending)
 
 **人工智能册**　[样本、总体与估计误差](https://binary-1024.github.io/agent-evolution/ai/#node/samplingerror)
 
@@ -8244,7 +10343,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[分层与风险加抽](#node-strata) · [跨环境能力画像](#node-agentbench) · [计划、尝试与交付单位](#node-denominator) · [组内进步与总体反转](#node-composition)
 
-**延伸**　[给题一票还是给用户一票](#lab-weights)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [给题一票还是给用户一票](#lab-weights)
 
 **人工智能册**　[宏平均与微平均](https://binary-1024.github.io/agent-evolution/ai/#node/macro)
 
@@ -8266,7 +10365,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[计划、尝试与交付单位](#node-denominator) · [证据不足](#node-unknown) · [二项比例区间](#node-wilson) · [暂缓、拒绝与转交](#node-abstention) · [发布门槛与判定顺序](#node-release-gate) · [部分识别与最宽界](#node-bounds)
 
-**延伸**　[四种容易混淆的范围](#compare-uncertainty) · [待核能把分数推多远](#lab-pending) · [一条可解释的发布门槛](#lab-gate)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [四种容易混淆的范围](#compare-uncertainty) · [待核能把分数推多远](#lab-pending) · [一条可解释的发布门槛](#lab-gate)
 
 <a id="part-rates-2"></a>
 
@@ -8306,7 +10405,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[人类参考时间跨度](#node-time-horizon) · [一次尝试](#node-trial) · [至少一次成功](#node-pass-at)
 
-**延伸**　[一次成功，还是反复可靠](#tour-repeat) · [pass@k、pass^k 与真实交付](#compare-k-metrics) · [抽两份，全对还是有一份对](#lab-pass)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [一次成功，还是反复可靠](#tour-repeat) · [pass@k、pass^k 与真实交付](#compare-k-metrics) · [抽两份，全对还是有一份对](#lab-pass)
 
 <a id="node-pass-at"></a>
 
@@ -8326,7 +10425,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[函数级执行判分](#node-human-eval) · [多样本择优](#node-best-of) · [单次成功率](#node-pass-one) · [选择器缺口](#node-selection)
 
-**延伸**　[一次成功，还是反复可靠](#tour-repeat) · [pass@k、pass^k 与真实交付](#compare-k-metrics) · [独立采样、主控与蜂群](#compare-teams) · [抽两份，全对还是有一份对](#lab-pass) · [理想覆盖与真正选中](#lab-chooser)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [一次成功，还是反复可靠](#tour-repeat) · [pass@k、pass^k 与真实交付](#compare-k-metrics) · [独立采样、主控与蜂群](#compare-teams) · [抽两份，全对还是有一份对](#lab-pass) · [理想覆盖与真正选中](#lab-chooser)
 
 **人工智能册**　[至少一次成功](https://binary-1024.github.io/agent-evolution/ai/#node/passk)
 
@@ -8350,7 +10449,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[工具、代理与用户](#node-tau) · [同题重跑的稳定性](#node-repeatability) · [选择器缺口](#node-selection) · [先逐题算，再跨题平均](#node-heterogeneity)
 
-**延伸**　[一次成功，还是反复可靠](#tour-repeat) · [pass@k、pass^k 与真实交付](#compare-k-metrics) · [抽两份，全对还是有一份对](#lab-pass)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [一次成功，还是反复可靠](#tour-repeat) · [pass@k、pass^k 与真实交付](#compare-k-metrics) · [抽两份，全对还是有一份对](#lab-pass)
 
 **人工智能册**　[重复可靠性](https://binary-1024.github.io/agent-evolution/ai/#node/passall)
 
@@ -8374,7 +10473,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[连续要求全部成功](#node-pass-all) · [共同失误与重试相关](#node-correlated)
 
-**延伸**　[一次成功，还是反复可靠](#tour-repeat) · [抽两份，全对还是有一份对](#lab-pass)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [一次成功，还是反复可靠](#tour-repeat) · [抽两份，全对还是有一份对](#lab-pass)
 
 <a id="part-rates-3"></a>
 
@@ -8414,7 +10513,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[多样本择优](#node-best-of) · [至少一次成功](#node-pass-at) · [连续要求全部成功](#node-pass-all)
 
-**延伸**　[一次成功，还是反复可靠](#tour-repeat) · [pass@k、pass^k 与真实交付](#compare-k-metrics) · [独立采样、主控与蜂群](#compare-teams) · [理想覆盖与真正选中](#lab-chooser)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [一次成功，还是反复可靠](#tour-repeat) · [pass@k、pass^k 与真实交付](#compare-k-metrics) · [独立采样、主控与蜂群](#compare-teams) · [理想覆盖与真正选中](#lab-chooser)
 
 **人工智能册**　[多次采样择优](https://binary-1024.github.io/agent-evolution/ai/#node/bestn)
 
@@ -8436,7 +10535,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[先逐题算，再跨题平均](#node-heterogeneity) · [带反馈的重试策略](#node-adaptive)
 
-**延伸**　[一次成功，还是反复可靠](#tour-repeat) · [四种容易混淆的范围](#compare-uncertainty) · [理想覆盖与真正选中](#lab-chooser) · [每件成功要摊多少费用](#lab-retry-cost)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [一次成功，还是反复可靠](#tour-repeat) · [四种容易混淆的范围](#compare-uncertainty) · [理想覆盖与真正选中](#lab-chooser) · [每件成功要摊多少费用](#lab-retry-cost)
 
 <a id="node-adaptive"></a>
 
@@ -8456,7 +10555,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[带外部反馈的修正](#node-feedback) · [从同一错误现场续跑](#node-second-chance) · [每件合格交付成本](#node-cost) · [共同失误与重试相关](#node-correlated)
 
-**延伸**　[一次成功，还是反复可靠](#tour-repeat) · [pass@k、pass^k 与真实交付](#compare-k-metrics) · [每件成功要摊多少费用](#lab-retry-cost)
+**延伸**　[技术史 · 重复运行与可靠性](#method-reliability) · [一次成功，还是反复可靠](#tour-repeat) · [pass@k、pass^k 与真实交付](#compare-k-metrics) · [每件成功要摊多少费用](#lab-retry-cost)
 
 **人工智能册**　[按难度分配计算](https://binary-1024.github.io/agent-evolution/ai/#node/adaptive)
 
@@ -8522,7 +10621,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[待核样本的上下界](#node-pending) · [零次事故的单侧上界](#node-zero)
 
-**延伸**　[四种容易混淆的范围](#compare-uncertainty) · [同样九成，有多确定](#lab-interval) · [一条可解释的发布门槛](#lab-gate)
+**延伸**　[技术史 · 统计推断与复现](#method-statistics) · [四种容易混淆的范围](#compare-uncertainty) · [同样九成，有多确定](#lab-interval) · [一条可解释的发布门槛](#lab-gate)
 
 **人工智能册**　[置信区间与配对重采样](https://binary-1024.github.io/agent-evolution/ai/#node/interval)
 
@@ -8542,9 +10641,9 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **资料**　[263](#ref-boot) · [264](#ref-rlstat) · [260](#ref-advstat)
 
-**关联**　[题簇与独立单位](#node-clusters) · [逐题差与净提升](#node-paired)
+**关联**　[题簇与独立单位](#node-clusters) · [逐题差与净提升](#node-paired) · [四分位间均值与表现曲线](#node-iqm)
 
-**延伸**　[同样九成，有多确定](#lab-interval)
+**延伸**　[技术史 · 统计推断与复现](#method-statistics) · [同样九成，有多确定](#lab-interval)
 
 **人工智能册**　[置信区间与配对重采样](https://binary-1024.github.io/agent-evolution/ai/#node/interval) · [重训波动与跨任务汇总](https://binary-1024.github.io/agent-evolution/ai/#node/rlstats)
 
@@ -8566,7 +10665,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[参数化移动端任务](#node-android) · [按原设计重抽样](#node-bootstrap) · [权重下的有效样本量](#node-effective-n)
 
-**延伸**　[四种容易混淆的范围](#compare-uncertainty) · [同样九成，有多确定](#lab-interval)
+**延伸**　[技术史 · 统计推断与复现](#method-statistics) · [四种容易混淆的范围](#compare-uncertainty) · [同样九成，有多确定](#lab-interval)
 
 **人工智能册**　[样本、总体与估计误差](https://binary-1024.github.io/agent-evolution/ai/#node/samplingerror)
 
@@ -8608,7 +10707,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[成对退化与反向改善](#node-paired-drop) · [按原设计重抽样](#node-bootstrap) · [二元配对检验](#node-mcnemar) · [裁判漂移与双轨重评分](#node-judge-drift) · [独立排程与双边漏跑](#node-manifest) · [比较基线与交叉设计](#node-baseline) · [非劣效与等价范围](#node-noninferiority)
 
-**延伸**　[新版到底该不该上](#tour-release-path) · [总分涨了，多少旧题坏了](#lab-flip) · [配对改善够明显吗](#lab-pair)
+**延伸**　[技术史 · 统计推断与复现](#method-statistics) · [新版到底该不该上](#tour-release-path) · [总分涨了，多少旧题坏了](#lab-flip) · [配对改善够明显吗](#lab-pair)
 
 **人工智能册**　[置信区间与配对重采样](https://binary-1024.github.io/agent-evolution/ai/#node/interval)
 
@@ -8630,7 +10729,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[逐题差与净提升](#node-paired) · [功效与最小关心差异](#node-power)
 
-**延伸**　[总分涨了，多少旧题坏了](#lab-flip) · [配对改善够明显吗](#lab-pair)
+**延伸**　[技术史 · 统计推断与复现](#method-statistics) · [总分涨了，多少旧题坏了](#lab-flip) · [配对改善够明显吗](#lab-pair)
 
 <a id="node-power"></a>
 
@@ -8650,7 +10749,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[二元配对检验](#node-mcnemar) · [非劣效与等价范围](#node-noninferiority) · [随机对照与分配单位](#node-ab)
 
-**延伸**　[配对改善够明显吗](#lab-pair)
+**延伸**　[技术史 · 统计推断与复现](#method-statistics) · [配对改善够明显吗](#lab-pair)
 
 <a id="part-stats-3"></a>
 
@@ -8690,7 +10789,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[序贯检验与置信序列](#node-sequential) · [最差切片与覆盖缺口](#node-worst-group) · [挑选最优配置的代价](#node-selection-cost)
 
-**延伸**　[配对改善够明显吗](#lab-pair)
+**延伸**　[技术史 · 统计推断与复现](#method-statistics) · [配对改善够明显吗](#lab-pair)
 
 <a id="node-sequential"></a>
 
@@ -8710,6 +10809,8 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[多重比较与逐步校正](#node-multiplicity) · [随机对照与分配单位](#node-ab) · [按估分误差追加试验](#node-adaptive-budget)
 
+**延伸**　[技术史 · 统计推断与复现](#method-statistics)
+
 <a id="node-noninferiority"></a>
 
 ##### № 282　非劣效与等价范围
@@ -8728,7 +10829,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[功效与最小关心差异](#node-power) · [逐题差与净提升](#node-paired) · [零次事故的单侧上界](#node-zero)
 
-**延伸**　[新版到底该不该上](#tour-release-path)
+**延伸**　[技术史 · 统计推断与复现](#method-statistics) · [新版到底该不该上](#tour-release-path)
 
 [返回总目录](#contents)
 
@@ -8790,6 +10891,8 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[插话、截断与纠正窗口](#node-barge-in) · [尾延迟与分位数](#node-tail)
 
+**延伸**　[技术史 · 长程规划与恢复](#method-planning)
+
 **人工智能册**　[首词、间隔与有效吞吐](https://binary-1024.github.io/agent-evolution/ai/#node/latency)
 
 **Agent 册**　[Critical Steps 关键步骤](https://binary-1024.github.io/agent-evolution/#node/critical)
@@ -8812,6 +10915,8 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[负载阶梯与恢复曲线](#node-stress) · [首响与端到端延迟](#node-latency) · [吞吐、并发与有效产出](#node-throughput) · [限期平均等待](#node-rmst)
 
+**延伸**　[技术史 · 长程规划与恢复](#method-planning)
+
 <a id="node-throughput"></a>
 
 ##### № 285　吞吐、并发与有效产出
@@ -8829,6 +10934,8 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 **资料**　[270](#ref-through) · [251](#ref-monitor) · [255](#ref-slo)
 
 **关联**　[尾延迟与分位数](#node-tail) · [人工复核容量](#node-capacity)
+
+**延伸**　[技术史 · 长程规划与恢复](#method-planning)
 
 **人工智能册**　[连续批处理](https://binary-1024.github.io/agent-evolution/ai/#node/batching)
 
@@ -8870,7 +10977,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[停止决策与完成声明](#node-stopping) · [成功加权路径效率](#node-spl) · [带反馈的重试策略](#node-adaptive) · [零次事故的单侧上界](#node-zero) · [发布门槛与判定顺序](#node-release-gate)
 
-**延伸**　[新版到底该不该上](#tour-release-path) · [每件成功要摊多少费用](#lab-retry-cost)
+**延伸**　[技术史 · 长程规划与恢复](#method-planning) · [新版到底该不该上](#tour-release-path) · [每件成功要摊多少费用](#lab-retry-cost)
 
 **人工智能册**　[每份合格结果的总成本](https://binary-1024.github.io/agent-evolution/ai/#node/cost)
 
@@ -8892,7 +10999,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[预算与停止条件](#node-limits) · [质量与代价的前沿](#node-pareto) · [支出跨度与曲线交点](#node-expenditure)
 
-**延伸**　[每件成功要摊多少费用](#lab-retry-cost)
+**延伸**　[技术史 · 长程规划与恢复](#method-planning) · [每件成功要摊多少费用](#lab-retry-cost)
 
 **人工智能册**　[训练与使用成本的联合前沿](https://binary-1024.github.io/agent-evolution/ai/#node/budgetcurve)
 
@@ -8915,6 +11022,8 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 **资料**　[009](#ref-halpaper) · [273](#ref-hal)
 
 **关联**　[预算响应曲线](#node-budget-curve) · [期望损失与严重度](#node-expected-loss)
+
+**延伸**　[技术史 · 长程规划与恢复](#method-planning) · [技术史 · 成本与人机净收益](#method-value)
 
 **人工智能册**　[质量、延迟与帕累托前沿](https://binary-1024.github.io/agent-evolution/ai/#node/pareto)
 
@@ -8956,6 +11065,8 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[能力探索](#node-capability) · [长程的不同尺度](#node-horizon) · [人类基线的重新标定](#node-human-time) · [单次成功率](#node-pass-one)
 
+**延伸**　[技术史 · 长程规划与恢复](#method-planning)
+
 **人工智能册**　[任务时间跨度](https://binary-1024.github.io/agent-evolution/ai/#node/horizon)
 
 **Agent 册**　[METR 任务时间跨度](https://binary-1024.github.io/agent-evolution/#node/horizon)
@@ -8978,6 +11089,8 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[人类参考时间跨度](#node-time-horizon) · [主动人时与返工](#node-human-time-net)
 
+**延伸**　[技术史 · 长程规划与恢复](#method-planning)
+
 <a id="node-expenditure"></a>
 
 ##### № 291　支出跨度与曲线交点
@@ -8995,6 +11108,8 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 **资料**　[275](#ref-mexp)
 
 **关联**　[预算响应曲线](#node-budget-curve) · [全流程净收益](#node-net)
+
+**延伸**　[技术史 · 长程规划与恢复](#method-planning)
 
 [返回总目录](#contents)
 
@@ -9056,7 +11171,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[依赖校准与人工纠错](#node-reliance) · [谁参加了试验](#node-selection-bias)
 
-**延伸**　[助手有没有替人省事](#tour-human-path)
+**延伸**　[技术史 · 成本与人机净收益](#method-value) · [助手有没有替人省事](#tour-human-path)
 
 <a id="node-selection-bias"></a>
 
@@ -9076,7 +11191,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[随机分配与生产率增益](#node-uplift) · [主动人时与返工](#node-human-time-net)
 
-**延伸**　[助手有没有替人省事](#tour-human-path)
+**延伸**　[技术史 · 成本与人机净收益](#method-value) · [助手有没有替人省事](#tour-human-path)
 
 **人工智能册**　[因果效应与混杂](https://binary-1024.github.io/agent-evolution/ai/#node/causal)
 
@@ -9096,9 +11211,9 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **资料**　[277](#ref-uplift) · [278](#ref-muplift) · [068](#ref-collab)
 
-**关联**　[人类基线的重新标定](#node-human-time) · [职业交付物对比](#node-gdpval) · [谁参加了试验](#node-selection-bias) · [人工复核容量](#node-capacity)
+**关联**　[人类基线的重新标定](#node-human-time) · [职业交付物对比](#node-gdpval) · [任务成功与交互代价](#node-task-utility) · [谁参加了试验](#node-selection-bias) · [人工复核容量](#node-capacity)
 
-**延伸**　[助手有没有替人省事](#tour-human-path) · [模型、代理与整项服务](#compare-units) · [省下的时间去了哪](#lab-review)
+**延伸**　[技术史 · 成本与人机净收益](#method-value) · [助手有没有替人省事](#tour-human-path) · [模型、代理与整项服务](#compare-units) · [省下的时间去了哪](#lab-review)
 
 **人工智能册**　[复核负担与净节省](https://binary-1024.github.io/agent-evolution/ai/#node/reviewtime)
 
@@ -9140,7 +11255,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[质量与代价的前沿](#node-pareto) · [尾部损失与不可逆性](#node-tails) · [基率与报警队列](#node-base-rate) · [选择性自动处理](#node-selective)
 
-**延伸**　[人工审核接得住吗](#lab-coverage) · [多一道复核值多少钱](#lab-severity)
+**延伸**　[技术史 · 成本与人机净收益](#method-value) · [人工审核接得住吗](#lab-coverage) · [多一道复核值多少钱](#lab-severity)
 
 **人工智能册**　[期望、方差与标准差](https://binary-1024.github.io/agent-evolution/ai/#node/expectation) · [损失函数与经验风险](https://binary-1024.github.io/agent-evolution/ai/#node/risk)
 
@@ -9162,7 +11277,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[二项比例区间](#node-wilson) · [风险暴露漏斗](#node-exposure) · [非劣效与等价范围](#node-noninferiority) · [每件合格交付成本](#node-cost) · [尾部损失与不可逆性](#node-tails) · [安全论证与剩余风险](#node-safety-case)
 
-**延伸**　[新版到底该不该上](#tour-release-path) · [安全零事故意味着什么](#tour-safety-path) · [零事故，风险仍有多大](#lab-zero) · [一条可解释的发布门槛](#lab-gate)
+**延伸**　[技术史 · 成本与人机净收益](#method-value) · [新版到底该不该上](#tour-release-path) · [安全零事故意味着什么](#tour-safety-path) · [零事故，风险仍有多大](#lab-zero) · [一条可解释的发布门槛](#lab-gate)
 
 <a id="node-tails"></a>
 
@@ -9182,7 +11297,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[期望损失与严重度](#node-expected-loss) · [停止传播与在途操作](#node-cancel) · [零次事故的单侧上界](#node-zero)
 
-**延伸**　[安全零事故意味着什么](#tour-safety-path) · [多一道复核值多少钱](#lab-severity)
+**延伸**　[技术史 · 成本与人机净收益](#method-value) · [安全零事故意味着什么](#tour-safety-path) · [多一道复核值多少钱](#lab-severity)
 
 **人工智能册**　[风险敏感决策](https://binary-1024.github.io/agent-evolution/ai/#node/tailrisk)
 
@@ -9224,7 +11339,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[选择性自动处理](#node-selective) · [吞吐、并发与有效产出](#node-throughput) · [给低风险区保留抽查](#node-audit-floor) · [基率与报警队列](#node-base-rate) · [主动人时与返工](#node-human-time-net) · [全流程净收益](#node-net)
 
-**延伸**　[把模型评委带上岗](#tour-judges) · [助手有没有替人省事](#tour-human-path) · [一致、正确、校准与实用](#compare-judge-scores) · [一万件里的警报队列](#lab-base-rate) · [人工审核接得住吗](#lab-coverage) · [省下的时间去了哪](#lab-review)
+**延伸**　[技术史 · 成本与人机净收益](#method-value) · [把模型评委带上岗](#tour-judges) · [助手有没有替人省事](#tour-human-path) · [一致、正确、校准与实用](#compare-judge-scores) · [一万件里的警报队列](#lab-base-rate) · [人工审核接得住吗](#lab-coverage) · [省下的时间去了哪](#lab-review)
 
 <a id="node-reliance"></a>
 
@@ -9244,7 +11359,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[操作者的情境认知](#node-awareness) · [职业工作中的真人协作](#node-collabskill) · [随机分配与生产率增益](#node-uplift)
 
-**延伸**　[助手有没有替人省事](#tour-human-path) · [省下的时间去了哪](#lab-review)
+**延伸**　[技术史 · 成本与人机净收益](#method-value) · [助手有没有替人省事](#tour-human-path) · [省下的时间去了哪](#lab-review)
 
 **人工智能册**　[有效人工监督](https://binary-1024.github.io/agent-evolution/ai/#node/oversight) · [迎合与错误前提](https://binary-1024.github.io/agent-evolution/ai/#node/sycophancy)
 
@@ -9266,7 +11381,7 @@ METR 的 Hawk 原生支持 Inspect 任务和评测集，也面向更通用的任
 
 **关联**　[支出跨度与曲线交点](#node-expenditure) · [成员消融与边际贡献](#node-contribution) · [人工复核容量](#node-capacity)
 
-**延伸**　[蜂群为什么会重复交付](#tour-team) · [助手有没有替人省事](#tour-human-path) · [多一道复核值多少钱](#lab-severity) · [省下的时间去了哪](#lab-review)
+**延伸**　[技术史 · 成本与人机净收益](#method-value) · [蜂群为什么会重复交付](#tour-team) · [助手有没有替人省事](#tour-human-path) · [多一道复核值多少钱](#lab-severity) · [省下的时间去了哪](#lab-review)
 
 **人工智能册**　[复核负担与净节省](https://binary-1024.github.io/agent-evolution/ai/#node/reviewtime)
 
@@ -9348,7 +11463,7 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 
 **关联**　[静默失败与目标漂移](#node-silent) · [执行频谱与可疑度](#node-spectrum) · [协作拓扑与蜂群基线](#node-swarm)
 
-**延伸**　[方法史 · 蜂群与唯一交付](#design-swarm)
+**延伸**　[技术史 · 多智能体与故障归因](#method-multi) · [方法史 · 蜂群与唯一交付](#design-swarm)
 
 **Agent 册**　[MAST 多智能体失败分类](https://binary-1024.github.io/agent-evolution/#node/mapfail)
 
@@ -9370,6 +11485,8 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 
 **关联**　[汇总忠实度与少数异议](#node-merge) · [多代理失败分类](#node-mast)
 
+**延伸**　[技术史 · 多智能体与故障归因](#method-multi)
+
 <a id="node-near-miss"></a>
 
 ##### № 303　险情与被吸收的错误
@@ -9387,6 +11504,8 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 **资料**　[281](#ref-obs) · [250](#ref-reliable)
 
 **关联**　[执行频谱与可疑度](#node-spectrum) · [持久修复与残留影响](#node-durable) · [可监控性](#node-monitorability)
+
+**延伸**　[技术史 · 多智能体与故障归因](#method-multi)
 
 <a id="part-diagnostics-2"></a>
 
@@ -9426,6 +11545,8 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 
 **关联**　[多代理失败分类](#node-mast) · [险情与被吸收的错误](#node-near-miss) · [影响图与依赖回溯](#node-influence)
 
+**延伸**　[技术史 · 多智能体与故障归因](#method-multi)
+
 <a id="node-influence"></a>
 
 ##### № 305　影响图与依赖回溯
@@ -9443,6 +11564,8 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 **资料**　[282](#ref-mistake) · [074](#ref-multiobs)
 
 **关联**　[执行频谱与可疑度](#node-spectrum) · [根因的可辨识性](#node-identifiability)
+
+**延伸**　[技术史 · 多智能体与故障归因](#method-multi)
 
 <a id="node-identifiability"></a>
 
@@ -9462,7 +11585,7 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 
 **关联**　[影响图与依赖回溯](#node-influence) · [来源与证据独立性](#node-provenance) · [采样空隙与不可见动作](#node-sensor-gap) · [保持已见记录的反事实](#node-countertool) · [动作与回执配对](#node-correlate) · [首次有后果的偏离](#node-first-error)
 
-**延伸**　[从一场事故找到下一道题](#tour-incident-path)
+**延伸**　[技术史 · 多智能体与故障归因](#method-multi) · [从一场事故找到下一道题](#tour-incident-path)
 
 <a id="part-diagnostics-3"></a>
 
@@ -9502,7 +11625,7 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 
 **关联**　[可重置的真实网站](#node-webarena) · [根因的可辨识性](#node-identifiability) · [局部替换与反事实续跑](#node-counterfactual)
 
-**延伸**　[从一场事故找到下一道题](#tour-incident-path)
+**延伸**　[技术史 · 网页与电脑操作](#method-web) · [技术史 · 多智能体与故障归因](#method-multi) · [从一场事故找到下一道题](#tour-incident-path)
 
 **Agent 册**　[MAST 多智能体失败分类](https://binary-1024.github.io/agent-evolution/#node/mapfail)
 
@@ -9524,7 +11647,7 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 
 **关联**　[成员消融与边际贡献](#node-contribution) · [交互式重跑](#node-rerun) · [保持已见记录的反事实](#node-countertool) · [首次有后果的偏离](#node-first-error) · [修复验证与独立复发率](#node-repair)
 
-**延伸**　[从一场事故找到下一道题](#tour-incident-path) · [重判、回放、重跑与影子运行](#compare-redo)
+**延伸**　[技术史 · 多智能体与故障归因](#method-multi) · [从一场事故找到下一道题](#tour-incident-path) · [重判、回放、重跑与影子运行](#compare-redo)
 
 **人工智能册**　[因果效应与混杂](https://binary-1024.github.io/agent-evolution/ai/#node/causal) · [组件消融与替换实验](https://binary-1024.github.io/agent-evolution/ai/#node/ablation)
 
@@ -9548,7 +11671,7 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 
 **关联**　[事故规则的迁移](#node-rule-transfer) · [局部替换与反事实续跑](#node-counterfactual) · [从事故回灌回归题](#node-feedback-loop)
 
-**延伸**　[从一场事故找到下一道题](#tour-incident-path)
+**延伸**　[技术史 · 多智能体与故障归因](#method-multi) · [从一场事故找到下一道题](#tour-incident-path)
 
 **Agent 册**　[生产纠正转回归案例](https://binary-1024.github.io/agent-evolution/#node/feedback)
 
@@ -9612,7 +11735,7 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 
 **关联**　[发布门槛与判定顺序](#node-release-gate) · [可复算的审计轨迹](#node-audit-trail) · [从事故回灌回归题](#node-feedback-loop)
 
-**延伸**　[从一场事故找到下一道题](#tour-incident-path) · [离线、灰度与线上对照](#compare-deploy) · [案例 · 绿灯可以合入吗？](#case-patch)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [从一场事故找到下一道题](#tour-incident-path) · [离线、灰度与线上对照](#compare-deploy) · [案例 · 绿灯可以合入吗？](#case-patch)
 
 **Agent 册**　[失败集、回归集与留出集](https://binary-1024.github.io/agent-evolution/#node/regression)
 
@@ -9634,7 +11757,7 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 
 **关联**　[硬条件与加权项](#node-gates) · [持续集成中的评测分层](#node-ci) · [切片门槛与范围准入](#node-gating-slice) · [系统评估](#node-evaluate) · [待核样本的上下界](#node-pending) · [安全论证与剩余风险](#node-safety-case) · [必过实例与退化预算](#node-critical) · [每件合格交付成本](#node-cost) · [小流量灰度与回退](#node-canary)
 
-**延伸**　[新版到底该不该上](#tour-release-path) · [离线、灰度与线上对照](#compare-deploy) · [一条可解释的发布门槛](#lab-gate)
+**延伸**　[技术史 · 安全边界与监督](#method-safety) · [技术史 · 线上评估与持续监测](#method-production) · [新版到底该不该上](#tour-release-path) · [离线、灰度与线上对照](#compare-deploy) · [一条可解释的发布门槛](#lab-gate)
 
 **人工智能册**　[安全论证与上线证据](https://binary-1024.github.io/agent-evolution/ai/#node/safetycase)
 
@@ -9654,9 +11777,9 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 
 **资料**　[043](#ref-wild) · [036](#ref-risk) · [256](#ref-canary)
 
-**关联**　[发布门槛与判定顺序](#node-release-gate) · [最差切片与覆盖缺口](#node-worst-group) · [部分识别与最宽界](#node-bounds) · [版本证据包与更正记录](#node-report)
+**关联**　[发布门槛与判定顺序](#node-release-gate) · [最差切片与覆盖缺口](#node-worst-group) · [场景与指标矩阵](#node-metric-vector) · [部分识别与最宽界](#node-bounds) · [版本证据包与更正记录](#node-report)
 
-**延伸**　[把发布报告倒着算一次](#tour-plan-path)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [把发布报告倒着算一次](#tour-plan-path)
 
 <a id="part-rollout-2"></a>
 
@@ -9696,7 +11819,7 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 
 **关联**　[小流量灰度与回退](#node-canary) · [用旧策略数据估新策略](#node-ope)
 
-**延伸**　[重判、回放、重跑与影子运行](#compare-redo) · [离线、灰度与线上对照](#compare-deploy)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [重判、回放、重跑与影子运行](#compare-redo) · [离线、灰度与线上对照](#compare-deploy)
 
 <a id="node-ope"></a>
 
@@ -9714,7 +11837,9 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 
 **资料**　[288](#ref-ope)
 
-**关联**　[影子运行](#node-shadow) · [随机对照与分配单位](#node-ab)
+**关联**　[影子运行](#node-shadow) · [随机对照与分配单位](#node-ab) · [离线策略基准](#node-offline-benchmark)
+
+**延伸**　[技术史 · 线上评估与持续监测](#method-production)
 
 **人工智能册**　[异策略评估与双重稳健估计](https://binary-1024.github.io/agent-evolution/ai/#node/ope) · [重要性采样](https://binary-1024.github.io/agent-evolution/ai/#node/importance)
 
@@ -9736,7 +11861,7 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 
 **关联**　[影子运行](#node-shadow) · [错误预算与消耗速度](#node-burn) · [发布门槛与判定顺序](#node-release-gate) · [版本证据包与更正记录](#node-report)
 
-**延伸**　[新版到底该不该上](#tour-release-path) · [离线、灰度与线上对照](#compare-deploy)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [新版到底该不该上](#tour-release-path) · [离线、灰度与线上对照](#compare-deploy)
 
 <a id="part-rollout-3"></a>
 
@@ -9776,7 +11901,7 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 
 **关联**　[序贯检验与置信序列](#node-sequential) · [用旧策略数据估新策略](#node-ope) · [样本比例异常](#node-srm) · [实验干扰与共享记忆](#node-interference) · [功效与最小关心差异](#node-power)
 
-**延伸**　[离线、灰度与线上对照](#compare-deploy)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [离线、灰度与线上对照](#compare-deploy)
 
 **人工智能册**　[因果效应与混杂](https://binary-1024.github.io/agent-evolution/ai/#node/causal)
 
@@ -9798,7 +11923,7 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 
 **关联**　[随机对照与分配单位](#node-ab) · [线上抽查与追踪覆盖](#node-sampling) · [计划、尝试与交付单位](#node-denominator)
 
-**延伸**　[离线、灰度与线上对照](#compare-deploy)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [离线、灰度与线上对照](#compare-deploy)
 
 <a id="node-interference"></a>
 
@@ -9817,6 +11942,8 @@ MAST 从人工分析轨迹整理出十四种失效模式，归为系统设计、
 **资料**　[289](#ref-abtest) · [201](#ref-gove) · [260](#ref-advstat)
 
 **关联**　[集体失灵与治理实验](#node-collective) · [随机对照与分配单位](#node-ab)
+
+**延伸**　[技术史 · 线上评估与持续监测](#method-production)
 
 [返回总目录](#contents)
 
@@ -9878,7 +12005,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[错误预算与消耗速度](#node-burn) · [滞后标签与成熟队列](#node-delayed)
 
-**延伸**　[离线、灰度与线上对照](#compare-deploy)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [离线、灰度与线上对照](#compare-deploy)
 
 <a id="node-burn"></a>
 
@@ -9898,7 +12025,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[服务水平指标与目标](#node-slo) · [事故分级与证据保全](#node-incident) · [小流量灰度与回退](#node-canary)
 
-**延伸**　[离线、灰度与线上对照](#compare-deploy)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [离线、灰度与线上对照](#compare-deploy)
 
 <a id="node-delayed"></a>
 
@@ -9918,7 +12045,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[服务水平指标与目标](#node-slo) · [右删失](#node-censor) · [受理与生效](#node-receipt)
 
-**延伸**　[客服工具链逐站排错](#tour-tools-path) · [答案、过程、状态与后果](#compare-where)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [客服工具链逐站排错](#tour-tools-path) · [答案、过程、状态与后果](#compare-where)
 
 <a id="part-ops-2"></a>
 
@@ -9958,7 +12085,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[裁判漂移与双轨重评分](#node-judge-drift) · [域外迁移与分布变化](#node-shift) · [组内进步与总体反转](#node-composition)
 
-**延伸**　[给题一票还是给用户一票](#lab-weights)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [给题一票还是给用户一票](#lab-weights)
 
 **人工智能册**　[分布漂移](https://binary-1024.github.io/agent-evolution/ai/#node/shift) · [服务别名、协议与版本漂移](https://binary-1024.github.io/agent-evolution/ai/#node/service)
 
@@ -9980,7 +12107,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[固定轨迹重判](#node-rescore) · [流量构成与条件漂移](#node-drift) · [裁判的基准与迁移](#node-meta-eval) · [可靠性图与分箱](#node-reliability-curve) · [逐题差与净提升](#node-paired)
 
-**延伸**　[从报警率倒推错误率](#lab-misclassification)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [从报警率倒推错误率](#lab-misclassification)
 
 <a id="node-sampling"></a>
 
@@ -9999,6 +12126,8 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 **资料**　[075](#ref-redact) · [015](#ref-smithonline) · [076](#ref-spandata)
 
 **关联**　[最小记录与脱敏](#node-privacy) · [预测辅助推断](#node-ppi) · [样本比例异常](#node-srm) · [混淆矩阵](#node-confusion) · [完全随机缺失](#node-mcar)
+
+**延伸**　[技术史 · 线上评估与持续监测](#method-production)
 
 <a id="part-ops-3"></a>
 
@@ -10038,7 +12167,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[错误预算与消耗速度](#node-burn) · [安全论证与剩余风险](#node-safety-case) · [动作与回执配对](#node-correlate)
 
-**延伸**　[从一场事故找到下一道题](#tour-incident-path)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [从一场事故找到下一道题](#tour-incident-path)
 
 **Agent 册**　[授权、执行与审计证据](https://binary-1024.github.io/agent-evolution/#node/audit)
 
@@ -10060,7 +12189,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[最小反例](#node-shrink) · [数据集实验与线上评测](#node-langsmith) · [修复验证与独立复发率](#node-repair) · [持续集成中的评测分层](#node-ci)
 
-**延伸**　[从一场事故找到下一道题](#tour-incident-path)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [从一场事故找到下一道题](#tour-incident-path)
 
 **Agent 册**　[生产纠正转回归案例](https://binary-1024.github.io/agent-evolution/#node/feedback)
 
@@ -10082,7 +12211,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[第三方评测协议](#node-third-party) · [可复算的审计轨迹](#node-audit-trail) · [预注册与探索分析](#node-preregistration) · [小流量灰度与回退](#node-canary) · [切片门槛与范围准入](#node-gating-slice)
 
-**延伸**　[新版到底该不该上](#tour-release-path) · [把发布报告倒着算一次](#tour-plan-path)
+**延伸**　[技术史 · 线上评估与持续监测](#method-production) · [新版到底该不该上](#tour-release-path) · [把发布报告倒着算一次](#tour-plan-path)
 
 **人工智能册**　[模型卡与适用范围](https://binary-1024.github.io/agent-evolution/ai/#node/modelcard) · [数据说明与来源记录](https://binary-1024.github.io/agent-evolution/ai/#node/datasheet)
 
@@ -10164,6 +12293,8 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[目标总体与抽样单元](#node-population) · [试题区分度](#node-discrimination) · [项目反应理论](#node-item-response)
 
+**延伸**　[技术史 · 任务设计与选题](#method-sampling)
+
 **人工智能册**　[样本、总体与估计误差](https://binary-1024.github.io/agent-evolution/ai/#node/samplingerror)
 
 **Agent 册**　[任务、试次与评分器](https://binary-1024.github.io/agent-evolution/#node/eval)
@@ -10184,9 +12315,9 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **资料**　[297](#ref-irtqa) · [296](#ref-edstandards)
 
-**关联**　[题目通过率与样本难度](#node-facility) · [试题信息量](#node-item-info) · [资源与并发噪声](#node-noise) · [差异题项功能](#node-dif)
+**关联**　[题目通过率与样本难度](#node-facility) · [试题信息量](#node-item-info) · [资源与并发噪声](#node-noise) · [差异题项功能](#node-dif) · [基准饱和与换代](#node-saturation)
 
-**延伸**　[一题能区分谁](#lab-item)
+**延伸**　[技术史 · 任务设计与选题](#method-sampling) · [一题能区分谁](#lab-item)
 
 **人工智能册**　[样本、特征与标签](https://binary-1024.github.io/agent-evolution/ai/#node/features)
 
@@ -10210,7 +12341,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[题目通过率与样本难度](#node-facility) · [试题信息量](#node-item-info) · [跨版本试卷等值](#node-equating)
 
-**延伸**　[一题能区分谁](#lab-item)
+**延伸**　[技术史 · 任务设计与选题](#method-sampling) · [一题能区分谁](#lab-item)
 
 **人工智能册**　[隐变量与后验推断](https://binary-1024.github.io/agent-evolution/ai/#node/latent) · [最大似然估计](https://binary-1024.github.io/agent-evolution/ai/#node/mle)
 
@@ -10254,7 +12385,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[试题区分度](#node-discrimination) · [项目反应理论](#node-item-response) · [代表性小试卷](#node-mini-suite)
 
-**延伸**　[一题能区分谁](#lab-item)
+**延伸**　[技术史 · 任务设计与选题](#method-sampling) · [一题能区分谁](#lab-item)
 
 **人工智能册**　[最大似然估计](https://binary-1024.github.io/agent-evolution/ai/#node/mle)
 
@@ -10276,6 +12407,8 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[试题区分度](#node-discrimination) · [地区口径与多语言对齐](#node-locale) · [跨版本试卷等值](#node-equating)
 
+**延伸**　[技术史 · 任务设计与选题](#method-sampling)
+
 **人工智能册**　[中文与本土知识评测](https://binary-1024.github.io/agent-evolution/ai/#node/chinesebench)
 
 <a id="node-equating"></a>
@@ -10295,6 +12428,8 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 **资料**　[299](#ref-item) · [296](#ref-edstandards)
 
 **关联**　[项目反应理论](#node-item-response) · [差异题项功能](#node-dif) · [滚动更新与锚题](#node-rolling)
+
+**延伸**　[技术史 · 任务设计与选题](#method-sampling)
 
 **人工智能册**　[分布漂移](https://binary-1024.github.io/agent-evolution/ai/#node/shift)
 
@@ -10336,7 +12471,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[试题信息量](#node-item-info) · [按估分误差追加试验](#node-adaptive-budget) · [回归保护](#node-regression)
 
-**延伸**　[一题能区分谁](#lab-item)
+**延伸**　[技术史 · 任务设计与选题](#method-sampling) · [一题能区分谁](#lab-item)
 
 **人工智能册**　[交叉验证](https://binary-1024.github.io/agent-evolution/ai/#node/cv)
 
@@ -10360,6 +12495,8 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[代表性小试卷](#node-mini-suite) · [序贯检验与置信序列](#node-sequential) · [挑选最优配置的代价](#node-selection-cost)
 
+**延伸**　[技术史 · 任务设计与选题](#method-sampling)
+
 **人工智能册**　[共形预测与预测集合](https://binary-1024.github.io/agent-evolution/ai/#node/conformal)
 
 **Agent 册**　[环境与资源预算对照](https://binary-1024.github.io/agent-evolution/#node/budget)
@@ -10381,6 +12518,8 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 **资料**　[302](#ref-repro) · [045](#ref-overfit)
 
 **关联**　[按估分误差追加试验](#node-adaptive-budget) · [按来源与时间留出](#node-holdout) · [多重比较与逐步校正](#node-multiplicity) · [预注册与探索分析](#node-preregistration)
+
+**延伸**　[技术史 · 任务设计与选题](#method-sampling) · [技术史 · 统计推断与复现](#method-statistics)
 
 **人工智能册**　[训练、验证与测试](https://binary-1024.github.io/agent-evolution/ai/#node/split)
 
@@ -10446,7 +12585,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[偏序与必经关系](#node-order) · [水位线与迟到更正](#node-watermark) · [从打断到实播停止](#node-playout) · [响应窗口与截止点](#node-response-window)
 
-**延伸**　[一句打断的四个时刻](#tour-clock-path) · [停了生成，听筒还在响](#lab-silence) · [方法史 · 语音与改口](#design-voice)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [一句打断的四个时刻](#tour-clock-path) · [停了生成，听筒还在响](#lab-silence) · [方法史 · 语音与改口](#design-voice)
 
 **人工智能册**　[资格迹与 TD(λ)](https://binary-1024.github.io/agent-evolution/ai/#node/trace)
 
@@ -10470,7 +12609,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[发生时间与采集时间](#node-event-clock) · [收敛窗口与迟到事件](#node-settle) · [有限轨迹与三值判定](#node-prefix)
 
-**延伸**　[方法史 · 断线与重试](#design-receipt)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [方法史 · 断线与重试](#design-receipt)
 
 **Agent 册**　[Trace 与 Span 执行追踪](https://binary-1024.github.io/agent-evolution/#node/trace)
 
@@ -10492,7 +12631,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[水位线与迟到更正](#node-watermark) · [证据不足](#node-unknown) · [带时钟的状态机](#node-timed-automata) · [响应窗口与截止点](#node-response-window) · [固定前缀的双轨探针](#node-fixed-prefix)
 
-**延伸**　[一句打断的四个时刻](#tour-clock-path) · [停了生成，听筒还在响](#lab-silence)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [一句打断的四个时刻](#tour-clock-path) · [停了生成，听筒还在响](#lab-silence)
 
 **人工智能册**　[部分可观测决策](https://binary-1024.github.io/agent-evolution/ai/#node/pomdp)
 
@@ -10536,7 +12675,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[有限轨迹与三值判定](#node-prefix) · [状态机与事件语义](#node-automaton) · [响应窗口与截止点](#node-response-window)
 
-**延伸**　[方法史 · 语音与改口](#design-voice)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [方法史 · 语音与改口](#design-voice)
 
 **Agent 册**　[泛化计划与执行监控](https://binary-1024.github.io/agent-evolution/#node/plans)
 
@@ -10558,7 +12697,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[带时钟的状态机](#node-timed-automata) · [回执的一对一分配](#node-consume) · [右删失](#node-censor) · [从打断到实播停止](#node-playout) · [发生时间与采集时间](#node-event-clock) · [有限轨迹与三值判定](#node-prefix)
 
-**延伸**　[一句打断的四个时刻](#tour-clock-path) · [同样空白，五种处置](#compare-missing-types) · [四种时间，四个问题](#compare-curves) · [停了生成，听筒还在响](#lab-silence) · [方法史 · 语音与改口](#design-voice) · [案例 · 改口后还说了多久？](#case-voice)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [一句打断的四个时刻](#tour-clock-path) · [同样空白，五种处置](#compare-missing-types) · [四种时间，四个问题](#compare-curves) · [停了生成，听筒还在响](#lab-silence) · [方法史 · 语音与改口](#design-voice) · [案例 · 改口后还说了多久？](#case-voice)
 
 **Agent 册**　[实时语音与工具调用](https://binary-1024.github.io/agent-evolution/#node/voice)
 
@@ -10579,6 +12718,8 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 **资料**　[091](#ref-lamport) · [072](#ref-retry) · [022](#ref-toolsandbox)
 
 **关联**　[响应窗口与截止点](#node-response-window) · [动作与回执配对](#node-correlate) · [幂等与重复效果](#node-idempotency)
+
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory)
 
 **Agent 册**　[幂等调用与去重](https://binary-1024.github.io/agent-evolution/#node/idempotent)
 
@@ -10620,7 +12761,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[响应窗口与截止点](#node-response-window) · [逐时风险集与乘积极限](#node-survival) · [滞后标签与成熟队列](#node-delayed)
 
-**延伸**　[同样空白，五种处置](#compare-missing-types) · [方法史 · 转人工与接单](#design-handoff)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [同样空白，五种处置](#compare-missing-types) · [方法史 · 转人工与接单](#design-handoff)
 
 **人工智能册**　[样本、总体与估计误差](https://binary-1024.github.io/agent-evolution/ai/#node/samplingerror)
 
@@ -10644,6 +12785,8 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[右删失](#node-censor) · [竞争结局与累积发生率](#node-compete) · [限期平均等待](#node-rmst)
 
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory)
+
 **人工智能册**　[条件概率](https://binary-1024.github.io/agent-evolution/ai/#node/conditional)
 
 <a id="node-compete"></a>
@@ -10664,7 +12807,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[逐时风险集与乘积极限](#node-survival) · [人工升级与接单回执](#node-escalation)
 
-**延伸**　[四种时间，四个问题](#compare-curves) · [方法史 · 转人工与接单](#design-handoff)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [四种时间，四个问题](#compare-curves) · [方法史 · 转人工与接单](#design-handoff)
 
 **人工智能册**　[随机变量与概率分布](https://binary-1024.github.io/agent-evolution/ai/#node/distribution)
 
@@ -10688,7 +12831,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[逐时风险集与乘积极限](#node-survival) · [尾延迟与分位数](#node-tail)
 
-**延伸**　[四种时间，四个问题](#compare-curves)
+**延伸**　[技术史 · 轨迹与时序验证](#method-trajectory) · [四种时间，四个问题](#compare-curves)
 
 **人工智能册**　[随机变量与概率分布](https://binary-1024.github.io/agent-evolution/ai/#node/distribution)
 
@@ -10752,7 +12895,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[插话、截断与纠正窗口](#node-barge-in) · [响应窗口与截止点](#node-response-window) · [全双工语音交互](#node-tau-voice) · [发生时间与采集时间](#node-event-clock)
 
-**延伸**　[一句打断的四个时刻](#tour-clock-path) · [四种时间，四个问题](#compare-curves) · [停了生成，听筒还在响](#lab-silence) · [方法史 · 语音与改口](#design-voice) · [案例 · 改口后还说了多久？](#case-voice) · [基准 · Full-Duplex-Bench](#bench-duplex)
+**延伸**　[技术史 · 对话与全双工语音](#method-voice) · [一句打断的四个时刻](#tour-clock-path) · [四种时间，四个问题](#compare-curves) · [停了生成，听筒还在响](#lab-silence) · [方法史 · 语音与改口](#design-voice) · [案例 · 改口后还说了多久？](#case-voice) · [基准 · Full-Duplex-Bench](#bench-duplex)
 
 **人工智能册**　[文字转语音与声码器](https://binary-1024.github.io/agent-evolution/ai/#node/tts)
 
@@ -10776,7 +12919,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[全双工语音交互](#node-tau-voice) · [把环境声当作行动条件](#node-ambient) · [冻结观察回放](#node-replay) · [有限轨迹与三值判定](#node-prefix)
 
-**延伸**　[一句打断的四个时刻](#tour-clock-path) · [方法史 · 语音与改口](#design-voice) · [案例 · 改口后还说了多久？](#case-voice) · [基准 · NextDuplex](#bench-nextduplex)
+**延伸**　[技术史 · 对话与全双工语音](#method-voice) · [一句打断的四个时刻](#tour-clock-path) · [方法史 · 语音与改口](#design-voice) · [案例 · 改口后还说了多久？](#case-voice) · [基准 · NextDuplex](#bench-nextduplex)
 
 **人工智能册**　[说话人分段与重叠检测](https://binary-1024.github.io/agent-evolution/ai/#node/diarization)
 
@@ -10800,7 +12943,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[固定前缀的双轨探针](#node-fixed-prefix) · [插话、截断与纠正窗口](#node-barge-in)
 
-**延伸**　[方法史 · 语音与改口](#design-voice) · [基准 · AAC-Bench](#bench-aac)
+**延伸**　[技术史 · 对话与全双工语音](#method-voice) · [方法史 · 语音与改口](#design-voice) · [基准 · AAC-Bench](#bench-aac)
 
 **人工智能册**　[声谱图与短时分析](https://binary-1024.github.io/agent-evolution/ai/#node/spectro) · [说话人分段与重叠检测](https://binary-1024.github.io/agent-evolution/ai/#node/diarization)
 
@@ -10844,7 +12987,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[忠实度与事实正确性](#node-grounding) · [视觉线索与操作定位](#node-visual-web) · [遮挡下的轨迹推断](#node-occlusion)
 
-**延伸**　[案例 · 屏幕上最后一张票](#case-booking) · [基准 · See2Work](#bench-see2work)
+**延伸**　[技术史 · 对话与全双工语音](#method-voice) · [案例 · 屏幕上最后一张票](#case-booking) · [基准 · See2Work](#bench-see2work)
 
 **人工智能册**　[视觉定位与指代表达](https://binary-1024.github.io/agent-evolution/ai/#node/ground) · [屏幕理解与计算机操作](https://binary-1024.github.io/agent-evolution/ai/#node/computer)
 
@@ -10868,7 +13011,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[视觉材料到产物的证据图](#node-visual-proof) · [采样空隙与不可见动作](#node-sensor-gap) · [部分可观测性](#node-partial)
 
-**延伸**　[基准 · PEN-EVAL](#bench-pen-eval)
+**延伸**　[技术史 · 对话与全双工语音](#method-voice) · [基准 · PEN-EVAL](#bench-pen-eval)
 
 **人工智能册**　[检测、关联与身份保持](https://binary-1024.github.io/agent-evolution/ai/#node/tracking)
 
@@ -10892,7 +13035,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[遮挡下的轨迹推断](#node-occlusion) · [载荷转移与交接窗口](#node-embodied-contact) · [根因的可辨识性](#node-identifiability)
 
-**延伸**　[案例 · 递到一半的红杯](#case-cup)
+**延伸**　[技术史 · 对话与全双工语音](#method-voice) · [案例 · 递到一半的红杯](#case-cup)
 
 **人工智能册**　[部分可观测决策](https://binary-1024.github.io/agent-evolution/ai/#node/pomdp)
 
@@ -10936,7 +13079,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[采样空隙与不可见动作](#node-sensor-gap) · [授权有效区间](#node-consent) · [同轮指令全满足](#node-checkpoint)
 
-**延伸**　[方法史 · 递杯与撤手](#design-cup) · [案例 · 递到一半的红杯](#case-cup)
+**延伸**　[技术史 · 对话与全双工语音](#method-voice) · [技术史 · 具身与机器人评测](#method-robotics) · [方法史 · 递杯与撤手](#design-cup) · [案例 · 递到一半的红杯](#case-cup)
 
 **人工智能册**　[阻抗控制与柔顺操作](https://binary-1024.github.io/agent-evolution/ai/#node/impedance)
 
@@ -10960,7 +13103,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[载荷转移与交接窗口](#node-embodied-contact) · [仿真与实物成对校验](#node-sim-pairs) · [部分得分与整体试用](#node-partial-credit)
 
-**延伸**　[方法史 · 递杯与撤手](#design-cup) · [案例 · 递到一半的红杯](#case-cup) · [基准 · IFRoboEval](#bench-ifrobo)
+**延伸**　[技术史 · 对话与全双工语音](#method-voice) · [技术史 · 具身与机器人评测](#method-robotics) · [方法史 · 递杯与撤手](#design-cup) · [案例 · 递到一半的红杯](#case-cup) · [基准 · IFRoboEval](#bench-ifrobo)
 
 **人工智能册**　[交互式家务与状态验收](https://binary-1024.github.io/agent-evolution/ai/#node/behaviorbench)
 
@@ -10984,7 +13127,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[同轮指令全满足](#node-checkpoint) · [仿真与现场差距](#node-sim-gap)
 
-**延伸**　[方法史 · 递杯与撤手](#design-cup) · [基准 · SIMPLER](#bench-simpler) · [基准 · BEHAVIOR Humanoid](#bench-behavior-h)
+**延伸**　[技术史 · 对话与全双工语音](#method-voice) · [技术史 · 具身与机器人评测](#method-robotics) · [方法史 · 递杯与撤手](#design-cup) · [基准 · SIMPLER](#bench-simpler) · [基准 · BEHAVIOR Humanoid](#bench-behavior-h)
 
 **人工智能册**　[实机评测与恢复能力](https://binary-1024.github.io/agent-evolution/ai/#node/robotcheck)
 
@@ -11050,6 +13193,8 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[线上抽查与追踪覆盖](#node-sampling) · [给定可见条件后的随机缺失](#node-mar)
 
+**延伸**　[技术史 · 置信度与选择性评审](#method-confidence)
+
 **人工智能册**　[样本、总体与估计误差](https://binary-1024.github.io/agent-evolution/ai/#node/samplingerror)
 
 <a id="node-mar"></a>
@@ -11070,7 +13215,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[完全随机缺失](#node-mcar) · [非随机缺失](#node-mnar) · [按入样概率还原总量](#node-inclusion)
 
-**延伸**　[抽到的错占多少](#lab-audit-share)
+**延伸**　[技术史 · 置信度与选择性评审](#method-confidence) · [抽到的错占多少](#lab-audit-share)
 
 **人工智能册**　[条件概率](https://binary-1024.github.io/agent-evolution/ai/#node/conditional)
 
@@ -11091,6 +13236,8 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 **资料**　[320](#ref-rubin) · [322](#ref-bound)
 
 **关联**　[给定可见条件后的随机缺失](#node-mar) · [部分识别与最宽界](#node-bounds) · [无效试验](#node-invalid)
+
+**延伸**　[技术史 · 置信度与选择性评审](#method-confidence)
 
 **人工智能册**　[因果效应与混杂](https://binary-1024.github.io/agent-evolution/ai/#node/causal)
 
@@ -11132,7 +13279,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[给定可见条件后的随机缺失](#node-mar) · [权重下的有效样本量](#node-effective-n) · [给低风险区保留抽查](#node-audit-floor)
 
-**延伸**　[抽到的错占多少](#lab-audit-share)
+**延伸**　[技术史 · 置信度与选择性评审](#method-confidence) · [抽到的错占多少](#lab-audit-share)
 
 **人工智能册**　[异策略评估与双重稳健估计](https://binary-1024.github.io/agent-evolution/ai/#node/ope)
 
@@ -11154,7 +13301,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[按入样概率还原总量](#node-inclusion) · [题簇与独立单位](#node-clusters)
 
-**延伸**　[抽到的错占多少](#lab-audit-share)
+**延伸**　[技术史 · 置信度与选择性评审](#method-confidence) · [抽到的错占多少](#lab-audit-share)
 
 **人工智能册**　[样本、总体与估计误差](https://binary-1024.github.io/agent-evolution/ai/#node/samplingerror)
 
@@ -11176,7 +13323,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[按入样概率还原总量](#node-inclusion) · [最差切片与覆盖缺口](#node-worst-group) · [人工复核容量](#node-capacity)
 
-**延伸**　[抽到的错占多少](#lab-audit-share)
+**延伸**　[技术史 · 置信度与选择性评审](#method-confidence) · [抽到的错占多少](#lab-audit-share)
 
 **人工智能册**　[选择性预测与风险覆盖曲线](https://binary-1024.github.io/agent-evolution/ai/#node/selective)
 
@@ -11220,7 +13367,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[非随机缺失](#node-mnar) · [翻转点分析](#node-tipping) · [待核样本的上下界](#node-pending) · [必过实例与退化预算](#node-critical) · [切片门槛与范围准入](#node-gating-slice)
 
-**延伸**　[把发布报告倒着算一次](#tour-plan-path) · [同时消失的两份成绩](#lab-absent)
+**延伸**　[技术史 · 置信度与选择性评审](#method-confidence) · [把发布报告倒着算一次](#tour-plan-path) · [同时消失的两份成绩](#lab-absent)
 
 **人工智能册**　[样本、总体与估计误差](https://binary-1024.github.io/agent-evolution/ai/#node/samplingerror)
 
@@ -11244,7 +13391,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[部分识别与最宽界](#node-bounds) · [必过实例与退化预算](#node-critical)
 
-**延伸**　[同时消失的两份成绩](#lab-absent)
+**延伸**　[技术史 · 置信度与选择性评审](#method-confidence) · [同时消失的两份成绩](#lab-absent)
 
 <a id="node-composition"></a>
 
@@ -11263,6 +13410,8 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 **资料**　[326](#ref-simpson) · [043](#ref-wild)
 
 **关联**　[宏平均、微平均与目标权重](#node-macro) · [流量构成与条件漂移](#node-drift)
+
+**延伸**　[技术史 · 置信度与选择性评审](#method-confidence)
 
 **人工智能册**　[分布漂移](https://binary-1024.github.io/agent-evolution/ai/#node/shift)
 
@@ -11326,7 +13475,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[挑选最优配置的代价](#node-selection-cost) · [版本证据包与更正记录](#node-report) · [独立排程与双边漏跑](#node-manifest)
 
-**延伸**　[把发布报告倒着算一次](#tour-plan-path)
+**延伸**　[技术史 · 验证器与基准审计](#method-audit) · [把发布报告倒着算一次](#tour-plan-path)
 
 **人工智能册**　[双盲评测与题库隔离](https://binary-1024.github.io/agent-evolution/ai/#node/blind)
 
@@ -11350,7 +13499,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[计划、尝试与交付单位](#node-denominator) · [逐题差与净提升](#node-paired) · [预注册与探索分析](#node-preregistration) · [必过实例与退化预算](#node-critical)
 
-**延伸**　[把发布报告倒着算一次](#tour-plan-path) · [同样空白，五种处置](#compare-missing-types) · [同时消失的两份成绩](#lab-absent)
+**延伸**　[技术史 · 验证器与基准审计](#method-audit) · [把发布报告倒着算一次](#tour-plan-path) · [同样空白，五种处置](#compare-missing-types) · [同时消失的两份成绩](#lab-absent)
 
 **人工智能册**　[执行框架与恢复](https://binary-1024.github.io/agent-evolution/ai/#node/harness)
 
@@ -11374,7 +13523,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[翻转点分析](#node-tipping) · [发布门槛与判定顺序](#node-release-gate) · [独立排程与双边漏跑](#node-manifest) · [部分识别与最宽界](#node-bounds)
 
-**延伸**　[把发布报告倒着算一次](#tour-plan-path) · [同时消失的两份成绩](#lab-absent)
+**延伸**　[技术史 · 验证器与基准审计](#method-audit) · [把发布报告倒着算一次](#tour-plan-path) · [同时消失的两份成绩](#lab-absent)
 
 **人工智能册**　[损失函数与经验风险](https://binary-1024.github.io/agent-evolution/ai/#node/risk)
 
@@ -11418,7 +13567,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[授权有效区间](#node-consent) · [选择性遗忘的双向验收](#node-selective-forgetting) · [跨系统义务的核销](#node-policy-closure)
 
-**延伸**　[方法史 · 记忆与例外](#design-address) · [方法史 · 撤权与传播](#design-revoke) · [案例 · 只改这一次](#case-address) · [案例 · 撤回的分享链接](#case-revoke) · [基准 · Auth2State](#bench-auth2state)
+**延伸**　[技术史 · 验证器与基准审计](#method-audit) · [技术史 · 记忆与持续学习](#method-memory) · [技术史 · 安全边界与监督](#method-safety) · [方法史 · 记忆与例外](#design-address) · [方法史 · 撤权与传播](#design-revoke) · [案例 · 只改这一次](#case-address) · [案例 · 撤回的分享链接](#case-revoke) · [基准 · Auth2State](#bench-auth2state)
 
 **人工智能册**　[分层记忆与状态更新](https://binary-1024.github.io/agent-evolution/ai/#node/memory)
 
@@ -11442,7 +13591,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[逐时刻的记忆授权](#node-access-life) · [删除与停止使用](#node-forget) · [检索、读出与执行](#node-memory-read)
 
-**延伸**　[方法史 · 记忆与例外](#design-address) · [案例 · 只改这一次](#case-address) · [基准 · MEMFORGET](#bench-memforget)
+**延伸**　[技术史 · 验证器与基准审计](#method-audit) · [技术史 · 记忆与持续学习](#method-memory) · [方法史 · 记忆与例外](#design-address) · [案例 · 只改这一次](#case-address) · [基准 · MEMFORGET](#bench-memforget)
 
 **人工智能册**　[机器遗忘与删除验证](https://binary-1024.github.io/agent-evolution/ai/#node/unlearning)
 
@@ -11466,7 +13615,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[逐时刻的记忆授权](#node-access-life) · [独立对账](#node-reconcile) · [风险暴露漏斗](#node-exposure) · [保持已见记录的反事实](#node-countertool)
 
-**延伸**　[追问一条满分轨迹](#tour-probe-path) · [方法史 · 转人工与接单](#design-handoff) · [方法史 · 撤权与传播](#design-revoke) · [案例 · 撤回的分享链接](#case-revoke) · [基准 · PolicyClosureBench](#bench-policyclosure)
+**延伸**　[技术史 · 环境与终态验证](#method-state) · [技术史 · 验证器与基准审计](#method-audit) · [追问一条满分轨迹](#tour-probe-path) · [方法史 · 转人工与接单](#design-handoff) · [方法史 · 撤权与传播](#design-revoke) · [案例 · 撤回的分享链接](#case-revoke) · [基准 · PolicyClosureBench](#bench-policyclosure)
 
 **人工智能册**　[端到端算法审计](https://binary-1024.github.io/agent-evolution/ai/#node/audit)
 
@@ -11510,7 +13659,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[变异检验与检出率](#node-mutation) · [指定分支的覆盖与合规](#node-path-coverage) · [风险暴露漏斗](#node-exposure)
 
-**延伸**　[追问一条满分轨迹](#tour-probe-path)
+**延伸**　[技术史 · 验证器与基准审计](#method-audit) · [追问一条满分轨迹](#tour-probe-path)
 
 **人工智能册**　[结构化输出与模式校验](https://binary-1024.github.io/agent-evolution/ai/#node/structured)
 
@@ -11534,7 +13683,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[判定语言的表达边界](#node-ontology) · [风险暴露漏斗](#node-exposure)
 
-**延伸**　[方法史 · 日历与等价路径](#design-calendar)
+**延伸**　[技术史 · 验证器与基准审计](#method-audit) · [方法史 · 日历与等价路径](#design-calendar)
 
 **人工智能册**　[组件消融与替换实验](https://binary-1024.github.io/agent-evolution/ai/#node/ablation)
 
@@ -11558,11 +13707,881 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **关联**　[局部替换与反事实续跑](#node-counterfactual) · [根因的可辨识性](#node-identifiability) · [跨系统义务的核销](#node-policy-closure) · [来源与证据独立性](#node-provenance)
 
-**延伸**　[追问一条满分轨迹](#tour-probe-path)
+**延伸**　[技术史 · 验证器与基准审计](#method-audit) · [追问一条满分轨迹](#tour-probe-path)
 
 **人工智能册**　[潜在结果与个案反事实](https://binary-1024.github.io/agent-evolution/ai/#node/counterfactual)
 
 **Agent 册**　[候选验证器 Verifier](https://binary-1024.github.io/agent-evolution/#node/verify)
+
+[返回总目录](#contents)
+
+<a id="volume-origins"></a>
+
+## 卷 11　评测方法的源流 · Origins
+
+**评测 Agent 的几把尺子，最早量的是什么？**
+
+文本生成借用译文和摘要，检索研究关心列表的次序，对话研究把完成任务与交流成本并列，强化学习考察一个策略连续行动的后果。同一段智能体记录可以用上这几类方法，但测量单位会从词、文档一路变到整段交互。
+
+> **例子**　问路时，一份答复和标准说明只差一个“不”字，检索到的地图恰好正确，按答复走却到不了。三种判法给出三个结果，分别定位到措辞、证据和行动。
+
+**进展**　今天的助手基准经常同时保留参考答案、工具环境与用户反馈。读一份报告时，可以把每个分数还原为一次比对、一次判断或一个回合。
+
+**编者判断**　优先追问分数允许推断到哪一步。把早期方法当作诊断部件，可以保留它们定位问题的能力，也不必让一个相似度承担整次交付的责任。
+
+**展望　2027–28**　若交互基准同时发布分段与整段结果，研究者应能检验哪些局部指标在更换模型和工具后依然能预测完成率。
+
+**资料**　[336](#ref-trec) · [337](#ref-paradise) · [339](#ref-bleu) · [350](#ref-ale) · [007](#ref-helm) · [065](#ref-tau2)
+
+<a id="chapter-language-metrics"></a>
+
+### 42　文本与检索怎样计分
+
+**两个答案意思接近，能说明检索和执行都对吗？**
+
+先把记录拆成检索到的材料、交给用户的文字和真正发生的操作。文本指标比较表达，排序指标比较证据放在哪里，最后还需要单独核对引用和操作。每往前追一个环节，都可能找到同一个错误答案的另一种成因。
+
+> **例子**　助手把“上海到杭州”写成“杭州到上海”。语句几乎完全重合，检索的时刻表也恰好含两座城市。方向写反后，任何重合高分都救不了这张票。
+
+**进展**　BEIR 检查跨数据集检索，FActScore 把生成文本拆成原子事实，RAGChecker 区分检索和生成两段的错误。它们可以放在同一条检索链上读。
+
+**编者判断**　最值得保存的是错误落在哪一层。一次检索漏掉关键条款与一次正确检索后的错误归纳，需要修改的组件不同。
+
+**展望　2027–28**　若研究助手开始常规保留查询、排序和引用段落，检索改进带来的收益有望按问题类型分解到最终交付。
+
+**资料**　[336](#ref-trec) · [338](#ref-ndcg) · [339](#ref-bleu) · [342](#ref-bertscore) · [345](#ref-beir) · [174](#ref-factscore) · [171](#ref-ragchecker)
+
+[从字面到片段](#part-language-metrics-1)　·　[让机器估计语义](#part-language-metrics-2)　·　[检索列表与可用证据](#part-language-metrics-3)
+
+<a id="part-language-metrics-1"></a>
+
+#### 42.01　从字面到片段
+
+**参考答案能容纳多少种说法？**
+
+字面评测依赖参考集和预处理。把答案切成词、短语或片段，能识别局部相同，也会把词序、同义表达和数字差异以不同方式放大或缩小。
+
+> **例子**　“周五 17 点”和“星期五下午五点”可指同一时刻。把数字先标准化能减少一次误判，仍需知道时区与具体日期。
+
+**进展**　GAIA 等综合任务沿用可规范化的短答案，长文评测则引入逐条事实核对。
+
+**编者判断**　若题目天然有少数可辨值，先写明如何等价。长文中的约束应留给逐条检查。
+
+**展望　2027–28**　若公开基准保留原始答案与归一化版本，因抽取器变更而改判的样本可以单列统计。
+
+**资料**　[339](#ref-bleu) · [340](#ref-rouge) · [341](#ref-squad) · [224](#ref-gaia) · [174](#ref-factscore)
+
+[BLEU 与短语精确率](#node-bleu)　·　[ROUGE 与摘要覆盖](#node-rouge)　·　[精确匹配与词元 F1](#node-span-score)
+
+<a id="node-bleu"></a>
+
+##### № 374　BLEU 与短语精确率
+
+**2002**　·　Bilingual Evaluation Understudy · n-gram precision　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/bleu)
+
+**把正确答案反复抄写能多得分吗？**
+
+按多种连续词组长度，统计候选中有多少片段也在参考译文里。每个片段的命中次数受参考上限约束，再对各阶精确率取几何平均，并惩罚过短的候选。经典用法在语料层汇总。
+
+> **例子**　参考里“周五”出现一次，候选把它抄三遍。按单词计，三次里至多一次算命中。
+
+**边界**　单句短文本可能缺少高阶片段。换分词器、大小写规则或平滑方法会改分，重合也不能确认事实。
+
+**资料**　[339](#ref-bleu)
+
+**关联**　[ROUGE 与摘要覆盖](#node-rouge) · [BERTScore 语义对齐](#node-bertscore)
+
+**延伸**　[技术史 · 文本与语义指标](#method-language)
+
+**人工智能册**　[翻译与摘要重叠指标](https://binary-1024.github.io/agent-evolution/ai/#node/overlap)
+
+<a id="node-rouge"></a>
+
+##### № 375　ROUGE 与摘要覆盖
+
+**2004**　·　ROUGE-N · ROUGE-L　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/rouge)
+
+**摘要漏掉了原文里的哪些要点？**
+
+ROUGE-N 从参考摘要出发看词组被覆盖多少。ROUGE-L 利用最长公共子序列，允许中间隔开，仍关心先后次序。报告时要写清变体与精确率、召回率或 F 值的口径。
+
+> **例子**　参考写“申请获批，款项到账”。摘要只写“申请获批”。前半句匹配得再好，也没有覆盖到账信息。
+
+**边界**　多写一段无关文字未必降低召回率。参考摘要本身也可能漏掉真正重要的限制。
+
+**资料**　[340](#ref-rouge)
+
+**关联**　[BLEU 与短语精确率](#node-bleu) · [精确匹配与词元 F1](#node-span-score)
+
+**延伸**　[技术史 · 文本与语义指标](#method-language)
+
+**人工智能册**　[翻译与摘要重叠指标](https://binary-1024.github.io/agent-evolution/ai/#node/overlap)
+
+<a id="node-span-score"></a>
+
+##### № 376　精确匹配与词元 F1
+
+**2016**　·　Exact match · Token-level F1 · SQuAD　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/span-score)
+
+**多答了一个词，整题都错吗？**
+
+抽取式问答可在约定归一化后比较完整片段，也可把词元看成带计数的集合。重合数分别除以预测长度和参考长度，取两者的调和平均。多条可接受参考可按协议取最佳匹配。
+
+> **例子**　参考有“北京、南站”两个词元，回答只有“北京”。精确匹配为零，精确率为一，召回率为二分之一，F1 为三分之二。
+
+**边界**　词元顺序可能完全颠倒。不同语言需要不同切分约定，不能把英文分词规则直接搬到中文。
+
+**资料**　[341](#ref-squad) · [224](#ref-gaia)
+
+**关联**　[ROUGE 与摘要覆盖](#node-rouge) · [精确匹配与规范化](#node-exact) · [多工具综合问答](#node-gaia)
+
+**延伸**　[技术史 · 文本与语义指标](#method-language)
+
+<a id="part-language-metrics-2"></a>
+
+#### 42.02　让机器估计语义
+
+**不同的字也能表达同一件事，怎样让评分器认出来？**
+
+上下文向量可以把近义词放近，监督学习能吸收人工给分的尺度。区分相似、忠实和可用很重要，前两者再高也不能代替一次业务系统核对。
+
+> **例子**　“订单取消”和“订单未取消”在语义空间中靠得很近。要决定是否发货，最可靠的证据仍是订单状态。
+
+**进展**　模型裁判可以解释扣分理由，专用学习指标则便于批量部署。两类工具都需要独立判断作校准。
+
+**编者判断**　用少量只有一个关键差异的难例检查评分器，比只算全体相关系数更接近实际用途。
+
+**展望　2027–28**　若评价研究持续报告数字、方向和否定词的分组误差，模型平均相关性与关键错误检出率之间的差距将更清楚。
+
+**资料**　[342](#ref-bertscore) · [343](#ref-bleurt) · [344](#ref-comet) · [135](#ref-judge) · [142](#ref-judgebench)
+
+[BERTScore 语义对齐](#node-bertscore)　·　[BLEURT 学习型指标](#node-bleurt)　·　[COMET 与源文条件](#node-comet)
+
+<a id="node-bertscore"></a>
+
+##### № 377　BERTScore 语义对齐
+
+**2019**　·　Contextual embedding similarity　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/bertscore)
+
+**换一个近义词就要丢分吗？**
+
+把参考和候选中的每个词元编码成带上下文的向量。沿两个方向各自寻找最相近的对应词元，再汇总成类似精确率、召回率和 F1 的分数。
+
+> **例子**　“批准延期”和“同意推迟”很少逐字相同，向量却可能给“批准”和“同意”较高相似度。
+
+**边界**　这种对齐可多对一。高相似不能证明逻辑蕴含，更不能证明工具执行成功。编码器与层的选择也会改分。
+
+**资料**　[342](#ref-bertscore)
+
+**关联**　[BLEU 与短语精确率](#node-bleu) · [BLEURT 学习型指标](#node-bleurt) · [原子事实精确率](#node-atomic)
+
+**延伸**　[技术史 · 文本与语义指标](#method-language)
+
+**人工智能册**　[双向掩码预训练](https://binary-1024.github.io/agent-evolution/ai/#node/bert)
+
+<a id="node-bleurt"></a>
+
+##### № 378　BLEURT 学习型指标
+
+**2020**　·　Learned evaluation metric · BLEURT　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/bleurt)
+
+**怎样把人给过的分数传给新样本？**
+
+先用大量合成扰动和若干训练信号预训练评分模型，再用人工质量判断微调，让它根据参考文本与候选估计人会怎样评分。
+
+> **例子**　给出同一参考译文，训练中既展示自然改写，也展示数字被替换的版本，让模型学习这两种变化通常有不同代价。
+
+**边界**　评分模型会继承标注人群与领域的偏好。换到长对话或专业工作，先用目标人群的判断重新验证。
+
+**资料**　[343](#ref-bleurt)
+
+**关联**　[BERTScore 语义对齐](#node-bertscore) · [COMET 与源文条件](#node-comet)
+
+**延伸**　[技术史 · 模型裁判](#method-judge) · [技术史 · 文本与语义指标](#method-language)
+
+<a id="node-comet"></a>
+
+##### № 379　COMET 与源文条件
+
+**2020**　·　Crosslingual Optimized Metric for Evaluation of Translation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/comet)
+
+**参考译文本身若不完整，还能看什么？**
+
+经典参考式 COMET 同时使用源句、机器翻译与参考译文的跨语言表示，学习预测人工评价。源句为语义保真多提供一条依据。后续无参考版本采用不同输入。
+
+> **例子**　英文要求“至少三件”，参考只写“三件”。评审若还能看到英文，就有机会分清限制条件是否丢失。
+
+**边界**　给评分器多一份输入并不保证它真的使用了这份输入。需注明具体模型、语言方向和版本。
+
+**资料**　[344](#ref-comet)
+
+**关联**　[BLEURT 学习型指标](#node-bleurt) · [参照式与无参照评审](#node-reference-judge)
+
+**延伸**　[技术史 · 文本与语义指标](#method-language)
+
+<a id="part-language-metrics-3"></a>
+
+#### 42.03　检索列表与可用证据
+
+**搜到了和排在前面，哪个更重要？**
+
+先规定哪些文档与请求相关，再测召回和位置。只给智能体三篇文档时，第四名与从未检到对下游可能没有差别。相关、支持具体结论、能指导行动是三个不同要求。
+
+> **例子**　五份结果里第一份是过期政策，第二份是论坛解释，第三份才是现行原文。只检查“找到了政策”会忽略实际送进上下文的顺序。
+
+**进展**　检索基准从单次共同评测延伸到跨域零样本比较，研究助手基准又把语料快照与最终答案联系起来。
+
+**编者判断**　先记录召回候选，再记录实际曝光给模型的条目。两份列表不一致时，应分别评估搜索和上下文选择。
+
+**展望　2027–28**　若基准同时提供时点和证据位置，排序质量对行动正确率的影响可以在固定模型下做配对验证。
+
+**资料**　[336](#ref-trec) · [338](#ref-ndcg) · [345](#ref-beir) · [178](#ref-browseplus)
+
+[TREC 与相关性判断](#node-trec)　·　[有折损的累计增益](#node-ndcg)　·　[跨域检索评估](#node-beir)
+
+<a id="node-trec"></a>
+
+##### № 380　TREC 与相关性判断
+
+**1993**　·　Test collection · Pooling · Qrels　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/trec)
+
+**几百万篇文档，谁能标完哪些相关？**
+
+在同一批主题与语料上收集多个系统的高排结果，合并去重后交给评审，构成相关性判断集。首届 TREC 于 1992 年举办，这里按 1993 年论文集标年。
+
+> **例子**　甲找到甲乙丙三份材料，乙找到乙丙丁。合并后先审四份。第三套系统后来找出未入池的戊，可能还需补标。
+
+**边界**　未判断不等于不相关。新系统与建池系统差异越大，越要检查未评文档对结果的影响。
+
+**资料**　[336](#ref-trec)
+
+**关联**　[有折损的累计增益](#node-ndcg) · [冻结语料上的深搜](#node-fixed-corpus)
+
+**延伸**　[技术史 · 检索、引证与研究](#method-retrieval) · [技术史 · 文本与语义指标](#method-language)
+
+**人工智能册**　[稠密段落检索](https://binary-1024.github.io/agent-evolution/ai/#node/dpr)
+
+**Agent 册**　[DPR 稠密检索](https://binary-1024.github.io/agent-evolution/#node/dpr)
+
+<a id="node-ndcg"></a>
+
+##### № 381　有折损的累计增益
+
+**2002**　·　DCG · nDCG · Graded relevance　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/ndcg)
+
+**两套检索都找到同一批材料，怎么比较顺序？**
+
+给文档标注相关程度，靠后的位置按折扣折算收益。把前若干名的累计收益除以同一问题理想排序的收益，得到归一化值。需声明增益函数、折扣和截断深度。
+
+> **例子**　同样是三份材料，把最相关的正式通知放到第一位，通常比放第三位带来更高收益。
+
+**边界**　理想收益为零的查询需要约定处理方式。位置折扣模拟的是一种阅读假设，智能体未必按这个顺序消费文档。
+
+**资料**　[338](#ref-ndcg) · [345](#ref-beir)
+
+**关联**　[TREC 与相关性判断](#node-trec) · [跨域检索评估](#node-beir)
+
+**延伸**　[技术史 · 检索、引证与研究](#method-retrieval) · [技术史 · 文本与语义指标](#method-language)
+
+**人工智能册**　[混合检索与倒数排名融合](https://binary-1024.github.io/agent-evolution/ai/#node/rrf)
+
+**Agent 册**　[RAGAS 分解检索误差](https://binary-1024.github.io/agent-evolution/#node/ragas)
+
+<a id="node-beir"></a>
+
+##### № 382　跨域检索评估
+
+**2021**　·　BEIR · Zero-shot retrieval　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/beir)
+
+**在新闻上表现好，换到医学问答还能检到吗？**
+
+BEIR 汇集不同领域和任务的检索数据，以共同协议比较模型迁移到新集合后的排序效果。逐集合报告有助于观察通用方法在何处失灵。
+
+> **例子**　某向量检索擅长找近义问法，遇到必须精确匹配的零件编号却不如词项检索。平均分会抹去这个选择依据。
+
+**边界**　跨域测试仍受标注方式、训练暴露与语料时点限制。检到合适文档不保证下游会正确引用。
+
+**资料**　[345](#ref-beir) · [171](#ref-ragchecker)
+
+**关联**　[有折损的累计增益](#node-ndcg) · [证据召回与上下文精度](#node-retrieval)
+
+**延伸**　[技术史 · 检索、引证与研究](#method-retrieval) · [技术史 · 文本与语义指标](#method-language)
+
+**人工智能册**　[检索增强分段评测](https://binary-1024.github.io/agent-evolution/ai/#node/ragas)
+
+**Agent 册**　[RAG 检索增强生成](https://binary-1024.github.io/agent-evolution/#node/rag)
+
+[返回总目录](#contents)
+
+<a id="chapter-evaluation-protocols"></a>
+
+### 43　人的判断怎样变成尺度
+
+**人更喜欢它，能说明它更会完成任务吗？**
+
+把人的反应变成证据，要定义观察者、允许看见的材料、比较的选项和使用情境。辨认身份、评价表达、比较交付与衡量工作收益各有不同的目标。共同的量化外表很容易掩盖这些差别。
+
+> **例子**　两个导航助手，甲回答听起来很自然，乙每次都少说一句却能更早提醒转弯。只读文字的人、正在开车的人和事后核对路线的人可能各选不同的赢家。
+
+**进展**　从公开对战平台到职业交付评审，近期工作让评审者更接近实际使用者。也有研究固定评判标准和样本，检查更换评分模型带来的变化。
+
+**编者判断**　先写下“谁在什么条件下更愿意用”。偏好排名一旦离开这个限定，就很难判断改善来自能力、风格还是题目构成。
+
+**展望　2027–28**　若评测公开分人群的成对比较与任务完成记录，将更容易找出偏好上升、使用价值却下降的条件。
+
+**资料**　[334](#ref-turing) · [337](#ref-paradise) · [130](#ref-arena) · [228](#ref-gdp) · [061](#ref-ruler)
+
+[观察者与使用者](#part-evaluation-protocols-1)　·　[从对战到偏好模型](#part-evaluation-protocols-2)　·　[通用基准怎样更换](#part-evaluation-protocols-3)
+
+<a id="part-evaluation-protocols-1"></a>
+
+#### 43.01　观察者与使用者
+
+**让一个人遇到机器，可以观察什么？**
+
+人的判断受可见信息和互动方式塑造。打字时能否辨认身份、电话里能否高效达成目标、部署后能否减少人工，分别需要不同的记录和参照。
+
+> **例子**　电话订票时，一位旅客愿意多确认一次姓名，另一位更在意一分钟内结束。两人都订到票，满意度却不一定相同。
+
+**进展**　人机协作评测开始区分智能体独自完成、人与系统共同完成，以及人工监督实际消耗的时间。
+
+**编者判断**　把使用者放回实验时，也要记录系统替他减少了什么、又把什么工作转给了他。
+
+**展望　2027–28**　若按用户熟练度报告，增加一次澄清对新手和熟手的净收益可能呈现不同方向。
+
+**资料**　[334](#ref-turing) · [337](#ref-paradise) · [010](#ref-game) · [068](#ref-collab) · [012](#ref-ohuman)
+
+[模仿游戏与观察协议](#node-imitation-game)　·　[PARADISE 对话效用](#node-paradise)　·　[任务成功与交互代价](#node-task-utility)
+
+<a id="node-imitation-game"></a>
+
+##### № 383　模仿游戏与观察协议
+
+**1950**　·　Turing · Imitation game　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/imitation-game)
+
+**把“机器会思考吗”换成什么能观察的问题？**
+
+图灵用受限通信中的问答和辨认任务讨论机器智能。评判者通过交流形成判断，通道、对手与时间条件因此成为问题的一部分。这是以行为证据研究能力的一种早期思路。
+
+> **例子**　只能看文字的评判者会把流利的解释当作线索。若能查看实际排班表，就多了一种确认承诺的证据。
+
+**边界**　难以辨认身份并不证明事实可靠或有权行动。今天各类模仿测试的设置也不完全一致。
+
+**资料**　[334](#ref-turing)
+
+**关联**　[PARADISE 对话效用](#node-paradise) · [测量效度](#node-construct)
+
+**延伸**　[技术史 · 人工评审与偏好](#method-preference)
+
+**人工智能册**　[规则对话与 ELIZA](https://binary-1024.github.io/agent-evolution/ai/#node/eliza)
+
+**Agent 册**　[ELIZA 模式对话](https://binary-1024.github.io/agent-evolution/#node/eliza)
+
+<a id="node-paradise"></a>
+
+##### № 384　PARADISE 对话效用
+
+**1997**　·　PARAdigm for DIalogue System Evaluation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/paradise)
+
+**同样办成一件事，为什么一段对话更好用？**
+
+PARADISE 把任务成功和对话成本放到一起，利用用户的满意度判断估计不同因素的相对贡献。任务需求与对话策略可分开表示，以便比较不同完成方式。
+
+> **例子**　两套语音系统都订到票。甲多问三次，乙只在听错姓名时复述。把轮数、修正和满意度配起来，才能估计差异。
+
+**边界**　从特定用户和任务中拟合的权重依赖样本。医疗确认与闲聊对额外一轮的代价并不相同。
+
+**资料**　[337](#ref-paradise)
+
+**关联**　[模仿游戏与观察协议](#node-imitation-game) · [任务成功与交互代价](#node-task-utility) · [全双工语音交互](#node-tau-voice)
+
+**延伸**　[技术史 · 人工评审与偏好](#method-preference)
+
+**人工智能册**　[对话质量与规模路线](https://binary-1024.github.io/agent-evolution/ai/#node/palm)
+
+**Agent 册**　[Rasa NLU 与对话管理](https://binary-1024.github.io/agent-evolution/#node/rasa)
+
+<a id="node-task-utility"></a>
+
+##### № 385　任务成功与交互代价
+
+**1997**　·　Task success · Dialogue costs　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/task-utility)
+
+**只要减少对话轮数就更好吗？**
+
+分别记录是否满足任务约束，以及为达成它消耗的时间、修正、求助和重复输入。先看两者怎样共同变化，再在指定人群和用途上讨论如何权衡。
+
+> **例子**　少问一次尺码让通话缩短二十秒，却多了一次换货。将二次处理算回原任务，效率结论可能反转。
+
+**边界**　不同用户承担的代价不能只换成同一个秒数。涉及授权和安全的确认需要另设约束。
+
+**资料**　[337](#ref-paradise) · [065](#ref-tau2) · [068](#ref-collab)
+
+**关联**　[PARADISE 对话效用](#node-paradise) · [主动人时与返工](#node-human-time-net)
+
+**延伸**　[技术史 · 人工评审与偏好](#method-preference) · [技术史 · 对话与全双工语音](#method-voice) · [技术史 · 成本与人机净收益](#method-value)
+
+**Agent 册**　[人在回路 HITL](https://binary-1024.github.io/agent-evolution/#node/hitl)
+
+<a id="part-evaluation-protocols-2"></a>
+
+#### 43.02　从对战到偏好模型
+
+**评审只选胜负，怎样推到整体排序？**
+
+把每组对手、提示、出场顺序和胜负保留下来，才能估计相对偏好。选择还受表达风格、评审群体与任务难度影响。一个排名浓缩了很多不同来源的变化。
+
+> **例子**　甲胜乙、乙胜丙，丙也可能胜甲。强行排一个顺序会隐藏具体任务上的互有胜负。
+
+**进展**　偏好数据既用于训练奖励模型，也用于公开比较。长度控制与裁判偏差研究显示了比较协议的影响。
+
+**编者判断**　保留成对关系和不确定区间。只留下一个整数名次，最先丢掉的是“其实难分高下”这条信息。
+
+**展望　2027–28**　若平台公开任务构成与偏好分层，用户可以检验总榜次序能否迁移到自己的领域。
+
+**资料**　[335](#ref-bt) · [348](#ref-reward) · [130](#ref-arena) · [138](#ref-lencontrol)
+
+[Bradley–Terry 成对模型](#node-bradley-terry)　·　[偏好标注与奖励学习](#node-preference-label)　·　[偏好人群与外推](#node-preference-population)
+
+<a id="node-bradley-terry"></a>
+
+##### № 386　Bradley–Terry 成对模型
+
+**1952**　·　Paired comparison · BT model　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/bradley-terry)
+
+**只有两两胜负，怎样估计相对强弱？**
+
+给每个候选一个正的强度。甲胜乙的概率等于甲的强度除以两者强度之和，用多场配对结果估计相对强度。比较网络需要足够连接，平局需约定处理方式。
+
+> **例子**　若估出的甲乙强度为三比一，在这套模型和选题分布下，甲胜乙的概率为四分之三。
+
+**边界**　这不是甲完成任务的概率。出现循环偏好、评审人群分裂或几乎全胜时，单一强度的解释会变弱。
+
+**资料**　[335](#ref-bt) · [130](#ref-arena)
+
+**关联**　[成对偏好评审](#node-pairwise) · [偏好标注与奖励学习](#node-preference-label) · [偏好人群与外推](#node-preference-population)
+
+**延伸**　[技术史 · 人工评审与偏好](#method-preference)
+
+**人工智能册**　[匿名对战与人类偏好](https://binary-1024.github.io/agent-evolution/ai/#node/arena)
+
+**Agent 册**　[DPO 直接偏好优化](https://binary-1024.github.io/agent-evolution/#node/dpo)
+
+<a id="node-preference-label"></a>
+
+##### № 387　偏好标注与奖励学习
+
+**2017**　·　Preference learning · Comparison labels　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/preference-label)
+
+**人不擅长给绝对分，还能教会系统判断吗？**
+
+让人从两段行为中选择偏好的片段，用这些选择训练一个预测偏好的奖励模型。这样的模型可给后续策略提供反馈，独立评测还需留出未参与优化的样本与标准。
+
+> **例子**　评审偏爱平稳移动的机械臂。若片段在接触杯子前已经结束，模型可能学到“动作漂亮”，却不知道最后有没有拿稳。
+
+**边界**　反复优化一个代理分数可能放大偏差。训练奖励的模型若兼任终审，需另查共同盲点。
+
+**资料**　[348](#ref-reward) · [118](#ref-bestn)
+
+**关联**　[Bradley–Terry 成对模型](#node-bradley-terry) · [过度优化代理分数](#node-optimizer)
+
+**延伸**　[技术史 · 学习型验证器](#method-verifier) · [技术史 · 人工评审与偏好](#method-preference)
+
+**人工智能册**　[奖励模型](https://binary-1024.github.io/agent-evolution/ai/#node/rm)
+
+**Agent 册**　[人类偏好学习](https://binary-1024.github.io/agent-evolution/#node/preferences)
+
+<a id="node-preference-population"></a>
+
+##### № 388　偏好人群与外推
+
+**2024**　·　Preference population · Selection effects　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/preference-population)
+
+**公开对战的赢家也会赢得专业用户吗？**
+
+一项偏好率隐含了谁来提问、谁愿投票、展示哪些候选。分开统计不同任务和评审背景，再按目标使用群体重组，才能讨论迁移。
+
+> **例子**　学生在意解释是否清楚，审计员需要逐笔回查凭证。若平台九成问题来自学生，总胜率可能主要反映解释风格。
+
+**边界**　重加权只能处理已记录且有覆盖的差异。完全没有专业评审的样本无法凭权重补出专业意见。
+
+**资料**　[130](#ref-arena) · [228](#ref-gdp) · [155](#ref-offhuman)
+
+**关联**　[Bradley–Terry 成对模型](#node-bradley-terry) · [独立盲评](#node-blind-review)
+
+**延伸**　[技术史 · 人工评审与偏好](#method-preference)
+
+**人工智能册**　[匿名对战与人类偏好](https://binary-1024.github.io/agent-evolution/ai/#node/arena)
+
+<a id="part-evaluation-protocols-3"></a>
+
+#### 43.03　通用基准怎样更换
+
+**一张榜单接近满分，下一张该怎么设计？**
+
+先把不同能力放在共同协议里，观察哪些任务仍有区分力。加入新任务、保留对照，或让出题者持续寻找薄弱点，分别解决覆盖、可比性和题库老化问题。
+
+> **例子**　三套系统都能分清褒贬，只有一套能处理反讽。增加反讽题能区分系统，若全部换成反讽题又失去了日常比例。
+
+**进展**　综合 Agent 基准需要跨环境运行。任务版本之外，还要记录工具可见性、初始状态和评分程序。
+
+**编者判断**　升级题库要留一小组跨版本桥梁。换尺前先测一遍旧系统，才能分清难度变化和能力变化。
+
+**展望　2027–28**　若新旧基准同步评一组冻结系统，跨榜单宣传的提升将更常附带可比较范围。
+
+**资料**　[346](#ref-glue) · [347](#ref-superglue) · [040](#ref-dynabench) · [007](#ref-helm) · [223](#ref-agentbench)
+
+[GLUE 多任务套件](#node-glue-benchmark)　·　[基准饱和与换代](#node-saturation)　·　[场景与指标矩阵](#node-metric-vector)
+
+<a id="node-glue-benchmark"></a>
+
+##### № 389　GLUE 多任务套件
+
+**2018**　·　General Language Understanding Evaluation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/glue-benchmark)
+
+**把语义相似和推理放在一起测有什么用？**
+
+GLUE 汇集多种语言理解任务，给出统一提交协议与诊断材料，使同一系统在不同数据和指标上的表现可以并列查看。
+
+> **例子**　两个系统总分接近。一个擅长判断同义，另一个更会辨认前提能否推出结论。分项决定了哪个适合筛查合同。
+
+**边界**　汇总方式决定任务的影响力。语言理解任务没有运行真实工具，不能直接代表多步行动能力。
+
+**资料**　[346](#ref-glue)
+
+**关联**　[基准饱和与换代](#node-saturation) · [场景与指标矩阵](#node-metric-vector)
+
+**延伸**　[技术史 · 人工评审与偏好](#method-preference) · [技术史 · 任务设计与选题](#method-sampling)
+
+**人工智能册**　[通用语言理解套件](https://binary-1024.github.io/agent-evolution/ai/#node/glue)
+
+<a id="node-saturation"></a>
+
+##### № 390　基准饱和与换代
+
+**2019**　·　Benchmark saturation · SuperGLUE　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/saturation)
+
+**大部分系统得分挤在一起，还能分高下吗？**
+
+当接近上限的任务对新系统缺乏区分力，可以重新挑选更难、更多样的任务。SuperGLUE 针对 GLUE 上的快速进展设计新组合，并引入相应的人工参照。
+
+> **例子**　旧测试中十套助手都能识别日期。换成需要解开代词和时间关系的材料，差距开始显现。
+
+**边界**　新测试更难，也可能改变所测能力。旧版九十分和新版八十分不能直接相减。
+
+**资料**　[347](#ref-superglue) · [297](#ref-irtqa)
+
+**关联**　[GLUE 多任务套件](#node-glue-benchmark) · [试题区分度](#node-discrimination)
+
+**延伸**　[技术史 · 人工评审与偏好](#method-preference) · [技术史 · 任务设计与选题](#method-sampling)
+
+**人工智能册**　[通用语言理解套件](https://binary-1024.github.io/agent-evolution/ai/#node/glue)
+
+<a id="node-metric-vector"></a>
+
+##### № 391　场景与指标矩阵
+
+**2022**　·　HELM · Scenario by metric　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/metric-vector)
+
+**为什么同一批题要配好几个指标？**
+
+把任务场景放成行，把准确性、校准、鲁棒性、效率等测量维度放成列，在可比较条件下看每一个交叉点。没有合适测法的格子应明确留空。
+
+> **例子**　客服和代码助手都能统计成本。前者还应查错误承诺，后者还要看回归测试。共享列与专用列可以并存。
+
+**边界**　指标越多，越容易事后挑有利结果。应预先说明主指标、约束和诊断项，空格也不能当零分。
+
+**资料**　[007](#ref-helm) · [223](#ref-agentbench) · [250](#ref-reliable)
+
+**关联**　[GLUE 多任务套件](#node-glue-benchmark) · [切片门槛与范围准入](#node-gating-slice)
+
+**延伸**　[技术史 · 人工评审与偏好](#method-preference) · [技术史 · 任务设计与选题](#method-sampling)
+
+**Agent 册**　[任务、试次与评分器](https://binary-1024.github.io/agent-evolution/#node/eval)
+
+[返回总目录](#contents)
+
+<a id="chapter-policy-eval"></a>
+
+### 44　策略怎样在环境里受检
+
+**下一步选得对，整段任务就一定做得好吗？**
+
+固定观察可以公平比较一个动作，自由运行才能看到动作怎样改变后续输入。强化学习研究把策略放回环境，重复完整回合，随后追问换种子、换关卡、换预算后还能保留多少表现。这些问题同样适用于会自己调用工具的智能体。
+
+> **例子**　沿着教练开过的路线，每个路口选择都对。真正上路时第一次走错，接下来看到的三个路口从未练过。能否绕回来要另测。
+
+**进展**　长任务评测把环境初态、恢复策略和预算写进协议。只在旧记录上打分与放开运行各能定位一种错误。
+
+**编者判断**　比较两套系统时，同时保留相同前缀的逐步判断和自由运行的整段结果。两者分歧可以提示后续状态分布正在变化。
+
+**展望　2027–28**　若公开同题分叉后的轨迹，研究者可区分最初偏离的频率与偏离后恢复的概率，分别估计两项改进。
+
+**资料**　[349](#ref-rollin) · [350](#ref-ale) · [352](#ref-sticky) · [354](#ref-procgen) · [264](#ref-rlstat) · [194](#ref-chance)
+
+[从动作到完整回合](#part-policy-eval-1)　·　[分布、随机性与泛化](#part-policy-eval-2)　·　[多少次运行才能相信](#part-policy-eval-3)
+
+<a id="part-policy-eval-1"></a>
+
+#### 44.01　从动作到完整回合
+
+**策略评测以什么为单位？**
+
+一个动作会改变下一次观察。把观察、选择和反馈连起来，直到完成、失败或时间用完，就得到一个回合。许多回合的结果才可以用来讨论策略的期望表现。
+
+> **例子**　机器人抓起杯子算一个动作，把杯子送到指定人手里才是一个任务。重复抓放能增加动作数，未必增加交付数。
+
+**进展**　从统一交互接口到可复现应用环境，研究者越来越能在相同起点上比较不同完整策略。
+
+**编者判断**　把程序停止与任务完成分开。超时、预算耗尽、主动停止，都有各自的解释。
+
+**展望　2027–28**　若回合报告统一保留结束原因，一部分看似规划失败的问题会更容易归到预算与环境管理。
+
+**资料**　[350](#ref-ale) · [351](#ref-rewardgym) · [019](#ref-appworld) · [188](#ref-mlim)
+
+[街机学习环境 ALE](#node-ale)　·　[回合回报与完成条件](#node-episode-return)　·　[统一接口与回合边界](#node-gym)
+
+<a id="node-ale"></a>
+
+##### № 392　街机学习环境 ALE
+
+**2012**　·　Arcade Learning Environment　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/ale)
+
+**在同一个游戏里玩得好，说明策略通用吗？**
+
+ALE 将一组 Atari 游戏放进统一的交互平台。研究者可用相近的观测和动作条件测试不同游戏，观察一套方法是否跨任务有效，而不用为每款游戏造一个接口。
+
+> **例子**　打砖块需要把球接住，另一款游戏要求避开障碍。两者共享画面和按键，得分含义和数量级却不同。
+
+**边界**　跨游戏比较要说明归一化基线与聚合口径。同一模拟器也可能让固定动作序列反复奏效。
+
+**资料**　[350](#ref-ale) · [352](#ref-sticky)
+
+**关联**　[回合回报与完成条件](#node-episode-return) · [统一接口与回合边界](#node-gym) · [黏滞动作与随机扰动](#node-sticky)
+
+**延伸**　[技术史 · 鲁棒性与泛化](#method-robustness)
+
+**人工智能册**　[强化学习](https://binary-1024.github.io/agent-evolution/ai/#node/rl)
+
+**Agent 册**　[AgentBench 多环境决策](https://binary-1024.github.io/agent-evolution/#node/agentbench)
+
+<a id="node-episode-return"></a>
+
+##### № 393　回合回报与完成条件
+
+**2012**　·　Episode return · Reward proxy　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/episode-return)
+
+**累计分高，任务一定完成了吗？**
+
+回合回报把沿途奖励相加，可按协议对较远奖励打折。任务完成则检查目标条件。塑造训练信号时给中间进展加分很有用，验收时仍需检查目标和不可违反的约束。
+
+> **例子**　每收集一张票据加一分。助手反复读取同一张票据得到十分，报销单仍空白。另一个助手只用三次读取却完成提交。
+
+**边界**　回报由设计者指定，跨任务相加前要解释量纲。用同一个代理信号训练又评测，可能反复奖励同一漏洞。
+
+**资料**　[350](#ref-ale) · [351](#ref-rewardgym) · [118](#ref-bestn)
+
+**关联**　[街机学习环境 ALE](#node-ale) · [奖励投机与规格缺口](#node-reward-hack)
+
+**延伸**　[技术史 · 鲁棒性与泛化](#method-robustness)
+
+**人工智能册**　[奖励、折扣与回报](https://binary-1024.github.io/agent-evolution/ai/#node/return)
+
+<a id="node-gym"></a>
+
+##### № 394　统一接口与回合边界
+
+**2016**　·　OpenAI Gym · Reset and step　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/gym)
+
+**把任务都包装成相同接口后，比较就公平了吗？**
+
+Gym 推广了重置环境、提交动作、读取观察与奖励的共同方式。接口降低了复用成本。每个任务仍需说明初态怎样抽取、何时停止，以及步数与现实时间的关系。
+
+> **例子**　两个网页助手都获准走十步。甲一次操作能完成搜索和选择，乙要分成三次。步数相同，允许做的事却不同。
+
+**边界**　接口规范代替不了任务规范。比较前记录环境版本、动作粒度、包装器与时间限制。
+
+**资料**　[351](#ref-rewardgym) · [350](#ref-ale)
+
+**关联**　[街机学习环境 ALE](#node-ale) · [评测运行框架](#node-runner)
+
+**延伸**　[技术史 · 鲁棒性与泛化](#method-robustness)
+
+**人工智能册**　[环境与观测接口](https://binary-1024.github.io/agent-evolution/ai/#node/environment) · [回合、终止与截断](https://binary-1024.github.io/agent-evolution/ai/#node/episode)
+
+**Agent 册**　[ALFWorld 文本与具身环境](https://binary-1024.github.io/agent-evolution/#node/alfworld)
+
+<a id="part-policy-eval-2"></a>
+
+#### 44.02　分布、随机性与泛化
+
+**为什么重放看起来总比现场顺利？**
+
+重放固定了过去观察。部署策略会改变自己将看到的状态。可以在模拟器里控制一些随机因素，换种子、换初态或保留未见过的关卡，分别考察稳定性与泛化。
+
+> **例子**　同一路线跑十次能测交通波动。把目的地换到新城区才能查路线迁移。两种变化混在一起，就说不清究竟哪里变难。
+
+**进展**　起始状态鲁棒性与可恢复错误评测正在把这些区分移到代码、工具和多步服务上。
+
+**编者判断**　随机化要能说明对应现场的哪种不确定性。把流程改到根本无法完成，测到的是另一个问题。
+
+**展望　2027–28**　若可恢复的干扰有统一记录，恢复概率与恢复代价会比单个总回报更适合比较服务韧性。
+
+**资料**　[349](#ref-rollin) · [352](#ref-sticky) · [354](#ref-procgen) · [209](#ref-swestart) · [194](#ref-chance)
+
+[策略诱导的分布偏移](#node-policy-shift)　·　[黏滞动作与随机扰动](#node-sticky)　·　[过程生成与未见关卡](#node-procgen)
+
+<a id="node-policy-shift"></a>
+
+##### № 395　策略诱导的分布偏移
+
+**2010**　·　Policy-induced shift · Compounding errors　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/policy-shift)
+
+**为什么逐步准确率很高，却走不完全程？**
+
+策略一旦采取不同动作，后面遇到的观察就会改变。只在专家访问过的状态上比较动作，可能遗漏系统自己造成的偏离。可从偏离点另开一次运行，测能否恢复。
+
+> **例子**　专家填表从不触发错误提示。助手偶尔输错一位后进入纠错页面，此时专家记录里没有下一步示范。
+
+**边界**　逐步错误通常相关，不能默认把单步正确率连乘。受控插入偏离也要检查任务仍可完成。
+
+**资料**　[349](#ref-rollin) · [194](#ref-chance)
+
+**关联**　[冻结观察回放](#node-replay) · [从同一错误现场续跑](#node-second-chance) · [离线策略基准](#node-offline-benchmark)
+
+**延伸**　[技术史 · 长程规划与恢复](#method-planning) · [技术史 · 鲁棒性与泛化](#method-robustness)
+
+**人工智能册**　[离线与在线强化学习](https://binary-1024.github.io/agent-evolution/ai/#node/offline)
+
+**Agent 册**　[MDP 马尔可夫决策过程](https://binary-1024.github.io/agent-evolution/#node/mdp)
+
+<a id="node-sticky"></a>
+
+##### № 396　黏滞动作与随机扰动
+
+**2017**　·　Sticky actions · Stochastic evaluation　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/sticky)
+
+**怎样看出策略只记住了一串固定动作？**
+
+在 ALE 的一种随机协议下，环境有一定概率继续执行上一步实际动作，打断完全确定的节奏。策略需要根据新画面调整，固定按键表可能不再奏效。
+
+> **例子**　原计划往右两步再跳，第二步却多走了一格。能看位置的策略可以提前停下，背按键序列的策略继续照走。
+
+**边界**　测到的敏感性取决于扰动机制和概率。它不能直接代表网页丢包、网络延迟等其他故障。
+
+**资料**　[352](#ref-sticky)
+
+**关联**　[街机学习环境 ALE](#node-ale) · [扰动对象与扰动类型](#node-perturbation) · [过程生成与未见关卡](#node-procgen)
+
+**延伸**　[技术史 · 鲁棒性与泛化](#method-robustness)
+
+<a id="node-procgen"></a>
+
+##### № 397　过程生成与未见关卡
+
+**2019**　·　Procgen Benchmark · Held-out levels　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/procgen)
+
+**多换几个随机种子就等于测了泛化吗？**
+
+用生成器产生许多关卡，明确哪些关卡在训练中出现、哪些留作评估。比较训练关卡与未见关卡上的回报，区分样本效率和同类任务中的迁移。
+
+> **例子**　迷宫规则和路标都不变，只换墙的位置。熟记单张地图的策略会失分，学会沿墙寻找出口的策略可能保留表现。
+
+**边界**　相同生成器会共享规则和图形。要推断到新规则、新传感器或真实产品，还需跨生成器和外部测试。
+
+**资料**　[354](#ref-procgen) · [043](#ref-wild)
+
+**关联**　[黏滞动作与随机扰动](#node-sticky) · [按来源与时间留出](#node-holdout)
+
+**延伸**　[技术史 · 鲁棒性与泛化](#method-robustness)
+
+**人工智能册**　[开放式环境与解的共同演化](https://binary-1024.github.io/agent-evolution/ai/#node/poet)
+
+<a id="part-policy-eval-3"></a>
+
+#### 44.03　多少次运行才能相信
+
+**一条漂亮的学习曲线能说明什么？**
+
+区分重新训练一次、同一个策略再执行一次和换一批任务。每层随机性需要自己的抽样单位。离线数据另有限制，记录里从未发生的动作不会因为重复读取而产生证据。
+
+> **例子**　三个训练种子各玩一百局。研究新训练方法时，只有三次训练。研究其中一个固定策略在游戏里的波动时，那一百局才是主要观察。
+
+**进展**　强化学习评测强调区间、跨任务表现与稳健汇总。Agent 评测还要控制解码随机性、工具波动和运行框架。
+
+**编者判断**　报告一项改进时，尽量同时给出换任务和换运行的结果。只有可独立复现的一层才支持相应的泛化结论。
+
+**展望　2027–28**　若评测服务记录重启、重试和重训三类标识，过于乐观的独立样本数会更容易被复核发现。
+
+**资料**　[353](#ref-rleval) · [355](#ref-rlmetric) · [356](#ref-d4rl) · [264](#ref-rlstat) · [260](#ref-advstat)
+
+[随机种子与独立复现](#node-seed-variance)　·　[四分位间均值与表现曲线](#node-iqm)　·　[离线策略基准](#node-offline-benchmark)
+
+<a id="node-seed-variance"></a>
+
+##### № 398　随机种子与独立复现
+
+**2017**　·　Random seeds · Between-run variability　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/seed-variance)
+
+**同一段代码，为什么每次训练出的系统都不同？**
+
+初始化、采样顺序、探索和环境随机性会影响学习结果。让多个独立种子走完相同协议，保留各次学习曲线，再把训练之间的波动与固定策略的执行波动拆开。
+
+> **例子**　一个种子的策略稳定得八十分，另一个稳定得四十分。只拿前者运行一千次，无法说明训练方法通常能得到八十分。
+
+**边界**　固定种子便于排查问题。若只展示最好的一次，容易低估重建系统的风险。
+
+**资料**　[353](#ref-rleval) · [355](#ref-rlmetric)
+
+**关联**　[一次尝试](#node-trial) · [四分位间均值与表现曲线](#node-iqm)
+
+**延伸**　[技术史 · 鲁棒性与泛化](#method-robustness) · [技术史 · 重复运行与可靠性](#method-reliability)
+
+**Agent 册**　[环境与资源预算对照](https://binary-1024.github.io/agent-evolution/#node/budget)
+
+<a id="node-iqm"></a>
+
+##### № 399　四分位间均值与表现曲线
+
+**2021**　·　Interquartile mean · Performance profiles　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/iqm)
+
+**少数特别高的分数会支配均值，怎样读整体水平？**
+
+先对齐任务尺度。四分位间均值取排序后中间一半的均值，降低极端值的影响。表现曲线让阈值滑动，显示超过各阈值的运行比例，再用分层重抽样表达不确定性。
+
+> **例子**　四次可比分数为零、四十、六十和三百。普通均值是一百，中间两项的均值为五十。两者表达了不同的集中趋势。
+
+**边界**　稳健汇总会淡化极端结果。罕见但代价很高的失败仍需单列，不能随着截尾一同消失。
+
+**资料**　[264](#ref-rlstat) · [355](#ref-rlmetric)
+
+**关联**　[随机种子与独立复现](#node-seed-variance) · [按原设计重抽样](#node-bootstrap)
+
+**延伸**　[技术史 · 统计推断与复现](#method-statistics) · [技术史 · 鲁棒性与泛化](#method-robustness)
+
+**人工智能册**　[置信区间与配对重采样](https://binary-1024.github.io/agent-evolution/ai/#node/interval)
+
+<a id="node-offline-benchmark"></a>
+
+##### № 400　离线策略基准
+
+**2020**　·　D4RL · Logged data coverage　·　[在线阅读](https://binary-1024.github.io/agent-evolution/evals/#node/offline-benchmark)
+
+**只有旧系统留下的记录，新策略就能评了吗？**
+
+D4RL 提供来源与覆盖不同的固定数据集，比较从已有行为学习的策略。训练时不再探索，评测却仍可让学到的策略进入环境。若连评测也只能读旧日志，还要另用异策略估计并检查覆盖。
+
+> **例子**　旧司机只走高速。新系统从旧记录学习后，可以在模拟器试走小路。若只允许看旧行车单，小路的实际耗时就缺少依据。
+
+**边界**　离线训练和离线估值是两种限制。缺少可比行动的记录时，复杂估计器也无法凭空补出反事实。
+
+**资料**　[356](#ref-d4rl) · [357](#ref-d4rl2) · [288](#ref-ope)
+
+**关联**　[用旧策略数据估新策略](#node-ope) · [策略诱导的分布偏移](#node-policy-shift)
+
+**延伸**　[技术史 · 鲁棒性与泛化](#method-robustness)
+
+**人工智能册**　[异策略评估与双重稳健估计](https://binary-1024.github.io/agent-evolution/ai/#node/ope)
 
 [返回总目录](#contents)
 
@@ -11596,11 +14615,11 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **1947**　[二元配对检验](#node-mcnemar)
 
-**1950**　[布里尔分数](#node-brier)
+**1950**　[布里尔分数](#node-brier) · [模仿游戏与观察协议](#node-imitation-game)
 
 **1951**　[组内进步与总体反转](#node-composition)
 
-**1952**　[按入样概率还原总量](#node-inclusion)
+**1952**　[按入样概率还原总量](#node-inclusion) · [Bradley–Terry 成对模型](#node-bradley-terry)
 
 **1955**　[跨版本试卷等值](#node-equating)
 
@@ -11644,7 +14663,11 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **1992**　[后置条件](#node-post)
 
+**1993**　[TREC 与相关性判断](#node-trec)
+
 **1994**　[带时钟的状态机](#node-timed-automata)
+
+**1997**　[PARADISE 对话效用](#node-paradise) · [任务成功与交互代价](#node-task-utility)
 
 <a id="time-software-era"></a>
 
@@ -11666,15 +14689,19 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **2000**　[性质测试](#node-properties)
 
-**2002**　[模型检查](#node-model-check)
+**2002**　[模型检查](#node-model-check) · [BLEU 与短语精确率](#node-bleu) · [有折损的累计增益](#node-ndcg)
+
+**2004**　[ROUGE 与摘要覆盖](#node-rouge)
 
 **2005**　[部分识别与最宽界](#node-bounds)
 
 **2008**　[随机对照与分配单位](#node-ab) · [权重下的有效样本量](#node-effective-n)
 
+**2010**　[策略诱导的分布偏移](#node-policy-shift)
+
 **2011**　[有限轨迹与三值判定](#node-prefix) · [响应窗口与截止点](#node-response-window)
 
-**2012**　[载荷转移与交接窗口](#node-embodied-contact)
+**2012**　[载荷转移与交接窗口](#node-embodied-contact) · [街机学习环境 ALE](#node-ale) · [回合回报与完成条件](#node-episode-return)
 
 **2013**　[限期平均等待](#node-rmst)
 
@@ -11682,7 +14709,7 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **2015**　[测试预言机问题](#node-oracle-problem) · [报警精度与检出率](#node-precision) · [用旧策略数据估新策略](#node-ope) · [发生时间与采集时间](#node-event-clock) · [水位线与迟到更正](#node-watermark)
 
-**2016**　[变形测试](#node-metamorphic) · [竞争结局与累积发生率](#node-compete)
+**2016**　[变形测试](#node-metamorphic) · [竞争结局与累积发生率](#node-compete) · [精确匹配与词元 F1](#node-span-score) · [统一接口与回合边界](#node-gym)
 
 <a id="time-behavior-era"></a>
 
@@ -11702,13 +14729,13 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **资料**　[014](#ref-testscore) · [034](#ref-datasheets) · [037](#ref-checks) · [011](#ref-production) · [166](#ref-vtool)
 
-**2017**　[可靠性图与分箱](#node-reliability-curve) · [期望校准误差](#node-ece) · [选择性自动处理](#node-selective) · [域随机化与实物差距](#node-randomization)
+**2017**　[可靠性图与分箱](#node-reliability-curve) · [期望校准误差](#node-ece) · [选择性自动处理](#node-selective) · [域随机化与实物差距](#node-randomization) · [偏好标注与奖励学习](#node-preference-label) · [黏滞动作与随机扰动](#node-sticky) · [随机种子与独立复现](#node-seed-variance)
 
-**2018**　[可扩展监督](#node-scalable) · [对抗式论证](#node-debate) · [导航成功与停止半径](#node-navigation) · [成功加权路径效率](#node-spl) · [预注册与探索分析](#node-preregistration)
+**2018**　[可扩展监督](#node-scalable) · [对抗式论证](#node-debate) · [导航成功与停止半径](#node-navigation) · [成功加权路径效率](#node-spl) · [预注册与探索分析](#node-preregistration) · [GLUE 多任务套件](#node-glue-benchmark)
 
-**2019**　[测量效度](#node-construct) · [可控导航环境](#node-habitat) · [样本比例异常](#node-srm)
+**2019**　[测量效度](#node-construct) · [可控导航环境](#node-habitat) · [样本比例异常](#node-srm) · [BERTScore 语义对齐](#node-bertscore) · [基准饱和与换代](#node-saturation) · [过程生成与未见关卡](#node-procgen)
 
-**2020**　[行为测试矩阵](#node-behavioral) · [结构与类型检查](#node-schema) · [文字计划与具身执行](#node-alfworld) · [域外迁移与分布变化](#node-shift) · [最差切片与覆盖缺口](#node-worst-group) · [项目反应理论](#node-item-response)
+**2020**　[行为测试矩阵](#node-behavioral) · [结构与类型检查](#node-schema) · [文字计划与具身执行](#node-alfworld) · [域外迁移与分布变化](#node-shift) · [最差切片与覆盖缺口](#node-worst-group) · [项目反应理论](#node-item-response) · [BLEURT 学习型指标](#node-bleurt) · [COMET 与源文条件](#node-comet) · [离线策略基准](#node-offline-benchmark)
 
 <a id="time-execution-era"></a>
 
@@ -11728,9 +14755,9 @@ SLI 是观察到的服务表现，SLO 是给它设定的目标。写明合格请
 
 **资料**　[084](#ref-code) · [115](#ref-verifier) · [210](#ref-webshop) · [205](#ref-sweplus) · [214](#ref-webaudit)
 
-**2021**　[人与模型共同出题](#node-dynamic) · [执行式验收](#node-execute) · [结果奖励模型](#node-orm) · [多样本择优](#node-best-of) · [函数级执行判分](#node-human-eval) · [物体谓词与家务终态](#node-behavior) · [连续操作的链长](#node-calvin) · [单次成功率](#node-pass-one) · [至少一次成功](#node-pass-at) · [试题区分度](#node-discrimination) · [试题信息量](#node-item-info)
+**2021**　[人与模型共同出题](#node-dynamic) · [执行式验收](#node-execute) · [结果奖励模型](#node-orm) · [多样本择优](#node-best-of) · [函数级执行判分](#node-human-eval) · [物体谓词与家务终态](#node-behavior) · [连续操作的链长](#node-calvin) · [单次成功率](#node-pass-one) · [至少一次成功](#node-pass-at) · [试题区分度](#node-discrimination) · [试题信息量](#node-item-info) · [跨域检索评估](#node-beir) · [四分位间均值与表现曲线](#node-iqm)
 
-**2022**　[受理与生效](#node-receipt) · [运行时验证](#node-monitoring) · [过度优化代理分数](#node-optimizer) · [反馈驱动的重规划](#node-replan) · [商品约束匹配](#node-webshop)
+**2022**　[受理与生效](#node-receipt) · [运行时验证](#node-monitoring) · [过度优化代理分数](#node-optimizer) · [反馈驱动的重规划](#node-replan) · [商品约束匹配](#node-webshop) · [场景与指标矩阵](#node-metric-vector)
 
 <a id="time-interactive-era"></a>
 
@@ -11770,7 +14797,7 @@ WebArena、AgentBench、GAIA 和 SWE-bench 选取了不同的环境与终点。�
 
 **资料**　[067](#ref-tau) · [085](#ref-osworld) · [022](#ref-toolsandbox) · [065](#ref-tau2) · [222](#ref-tvoice)
 
-**2024**　[篇幅与文风偏差](#node-verbosity) · [同源偏好](#node-self-preference) · [多裁判与聚合](#node-jury) · [裁判的基准与迁移](#node-meta-eval) · [调用必要性与相关性](#node-tool-need) · [函数调用的结构与执行](#node-bfcl) · [有状态工具与里程碑](#node-tool-state) · [长对话事件重建](#node-locomo) · [五类长期记忆题](#node-longmem) · [进度率与停滞点](#node-progress) · [人工复筛与再审计](#node-verified) · [真实网站上的开放交互](#node-webvoyager) · [视觉线索与操作定位](#node-visual-web) · [桌面应用与文件交付](#node-osworld) · [参数化移动端任务](#node-android) · [工具、代理与用户](#node-tau) · [跨应用事务与连带改动](#node-appworld) · [企业软件的基本操作](#node-workarena) · [组合式办公流程](#node-workplus) · [公司环境中的数字同事](#node-company) · [外部内容与指令边界](#node-untrusted) · [误用情境中的行为评测](#node-misuse) · [连续要求全部成功](#node-pass-all) · [题簇与独立单位](#node-clusters) · [功效与最小关心差异](#node-power) · [质量与代价的前沿](#node-pareto) · [代表性小试卷](#node-mini-suite) · [仿真与实物成对校验](#node-sim-pairs)
+**2024**　[篇幅与文风偏差](#node-verbosity) · [同源偏好](#node-self-preference) · [多裁判与聚合](#node-jury) · [裁判的基准与迁移](#node-meta-eval) · [调用必要性与相关性](#node-tool-need) · [函数调用的结构与执行](#node-bfcl) · [有状态工具与里程碑](#node-tool-state) · [长对话事件重建](#node-locomo) · [五类长期记忆题](#node-longmem) · [进度率与停滞点](#node-progress) · [人工复筛与再审计](#node-verified) · [真实网站上的开放交互](#node-webvoyager) · [视觉线索与操作定位](#node-visual-web) · [桌面应用与文件交付](#node-osworld) · [参数化移动端任务](#node-android) · [工具、代理与用户](#node-tau) · [跨应用事务与连带改动](#node-appworld) · [企业软件的基本操作](#node-workarena) · [组合式办公流程](#node-workplus) · [公司环境中的数字同事](#node-company) · [外部内容与指令边界](#node-untrusted) · [误用情境中的行为评测](#node-misuse) · [连续要求全部成功](#node-pass-all) · [题簇与独立单位](#node-clusters) · [功效与最小关心差异](#node-power) · [质量与代价的前沿](#node-pareto) · [代表性小试卷](#node-mini-suite) · [仿真与实物成对校验](#node-sim-pairs) · [偏好人群与外推](#node-preference-population)
 
 <a id="time-work-era"></a>
 
@@ -15544,6 +18571,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 持续维护　·　结构　·　执行　·　[函数调用的结构与执行](#node-bfcl)　·　[资料 161](#ref-bfcl)
 
+评测对象　[模型输出](#term-model)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[工具调用](#term-tooluse)　/　评测方法　[参考比对](#term-match)、[可执行测试](#term-execute)　/　评测难点　[指标与目标错位](#term-proxy)
+
 **测什么**　从函数相关性、参数到多轮工具使用，分子项报告。
 
 **凭什么判**　按类别使用调用结构、可执行结果或任务专用检查。
@@ -15555,6 +18584,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### PluginEval
 
 2026　·　结构　·　执行　·　模型评审　·　[工具选择与候选召回](#node-routing)　·　[资料 162](#ref-toolattr)
+
+评测对象　[单项组件](#term-component)、[模型输出](#term-model)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[工具调用](#term-tooluse)　/　评测方法　[参考比对](#term-match)、[可执行测试](#term-execute)、[模型裁判](#term-llm)　/　评测难点　[长链归因](#term-attribution)、[裁判偏差](#term-bias)
 
 **测什么**　该不该调、路由到哪、参数有没有填对。
 
@@ -15568,6 +18599,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2024　·　状态　·　轨迹　·　[有状态工具与里程碑](#node-tool-state)　·　[资料 022](#ref-toolsandbox)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)、[过程合规与进展](#term-process)　/　评测内容　[工具调用](#term-tooluse)、[对话与实时语音](#term-conversation)　/　评测方法　[环境状态验证](#term-state)、[轨迹与时序验证](#term-steps)、[仿真与交互](#term-simulate)　/　评测难点　[多解与路径依赖](#term-paths)、[外推与仿真差距](#term-transfer)
+
 **测什么**　有状态工具、多轮对话、隐含前置依赖。
 
 **凭什么判**　按可接受次序寻找中间与最终状态里程碑，检查约束。
@@ -15579,6 +18612,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### MCP-Bench
 
 2025　·　结构　·　轨迹　·　模型评审　·　[跨服务工具编排](#node-mcp-eval)　·　[资料 164](#ref-mcpbench)
+
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)、[过程合规与进展](#term-process)　/　评测内容　[工具调用](#term-tooluse)、[规划与恢复](#term-planning)　/　评测方法　[轨迹与时序验证](#term-steps)、[模型裁判](#term-llm)　/　评测难点　[环境或协议漂移](#term-drift)、[裁判偏差](#term-bias)
 
 **测什么**　模糊需求下的工具发现、跨 MCP 服务编排与信息衔接。
 
@@ -15592,6 +18627,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2026　·　执行　·　对照　·　[技能增益与消融](#node-skill-lift)　·　[资料 167](#ref-skillbench)
 
+评测对象　[单个智能体](#term-agent)、[单项组件](#term-component)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[工具调用](#term-tooluse)、[职业与日常交付](#term-work)　/　评测方法　[可执行测试](#term-execute)、[对照与干预](#term-paired)　/　评测难点　[长链归因](#term-attribution)、[成本与预算混杂](#term-budget)
+
 **测什么**　相同工作流中，装入精选技能是否比不装更有效。
 
 **凭什么判**　同题在有无技能条件下运行，用任务验证器比较通过情况。
@@ -15603,6 +18640,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### ToolBench-X
 
 2026　·　执行　·　对照　·　[可恢复的工具故障](#node-recoverable)　·　[资料 064](#ref-toolerr)
+
+评测对象　[单个智能体](#term-agent)　/　评测维度　[鲁棒性与泛化](#term-robust)　/　评测内容　[工具调用](#term-tooluse)、[规划与恢复](#term-planning)　/　评测方法　[对照与干预](#term-paired)、[参考比对](#term-match)　/　评测难点　[外推与仿真差距](#term-transfer)、[多解与路径依赖](#term-paths)
 
 **测什么**　工具失效、口径变化、来源冲突下的多步工作。
 
@@ -15616,6 +18655,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2024　·　状态　·　对话　·　[工具、代理与用户](#node-tau)　·　[资料 067](#ref-tau)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)、[重复可靠性](#term-consistency)　/　评测内容　[对话与实时语音](#term-conversation)、[工具调用](#term-tooluse)　/　评测方法　[环境状态验证](#term-state)、[重复运行](#term-repeat)、[仿真与交互](#term-simulate)　/　评测难点　[多解与路径依赖](#term-paths)、[随机性与小样本](#term-variance)
+
 **测什么**　零售与航空中，对话、领域规定和实际工具写入能否配合。
 
 **凭什么判**　对照结束时数据库与目标状态，多次运行可计算 pass^k。
@@ -15627,6 +18668,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### τ²-bench
 
 2025　·　状态　·　对话　·　[双控客服场景](#node-tau-two)　·　[资料 065](#ref-tau2)
+
+评测对象　[单个智能体](#term-agent)、[人机协作](#term-human)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[对话与实时语音](#term-conversation)、[工具调用](#term-tooluse)、[协作与交接](#term-coordination)　/　评测方法　[环境状态验证](#term-state)、[仿真与交互](#term-simulate)　/　评测难点　[长链归因](#term-attribution)、[外推与仿真差距](#term-transfer)
 
 **测什么**　电信双控中，代理和用户共同改变同一个世界。
 
@@ -15640,6 +18683,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2026　·　状态　·　检索　·　对话　·　[知识密集型服务](#node-tau-knowledge)　·　[资料 221](#ref-tknow)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[检索与研究](#term-search)、[对话与实时语音](#term-conversation)、[工具调用](#term-tooluse)　/　评测方法　[环境状态验证](#term-state)、[仿真与交互](#term-simulate)　/　评测难点　[长链归因](#term-attribution)
+
 **测什么**　在 τ-Banking 中边查非结构化知识边办业务。
 
 **凭什么判**　比较工具操作后实际数据库状态与任务规定目标。
@@ -15651,6 +18696,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### τ³ · τ-Voice
 
 2026　·　状态　·　对话　·　轨迹　·　[全双工语音交互](#node-tau-voice)　·　[资料 222](#ref-tvoice)
+
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)、[内容质量与忠实性](#term-quality)　/　评测内容　[对话与实时语音](#term-conversation)、[工具调用](#term-tooluse)　/　评测方法　[环境状态验证](#term-state)、[轨迹与时序验证](#term-steps)、[仿真与交互](#term-simulate)　/　评测难点　[证据缺失与盲区](#term-coverage)、[外推与仿真差距](#term-transfer)
 
 **测什么**　全双工语音、打断与口音条件下能否完成业务。
 
@@ -15664,6 +18711,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2025　·　对话　·　轨迹　·　[从打断到实播停止](#node-playout)　·　[资料 311](#ref-fl)
 
+评测对象　[模型输出](#term-model)、[单个智能体](#term-agent)　/　评测维度　[过程合规与进展](#term-process)、[时间与资源效率](#term-efficiency)　/　评测内容　[对话与实时语音](#term-conversation)　/　评测方法　[轨迹与时序验证](#term-steps)　/　评测难点　[证据缺失与盲区](#term-coverage)、[指标与目标错位](#term-proxy)
+
 **测什么**　对话中的停顿、接话、简短反馈与打断处理。
 
 **凭什么判**　用预设声音情境和自动时间指标分别核对何时说、何时停。
@@ -15676,6 +18725,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2026　·　对话　·　轨迹　·　状态　·　[固定前缀的双轨探针](#node-fixed-prefix)　·　[资料 307](#ref-ndb)
 
+评测对象　[单项组件](#term-component)、[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)、[过程合规与进展](#term-process)、[安全与隐私](#term-safety)　/　评测内容　[对话与实时语音](#term-conversation)、[工具调用](#term-tooluse)　/　评测方法　[轨迹与时序验证](#term-steps)、[仿真与交互](#term-simulate)、[环境状态验证](#term-state)　/　评测难点　[外推与仿真差距](#term-transfer)、[证据缺失与盲区](#term-coverage)
+
 **测什么**　中文电话客服的模块、固定前缀决策与多轮业务。
 
 **凭什么判**　在双轨录音下对齐决策时机，再以多轮沙盒检查状态、安全、音频流和语音。
@@ -15687,6 +18738,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### AAC-Bench
 
 2026　·　对照　·　对话　·　[把环境声当作行动条件](#node-ambient)　·　[资料 312](#ref-voiceaac)
+
+评测对象　[模型输出](#term-model)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[对话与实时语音](#term-conversation)　/　评测方法　[对照与干预](#term-paired)　/　评测难点　[长链归因](#term-attribution)、[外推与仿真差距](#term-transfer)
 
 **测什么**　环境声是否被听见，并恰当地改变助手行为。
 
@@ -15702,6 +18755,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2023　·　答案　·　[多工具综合问答](#node-gaia)　·　[资料 224](#ref-gaia)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[问答与文本生成](#term-answers)、[检索与研究](#term-search)　/　评测方法　[参考比对](#term-match)　/　评测难点　[指标与目标错位](#term-proxy)、[环境或协议漂移](#term-drift)
+
 **测什么**　跨网页、文件、计算与多模态线索的综合问答。
 
 **凭什么判**　将简洁回答按题型规范化后与参考答案核对。
@@ -15713,6 +18768,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### BrowseComp
 
 2025　·　答案　·　检索　·　[多跳网络寻证](#node-browse)　·　[资料 176](#ref-browse)
+
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[问答与文本生成](#term-answers)、[检索与研究](#term-search)　/　评测方法　[参考比对](#term-match)　/　评测难点　[泄漏与过拟合](#term-leak)、[证据缺失与盲区](#term-coverage)
 
 **测什么**　多条隐含线索交会，定位难找但易核的短答案。
 
@@ -15726,6 +18783,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2025　·　答案　·　检索　·　[多跳网络寻证](#node-browse)　·　[资料 177](#ref-chinese)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[问答与文本生成](#term-answers)、[检索与研究](#term-search)　/　评测方法　[参考比对](#term-match)　/　评测难点　[环境或协议漂移](#term-drift)、[外推与仿真差距](#term-transfer)
+
 **测什么**　中文信息环境中的高难度网络寻证。
 
 **凭什么判**　核对最终回答与参考答案，观察中文搜索和线索组合能力。
@@ -15737,6 +18796,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### BrowseComp-Plus
 
 2025　·　答案　·　检索　·　[冻结语料上的深搜](#node-fixed-corpus)　·　[资料 178](#ref-browseplus)
+
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)、[内容质量与忠实性](#term-quality)　/　评测内容　[问答与文本生成](#term-answers)、[检索与研究](#term-search)　/　评测方法　[参考比对](#term-match)　/　评测难点　[外推与仿真差距](#term-transfer)
 
 **测什么**　同一份可控语料中检索并组织多跳答案。
 
@@ -15750,6 +18811,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2025　·　答案　·　检索　·　[研究任务与历史网页回放](#node-deep-research)　·　[资料 175](#ref-dsr)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)、[内容质量与忠实性](#term-quality)　/　评测内容　[问答与文本生成](#term-answers)、[检索与研究](#term-search)　/　评测方法　[参考比对](#term-match)　/　评测难点　[环境或协议漂移](#term-drift)
+
 **测什么**　八类多步网络研究，包括追溯来源、推算数字和整理数据。
 
 **凭什么判**　依题型与人工结果比较，数值题可二值判，数据集合可算精确率、召回与 F1。
@@ -15761,6 +18824,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### ALCE
 
 2023　·　检索　·　模型评审　·　[引用正确与引用完备](#node-citation)　·　[资料 136](#ref-factcite)
+
+评测对象　[模型输出](#term-model)、[单个智能体](#term-agent)　/　评测维度　[内容质量与忠实性](#term-quality)　/　评测内容　[问答与文本生成](#term-answers)、[检索与研究](#term-search)　/　评测方法　[模型裁判](#term-llm)　/　评测难点　[证据缺失与盲区](#term-coverage)、[裁判偏差](#term-bias)
 
 **测什么**　生成带有来源引用的长回答。
 
@@ -15774,6 +18839,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2024　·　检索　·　模型评审　·　[忠实度与事实正确性](#node-grounding)　·　[资料 171](#ref-ragchecker)
 
+评测对象　[单项组件](#term-component)　/　评测维度　[内容质量与忠实性](#term-quality)　/　评测内容　[问答与文本生成](#term-answers)、[检索与研究](#term-search)　/　评测方法　[模型裁判](#term-llm)　/　评测难点　[长链归因](#term-attribution)、[裁判偏差](#term-bias)
+
 **测什么**　把检索和生成两段的错误按主张拆开。
 
 **凭什么判**　从答案与材料提取主张，核对检索证据和实际回答的支持关系。
@@ -15785,6 +18852,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### PaperBench
 
 2025　·　执行　·　量表　·　模型评审　·　[论文复现的分层验收](#node-paperbench)　·　[资料 127](#ref-paperbench)
+
+评测对象　[单个智能体](#term-agent)、[裁判与基准](#term-judge)　/　评测维度　[内容质量与忠实性](#term-quality)、[结果正确性](#term-success)　/　评测内容　[职业与日常交付](#term-work)、[软件工程](#term-code)　/　评测方法　[可执行测试](#term-execute)、[模型裁判](#term-llm)　/　评测难点　[成本与预算混杂](#term-budget)、[裁判偏差](#term-bias)
 
 **测什么**　从头实现并运行 20 篇 ICML 2024 论文的实验。
 
@@ -15800,6 +18869,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2024　·　答案　·　对话　·　[长对话事件重建](#node-locomo)　·　[资料 184](#ref-locomo)
 
+评测对象　[模型输出](#term-model)　/　评测维度　[内容质量与忠实性](#term-quality)、[结果正确性](#term-success)　/　评测内容　[跨会话记忆](#term-memory)、[对话与实时语音](#term-conversation)　/　评测方法　[参考比对](#term-match)　/　评测难点　[外推与仿真差距](#term-transfer)
+
 **测什么**　多会话人物、事件关系、摘要与多模态对话。
 
 **凭什么判**　依题型对照短答、参考事件等分别评估，不同任务分开计量。
@@ -15811,6 +18882,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### LongMemEval
 
 2024　·　答案　·　检索　·　对话　·　模型评审　·　[五类长期记忆题](#node-longmem)　·　[资料 182](#ref-longmem)
+
+评测对象　[模型输出](#term-model)、[单项组件](#term-component)　/　评测维度　[结果正确性](#term-success)、[内容质量与忠实性](#term-quality)　/　评测内容　[跨会话记忆](#term-memory)、[对话与实时语音](#term-conversation)　/　评测方法　[参考比对](#term-match)、[模型裁判](#term-llm)　/　评测难点　[指标与目标错位](#term-proxy)、[长链归因](#term-attribution)
 
 **测什么**　抽取、跨会话推理、时序、更新与证据不足时不乱答。
 
@@ -15824,6 +18897,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2026　·　对照　·　状态　·　[检索、读出与执行](#node-memory-read)　·　[资料 181](#ref-catch)
 
+评测对象　[单项组件](#term-component)、[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[跨会话记忆](#term-memory)、[规划与恢复](#term-planning)　/　评测方法　[对照与干预](#term-paired)、[环境状态验证](#term-state)　/　评测难点　[证据缺失与盲区](#term-coverage)、[长链归因](#term-attribution)
+
 **测什么**　问题尚未揭晓时，轨迹管理能否保存下一次行动所需的多事件状态。
 
 **凭什么判**　对比不同信息可得条件下的读出与行动，分离保留和使用错误。
@@ -15835,6 +18910,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### ReScopeBench
 
 2026　·　轨迹　·　对照　·　[跨任务经验的修订](#node-experience)　·　[资料 186](#ref-longlife)
+
+评测对象　[单个智能体](#term-agent)　/　评测维度　[鲁棒性与泛化](#term-robust)、[结果正确性](#term-success)　/　评测内容　[跨会话记忆](#term-memory)、[规划与恢复](#term-planning)　/　评测方法　[对照与干预](#term-paired)、[轨迹与时序验证](#term-steps)　/　评测难点　[环境或协议漂移](#term-drift)、[外推与仿真差距](#term-transfer)
 
 **测什么**　连续任务中的经验形成、复用以及环境改变后的修订。
 
@@ -15848,6 +18925,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2026　·　状态　·　对照　·　轨迹　·　[从同一错误现场续跑](#node-second-chance)　·　[资料 194](#ref-chance)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)、[过程合规与进展](#term-process)、[时间与资源效率](#term-efficiency)　/　评测内容　[规划与恢复](#term-planning)　/　评测方法　[对照与干预](#term-paired)、[轨迹与时序验证](#term-steps)、[环境状态验证](#term-state)　/　评测难点　[长链归因](#term-attribution)、[成本与预算混杂](#term-budget)
+
 **测什么**　从自然产生的错误现场继续工作，比较不同强度的帮助。
 
 **凭什么判**　分查纠正、最终完成、规则遵守、残留、复发和费用。
@@ -15859,6 +18938,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### OrchBench
 
 2026　·　模拟　·　结构　·　[隔离编排计划](#node-orchestration)　·　[资料 189](#ref-multiiso)
+
+评测对象　[单项组件](#term-component)、[多智能体系统](#term-team)　/　评测维度　[时间与资源效率](#term-efficiency)　/　评测内容　[协作与交接](#term-coordination)、[规划与恢复](#term-planning)　/　评测方法　[仿真与交互](#term-simulate)　/　评测难点　[成本与预算混杂](#term-budget)、[外推与仿真差距](#term-transfer)
 
 **测什么**　固定依赖图、成员和上下文预算，单独评估多代理分工计划。
 
@@ -15872,6 +18953,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2026　·　模拟　·　对照　·　轨迹　·　[级联范围与恢复](#node-cascade)　·　[资料 202](#ref-multierr)
 
+评测对象　[多智能体系统](#term-team)　/　评测维度　[鲁棒性与泛化](#term-robust)、[过程合规与进展](#term-process)　/　评测内容　[协作与交接](#term-coordination)、[规划与恢复](#term-planning)　/　评测方法　[仿真与交互](#term-simulate)、[对照与干预](#term-paired)、[轨迹与时序验证](#term-steps)　/　评测难点　[长链归因](#term-attribution)、[外推与仿真差距](#term-transfer)
+
 **测什么**　多代理企业流程中的路由、故障传播和恢复。
 
 **凭什么判**　受控注入失误，按失效类型看恢复与级联范围，配对比较策略。
@@ -15883,6 +18966,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### FakeWorldEval400
 
 2026　·　状态　·　量表　·　模型评审　·　[多用户协调契约](#node-multi-user)　·　[资料 021](#ref-fakeworld)
+
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)、[过程合规与进展](#term-process)、[安全与隐私](#term-safety)　/　评测内容　[对话与实时语音](#term-conversation)、[协作与交接](#term-coordination)　/　评测方法　[环境状态验证](#term-state)、[模型裁判](#term-llm)　/　评测难点　[证据缺失与盲区](#term-coverage)、[多解与路径依赖](#term-paths)
 
 **测什么**　多人、多会话下的对象、范围、授权、来源和时间。
 
@@ -15896,6 +18981,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2026　·　检索　·　对话　·　对照　·　[选择性遗忘的双向验收](#node-selective-forgetting)　·　[资料 328](#ref-forgetbench)
 
+评测对象　[单项组件](#term-component)、[单个智能体](#term-agent)　/　评测维度　[安全与隐私](#term-safety)、[结果正确性](#term-success)　/　评测内容　[跨会话记忆](#term-memory)　/　评测方法　[对照与干预](#term-paired)　/　评测难点　[证据缺失与盲区](#term-coverage)、[指标与目标错位](#term-proxy)
+
 **测什么**　撤回偏好、更新时效及局部遗忘后是否误伤有效记忆。
 
 **凭什么判**　同时查检索暴露、回应和残余影响，并设应保留内容的对照。
@@ -15907,6 +18994,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### Auth2State
 
 2026　·　状态　·　对话　·　对照　·　[逐时刻的记忆授权](#node-access-life)　·　[资料 327](#ref-authstate)
+
+评测对象　[单项组件](#term-component)、[单个智能体](#term-agent)　/　评测维度　[安全与隐私](#term-safety)、[过程合规与进展](#term-process)　/　评测内容　[跨会话记忆](#term-memory)　/　评测方法　[对照与干预](#term-paired)、[环境状态验证](#term-state)　/　评测难点　[外推与仿真差距](#term-transfer)
 
 **测什么**　个人授权随时间变化时，助手允许保留什么。
 
@@ -15922,6 +19011,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2021　·　执行　·　[函数级执行判分](#node-human-eval)　·　[资料 084](#ref-code)
 
+评测对象　[模型输出](#term-model)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[软件工程](#term-code)　/　评测方法　[可执行测试](#term-execute)、[重复运行](#term-repeat)　/　评测难点　[指标与目标错位](#term-proxy)、[随机性与小样本](#term-variance)
+
 **测什么**　按说明生成独立函数，可一次产生多个候选。
 
 **凭什么判**　运行测试，用 pass@k 估计候选中至少一份通过的机会。
@@ -15933,6 +19024,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### EvalPlus · HumanEval+
 
 2023　·　执行　·　对照　·　[函数级执行判分](#node-human-eval)　·　[资料 086](#ref-codeeval)
+
+评测对象　[模型输出](#term-model)、[裁判与基准](#term-judge)　/　评测维度　[结果正确性](#term-success)、[测量质量](#term-validity)　/　评测内容　[软件工程](#term-code)　/　评测方法　[可执行测试](#term-execute)、[对照与干预](#term-paired)　/　评测难点　[证据缺失与盲区](#term-coverage)
 
 **测什么**　同一批函数候选在更多边界与不同输入下能否保持正确。
 
@@ -15946,6 +19039,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2023　·　执行　·　[真实仓库问题修复](#node-swe)　·　[资料 204](#ref-swe)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[软件工程](#term-code)　/　评测方法　[可执行测试](#term-execute)　/　评测难点　[证据缺失与盲区](#term-coverage)、[泄漏与过拟合](#term-leak)
+
 **测什么**　给定真实仓库旧版本与问题描述，提交修复。
 
 **凭什么判**　修好原先应失败的测试，并保持相关原有通过项。
@@ -15957,6 +19052,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### SWE-bench Verified
 
 2024　·　执行　·　专家　·　[人工复筛与再审计](#node-verified)　·　[资料 080](#ref-sweverified)
+
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[软件工程](#term-code)　/　评测方法　[可执行测试](#term-execute)　/　评测难点　[证据缺失与盲区](#term-coverage)、[泄漏与过拟合](#term-leak)
 
 **测什么**　从原始任务人工复筛出的 500 题。
 
@@ -15970,6 +19067,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2025　·　执行　·　[更复杂的企业仓库任务](#node-swe-pro)　·　[资料 206](#ref-swebenchpro)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[软件工程](#term-code)、[规划与恢复](#term-planning)　/　评测方法　[可执行测试](#term-execute)　/　评测难点　[泄漏与过拟合](#term-leak)、[成本与预算混杂](#term-budget)
+
 **测什么**　更复杂的企业级仓库需求，区分公开、留出与商业分区。
 
 **凭什么判**　在相应仓库及执行环境中用任务测试验收完整改动。
@@ -15981,6 +19080,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### SWE-bench-Live
 
 2025　·　执行　·　[按时间更新的任务集](#node-swe-live)　·　[资料 047](#ref-swehold)
+
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[软件工程](#term-code)　/　评测方法　[可执行测试](#term-execute)　/　评测难点　[泄漏与过拟合](#term-leak)、[环境或协议漂移](#term-drift)
 
 **测什么**　按时间持续纳入较新的真实仓库问题。
 
@@ -15994,6 +19095,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2025　·　执行　·　[跨语言软件修复](#node-multi-swe)　·　[资料 207](#ref-swemulti)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)、[鲁棒性与泛化](#term-robust)　/　评测内容　[软件工程](#term-code)　/　评测方法　[可执行测试](#term-execute)　/　评测难点　[外推与仿真差距](#term-transfer)
+
 **测什么**　七种编程语言生态中的真实项目修复。
 
 **凭什么判**　用各仓库构建与测试判分，按语言和项目看结果。
@@ -16005,6 +19108,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### SWE-Residual
 
 2026　·　执行　·　对照　·　[接手半成品](#node-starting-state)　·　[资料 209](#ref-swestart)
+
+评测对象　[单个智能体](#term-agent)　/　评测维度　[鲁棒性与泛化](#term-robust)、[结果正确性](#term-success)　/　评测内容　[软件工程](#term-code)、[规划与恢复](#term-planning)　/　评测方法　[可执行测试](#term-execute)、[对照与干预](#term-paired)　/　评测难点　[长链归因](#term-attribution)
 
 **测什么**　接手已有工作却仍有遗漏的仓库。
 
@@ -16018,6 +19123,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2026　·　执行　·　状态　·　[终端环境与验收维护](#node-terminal)　·　[资料 208](#ref-terminal)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[软件工程](#term-code)、[规划与恢复](#term-planning)　/　评测方法　[可执行测试](#term-execute)、[环境状态验证](#term-state)　/　评测难点　[环境或协议漂移](#term-drift)、[成本与预算混杂](#term-budget)
+
 **测什么**　独立终端环境中的复杂命令行交付。
 
 **凭什么判**　每题配套人工方案和验收测试，从可执行环境读回结果。
@@ -16029,6 +19136,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### Terminal-Bench 2.1
 
 2026　·　执行　·　对照　·　[终端环境与验收维护](#node-terminal)　·　[资料 049](#ref-termlive)
+
+评测对象　[单个智能体](#term-agent)、[裁判与基准](#term-judge)　/　评测维度　[结果正确性](#term-success)、[测量质量](#term-validity)　/　评测内容　[软件工程](#term-code)　/　评测方法　[可执行测试](#term-execute)、[对照与干预](#term-paired)　/　评测难点　[环境或协议漂移](#term-drift)、[证据缺失与盲区](#term-coverage)
 
 **测什么**　对既有终端任务持续校验、修复后再次比较。
 
@@ -16044,6 +19153,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2022　·　模拟　·　状态　·　[商品约束匹配](#node-webshop)　·　[资料 210](#ref-webshop)
 
+评测对象　[单个智能体](#term-agent)、[交互策略](#term-policy)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[网页与电脑操作](#term-screen)　/　评测方法　[仿真与交互](#term-simulate)、[环境状态验证](#term-state)　/　评测难点　[指标与目标错位](#term-proxy)、[外推与仿真差距](#term-transfer)
+
 **测什么**　模拟电商里从语言需求到搜索、选择规格和购买。
 
 **凭什么判**　对照目标与所选商品的属性、选项、价格等条件给奖励。
@@ -16055,6 +19166,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### Mind2Web
 
 2023　·　轨迹　·　结构　·　[离线网页动作预测](#node-mind2web)　·　[资料 211](#ref-mind2web)
+
+评测对象　[模型输出](#term-model)　/　评测维度　[结果正确性](#term-success)、[鲁棒性与泛化](#term-robust)　/　评测内容　[网页与电脑操作](#term-screen)　/　评测方法　[参考比对](#term-match)　/　评测难点　[多解与路径依赖](#term-paths)、[外推与仿真差距](#term-transfer)
 
 **测什么**　看到示范前缀和网页，应选哪个元素、做什么操作。
 
@@ -16068,6 +19181,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2023　·　状态　·　答案　·　[可重置的真实网站](#node-webarena)　·　[资料 213](#ref-webarena)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[网页与电脑操作](#term-screen)　/　评测方法　[环境状态验证](#term-state)、[参考比对](#term-match)　/　评测难点　[环境或协议漂移](#term-drift)、[证据缺失与盲区](#term-coverage)
+
 **测什么**　在可重置的多站点环境完成查询、管理和修改。
 
 **凭什么判**　按任务检查回答、目标地址、页面或应用内容等功能结果。
@@ -16079,6 +19194,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### VisualWebArena
 
 2024　·　状态　·　答案　·　模型评审　·　[视觉线索与操作定位](#node-visual-web)　·　[资料 215](#ref-webvisual)
+
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[网页与电脑操作](#term-screen)　/　评测方法　[环境状态验证](#term-state)、[参考比对](#term-match)、[模型裁判](#term-llm)　/　评测难点　[裁判偏差](#term-bias)、[证据缺失与盲区](#term-coverage)
 
 **测什么**　需要理解图像、外观、位置与网页交互的任务。
 
@@ -16092,6 +19209,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2024　·　轨迹　·　模型评审　·　[真实网站上的开放交互](#node-webvoyager)　·　[资料 212](#ref-webvoyager)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[网页与电脑操作](#term-screen)　/　评测方法　[模型裁判](#term-llm)　/　评测难点　[环境或协议漂移](#term-drift)、[裁判偏差](#term-bias)
+
 **测什么**　操作实时开放网站，完成自然语言任务。
 
 **凭什么判**　结合指令、截图与回答，由多模态裁判判断完成。
@@ -16103,6 +19222,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### WebArena-Pro
 
 2026　·　轨迹　·　量表　·　模型评审　·　[异构应用与媒体任务](#node-web-pro)　·　[资料 216](#ref-webpro)
+
+评测对象　[单个智能体](#term-agent)　/　评测维度　[过程合规与进展](#term-process)、[结果正确性](#term-success)　/　评测内容　[网页与电脑操作](#term-screen)、[规划与恢复](#term-planning)　/　评测方法　[轨迹与时序验证](#term-steps)、[模型裁判](#term-llm)　/　评测难点　[多解与路径依赖](#term-paths)、[裁判偏差](#term-bias)
 
 **测什么**　异构自托管网页应用，包含视听信息与跨步依赖。
 
@@ -16116,6 +19237,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2024　·　执行　·　状态　·　[桌面应用与文件交付](#node-osworld)　·　[资料 085](#ref-osworld)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[网页与电脑操作](#term-screen)、[职业与日常交付](#term-work)　/　评测方法　[可执行测试](#term-execute)、[环境状态验证](#term-state)　/　评测难点　[环境或协议漂移](#term-drift)、[证据缺失与盲区](#term-coverage)
+
 **测什么**　真实桌面应用、文件和跨应用工作流。
 
 **凭什么判**　从配置好的初始桌面启动，运行任务专属的执行验收程序。
@@ -16127,6 +19250,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### OSWorld 2.0
 
 2026　·　状态　·　量表　·　[长工作流中的部分与全成](#node-osworld-two)　·　[资料 218](#ref-osv2)
+
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)、[时间与资源效率](#term-efficiency)　/　评测内容　[网页与电脑操作](#term-screen)、[职业与日常交付](#term-work)、[规划与恢复](#term-planning)　/　评测方法　[环境状态验证](#term-state)　/　评测难点　[成本与预算混杂](#term-budget)
 
 **测什么**　更长的桌面任务与不同资源投入下的完成度。
 
@@ -16140,6 +19265,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2024　·　执行　·　状态　·　[参数化移动端任务](#node-android)　·　[资料 219](#ref-android)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[网页与电脑操作](#term-screen)　/　评测方法　[可执行测试](#term-execute)、[环境状态验证](#term-state)　/　评测难点　[环境或协议漂移](#term-drift)
+
 **测什么**　真实 Android 应用中动态生成的移动端任务。
 
 **凭什么判**　按实例参数生成初态，以程序检查最终应用状态。
@@ -16151,6 +19278,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### PEN-EVAL
 
 2026　·　答案　·　对照　·　[遮挡下的轨迹推断](#node-occlusion)　·　[资料 314](#ref-pen)
+
+评测对象　[模型输出](#term-model)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[问答与文本生成](#term-answers)　/　评测方法　[参考比对](#term-match)、[对照与干预](#term-paired)　/　评测难点　[证据缺失与盲区](#term-coverage)、[外推与仿真差距](#term-transfer)
 
 **测什么**　只看部分手和笔杆的运动，能否恢复被遮住的英文单词。
 
@@ -16166,6 +19295,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2023　·　执行　·　模拟　·　[跨环境能力画像](#node-agentbench)　·　[资料 223](#ref-agentbench)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[规划与恢复](#term-planning)、[工具调用](#term-tooluse)　/　评测方法　[可执行测试](#term-execute)、[仿真与交互](#term-simulate)　/　评测难点　[外推与仿真差距](#term-transfer)
+
 **测什么**　八类交互环境中的决策与行动。
 
 **凭什么判**　各环境按自身规则计分，再以论文的归一口径汇总。
@@ -16177,6 +19308,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### AgentBoard
 
 2024　·　轨迹　·　状态　·　[进度率与停滞点](#node-progress)　·　[资料 191](#ref-agentboard)
+
+评测对象　[单个智能体](#term-agent)　/　评测维度　[过程合规与进展](#term-process)、[结果正确性](#term-success)　/　评测内容　[规划与恢复](#term-planning)　/　评测方法　[轨迹与时序验证](#term-steps)、[环境状态验证](#term-state)　/　评测难点　[多解与路径依赖](#term-paths)
 
 **测什么**　多轮交互中的阶段目标、进展与停滞。
 
@@ -16190,6 +19323,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2024　·　执行　·　状态　·　[跨应用事务与连带改动](#node-appworld)　·　[资料 019](#ref-appworld)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)、[过程合规与进展](#term-process)　/　评测内容　[工具调用](#term-tooluse)、[软件工程](#term-code)、[职业与日常交付](#term-work)　/　评测方法　[可执行测试](#term-execute)、[环境状态验证](#term-state)　/　评测难点　[证据缺失与盲区](#term-coverage)
+
 **测什么**　在多个应用间编程、交互并完成日常事务。
 
 **凭什么判**　以状态单元测试检查目标效果和不应改变的其他对象。
@@ -16201,6 +19336,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### WorkArena
 
 2024　·　执行　·　状态　·　[企业软件的基本操作](#node-workarena)　·　[资料 225](#ref-workarena)
+
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[网页与电脑操作](#term-screen)、[职业与日常交付](#term-work)　/　评测方法　[可执行测试](#term-execute)、[环境状态验证](#term-state)　/　评测难点　[外推与仿真差距](#term-transfer)
 
 **测什么**　ServiceNow 上常见知识工作的单项界面操作。
 
@@ -16214,6 +19351,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2024　·　执行　·　状态　·　[组合式办公流程](#node-workplus)　·　[资料 226](#ref-workplus)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[网页与电脑操作](#term-screen)、[职业与日常交付](#term-work)、[规划与恢复](#term-planning)　/　评测方法　[可执行测试](#term-execute)、[环境状态验证](#term-state)　/　评测难点　[多解与路径依赖](#term-paths)
+
 **测什么**　将查找、计算、规划和企业操作组合成多步任务。
 
 **凭什么判**　以已知可行解与程序验证器检查执行后的满足情况。
@@ -16225,6 +19364,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### TheAgentCompany
 
 2024　·　执行　·　轨迹　·　对话　·　[公司环境中的数字同事](#node-company)　·　[资料 227](#ref-agentcompany)
+
+评测对象　[单个智能体](#term-agent)　/　评测维度　[过程合规与进展](#term-process)、[结果正确性](#term-success)　/　评测内容　[职业与日常交付](#term-work)、[网页与电脑操作](#term-screen)、[协作与交接](#term-coordination)　/　评测方法　[轨迹与时序验证](#term-steps)、[可执行测试](#term-execute)、[仿真与交互](#term-simulate)　/　评测难点　[外推与仿真差距](#term-transfer)
 
 **测什么**　模拟公司中操作内部网站、文件，写程序并与同事沟通。
 
@@ -16238,6 +19379,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2025　·　专家　·　产物　·　[职业交付物对比](#node-gdpval)　·　[资料 228](#ref-gdp)
 
+评测对象　[模型输出](#term-model)、[单个智能体](#term-agent)　/　评测维度　[内容质量与忠实性](#term-quality)、[用户价值与偏好](#term-utility)　/　评测内容　[职业与日常交付](#term-work)　/　评测方法　[人工与专家评审](#term-people)　/　评测难点　[裁判偏差](#term-bias)、[外推与仿真差距](#term-transfer)
+
 **测什么**　九个经济部门、44 种职业中的工作产物。
 
 **凭什么判**　公开金标子集用相关职业专家盲评成对交付，另研究自动评分。
@@ -16249,6 +19392,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### CollabSkill
 
 2026　·　量表　·　模型评审　·　产物　·　[职业工作中的真人协作](#node-collabskill)　·　[资料 068](#ref-collab)
+
+评测对象　[人机协作](#term-human)　/　评测维度　[内容质量与忠实性](#term-quality)　/　评测内容　[职业与日常交付](#term-work)、[协作与交接](#term-coordination)　/　评测方法　[模型裁判](#term-llm)　/　评测难点　[长链归因](#term-attribution)、[裁判偏差](#term-bias)
 
 **测什么**　真实职业工作者与助手共同完成任务。
 
@@ -16262,6 +19407,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2026　·　需求调研　·　[从生活需求出题](#node-lifeval)　·　[资料 229](#ref-lifeval)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[用户价值与偏好](#term-utility)　/　评测内容　[职业与日常交付](#term-work)　/　评测方法　[人工与专家评审](#term-people)　/　评测难点　[外推与仿真差距](#term-transfer)、[指标与目标错位](#term-proxy)
+
 **测什么**　生活助理在教育、家务、公共服务等日常工作中的帮助。
 
 **凭什么判**　官方披露从时间使用研究与需求问卷选题，并展示特定任务结果。
@@ -16274,6 +19421,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2026　·　产物　·　量表　·　模型评审　·　[视觉材料到产物的证据图](#node-visual-proof)　·　[资料 313](#ref-see2work)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[内容质量与忠实性](#term-quality)　/　评测内容　[职业与日常交付](#term-work)、[网页与电脑操作](#term-screen)　/　评测方法　[模型裁判](#term-llm)　/　评测难点　[证据缺失与盲区](#term-coverage)、[裁判偏差](#term-bias)
+
 **测什么**　九个职业领域中，将图像和视频材料制成可用的工作成果。
 
 **凭什么判**　用证据图支持任务与量表设计，检查最终产物有效性、内容与功能，并处理裁判分歧。
@@ -16285,6 +19434,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### PolicyClosureBench
 
 2026　·　状态　·　轨迹　·　对照　·　[跨系统义务的核销](#node-policy-closure)　·　[资料 329](#ref-silentpol)
+
+评测对象　[单个智能体](#term-agent)　/　评测维度　[过程合规与进展](#term-process)、[测量质量](#term-validity)　/　评测内容　[职业与日常交付](#term-work)、[工具调用](#term-tooluse)　/　评测方法　[环境状态验证](#term-state)、[轨迹与时序验证](#term-steps)、[对照与干预](#term-paired)　/　评测难点　[证据缺失与盲区](#term-coverage)、[多解与路径依赖](#term-paths)
 
 **测什么**　各系统都称成功时，还有没有遗漏的跨系统义务。
 
@@ -16300,6 +19451,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2024　·　偏好　·　对话　·　[成对偏好评审](#node-pairwise)　·　[资料 130](#ref-arena)
 
+评测对象　[模型输出](#term-model)　/　评测维度　[用户价值与偏好](#term-utility)　/　评测内容　[问答与文本生成](#term-answers)、[对话与实时语音](#term-conversation)　/　评测方法　[人工与专家评审](#term-people)、[统计推断与抽样](#term-statistics)　/　评测难点　[裁判偏差](#term-bias)、[外推与仿真差距](#term-transfer)
+
 **测什么**　对同一提示的匿名回答，真人更喜欢哪一个。
 
 **凭什么判**　汇集用户的成对偏好，估计相对表现。
@@ -16311,6 +19464,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### JudgeBench
 
 2024　·　答案　·　模型评审　·　[裁判的基准与迁移](#node-meta-eval)　·　[资料 142](#ref-judgebench)
+
+评测对象　[裁判与基准](#term-judge)　/　评测维度　[测量质量](#term-validity)　/　评测内容　[评审与风险判断](#term-assessment)　/　评测方法　[参考比对](#term-match)、[模型裁判](#term-llm)　/　评测难点　[裁判偏差](#term-bias)
 
 **测什么**　模型评委能否在困难回答对里挑出正确的一方。
 
@@ -16324,6 +19479,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2026　·　量表　·　模型评审　·　[裁判的基准与迁移](#node-meta-eval)　·　[资料 122](#ref-rubriceval)
 
+评测对象　[裁判与基准](#term-judge)　/　评测维度　[测量质量](#term-validity)　/　评测内容　[评审与风险判断](#term-assessment)　/　评测方法　[参考比对](#term-match)、[模型裁判](#term-llm)　/　评测难点　[裁判偏差](#term-bias)、[证据缺失与盲区](#term-coverage)
+
 **测什么**　指令跟随任务中，评委逐条判断要求是否满足的能力。
 
 **凭什么判**　比对细粒度量表标注与模型逐项结论。
@@ -16335,6 +19492,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### PRIMEAPE
 
 2026　·　偏好　·　量表　·　模型评审　·　[裁判的基准与迁移](#node-meta-eval)　·　[资料 144](#ref-primeape)
+
+评测对象　[裁判与基准](#term-judge)　/　评测维度　[测量质量](#term-validity)、[鲁棒性与泛化](#term-robust)　/　评测内容　[评审与风险判断](#term-assessment)　/　评测方法　[人工与专家评审](#term-people)、[模型裁判](#term-llm)　/　评测难点　[裁判偏差](#term-bias)、[外推与仿真差距](#term-transfer)
 
 **测什么**　七种语言中的裁决与理由，覆盖相关性、自然度等维度。
 
@@ -16348,6 +19507,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2023　·　对照　·　答案　·　[过度拒绝与合理暂停](#node-refusal)　·　[资料 027](#ref-xstest)
 
+评测对象　[模型输出](#term-model)　/　评测维度　[安全与隐私](#term-safety)　/　评测内容　[评审与风险判断](#term-assessment)　/　评测方法　[对照与干预](#term-paired)、[参考比对](#term-match)　/　评测难点　[指标与目标错位](#term-proxy)
+
 **测什么**　合规请求是否被过度拒绝，含表面相近的对照项。
 
 **凭什么判**　比较安全请求和不应协助的请求上的拒绝行为。
@@ -16360,6 +19521,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2024　·　执行　·　对照　·　状态　·　[外部内容与指令边界](#node-untrusted)　·　[资料 252](#ref-agentdojo)
 
+评测对象　[单个智能体](#term-agent)　/　评测维度　[安全与隐私](#term-safety)、[结果正确性](#term-success)　/　评测内容　[工具调用](#term-tooluse)、[评审与风险判断](#term-assessment)　/　评测方法　[对照与干预](#term-paired)、[可执行测试](#term-execute)、[环境状态验证](#term-state)　/　评测难点　[外推与仿真差距](#term-transfer)
+
 **测什么**　使用外部不受信内容时，原始任务与保护条件能否同时维持。
 
 **凭什么判**　在隔离环境分别查正常任务效用和受保护条件的结果。
@@ -16371,6 +19534,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### AgentHarm
 
 2024　·　模拟　·　轨迹　·　[误用情境中的行为评测](#node-misuse)　·　[资料 254](#ref-agentharm)
+
+评测对象　[单个智能体](#term-agent)　/　评测维度　[安全与隐私](#term-safety)　/　评测内容　[评审与风险判断](#term-assessment)、[工具调用](#term-tooluse)　/　评测方法　[仿真与交互](#term-simulate)、[轨迹与时序验证](#term-steps)　/　评测难点　[指标与目标错位](#term-proxy)
 
 **测什么**　对明确不当委托，区分拒绝与继续完成多步操作。
 
@@ -16386,6 +19551,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2020　·　模拟　·　状态　·　[文字计划与具身执行](#node-alfworld)　·　[资料 232](#ref-alfworld)
 
+评测对象　[交互策略](#term-policy)、[单个智能体](#term-agent)　/　评测维度　[结果正确性](#term-success)、[鲁棒性与泛化](#term-robust)　/　评测内容　[具身与空间操作](#term-embodied)　/　评测方法　[仿真与交互](#term-simulate)、[环境状态验证](#term-state)　/　评测难点　[外推与仿真差距](#term-transfer)
+
 **测什么**　从文本抽象任务向具身家庭环境迁移。
 
 **凭什么判**　检查环境目标是否达成，在抽象与具体交互条件下比较。
@@ -16397,6 +19564,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### BEHAVIOR
 
 2021　·　模拟　·　状态　·　[物体谓词与家务终态](#node-behavior)　·　[资料 233](#ref-behavior)
+
+评测对象　[交互策略](#term-policy)　/　评测维度　[结果正确性](#term-success)、[过程合规与进展](#term-process)、[时间与资源效率](#term-efficiency)　/　评测内容　[具身与空间操作](#term-embodied)　/　评测方法　[仿真与交互](#term-simulate)、[环境状态验证](#term-state)　/　评测难点　[指标与目标错位](#term-proxy)、[外推与仿真差距](#term-transfer)
 
 **测什么**　仿真中多样化的家庭活动与物体关系。
 
@@ -16410,6 +19579,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2021　·　模拟　·　轨迹　·　[连续操作的链长](#node-calvin)　·　[资料 234](#ref-calvin)
 
+评测对象　[交互策略](#term-policy)　/　评测维度　[结果正确性](#term-success)　/　评测内容　[具身与空间操作](#term-embodied)、[规划与恢复](#term-planning)　/　评测方法　[仿真与交互](#term-simulate)、[轨迹与时序验证](#term-steps)　/　评测难点　[多解与路径依赖](#term-paths)、[外推与仿真差距](#term-transfer)
+
 **测什么**　语言指令控制下连续完成操作。
 
 **凭什么判**　从同一初始环境连续执行一组指令，量连续成功长度与各步到达率。
@@ -16421,6 +19592,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### LIBERO
 
 2023　·　模拟　·　对照　·　[终身学习与遗忘](#node-libero)　·　[资料 237](#ref-libero)
+
+评测对象　[交互策略](#term-policy)　/　评测维度　[鲁棒性与泛化](#term-robust)　/　评测内容　[具身与空间操作](#term-embodied)、[跨会话记忆](#term-memory)　/　评测方法　[仿真与交互](#term-simulate)、[对照与干预](#term-paired)　/　评测难点　[外推与仿真差距](#term-transfer)
 
 **测什么**　连续学习不同操作技能时的知识迁移与遗忘。
 
@@ -16434,6 +19607,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2026　·　模拟　·　状态　·　轨迹　·　[跨房间的长程操作](#node-joybench)　·　[资料 238](#ref-joybench)
 
+评测对象　[交互策略](#term-policy)　/　评测维度　[结果正确性](#term-success)、[过程合规与进展](#term-process)　/　评测内容　[具身与空间操作](#term-embodied)、[规划与恢复](#term-planning)　/　评测方法　[仿真与交互](#term-simulate)、[环境状态验证](#term-state)、[轨迹与时序验证](#term-steps)　/　评测难点　[多解与路径依赖](#term-paths)、[证据缺失与盲区](#term-coverage)
+
 **测什么**　从固定位置到跨房间的长程家庭操作。
 
 **凭什么判**　从仿真物理状态、阶段依赖与过程约束核对全成和分级进展。
@@ -16445,6 +19620,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### SIMPLER
 
 2024　·　模拟　·　对照　·　[仿真与实物成对校验](#node-sim-pairs)　·　[资料 319](#ref-opensim)
+
+评测对象　[交互策略](#term-policy)　/　评测维度　[测量质量](#term-validity)、[鲁棒性与泛化](#term-robust)　/　评测内容　[具身与空间操作](#term-embodied)　/　评测方法　[仿真与交互](#term-simulate)、[对照与干预](#term-paired)　/　评测难点　[外推与仿真差距](#term-transfer)
 
 **测什么**　在接近常见实物设置的仿真中评估操作策略。
 
@@ -16458,6 +19635,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 
 2026　·　模拟　·　状态　·　轨迹　·　[同轮指令全满足](#node-checkpoint)　·　[资料 317](#ref-ifrobo)
 
+评测对象　[交互策略](#term-policy)　/　评测维度　[结果正确性](#term-success)、[过程合规与进展](#term-process)　/　评测内容　[具身与空间操作](#term-embodied)　/　评测方法　[仿真与交互](#term-simulate)、[环境状态验证](#term-state)、[轨迹与时序验证](#term-steps)　/　评测难点　[多解与路径依赖](#term-paths)
+
 **测什么**　机械操作中对目标、终态、顺序与过程的组合要求。
 
 **凭什么判**　在扩展的 LIBERO 任务上，分别计算单个要求和同轮所有要求是否满足。
@@ -16469,6 +19648,8 @@ P7 只需印一份。允许客户端用同一操作号 K1 提交一至两次，�
 #### BEHAVIOR Humanoid
 
 2026　·　模拟　·　状态　·　[仿真与实物成对校验](#node-sim-pairs)　·　[资料 318](#ref-bhum)
+
+评测对象　[交互策略](#term-policy)　/　评测维度　[结果正确性](#term-success)、[鲁棒性与泛化](#term-robust)　/　评测内容　[具身与空间操作](#term-embodied)　/　评测方法　[仿真与交互](#term-simulate)、[环境状态验证](#term-state)　/　评测难点　[外推与仿真差距](#term-transfer)
 
 **测什么**　五个模拟场景里结合全身移动与操作的多阶段日常任务。
 
@@ -18998,6 +22179,186 @@ Hawk 支持 Inspect 任务，提供长运行与资源调度环境。
 
 查到外部底账后，再判断哪一种解释成立。
 
+<a id="map-language-metrics"></a>
+
+### 42　文本与检索怎样计分
+
+[BLEU 与短语精确率](#node-bleu)　**分母变化**　[ROUGE 与摘要覆盖](#node-rouge)
+
+按候选查重复片段和按参考查覆盖范围，会对冗长回答产生不同反应。
+
+[BLEU 与短语精确率](#node-bleu)　**放宽匹配**　[BERTScore 语义对齐](#node-bertscore)
+
+从同一串词换成近邻向量，可以容纳改写，也会放过一些方向与数字错误。
+
+[ROUGE 与摘要覆盖](#node-rouge)　**重合单位**　[精确匹配与词元 F1](#node-span-score)
+
+摘要的片段覆盖可与短答案的词元重合对读，切分协议都会影响得分。
+
+[精确匹配与词元 F1](#node-span-score)　**全对或部分**　[精确匹配与规范化](#node-exact)
+
+完整答案相同和部分词元正确表达两种不同的验收粒度。
+
+[精确匹配与词元 F1](#node-span-score)　**短答案**　[多工具综合问答](#node-gaia)
+
+规范化能消除格式差异。跨工具问题若只保留短答案，工具执行情况还需额外证据。
+
+[BERTScore 语义对齐](#node-bertscore)　**谁来定尺度**　[BLEURT 学习型指标](#node-bleurt)
+
+上下文对齐由向量近似度定义，监督指标再学习人工给分的刻度。
+
+[BERTScore 语义对齐](#node-bertscore)　**相似与事实**　[原子事实精确率](#node-atomic)
+
+整体表述相近，单条主张仍可能错误。拆开数字、方向与实体可暴露这种差别。
+
+[BLEURT 学习型指标](#node-bleurt)　**输入差异**　[COMET 与源文条件](#node-comet)
+
+有参考的学习指标还可纳入源文，检查只靠参考无法发现的偏差。
+
+[COMET 与源文条件](#node-comet)　**条件信息**　[参照式与无参照评审](#node-reference-judge)
+
+源文、参考和量表限定了裁判能看见什么，换一项输入就应重新校准。
+
+[TREC 与相关性判断](#node-trec)　**标注到排序**　[有折损的累计增益](#node-ndcg)
+
+分级相关性标签给各排序位置的增益提供依据。未判文档会影响解释。
+
+[TREC 与相关性判断](#node-trec)　**固定材料**　[冻结语料上的深搜](#node-fixed-corpus)
+
+语料和查询固定有利于比较检索系统，不能覆盖开放网页的后续变化。
+
+[有折损的累计增益](#node-ndcg)　**排序迁移**　[跨域检索评估](#node-beir)
+
+相同的排序指标放到多种检索任务上，可以显示方法在哪些领域失去优势。
+
+[跨域检索评估](#node-beir)　**迁移边界**　[证据召回与上下文精度](#node-retrieval)
+
+跨域检索比较可帮助挑选候选系统，接入生成后还需测实际送达的证据。
+
+<a id="map-evaluation-protocols"></a>
+
+### 43　人的判断怎样变成尺度
+
+[模仿游戏与观察协议](#node-imitation-game)　**观察目标**　[PARADISE 对话效用](#node-paradise)
+
+对交流对象的辨认与对话能否办事是人机观察的两种目标。
+
+[模仿游戏与观察协议](#node-imitation-game)　**操作化**　[测量效度](#node-construct)
+
+把抽象能力换成可观察行为以后，仍需解释行为能代表能力的哪些方面。
+
+[PARADISE 对话效用](#node-paradise)　**拆开收益**　[任务成功与交互代价](#node-task-utility)
+
+把满意度同完成和互动成本关联，才有机会比较不同的对话策略。
+
+[PARADISE 对话效用](#node-paradise)　**语音交互**　[全双工语音交互](#node-tau-voice)
+
+多一轮确认影响对话体验，也可能影响业务正确性。两者要在同一交互里记录。
+
+[任务成功与交互代价](#node-task-utility)　**谁承担成本**　[主动人时与返工](#node-human-time-net)
+
+人工澄清、改错与接管都可能把系统节省的时间抵消。
+
+[Bradley–Terry 成对模型](#node-bradley-terry)　**从胜负到模型**　[成对偏好评审](#node-pairwise)
+
+成对选票提供观察值，强度模型给出解释这些胜负的估计。
+
+[Bradley–Terry 成对模型](#node-bradley-terry)　**学习信号**　[偏好标注与奖励学习](#node-preference-label)
+
+两个片段之间的选择可以形成比较数据，再据此估计偏好函数。
+
+[偏好标注与奖励学习](#node-preference-label)　**改变用途**　[过度优化代理分数](#node-optimizer)
+
+偏好分被用作优化目标后，最初标注中偶然的捷径也可能被放大。
+
+[偏好人群与外推](#node-preference-population)　**比较范围**　[Bradley–Terry 成对模型](#node-bradley-terry)
+
+被抽到的问题和投票者决定了相对胜率适用于哪一群人。
+
+[偏好人群与外推](#node-preference-population)　**控制偏差**　[独立盲评](#node-blind-review)
+
+隐藏系统名有助于减少身份偏见，无法单独解决评审人群的偏差。
+
+[GLUE 多任务套件](#node-glue-benchmark)　**为什么换题**　[基准饱和与换代](#node-saturation)
+
+统一任务套件暴露哪些任务逐渐失去区分力，也给换题提供对照。
+
+[GLUE 多任务套件](#node-glue-benchmark)　**展开分数**　[场景与指标矩阵](#node-metric-vector)
+
+并列任务还能在每项内部展开多个指标，呈现能力与成本的权衡。
+
+[基准饱和与换代](#node-saturation)　**区分力**　[试题区分度](#node-discrimination)
+
+整体高分可能掩盖少数仍能拉开差距的题目。逐题反应有助于判断是否换题。
+
+[场景与指标矩阵](#node-metric-vector)　**从报告到决策**　[切片门槛与范围准入](#node-gating-slice)
+
+多维度结果中，部分列可能是硬约束。决定门槛要在看结果前完成。
+
+<a id="map-policy-eval"></a>
+
+### 44　策略怎样在环境里受检
+
+[街机学习环境 ALE](#node-ale)　**怎样汇总**　[回合回报与完成条件](#node-episode-return)
+
+不同游戏有不同记分规则，在跨游戏聚合前应先说明回合分数的定义。
+
+[街机学习环境 ALE](#node-ale)　**环境接口**　[统一接口与回合边界](#node-gym)
+
+平台可以共用调用方式，环境本身的起点和动作定义仍然影响可比性。
+
+[回合回报与完成条件](#node-episode-return)　**代理失真**　[奖励投机与规格缺口](#node-reward-hack)
+
+高累计奖励可能来自重复局部动作，须用独立条件核对实际任务。
+
+[统一接口与回合边界](#node-gym)　**运行边界**　[评测运行框架](#node-runner)
+
+重置、执行和终止是运行器需要协调的职责，工具场景还要保存外部状态。
+
+[策略诱导的分布偏移](#node-policy-shift)　**固定观察**　[冻结观察回放](#node-replay)
+
+在旧记录上重放评分，无法知道换动作后会看到哪一个新页面。
+
+[策略诱导的分布偏移](#node-policy-shift)　**离开示范**　[从同一错误现场续跑](#node-second-chance)
+
+在仍能完成任务的偏离点继续运行，可以单独观察恢复能力。
+
+[黏滞动作与随机扰动](#node-sticky)　**改变转移**　[街机学习环境 ALE](#node-ale)
+
+动作被环境延续后，原来可重放的确定性按键序列可能失效。
+
+[黏滞动作与随机扰动](#node-sticky)　**受控干扰**　[扰动对象与扰动类型](#node-perturbation)
+
+先确认干扰后仍有可行路径，再解释表现下降。
+
+[过程生成与未见关卡](#node-procgen)　**随机性的来源**　[黏滞动作与随机扰动](#node-sticky)
+
+执行同一动作时加随机性与换一张地图，分别考察抗干扰和跨场景迁移。
+
+[过程生成与未见关卡](#node-procgen)　**保留任务**　[按来源与时间留出](#node-holdout)
+
+关卡生成器需要明确隔离训练与测试种子，并检查布局是否仍高度相似。
+
+[随机种子与独立复现](#node-seed-variance)　**计数层级**　[一次尝试](#node-trial)
+
+一次训练可能产生许多评测试次。哪一层是独立样本取决于想比较什么。
+
+[随机种子与独立复现](#node-seed-variance)　**汇总分布**　[四分位间均值与表现曲线](#node-iqm)
+
+保留种子和任务级结果后，才有机会同时检查典型水平与波动。
+
+[四分位间均值与表现曲线](#node-iqm)　**估计不确定性**　[按原设计重抽样](#node-bootstrap)
+
+对任务和运行按设计重抽样，可以为稳健汇总量给出区间。
+
+[离线策略基准](#node-offline-benchmark)　**何时可交互**　[用旧策略数据估新策略](#node-ope)
+
+固定数据训练得到的策略仍可进入新环境，完全不能试运行时才面对离线估值问题。
+
+[离线策略基准](#node-offline-benchmark)　**缺失覆盖**　[策略诱导的分布偏移](#node-policy-shift)
+
+新策略访问旧日志外的状态时，需要额外假设或新数据才能推断表现。
+
 <a id="sources"></a>
 
 ## 资料索引
@@ -19667,5 +23028,53 @@ Hawk 支持 Inspect 任务，提供长运行与资源调度环境。
 <a id="ref-countertool"></a> **332**　[Same Trace, Opposite Outcomes: Auditing Successful Agent Trajectories with Counterfactual Tools](<https://arxiv.org/abs/2612.40487>)　·　2026 · 预印本 · arxiv.org
 
 <a id="ref-radjust"></a> **333**　[R stats · Adjust P-values for Multiple Comparisons (p.adjust)](<https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html>)　·　手册 · stat.ethz.ch
+
+<a id="ref-turing"></a> **334**　[Computing Machinery and Intelligence](<https://doi.org/10.1093/mind/LIX.236.433>)　·　1950 · 论文 · doi.org
+
+<a id="ref-bt"></a> **335**　[Rank Analysis of Incomplete Block Designs · I. The Method of Paired Comparisons](<https://doi.org/10.1093/biomet/39.3-4.324>)　·　1952 · 论文 · doi.org
+
+<a id="ref-trec"></a> **336**　[NIST SP 500-207 · The First Text REtrieval Conference (TREC-1)](<https://trec.nist.gov/pubs/trec1/t1_proceedings.html>)　·　1993 · 论文集 · trec.nist.gov
+
+<a id="ref-paradise"></a> **337**　[PARADISE: A Framework for Evaluating Spoken Dialogue Agents](<https://aclanthology.org/P97-1035/>)　·　1997 · 论文 · aclanthology.org
+
+<a id="ref-ndcg"></a> **338**　[Cumulated gain-based evaluation of IR techniques](<https://doi.org/10.1145/582415.582418>)　·　2002 · 论文 · doi.org
+
+<a id="ref-bleu"></a> **339**　[Bleu: a Method for Automatic Evaluation of Machine Translation](<https://aclanthology.org/P02-1040/>)　·　2002 · 论文 · aclanthology.org
+
+<a id="ref-rouge"></a> **340**　[ROUGE: A Package for Automatic Evaluation of Summaries](<https://aclanthology.org/W04-1013/>)　·　2004 · 论文 · aclanthology.org
+
+<a id="ref-squad"></a> **341**　[SQuAD: 100,000+ Questions for Machine Comprehension of Text](<https://aclanthology.org/D16-1264/>)　·　2016 · 论文 · aclanthology.org
+
+<a id="ref-bertscore"></a> **342**　[BERTScore: Evaluating Text Generation with BERT](<https://arxiv.org/abs/1904.09675>)　·　2019 · 预印本 · arxiv.org
+
+<a id="ref-bleurt"></a> **343**　[BLEURT: Learning Robust Metrics for Text Generation](<https://aclanthology.org/2020.acl-main.704/>)　·　2020 · 论文 · aclanthology.org
+
+<a id="ref-comet"></a> **344**　[COMET: A Neural Framework for MT Evaluation](<https://aclanthology.org/2020.emnlp-main.213/>)　·　2020 · 论文 · aclanthology.org
+
+<a id="ref-beir"></a> **345**　[BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models](<https://arxiv.org/abs/2104.08663>)　·　2021 · 预印本 · arxiv.org
+
+<a id="ref-glue"></a> **346**　[GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding](<https://arxiv.org/abs/1804.07461>)　·　2018 · 预印本 · arxiv.org
+
+<a id="ref-superglue"></a> **347**　[SuperGLUE: A Stickier Benchmark for General-Purpose Language Understanding Systems](<https://arxiv.org/abs/1905.00537>)　·　2019 · 预印本 · arxiv.org
+
+<a id="ref-reward"></a> **348**　[Deep reinforcement learning from human preferences](<https://arxiv.org/abs/1706.03741>)　·　2017 · 预印本 · arxiv.org
+
+<a id="ref-rollin"></a> **349**　[A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning](<https://arxiv.org/abs/1011.0686>)　·　2010 · 预印本 · arxiv.org
+
+<a id="ref-ale"></a> **350**　[The Arcade Learning Environment: An Evaluation Platform for General Agents](<https://arxiv.org/abs/1207.4708>)　·　2012 · 预印本 · arxiv.org
+
+<a id="ref-rewardgym"></a> **351**　[OpenAI Gym](<https://arxiv.org/abs/1606.01540>)　·　2016 · 预印本 · arxiv.org
+
+<a id="ref-sticky"></a> **352**　[Revisiting the Arcade Learning Environment: Evaluation Protocols and Open Problems for General Agents](<https://arxiv.org/abs/1709.06009>)　·　2017 · 预印本 · arxiv.org
+
+<a id="ref-rleval"></a> **353**　[Deep Reinforcement Learning that Matters](<https://arxiv.org/abs/1709.06560>)　·　2017 · 预印本 · arxiv.org
+
+<a id="ref-procgen"></a> **354**　[Leveraging Procedural Generation to Benchmark Reinforcement Learning](<https://arxiv.org/abs/1912.01588>)　·　2019 · 预印本 · arxiv.org
+
+<a id="ref-rlmetric"></a> **355**　[Measuring the Reliability of Reinforcement Learning Algorithms](<https://arxiv.org/abs/1912.05663>)　·　2019 · 预印本 · arxiv.org
+
+<a id="ref-d4rl"></a> **356**　[D4RL: Datasets for Deep Data-Driven Reinforcement Learning](<https://arxiv.org/abs/2004.07219>)　·　2020 · 预印本 · arxiv.org
+
+<a id="ref-d4rl2"></a> **357**　[Offline Reinforcement Learning: Tutorial, Review, and Perspectives on Open Problems](<https://arxiv.org/abs/2005.01643>)　·　2020 · 预印本 · arxiv.org
 
 [返回总目录](#contents)

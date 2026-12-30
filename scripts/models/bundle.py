@@ -28,6 +28,9 @@ FILES={
 }
 PACKS={}
 if EVALUATION:
+    PRINT.append('evals/downloads/methods.png')
+    FILES['methods.png']=DL/'methods.png'
+    FILES['methods.opml']=DL/'methods.opml'
     FILES['designs.opml']=DL/'designs.opml'
     kit={k:MODELS/'kit'/k for k in ('README.md','evaluate.mjs','checks.js','contracts.json','trials.jsonl','labels.json','pairs.jsonl','plan.json','scheduled.jsonl','plan-b2.json','retest.jsonl','complete.jsonl')}
     FILES.update({'kit/'+k:v for k,v in kit.items()})
@@ -41,7 +44,7 @@ PACKS[KIT]={folder+k:v for k,v in FILES.items()}
 def manifest():
     # Only inputs used by the printed artifacts. Changes to website navigation
     # do not invalidate the book. Changes to content and the plate do.
-    artwork=['evals/src/shell.mjs','evals/assets/evals.css','evals/assets/designs.css','evals/assets/mark.svg','models/assets/style.css'] if EVALUATION else ['models/src/frontispiece.mjs','models/assets/mark.svg','models/assets/style.css','models/assets/fields.css']
+    artwork=['evals/src/shell.mjs','evals/src/plate.mjs','evals/assets/evolution.css','evals/assets/evals.css','evals/assets/designs.css','evals/assets/mark.svg','models/assets/style.css'] if EVALUATION else ['models/src/frontispiece.mjs','models/assets/mark.svg','models/assets/style.css','models/assets/fields.css']
     paths=[f'{EDITION}/data/atlas.json',*artwork,f'{EDITION}/assets/title.woff2',
            *['scripts/models/'+n+'.py' for n in ('art','fonts','posters','book')],*PRINT]
     return {p:sha256((ROOT/p).read_bytes()).hexdigest() for p in paths}
@@ -73,9 +76,38 @@ def check_sources():
                 years=[expected[k]['year'] or 0 for k in keys]
                 assert years==sorted(years)
     if EVALUATION:
+        check_methods()
         check_designs()
     else:
         check_fields()
+
+
+def check_methods():
+    root=ElementTree.parse(DL/'methods.opml').find('body/outline')
+    nodes=list(root.iter('outline'))
+    ix={e.attrib['id']:e for e in nodes}
+    assert len(nodes)==len(ix)
+    seen=set()
+    sources={r['id']:r['url'] for r in DATA['sources']}
+    for m in DATA['methods']:
+        k=m['id']
+        item=ix['method-'+k]
+        assert all(m[f] in item.attrib['_note'] for f in ('question','core','example','now','view','forecast'))
+        events,articles=item
+        assert len(events)==len(m['points']) and len(articles)==len(m['nodes'])
+        for v,p in zip(events,m['points']):
+            assert v.attrib['url'].endswith('/#evolution/'+k+'/'+p['ref'])
+            assert p['note'] in v.attrib['_note'] and sources[p['ref']] in v.attrib['_note']
+        for v,n in zip(articles,m['nodes']):
+            assert v.attrib['url'].endswith('#node/'+n)
+            seen.add(n)
+    assert seen=={n['id'] for n in DATA['nodes']}
+    for v in DATA['overview']:assert v['core'] in ix[v['id']].attrib['_note']
+    for l in DATA['lenses']:
+        for t in l['terms']:assert t['limit'] in ix['term-'+t['id']].attrib['_note']
+    for pair in DATA['intersections']:
+        assert pair['example'] in ix['matrix-'+pair['row']+'-'+pair['column']].attrib['_note']
+    for b in DATA['benchmarks']:assert b['oracle'] in ix['bench-'+b['id']].attrib['_note']
 
 
 def check_designs():
@@ -175,7 +207,7 @@ def main():
             finally:
                 tmp.unlink(missing_ok=True)
         print(f"{archive.name} · {len(entries)} files · {archive.stat().st_size:,} bytes · checked against source")
-    print(3,"OPML trees and print hashes verified for",EDITION)
+    print(4 if EVALUATION else 3,"OPML trees and print hashes verified for",EDITION)
 
 
 if __name__=='__main__':

@@ -68,6 +68,11 @@ globalThis.evalLinks = {
         "id": "preregistration",
         "name": "预注册与探索分析",
         "chapter": "replication"
+      },
+      {
+        "id": "metric-vector",
+        "name": "场景与指标矩阵",
+        "chapter": "evaluation-protocols"
       }
     ],
     "agency": [
@@ -131,6 +136,11 @@ globalThis.evalLinks = {
         "id": "escalation",
         "name": "人工升级与接单回执",
         "chapter": "service"
+      },
+      {
+        "id": "task-utility",
+        "name": "任务成功与交互代价",
+        "chapter": "evaluation-protocols"
       }
     ],
     "horizon": [
@@ -350,6 +360,11 @@ globalThis.evalLinks = {
         "id": "adaptive-budget",
         "name": "按估分误差追加试验",
         "chapter": "measurement"
+      },
+      {
+        "id": "seed-variance",
+        "name": "随机种子与独立复现",
+        "chapter": "policy-eval"
       }
     ],
     "stoprule": [
@@ -766,6 +781,11 @@ globalThis.evalLinks = {
         "id": "pairwise",
         "name": "成对偏好评审",
         "chapter": "llmjudge"
+      },
+      {
+        "id": "preference-label",
+        "name": "偏好标注与奖励学习",
+        "chapter": "evaluation-protocols"
       }
     ],
     "debate": [
@@ -900,6 +920,11 @@ globalThis.evalLinks = {
         "id": "grounding",
         "name": "忠实度与事实正确性",
         "chapter": "research"
+      },
+      {
+        "id": "ndcg",
+        "name": "有折损的累计增益",
+        "chapter": "language-metrics"
       }
     ],
     "rerank": [
@@ -921,6 +946,11 @@ globalThis.evalLinks = {
         "id": "retrieval-lift",
         "name": "无检索对照与增量",
         "chapter": "research"
+      },
+      {
+        "id": "beir",
+        "name": "跨域检索评估",
+        "chapter": "language-metrics"
       }
     ],
     "webgpt": [
@@ -1381,6 +1411,11 @@ globalThis.evalLinks = {
         "id": "agentbench",
         "name": "跨环境能力画像",
         "chapter": "office"
+      },
+      {
+        "id": "ale",
+        "name": "街机学习环境 ALE",
+        "chapter": "policy-eval"
       }
     ],
     "gaia": [
@@ -1421,6 +1456,11 @@ globalThis.evalLinks = {
         "id": "checkpoint",
         "name": "同轮指令全满足",
         "chapter": "channels"
+      },
+      {
+        "id": "gym",
+        "name": "统一接口与回合边界",
+        "chapter": "policy-eval"
       }
     ],
     "rt2": [
@@ -1599,6 +1639,41 @@ globalThis.evalLinks = {
         "name": "逐时刻的记忆授权",
         "chapter": "replication"
       }
+    ],
+    "dpr": [
+      {
+        "id": "trec",
+        "name": "TREC 与相关性判断",
+        "chapter": "language-metrics"
+      }
+    ],
+    "eliza": [
+      {
+        "id": "imitation-game",
+        "name": "模仿游戏与观察协议",
+        "chapter": "evaluation-protocols"
+      }
+    ],
+    "rasa": [
+      {
+        "id": "paradise",
+        "name": "PARADISE 对话效用",
+        "chapter": "evaluation-protocols"
+      }
+    ],
+    "dpo": [
+      {
+        "id": "bradley-terry",
+        "name": "Bradley–Terry 成对模型",
+        "chapter": "evaluation-protocols"
+      }
+    ],
+    "mdp": [
+      {
+        "id": "policy-shift",
+        "name": "策略诱导的分布偏移",
+        "chapter": "policy-eval"
+      }
     ]
   },
   "models": {
@@ -1657,6 +1732,11 @@ globalThis.evalLinks = {
         "id": "pre",
         "name": "前置条件",
         "chapter": "contract"
+      },
+      {
+        "id": "gym",
+        "name": "统一接口与回合边界",
+        "chapter": "policy-eval"
       }
     ],
     "selective": [
@@ -1804,6 +1884,11 @@ globalThis.evalLinks = {
         "id": "trial",
         "name": "一次尝试",
         "chapter": "harness"
+      },
+      {
+        "id": "gym",
+        "name": "统一接口与回合边界",
+        "chapter": "policy-eval"
       }
     ],
     "ablation": [
@@ -1952,6 +2037,11 @@ globalThis.evalLinks = {
         "id": "orm",
         "name": "结果奖励模型",
         "chapter": "verifier"
+      },
+      {
+        "id": "preference-label",
+        "name": "偏好标注与奖励学习",
+        "chapter": "evaluation-protocols"
       }
     ],
     "prm": [
@@ -2030,6 +2120,16 @@ globalThis.evalLinks = {
         "id": "pairwise",
         "name": "成对偏好评审",
         "chapter": "llmjudge"
+      },
+      {
+        "id": "bradley-terry",
+        "name": "Bradley–Terry 成对模型",
+        "chapter": "evaluation-protocols"
+      },
+      {
+        "id": "preference-population",
+        "name": "偏好人群与外推",
+        "chapter": "evaluation-protocols"
       }
     ],
     "bt": [
@@ -2196,6 +2296,11 @@ globalThis.evalLinks = {
         "id": "grounding",
         "name": "忠实度与事实正确性",
         "chapter": "research"
+      },
+      {
+        "id": "beir",
+        "name": "跨域检索评估",
+        "chapter": "language-metrics"
       }
     ],
     "hallucination": [
@@ -2561,6 +2666,11 @@ globalThis.evalLinks = {
         "id": "paired",
         "name": "逐题差与净提升",
         "chapter": "stats"
+      },
+      {
+        "id": "iqm",
+        "name": "四分位间均值与表现曲线",
+        "chapter": "policy-eval"
       }
     ],
     "rlstats": [
@@ -2682,6 +2792,11 @@ globalThis.evalLinks = {
         "id": "inclusion",
         "name": "按入样概率还原总量",
         "chapter": "missingness"
+      },
+      {
+        "id": "offline-benchmark",
+        "name": "离线策略基准",
+        "chapter": "policy-eval"
       }
     ],
     "importance": [
@@ -2816,6 +2931,93 @@ globalThis.evalLinks = {
         "id": "countertool",
         "name": "保持已见记录的反事实",
         "chapter": "replication"
+      }
+    ],
+    "overlap": [
+      {
+        "id": "bleu",
+        "name": "BLEU 与短语精确率",
+        "chapter": "language-metrics"
+      },
+      {
+        "id": "rouge",
+        "name": "ROUGE 与摘要覆盖",
+        "chapter": "language-metrics"
+      }
+    ],
+    "bert": [
+      {
+        "id": "bertscore",
+        "name": "BERTScore 语义对齐",
+        "chapter": "language-metrics"
+      }
+    ],
+    "dpr": [
+      {
+        "id": "trec",
+        "name": "TREC 与相关性判断",
+        "chapter": "language-metrics"
+      }
+    ],
+    "rrf": [
+      {
+        "id": "ndcg",
+        "name": "有折损的累计增益",
+        "chapter": "language-metrics"
+      }
+    ],
+    "eliza": [
+      {
+        "id": "imitation-game",
+        "name": "模仿游戏与观察协议",
+        "chapter": "evaluation-protocols"
+      }
+    ],
+    "palm": [
+      {
+        "id": "paradise",
+        "name": "PARADISE 对话效用",
+        "chapter": "evaluation-protocols"
+      }
+    ],
+    "glue": [
+      {
+        "id": "glue-benchmark",
+        "name": "GLUE 多任务套件",
+        "chapter": "evaluation-protocols"
+      },
+      {
+        "id": "saturation",
+        "name": "基准饱和与换代",
+        "chapter": "evaluation-protocols"
+      }
+    ],
+    "rl": [
+      {
+        "id": "ale",
+        "name": "街机学习环境 ALE",
+        "chapter": "policy-eval"
+      }
+    ],
+    "return": [
+      {
+        "id": "episode-return",
+        "name": "回合回报与完成条件",
+        "chapter": "policy-eval"
+      }
+    ],
+    "offline": [
+      {
+        "id": "policy-shift",
+        "name": "策略诱导的分布偏移",
+        "chapter": "policy-eval"
+      }
+    ],
+    "poet": [
+      {
+        "id": "procgen",
+        "name": "过程生成与未见关卡",
+        "chapter": "policy-eval"
       }
     ]
   }

@@ -28,10 +28,15 @@ ADJ = defaultdict(list)
 for edge in db['links']:
     for a,b in (('start','end'),('end','start')):
         ADJ[edge[a]].append((N[edge[b]],edge['relation'],edge['note']))
-TITLE, SERIES = ('Agent 评测与验证图谱', 'Eval Atlas') if EVALUATION else ('人工智能演进图谱','AI Atlas')
+TITLE, SERIES = ('Agent 评测演进图谱', 'Eval Atlas') if EVALUATION else ('人工智能演进图谱','AI Atlas')
 APPENDICES = [('eras','附一　年代演进'),('tours','附二　问题路线'),('comparisons','附三　概念对照'),('labs','附四　动手实验')]
 if EVALUATION:
-    APPENDICES = [('designs','导读　场景方法史')] + APPENDICES
+    METHODS={m['id']:m for m in db['methods']}
+    GROUPS={g['id']:g for g in db['sections']}
+    TERMS={t['id']:t for l in db['lenses'] for t in l['terms']}
+    BENCH={b['id']:b for b in db['benchmarks']}
+    APPENDICES = [('overview','导读一　评测简史'),('methods','导读二　技术演进年表'),('lenses','导读三　五个视角')] + APPENDICES
+    APPENDICES += [('designs','实践　场景方法史'),('release','实践　发布审查'),('practice','实践　独立判读')]
     APPENDICES += [('cases','附五　案例判读'),('bench','附六　基准选读'),('sources','附七　资料索引')]
 else:
     APPENDICES = [('fields','导读一　领域史'),('crossings','导读二　交汇案例')] + APPENDICES
@@ -149,21 +154,29 @@ def paginate():
     add('preface',marks=[('preface','阅读说明',0)])
     add('contents',chunk=db['domains'][:5],marks=[('toc','全书目录',0)])
     add('contents',chunk=db['domains'][5:10],i=1,marks=[('toc2',None,0)])
+    add('contents',chunk=db['domains'][10:],i=2,marks=[('toc3',None,0)])
     if EVALUATION:
-        add('design_matrix',chunk=db['designs'],marks=[('designs','十二份评测设计与方法史',0)])
-        for d in db['designs']:
-            ident='design-'+d['id']
-            add('design',d,i=d['num'],marks=[(ident,f"{d['num']:02d}　{d['title']}",1)])
-            add('design_timeline',d,i=d['num'],marks=[(ident+'-years','七处文献转折',2)])
-        add('release',marks=[('release','发布审查',1)])
-        for offset in range(0,len(db['practice']),2):
-            pair=db['practice'][offset:offset+2]
-            marks=[] if offset else [('practice','十二题独立判读',1)]
-            marks.extend(('question-'+v['id'],'%02d　'%(offset+j+1)+v['title'],2) for j,v in enumerate(pair))
-            add('practice',chunk=pair,i=offset,marks=marks)
-        add('answer_key',marks=[('answer-key','核对答案',2)])
+        for i,group in enumerate([db['overview'][:3],db['overview'][3:5],db['overview'][5:]]):
+            marks=[] if i else [('overview','评测简史',0)]
+            marks.extend((stage['id'],stage['period']+'　'+stage['title'],1) for stage in group)
+            add('overview',chunk=group,i=i,marks=marks)
+        add('method_matrix',chunk=db['methods'],marks=[('methods','技术演进年表',0)])
+        for m in db['methods']:
+            ident='method-'+m['id']
+            add('method',m,i=m['num'],marks=[(ident,f"{m['num']:02d}　{m['title']}",1)])
+            add('method_timeline',m,i=m['num'],marks=[(ident+'-years','文献转折',2)])
+        add('lenses',chunk=db['lenses'],marks=[('lenses','五个视角',0)])
+        for lens in db['lenses']:
+            terms=lens['terms']
+            split_at=ceil(len(terms)/2)
+            for i,group in enumerate([terms[:split_at],terms[split_at:]]):
+                marks=[] if i else [('lens-'+lens['id'],lens['title'],1)]
+                marks.extend(('term-'+t['id'],t['title'],2) for t in group)
+                add('lens',lens,group,i,marks)
+        for i,pair in enumerate(db['intersections'],1):
+            label=pair['question']
+            add('lens_matrix',pair,i=i,marks=[(f'axes-{i}',label,1)])
     else:
-        add('contents',chunk=db['domains'][10:],i=2,marks=[('toc3',None,0)])
         for section,title in [('fields','领域史'),('crossings','交汇案例')]:
             add('index',{'id':section,'title':title},db[section],marks=[(section,title,0)])
             if section=='fields':
@@ -192,6 +205,19 @@ def paginate():
     for section,objects,title in [('eras',db['eras'],'年代演进'),('tours',db['tours'],'问题路线'),
                                   ('comparisons',db['comparisons'],'概念对照'),('labs',db['labs'],'动手实验'),
                                   ('cases',db['cases'],'案例判读') if EVALUATION else ('lineages',db['lineages'],'模型谱系')]:
+        if section=='cases':
+            add('design_matrix',chunk=db['designs'],marks=[('designs','十二份评测设计与方法史',0)])
+            for d in db['designs']:
+                ident='design-'+d['id']
+                add('design',d,i=d['num'],marks=[(ident,f"{d['num']:02d}　{d['title']}",1)])
+                add('design_timeline',d,i=d['num'],marks=[(ident+'-years','七处文献转折',2)])
+            add('release',marks=[('release','发布审查',1)])
+            for offset in range(0,len(db['practice']),2):
+                pair=db['practice'][offset:offset+2]
+                marks=[] if offset else [('practice','十二题独立判读',1)]
+                marks.extend(('question-'+v['id'],'%02d　'%(offset+j+1)+v['title'],2) for j,v in enumerate(pair))
+                add('practice',chunk=pair,i=offset,marks=marks)
+            add('answer_key',marks=[('answer-key','核对答案',2)])
         add('index',{'id':section,'title':title},objects,marks=[(section,title,0)])
         if section=='cases':
             add('pair_example',marks=[('pairs','逐对比较两版',1)])
@@ -222,7 +248,7 @@ def paginate():
             by_area[b['category']].append(b)
         add('benchmark_index',chunk=list(by_area.items()),marks=[('bench','基准选读',0)])
         for j,(category,records) in enumerate(by_area.items(),1):
-            part=ceil(len(records)/ceil(len(records)/4))
+            part=ceil(len(records)/ceil(len(records)/3))
             for offset in range(0,len(records),part):
                 chunk=records[offset:offset+part]
                 marks=[] if offset else [('area-'+str(j),category,1)]
@@ -342,7 +368,7 @@ class Book:
         self.color=color
         self.rect(L,26,10,10,color)
         self.text(L+19,35,title,9.6,'Medium',color,CW*.54,link=dest)
-        self.text(R,35,subtitle,9.3,'Body',MUTED,CW*.4,'right')
+        self.text(R,35,subtitle,9.3,'Body',MUTED,CW*(.58 if self.p.kind=='method' else .4),'right')
 
     def refs(self,o,y,edge=R):
         for k in o['refs'][::-1]:
@@ -371,12 +397,12 @@ class Book:
         self.text(R,55,'1927   /   2026' if EVALUATION else '1763   /   2026',14,'Medium',RUST,align='right')
         self.line(L,78,R,78)
         self.text(L,172,TITLE,43 if EVALUATION else 46,'Heading',BLUE)
-        subtitle='一次通过，够不够放心交付？从可核对的证据读到上线决策。' if EVALUATION else '从一次递杯，读懂人工智能的感知、推理、学习与行动。'
+        subtitle='从比对一个答案，到验证一连串行动。怎样知道一个智能体值得信赖？' if EVALUATION else '从一次递杯，读懂人工智能的感知、推理、学习与行动。'
         self.text(L,220,subtitle,14,'Body',INK)
         self.c.drawImage(str(TMP/'fan.png'),30,H-557,width=W-60,height=240,mask='auto',preserveAspectRatio=True)
         if EVALUATION:
-            self.text(L,592,'导读　 /　十二份评测设计   →',10.5,'Medium',BLUE,link='designs')
-            self.text(R,592,'案例 01　 /　逐笔核对   →',10.5,'Medium',RUST,align='right',link='cases-refund')
+            self.text(L,592,'导读　 /　从一个答案到一整套系统   →',10.5,'Medium',BLUE,link='overview')
+            self.text(R,592,'24 条技术史   →',10.5,'Medium',RUST,align='right',link='methods')
         else:
             self.text(L,592,'导读一　 /　24 个领域   →',10.5,'Medium',RUST,link='fields')
             self.text(R,592,'导读二　 /　12 篇交汇案例   →',10.5,'Medium',RUST,align='right',link='crossings')
@@ -417,9 +443,9 @@ class Book:
             self.text(L+66,y,tip,10.7,'Body',INK,CW-66)
 
     def contents(self):
-        last=self.p.index==(1 if EVALUATION else 2)
+        last=self.p.index==2
         self.banner('全书目录',('正文与附录' if last else '正文')+'   /   %02d'%(self.p.index+1))
-        headings=['沿技术分支阅读','从场景基准到独立复核'] if EVALUATION else ['从经验、表示到决策','从后训练到符号推理','从感知到行动与协作']
+        headings=['沿技术分支阅读','从场景基准到独立复核','评测方法的源流与索引'] if EVALUATION else ['从经验、表示到决策','从后训练到符号推理','从感知到行动与协作']
         self.text(L,99,headings[self.p.index],26,'Heading',BLUE)
         y=147
         for d in self.p.chunk:
@@ -429,18 +455,26 @@ class Book:
             for k,c in enumerate(cs):
                 x=L+(k%2)*(CW/2+11)
                 self.linked(x,y+38+int(k/2)*23,f"{c['num']:02d}　{c['title']}",'c-'+c['id'],CW/2-11,10.5,'Body',INK)
-            y+=(50 if EVALUATION and last else 60)+ceil(len(cs)/2)*23
+            y+=60+ceil(len(cs)/2)*23
         if last:
             self.line(L,y-20,R,y-20)
             self.text(L,y+3,'专题与索引',15,'Heading',BLUE)
             for k,(ident,label) in enumerate(APPENDICES):
                 self.linked(L+(k%2)*(CW/2+11),y+32+k//2*22,label,ident,CW/2-11,10.8,'Body',INK)
+            if EVALUATION:
+                y+=205
+                self.line(L,y,R,y)
+                self.text(L,y+35,'六组技术史',16,'Heading',BLUE,link='methods')
+                for j,g in enumerate(db['sections']):
+                    ms=[m for m in db['methods'] if m['section']==g['id']]
+                    yy=y+75+j*41
+                    self.text(L,yy,g['title'],11.3,'Medium',g['color'],link='method-'+ms[0]['id'])
+                    self.linked(L+99,yy,g['summary'],'method-'+ms[0]['id'],CW-99,10.3,'Body',INK)
         else:
             self.text(R,98,'更多章节与附录   →',11,'Medium',BLUE,align='right',link='toc'+str(self.p.index+2))
             if EVALUATION:
-                self.text(L,119,'导读　十二份评测设计　→',9.4,'Medium',RUST,link='designs')
-                self.text(L+270,119,'独立判读十二题　→',9.4,'Medium',RUST,link='practice')
-                self.text(L+154,119,'发布审查　→',9.4,'Medium',RUST,link='release')
+                for j,(dest,label) in enumerate(APPENDICES[:3]):
+                    self.text(L+j*160,119,label+'　→',9.4,'Medium',RUST,link=dest)
             else:
                 self.text(L,119,'导读一　领域史　→',9.4,'Medium',RUST,link='fields')
                 self.text(L+126,119,'导读二　交汇案例　→',9.4,'Medium',RUST,link='crossings')
@@ -595,9 +629,9 @@ class Book:
         return [BLUE,'#246956',RUST][sections.index(d['section'])]
 
     def design_matrix(self):
-        self.banner('导读　 / 　场景方法史','按行读问题，按列读年代')
+        self.banner('实践　 / 　场景方法史','按行读问题，按列读年代')
         self.text(L,93,'十二份评测设计',26,'Heading',BLUE,link=URL+'#design')
-        self.text(R,92,'交互年表   ↗',11,'Medium',RUST,align='right',link=URL+'#time')
+        self.text(R,92,'交互年表   ↗',11,'Medium',RUST,align='right',link=URL+'#histories')
         self.para(L,125,'先选一个日常任务，读它的验收约定。再看七处文献转折，寻找每一代方法能辨别的错误。点场景名读设计，点圆圈读转折，点年份查当期的概念。',CW,11.3,18.7)
         times=[e for e in db['eras'] if e['from']]
         x0=L+141
@@ -639,7 +673,7 @@ class Book:
         k=d['id']
         tone=self.design_ink(d)
         task=next(t for t in db['contracts'] if t['id']==k)
-        self.banner('导读　 / 　评测设计　 / 　'+d['section'],f"{d['num']:02d}   /   {len(db['designs']):02d}",tone,'designs')
+        self.banner('实践　 / 　评测设计　 / 　'+d['section'],f"{d['num']:02d}   /   {len(db['designs']):02d}",tone,'designs')
         self.text(L,92,d['title'],24,'Heading',tone,link=URL+'#design/'+k)
         self.text(R,90,'在线先判一份   ↗',10.6,'Medium',RUST,align='right',link=URL+'#design/'+k)
         self.text(L,125,d['question'],13.2,'Medium',INK,CW)
@@ -670,7 +704,7 @@ class Book:
         d=self.p.item
         k=d['id']
         tone=self.design_ink(d)
-        self.banner('导读　 / 　方法史　 / 　'+d['title'],'年份取所引文献的公开版本',tone,'design-'+k)
+        self.banner('实践　 / 　方法史　 / 　'+d['title'],'年份取所引文献的公开版本',tone,'design-'+k)
         self.text(L,91,'七处文献转折',22,'Heading',tone,link=URL+'#history/'+k)
         self.text(R,91,'资料号      正文页',9.8,'Medium',MUTED,align='right')
         step=73
@@ -698,7 +732,7 @@ class Book:
 
     def practice(self):
         i=self.p.index
-        self.banner('导读　 / 　独立判读','教学记录　 /　%02d - %02d'%(i+1,i+2),BLUE,'designs')
+        self.banner('实践　 / 　独立判读','教学记录　 /　%02d - %02d'%(i+1,i+2),BLUE,'designs')
         self.text(L,85,'轮到你验收',22,'Heading',BLUE,link=URL+'#practice')
         self.text(R,85,'十二题答完再核对   →',10.3,'Medium',RUST,align='right',link='answer-key')
         self.para(L,110,'写下判定及依据。条件均满足选通过，有违例选失败，缺证选待核，试验起点不成立选无效。',CW,10.5,16,MUTED)
@@ -735,7 +769,7 @@ class Book:
         self.text(R,780,label,10.4,'Medium',BLUE,align='right',link='question-'+db['practice'][i+2]['id'] if i<10 else 'answer-key')
 
     def answer_key(self):
-        self.banner('导读　 / 　独立判读','教学标注与依据',BLUE,'practice')
+        self.banner('实践　 / 　独立判读','教学标注与依据',BLUE,'practice')
         self.text(L,91,'分歧出现在哪里？',23,'Heading',BLUE)
         self.text(R,90,'在线重做   ↗',10.5,'Medium',RUST,align='right',link=URL+'#practice')
         self.text(L,120,'点题名回到原始记录，点判定阅读该场景的其他反例及判定器体检。',10.6,'Body',MUTED,CW)
@@ -755,7 +789,7 @@ class Book:
         self.text(R,777,'回到独立判读   →',10.5,'Medium',BLUE,align='right',link='practice')
 
     def release(self):
-        self.banner('导读　 /　发布审查','教学排程　 /　不构成上线授权',BLUE,'designs')
+        self.banner('实践　 /　发布审查','教学排程　 /　不构成上线授权',BLUE,'designs')
         self.text(L,91,'通过率提高了，还要暂停发布吗？',22,'Heading',BLUE)
         self.text(R,90,'逐条核对   ↗',10.7,'Medium',RUST,align='right',link=URL+'#work/plan')
         self.para(L,122,'同一份排程，分三步复核。先用左右两版都能判的 10 组计算，通过数由 4 变 7。回到完整排程，检查谁没到、哪一项退化、哪个错误越过了事先约定的界限。',CW,11.3,18.4)
@@ -797,13 +831,16 @@ class Book:
         self.banner('导读一　 / 　人工智能演进年表','按时代和领域查阅转折',BLUE,'fields')
         self.text(L,88,'在同一时期对读',23,'Heading',BLUE,link=URL+'#time')
         self.text(L,116,'选择年份读年代背景，选择行名读领域分析，选择圆点读当期文献转折。',10.85,'Body',MUTED)
+        self.chronology_matrix('fields-', '领域    /    年代')
+
+    def chronology_matrix(self,prefix,heading):
         fields=self.p.chunk
         periods=[e for e in db['eras'] if e['from']]
         x0=L+119
         dx=(R-x0)/len(periods)
         y0=171
         dy=23.5
-        self.text(L,152,'领域    /    年代',9.8,'Medium',BLUE)
+        self.text(L,152,heading,9.8,'Medium',BLUE)
         for j,e in enumerate(periods):
             x=x0+j*dx
             self.line(x,134,x,y0+len(fields)*dy,light(BLUE,.17),.35)
@@ -812,19 +849,20 @@ class Book:
             if not fixed:self.text(x+dx/2,162,str(e['to']),7.9,'Body',MUTED,dx-1,'center')
             self.link('eras-'+e['id'],x,136,dx,32)
         for i,f in enumerate(fields):
-            tone=f['color']
+            tone=GROUPS[f['section']]['color'] if EVALUATION else f['color']
             top=y0+i*dy
             self.line(L,top,R,top,light(BLUE,.4 if not i%4 else .16))
-            self.text(L,top+15,f['title'],9.85,'Medium',tone,113,link='fields-'+f['id'])
+            self.text(L,top+15,f['title'],9.85,'Medium',tone,113,link=prefix+f['id'])
             for j,e in enumerate(periods):
                 ps=[p for p in f['points'] if e['from']<=p['year']<=e['to']]
                 if not ps:continue
                 cx=x0+(j+.5)*dx
                 self.dot(cx,top+dy*.5,6.25 if len(ps)>1 else 2.8,tone)
                 if len(ps)>1:self.text(cx,top+14.65,str(len(ps)),8.1,'Medium','#ffffff',align='center')
-                self.link('fields-'+f['id']+'-years',cx-dx/2,top,dx,dy)
+                self.link(prefix+f['id']+'-years',cx-dx/2,top,dx,dy)
         self.line(L,y0+len(fields)*dy,R,y0+len(fields)*dy)
-        self.para(L,756,'每列的上下数字表示起止年份，各列年数不同。小点代表一项转折，数字代表多项，空白仅表示本表未选文献。同一项工作可以进入多个领域。',CW,9.8,16.2,MUTED)
+        noun='技术主线' if EVALUATION else '领域'
+        self.para(L,756,f'每列的上下数字表示起止年份，各列年数不同。小点代表一项转折，数字代表多项，空白仅表示本表未选文献。同一项工作可以进入多个{noun}。',CW,9.8,16.2,MUTED)
 
     def fields(self):
         f=self.p.item
@@ -1107,28 +1145,221 @@ class Book:
 
     def eval_preface(self):
         self.banner('阅读说明',SERIES+'   /   '+db['asOf'].replace('-','.'))
-        self.text(L,102,'同一个终点，为什么有两种结论？',25,'Heading',BLUE,CW)
-        y=self.para(L,145,'一次退款，账本只记了一笔 80 元。另一次，先后记了两笔 80 元，又冲回一笔。期末两张对账单看上去完全相同。现在，请为三种不同的决定挑选证据。',CW,12,20.5)
+        self.text(L,102,'从一个答案到一整套系统',27,'Heading',BLUE,link='overview')
+        self.para(L,148,'“已为您改签。”过去可以比对这句话和参考答案。今天，一个智能体能改动订单、使用额度，还会在失败后重试。要判断这句话能否相信，得知道它在什么条件下做了什么。',CW,12.6,21)
         for i,(label,question,body,target) in enumerate([
-            ('验证','这一次有没有守约？','逐笔对照授权、入账次数、对象和终态。“只退一次”约束整个过程。冲正能修复净额，不能抹去第二次入账。','n-verify'),
-            ('用途确认','约定选对了吗？','顾客也许想换货。即使只退一笔，也没有完成想办的事。再核对用户需求和实际交付物。','n-validate'),
-            ('系统评估','下周换一批订单，还能放心吗？','先找能代表下周的工单，安排对照和重做。把缺证、严重后果、复核成本与不确定性放在一起。','n-evaluate')],1):
-            y+=27
-            self.line(L,y-18,R,y-18)
-            self.text(L,y+3,f'{i:02d}　'+label,11,'Medium',RUST)
-            self.linked(L+105,y+3,question,target,CW-105,13.4,'Heading',BLUE)
-            y=self.para(L+105,y+27,body,CW-105,11.4,18.6)
-        self.rect(L,485,CW,94,light(BLUE,.065))
-        self.text(L+15,510,'先审判定器',12.5,'Medium',BLUE,link='c-tests')
-        self.para(L+15,533,'把只查净额的程序放进退款样本，三条有违例的记录和一条缺证记录都会被放行。先用已知正反例考一遍裁判，再拿它给系统打分。',CW-30,11.4,18.8)
-        self.text(L,625,'三条读法',15,'Heading',BLUE)
+            ('终态','订单真的变了吗？','改签前后各取一份记录。新日期、旅客、舱位和费用都要符合约定，其他订单也应保持原状。','method-state'),
+            ('过程','用户何时同意了差价？','先付款再问和先问再付款，可能留下完全相同的订单。事件次序能区分两种行为，最终截图做不到。','method-trajectory'),
+            ('可靠性','下一位旅客会有同样的结果吗？','在可复位的环境里重做，再换路线、人数和限制条件。重复同一项任务能观察波动，扩大任务样本才有机会检验适用范围。','method-reliability')]):
+            y=232+i*85
+            self.line(L,y-17,R,y-17)
+            self.text(L,y+4,f'{i+1:02d}　'+label,11,'Medium',RUST)
+            self.linked(L+105,y+4,question,target,CW-105,13.4,'Heading',BLUE)
+            self.para(L+105,y+29,body,CW-105,11.4,18.6)
+        self.rect(L,486,CW,90,light(BLUE,.065))
+        self.text(L+15,512,'验证与评估',12.5,'Medium',BLUE,link='n-verify')
+        self.para(L+15,537,'验证针对一次执行，核对它是否满足约定。评估把许多次执行放回目标人群、成本和风险中，判断系统适合怎样使用。两者都得先确认约定反映了用户的需求。',CW-30,11.3,18.8)
+        self.text(L,618,'三种读法',15,'Heading',BLUE)
         for j,(topic,info,dest) in enumerate([
-            ('学方法','从退款、交接、打断或递杯出发，对读十二条方法史。','designs'),
-            ('选基准','先看任务和判据，再看试卷不会测到什么。','bench'),
-            ('做一次','先定排程，再检查两版表现，亲手复核一次发布。','release')]):
-            self.text(L,655+25*j,topic,10.5,'Medium',RUST,link=dest)
-            self.linked(L+72,655+25*j,info,dest,CW-72,11.1,'Body',BLUE)
-        self.para(L,749,'年份取代表资料，跨期知识单列。进展以公开资料为据，编者判断和展望仍待检验。案例和实验为教学设定，不说明任何真实产品的能力。页内编号和书签可跳转，访问原文与交互版需要联网。',CW,9.7,15.4,MUTED)
+            ('读简史','七个时期，看研究者怎样找到新的证据。','overview'),
+            ('追方法','从 24 条技术史各自的来路，读到当下的分歧和可能的下一步。','methods'),
+            ('换角度','用对象、维度、内容、方法和难点，拆开同一次评测。','lenses')]):
+            self.text(L,650+25*j,topic,10.5,'Medium',RUST,link=dest)
+            self.linked(L+72,650+25*j,info,dest,CW-72,11.1,'Body',BLUE)
+        self.para(L,742,'年份取所引版本的公开时间。早期文献提供方法背景，排列顺序不表示直接继承。编者判断与展望有待检验，教学例子不代表产品实测。点击页码在书内跳转，查原文与在线操作需要联网。',CW,9.7,15.4,MUTED)
+
+    def overview(self):
+        j=self.p.index
+        self.banner('导读一　 / 　评测简史','%02d   /   03'%(j+1),BLUE,'overview')
+        self.text(L,91,['怎样判断一个答案','一次行动留下什么证据','怎样知道测得准'][j],24,'Heading',BLUE,link=URL+'#overview')
+        self.text(R,90,'技术演进年表   →',10.5,'Medium',RUST,align='right',link='methods')
+        self.para(L,119,['1927 年取本册最早的统计文献。早期的测量问题在今天的智能体上重新相遇。',
+                         '评测逐步从结果扩展到动作、时序和反复运行。不同证据可以互相补足。',
+                         '当任务变长、参与者变多，评测者也成为需要独立检查的一环。'][j],CW,11,17,MUTED)
+        compact=len(self.p.chunk)==3
+        for i,v in enumerate(self.p.chunk):
+            y=173+i*(205 if compact else 306)
+            self.targets[v['id']]=y
+            self.line(L,y-20,R,y-20)
+            self.text(L,y+4,v['period'],12.7,'Medium',RUST,90,link=URL+'#overview/'+v['id'])
+            self.text(L+99,y+5,v['title'],16.5,'Heading',BLUE,CW-208)
+            self.text(R,y+4,v['object'],9.6,'Medium',MUTED,108,align='right')
+            y=self.para(L,y+(34 if compact else 44),v['core'],CW,11.4 if compact else 12.6,18.5 if compact else 21)+7
+            for f,label in [('evidence','观察到的证据'),('limit','尚有的盲点')]:
+                self.text(L,y,label,10.1,'Medium',BLUE if f=='evidence' else RUST)
+                y=self.para(L+84,y,v[f],CW-84,10.6 if compact else 11.6,16 if compact else 19)+5
+            step=CW/(4 if compact else 2)
+            for k,p in enumerate(v['points']):
+                m=METHODS[p['method']]
+                ref=next(r for r in m['points'] if r['ref']==p['ref'])
+                dest='method-'+m['id']+'-years'
+                line=y+10 if compact else y+17+int(k/2)*24
+                x=L+k*step if compact else L+(k%2)*step
+                self.text(x,line,ref['year'],8.55,'Medium',RUST,link='ref-'+ref['ref'])
+                self.text(x+26,line,ref['label'],9.6 if compact else 10.5,'Medium',BLUE,step-36,link=dest)
+        if not compact:
+            self.para(L,767,'点击年份读所引资料，点击文献名或关键词进入相应技术史。',CW,9.5,15,MUTED)
+
+    def method_matrix(self):
+        self.banner('导读二　 / 　技术演进年表','六组方法　 /　按行追踪，按列对读',BLUE,'toc3')
+        self.text(L,88,'评测技术的来路',23,'Heading',BLUE,link=URL+'#time')
+        self.text(R,88,'按五个视角读   →',10.5,'Medium',RUST,align='right',link='lenses')
+        self.text(L,116,'点技术名读原理，点圆圈读文献转折，点上方年份查当期概念。',10.85,'Body',MUTED)
+        self.chronology_matrix('method-', '技术    /    年代')
+
+    def facet_links(self,terms,x,y,span,size=10.2):
+        parts=[TERMS[k] for k in terms]
+        gap=11
+        length=sum(width(t['title'],size,'Body') for t in parts)
+        font_size=min(size,(span-gap*(len(parts)-1))*size/length)
+        for t in parts:
+            x+=self.text(x,y,t['title'],font_size,'Body',BLUE,link='term-'+t['id'])+gap
+
+    def method(self):
+        m=self.p.item
+        g=GROUPS[m['section']]
+        tone=g['color']
+        dest='method-'+m['id']
+        self.banner('导读二　 / 　'+g['title']+f"　 / 　{m['num']:02d}",m['en'],tone,'methods')
+        self.text(L,91,m['title'],24,'Heading',tone,link=URL+'#evolution/'+m['id'])
+        self.text(R,89,m['shift'],10.3,'Medium',MUTED,CW*.45,'right')
+        self.text(L,128,m['question'],13.1,'Medium',INK,CW)
+        y=self.analysis(m,165,11.3,17.85,8)
+        self.check(y<=469,'method text too long',m['id'],y)
+        self.line(L,477,R,477,light(tone,.45))
+        self.text(L,505,'从五个视角读',14.4,'Heading',tone,link='lenses')
+        self.text(R,503,'点击关键词查定义和局限',9.4,'Body',MUTED,align='right')
+        for j,l in enumerate(db['lenses']):
+            y=530+20*j
+            self.text(L,y,l['title'],9.4,'Medium',tone,link='lens-'+l['id'])
+            self.facet_links(m['facets'][l['id']],L+71,y,CW-71,10.6)
+        self.line(L,627,R,627)
+        for i,(k,label,records,prefix) in enumerate([('chapters','相关章节',CH,'c-'),('bench','基准选读',BENCH,'bench-')]):
+            y=650+i*31
+            self.text(L,y,label,9.4,'Medium',tone)
+            x=L+71
+            for ident in m[k]:
+                title=records[ident]['title' if not i else 'name']+'  '+str(LOC[prefix+ident])
+                length=width(clean(title),9.6,'Body')
+                if x+length>R:
+                    x=L+71
+                    y+=19
+                x+=self.text(x,y,title,9.6,'Body',BLUE,link=prefix+ident)+15
+            self.check(y<=722,'method links too long',m['id'],y)
+        self.line(L,735,R,735,light(tone,.4))
+        self.linked(L,765,'对读  /  '+METHODS[m['peer']]['title'],'method-'+m['peer'],CW/2-12,11,'Medium',tone)
+        self.linked(L+CW/2+12,765,str(len(m['points']))+' 个文献转折',dest+'-years',CW/2-12,11,'Medium',tone)
+
+    def method_timeline(self):
+        m=self.p.item
+        tone=GROUPS[m['section']]['color']
+        dest='method-'+m['id']
+        self.banner('导读二　 / 　%02d　'%m['num']+m['title'],'按所引文献的公开年份排列',tone,dest)
+        self.text(L,91,m['shift'],21,'Heading',tone,link=dest)
+        self.text(R,89,'资料号      正文页',9.8,'Medium',MUTED,align='right')
+        step=601/len(m['points'])
+        self.line(L+38,126,L+38,126+step*(len(m['points'])-1),light(tone,.45),1)
+        for i,p in enumerate(m['points']):
+            y=130+i*step
+            n=N[p['node']]
+            self.text(L,y,p['year'],10.5,'Medium',tone)
+            self.dot(L+38,y-4,3,tone)
+            self.text(L+52,y,p['label'],12.5,'Medium',tone,CW-165,link=URL+'#evolution/'+m['id']+'/'+p['ref'])
+            self.text(R-55,y,NUM(S[p['ref']]),9.7,'Medium',RUST,align='right',link='ref-'+p['ref'])
+            self.text(R,y,LOC[key(n)],10.5,'Medium',BLUE,align='right',link=key(n))
+            self.para(L+52,y+20,p['note'],CW-54,10.6,15.7,INK,maxlines=2)
+            self.text(L+52,y+54,'相关概念   /   '+n['name'],9.45,'Body',MUTED,CW-65,link=key(n))
+            self.line(L+52,y+step-13,R,y+step-13,light(tone,.19),.4)
+        self.text(L,755,'在线对读　 /　'+METHODS[m['peer']]['title']+'   ↗',10.7,'Medium',tone,
+                  link=URL+'#duet/'+m['id']+'/'+m['peer'])
+        self.text(R,755,'回到演进年表   →',10.5,'Medium',RUST,align='right',link='methods')
+        self.text(L,779,'同一年内按主题排列。点转折看在线解读，资料号通往原文索引。',9.4,'Body',MUTED)
+
+    def lenses(self):
+        self.banner('导读三　 / 　五个视角','对象、维度、内容、方法与难点',BLUE,'toc3')
+        self.text(L,92,'同一份改签记录，五种读法',24,'Heading',BLUE,link=URL+'#lens')
+        self.text(R,90,'τ-bench   →',11,'Medium',RUST,align='right',link='bench-tau')
+        self.para(L,130,'以 τ-bench 中的航空改签为例。先确定测谁、关心什么表现，再把任务、判定办法和剩余疑问逐项展开。点击标题可以查各类术语和对应概念。',CW,11.8,19.3)
+        for i,l in enumerate(self.p.chunk):
+            y=210+i*111
+            self.line(L,y-21,R,y-21)
+            self.text(L,y,f'0{i+1}',11.5,'Medium',RUST)
+            self.linked(L+39,y,l['title']+'　 /　'+l['question'],'lens-'+l['id'],CW-39,13.7,'Heading',BLUE)
+            self.para(L+39,y+25,l['example'],CW-39,11.3,18.8)
+            half=ceil(len(l['terms'])/2)
+            for j,row in enumerate([l['terms'][:half],l['terms'][half:]]):
+                self.facet_links([t['id'] for t in row],L+39,y+64+15*j,CW-39,9.3)
+        self.text(L,773,'在线联合检索  /  对象、维度与方法   ↗',10,'Medium',BLUE,link=URL+'#catalog/team.efficiency.simulate')
+        self.linked(L+CW/2+12,773,'十张视角交叉表','axes-1',CW/2-12,10.8,'Medium',RUST)
+
+    def lens(self):
+        l=self.p.item
+        self.banner('导读三　 / 　五个视角　 /　'+l['title'],'%02d   /   02'%(self.p.index+1),BLUE,'lenses')
+        self.text(L,92,l['question'],22,'Heading',BLUE,link=URL+'#lens/'+l['id'])
+        self.text(R,91,l['title'],12.6,'Medium',RUST,align='right')
+        y=self.para(L,127,l['core'],CW,11.7,18.5)+4
+        self.para(L,y,l['limit'],CW,10,16.7,MUTED,maxlines=2)
+        step=557/len(self.p.chunk)
+        for i,t in enumerate(self.p.chunk):
+            y=228+i*step
+            self.targets['term-'+t['id']]=y
+            self.line(L,y-17,R,y-17)
+            self.text(L,y+2,t['title'],13.1,'Heading',BLUE,link=URL+'#lens/'+l['id']+'/'+t['id'])
+            self.text(R,y+1,'联合检索   ↗',9.1,'Medium',RUST,align='right',link=URL+'#catalog/'+t['id'])
+            z=self.para(L,y+24,t['core'],CW,10.9,16.5)+1
+            z=self.para(L,z,t['limit'],CW,10.45,16.5,MUTED)
+            x=L
+            self.check(z<=y+step-26,'lens too long',t['id'],z-y)
+            for k in t['nodes']:
+                n=N[k]
+                self.linked(x,y+step-31,n['name'],key(n),CW/3-14,9.6,'Body',BLUE)
+                x+=CW/3+7
+
+    def lens_matrix(self):
+        pair=self.p.item
+        row,col=(next(l for l in db['lenses'] if l['id']==pair[k]) for k in ['row','column'])
+        self.banner('导读三　 /　视角交叉表','%02d   /   %02d'%(self.p.index,len(db['intersections'])),BLUE,'lenses')
+        dest=URL+'#matrix/'+row['id']+'/'+col['id']
+        self.text(L,91,row['title']+' × '+col['title'],22,'Heading',BLUE,link=dest)
+        self.text(R,90,'交换行列   ↗',10,'Medium',RUST,align='right',link=URL+'#matrix/'+col['id']+'/'+row['id'])
+        self.rect(L,116,CW,113,light(RUST,.055))
+        self.text(L+13,142,pair['question'],13.8,'Heading',BLUE)
+        self.para(L+13,166,pair['example'],CW-26,10.85,17.8,INK,maxlines=3)
+        self.text(L,254,'每格左侧是技术史数，右侧是基准数。点击数字在线查看条目，点击行名或列名查定义。',10.15,'Body',MUTED,CW)
+        start=L+109
+        dx=(R-start)/len(col['terms'])
+        top=381
+        dy=min(36,305/len(row['terms']))
+        self.text(L,337,row['title']+'  ↓',11.1,'Medium',BLUE,link='lens-'+row['id'])
+        self.text(L,361,col['title']+'  →',11.1,'Medium',BLUE,link='lens-'+col['id'])
+        self.line(L,270,R,270)
+        self.line(L,top,R,top,BLUE,.85)
+        for j,y in enumerate(col['terms']):
+            x=start+j*dx
+            self.line(x,270,x,top+len(row['terms'])*dy,light(BLUE,.16),.45)
+            for k,ch in enumerate(y['title']):
+                self.text(x+dx/2,top-13-(len(y['title'])-1-k)*12.2,ch,9.6,'Medium',BLUE,align='center')
+            self.link('term-'+y['id'],x,271,dx,108)
+        for i,x in enumerate(row['terms']):
+            cy=top+(i+.5)*dy
+            self.line(L,cy+dy/2,R,cy+dy/2,light(BLUE,.23))
+            self.text(L,cy+3.7,x['title'],10.1,'Medium',BLUE,100,link='term-'+x['id'])
+            for j,y in enumerate(col['terms']):
+                cx=start+(j+.5)*dx
+                if (x['id'],y['id'])==(pair['x'],pair['y']):
+                    self.rect(cx-dx/2+1,cy-dy/2+1,dx-2,dy-2,light(RUST,.15))
+                a,b=[sum(x['id'] in v['facets'][row['id']] and y['id'] in v['facets'][col['id']] for v in records)
+                     for records in (db['methods'],db['benchmarks'])]
+                if a+b:
+                    self.text(cx-3.5,cy+3,a,9,'Medium',BLUE,align='right')
+                    self.text(cx,cy+3,'/',8,'Body',MUTED,align='center')
+                    self.text(cx+3.5,cy+3,b,9,'Body',RUST)
+                    self.link(URL+'#catalog/'+x['id']+'.'+y['id'],cx-dx/2,cy-dy/2,dx,dy)
+                else:self.dot(cx,cy,.8,RULE)
+        self.para(L,712,'底色标出页首示例。一项可进入多格，点表示本册没有匹配。两个标签同时出现只提供阅读线索，具体能否验证某个要求，还要核对各项任务的条件和评分办法。',CW,9.65,15.4,MUTED)
+        self.linked(L,771,'技术史　'+METHODS[pair['method']]['title'],'method-'+pair['method'],CW/2-12,10.8,'Medium',BLUE)
+        self.linked(L+CW/2+12,771,'五个视角与分类','lenses',CW/2-12,10.8,'Medium',BLUE)
+
 
     def cases(self):
         c=self.p.item
@@ -1160,8 +1391,8 @@ class Book:
 
     def benchmark_index(self):
         self.banner('附六　 / 　基准选读',str(len(db['benchmarks']))+' 项基准')
-        self.text(L,93,'哪张试卷适合手上的工作？',25,'Heading',BLUE,link=URL+'#bench')
-        self.para(L,132,'按场景挑选。测到同一种技能，也可能依据不同证据作答。对齐数据、版本、预算与工具权限后再读分数。这里给出代表版本和适用边界，线上可按证据类型筛选。',CW,11.8,19.2)
+        self.text(L,93,'基准采集了哪种证据？',25,'Heading',BLUE,link=URL+'#bench')
+        self.para(L,132,'同一种能力可以用不同证据判断。点击各条的分类回看五个视角。难点是阅读提示，不表示论文报告了这类缺陷。线上还可组合多项条件检索。',CW,11.8,19.2)
         for j,(category,records) in enumerate(self.p.chunk,1):
             y=198+(j-1)*73
             self.line(L,y-17,R,y-17)
@@ -1189,7 +1420,13 @@ class Book:
                 self.text(L,pos,label,9.8,'Medium',RUST if field=='limit' else BLUE)
                 pos=self.para(L+62,pos,b[field],CW-62,10.6,15.8)+4
             n=N[b['node']]
-            self.check(pos<y+step-10,'benchmark overflow',b['id'],pos-y)
+            self.check(pos<=y+step-64,'benchmark overflow',b['id'],pos-y)
+            for j,lens in enumerate(db['lenses']):
+                terms=b['facets'][lens['id']]
+                start=[0,210,0,210,0][j]
+                line=y+step-65+(j//2)*16
+                self.text(L+start,line,lens['title'][2:],8.8,'Medium',RUST if j==4 else MUTED,link='lens-'+lens['id'])
+                self.facet_links(terms,L+start+33,line,171 if j in [0,2] else CW-start-36,9.1)
             self.text(L,y+step-14,b['year'] or '持续维护',9.45,'Body',MUTED)
             self.text(L+62,y+step-14,'回看正文　'+NUM(n)+'　'+n['name']+'  →',9.65,'Medium',BLUE,CW-64,link=key(n))
 

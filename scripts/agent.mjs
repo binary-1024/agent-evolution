@@ -74,7 +74,7 @@ function markdown(){
     p(c.brief,c.condition,'**'+c.prompt+'**');
     c.choices.forEach((o,i)=>p(`**${'ABC'[i]}　${o.option}**　${o.result}${o.lesson}`));
     p(c.steps.map((s,i)=>`${i+1}. ${node(s.node)}　${s.act}${s.signal}`).join('\n'));
-    p(`[动手实验 · ${labs[c.id].title}](${site}#lab/${c.id})　·　[跨读人工智能](${site}ai/#${c.ai})　·　[跨读评测与验证](${site}evals/#${c.evaluation})`);
+    p(`[动手实验 · ${labs[c.id].title}](${site}#lab/${c.id})　·　[跨读人工智能](${site}ai/#${c.ai})　·　[跨读评测演进](${site}evals/#${c.evaluation})`);
     for(const g of t.groups){
       h(3,g.title);
       p(g.explain+` [本组分析](${site}read/${g.chapter}.html#group-${g.chapter}-${g.number})`);

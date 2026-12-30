@@ -154,3 +154,23 @@ policy-closure|audit
 ontology|structured
 path-coverage|ablation
 countertool|counterfactual
+bleu|overlap
+rouge|overlap
+bertscore|bert
+trec|dpr
+ndcg|rrf
+beir|ragas
+imitation-game|eliza
+paradise|palm
+bradley-terry|arena
+preference-label|rm
+preference-population|arena
+glue-benchmark|glue
+saturation|glue
+episode-return|return
+ale|rl
+gym|environment episode
+policy-shift|offline
+procgen|poet
+iqm|interval
+offline-benchmark|ope

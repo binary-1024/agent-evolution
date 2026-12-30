@@ -78,9 +78,69 @@ def check_routes(page):
         }
         one('[data-reset]').click();snapshot(l.initial);
       }
+      show('evolution','技术演进','.method-home');
+      check(all('.method-slot').length===data.methods.length,'missing histories');
+      check(!one('.balance,#practice-sheet,[data-guess]'),'exercise leaked into opening');
+      show('overview','从一个答案到一整套系统');
+      for(const v of data.overview)show('overview/'+v.id,v.limit);
+      show('time','评测技术演进年表');
+      check(all('.method-matrix td a').reduce((n,a)=>n+Number(a.textContent),0)===181,'technical matrix');
+      for(const m of data.methods){
+        show('evolution/'+m.id,m.question);
+        for(const k of ['core','example','now','view','forecast'])check(one('.method-reader').textContent.includes(m[k]),k);
+        check(all('.method-event').length===m.points.length,'number of events');
+        check(all('.facet-summary div').length===data.lenses.length,'facets');
+        for(const p of m.points){
+          show('evolution/'+m.id+'/'+p.ref,p.note);
+          const article=one('.method-event[aria-current]');
+          check(article?.textContent.includes(p.label),'wrong selected turn');
+          check(article?.querySelector('a[data-read]')?.dataset.read===p.node,'concept link');
+          check(article?.querySelector('a[target]')?.href===new URL(data.sources.find(s=>s.id===p.ref).url).href,'source link');
+        }
+        for(const other of data.methods.filter(o=>o!==m)){
+          show('duet/'+m.id+'/'+other.id,other.view);
+          check(all('.duet-row .method-event').length===m.points.length+other.points.length,'duet count');
+        }
+      }
+      show('lens','评测的五个视角');
+      for(const l of data.lenses){
+        show('lens/'+l.id,l.example);
+        check(all('.term-glossary article').length===l.terms.length,'terms');
+        for(const t of l.terms){
+          show('lens/'+l.id+'/'+t.id,t.limit);
+          const fit=o=>o.facets[l.id].includes(t.id);
+          check(one('.term-nav [aria-current]')?.textContent===t.title,'active');
+          show('catalog/'+t.id,'交叉查找技术和基准');
+          check(one('#catalog-form select[name='+l.id+']').value===t.id,'active filter');
+          check(all('#catalog-results .method-list a').length===data.methods.filter(fit).length,'method matches');
+          check(all('#catalog-results .catalog-hits a').length===data.benchmarks.filter(fit).length,'benchmark matches');
+        }
+      }
+      for(const row of data.lenses)for(const col of data.lenses)if(row!==col){
+        show('matrix/'+row.id+'/'+col.id,row.title+' × '+col.title);
+        const lines=all('.axis-table tbody tr');
+        check(lines.length===row.terms.length,'row count');
+        check(all('.axis-example a').length===1,'example');
+        const highlight=one('.axis-example').getBoundingClientRect(),box=one('.axis-scroll').getBoundingClientRect();
+        check(highlight.left>=box.left+one('.axis-table th').offsetWidth-2&&highlight.right<=box.right+2,'example visible');
+        for(const [i,line] of lines.entries()){
+          const cells=[...line.querySelectorAll('td')];
+          check(cells.length===col.terms.length,'column count');
+          for(const [j,cell] of cells.entries()){
+            const x=row.terms[i].id,y=col.terms[j].id;
+            const fit=o=>o.facets[row.id].includes(x)&&o.facets[col.id].includes(y);
+            const n=data.methods.filter(fit).length,m=data.benchmarks.filter(fit).length;
+            check(cell.textContent===(n+m?n+'/'+m:'·'),'incorrect count',x,y);
+            const ids=data.lenses.indexOf(row)<data.lenses.indexOf(col)?x+'.'+y:y+'.'+x;
+            if(n+m)check(cell.querySelector('a').hash==='#catalog/'+ids,'query',x,y);
+          }
+        }
+      }
+      show('studio','评测实践');
+      check(!!one('.balance'),'missing interactive comparison');
       show('design','验收单');
       check(all('.case-shelf a').length===data.designs.length,'all designs');
-      show('time','评测方法');
+      show('histories','十二个应用场景');
       check(all('.evidence-matrix td a').reduce((n,a)=>n+Number(a.textContent),0)===84,'time matrix');
       for(const d of data.designs){
         const c=data.cases.find(c=>c.id===d.id);
@@ -129,11 +189,11 @@ def check_routes(page):
         show('bench/'+b.id,b.limit);
         check(one('.bench-source a').href===new URL(data.sources.find(s=>s.id===b.ref).url).href,'source');
       }
-      show('bench','试卷');
+      show('bench','基准索引');
       check(all('.benchmark').length===data.benchmarks.length,'total');
       const choices=all('.rail-link').map(a=>a.hash).slice(1);
       for(const id of choices){
-        show(id.slice(1),'试卷');
+        show(id.slice(1),'基准索引');
         const category=decodeURIComponent(id.split('/')[1]);
         check(all('.benchmark').length===data.benchmarks.filter(x=>x.category===category).length,category);
       }
@@ -157,11 +217,101 @@ def check_routes(page):
     print("Browser routes ·", page.viewport_size['width'], report['count'], flush=True)
 
 
+def evolution(page,base):
+    q=page.locator
+    page.goto(base)
+    expect(page,'.method-home')
+    assert not q('.balance, #practice-sheet, [data-guess]').count()
+    assert q('.method-band').count()==6 and q('.method-slot').count()==24
+    q('.method-plate a[href="#evolution/trajectory"]').click()
+    expect(page,'.method-reader .spine')
+    q('.spine a').last.click()
+    expect(page,'.method-event[aria-current]')
+    assert q('.spine [aria-current]').count()==1
+    prior=page.url
+    q('.method-event[aria-current] a[data-read]').click()
+    expect(page,'#drawer[open] .essay')
+    assert q('#drawer a[href$="#'+prior.split('#')[1]+'"]').count(),prior
+    page.keyboard.press('Escape')
+    page.wait_for_url(prior)
+    page.goto(base+'#time')
+    expect(page,'.method-matrix')
+    q('.method-matrix td a').first.click()
+    expect(page,'.method-event[aria-current]')
+    page.wait_for_function("""()=>{const r=document.querySelector('.method-event[aria-current]').getBoundingClientRect();
+        return r.top>=30&&r.top<innerHeight}""")
+    page.goto(base+'#duet/state/trajectory')
+    expect(page,'#method-choices')
+    selects=q('#method-choices select')
+    selects.last.select_option('state')
+    q('#method-choices button').click()
+    assert '不同' in q('#pick-error').inner_text()
+    selects.first.select_option('judge')
+    q('#method-choices button').click()
+    page.wait_for_url(base+'#duet/judge/state')
+    expect(page,'.method-duet a[href="#evolution/judge"]:visible')
+    assert q('.duet-row .method-event').count()==16
+    q('a[href="#duet/state/judge"]').click()
+    page.wait_for_url(base+'#duet/state/judge')
+    page.goto(base+'#lens')
+    expect(page,'.lens-explainer')
+    q('.matrix-start a[href="#matrix/dimension/method"]').click()
+    expect(page,'.axis-table')
+    q('.axis-options>a').click()
+    page.wait_for_url(base+'#matrix/method/dimension')
+    expect(page,'.axis-options>a[href="#matrix/dimension/method"]')
+    if q('[data-axis-start]').is_visible():
+        q('[data-axis-start]').click()
+        assert q('.axis-scroll').evaluate('e=>e.scrollLeft')==0
+        q('[data-axis-example]').click()
+    q('.axis-example a').click()
+    page.wait_for_url(base+'#catalog/consistency.repeat')
+    expect(page,'#catalog-results a[href="#bench/tau"]')
+    assert q('#catalog-results .method-list a').count()==3
+    page.goto(base+'#lens')
+    q('.lens-explainer a[href="#bench/tau"]').click()
+    expect(page,'.facet-summary')
+    q('.facet-summary a[href="#lens/challenge/paths"]').click()
+    expect(page,'.term-detail')
+    q('.term-detail a[href="#catalog/paths"]').click()
+    expect(page,'#catalog-form')
+    assert q('select[name=challenge]').input_value()=='paths'
+    for field,value in [('challenge',''),('object','team'),('dimension','efficiency'),('method','simulate')]:
+        q(f'#catalog-form select[name={field}]').select_option(value)
+    q('#catalog-form button').click()
+    page.wait_for_url(base+'#catalog/team.efficiency.simulate')
+    expect(page,'#catalog-results a[href="#evolution/multi"]')
+    assert 'OrchBench' in q('#catalog-results').inner_text()
+    page.reload()
+    expect(page,'#catalog-form')
+    assert q('#catalog-form select').evaluate_all('all=>all.map(s=>s.value)')==['team','efficiency','','simulate','']
+    q('#catalog-results .applied a').last.click()
+    page.wait_for_url(base+'#catalog/team.efficiency')
+    page.goto(base+'#catalog/service.efficiency.code.online.budget')
+    expect(page,'#catalog-results .lens-note')
+    assert '放宽' in q('#catalog-results').inner_text()
+    page.keyboard.press('/')
+    expect(page,'#search[open]')
+    q('#search input').fill('模型裁判')
+    q('#suggestions a[href="#evolution/judge"]').first.click()
+    expect(page,'.method-reader')
+    q('.pager a[href*="methods"][href*="method-judge"]').click()
+    expect(page,'#method-judge')
+    assert q('.paper .method-event').count()==181
+    check_size(page)
+    print('Atlas · opening engraving, reading paths, chronology, comparison, combined filters, search and handbook',flush=True)
+
+
 def core(page, base):
     page.goto(base)
-    expect(page, '.tree-row')
+    expect(page, '.method-home')
     page.evaluate('document.fonts.ready')
     check_size(page)
+    if page.locator('[data-nav=studio]').first.is_visible():
+        page.locator('[data-nav=studio]').first.click()
+    else:
+        page.goto(base+'#studio')
+    expect(page,'.studio')
     page.locator('[data-show=refund-clean]').click()
     assert page.locator('#open-story').get_attribute('href') == '#case/refund/refund-clean'
     page.locator('#open-story').click()
@@ -262,7 +412,7 @@ def design(page,base):
     assert '判断一致' in q('#blind-answer').inner_text()
     q('.design-detail a[href="#history/voice"]').first.click()
     expect(page,'.history-notes')
-    q('.right a[href="#time"]').first.click()
+    q('.right a[href="#histories"]').first.click()
     expect(page,'.evidence-matrix')
     if q('.matrix-jumps').is_visible():
         q('[data-era="1"]').click()
@@ -292,7 +442,7 @@ def design(page,base):
     check_size(page)
     page.goto(base+'#bench/duplex/nextduplex')
     expect(page,'.duo')
-    assert q('.duo td').count()==10
+    assert q('.duo td').count()==20
     selects=q('#bench-choices select')
     selects.first.select_option('tau')
     selects.last.select_option('tau2')
@@ -528,7 +678,7 @@ def books(page,base,full):
         expect(page,selector)
         check_size(page)
         q(selector).first.click()
-        expect(page,'.evals .paper-index, .evals .tree-row')
+        expect(page,'.evals .paper-index, .evals .method-home')
         assert page.url.startswith(base),page.url
     for name,host in [('', '#entry-body'),('models/','#drawer'),('ai/','#drawer')]:
         page.goto(urljoin(base,'../'+name+'#node/swarm'))
@@ -568,13 +718,22 @@ def sizes(page,base):
           const bar=document.querySelector('.main-nav'), end=bar.getBoundingClientRect().right;
           return bar.scrollWidth<=bar.clientWidth+2&&end<=innerWidth;
         }"""),width
+        for name,selector in [('evolution','.method-home'),('overview','.brief-history'),('lens','.lens-explainer'),
+                              ('lens/challenge/paths','.term-detail'),('catalog/team.efficiency.simulate','#catalog-results'),
+                              ('matrix/dimension/method','.axis-table'),('time','.method-matrix'),('evolution/judge','.method-events'),('duet/state/trajectory','.method-duet'),
+                              ('studio','.studio')]:
+            page.goto(base+'#'+name)
+            expect(page,selector)
+            check_size(page)
+            if selector=='.axis-table':
+                assert page.evaluate('''()=>[...document.querySelectorAll('.axis-table th,.axis-table td a,.axis-options,.axis-options nav')].every(el=>el.scrollWidth<=el.clientWidth+1)'''),width
         page.goto(base+'#case/refund')
         expect(page,'.checks')
         check_size(page)
         page.goto(base+'#work')
         expect(page,'#report h3')
         check_size(page)
-    print('Responsive layout · homepage, case and workbench at 18 widths', flush=True)
+    print('Responsive layout · evolution, lenses, comparison, cases and workbench at 18 widths', flush=True)
 
 
 def run(site,full):
@@ -585,9 +744,11 @@ def run(site,full):
         ctx=b.new_context(viewport={'width':1440,'height':960},accept_downloads=True)
         page=ctx.new_page()
         errors=[]
-        page.set_default_timeout(22000 if site else 6500)
+        page.set_default_timeout(22000 if site else 8000)
+        page.set_default_navigation_timeout(30000)
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.on('response',lambda r:errors.append((r.status,r.url)) if r.status>=400 else None)
+        evolution(page,base)
         core(page,base)
         design(page,base)
         practice(page,base)
@@ -595,7 +756,7 @@ def run(site,full):
         page.goto(base+'#downloads')
         expect(page,'#downloads[open]')
         hrefs=page.locator('#downloads a[download]').evaluate_all('(links)=>links.map(a=>a.href)')
-        assert len(hrefs)==11 and len(set(hrefs))==11
+        assert len(hrefs)==13 and len(set(hrefs))==13
         page.keyboard.press('Escape')
         if full:
             sizes(page,base)
@@ -614,12 +775,22 @@ def run(site,full):
         expect(page,'#design-voice')
         assert page.locator('.paper .turn-note').count()==84
         check_size(page)
+        for name,fragment,selector,count in [('methods','method-judge','.method-event',181),('lenses','term-paths','.term-detail',50)]:
+            page.goto(base+'read/'+name+'.html#'+fragment)
+            expect(page,'#'+fragment)
+            assert page.locator(selector).count()==count
+            check_size(page)
         nojs.close()
         ctx=b.new_context(offline=True,viewport={'width':375,'height':890},accept_downloads=True)
         page=ctx.new_page()
         page.set_default_timeout(6500)
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.on('request',lambda r:errors.append(r.url) if r.url.startswith('http') else None)
+        evolution(page,OFFLINE)
+        page.goto(OFFLINE+'#read/lenses/term-paths')
+        expect(page,'#term-paths')
+        assert page.locator('.paper .term-detail').count()==50
+        check_size(page)
         core(page,OFFLINE)
         design(page,OFFLINE)
         practice(page,OFFLINE)

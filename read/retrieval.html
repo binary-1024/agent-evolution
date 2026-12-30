@@ -76,6 +76,7 @@
       <dl><dt>核心机制</dt><dd>用双编码器分别生成问题和段落向量，再按相似度召回。</dd><dt>适用边界</dt><dd>语义近似不保证实体、版本、时间完全一致，精确词匹配仍有用。</dd></dl>
       <aside class="related"><span>接着读</span><a href="retrieval.html#node-rag">RAG 检索增强生成</a><a href="retrieval.html#node-bge">BGE-M3 混合检索表示</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/knowledge.html#node-dpr">稠密段落检索 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/language-metrics.html#node-trec">TREC 与相关性判断 ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-memory">记忆与知识</a>
       <a href="../#lineage/dpr">技术谱系 ↗</a><a href="../#case/address">案例 ↗</a><a href="../#lab/address">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>106</i><a href="https://arxiv.org/abs/2004.04906" target="_blank" rel="noopener noreferrer">Dense Passage Retrieval for Open-Domain Question Answering <small>arXiv 2004.04906 ↗</small></a></li></ol></details>
@@ -128,7 +129,7 @@
       <dl><dt>核心机制</dt><dd>把参数化生成模型与外部文档检索结合，让生成依赖取回的材料。</dd><dt>适用边界</dt><dd>固定检索一次也可做 RAG。是否继续检索要看控制逻辑。</dd></dl>
       <aside class="related"><span>接着读</span><a href="retrieval.html#node-selfrag">Self-RAG 检索与自评</a><a href="retrieval.html#node-agenticrag">Agentic RAG 检索智能体</a><a href="memory.html#node-memgpt">MemGPT 分层记忆</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/knowledge.html#node-rag">检索增强生成 ↗</a></aside>
-      <aside class="related"><span>评测册</span><a href="../evals/read/research.html#node-retrieval-lift">无检索对照与增量 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/research.html#node-retrieval-lift">无检索对照与增量 ↗</a><a href="../evals/read/language-metrics.html#node-beir">跨域检索评估 ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-memory">记忆与知识</a>
       <a href="../#lineage/rag">技术谱系 ↗</a><a href="../#case/address">案例 ↗</a><a href="../#lab/address">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>110</i><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks <small>arXiv 2005.11401 ↗</small></a></li></ol></details>
@@ -218,7 +219,7 @@
       <dl><dt>核心机制</dt><dd>分别评估上下文相关性、答案相关性及回答对材料的忠实程度。</dd><dt>适用边界</dt><dd>评测器自身也有误差。命中正确文档与忠实使用文档需要分别验证。</dd></dl>
       <aside class="related"><span>接着读</span><a href="eval.html#node-judge">LLM-as-a-Judge 模型裁判</a></aside>
       <aside class="related"><span>人工智能册</span><a href="../models/read/knowledge.html#node-ragas">检索增强分段评测 ↗</a></aside>
-      <aside class="related"><span>评测册</span><a href="../evals/read/research.html#node-retrieval">证据召回与上下文精度 ↗</a><a href="../evals/read/research.html#node-grounding">忠实度与事实正确性 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/research.html#node-retrieval">证据召回与上下文精度 ↗</a><a href="../evals/read/research.html#node-grounding">忠实度与事实正确性 ↗</a><a href="../evals/read/language-metrics.html#node-ndcg">有折损的累计增益 ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-memory">记忆与知识</a>
       <a href="../#lineage/ragas">技术谱系 ↗</a><a href="../#case/address">案例 ↗</a><a href="../#lab/address">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>115</i><a href="https://arxiv.org/abs/2309.15217" target="_blank" rel="noopener noreferrer">Ragas: Automated Evaluation of Retrieval Augmented Generation <small>arXiv 2309.15217 ↗</small></a></li></ol></details>

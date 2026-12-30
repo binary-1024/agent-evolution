@@ -48,7 +48,7 @@
       <div class="scene"><h5>举个例子</h5><p>“找到干净盘子，放到桌上”在文字环境里可以直接引用盘子。到了模拟厨房，视线可能被柜门挡住。先开柜门、走近并辨认目标，成了计划之外的一段实际劳动。</p></div>
       <dl><dt>核心机制</dt><dd>让文字任务和模拟操作共享高层目标，考查指令到连续动作的迁移。</dd><dt>适用边界</dt><dd>文本策略转到视觉执行还需感知和动作映射。</dd></dl>
       <aside class="related"><span>接着读</span><a href="embodied.html#node-saycan">SayCan 语言与可行性</a></aside>
-      <aside class="related"><span>评测册</span><a href="../evals/read/physical.html#node-alfworld">文字计划与具身执行 ↗</a><a href="../evals/read/channels.html#node-checkpoint">同轮指令全满足 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/physical.html#node-alfworld">文字计划与具身执行 ↗</a><a href="../evals/read/channels.html#node-checkpoint">同轮指令全满足 ↗</a><a href="../evals/read/policy-eval.html#node-gym">统一接口与回合边界 ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-sense">感知与环境</a>
       <a href="../#lineage/alfworld">技术谱系 ↗</a><a href="../#case/window">案例 ↗</a><a href="../#lab/window">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>395</i><a href="https://arxiv.org/abs/2010.03768" target="_blank" rel="noopener noreferrer">ALFWorld: Aligning Text and Embodied Environments for Interactive Learning <small>arXiv 2010.03768 ↗</small></a></li></ol></details>
@@ -208,7 +208,7 @@
       <div class="scene"><h5>举个例子</h5><p>一位选手在文字游戏中很会规划，换成数据库任务却常选错字段。另一位恰好相反。两人的综合分可能一样，给图书馆挑资料助手时就得打开分项看。</p></div>
       <dl><dt>核心机制</dt><dd>用多个交互环境比较大模型作为行动者的任务完成表现。</dd><dt>适用边界</dt><dd>汇总指标可能掩盖某些环境的严重失败，需保留分项结果。</dd></dl>
       <aside class="related"><span>接着读</span><a href="bench.html#node-gaia">GAIA 通用助手</a></aside>
-      <aside class="related"><span>评测册</span><a href="../evals/read/office.html#node-agentbench">跨环境能力画像 ↗</a></aside>
+      <aside class="related"><span>评测册</span><a href="../evals/read/office.html#node-agentbench">跨环境能力画像 ↗</a><a href="../evals/read/policy-eval.html#node-ale">街机学习环境 ALE ↗</a></aside>
       <aside class="related"><span>所在主线</span><a href="index.html#track-trust">可信与治理</a>
       <a href="../#lineage/agentbench">技术谱系 ↗</a><a href="../#case/revoke">案例 ↗</a><a href="../#lab/revoke">实验 ↗</a></aside>
       <details class="references"><summary>原始资料<span>1</span></summary><ol><li><i>406</i><a href="https://arxiv.org/abs/2308.03688" target="_blank" rel="noopener noreferrer">AgentBench: Evaluating LLMs as Agents <small>arXiv 2308.03688 ↗</small></a></li></ol></details>

@@ -57,4 +57,4 @@
 
 资料编号 001–432 沿用原有顺序，433–442 为手册增补，443–494 为本次新增文献。与概念编号分开使用。近期进展附资料线索。编者判断和对 2027–2028 年的预测用于讨论，可根据文中给出的信号复核。外站可能改版或限制访问。
 
-[交互图谱](https://binary-1024.github.io/agent-evolution/)　·　[研读手册](https://binary-1024.github.io/agent-evolution/read/)　·　[人工智能演进图谱](https://binary-1024.github.io/agent-evolution/ai/)　·　[评测与验证](https://binary-1024.github.io/agent-evolution/evals/)　·　[仓库与勘误](https://github.com/binary-1024/agent-evolution)
+[交互图谱](https://binary-1024.github.io/agent-evolution/)　·　[研读手册](https://binary-1024.github.io/agent-evolution/read/)　·　[人工智能演进图谱](https://binary-1024.github.io/agent-evolution/ai/)　·　[评测演进](https://binary-1024.github.io/agent-evolution/evals/)　·　[仓库与勘误](https://github.com/binary-1024/agent-evolution)

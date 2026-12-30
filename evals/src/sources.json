@@ -83,6 +83,12 @@
     "title": "Agent as a Bench: What Do AI-Generated Tests Contribute to Evaluation?",
     "kind": "预印本"
   },
+  "ale": {
+    "year": 2012,
+    "url": "https://arxiv.org/abs/1207.4708",
+    "title": "The Arcade Learning Environment: An Evaluation Platform for General Agents",
+    "kind": "预印本"
+  },
   "alfworld": {
     "year": 2020,
     "url": "https://arxiv.org/abs/2010.03768",
@@ -179,10 +185,22 @@
     "title": "BEHAVIOR: Benchmark for Everyday Household Activities in Virtual, Interactive, and Ecological Environments",
     "kind": "预印本"
   },
+  "beir": {
+    "year": 2021,
+    "url": "https://arxiv.org/abs/2104.08663",
+    "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+    "kind": "预印本"
+  },
   "benchvalid": {
     "year": 2026,
     "url": "https://arxiv.org/abs/2612.44534",
     "title": "Validator Acceptance Alone Does Not Establish Behavioral Fidelity: Auditing Synthetic Benchmarks for LLM Agents",
+    "kind": "预印本"
+  },
+  "bertscore": {
+    "year": 2019,
+    "url": "https://arxiv.org/abs/1904.09675",
+    "title": "BERTScore: Evaluating Text Generation with BERT",
     "kind": "预印本"
   },
   "bestn": {
@@ -214,6 +232,18 @@
     "kind": "文档",
     "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binomtest.html",
     "title": "SciPy · Exact binomial test"
+  },
+  "bleu": {
+    "year": 2002,
+    "url": "https://aclanthology.org/P02-1040/",
+    "title": "Bleu: a Method for Automatic Evaluation of Machine Translation",
+    "kind": "论文"
+  },
+  "bleurt": {
+    "year": 2020,
+    "url": "https://aclanthology.org/2020.acl-main.704/",
+    "title": "BLEURT: Learning Robust Metrics for Text Generation",
+    "kind": "论文"
   },
   "blind": {
     "year": 2026,
@@ -256,6 +286,12 @@
     "url": "https://arxiv.org/abs/2508.06600",
     "title": "BrowseComp-Plus: A More Fair and Transparent Evaluation Benchmark of Deep-Research Agent",
     "kind": "预印本"
+  },
+  "bt": {
+    "year": 1952,
+    "url": "https://doi.org/10.1093/biomet/39.3-4.324",
+    "title": "Rank Analysis of Incomplete Block Designs · I. The Method of Paired Comparisons",
+    "kind": "论文"
   },
   "budget": {
     "year": "",
@@ -359,6 +395,12 @@
     "title": "CollabSkill: Evaluating Human-Agent Collaboration On Real-World Tasks",
     "kind": "预印本"
   },
+  "comet": {
+    "year": 2020,
+    "url": "https://aclanthology.org/2020.emnlp-main.213/",
+    "title": "COMET: A Neural Framework for MT Evaluation",
+    "kind": "论文"
+  },
   "compact": {
     "year": 2026,
     "url": "https://arxiv.org/abs/2612.12493",
@@ -423,6 +465,18 @@
     "year": 2026,
     "url": "https://arxiv.org/abs/2604.17849",
     "title": "On the Reliability of Computer Use Agents",
+    "kind": "预印本"
+  },
+  "d4rl": {
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2004.07219",
+    "title": "D4RL: Datasets for Deep Data-Driven Reinforcement Learning",
+    "kind": "预印本"
+  },
+  "d4rl2": {
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2005.01643",
+    "title": "Offline Reinforcement Learning: Tutorial, Review, and Perspectives on Open Problems",
     "kind": "预印本"
   },
   "datasheets": {
@@ -585,6 +639,12 @@
     "year": 2023,
     "url": "https://arxiv.org/abs/2303.16634",
     "title": "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment",
+    "kind": "预印本"
+  },
+  "glue": {
+    "year": 2018,
+    "url": "https://arxiv.org/abs/1804.07461",
+    "title": "GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding",
     "kind": "预印本"
   },
   "gove": {
@@ -1121,6 +1181,12 @@
     "title": "NextDuplex: A Three-Tier Benchmark for Real-World Chinese Contact-Center Voice Agents",
     "kind": "预印本"
   },
+  "ndcg": {
+    "year": 2002,
+    "url": "https://doi.org/10.1145/582415.582418",
+    "title": "Cumulated gain-based evaluation of IR techniques",
+    "kind": "论文"
+  },
   "nist": {
     "year": "",
     "kind": "术语",
@@ -1271,6 +1337,12 @@
     "url": "https://openai.com/index/paperbench/",
     "title": "OpenAI · PaperBench"
   },
+  "paradise": {
+    "year": 1997,
+    "url": "https://aclanthology.org/P97-1035/",
+    "title": "PARADISE: A Framework for Evaluating Spoken Dialogue Agents",
+    "kind": "论文"
+  },
   "pathdirect": {
     "year": 2026,
     "url": "https://arxiv.org/abs/2612.44623",
@@ -1337,6 +1409,12 @@
     "url": "https://arxiv.org/abs/2305.20050",
     "kind": "预印本"
   },
+  "procgen": {
+    "year": 2019,
+    "url": "https://arxiv.org/abs/1912.01588",
+    "title": "Leveraging Procedural Generation to Benchmark Reinforcement Learning",
+    "kind": "预印本"
+  },
   "prod": {
     "year": 2026,
     "url": "https://arxiv.org/abs/2605.18032",
@@ -1384,6 +1462,12 @@
     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
     "url": "https://arxiv.org/abs/2501.12948",
     "kind": "预印本"
+  },
+  "radjust": {
+    "year": "",
+    "kind": "手册",
+    "title": "R stats · Adjust P-values for Multiple Comparisons (p.adjust)",
+    "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html"
   },
   "ragas": {
     "year": 2023,
@@ -1469,17 +1553,23 @@
     "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
     "title": "AWS Builders’ Library · Making retries safe with idempotent APIs"
   },
+  "reward": {
+    "year": 2017,
+    "url": "https://arxiv.org/abs/1706.03741",
+    "title": "Deep reinforcement learning from human preferences",
+    "kind": "预印本"
+  },
+  "rewardgym": {
+    "year": 2016,
+    "url": "https://arxiv.org/abs/1606.01540",
+    "title": "OpenAI Gym",
+    "kind": "预印本"
+  },
   "rfc": {
     "year": 2022,
     "kind": "规范",
     "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
     "title": "RFC 9110 · HTTP Semantics"
-  },
-  "radjust": {
-    "year": "",
-    "kind": "手册",
-    "title": "R stats · Adjust P-values for Multiple Comparisons (p.adjust)",
-    "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html"
   },
   "risk": {
     "year": 2023,
@@ -1487,11 +1577,35 @@
     "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
     "kind": "规范"
   },
+  "rleval": {
+    "year": 2017,
+    "url": "https://arxiv.org/abs/1709.06560",
+    "title": "Deep Reinforcement Learning that Matters",
+    "kind": "预印本"
+  },
+  "rlmetric": {
+    "year": 2019,
+    "url": "https://arxiv.org/abs/1912.05663",
+    "title": "Measuring the Reliability of Reinforcement Learning Algorithms",
+    "kind": "预印本"
+  },
   "rlstat": {
     "year": 2021,
     "title": "Deep Reinforcement Learning at the Edge of the Statistical Precipice",
     "url": "https://arxiv.org/abs/2108.13264",
     "kind": "预印本"
+  },
+  "rollin": {
+    "year": 2010,
+    "url": "https://arxiv.org/abs/1011.0686",
+    "title": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",
+    "kind": "预印本"
+  },
+  "rouge": {
+    "year": 2004,
+    "url": "https://aclanthology.org/W04-1013/",
+    "title": "ROUGE: A Package for Automatic Evaluation of Summaries",
+    "kind": "论文"
   },
   "rt2": {
     "year": 2023,
@@ -1643,6 +1757,12 @@
     "url": "https://doi.org/10.1214/aoms/1177731118",
     "title": "Sequential Tests of Statistical Hypotheses"
   },
+  "squad": {
+    "year": 2016,
+    "url": "https://aclanthology.org/D16-1264/",
+    "title": "SQuAD: 100,000+ Questions for Machine Comprehension of Text",
+    "kind": "论文"
+  },
   "srm": {
     "year": 2019,
     "kind": "论文",
@@ -1654,6 +1774,18 @@
     "kind": "方法",
     "url": "https://www.anthropic.com/research/statistical-approach-to-model-evals",
     "title": "Anthropic · A statistical approach to model evaluations"
+  },
+  "sticky": {
+    "year": 2017,
+    "url": "https://arxiv.org/abs/1709.06009",
+    "title": "Revisiting the Arcade Learning Environment: Evaluation Protocols and Open Problems for General Agents",
+    "kind": "预印本"
+  },
+  "superglue": {
+    "year": 2019,
+    "url": "https://arxiv.org/abs/1905.00537",
+    "title": "SuperGLUE: A Stickier Benchmark for General-Purpose Language Understanding Systems",
+    "kind": "预印本"
   },
   "survey": {
     "year": 2025,
@@ -1852,6 +1984,18 @@
     "url": "https://arxiv.org/abs/2612.38007",
     "title": "Where Does the Error Live? A Three-Level Framework for Evaluating Multi-Agent Workflows in Production",
     "kind": "预印本"
+  },
+  "trec": {
+    "year": 1993,
+    "url": "https://trec.nist.gov/pubs/trec1/t1_proceedings.html",
+    "title": "NIST SP 500-207 · The First Text REtrieval Conference (TREC-1)",
+    "kind": "论文集"
+  },
+  "turing": {
+    "year": 1950,
+    "url": "https://doi.org/10.1093/mind/LIX.236.433",
+    "title": "Computing Machinery and Intelligence",
+    "kind": "论文"
   },
   "tvoice": {
     "year": 2026,

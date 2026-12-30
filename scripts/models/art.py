@@ -63,27 +63,26 @@ def artwork():
 
 
 def evaluation_artwork():
-    """Use the same fixture-driven plot in the share image, book and posters."""
+    """Use the opening engraving in the share image, book and posters."""
     TMP.mkdir(exist_ok=True,parents=True)
     with sync_playwright() as pw:
         b=chromium(pw)
         p=b.new_page(viewport={'width':1200,'height':630},device_scale_factor=2.5)
         p.goto((MODELS/'downloads/atlas.html').as_uri())
-        p.wait_for_selector('.balance[data-focus]')
+        p.wait_for_selector('.method-plate')
         p.evaluate("""()=>{
-          const figure=document.querySelector('.balance'), brand=document.querySelector('.brand');
+          const figure=document.querySelector('.method-plate'), brand=document.querySelector('.brand');
           document.body.replaceChildren();
-          document.body.innerHTML='<header></header><main><section><h1><i>Agent</i><br>评测与验证</h1><p>一次通过，够不够放心交付？</p></section></main><div id="colophon"></div>';
+          document.body.innerHTML='<header></header><main><section><h1><i>Agent</i><br>评测演进图谱</h1><p>从一个答案到一整套系统</p></section></main><div id="colophon"></div>';
           const header=document.querySelector('header');
           header.appendChild(brand);
           header.insertAdjacentHTML('beforeend','<p>VOL. 03 <i></i> 2026</p>');
           document.querySelector('main').appendChild(figure);
           figure.querySelector('figcaption').remove();
-          figure.querySelector('#balance-note').textContent='净额都为 80 元，重复退款却已经发生。';
         }""")
         p.locator('#colophon').evaluate('(el,t)=>el.textContent=t','　 ·　 '.join([
-            str(len(DATA['nodes']))+' 个概念',str(len(DATA['benchmarks']))+' 项基准',
-            str(len(DATA['trials']))+' 条案例记录',str(len(DATA['labs']))+' 组实验']))
+            str(len(DATA['methods']))+' 条技术史',str(sum(len(m['points']) for m in DATA['methods']))+' 个文献转折',
+            str(len(DATA['nodes']))+' 个概念',str(len(DATA['benchmarks']))+' 项基准']))
         p.add_style_tag(content="""
           html,body{width:1200px;height:630px;margin:0;padding:0;overflow:hidden}
           header,main,header p{display:flex;align-items:center;justify-content:space-between}
@@ -93,16 +92,12 @@ def evaluation_artwork():
           header p{gap:14px;font:500 22px var(--mono);letter-spacing:.07em;color:var(--rust)}
           header p i{height:1px;width:70px;background:currentColor}
           main{height:436px}
-          main h1{font:655 76px/1.2 var(--serif);color:#173955;letter-spacing:.014em;margin:0}
+          main h1{font:655 71px/1.2 var(--serif);color:#173955;letter-spacing:.014em;margin:0}
           main h1 i{font:520 italic 85px/1.08 var(--serif);letter-spacing:-.025em}
           main section p{font:550 24px/1.4 var(--serif);color:#425b6a;margin:29px 0 0}
-          main .balance{width:580px;margin:0}
-          main .balance svg{margin:20px 0 11px}
-          .plate-head b{font-size:24px}.plate-head span,#balance-note{font-size:18px}
-          .curve,.axis{transition:none!important}
-          .balance .curve[data-curve=refund-clean]{opacity:1!important}
-          .balance .curve[data-curve=refund-clean] path{stroke-dasharray:7 5;stroke-width:2.5}
-          .balance .curve[data-curve=refund-clean] text{display:none}
+          main .method-plate{width:580px;margin:0}
+          main .method-plate svg{display:block}
+          main .method-plate .callouts text{font-size:21px}
           #colophon{color:var(--blue);font:550 21px/1.4 var(--sans);border-top:1px solid #aebfc6;padding-top:29px;letter-spacing:.055em}
         """)
         p.evaluate('document.fonts.ready')
@@ -110,16 +105,14 @@ def evaluation_artwork():
         cover.save(MODELS/'assets/cover.png',optimize=True)
         p.add_style_tag(content="""
           html,body,main{background:transparent!important}
-          main .balance{width:900px;flex-shrink:0}
+          main .method-plate{width:900px;flex-shrink:0}
           main section,header,#colophon{display:none}
-          main{height:560px;justify-content:center}
-          .plate-head b{font-size:32px}.plate-head span,#balance-note{font-size:23px}
-          main .balance svg{margin:7px 0 12px}
+          main{height:510px;justify-content:center}
         """)
         p.evaluate('document.fonts.ready')
-        p.locator('.balance').screenshot(path=TMP/'fan.png',omit_background=True)
+        p.locator('.method-plate').screenshot(path=TMP/'fan.png',omit_background=True)
         b.close()
-    print('Built evaluation cover and refund comparison.')
+    print('Built evaluation cover and trajectory engraving.')
 
 
 if __name__ == '__main__':

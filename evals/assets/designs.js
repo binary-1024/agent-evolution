@@ -23,7 +23,7 @@ globalThis.evalDesigns=(db,ui,edition,work)=>{
        ['到现场还要查什么',d.follow,'lab/'+d.lab,L.get(d.lab).title]].map(([label,text,link,action])=>
         `<section><h4>${label}</h4><div><p>${h(text)}</p><a class="inline" href="${go(link)}">${h(action)} ${arrow}</a></div></section>`).join('')}</div>`;
   const rail=(active,base='design')=>`<aside class="rail"><div class="rail-inner"><h2>${base==='design'?'评测设计':'按场景读方法史'}</h2><nav>
-    <a class="rail-link" href="${base==='design'?'#design':'#time'}" ${!active?'aria-current="page"':''}>${icon('tree',17)}<span>${base==='design'?'十二个场景':'演进年表'}</span></a>
+    <a class="rail-link" href="${base==='design'?'#design':'#histories'}" ${!active?'aria-current="page"':''}>${icon('tree',17)}<span>${base==='design'?'十二个场景':'场景年表'}</span></a>
     ${entries.map(d=>`<a class="rail-link" href="#${base}/${d.id}" style="${group(d)}" ${active===d?'aria-current="page"':''}><b>${fmt(d.num)}</b><span>${h(d.title)}</span><small>${base==='design'?C.get(d.id).items.length:d.points.length}</small></a>`).join('')}
     <a class="rail-link last" href="#practice">${icon('book',16)}<span>十二题判读练习</span></a>
     <a class="rail-link" href="#work/plan">${icon('lab',16)}<span>审查一次发布</span></a></nav><p class="rail-foot">场景与记录用于教学。方法史按所引资料的公开年份排列，连在一起读不意味着相互继承。</p></div></aside>`;
@@ -173,11 +173,11 @@ globalThis.evalDesigns=(db,ui,edition,work)=>{
     const booklets=db.eras.map(r=>`<a class="rail-link era-link" href="#time/${r.id}"><span><time>${yearRange(r)}</time>${r.title}</span><small>${db.nodes.filter(n=>n.era===r.id).length}</small></a>`).join('');
     return [`<aside class="rail"><div class="rail-inner"><h2>完整年代树</h2><nav>${booklets}</nav>
       <p class="rail-foot">左侧为全体概念的代表年份。右侧按场景挑选文献，同一份资料可以从不同问题读起。</p></div></aside>`,
-      header('HISTORIES　/　'+count,'评测方法是怎样变的？','点行名读一条方法史，点数字从那个时期开始。每行各选七个转折，按发表时间排列。')+
-      `<nav class="matrix-start">${relation(D.get('voice'),'语音与递杯对读')}${relation(D.get('swarm'),'蜂群与转交对读')}<a class="inline" href="#time/roots">从 1927 年顺读 ${arrow}</a></nav>
+      header('HISTORIES　/　'+count,'十二个应用场景中的方法史','点行名读一条方法史，点数字从那个时期开始。每行各选七个转折，按发表时间排列。')+
+      `<nav class="matrix-start"><a class="inline" href="#time">技术演进年表 →</a>${relation(D.get('voice'),'语音与递杯对读')}${relation(D.get('swarm'),'蜂群与转交对读')}<a class="inline" href="#time/roots">从 1927 年顺读 ${arrow}</a></nav>
       <div class="matrix-jumps"><button type="button" data-era="0">← 早期</button><span>左右滑动查看年代</span><button type="button" data-era="1">近期 →</button></div>
       <div class="evidence-matrix" role="region" aria-label="评测演进年表，可横向滚动" tabindex="0"><table><caption>十二个场景中的代表文献</caption><thead><tr><th scope="col">方法史</th>${columns}</tr></thead><tbody>${rows}</tbody></table></div>
-      <p class="bench-caution">数字是各期选入的解读数。点表示本期未选入。年份区间宽窄不一，疏密不能代表研究热度或发明先后。各期完整目录另含跨期条目。</p>`,'评测方法演进年表'];
+      <p class="bench-caution">数字是各期选入的解读数。点表示本期未选入。年份区间宽窄不一，疏密不能代表研究热度或发明先后。各期完整目录另含跨期条目。</p>`,'场景方法年表'];
   }
   const point=(d,p,active,dual=false,print=false)=>`<article class="turn-note" style="${group(d)}" ${active?'aria-current="location"':''}>
     ${dual?'':`<time>${p.year}</time>`}<div>
@@ -188,7 +188,7 @@ globalThis.evalDesigns=(db,ui,edition,work)=>{
      <a target="_blank" rel="noopener noreferrer" href="${h(S[p.ref].url)}">${h(S[p.ref].kind)} ↗</a></nav>
     </div></article>`;
   const intro=(d,label)=>`<nav class="matrix-start"><a class="inline" href="#design/${d.id}">先判一份记录 ${arrow}</a>
-    ${relation(d,label)}<a class="inline" href="#time">回到年表 ${arrow}</a></nav>`;
+    ${relation(d,label)}<a class="inline" href="#histories">回到年表 ${arrow}</a></nav>`;
   function historyView(id,ref){
     const d=D.get(id)||entries[0];
     const body=header('方法史　/　'+fmt(d.num),d.title,d.question)+intro(d)+
@@ -205,13 +205,13 @@ globalThis.evalDesigns=(db,ui,edition,work)=>{
     const body=header('PARALLEL　/　双线对读','同一年，评测在查什么？','按年份对齐两条方法史。留白表示该年未选入材料，不能由时间相邻推断继承关系。')+
       `<form class="pick-two" id="history-choices">${selector('甲',a)}${selector('乙',b)}<button class="primary">对读 ${arrow}</button></form><p id="pick-error" role="alert"></p>
        <div class="year-split">
-       <div class="year-row year-key"><a href="#time">年表</a>${columns(d=>`<a style="${group(d)}" href="#history/${d.id}">${h(d.title)} →</a>`)}</div>
+       <div class="year-row year-key"><a href="#histories">年表</a>${columns(d=>`<a style="${group(d)}" href="#history/${d.id}">${h(d.title)} →</a>`)}</div>
        ${years.map(year=>`<section class="year-row"><h3>${year}</h3>${columns(d=>{
          const list=d.points.filter(p=>p.year===year);
          return list.length?`<div><strong class="mobile-sub" style="${group(d)}">${h(d.title)}</strong>${list.map(p=>point(d,p,false,true)).join('')}</div>`:'<div class="year-empty" aria-hidden="true">·</div>';
        })}</section>`).join('')}</div><div class="pair-conclusion">
        ${columns(d=>`<section style="${group(d)}"><h3>${h(d.title)}　·　编者判断</h3><p>${h(d.view)}</p><a class="inline" href="#design/${d.id}">查看评测设计 ${arrow}</a></section>`)}</div>
-       <nav class="case-actions"><a class="inline" href="#time">年表</a><a class="inline" href="#parallel/${b.id}/${a.id}">交换两条线</a></nav>`;
+       <nav class="case-actions"><a class="inline" href="#histories">年表</a><a class="inline" href="#parallel/${b.id}/${a.id}">交换两条线</a></nav>`;
     return [rail(a,'history'),body,a.title+' × '+b.title];
   }
   const page={id:'design',title:'十二份评测设计',question:'先选一个场景，查证据，做对照，再考虑上线。'};
@@ -233,13 +233,13 @@ globalThis.evalDesigns=(db,ui,edition,work)=>{
   function mount(tab,id,anchor,root){
     if(tab==='practice'){
       mountPractice(root);
-      document.querySelector('[data-nav=design]').setAttribute('aria-current','page');
+      document.querySelector('[data-nav=studio]').setAttribute('aria-current','page');
       root.querySelector('.rail-link[aria-current]')?.removeAttribute('aria-current');
       root.querySelector('.rail-link[href="#practice"]').setAttribute('aria-current','page');
     }
     if(tab==='design'&&D.has(id))mountBlind(D.get(id),anchor,root);
     if(tab==='history'&&anchor)root.querySelector('.turn-note[aria-current]')?.scrollIntoView({block:'center'});
-    if(tab==='time'&&!id){
+    if(tab==='histories'||tab==='time'&&!id){
       const table=root.querySelector('.evidence-matrix');
       for(const b of root.querySelectorAll('[data-era]'))b.onclick=()=>{table.scrollLeft=+b.dataset.era*table.scrollWidth;};
       if(table)table.onkeydown=e=>{
@@ -250,11 +250,11 @@ globalThis.evalDesigns=(db,ui,edition,work)=>{
     }
     if(tab==='time'&&id){
       for(const wrap of root.querySelectorAll('.rail-inner>nav')){
-        wrap.insertAdjacentHTML('afterbegin','<a href="#time" class="rail-link">← 方法史年表</a>');
+        wrap.insertAdjacentHTML('afterbegin','<a href="#time" class="rail-link">← 技术演进年表</a>');
       }
     }
     if(tab==='parallel'||tab==='history'){
-      document.querySelector('[data-nav=time]').setAttribute('aria-current','page');
+      document.querySelector('[data-nav=studio]').setAttribute('aria-current','page');
       const form=root.querySelector('#history-choices');
       if(form)form.onsubmit=e=>{
         e.preventDefault();

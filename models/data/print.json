@@ -4,13 +4,13 @@
   "models/assets/mark.svg": "4a351fc8218dde2dfabb740763ef7f4c1cf4bd2e10350978cd1c4b1644ab0158",
   "models/assets/style.css": "9f6bd266305bec89a8d017553277b84080f3852479cf73c37b53912e13b87855",
   "models/assets/fields.css": "a93e04f57e658b8d257490c4ca116a992d3e89a18c6d7a47192f7300f38b1033",
-  "models/assets/title.woff2": "98e36320879c54f955478520968fad58d687a9a1faee7511face4064903ca82a",
-  "scripts/models/art.py": "3f204ba5f40621a2ba600bd92c21606dde0c17d27ac794671cf21c4dd9c7b104",
-  "scripts/models/fonts.py": "98636f81bc6d49d4af2351c066c0a40c348cadca34141f3d2509a15676fca85a",
-  "scripts/models/posters.py": "f58bac98bf2127efdf65567caf94fdc56d332bf9e27ee2941c0a0a3584425164",
-  "scripts/models/book.py": "5a79b4eea2aedcdd8e19ce268ff8ca49328ffef5915361edfeb5d7274ba4da3c",
-  "output/pdf/model-atlas.pdf": "4ca747a9d05ec15735aa94015253077d9a92af2fcc2f006f675ff34cbb33841a",
-  "models/assets/cover.png": "3f5c3160c4288b25f100fa673e9b415adcdcc1bacb13ba97852f925555acb4d9",
-  "models/downloads/tree.png": "35e8bd5cf47c153d67c04494967e5885cb2dc7e16455487eb767eca4f7a0d8d4",
-  "models/downloads/timeline.png": "6278d10261cac984aba8498ac7138bd11fb4dd96271ccfdaa6e64e92579c90db"
+  "models/assets/title.woff2": "e261cec4743b05bf9dd686af220fd0e008524556e46d35ca54dd4472b145e09a",
+  "scripts/models/art.py": "1e9419d3c69ed272b631843f0f0fbb89eaeef734c60ecfdf1519183888f2589a",
+  "scripts/models/fonts.py": "3566c9f88efac0c9b0a077ec2f027dd30496e3daedc3adb2479c383faa07727a",
+  "scripts/models/posters.py": "4423910e49796aea612d4e5f3cf59fa64b600e6a9366a7aefb354c5b460c98e8",
+  "scripts/models/book.py": "3f5fe56a518f0cb0963771be5252d29b7f83c3189f98b5262f86e94a096d2759",
+  "output/pdf/model-atlas.pdf": "48995e50f52a9a149aef88a7317f89001d2e58f748eddc7c9a2daf7b2d5139f2",
+  "models/assets/cover.png": "683d87bcde195f453c18d733b85833ef04d7048e6740544d821fcd2653b365c1",
+  "models/downloads/tree.png": "c78c8084b65334c43496588bcc696c36e24cb7946033f0d6c7d3667a55c46afd",
+  "models/downloads/timeline.png": "2f1d295bb756ab195e4dd8ee46e33980e87f4616d39b518ca21b116356ee01e4"
 }

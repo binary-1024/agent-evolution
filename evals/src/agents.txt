@@ -194,3 +194,16 @@ policy-closure|audit mcpauth
 ontology|features
 path-coverage|skilltrigger
 countertool|verify
+trec|dpr
+ndcg|ragas
+beir|rag
+imitation-game|eliza
+paradise|rasa
+task-utility|hitl
+preference-label|preferences
+bradley-terry|dpo
+metric-vector|eval
+ale|agentbench
+gym|alfworld
+policy-shift|mdp
+seed-variance|budget

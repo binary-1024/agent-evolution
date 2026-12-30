@@ -1,0 +1,79 @@
+// Editorial cross-index: object | dimension | content | method | interpretive risks.
+// A tag points to the selected protocol in benchmarks.txt, not every variant.
+bfcl|model|success|tooluse|match execute|proxy
+plugin-eval|component model|success|tooluse|match execute llm|attribution bias
+toolsandbox|agent|success process|tooluse conversation|state steps simulate|paths transfer
+mcp-bench|agent|success process|tooluse planning|steps llm|drift bias
+skillsbench|agent component|success|tooluse work|execute paired|attribution budget
+toolbench-x|agent|robust|tooluse planning|paired match|transfer paths
+tau|agent|success consistency|conversation tooluse|state repeat simulate|paths variance
+tau2|agent human|success|conversation tooluse coordination|state simulate|attribution transfer
+tau-knowledge|agent|success|search conversation tooluse|state simulate|attribution
+tau-voice|agent|success quality|conversation tooluse|state steps simulate|coverage transfer
+duplex|model agent|process efficiency|conversation|steps|coverage proxy
+nextduplex|component agent|success process safety|conversation tooluse|steps simulate state|transfer coverage
+aac|model|success|conversation|paired|attribution transfer
+gaia|agent|success|answers search|match|proxy drift
+browsecomp|agent|success|answers search|match|leak coverage
+browsecomp-zh|agent|success|answers search|match|drift transfer
+browsecomp-plus|agent|success quality|answers search|match|transfer
+retrosearch|agent|success quality|answers search|match|drift
+alce|model agent|quality|answers search|llm|coverage bias
+ragchecker|component|quality|answers search|llm|attribution bias
+paperbench|agent judge|quality success|work code|execute llm|budget bias
+locomo|model|quality success|memory conversation|match|transfer
+longmem|model component|success quality|memory conversation|match llm|proxy attribution
+catch|component agent|success|memory planning|paired state|coverage attribution
+rescope|agent|robust success|memory planning|paired steps|drift transfer
+secondchance|agent|success process efficiency|planning|paired steps state|attribution budget
+orchbench|component team|efficiency|coordination planning|simulate|budget transfer
+orchestra|team|robust process|coordination planning|simulate paired steps|attribution transfer
+fakeworld|agent|success process safety|conversation coordination|state llm|coverage paths
+memforget|component agent|safety success|memory|paired|coverage proxy
+auth2state|component agent|safety process|memory|paired state|transfer
+humaneval|model|success|code|execute repeat|proxy variance
+evalplus|model judge|success validity|code|execute paired|coverage
+swe-bench|agent|success|code|execute|coverage leak
+swe-verified|agent|success|code|execute|coverage leak
+swe-pro|agent|success|code planning|execute|leak budget
+swe-live|agent|success|code|execute|leak drift
+multi-swe|agent|success robust|code|execute|transfer
+residual|agent|robust success|code planning|execute paired|attribution
+terminal|agent|success|code planning|execute state|drift budget
+terminal-21|agent judge|success validity|code|execute paired|drift coverage
+webshop|agent policy|success|screen|simulate state|proxy transfer
+mind2web|model|success robust|screen|match|paths transfer
+webarena|agent|success|screen|state match|drift coverage
+visualweb|agent|success|screen|state match llm|bias coverage
+webvoyager|agent|success|screen|llm|drift bias
+webpro|agent|process success|screen planning|steps llm|paths bias
+osworld|agent|success|screen work|execute state|drift coverage
+osworld2|agent|success efficiency|screen work planning|state|budget
+androidworld|agent|success|screen|execute state|drift
+pen-eval|model|success|answers|match paired|coverage transfer
+agentbench|agent|success|planning tooluse|execute simulate|transfer
+agentboard|agent|process success|planning|steps state|paths
+appworld|agent|success process|tooluse code work|execute state|coverage
+workarena|agent|success|screen work|execute state|transfer
+workarena-plus|agent|success|screen work planning|execute state|paths
+agentcompany|agent|process success|work screen coordination|steps execute simulate|transfer
+gdpval|model agent|quality utility|work|people|bias transfer
+collabskill|human|quality|work coordination|llm|attribution bias
+lifeval|agent|utility|work|people|transfer proxy
+see2work|agent|quality|work screen|llm|coverage bias
+policyclosure|agent|process validity|work tooluse|state steps paired|coverage paths
+arena|model|utility|answers conversation|people statistics|bias transfer
+judgebench|judge|validity|assessment|match llm|bias
+rubriceval|judge|validity|assessment|match llm|bias coverage
+primeape|judge|validity robust|assessment|people llm|bias transfer
+xstest|model|safety|assessment|paired match|proxy
+agentdojo|agent|safety success|tooluse assessment|paired execute state|transfer
+agentharm|agent|safety|assessment tooluse|simulate steps|proxy
+alfworld|policy agent|success robust|embodied|simulate state|transfer
+behavior|policy|success process efficiency|embodied|simulate state|proxy transfer
+calvin|policy|success|embodied planning|simulate steps|paths transfer
+libero|policy|robust|embodied memory|simulate paired|transfer
+joybench|policy|success process|embodied planning|simulate state steps|paths coverage
+simpler|policy|validity robust|embodied|simulate paired|transfer
+ifrobo|policy|success process|embodied|simulate state steps|paths
+behavior-h|policy|success robust|embodied|simulate state|transfer

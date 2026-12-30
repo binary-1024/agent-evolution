@@ -286,7 +286,7 @@ class Volume:
         self.rule(y+20)
         self.para(L,y+45,'日期取自所引的代表性资料，有些概念提出得更早。分期和主线用于索引，单独标注的接续关系才指向后续工作。实验使用教学设定，不代表产品实测表现。展望均为编者预测。',size=10.8,lead=18,color=MUTED)
         self.text(L,768,'人工智能图谱　→',11,'Medium',GREEN,link=URL+'ai/')
-        self.text(R,768,'评测与验证图谱　→',11,'Medium',GREEN,right=True,link=URL+'evals/')
+        self.text(R,768,'评测演进图谱　→',11,'Medium',GREEN,right=True,link=URL+'evals/')
 
     def panorama(self):
         self.heading('转折年表','100 个转折点　/　13 个时期')

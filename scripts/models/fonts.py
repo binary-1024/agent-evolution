@@ -50,6 +50,10 @@ def web():
         headings += ''.join(f['section'] + ''.join(p['label'] for p in f['points']) for f in DATA['fields'])
         headings += ''.join(p['role'] for c in DATA['crossings'] for p in c['parts'])
     if EVALUATION:
+        headings += ''.join(m['title']+m['question']+''.join(p['label'] for p in m['points']) for m in DATA['methods'])
+        headings += ''.join(p['question'] for p in DATA['intersections'])
+        headings += ''.join(l['title']+l['question']+''.join(t['title'] for t in l['terms']) for l in DATA['lenses'])
+        headings += ''.join(g['title'] for g in DATA['sections']+DATA['overview'])
         headings += ''.join(d['title'] + d['question'] + d['section'] + ''.join(p['label'] for p in d['points']) for d in DATA['designs'])
         headings += ''.join(i['title'] + i['question'] + ''.join(t['name'] for t in i['items']) for i in DATA['cases'])
         headings += ''.join(i['name'] + i['category'] for i in DATA['benchmarks'])

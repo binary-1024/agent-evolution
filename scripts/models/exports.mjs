@@ -4,8 +4,8 @@ const modelIntro='本册从人工智能的数学前史读到感知、推理、�
 function edition(db){
   const evaluation=db.edition==='evals';
   const homepage=evaluation?agents+'evals/':models;
-  const title=evaluation?'Agent 评测与验证图谱':'人工智能演进图谱';
-  const intro=evaluation?'验证关心一次运行是否符合约定，用途确认关心约定能否反映人的需要，系统评估还要看许多任务和环境中的表现。案例、契约与实验数据专为教学编写，通过比例不能解释成产品性能。':modelIntro;
+  const title=evaluation?'Agent 评测演进图谱':'人工智能演进图谱';
+  const intro=evaluation?'沿评测技术史追踪对象、维度、内容、方法和难点。验证关心一次运行是否符合约定，用途确认关心约定能否反映人的需要，系统评估还要看许多任务和环境中的表现。案例、契约与实验数据专为教学编写，通过比例不能解释成产品性能。':modelIntro;
   return {evaluation,homepage,url:key=>homepage+'#'+key,title,intro};
 }
 const dates='年份采用代表论文、版本或发布的公开时间。通用知识和持续演进的实践标为“跨期”。不同版本可能更早或更晚，年份不主张发明优先权。产品细节以发布方在特定配置下的披露为限。';
@@ -32,17 +32,61 @@ export function markdown(db){
   const index=(arr,type)=>add(arr.map(o=>li(o.title,'#'+type+'-'+o.id)).join('　·　'));
   add('# '+bookTitle);
   add(`${evaluation?'Eval':'AI'} Atlas　/　${db.asOf}　·　${db.domains.length} 卷　·　${db.chapters.length} 章　·　${db.nodes.length} 个概念　·　${db.sources.length} 份资料`);
-  if(evaluation)add([li('交互图谱',homepage),li('第一次做 Agent 评测','#tour-start'),li('十二题判读练习','#practice'),li('场景方法史','#designs'),li('发布审查','#release'),li('案例判读','#cases'),li('本地评测工作台',url('work')),li('Agent 演进树',agents),li('人工智能演进图谱',models)].join('　·　'));
+  if(evaluation)add([li('交互图谱',homepage),li('演进简史','#overview'),li('评测技术史','#methods'),li('五个视角','#lenses'),li('演进年表',url('time')),li('技术树','#contents'),li('基准索引','#bench'),li('实践附录','#designs'),li('Agent 演进树',agents),li('人工智能演进图谱',models)].join('　·　'));
   else add(li('交互图谱',homepage)+'　·　'+li('第一次读人工智能','#tour-first-ai')+'　·　'+li('从一个模型到蜂群','#tour-swarm-guide')+'　·　'+li('配套 Agent 演进树',agents));
   add(intro);add(dates);add(forecast);
   title(2,'contents','全书目录');
+  if(evaluation)add([li('评测技术简史','#overview'),li('24 条技术史','#methods'),li('五个视角','#lenses'),li('交叉查找技术和基准',url('catalog'))].join('　·　'));
   if(!evaluation)add([li('领域史','#fields'),li('交汇案例','#crossings'),li('把红杯递给我','#cross-cup')].join('　·　'));
   db.domains.forEach(d=>{
     add('**'+li(fmt(d.num)+'　'+d.title,'#volume-'+d.id)+'**　'+md(d.question));
     add(db.chapters.filter(c=>c.domain===d.id).map(c=>li(fmt(c.num)+' '+c.title,'#chapter-'+c.id)).join('　·　'));
   });
   add(['time 年代演进','tour 问题路线','compare 概念对照','lab 动手实验',...(evaluation?['designs 评测设计','release 发布审查','cases 案例判读','bench 基准选读']:['fields 领域史','crossings 交汇案例','lineage 模型谱系']),'map 概念关系','sources 资料索引'].map(s=>s.split(' ')).map(([id,text])=>li(text,'#'+id)).join('　·　'));
-  if(!evaluation){
+  const facets=o=>db.lenses.map(l=>md(l.title)+'　'+o.facets[l.id].map(k=>li(l.terms.find(t=>t.id===k).title,'#term-'+k)).join('、')).join('　/　');
+  if(evaluation){
+    title(2,'overview','评测技术简史 · 从一个答案到一整套系统');
+    add('以下分期按代表文献组织，早期的统计、检索和程序验证提供了方法来源。多类证据至今并用。');
+    for(const v of db.overview){
+      title(3,v.id,v.period+'　'+v.title+' · '+v.object);
+      add(md(v.core));add('**观察什么**　'+md(v.evidence));add('**仍有何难**　'+md(v.limit));
+      add(v.points.map(({method,ref})=>li(S[ref].year+' '+db.methods.find(m=>m.id===method).points.find(p=>p.ref===ref).label,'#method-'+method)).join('　·　'));
+    }
+    title(2,'methods','评测技术演进');
+    for(const g of db.sections){
+      add('**'+g.title+'**　'+md(g.summary));
+      index(db.methods.filter(m=>m.section===g.id),'method');
+    }
+    for(const m of db.methods){
+      title(3,'method-'+m.id,fmt(m.num)+'　'+m.title+' · '+m.shift);
+      add(md(m.en)+'　·　'+li('在线对读',url('duet/'+m.id+'/'+m.peer)));analysis(m);
+      add(row(['年份','转折','哪些条件改变了','概念','资料']),row(['---','---','---','---','---']),
+        ...m.points.map(p=>row([p.year,li(p.label,url('evolution/'+m.id+'/'+p.ref)),md(p.note),linkNode(p.node),li(fmt(S[p.ref].num,3),'#ref-'+p.ref)])));
+      add(facets(m));
+      add('**相关概念**　'+m.nodes.map(linkNode).join(' · '));
+      add('**相关基准**　'+m.bench.map(id=>li(db.benchmarks.find(b=>b.id===id).name,'#bench-'+id)).join(' · '));
+      add(li('返回技术演进','#methods')+'　·　'+li('返回总目录','#contents'));
+    }
+    title(2,'lenses','评测的五个视角');index(db.lenses,'lens');
+    add(li('查看视角交叉表',url('matrix/dimension/method')));
+    for(const v of db.intersections){
+      const line=k=>db.lenses.find(l=>l.id===k).title;
+      add('**'+li(line(v.row)+' × '+line(v.column),url('matrix/'+v.row+'/'+v.column))+'　'+md(v.question)+'**');
+      add(md(v.example)+'　'+li('相关技术史','#method-'+v.method)+'　·　'+li('查看交集',url('catalog/'+v.x+'.'+v.y)));
+    }
+    for(const l of db.lenses){
+      title(3,'lens-'+l.id,l.title+' · '+l.question);
+      add(md(l.core));add('> **τ-bench**　'+md(l.example));add(md(l.limit));index(l.terms,'term');
+      for(const t of l.terms){
+        title(4,'term-'+t.id,t.title);add(md(t.core));add(md(t.limit));add(t.nodes.map(linkNode).join(' · '));
+        for(const [arr,kind] of [[db.methods,'method'],[db.benchmarks,'bench']]){
+          const list=arr.filter(o=>o.facets[l.id].includes(t.id));
+          if(list.length)add((kind==='method'?'**技术史**　':'**基准**　')+list.map(o=>li(o.title||o.name,'#'+kind+'-'+o.id)).join(' · '));
+        }
+        add(li('交叉查找',url('catalog/'+t.id))+'　·　'+li('返回五个视角','#lenses'));
+      }
+    }
+  }else{
     title(2,'fields','领域史');index(db.fields,'field');
     for(const f of db.fields){
       title(3,'field-'+f.id,fmt(f.num)+'　'+f.title+' · '+f.en);
@@ -80,7 +124,8 @@ export function markdown(db){
           add('**'+md(n.question)+'**');add(md(n.core));add('> **例子**　'+md(n.example));
           add('**边界**　'+md(n.limit));refs(n);
           add('**关联**　'+adjacency[k].map(e=>linkNode(e.to)).join(' · '));
-          const resources=[...(db.fields||[]).filter(f=>f.nodes.includes(k)).map(f=>li('领域史 · '+f.title,'#field-'+f.id)),
+          const resources=[...(db.methods||[]).filter(m=>m.nodes.includes(k)).map(m=>li('技术史 · '+m.title,'#method-'+m.id)),
+            ...(db.fields||[]).filter(f=>f.nodes.includes(k)).map(f=>li('领域史 · '+f.title,'#field-'+f.id)),
             ...(db.crossings||[]).filter(c=>c.focus===k||c.parts.some(p=>p.node===k)).map(c=>li('交汇 · '+c.title,'#cross-'+c.id)),
             ...db.tours.filter(t=>t.steps.some(s=>s.node===k)).map(t=>li(t.title,'#tour-'+t.id)),
             ...db.comparisons.filter(x=>x.rows.some(r=>r.nodes.includes(k))).map(x=>li(x.title,'#compare-'+x.id)),
@@ -213,7 +258,7 @@ export function markdown(db){
       for(const b of db.benchmarks.filter(v=>v.category===category)){
         title(4,'bench-'+b.id,b.name);
         add([b.year||'持续维护',...b.kinds,linkNode(b.node),li('资料 '+fmt(S[b.ref].num,3),'#ref-'+b.ref)].join('　·　'));
-        add('**测什么**　'+md(b.unit));add('**凭什么判**　'+md(b.oracle));add('**留有盲点**　'+md(b.limit));
+        add(facets(b));add('**测什么**　'+md(b.unit));add('**凭什么判**　'+md(b.oracle));add('**留有盲点**　'+md(b.limit));
       }
     }
   }else{
@@ -246,7 +291,7 @@ export function markdown(db){
 export function opml(db,mode='tree'){
   const {N,C,S,G,D,escape,fmt,yearRange}=globalThis.modelViews(db);
   const {evaluation,homepage,url,title:bookTitle,intro}=edition(db);
-  const labels={tree:'技术树',timeline:'年代树',fields:'领域树',designs:'场景方法树'};
+  const labels={tree:'技术树',timeline:'年代树',fields:'领域树',methods:'技术演进与五个视角',designs:'场景方法树'};
   const title=bookTitle+' · '+labels[mode];
   const source=o=>o.refs.map(id=>{
     const s=S[id];
@@ -310,12 +355,36 @@ export function opml(db,mode='tree'){
       ]);
     }));
   });
+  const methodTree=()=>{
+    const facetText=o=>db.lenses.map(l=>l.title+'　'+o.facets[l.id].map(k=>l.terms.find(t=>t.id===k).title).join('、')).join('\n');
+    return [
+      outline('评测技术简史','overview',url('overview'),intro,db.overview.map(v=>
+        outline(v.period+'　'+v.title,v.id,url('overview/'+v.id),[v.object,v.core,v.evidence,v.limit,source({refs:v.points.map(p=>p.ref)})].join('\n\n')))),
+      ...db.sections.map(g=>outline(g.title,'section-'+g.id,url('evolution'),g.summary,db.methods.filter(m=>m.section===g.id).map(m=>{
+        const events=m.points.map(p=>outline(p.year+'　'+p.label,'event-'+m.id+'-'+p.ref,url('evolution/'+m.id+'/'+p.ref),
+          [p.note,N[p.node].name,url('node/'+p.node),source({refs:[p.ref]})].join('\n\n')));
+        const articles=m.nodes.map(k=>({...leaf(N[k]),id:'essay-'+m.id+'-'+k}));
+        return outline(fmt(m.num)+'　'+m.title,'method-'+m.id,url('evolution/'+m.id),[m.en,m.shift,note(m),facetText(m)].join('\n\n'),[
+          outline('逐年转折','years-'+m.id,url('evolution/'+m.id),m.question,events),
+          outline('概念短文','articles-'+m.id,url('evolution/'+m.id),m.shift,articles)
+        ]);
+      }))),
+      outline('五个视角','lenses',url('lens'),intro,db.lenses.map(l=>outline(l.title,'lens-'+l.id,url('lens/'+l.id),
+        [l.question,l.core,l.example,l.limit].join('\n\n'),l.terms.map(t=>outline(t.title,'term-'+t.id,url('lens/'+l.id+'/'+t.id),
+          [t.core,t.limit,...t.nodes.map(k=>N[k].name+'　'+url('node/'+k)),url('catalog/'+t.id)].join('\n\n')))))),
+      outline('视角交叉表','intersections',url('matrix/dimension/method'),'两项标签同时出现的技术史与基准。',db.intersections.map(v=>
+        outline(v.question,'matrix-'+v.row+'-'+v.column,url('matrix/'+v.row+'/'+v.column),
+          [v.example,url('evolution/'+v.method),url('catalog/'+v.x+'.'+v.y)].join('\n\n')))),
+      outline('基准索引','benchmarks',url('bench'),'按五个视角归类，难点为解读时要核查的局限。',db.benchmarks.map(b=>
+        outline(b.name,'bench-'+b.id,url('bench/'+b.id),[b.unit,b.oracle,b.limit,facetText(b),source({refs:[b.ref]})].join('\n\n'))))
+    ];
+  };
   function xml(item,level){
     const pad='  '.repeat(level);
     const open=pad+`<outline text="${attr(item.text)}" id="${item.id}" type="link" url="${attr(item.href)}" _note="${attr(item.notes)}"`;
     return item.children.length?open+'>\n'+item.children.map(c=>xml(c,level+1)).join('\n')+'\n'+pad+'</outline>':open+'/>';
   }
-  const root=outline(title,evaluation?'eval-atlas':'ai-atlas',homepage,[db.asOf,intro,dates,forecast].join('\n\n'),{tree,timeline:time,fields:fieldTree,designs:designTree}[mode]());
+  const root=outline(title,evaluation?'eval-atlas':'ai-atlas',homepage,[db.asOf,intro,dates,forecast].join('\n\n'),{tree,timeline:time,fields:fieldTree,designs:designTree,methods:methodTree}[mode]());
   return `<?xml version="1.0" encoding="UTF-8"?>
 <opml version="2.0">
   <head><title>${title}</title><dateModified>${new Date(db.asOf+'T00:00:00Z').toUTCString()}</dateModified></head>

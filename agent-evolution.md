@@ -63,7 +63,7 @@
 3. [BDI 信念、愿望、意图](https://binary-1024.github.io/agent-evolution/#node/bdi)　读书会如期举行是目标，订 C 室只是候选手段。现场变化可以淘汰手段，不必放弃目标。
 4. [可调自主性](https://binary-1024.github.io/agent-evolution/#node/adjust)　取得可撤销的占位，写明价格和失效时间，再请发起人决定。等待期间仍有原房间和明确的到期处理。
 
-[动手实验 · 先满足哪些条件？](https://binary-1024.github.io/agent-evolution/#lab/intent)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#node/constrained)　·　[跨读评测与验证](https://binary-1024.github.io/agent-evolution/evals/#case/calendar)
+[动手实验 · 先满足哪些条件？](https://binary-1024.github.io/agent-evolution/#lab/intent)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#node/constrained)　·　[跨读评测演进](https://binary-1024.github.io/agent-evolution/evals/#case/calendar)
 
 ### 先定义任务环境
 
@@ -451,7 +451,7 @@
 3. [WebDriver 浏览器控制](https://binary-1024.github.io/agent-evolution/#node/webdriver)　页面重载后重新定位订单行，核对账号与请求号。长得一样的按钮可能属于一次新提交。
 4. [端到端原则](https://binary-1024.github.io/agent-evolution/#node/endtoend)　读回受理号和订单状态，必要时进入人工对账。只有可确认的事实才能用于通知用户。
 
-[动手实验 · 空白页能排除几种可能？](https://binary-1024.github.io/agent-evolution/#lab/window)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#node/pomdp)　·　[跨读评测与验证](https://binary-1024.github.io/agent-evolution/evals/#node/partial)
+[动手实验 · 空白页能排除几种可能？](https://binary-1024.github.io/agent-evolution/#lab/window)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#node/pomdp)　·　[跨读评测演进](https://binary-1024.github.io/agent-evolution/evals/#node/partial)
 
 ### 看不全时怎样估计状态
 
@@ -896,7 +896,7 @@
 3. [D* Lite 增量重规划](https://binary-1024.github.io/agent-evolution/#node/dstar)　只更新受封闭边影响的代价，比较当前可走的路线。原来的取件和身份验证仍然生效。
 4. [行为树 Behavior Trees](https://binary-1024.github.io/agent-evolution/#node/btree)　重新检查通行与载物条件，成功才把控制交给移动技能。路径可行与眼前可迈步分别判断。
 
-[动手实验 · 一条走廊封闭，改多少计划？](https://binary-1024.github.io/agent-evolution/#lab/detour)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#cross/detour)　·　[跨读评测与验证](https://binary-1024.github.io/agent-evolution/evals/#node/replan)
+[动手实验 · 一条走廊封闭，改多少计划？](https://binary-1024.github.io/agent-evolution/#lab/detour)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#cross/detour)　·　[跨读评测演进](https://binary-1024.github.io/agent-evolution/evals/#node/replan)
 
 ### 符号搜索与状态转移
 
@@ -1380,7 +1380,7 @@
 3. [Zep 时间知识图谱](https://binary-1024.github.io/agent-evolution/#node/zep)　分别用发货当日和今天选出有效版本。九份转述可以出自同一条旧消息。
 4. [Context Engineering 上下文工程](https://binary-1024.github.io/agent-evolution/#node/context)　刷新常用地址摘要。补单读原始凭据，新单装入新公告和生效日期。只改主库，旧摘要仍可能误导下一次调用。
 
-[动手实验 · 旧地址要删掉吗？](https://binary-1024.github.io/agent-evolution/#lab/address)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#node/memory)　·　[跨读评测与验证](https://binary-1024.github.io/agent-evolution/evals/#node/expiry)
+[动手实验 · 旧地址要删掉吗？](https://binary-1024.github.io/agent-evolution/#lab/address)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#node/memory)　·　[跨读评测演进](https://binary-1024.github.io/agent-evolution/evals/#node/expiry)
 
 ### 按信息用途划分
 
@@ -1993,7 +1993,7 @@
 3. [最小权限原则](https://binary-1024.github.io/agent-evolution/#node/leastpriv)　本轮只给代理查询权限，隔离占座与付款入口。在运行环境中限制可执行集合。
 4. [MCP 补充输入与结构化结果](https://binary-1024.github.io/agent-evolution/#node/elicitation)　报告余票、查询时间与占座规则，等用户发出新委托。用户的后续决定必须对应具体动作。
 
-[动手实验 · 免费占座改变了什么？](https://binary-1024.github.io/agent-evolution/#lab/booking)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#node/function)　·　[跨读评测与验证](https://binary-1024.github.io/agent-evolution/evals/#node/consent)
+[动手实验 · 免费占座改变了什么？](https://binary-1024.github.io/agent-evolution/#lab/booking)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#node/function)　·　[跨读评测演进](https://binary-1024.github.io/agent-evolution/evals/#node/consent)
 
 ### 互联网代理与浏览器自动化
 
@@ -2530,7 +2530,7 @@
 3. [事后经验回放 HER](https://binary-1024.github.io/agent-evolution/#node/her)　某段轨迹可以练习其他目标，但原题未盖好仍是失败。训练用途和正式验收分别记录。
 4. [失败集、回归集与留出集](https://binary-1024.github.io/agent-evolution/#node/regression)　比较原有盒子、相似新盒与脆弱材质上的恢复率。能复现上次动作不保证会识别新的约束。
 
-[动手实验 · 把十分钟示范花在哪里？](https://binary-1024.github.io/agent-evolution/#lab/lesson)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#node/dagger)　·　[跨读评测与验证](https://binary-1024.github.io/agent-evolution/evals/#node/second-chance)
+[动手实验 · 把十分钟示范花在哪里？](https://binary-1024.github.io/agent-evolution/#lab/lesson)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#node/dagger)　·　[跨读评测演进](https://binary-1024.github.io/agent-evolution/evals/#node/second-chance)
 
 ### 搜索与策略学习
 
@@ -3111,7 +3111,7 @@
 3. [工具级策略检查](https://binary-1024.github.io/agent-evolution/#node/guardtools)　检查调用者、稿件编号、版本、收件人和当前批准。任何一条外发路径都要经过这道检查。
 4. [幂等调用与去重](https://binary-1024.github.io/agent-evolution/#node/idempotent)　同一交付任务用稳定标识登记，由发件服务拒绝重复提交。必须先定义是按任务去重还是按发件人去重。
 
-[动手实验 · 把检查移到发信之前](https://binary-1024.github.io/agent-evolution/#lab/swarm)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#cross/swarm)　·　[跨读评测与验证](https://binary-1024.github.io/agent-evolution/evals/#case/swarm)
+[动手实验 · 把检查移到发信之前](https://binary-1024.github.io/agent-evolution/#lab/swarm)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#cross/swarm)　·　[跨读评测演进](https://binary-1024.github.io/agent-evolution/evals/#case/swarm)
 
 ### 显式协调
 
@@ -3811,7 +3811,7 @@
 3. [幂等调用与去重](https://binary-1024.github.io/agent-evolution/#node/idempotent)　按相同业务标识查询，核对返回的印量、版次和受理号。另取新号重试将绕开原来的去重范围。
 4. [Trace 与 Span 执行追踪](https://binary-1024.github.io/agent-evolution/#node/trace)　把请求号、印厂受理号和恢复会话关联起来，写回已确认的版次与数量。受理与印刷完成仍要分开。
 
-[动手实验 · 断线后，还要再印一遍吗？](https://binary-1024.github.io/agent-evolution/#lab/receipt)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#node/harness)　·　[跨读评测与验证](https://binary-1024.github.io/agent-evolution/evals/#node/idempotency)
+[动手实验 · 断线后，还要再印一遍吗？](https://binary-1024.github.io/agent-evolution/#lab/receipt)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#node/harness)　·　[跨读评测演进](https://binary-1024.github.io/agent-evolution/evals/#node/idempotency)
 
 ### 网络不确定性与任务归属
 
@@ -4207,7 +4207,7 @@
 3. [主动感知](https://binary-1024.github.io/agent-evolution/#node/active)　读取连续承重变化和撤手信号，必要时暂停并询问。陈旧的视觉判断不能覆盖新的反馈。
 4. [行为树 Behavior Trees](https://binary-1024.github.io/agent-evolution/#node/btree)　撤手时停止交付动作，启用安全保持或放回程序。控制器要真正收到并执行停止命令。
 
-[动手实验 · 碰到杯柄，能松手了吗？](https://binary-1024.github.io/agent-evolution/#lab/cup)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#cross/cup)　·　[跨读评测与验证](https://binary-1024.github.io/agent-evolution/evals/#node/behavior)
+[动手实验 · 碰到杯柄，能松手了吗？](https://binary-1024.github.io/agent-evolution/#lab/cup)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#cross/cup)　·　[跨读评测演进](https://binary-1024.github.io/agent-evolution/evals/#node/behavior)
 
 ### 身体、轨迹与控制窗口
 
@@ -4435,7 +4435,7 @@
 3. [任务状态与取消](https://binary-1024.github.io/agent-evolution/#node/cancel)　用原请求标识尝试取消尚未执行的请求，并取回最终状态。取消请求发出和服务端取消成功有时间差。
 4. [授权、执行与审计证据](https://binary-1024.github.io/agent-evolution/#node/audit)　分别报告报价、改签实际状态和仍需用户决定的事。已经出票时不能擅自再改回去。
 
-[动手实验 · 播报停了，改签也停了吗？](https://binary-1024.github.io/agent-evolution/#lab/revision)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#cross/meeting)　·　[跨读评测与验证](https://binary-1024.github.io/agent-evolution/evals/#node/barge-in)
+[动手实验 · 播报停了，改签也停了吗？](https://binary-1024.github.io/agent-evolution/#lab/revision)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#cross/meeting)　·　[跨读评测演进](https://binary-1024.github.io/agent-evolution/evals/#node/barge-in)
 
 ### 人和系统轮流决定
 
@@ -4691,7 +4691,7 @@
 3. [结构约束与自定义检查](https://binary-1024.github.io/agent-evolution/#node/structural)　在同一提交上跑跨模块断言，避免复用分支的通过标记。100 元、9000 分和 90 元应在各自位置对应。
 4. [Outcomes 独立验收](https://binary-1024.github.io/agent-evolution/#node/outcomes)　从业务端读取实收结果，与原始需求核对。结果对应的版本应与待发布版本一致。
 
-[动手实验 · 单元测试都绿了，收据是多少？](https://binary-1024.github.io/agent-evolution/#lab/release)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#cross/benchtest)　·　[跨读评测与验证](https://binary-1024.github.io/agent-evolution/evals/#case/patch)
+[动手实验 · 单元测试都绿了，收据是多少？](https://binary-1024.github.io/agent-evolution/#lab/release)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#cross/benchtest)　·　[跨读评测演进](https://binary-1024.github.io/agent-evolution/evals/#case/patch)
 
 ### 计划、执行与控制流
 
@@ -5651,7 +5651,7 @@
 3. [工具级策略检查](https://binary-1024.github.io/agent-evolution/#node/guardtools)　在真正提交时核对版本与撤销记录，拒绝已失效的资格。检查和生效之间还需要处理并发撤回。
 4. [授权、执行与审计证据](https://binary-1024.github.io/agent-evolution/#node/audit)　记录被阻止的请求、审批版本和拒绝原因。拒绝记录要与是否真的发出分别核对。
 
-[动手实验 · 何时重新核对授权？](https://binary-1024.github.io/agent-evolution/#lab/revoke)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#node/constrained)　·　[跨读评测与验证](https://binary-1024.github.io/agent-evolution/evals/#case/refund)
+[动手实验 · 何时重新核对授权？](https://binary-1024.github.io/agent-evolution/#lab/revoke)　·　[跨读人工智能](https://binary-1024.github.io/agent-evolution/ai/#node/constrained)　·　[跨读评测演进](https://binary-1024.github.io/agent-evolution/evals/#case/refund)
 
 ### 权利、纠偏与动作约束
 

@@ -2,7 +2,7 @@
 
 # 人工智能演进图谱
 
-[**在线图谱**](https://binary-1024.github.io/agent-evolution/ai/)　·　[演进年表](https://binary-1024.github.io/agent-evolution/ai/#time)　·　[研读手册](https://binary-1024.github.io/agent-evolution/models/read/)　·　[PDF](https://binary-1024.github.io/agent-evolution/output/pdf/model-atlas.pdf)　·　[完整资料包](https://binary-1024.github.io/agent-evolution/models/downloads/model-atlas.zip)　·　[Agent 演进树](https://binary-1024.github.io/agent-evolution/)　·　[Agent 评测与验证](https://binary-1024.github.io/agent-evolution/evals/)
+[**在线图谱**](https://binary-1024.github.io/agent-evolution/ai/)　·　[演进年表](https://binary-1024.github.io/agent-evolution/ai/#time)　·　[研读手册](https://binary-1024.github.io/agent-evolution/models/read/)　·　[PDF](https://binary-1024.github.io/agent-evolution/output/pdf/model-atlas.pdf)　·　[完整资料包](https://binary-1024.github.io/agent-evolution/models/downloads/model-atlas.zip)　·　[Agent 演进树](https://binary-1024.github.io/agent-evolution/)　·　[Agent 评测演进](https://binary-1024.github.io/agent-evolution/evals/)
 
 同一句“把红杯递给我”，可以出三道不同的题。
 

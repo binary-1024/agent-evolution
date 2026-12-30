@@ -1,9 +1,9 @@
 import {catalogue, dateRange, seq, eraNames, hashes, familyPath, simplify, readerTarget, sectionURL} from './model.js?v=agent2';
 import {modelLinks} from './model-links.js?v=ai1';
-import './eval-links.js?v=eval3';
+import './eval-links.js?v=eval4';
 const evalLinks=globalThis.evalLinks.agents;
 import {canopy} from './canopy.js?v=agent2';
-import {journeys} from './journeys.js?v=eval3';
+import {journeys} from './journeys.js?v=eval4';
 import {labs} from './experiments.js?v=agent2';
 
 const $=(selector,scope=document)=>scope.querySelector(selector);

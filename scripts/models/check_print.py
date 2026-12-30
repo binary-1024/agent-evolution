@@ -34,13 +34,13 @@ def inspect():
         def includes(*values):
             for v in values:
                 assert normalized(v) in extract,(i,v)
-        if spec.kind in ['volume','chapter','eras','tours','comparisons','lineages','fields','crossings','design'] or (spec.kind=='essays' and not spec.index):
+        if spec.kind in ['volume','chapter','eras','tours','comparisons','lineages','fields','crossings','design','method'] or (spec.kind=='essays' and not spec.index):
             includes(*(spec.item[f] for f in ['title','core','example','now','view','forecast','question']))
-        if spec.kind=='field_matrix':
-            includes(*(f['title'] for f in db['fields']))
+        if spec.kind in ['field_matrix','method_matrix']:
+            includes(*(f['title'] for f in spec.chunk))
             periods=[e for e in db['eras'] if e['from']]
-            cells=sum(any(e['from']<=p['year']<=e['to'] for p in f['points']) for f in db['fields'] for e in periods)
-            assert len(page.get_links())>=len(db['fields'])+len(periods)+cells
+            cells=sum(any(e['from']<=p['year']<=e['to'] for p in f['points']) for f in spec.chunk for e in periods)
+            assert len(page.get_links())>=len(spec.chunk)+len(periods)+cells
         if spec.kind=='field_timeline':
             for m in spec.item['points']:
                 includes(m['year'],m['label'],m['note'],str(LOC[key(N[m['node']])]))
@@ -71,6 +71,41 @@ def inspect():
                     includes(p['name'],p['note'],p['year'])
                     assert LOC['pub-'+p['ref']]==i
                     total['milestones']+=1
+        if spec.kind=='overview':
+            for v in spec.chunk:
+                includes(*(v[k] for k in ('title','object','period','core','evidence','limit')))
+                assert LOC[v['id']]==i
+                total['stages']+=1
+        if spec.kind=='method':
+            m=spec.item
+            includes(m['shift'],m['en'],*(t['title'] for l in db['lenses'] for t in l['terms'] if t['id'] in m['facets'][l['id']]))
+            includes(*(b['name'] for b in db['benchmarks'] if b['id'] in m['bench']))
+            assert LOC['method-'+m['id']]==i
+            total['methods']+=1
+        if spec.kind=='method_timeline':
+            for v in spec.item['points']:
+                includes(v['label'],v['note'],v['year'],N[v['node']]['name'],str(LOC[key(N[v['node']])]))
+                total['method_turns']+=1
+        if spec.kind=='lenses':
+            for l in spec.chunk:
+                includes(l['title'],l['question'],l['example'],*(v['title'] for v in l['terms']))
+        if spec.kind=='lens':
+            includes(spec.item['question'],spec.item['core'],spec.item['limit'])
+            for v in spec.chunk:
+                assert LOC['term-'+v['id']]==i
+                includes(v['title'],v['core'],v['limit'],*(N[k]['name'] for k in v['nodes']))
+                total['terms']+=1
+        if spec.kind=='lens_matrix':
+            v=spec.item
+            includes(v['question'],v['example'])
+            row,col=(next(l for l in db['lenses'] if l['id']==v[k]) for k in ['row','column'])
+            includes(row['title'],col['title'],*(t['title'] for t in row['terms']+col['terms']))
+            links=set(a.get('uri') for a in page.get_links())
+            for x in row['terms']:
+                for y in col['terms']:
+                    ok=any(x['id'] in t['facets'][row['id']] and y['id'] in t['facets'][col['id']] for t in db['methods']+db['benchmarks'])
+                    assert ok==(URL+'#catalog/'+x['id']+'.'+y['id'] in links),(x['id'],y['id'])
+            total['lens_matrices']+=1
         if spec.kind=='design_matrix':
             includes(*(d['title'] for d in db['designs']))
             periods=[e for e in db['eras'] if e['from']]
@@ -118,6 +153,7 @@ def inspect():
         if spec.kind=='benchmarks':
             for entry in spec.chunk:
                 includes(*(entry[k] for k in ('name','unit','oracle','limit')))
+                includes(*(t['title'] for l in db['lenses'] for t in l['terms'] if t['id'] in entry['facets'][l['id']]))
                 assert LOC['bench-'+entry['id']]==i
                 total['benchmarks']+=1
         if spec.kind=='sources':
@@ -137,6 +173,19 @@ def inspect():
                 total['internal']+=1
     assert total['concepts']==len(N)
     if EVALUATION:
+        assert LOC['overview']<LOC['methods']<LOC['lenses']<LOC[key(next(iter(N.values())))]<LOC['designs']<LOC['practice']
+        assert total['stages']==len(db['overview'])
+        assert total['lens_matrices']==len(db['intersections'])==10
+        assert total['methods']==len(db['methods'])
+        assert total['method_turns']==sum(len(m['points']) for m in db['methods'])
+        assert total['terms']==sum(len(l['terms']) for l in db['lenses'])
+        assert {URL+'#time',URL+'#histories',URL+'#lens',URL+'#overview'}<=used
+        for m in db['methods']:
+            assert all(URL+'#evolution/'+m['id']+'/'+p['ref'] in used for p in m['points'])
+            assert URL+'#duet/'+m['id']+'/'+m['peer'] in used
+        for l in db['lenses']:
+            for t in l['terms']:
+                assert URL+'#lens/'+l['id']+'/'+t['id'] in used and URL+'#catalog/'+t['id'] in used
         assert total['practice']==len(db['practice'])
         assert URL+'#practice' in used
         assert total['designs']==len(db['designs'])
@@ -161,12 +210,15 @@ def inspect():
     assert not ({s['url'] for s in S.values()}-used)
     assert not ({URL+'#lab/'+o['id'] for o in db['labs']}-used)
     print(f"Print · {len(document)} pages · {len(document.get_toc())} bookmarks · {len(S)} source URLs ·", dict(total))
-    for file in ('downloads/tree.png','downloads/timeline.png','assets/cover.png'):
+    figures=['downloads/tree.png','downloads/timeline.png','assets/cover.png']
+    if EVALUATION:figures.append('downloads/methods.png')
+    for file in figures:
         with Image.open(MODELS/file) as pic:
             if 'cover' in file: assert pic.size==(1200,630)
             else:
                 assert pic.width>=4000 and pic.height>=10000
-                assert str(len(N)) in pic.info['Description'] and db['asOf'] in pic.info['Description']
+                expected=sum(len(m['points']) for m in db['methods']) if 'methods' in file else len(N)
+                assert str(expected) in pic.info['Description'] and db['asOf'] in pic.info['Description']
             pic.verify()
             print('PNG ·',file,pic.size)
 

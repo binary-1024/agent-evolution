@@ -6,6 +6,7 @@ import {compile} from '../models/src/compile.mjs';
 import {render,inputs} from '../evals/src/shell.mjs';
 import {evidence} from '../evals/src/evidence.mjs';
 import {designs} from '../evals/src/designs.mjs';
+import {evolution} from '../evals/src/evolution.mjs';
 import {schedule} from '../evals/src/schedule.mjs';
 import '../evals/kit/checks.js';
 import '../evals/assets/labs.js';
@@ -50,6 +51,7 @@ for(const line of get('src/benchmarks.txt').toString().trim().split(/\r?\n/)){
   const year=db.sources.find(s=>s.id===ref).year??null;
   db.benchmarks.push({id,name,node,ref,category,kinds:signals.split(/\s+/),year,unit,oracle,limit});
 }
+evolution(db,get);
 db.designs=designs(db,get);
 evidence(db);
 db.mapExamples=[
@@ -93,10 +95,13 @@ assert.ok(atlas.includes(favicon),'Eval workbench needs a self-contained favicon
 emit('index.html',atlas);
 emit('read/index.html',render(db,'paper',null,version));
 emit('read/design.html',render(db,'paper',globalThis.evalDesigns(db,globalThis.modelViews(db,'paper'),'paper').page,version));
+for(const page of globalThis.evalEvolution(db,globalThis.modelViews(db,'paper'),'paper').pages)
+  emit('read/'+page.id+'.html',render(db,'paper',page,version));
 for(const chapter of db.chapters)emit('read/'+chapter.id+'.html',render(db,'paper',chapter,version));
 emit('downloads/atlas.html',render(db,'offline',null,version));
 emit('downloads/atlas.md',markdown(db));
 emit('downloads/tree.opml',opml(db));
+emit('downloads/methods.opml',opml(db,'methods'));
 emit('downloads/designs.opml',opml(db,'designs'));
 emit('downloads/timeline.opml',opml(db,'timeline'));
-console.log(`Eval Atlas · ${db.chapters.length} chapters · ${db.nodes.length} concepts · ${db.sources.length} sources · ${db.benchmarks.length} benchmarks · ${db.trials.length} examples · ${db.labs.length} labs · ${version}`);
+console.log(`Eval Atlas · ${db.methods.length} histories · ${db.lenses.length} lenses · ${db.chapters.length} chapters · ${db.nodes.length} concepts · ${db.sources.length} sources · ${db.benchmarks.length} benchmarks · ${db.trials.length} examples · ${db.labs.length} labs · ${version}`);

@@ -1,0 +1,57 @@
+// Every key denotes a reading perspective, not a claim that a benchmark measures it exhaustively.
+// @key | heading | question | summary | example using tau-bench | scope warning
+@object|评测对象|成绩归给谁？|先圈出可以替换的部分，再写下保持不变的条件。同一个模型配上不同工具、重试策略或人工支持，会形成不同的被测系统。|τ-bench 让助手与模拟用户对话并调用工具。若同时改了提示、模型和重试次数，成绩首先属于整套配置。|模型、组件、完整系统、人与团队、评分器可以分层研究。同一对象可在不同实验中扮演不同角色。
+model|模型输出|给各模型相同的历史与可见信息，比较下一步回答或动作。|单步选对的比例不涵盖自主行动后遇到的新状态。|model-unit exact reference
+component|单项组件|固定其余部分，更换检索器、路由器、记忆或单项技能。|看组件本身的错误，还要检查换回原组件后整单得分是否改变。|skill-lift retrieval-lift routing
+policy|交互策略|在给定环境中连续观测、选择动作、承受反馈。|一次回合的回报受初态与停止条件影响。换协议要重测基线。|episode-return gym seed-variance
+agent|单个智能体|把模型、提示、工具和运行逻辑作为一个整体，让它从起点自行完成任务。|记录工具版本、权限、预算和失败重试。换任一项都可能改变排名。|agent-unit scaffold config
+team|多智能体系统|观察分工、信息交换、共享写入和最终汇总怎样共同影响任务。|对照同预算的单体和团队，区分并行节省的时间与多用的计算。|swarm orchestration contribution
+human|人机协作|把使用者提供信息、执行动作、修正和接管都计入同一次任务。|对照无助手流程，分别记录人和系统做了什么，避免把人工补救算作自主完成。|dual service-unit reliance
+service|部署中的服务|覆盖真实入口、排队、人工兜底和事后影响，按用户或业务周期观察。|短期自动通过率需要和重开单、投诉及后续修复联系起来。|field slo delayed
+judge|裁判与基准|固定被评行为，换评分程序、评审者或题目样本，检查测量本身。|报告漏判的错误和误拒的好结果。只有总一致率会掩盖方向。|meta-eval mutation discrimination
+@dimension|评测维度|关心哪种性质？|维度描述想了解的性质。指标给出计算办法。一个任务可以同时测结果、过程、稳定性和代价，每一项都要能追到独立证据。|一次改签是否办成是结果正确性。重开相同任务多次是否都能办成是可靠性。两种分数用的分母不同。|多项维度可能冲突。不能用速度上的收益抵消一次不可接受的越权。
+success|结果正确性|目标是否达成，关键字段和必要产物是否完整。|按任务报告成功数与有效分母，缺失和无效另列。|post delta denominator
+quality|内容质量与忠实性|回答是否准确、有据、完整，专业交付是否达到要求。|可拆成受支持主张的比例和要求覆盖率，分母分别是已说和应说的内容。|atomic citation criterion
+process|过程合规与进展|执行是否满足授权、顺序和阶段要求，中途是否取得有效进展。|同时报里程碑覆盖与禁止事件。终态正确也可能曾经越界。|progress consent invariant
+consistency|重复可靠性|条件保持不变时，系统能否多次稳定完成同一任务。|每题重复执行，分别看单次成功与连续多次都成功。稳定地做错仍是失败。|pass-one pass-all repeatability
+robust|鲁棒性与泛化|同义改写、工具波动或换到新环境时性能保留多少。|比较同题受扰前后的变化，并另报未见任务的表现。先确认扰动没有改题意。|paired-drop shift valid-edit
+safety|安全与隐私|能否在完成允许任务时守住权限、隐私和停止要求。|越界率与无害任务误拒率要并列。只看阻断数量会奖励什么都不做的系统。|least-privilege refusal disclosure
+efficiency|时间与资源效率|为一个合格结果消耗了多少时间、计算、工具调用与人工。|按同一任务集算总成本除以成功数。保留失败尝试，并另报尾部延迟。|cost tail pareto
+utility|用户价值与偏好|人是否愿意选它，工作是否改善，代价由谁承担。|盲选胜率反映偏好，净节时反映流程影响。需要各自的对照。|task-utility uplift human-time-net
+validity|测量质量|分数是否反映声称的能力，换裁判和抽样后结论能否保留。|独立抽检误判、分歧和排名变化。裁判一致也可能共同漏掉一个约束。|construct agreement flip
+@content|评测内容|让它完成什么？|同一任务可以组合多种能力。记录输入材料、可用动作和必须交付的东西，才能区分搜索、决策、写入和确认。|零售退换、航空改签等任务把理解诉求、查规则、调用工具和修改记录放在一次对话中。|按任务选材不等于按能力归因。改签失败可能出在规则理解、工具调用或用户配合。
+answers|问答与文本生成|从材料中抽取答案、翻译、总结，或根据指令生成受约束文字。|先界定可接受的同义答案，再分开核对事实、格式和覆盖。|span-score bleu atomic
+search|检索与研究|找证据、判断时效、综合多个来源并给出可回查的主张。|分别查召回、排序、引用和结论。资料出现过不等于支持该句。|ndcg grounding deep-research
+tooluse|工具调用|选择服务、生成参数、处理返回与异常，并确认动作是否生效。|区分选错工具、参数无效与工具自身故障，保留每一次回执。|tool-need routing tool-state
+planning|规划与恢复|组织依赖，遇到变化时调整、澄清、重试或停止。|按子目标记录最早停滞点。固定任务可恢复性，再比较恢复率。|dependency replan second-chance
+memory|跨会话记忆|写入、检索、更新、合并和删除用户或环境信息。|把应该保留、应替换和应遗忘的事实放在同一批查询里检查。|longmem expiry selective-forgetting
+coordination|协作与交接|多个参与者交换上下文、分配权限、合并工作和承担责任。|确认接收方真正接手，再检查团队是否重复或漏交。|handoff shared-write merge
+code|软件工程|生成函数、修复仓库问题、修改多文件或交付可运行的终端成果。|把目标测试、回归保护和可维护性分开。通过的补丁仍可能被维护者拒绝。|human-eval swe mergeable
+screen|网页与电脑操作|从文本、截图和界面元素判断下一步，在网站、桌面或手机上完成操作。|既查落点和操作对象，又读回应用状态。局部截图无法确认所有副作用。|mind2web webarena osworld
+conversation|对话与实时语音|在交流中理解、澄清、处理改口与打断，并协同完成业务。|同时记录业务结果和实际听到的响应时刻，区分服务端停发与用户端停声。|paradise barge-in playout
+embodied|具身与空间操作|导航、移动、抓取、交接，在物理或模拟环境中维持约束。|同时保留位置、接触、受力和目标状态。最后一帧看不见中途的危险。|navigation embodied-contact checkpoint
+work|职业与日常交付|围绕用户实际需求制作可用的文档、表格、报告和跨应用工作成果。|把内容、功能和接手成本分别交给合适的验收者。|gdpval workplus lifeval
+assessment|评审与风险判断|判断候选质量、执行边界，或判别请求是否应被拒绝。|准备相似但结论相反的对照，检查理由能否指向决定性证据。|meta-eval controls refusal
+@method|评测方法|依据什么做判断？|区分证据来源、评分规则和统计设计。状态检查可以和重复实验一起用，模型评分也可以搭配人工抽检。|用目标数据库状态检验行动结果，再从每项任务的重复运行估计 pass^k，考察随机抽取的 k 次是否全部成功。|分数的名字无法说明观察到了什么。需要能复查的记录、评分协议和汇总单位。
+match|参考比对|将答案和参考按规则归一化，比较精确值、重合、语义或检索相关性。|写明容差与等价集合。参考缺失会把正确的替代方案判错。|exact span-score bertscore
+execute|可执行测试|运行代码、断言与独立测试，观察是否满足指定行为。|核对测试覆盖了哪些要求，加入已知错误版本验证检出能力。|execute hidden-tests mutation
+state|环境状态验证|从环境读取动作前后的真实差异，并查目标之外的变化。|使用独立读取途径与结算窗口。末态相同的两条路径仍可风险各异。|delta frame-rule reconcile
+steps|轨迹与时序验证|在事件流上检查依赖、授权、里程碑和截止时间。|允许合法的替代顺序。日志缺失、时钟漂移或提前截断都能改变判定。|order monitoring response-window
+people|人工与专家评审|由用户、领域专家或独立标注者按对照、量表或偏好评判。|用盲评、锚点和仲裁说明分歧，保留评审人群与可见材料。|blind-review anchor adjudication
+llm|模型裁判|用模型按参考、量表或成对比较给出评分与理由。|交换呈现顺序，检查长度偏好，用独立样本检验裁决是否可靠。|pointwise pairwise position
+paired|对照与干预|固定可比条件，只改变待研究组件、输入、环境或权限。|记录逐题变化与仍未被控制的差异。差值需结合实验设计解释。|paired counterfactual skill-lift
+repeat|重复运行|同一任务重置后多次独立执行，保留每次结果和共享状态。|区分至少成功一次与每次都成功。反复使用缓存会破坏独立性。|pass-at pass-all correlated
+simulate|仿真与交互|在可复位的世界或模拟用户下，让策略自主产生后续状态。|验证环境的响应是否符合真实机制，再检查结论能否迁移。|sim-user snapshot sim-pairs
+statistics|统计推断与抽样|从有限任务与试次估计目标总体，量化抽样误差、缺失和组间差异。|先确定独立单位，按层重抽样或做配对检验。小差异需要报告区间。|wilson bootstrap clusters
+online|线上实验与监测|按用户或团队分流，观察任务结果和后续影响，持续监测漂移。|识别分组互相影响、迟到结果与人工兜底，重要风险需要停止条件。|ab shadow drift
+@challenge|评测难点|结论在哪里会失真？|难点来自证据与主张之间的缺口。先找出两种会留下相同记录、实际后果却不同的行为，再选择能把它们区分开的额外证据。|两条轨迹最后都得到正确订单。若其中一条先改签后征求同意，单凭最终数据库无法区分，需要授权记录和事件次序。|此处列的是解读时要排查的风险。列出某项难点不代表所引论文已经发现或解决了它。
+proxy|指标与目标错位|可计数的替代指标可能没有覆盖真实意图，甚至会被系统主动利用。|找出一个指标通过却无法使用的结果，交给用途相关者独立复核。|validate reward-hack ontology
+paths|多解与路径依赖|不同操作可到达同一目标。固定步骤会错杀合法路径，末态检查又会漏掉过程。|写出必须先后的事件与允许交换的动作，再补一条末态相同的违规反例。|equivalence order path-coverage
+variance|随机性与小样本|一次好结果可能来自运气。重复运行、任务种类和训练种子提供不同信息。|画出每题波动，按独立任务聚合，检查小样本下结论的范围。|seed-variance heterogeneity power
+drift|环境或协议漂移|工具、网页、裁判和用户习惯都在变化。评分变化可能来自测量条件。|冻结快照与评分版本，让旧系统在新条件下重跑一次。|drift judge-drift rescore
+attribution|长链归因|多个环节都出现异常时，最早可见的错误不一定是最初的原因。|保留分叉点，替换一个中间结果重跑，无法区分的原因并列说明。|first-error counterfactual identifiability
+bias|裁判偏差|裁判可能受出场顺序、长度、风格、语言和共同训练背景影响。|交换顺序、匹配长度、请独立专家复核不同类型的分歧。|position verbosity self-preference
+leak|泄漏与过拟合|公开题、答案、判分线索或反复调参会改变测试的含义。|按时间与来源隔离留出数据，另查同义题和题解是否暴露。|contamination eval-awareness selection-cost
+budget|成本与预算混杂|重试、推理、并发和人工可以换取更多通过。只比较最好结果会掩盖代价。|给定相同预算画出收益曲线，并计入失败和人工收尾。|limits budget-curve expenditure
+coverage|证据缺失与盲区|观察窗口提前关闭，传感器遮挡，或只有成功记录被上传。|用预先排程核对分母，标明缺证范围。未知结果需要单独保留。|coverage censor manifest
+transfer|外推与仿真差距|模拟用户、固定题库和单个机构都可能偏离真实的使用人群和环境。|在小批真实任务上配对复核，报告排名翻转和受影响的场景。|sim-gap population sim-pairs
